@@ -1,0 +1,323 @@
+# Urbanica — Brand Naming Strategy & Decision Record
+
+**Status:** Working document  
+**Current working / code name:** Urbanica  
+**Repository:** `assadigit/Urbanica`  
+**Purpose:** Preserve the naming strategy, decisions, rejected directions, candidate history and research process so future sessions can continue without restarting.
+
+> Urbanica is a working name, not a final, legally cleared brand. The project remains open to a different name if a stronger candidate emerges.
+
+---
+
+## 1. Naming objective
+
+Find a distinctive, credible and memorable name for a spatial-first, multi-city platform.
+
+The product's foundation is geography and spatial understanding. Maps are the primary interface, while datasets and experiences—suburbs, transport, amenities, businesses, housing, property, local information and other city layers—are presented in geographic context.
+
+The platform may begin with Greater Melbourne and later support other cities and regions. The name must therefore not sound Melbourne-specific or imply that the product is only a local business directory.
+
+The brand should also be credible as the work of someone with an urban-planning and spatial perspective: thoughtful, informed and geographically grounded, but still approachable to ordinary users.
+
+## 2. Naming structure we prefer
+
+The strongest direction so far is generally a **single fused name built from two meaningful elements**:
+
+1. **Geographical / spatial anchor:** a recognisable word or concept that establishes the spatial foundation.
+2. **Brand / experience element:** a second concept that adds personality, energy or human relevance.
+
+Examples of the *structure*, not necessarily approved names:
+- Terra + [an evocative concept]
+- Urban + [an evocative concept]
+- District + [an evocative concept]
+- Atlas + [an evocative concept]
+- Ground + [an evocative concept]
+- Habitat + [an evocative concept]
+- Locale + [an evocative concept]
+
+The second element can come from a broad range of relevant ideas, including:
+- City and urban life
+- Discovery, exploration and navigation
+- Everyday life, living and community
+- Civilisation, culture and society
+- Connection, pulse, movement and interaction
+- Perspective, insight and understanding
+
+The second element does **not** have to mean “map”. It should help the name feel like a complete brand rather than a technical feature.
+
+### Important preference
+
+The user likes the construction and overall feel of names such as **Terravia, Terrascape, Terrafield and Terrava**. These illustrate a preferred naming *style*: a strong, understandable geographic anchor combined into one coherent, pronounceable brand.
+
+This does not mean those exact names are available or approved. All four have existing uses and were eliminated as usable candidates during prior discussion.
+
+## 3. What makes a good name
+
+Prioritise these qualities:
+
+- **Spatially grounded:** the geographic connection should be understandable without a long explanation.
+- **Distinctive:** not merely a generic category word such as Map, City, Geo, Urban or Spatial.
+- **Natural pronunciation:** easy to say and hear in Australian English; should also travel internationally.
+- **Cohesive:** the components should flow together as one name, not sound like two unrelated words glued together.
+- **Confident and sophisticated:** should have presence and feel like a credible, established brand.
+- **Approachable and warm:** not intimidating, overly academic or institutional.
+- **Expandable:** suitable for multiple cities, countries and many geographic data layers.
+- **Memorable and searchable:** ideally capable of developing a distinct search identity.
+- **Visually strong:** should work as a wordmark, app icon, domain and social handle.
+
+## 4. What to avoid
+
+### Structural dislikes
+- **No ampersand names.** The user explicitly dislikes constructions such as “Land & Layer” or “City & Terrain”.
+- Avoid standalone two-word names. A fused compound such as “Terravia” is acceptable in structure.
+- Avoid mechanically generated prefix-plus-suffix constructions that sound invented merely to obtain a domain.
+- Do not assume that every candidate must start with “Terra”.
+
+### Sound and personality dislikes
+- Too technical, IT-like or futuristic.
+- Cheap, classless, gimmicky or artificial-sounding.
+- Italian-sounding invented words.
+- Overly academic, institutional or museum-like.
+- Difficult to pronounce, remember or befriend.
+- Generic descriptive combinations with little brand character.
+
+### Specific user feedback
+- **Urbatrix:** too techie.
+- **Spatella:** classless / sounds cheap.
+- **Spatello:** classless / sounds cheap, and Italian-sounding.
+- **Urbaneum:** sophisticated but inaccessible, academic and museum-like.
+- **TerraArc:** disliked. Do not revive it.
+- **TerraCanvas:** disliked. Do not revive it.
+- **Names containing “&”:** explicitly disliked as a naming format.
+
+## 5. Current working name: Urbanica
+
+**Urbanica** is the current code / working name in the repository. It is not a final decision.
+
+The user independently proposed Urbanica and likes its overall direction. It has several desirable qualities:
+- “Urban” is an immediately understandable spatial / city-related anchor.
+- The “-ica” ending makes it feel like a cohesive brand rather than a feature label.
+- It is approachable, contemporary and relatively easy to pronounce.
+- It can represent a platform about cities and places, rather than only a map viewer.
+- It can accommodate urban geography, discovery, mobility, amenities, housing and everyday city life.
+
+The user believes that some existing businesses using Urbanica may be low-quality or have weak search visibility, and that a well-executed SEO strategy could potentially outrank them. Do not dismiss the name solely because unrelated or weak foreign businesses use it. Evaluate actual legal rights, market overlap, reputation and search competition separately.
+
+### Urbanica: unresolved risks
+Prior searches surfaced exact-name or close-name uses in several countries and sectors, including:
+- France: an architecture, urban planning and landscape practice (particularly relevant industry overlap).
+- Russia: an urban-planning / spatial-development institute.
+- United States: property development.
+- El Salvador: real-estate development (spelling and domain use should be checked carefully).
+- Israel: a retail / fashion brand.
+- Other businesses using Urbanica in architecture, urban equipment, property and design.
+
+A related spelling, **Urbica**, has also been identified in geospatial / city-technology contexts. This is not the same spelling, but similarity in sound and industry makes it worth assessing.
+
+These findings are leads from prior web searches, not a completed legal clearance opinion. Re-check current status before making a decision.
+
+### How to evaluate Urbanica fairly
+Do not use a simplistic rule that any overseas business automatically disqualifies the name. Assess:
+1. Australian registered and pending trade marks.
+2. International registrations that designate Australia through the Madrid System.
+3. Australian business-name use and relevant Australian market activity.
+4. Whether foreign businesses have a reputation in Australia that could matter legally.
+5. Similarity of goods/services and likelihood of confusion.
+6. Exact-match Google search results in Australia and other relevant markets.
+7. Actual strength of competing websites, search authority, content quality and brand recognition.
+8. Similar names such as Urbica, especially in geospatial and mapping sectors.
+
+SEO opportunity and legal availability are different questions. A weak competitor may be outrankable but may still hold enforceable rights.
+
+## 6. Names already discussed and declined / eliminated
+
+Do not present these as fresh candidates. Some are rejected because the user disliked them; others because existing brands or products were found.
+
+### User-disliked
+- Urbatrix
+- Spatella
+- Spatello
+- Urbaneum
+- TerraArc
+- TerraCanvas
+- All “X & Y” naming constructions
+
+### Previously liked for style, but exact-name collisions found
+- **Terravia** — existing travel analytics and distribution uses; trademark filing surfaced.
+- **Mapistry** — established environmental-compliance software company.
+- **Terrascape** — landscaping, engineering, surveying and consulting uses.
+- **Terrafield** — field-operations / offline mapping app and geotechnical equipment company.
+- **Cityform** — city-relief map studio.
+- **Terrava** — outdoor mapping and other established commercial uses.
+
+### Other eliminated names / collision leads
+- Civic Terrain
+- Spatara
+- Topos
+- Borough
+- Meridian
+- Contour
+- Areal
+- Cartograph
+- Terroir
+- Landora
+- Locentra
+- Mappora
+- Civitas
+- Urbanova
+- TerraVue
+- Placeform
+- Fieldmark
+- Cityweave
+- Urbanweave
+- Groundline
+- Groundform
+- Citygrain
+- Avenora
+- Groundspace
+- City Terrain
+- Urban Ground
+- City Fabric
+- Urban Gridline
+- TerraFrame
+- TerraScope
+- TerraMark
+- Mapstead
+- CityAtlas
+- Mapscape
+- Terraloom
+- TerraWeave
+- TerraMosaic
+- TerraLayer
+- Maploom
+- TerraVista
+- TerraAtlas
+- TerraCove
+- TerraLine
+- TerraSpan
+- Districtly
+- AtlasLife
+- Groundwise
+- LocaleLife
+- UrbanTrail
+- Habitatly
+- TerraCulture
+- CityQuest
+- Land & Layer
+- City & Terrain
+
+**Important:** The list above mixes user-disliked names, names with known collisions, and exploratory suggestions that were never fully cleared. Their inclusion here means “do not casually recycle as new recommendations”, not that every one has been legally proven unavailable.
+
+## 7. Research and collision-screening standard
+
+The user has repeatedly emphasised that careless collision checking is unacceptable. A name must not be presented as a recommended candidate merely because a quick search did not reveal an obvious result.
+
+For every serious candidate, follow this process.
+
+### Stage A — exact-name discovery
+Search:
+- Exact joined spelling, e.g. `Urbanica`.
+- Spaced spelling, e.g. `Urban ica` where meaningful.
+- Hyphenated and common spelling variants.
+- Phonetic / visually similar spellings.
+- Singular/plural and obvious suffix variants where relevant.
+
+### Stage B — industry-specific collision research
+Search the exact name and variants in:
+- GIS and geospatial technology
+- Mapping, navigation and location intelligence
+- Urban planning, architecture and landscape design
+- City data, smart-city platforms and mobility
+- Property intelligence, real estate and land services
+- Consumer discovery and local-information products
+- Relevant software, apps and data services
+
+### Stage C — geography and legal reach
+Prioritise:
+- Australia (business names, company use, trade marks and actual market presence).
+- International trade marks that designate Australia.
+- Other countries where relevant businesses operate or have meaningful reputation.
+- Major markets relevant to future expansion.
+
+For Australia, check IP Australia's trade mark search and the relevant international-registration records. Check ASIC business names / company information as appropriate. For overseas rights, use the relevant national or regional trade mark registers where practical.
+
+### Stage D — web and product footprint
+Check:
+- Google results, with Australia as the search region as well as broader international results.
+- Official websites; open and inspect the actual businesses rather than relying only on snippets.
+- `.com`, `.com.au` and relevant country domains. Directly verify registration status where possible; search-engine silence is not proof of availability.
+- GitHub repositories and organisations.
+- Apple App Store and Google Play.
+- Social platforms and major product directories.
+
+### Stage E — classify honestly
+Use one of these labels:
+- **Reject — material collision:** exact or confusingly similar established brand/product in a relevant field, or a clear legal obstacle.
+- **High risk:** meaningful overlap, unresolved rights or a close competitor; do not recommend as clear.
+- **Uncertain:** insufficient evidence or registers could not be checked. Do not call it available.
+- **Promising — preliminary:** no meaningful exact-name conflict surfaced in the checks performed, but legal/domain clearance is incomplete.
+- **Cleared for next-stage review:** direct checks have been completed and no blocking issue was identified. This still does not replace professional legal advice.
+
+Never say a name is “available” unless the relevant registration source has actually been checked. Prefer precise language such as: “No prominent exact-match brand surfaced in the checks performed.”
+
+### Research discipline
+- Do not pad a batch to reach an arbitrary number.
+- Three carefully screened candidates are better than twenty weak ones.
+- Record the search date, queries, sources and unresolved questions.
+- Separate creative quality, SEO competitiveness, domain status and legal clearance. They are not interchangeable.
+- If evidence is inconclusive, say so plainly.
+- Do not repeat the earlier mistake of recommending an established brand such as Civic Terrain without checking it first.
+
+## 8. Candidate-generation method for future sessions
+
+1. Start with a broad set of understandable spatial anchors, not just Terra:
+   - Urban, Terra, Atlas, District, Locale, Ground, Habitat, Region, Borough, Terrain, Land, Place, Field, Civic, Metro, Quarter, Domain, Vista, Form, Grid, Spatial.
+2. Generate second-element concepts from:
+   - Pulse, life, living, discovery, quest, culture, civil, story, perspective, insight, weave, journey, commons, rhythm, horizon, network, passage, experience, connection.
+3. Combine elements into natural fused words.
+4. Read each name aloud and test Australian pronunciation.
+5. Remove anything generic, awkward, overly technical, gimmicky, academic, cheap-sounding or artificially coined.
+6. Run the collision-screening process before showing the shortlist.
+7. Present only the strongest candidates, with clear reasons and transparent risk labels.
+8. Keep Urbanica in the comparison set unless the user changes that decision.
+
+The word banks above are brainstorming material, not endorsements. Many obvious combinations will already be occupied; check before recommending.
+
+## 9. How to present future naming batches
+
+For each candidate, include:
+- **Name**
+- **Construction** (the two conceptual elements)
+- **Meaning / brand personality**
+- **Why it fits this platform**
+- **Pronunciation** (if there is any ambiguity)
+- **Collision findings** with links to actual businesses or official records
+- **Risk classification**
+- **What remains unverified** (trade marks, domains, app stores, etc.)
+
+Then provide a short ranking against Urbanica. Do not overstate a recommendation if the candidate is only creatively attractive.
+
+Avoid large decorative cards or over-selling. The user values candid, practical evaluation and would rather hear that a batch is not good enough than receive inflated praise.
+
+## 10. Decision log and continuity rules
+
+- Current working / code name: **Urbanica**.
+- Final brand name: **not decided**.
+- User is open to alternatives.
+- Preferred form: one fused compound, usually combining an understandable geographic/spatial anchor with a meaningful, cool second concept.
+- Ampersand constructions: rejected.
+- Terra is a welcome possible anchor, but not mandatory.
+- The exact names the user likes are useful style references only; known occupied names must not be revived as recommendations.
+- Always read this document before continuing naming work in a new session.
+- Update this document when the user explicitly accepts/rejects a candidate, when new reliable collision research is completed, or when naming preferences change.
+- Do not silently convert a provisional candidate into an approved name.
+
+---
+
+## 11. Current next steps
+
+1. Keep **Urbanica** as the repository's working name for now.
+2. If the user wants to continue evaluating it, perform a proper Australian trade mark clearance search, including exact and similar marks and relevant service specifications.
+3. Assess the Urbica similarity in geospatial technology.
+4. Verify domains directly, especially `.com` and `.com.au`.
+5. Continue generating a small number of alternatives using the preferred fused-compound structure and the strict research standard above.
