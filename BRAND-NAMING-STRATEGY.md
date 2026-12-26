@@ -407,3 +407,58 @@ This batch deliberately tested human, narrative and place-experience pairings al
 3. A low-result search is not enough to call a name promising. Creative quality must independently justify further screening.
 4. The next creative pass should explore more distinctive conceptual structures and less predictable word relationships while retaining an immediately understandable spatial anchor.
 5. No direct IP Australia / ASIC / registrar / app-store / social-handle checks were completed in this batch. No candidate has legal or domain clearance.
+
+
+## 15. Naming-direction refinement — coined, brand-first names (27 December 2026)
+
+The user clarified that future naming work should focus primarily on **coined names in the style of Urbanica**, rather than literal compounds made by joining two familiar dictionary words.
+
+### New priority
+
+The target is a name that:
+- Looks and sounds like a polished, credible, established brand.
+- Is easy to pronounce naturally in Australian English and works internationally.
+- Has a pleasing visual rhythm, spelling and syllable structure.
+- Feels warm, confident, contemporary and sophisticated without sounding like a consultancy, GIS tool, property agency or generic startup.
+- Has a subtle spatial / place / urban association if possible, but does not need to explain the product literally.
+- Is sufficiently distinctive that the chance of encountering an established exact-name brand is reduced.
+- Can support a broad multi-city platform, not just Melbourne or a single map feature.
+
+### Creative method
+
+Do not default to obvious dictionary-word pairings such as Urban + Lens, Terra + Pulse, Ground + Story, or similar. Do not mechanically attach fashionable suffixes to Terra or Urban.
+
+Instead, explore:
+1. **Phonetic and morphological invention:** create names from pleasing syllables, sound patterns and subtle fragments of relevant concepts.
+2. **Indirect conceptual roots:** urbanity, place, terrain, locality, habitation, movement, connection, perspective and discovery may inform the sound without appearing as literal whole words.
+3. **Natural brand morphology:** use vowel/consonant patterns and endings that feel intuitive rather than artificially assembled.
+4. **Distinctive spelling with restraint:** avoid awkward letter substitutions, excessive vowels, forced spellings and names that need pronunciation explanations.
+5. **Brand-first evaluation:** assess the name as a wordmark and spoken identity before explaining its etymology. A clever derivation cannot rescue an unattractive name.
+
+Urbanica is the key style benchmark, not a template to copy. It works because it is smooth, recognisable, compact and brand-like, with a subtle urban anchor. The next names should have comparable polish while being more independently distinctive.
+
+### Research implications
+
+A coined name is not automatically clear or safe. Exact and phonetic matches matter, especially because invented words can be memorable and confusion can arise from relatively small differences. Screen:
+- Exact spelling and close visual variants.
+- Pronunciation, syllable and phonetic neighbours.
+- Existing companies, products, apps, domains and social identities.
+- Relevant geospatial, mapping, urban planning, property, city-discovery and software uses.
+- Australian registered and pending trade marks, including similar marks and relevant classes, when a candidate survives preliminary discovery.
+
+Do not mistake an empty search result for clearance. Classify candidates honestly and separate creative merit, existing brand collisions, domain status and legal risk.
+
+### Quick exploratory probe — not a shortlist
+
+A first small sound-led probe searched Urbora, Urbiva, Terruna, Urbiora, Locara, Terrali, Orvella and Urbalia. It surfaced:
+- **Urbalia:** established urban-biodiversity / urban-development use associated with VINCI, plus an urban-furniture business and a 2026 neighbourhood-design mobile game. Do not advance. Sources: https://www.vinci.com/en/newsroom/news/launch-urbalia-new-start-dedicated-urban-biodiversity ; https://urbaliaeu.com/ ; https://apps.apple.com/us/app/urbalia/id6783728476
+- **Locara:** an active social platform built around local communities and shared location context. Adjacent to the platform's community/place-discovery territory; do not advance. Source: https://locara.net/
+- **Terrali:** an active product-discovery and sustainability-scoring platform. Not a direct spatial competitor, but the exact coined name is in active software/platform use; do not advance. Source: https://www.terrali.co/
+- **Orvella:** multiple established consumer and software identities, including a UK fashion brand and a health-record app. Do not advance. Sources: https://orvella.co.uk/ ; https://orvellaapp.com/ ; https://orvella.us/
+
+The search returned no comparably useful exact-brand evidence for Urbora, Urbiva, Terruna or Urbiora in this quick pass. This is **not** a finding that they are available or promising; they have not undergone full collision, trademark, domain, app-store or social-handle screening and are not being recommended.
+
+### Next batch instructions
+
+Generate a small set of genuinely coined, brand-first names. Do not show raw brainstorming lists. First filter for sound, visual appeal, pronunciation and conceptual fit; then research the survivors. Present only names that pass both creative and preliminary collision screening. If none pass, say so and refine the phonetic direction rather than padding the batch.
+
