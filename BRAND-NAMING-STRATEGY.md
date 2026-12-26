@@ -294,3 +294,39 @@ Avoid large decorative cards or over-selling. The user values candid, practical 
 3. Assess the Urbica similarity in geospatial technology.
 4. Verify domains directly, especially `.com` and `.com.au`.
 5. Continue generating a small number of alternatives using the preferred fused-compound structure and the strict research standard above.
+
+
+## 12. Screening log — exploratory batch (27 December 2026)
+
+This was a deliberately broad exploratory pass to test new directions. None of the following is approved as a candidate. Search-engine discovery is preliminary, not a trademark or domain clearance.
+
+| Name tested | Findings | Preliminary disposition |
+|---|---|---|
+| TerraPulse / Terrapulse | Direct collision with terraPulse, an established geospatial data and mapping company founded in 2014, covering land-use, urban and property intelligence; also an Australian GIS/remote-sensing consultancy using terrapulse.com.au and a QGIS plugin with the same name. | **Reject — material industry collision.** |
+| LandPulse | Active Australian land-intelligence product at landpulse.com.au, plus a separate US forest-intelligence mapping product at landpulse.net. | **Reject — material geospatial/property collision.** |
+| UrbanVista | NeoGeo uses UrbanVista for a mapping and public-services platform with spatial/3D data; additional urban-planning/design uses surfaced. | **Reject — direct product/industry overlap.** |
+| Groundstory | Active US rug/homeware brand at groundstory.com. Not a direct spatial competitor, but the exact compound is already used as a consumer brand and is not distinctive enough to pursue without deeper justification. | **Do not advance.** |
+| Landstory | Active Japanese residential-building brand at landstory.jp. | **Do not advance.** |
+| TerraCurrent | Active US clean-energy marketing/communications agency at terracurrent.com. Not a direct geospatial competitor, but exact-name use is established and the compound feels less natural as a consumer platform brand. | **Do not advance.** |
+| Terrafolk | Existing homeware WordPress theme and software-development business use surfaced. | **Do not advance; exact-name commercial use.** |
+| Atlasway | Existing relocation/lifestyle consultancy and UK travel agency use surfaced. No direct mapping conflict established in this pass, but exact-name commercial use exists and the travel association is distracting. | **Uncertain / weak; not shortlisted.** |
+| GroundAtlas | Existing GitHub software project/repository named GroundAtlas surfaced. | **Do not advance without a much stronger reason.** |
+
+### Sources checked in this pass
+- terraPulse official site and products: https://www.terrapulse.com/ and https://www.terrapulse.com/products/
+- Australian Terrapulse consultancy: https://terrapulse.com.au/
+- QGIS TerraPulse plugin: https://plugins.qgis.org/plugins/terrapulse/
+- Australian LandPulse: https://landpulse.com.au/
+- US LandPulse: https://landpulse.net/
+- NeoGeo UrbanVista solution: https://neogeoinfo.com/solutions/urbanvista.html
+- Groundstory official site: https://groundstory.com/
+- Japanese Landstory official site: https://landstory.jp/
+- TerraCurrent official site: https://www.terracurrent.com/
+- Atlasway: https://atlasway.co/ and https://atlasway.co.uk/
+- GroundAtlas repository: https://github.com/SylphxAI/groundatlas
+
+### Lessons from this batch
+1. The obvious combinations built around pulse, story, vista and folk are already heavily occupied.
+2. A name can be outside the direct competitor category and still be too crowded or semantically distracting to make a strong brand.
+3. Future batches should explore less predictable but still recognisable spatial anchors and more distinctive human/experiential second elements. Avoid simply pairing Terra/Urban/Land with a fashionable noun.
+4. No Australian trade mark register, ASIC register, domain registrar, app-store or social-handle clearance was completed for these exploratory names. Their dispositions above are naming-screen decisions, not legal opinions.
