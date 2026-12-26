@@ -35,13 +35,7 @@ Examples of the *structure*, not necessarily approved names:
 - Habitat + [an evocative concept]
 - Locale + [an evocative concept]
 
-The second element can come from a broad range of relevant ideas, including:
-- City and urban life
-- Discovery, exploration and navigation
-- Everyday life, living and community
-- Civilisation, culture and society
-- Connection, pulse, movement and interaction
-- Perspective, insight and understanding
+The second element can come from a broad range of relevant ideas, including city and urban life; discovery, exploration and navigation; everyday life, living and community; civilisation, culture and society; connection, pulse, movement and interaction; perspective, insight and understanding.
 
 The second element does **not** have to mean “map”. It should help the name feel like a complete brand rather than a technical feature.
 
@@ -53,8 +47,7 @@ This does not mean those exact names are available or approved. All four have ex
 
 ## 3. What makes a good name
 
-Prioritise these qualities:
-
+Prioritise:
 - **Spatially grounded:** the geographic connection should be understandable without a long explanation.
 - **Distinctive:** not merely a generic category word such as Map, City, Geo, Urban or Spatial.
 - **Natural pronunciation:** easy to say and hear in Australian English; should also travel internationally.
@@ -104,6 +97,7 @@ The user independently proposed Urbanica and likes its overall direction. It has
 The user believes that some existing businesses using Urbanica may be low-quality or have weak search visibility, and that a well-executed SEO strategy could potentially outrank them. Do not dismiss the name solely because unrelated or weak foreign businesses use it. Evaluate actual legal rights, market overlap, reputation and search competition separately.
 
 ### Urbanica: unresolved risks
+
 Prior searches surfaced exact-name or close-name uses in several countries and sectors, including:
 - France: an architecture, urban planning and landscape practice (particularly relevant industry overlap).
 - Russia: an urban-planning / spatial-development institute.
@@ -117,6 +111,7 @@ A related spelling, **Urbica**, has also been identified in geospatial / city-te
 These findings are leads from prior web searches, not a completed legal clearance opinion. Re-check current status before making a decision.
 
 ### How to evaluate Urbanica fairly
+
 Do not use a simplistic rule that any overseas business automatically disqualifies the name. Assess:
 1. Australian registered and pending trade marks.
 2. International registrations that designate Australia through the Madrid System.
@@ -215,12 +210,7 @@ The user has repeatedly emphasised that careless collision checking is unaccepta
 For every serious candidate, follow this process.
 
 ### Stage A — exact-name discovery
-Search:
-- Exact joined spelling, e.g. `Urbanica`.
-- Spaced spelling, e.g. `Urban ica` where meaningful.
-- Hyphenated and common spelling variants.
-- Phonetic / visually similar spellings.
-- Singular/plural and obvious suffix variants where relevant.
+Search exact joined spelling, spaced spelling, hyphenated and common spelling variants, phonetic / visually similar spellings, and singular/plural or obvious suffix variants where relevant.
 
 ### Stage B — industry-specific collision research
 Search the exact name and variants in:
@@ -233,25 +223,14 @@ Search the exact name and variants in:
 - Relevant software, apps and data services
 
 ### Stage C — geography and legal reach
-Prioritise:
-- Australia (business names, company use, trade marks and actual market presence).
-- International trade marks that designate Australia.
-- Other countries where relevant businesses operate or have meaningful reputation.
-- Major markets relevant to future expansion.
+Prioritise Australia (business names, company use, trade marks and actual market presence), international trade marks that designate Australia, other countries where relevant businesses operate or have meaningful reputation, and major markets relevant to future expansion.
 
 For Australia, check IP Australia's trade mark search and the relevant international-registration records. Check ASIC business names / company information as appropriate. For overseas rights, use the relevant national or regional trade mark registers where practical.
 
 ### Stage D — web and product footprint
-Check:
-- Google results, with Australia as the search region as well as broader international results.
-- Official websites; open and inspect the actual businesses rather than relying only on snippets.
-- `.com`, `.com.au` and relevant country domains. Directly verify registration status where possible; search-engine silence is not proof of availability.
-- GitHub repositories and organisations.
-- Apple App Store and Google Play.
-- Social platforms and major product directories.
+Check Google results, with Australia as the search region as well as broader international results; official websites (open and inspect the actual businesses rather than relying only on snippets); `.com`, `.com.au` and relevant country domains (directly verify registration status where possible); GitHub repositories and organisations; Apple App Store and Google Play; social platforms and major product directories.
 
 ### Stage E — classify honestly
-Use one of these labels:
 - **Reject — material collision:** exact or confusingly similar established brand/product in a relevant field, or a clear legal obstacle.
 - **High risk:** meaningful overlap, unresolved rights or a close competitor; do not recommend as clear.
 - **Uncertain:** insufficient evidence or registers could not be checked. Do not call it available.
@@ -270,16 +249,9 @@ Never say a name is “available” unless the relevant registration source has 
 
 ## 8. Candidate-generation method for future sessions
 
-1. Start with a broad set of understandable spatial anchors, not just Terra:
-   - Urban, Terra, Atlas, District, Locale, Ground, Habitat, Region, Borough, Terrain, Land, Place, Field, Civic, Metro, Quarter, Domain, Vista, Form, Grid, Spatial.
-2. Generate second-element concepts from:
-   - Pulse, life, living, discovery, quest, culture, civil, story, perspective, insight, weave, journey, commons, rhythm, horizon, network, passage, experience, connection.
-3. Combine elements into natural fused words.
-4. Read each name aloud and test Australian pronunciation.
-5. Remove anything generic, awkward, overly technical, gimmicky, academic, cheap-sounding or artificially coined.
-6. Run the collision-screening process before showing the shortlist.
-7. Present only the strongest candidates, with clear reasons and transparent risk labels.
-8. Keep Urbanica in the comparison set unless the user changes that decision.
+Start with understandable spatial anchors beyond Terra (Urban, Terra, Atlas, District, Locale, Ground, Habitat, Region, Terrain, Land, Place, Field, Civic, Metro, Quarter, Domain, Vista, Form, Grid) and combine them with meaningful concepts such as pulse, life, living, discovery, quest, culture, civil, story, perspective, insight, weave, journey, commons, rhythm, horizon, network, passage, experience and connection.
+
+Generate natural fused compounds; read each aloud and test Australian pronunciation; remove anything generic, awkward, overly technical, gimmicky, academic, cheap-sounding or artificially coined; run collision screening before showing the shortlist; present only the strongest candidates and compare them with Urbanica.
 
 The word banks above are brainstorming material, not endorsements. Many obvious combinations will already be occupied; check before recommending.
 
@@ -310,7 +282,8 @@ Avoid large decorative cards or over-selling. The user values candid, practical 
 - The exact names the user likes are useful style references only; known occupied names must not be revived as recommendations.
 - Always read this document before continuing naming work in a new session.
 - Update this document when the user explicitly accepts/rejects a candidate, when new reliable collision research is completed, or when naming preferences change.
-- Do not silently convert a provisional candidate into an approved name.
+- **Commit cadence:** During ongoing work, proactively commit meaningful naming decisions, preference updates, research milestones and accepted/rejected candidate batches to this repository at sensible checkpoints. Do not wait for the user to explicitly request each commit. Keep commits focused and descriptive; do not create noisy commits for every minor conversational turn.
+- **Confidential candidate/domain handling:** User-reported private domain findings and reservation plans are confidential project information. Keep them within this private project context and do not repurpose them as suggestions or disclose them to other users. Do not imply this creates global exclusivity or prevents independent discovery of a name.
 
 ---
 
