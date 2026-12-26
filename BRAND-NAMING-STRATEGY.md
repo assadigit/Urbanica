@@ -488,3 +488,31 @@ The user explicitly rejected Urbalia, Locara, Terrali and Orvella because of exi
 ### Screening and presentation
 
 Generate a broad internal pool, then show only a small number of names that pass both the creative filter and meaningful preliminary collision research. For each survivor, explain the spatial root, complementary concept and intended brand reading, then report exact/variant/phonetic collisions and unresolved Australian trademark, ASIC, domain, app-store and social checks. A low-result search is not proof of availability. If no candidates pass, say so rather than padding the list.
+
+## 17. Spatial-anchor + complementary-experience screening batch (27 December 2026)
+
+This batch tested the clarified construction rule: a recognisable city/place/civic/spatial anchor paired with discovery, search, exploration, perspective or a related experience. This was exploratory web screening, not Australian trademark/domain clearance.
+
+### Names rejected after collision checks
+
+- **CiviScope:** existing governance-AI participation platform and Kenyan civil/structural engineering contractor. Sources: https://www.civiscope.app/ ; https://civiscope.co.ke/
+- **UrbanFind:** existing South African marketplace. Source: https://urbanfind.co.za/
+- **UrbanScout:** prior map-based local-resource discovery app. Source: https://devpost.com/software/urbanscout
+- **CiviSearch:** active land-development recruitment brand and UK company. Sources: https://civisearch.com/ ; https://find-and-update.company-information.service.gov.uk/company/16431979
+- **Placefolio:** active home-inventory app with location hierarchy and search. Sources: https://placefolio.com/ ; https://play.google.com/store/apps/details?id=com.placefolio.android
+- **LocaView:** existing market/location-intelligence product and app. Sources: https://www.brandidea.ai/brandidea-locaview ; https://play.google.com/store/apps/details?id=ai.brandidea.locaview
+- **Civicura:** active local civic-engagement platform. Source: https://civicura.com/
+- **CiviTrace / Civitrace:** existing engineering/transport-infrastructure consultancy, plus separate civic-casework / citizen-issue-reporting software references. Sources: https://civitrace.com/pagina.php?lg=03&pg=365 ; https://www.markosweb.com/startup-ideas/new/ai-software/civitrace-casework-agents-for-us-agencies-that-turn-every-verified
+- **PlaceQuest:** existing geography/trivia mobile game. Source: https://play.google.com/store/apps/details?id=com.techuisitive.placequest
+- **PlaceVista:** exact-name website/domain exists; its current commercial identity and activity remain unclear. Source: https://placevista.com/terms.html
+- **Urbique:** established Italian professional corporation/network of surveyors and engineers working in real estate, technical consulting and urban-related professional services; additional company uses surfaced. Sources: https://urbique.it/en/who-we-are/ ; https://www.kompass.com/z/it/c/urbique-societa-cooperativa-tra-professionisti/it5239480/
+- **CityLume:** exact-name LLC and active city-themed hidden-object game; separate Dutch city-light-show business. Sources: https://www.citylume.com/ ; https://apps.apple.com/au/app/citylume-hidden-objects/id6847569703 ; https://citylume.nl/
+- **Locadex:** active local business directory/search portal, AI localization product and logistics businesses. Sources: https://www.linkedin.com/company/locadex ; https://generaltranslation.com/en-US ; https://www.locadex.kz/en/
+
+### Creative holds — not recommendations
+
+Names such as **Civiplore**, **Urbexplora**, **Civivista**, **UrbanBrowse**, **PlaceBrowse**, **CivicFinder** and **UrbanSeek** were considered as construction experiments. They were not promoted: some are awkward or overly literal, some have weak brand distinctiveness, and a quiet quick-search result is not enough to call a name promising. UrbanSeek also has existing identity/domain traces. Do not treat any of these as a shortlist.
+
+### Outcome and adjustment
+
+No candidate from this batch qualifies for recommendation. The spatial anchor requirement is correct, but simply attaching common experience words (find, search, browse, scout, quest, vista, scope) produces crowded or generic constructions. Next exploration should use less predictable but still recognisable spatial/city roots and more distinctive complementary concepts, then fuse them into a natural-sounding whole. Keep the candidate count small and report no shortlist when none genuinely pass.
