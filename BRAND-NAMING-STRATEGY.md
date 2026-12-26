@@ -352,3 +352,58 @@ A second exploratory pass tested variants intended to move away from the obvious
 
 ### Outcome
 No candidate from this follow-up pass is being promoted as a recommendation. The research reinforces that the naming process should prioritise a more original conceptual pairing, not merely an uncommon compound spelling. Exact-match and domain checks, Australian trademark review, ASIC review, app-store checks and social-handle checks remain necessary before any candidate can be called promising.
+
+
+## 14. Screening log — December naming batch (27 December 2026)
+
+This batch deliberately tested human, narrative and place-experience pairings alongside less obvious spatial anchors. The names below are exploratory tests, not recommendations. Search-engine results are discovery leads only; no Australian trade mark, ASIC, registrar, app-store or social-handle clearance was completed.
+
+| Name tested | Findings | Preliminary disposition |
+|---|---|---|
+| Urbanloom | Exact commercial brand Urbanloom is an established Indian home-furnishings / lifestyle business; a separate Canadian apparel shop also uses the name. | **Do not advance — exact consumer-brand use.** |
+| Urbanlens / UrbanLens | Multiple exact uses surfaced, including an AI-powered city-analysis and mapping product, a hyperlocal city-intelligence/discovery app concept, and an urban-zoning visualisation project. | **Reject — direct product-category collision.** |
+| Urbanfield | Exact Urbanfield Sports is an active UK sportswear brand. Not a direct competitor, but the compound is already an operating brand. | **Do not advance.** |
+| Landweave / Landwoven | Landweave is used by a web-development/SaaS business; Landwoven is used by a landscape-design business and has a US trademark registration for clothing/medical garments. | **Do not advance — existing exact/near-exact commercial uses.** |
+| Groundkind | Exact GroundKind use surfaced as an architecture/retreat concept brand. Not a direct platform competitor, but it is an established identity and the compound is not especially spatially legible. | **Do not advance.** |
+| TerraKind / Terrakind | Exact use surfaced in outdoor-goods manufacturing, environmental/nonprofit templates and a UAE cosmetics/cleaning trademark listing. | **Do not advance — crowded exact-name field.** |
+| GroundSense | A UK local-authority data product uses Groundsense for a map comparing published council and place indicators. GPR also uses GroundSense in a mapping/localisation technology stack. | **Reject — material mapping and place-intelligence overlap.** |
+| Terrafolio | Active environmental-equity research software and other exact-name businesses surfaced. | **Do not advance — exact software and commercial use.** |
+| Urbanfolio | Existing urbanism / design-content identity surfaced; no sufficiently strong or distinct brand case. | **Do not advance.** |
+| Urbanlore | An exact-name city-discovery prototype describes searching cities and finding local places/stories; an exact UK trademark journal entry for “urbanlore” also surfaced in Class 35 for online retail/searchable vendor-guide and related services. | **Reject / high risk — adjacent discovery and online-information use.** |
+| Landlore | Exact Landlore uses include a UK branded-storytelling studio and a property/work-management software product. | **Do not advance.** |
+| Groundlore | Exact Groundlore is an active consumer service for AI-assisted coffee-cup readings; unrelated category, but exact brand use exists. | **Do not advance.** |
+| Terrafolio | Also appears in environmental research, graphic/video production and recycling services in different markets. | **Do not advance.** |
+| Civicfield, Localevista, Habitatpath, Terrainfolk, Urbanmotive, Terrapath, Terralore | The search pass did not return a sufficiently reliable, positive basis to promote any of these. This is not proof of availability; creative fit and exact/similar-use checks remain incomplete. | **Uncertain — not shortlisted.** |
+
+### Sources checked in this pass
+- Urbanloom official site: https://urbanloom.in/ and https://urbanloom.ca/
+- UrbanLens city-analysis product: https://www.urbanlens.app/
+- UrbanLens hyperlocal discovery product: https://www.geturbanlens.com/
+- UrbanLens city-zoning project: https://devpost.com/software/urbanlens
+- Urbanfield Sports: https://www.urbanfieldsports.co.uk/
+- Landweave: https://www.landweave.net/
+- Landwoven landscaping: https://landwoven-co.com/
+- GroundKind concept: https://groundkind.com/
+- Terrakind Outdoor: https://terrakindoutdoor.com/
+- TerraKind Framer template: https://www.framer.com/marketplace/templates/terrakind/
+- GroundSense place-data map: https://groundsense.co.uk/
+- GPR / WaveSense GroundSense technology: https://gpr.com/
+- Terrafolio environmental research: https://www.terrafolio.ai/
+- UrbanLore discovery prototype: https://urban-lore.vercel.app/
+- UK trademark journal result for “urbanlore”: https://www.ipo.gov.uk/t-tmj/tm-journals/2025-016/jnl.pdf#page=976
+- LandLore property/work-management product: https://landlore.us/
+- Landlore storytelling studio: https://www.wearelandlore.com/
+- Groundlore consumer service: https://groundlore.com/
+
+### Outcome and decision
+
+**No new candidate from this batch is being recommended.** Several names that initially sounded promising were already occupied in adjacent categories, and the remaining unverified constructions did not clear the creative-quality threshold. It would be misleading to present them as promising simply because search results were sparse.
+
+**Urbanica remains the strongest current working name**, not because it has been legally cleared, but because this batch produced no stronger alternative. Continue to treat it as provisional and assess its Australian trademark position and the Urbica similarity separately.
+
+### Lessons for the next batch
+1. Do not default to familiar pairings such as Urban + Lens/Loom/Field/Lore or Ground + Sense/Kind/Lore; these quickly collide with existing brands and products.
+2. Search exact compounds in adjacent consumer discovery and place-intelligence categories, not only traditional GIS.
+3. A low-result search is not enough to call a name promising. Creative quality must independently justify further screening.
+4. The next creative pass should explore more distinctive conceptual structures and less predictable word relationships while retaining an immediately understandable spatial anchor.
+5. No direct IP Australia / ASIC / registrar / app-store / social-handle checks were completed in this batch. No candidate has legal or domain clearance.
