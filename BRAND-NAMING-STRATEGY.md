@@ -538,3 +538,44 @@ This batch explored less-used civic and administrative-geography roots rather th
 ### Directional lesson
 
 Less-common administrative geography terms do not automatically create a distinctive brand. “Precinct” and “district” can be strong anchors, but the complementary concept must add a natural human experience or point of view without turning the result into an adverb, directory label or generic civic-tech name. Future ideation should test the whole spoken/visual wordmark first, then screen only the strongest constructions. No candidate in this batch has Australian legal or domain clearance.
+
+
+## 19. User preference refinement — Citysense and Placeward (27 December 2026)
+
+The user identified two names whose *style* is especially appealing:
+
+- **Citysense** — liked for its direct, confident construction: an unmistakable city anchor plus “sense”, which conveys awareness, understanding, perception and spatial intelligence. The exact name is considered unusable because many brands already operate under it. Do not revive Citysense as a candidate.
+- **Placeward** — liked for its compact, directional, slightly distinctive character. “Place” anchors the product; “ward” gives a sense of orientation or movement. The exact name is already commercially used and is not to be recommended. Preserve its stylistic qualities as a reference.
+
+### What this tells us about the desired naming style
+
+This feedback is important: the user is not asking for arbitrary coined words or elaborate blends. They respond to names that are:
+- Immediately legible in their spatial meaning (City / Place).
+- Built from a simple, meaningful second concept (Sense / Ward).
+- Short, clean, confident and easy to say.
+- Conceptual rather than feature-literal: “sense” suggests understanding a city, while “ward” suggests orientation without saying “map”, “search” or “directory”.
+- Natural as a single word, with a strong spoken rhythm and wordmark.
+
+This partially supersedes the earlier tendency to avoid familiar two-element constructions altogether. A recognisable, relatively straightforward compound can be desirable if the complete name feels distinctive and polished. Do not force unusual roots or invented suffixes just to appear original.
+
+### Follow-up collision probes
+
+The following close stylistic alternatives were checked in preliminary web searches. These are screening leads, not a legal clearance exercise:
+
+| Name | Why it was tested | Findings | Disposition |
+|---|---|---|---|
+| **CitySignal** | City + signal; city awareness and useful local signals. | Active route-intelligence platform and iPhone app covering city conditions, saved places and routes. Directly adjacent to the product's city-information and discovery territory. Sources: https://citysignalai.com/about ; https://apps.apple.com/us/app/citysignal-route-intelligence/id6808350085 | **Reject — relevant active product overlap.** |
+| **CitySight** | City + sight; seeing and understanding a city. | A live/registered US CITYSIGHT mark owned by Conduent surfaced for computer/software products. Source: https://www.trademarkia.com/citysight-86218735 | **High risk — exact software mark; do not advance without formal clearance.** |
+| **CityWise** | City + wise; urban understanding and informed choices. | Multiple exact uses: a climate-data/analytics provider, a community-planning consultancy, a city-security software trademark held by Genetec, and a mapping/infographics company. Sources: https://www.getcitywise.com/ ; https://www.citywise.co/ ; https://www.citywisestrategy.com/ ; https://ised-isde.canada.ca/cipo/trademark-search/1788707?wbdisable=true ; https://www.city-wise.in | **Reject — crowded exact-name field with relevant data, planning, mapping and software uses.** |
+| **CityAware** | City + awareness; close to the “sense” idea. | Existing municipal issue-reporting software with map view, geolocation and citizen/city information. Sources: https://cityaware.com/ ; https://www.crunchbase.com/organization/cityaware | **Reject — direct civic/geospatial product overlap.** |
+| **CityMind** | City + mind; urban intelligence and understanding. | Active software/AI companies use CityMind, including a Czech company serving municipalities and public institutions. Sources: https://citymind.com/ ; https://www.citymind.tech/en/ | **Do not advance — exact technology brand and municipal overlap.** |
+| **PlaceWise** | Place + wise; place understanding and informed decisions. | Established global shopping-centre engagement/data platform with operations across multiple countries; also an Australian property decision-coaching business and a separate beta product for comparing places to live using commute, transport and property information. Sources: https://www.placewise.com/ ; https://www.placewiseproperty.com.au/ ; https://placewise.co/terms ; https://www.trademarkelite.com/wipo/trademark/trademark-detail/1554992/PLACEWISE | **Reject — exact-name brands, including relevant place/property intelligence and a broad software/trademark footprint.** |
+| **PlaceBound** | Place + bound; orientation, attachment or movement toward places. | Exact name used by a location-based personalised-art project built around places, streets and memories. Source: https://placebound.art/ | **Do not advance — exact location-based consumer use.** |
+| **PlacePath** | Place + path; orientation and navigation through places. | Exact domain/site exists, currently presenting a minimal “coming soon” page. Source: https://www.placepath.com/ | **Uncertain — exact domain/identity lead; activity and rights unresolved.** |
+| **PlaceCraft** | Place + craft; thoughtful understanding and shaping of places. | Multiple exact uses in healthcare location-data software, community planning/design, architecture and place-making. Sources: https://placecraft.io/ ; https://www.placecraftmi.com/ ; https://www.athenaadvisers.com/placecraft ; https://hta.co.uk/places/placecraft | **Reject — crowded exact-name use in highly relevant place/planning fields.** |
+
+### Outcome
+
+No alternative in this probe is being recommended. The exercise nevertheless establishes a stronger creative signal: the user likes the simplicity and semantic clarity of Citysense, and the directional character of Placeward. Future work should explore that territory with fresh, natural second concepts (e.g. perception, orientation, bearing, outlook, understanding, wayfinding, connection), rather than merely replacing “sense” with another common suffix. Any new candidate must still have a recognisable city/place anchor and be screened before recommendation.
+
+No direct Australian IP Australia, ASIC, registrar, app-store or social-handle clearance was completed for the new candidates in this probe. Web-search findings do not establish legal availability.
