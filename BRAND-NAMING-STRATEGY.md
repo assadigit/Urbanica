@@ -462,3 +462,29 @@ The search returned no comparably useful exact-brand evidence for Urbora, Urbiva
 
 Generate a small set of genuinely coined, brand-first names. Do not show raw brainstorming lists. First filter for sound, visual appeal, pronunciation and conceptual fit; then research the survivors. Present only names that pass both creative and preliminary collision screening. If none pass, say so and refine the phonetic direction rather than padding the batch.
 
+
+## 16. Naming-direction correction — meaningful spatial anchor + complementary experience (27 December 2026)
+
+The user clarified that recent sound-led suggestions became too generic. Future candidates must not be arbitrary invented words that could name any product category. At least one recognisable element of each name must connect to the product's subject matter: city, urban, civic, place, spatial, geographic, district, terrain, locality, neighbourhood, land, street, map or related concepts. The complementary element may express the experience or value: discover, find, search, browse, explore, navigate, connect, live/living, insight, perspective or understanding.
+
+### Naming construction
+
+- Use a meaningful spatial/city/place anchor plus a complementary experience or value, fused or coined into one coherent brand word where appropriate.
+- The spatial anchor may be explicit or a recognisable, meaningful root; do not make the user guess an arbitrary etymology.
+- The complementary element should add a real product idea, not merely a fashionable suffix.
+- Preserve the Urbanica benchmark for overall brand quality: polished, balanced, memorable, natural in Australian English and visually coherent.
+- Avoid generic names that could equally describe skincare, fintech, fashion or an AI tool with no spatial connection.
+- Avoid literal, clunky feature labels (e.g. generic equivalents of CityFinder / PlaceSearch) and avoid mechanical Urban/Terra + random suffix formulas. Seek a distinctive fusion with a clear conceptual rationale.
+- Do not overuse Urban or Terra; explore civic, place, spatial, district, locality, terrain, geographic and other relevant roots.
+
+### Complementary concept territory
+
+Discovery and exploration; finding and search; browsing and navigation; everyday city living; local knowledge and community; spatial insight, perspective and connection. The name should support a multi-city platform, not imply a Melbourne-only guide or a narrow tourist directory.
+
+### Exclusions confirmed
+
+The user explicitly rejected Urbalia, Locara, Terrali and Orvella because of existing brand/platform use. Urbora and Urbiva are also excluded due to close overlaps in land-use intelligence and municipal public-space mapping. Never reintroduce these names as candidates.
+
+### Screening and presentation
+
+Generate a broad internal pool, then show only a small number of names that pass both the creative filter and meaningful preliminary collision research. For each survivor, explain the spatial root, complementary concept and intended brand reading, then report exact/variant/phonetic collisions and unresolved Australian trademark, ASIC, domain, app-store and social checks. A low-result search is not proof of availability. If no candidates pass, say so rather than padding the list.
