@@ -330,3 +330,25 @@ This was a deliberately broad exploratory pass to test new directions. None of t
 2. A name can be outside the direct competitor category and still be too crowded or semantically distracting to make a strong brand.
 3. Future batches should explore less predictable but still recognisable spatial anchors and more distinctive human/experiential second elements. Avoid simply pairing Terra/Urban/Land with a fashionable noun.
 4. No Australian trade mark register, ASIC register, domain registrar, app-store or social-handle clearance was completed for these exploratory names. Their dispositions above are naming-screen decisions, not legal opinions.
+
+
+## 13. Follow-up screening — spatial compound variants (27 December 2026)
+
+A second exploratory pass tested variants intended to move away from the obvious Terra/Urban + fashionable noun formula.
+
+| Name tested | Findings | Preliminary disposition |
+|---|---|---|
+| TerraVerge / Terraverge | Exact-name TerraVerge Solutions is an active Kenyan climate, ocean and geospatial intelligence company offering GIS, Earth observation, spatial analytics and digital products. Additional exact-name uses surfaced in technology and consulting. | **Reject — material geospatial collision.** |
+| TerraField | Reconfirmed exact Australian commercial use: TerraField is a supplier of geotechnical and construction-material testing equipment at terrafield.com.au. | **Reject — exact Australian commercial use; previously eliminated.** |
+| FieldAtlas | Active industrial-intelligence/CRM product name surfaced. Not a mapping competitor, but the exact compound is in use in software. | **Do not advance.** |
+| AtlasField | Exact domain atlasfield.com appears in a domain inventory and the compound is also used as a technical term/project name in 3D asset research. No clear consumer platform brand was verified, but it is not clean enough to shortlist. | **Uncertain; not recommended.** |
+| TerrainStory, AtlasStory, HabitatWay, HabitatAtlas | Search pass did not establish a prominent exact-match operating brand from the results returned. This is not evidence of availability; the constructions also read less naturally or feel less distinctive than the target. | **Creative hold only; not shortlisted.** |
+
+### Sources checked
+- TerraVerge Solutions official site: https://terravergesolutions.com/
+- TerraField Australia: https://terrafield.com/
+- FieldAtlas product case: https://www.lemafrontier.com/work/forgeflow/
+- AtlasField technical paper surfaced in search: https://huggingface.co/papers?q=ATLAS
+
+### Outcome
+No candidate from this follow-up pass is being promoted as a recommendation. The research reinforces that the naming process should prioritise a more original conceptual pairing, not merely an uncommon compound spelling. Exact-match and domain checks, Australian trademark review, ASIC review, app-store checks and social-handle checks remain necessary before any candidate can be called promising.
