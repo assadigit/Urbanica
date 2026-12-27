@@ -51,7 +51,7 @@ Overview, photo, pronunciation (text and device-voice button), 3 landmarks, tran
 - Every field has a status: `placeholder`, `draft` or `verified`.
 - A placeholder shows "Coming later". **Never show an invented number, grade or label.**
 - `draft` and `verified` need a source and date; `draft` shows "Not yet checked". Tests enforce this.
-- MVP fills only what is already known from official data (names, boundaries). Research and real content come later.
+- MVP fills what official data gives (names, boundaries), **plus a real, sourced tour-guide line and six tiles for the CBD and Carlton**, as `draft`. Anything without a source stays a placeholder.
 
 ## 4. Map and interaction
 - Look: calm and Apple-like, as in concept 3 and the City of Melbourne screenshot: pale land, clean boundaries, blue water, green parks, quiet small labels.

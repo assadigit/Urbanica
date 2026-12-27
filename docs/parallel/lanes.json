@@ -1,0 +1,49 @@
+{
+  "branchPrefix": "lane/",
+  "lanes": {
+    "foundation": [
+      "package.json",
+      "package-lock.json",
+      "tsconfig*.json",
+      "biome.json",
+      "vite.config.ts",
+      "vitest.config.ts",
+      "playwright.config.ts",
+      "wrangler.jsonc",
+      "index.html",
+      "README.md",
+      ".gitignore",
+      ".github/",
+      "src/app/",
+      "src/core/",
+      "fixtures/",
+      "scripts/ci/",
+      "tests/",
+      "docs/"
+    ],
+    "data": [
+      "scripts/data/",
+      "config/melbourne/",
+      "public/data/",
+      "docs/progress/data.md"
+    ],
+    "design": [
+      "src/design/",
+      "docs/progress/design.md"
+    ],
+    "map": [
+      "src/map/",
+      "src/layers/",
+      "docs/progress/map.md"
+    ],
+    "interface": [
+      "src/features/",
+      "src/i18n/",
+      "docs/progress/interface.md"
+    ],
+    "content": [
+      "content/",
+      "docs/progress/content.md"
+    ]
+  }
+}

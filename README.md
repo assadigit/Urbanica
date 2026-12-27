@@ -27,6 +27,7 @@ A calm, Apple-like map that answers: where is this suburb, what is it like, and 
 | [docs/13-data-sources.md](docs/13-data-sources.md) | Data sources for current and later layers |
 | [docs/14-ideas-and-naming.md](docs/14-ideas-and-naming.md) | Parked ideas and name suggestions |
 | [docs/LATER-TRAVEL.md](docs/LATER-TRAVEL.md) | Travel phase, not for the MVP |
+| [docs/parallel/](docs/parallel/README.md) | Building with several sessions at once |
 | [docs/PROGRESS.md](docs/PROGRESS.md) | Build progress |
 | [BRAND-NAMING-STRATEGY.md](BRAND-NAMING-STRATEGY.md) | Naming record |
 

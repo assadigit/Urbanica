@@ -17,6 +17,8 @@
 
 11. Scope set to all metropolitan Melbourne as faint outlines, opening on the inner area; street detail only for the CBD and Southbank; test pages CBD and Carlton.
 
+12. Real sourced content approved for the CBD and Carlton. Parallel build plan added (docs/parallel).
+
 ## Technology
 1. Alpine.js considered, then React for AI-friendliness.
 2. Astro considered for SEO, then dropped with that priority.
