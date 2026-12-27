@@ -6,7 +6,7 @@ A calm, Apple-like map that answers: where is this suburb, what is it like, and 
 
 ## Latest product handoff
 
-The current Inner Melbourne product, UI/UX, visual direction, roadmap, and implementation guidance are documented in [docs/inner-melbourne-handoff/README.md](docs/inner-melbourne-handoff/README.md). This handoff reflects the latest accepted design direction for the Inner Melbourne experience.
+The extracted handoff is organized under [docs/inner-melbourne-handoff/](docs/inner-melbourne-handoff/README.md), including the full product specification, roadmap, implementation instructions, context history, and visual-reference index. The original ZIP and PNG binaries are not yet committed; the connected GitHub integration currently exposes text-file writes only.
 
 ## Read in this order
 | File | What it holds |
