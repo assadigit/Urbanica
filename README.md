@@ -4,6 +4,10 @@
 
 A calm, Apple-like map that answers: where is this suburb, what is it like, and how does it relate to home or work?
 
+## Latest product handoff
+
+The current Inner Melbourne product, UI/UX, visual direction, roadmap, and implementation guidance are documented in [docs/inner-melbourne-handoff/README.md](docs/inner-melbourne-handoff/README.md). This handoff reflects the latest accepted design direction for the Inner Melbourne experience.
+
 ## Read in this order
 | File | What it holds |
 |---|---|
