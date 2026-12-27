@@ -11,6 +11,8 @@
 
 8. Final answers: all of metropolitan Melbourne, one home and two workplaces, phone first. Driving between suburb centres accepted.
 
+9. Competitor and data source research recorded (docs/12, docs/13). No change to the MVP.
+
 ## Technology
 1. Alpine.js considered, then React for AI-friendliness.
 2. Astro considered for SEO, then dropped with that priority.

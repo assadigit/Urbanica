@@ -117,7 +117,7 @@ Verify each source, licence and format at build time. If one has changed, stop a
 | Photos | Wikimedia Commons | free licences only |
 | Address search (live, optional) | photon.komoot.io | no availability guarantee |
 
-No third-party map tiles.
+No third-party map tiles. Data for later layers: see docs/13-data-sources.md (not part of the MVP).
 
 **Scope: everything called Melbourne**, meaning metropolitan Melbourne (the 31 metropolitan councils, plus the part of Mitchell Shire inside the urban growth boundary, as Plan Melbourne does). Not only the City of Melbourne council. Separate cities such as Geelong are excluded. Coverage is every locality in these councils:
 - **Inner:** Melbourne, Port Phillip, Yarra

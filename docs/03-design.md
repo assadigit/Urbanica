@@ -12,6 +12,10 @@ Desktop and phone screens (private link): https://claude.ai/artifact/QJaxodjNMbq
 
 It predates the heatmap and does not show water colour, train lines, anchors or the phone comparison. Brackets are placeholders and suburb text is unverified. Where it differs from SPEC.md, SPEC.md wins.
 
+![Desktop mockup](assets/mockup-desktop.png)
+
+![Phone mockup](assets/mockup-phone.png)
+
 ## Visual style
 Apple-like: generous space, soft rounded panels, slight translucency, one blue accent. System font (San Francisco on Apple devices) with Inter elsewhere. Do not serve SF Pro files.
 

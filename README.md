@@ -21,6 +21,9 @@ A calm, Apple-like map that answers: where is this suburb, what is it like, and 
 | [docs/08-questions-and-answers.md](docs/08-questions-and-answers.md) | Owner's answers before build |
 | [docs/10-roadmap.md](docs/10-roadmap.md) | Milestones and later layers |
 | [docs/11-open-questions.md](docs/11-open-questions.md) | Still undecided |
+| [docs/12-competitors.md](docs/12-competitors.md) | Competitors and reusable code |
+| [docs/13-data-sources.md](docs/13-data-sources.md) | Data sources for current and later layers |
+| [docs/14-ideas-and-naming.md](docs/14-ideas-and-naming.md) | Parked ideas and name suggestions |
 | [docs/PROGRESS.md](docs/PROGRESS.md) | Build progress |
 | [BRAND-NAMING-STRATEGY.md](BRAND-NAMING-STRATEGY.md) | Naming record |
 
