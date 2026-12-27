@@ -1,0 +1,22 @@
+# Decision log
+
+## Product
+1. Started as a Melbourne map with layers: boundaries, essential places, affordable shopping.
+2. Owner wanted neighbourhood identity: streets, landmarks and density. Density moved to later.
+3. Version 1 audience: newcomers who need to place home and work.
+4. Added: public transport, driving, descriptions, landmarks, photos, pronunciation, station and tram information, share link.
+5. Priorities clarified: personal use and portfolio first; search engines not a priority. This replaced an earlier SEO requirement.
+6. MVP scope held; planning layers later.
+7. Added the travel-time heatmap and name switches, inspired by melbtransit.
+
+## Technology
+1. Alpine.js considered, then React for AI-friendliness.
+2. Astro considered for SEO, then dropped with that priority.
+3. Own routing engine, server and third-party tiles replaced after the audit (see STACK-AUDIT.md).
+4. Free Cloudflare plan: no R2, no database.
+
+## Not adopted
+"Report a mistake" button, safety ratings, a "How I built it" page in the MVP.
+
+## Naming
+Melbourne-based suggestions were set aside; the repository uses Urbanica as a working name.

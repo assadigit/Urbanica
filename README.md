@@ -1,0 +1,26 @@
+# Urbanica
+
+> Working name. First city: Melbourne. Status: **planning complete, build not started**.
+
+A calm, Apple-like map that answers: where is this suburb, what is it like, and how does it relate to home or work?
+
+## Read in this order
+| File | What it holds |
+|---|---|
+| [docs/01-project-vision.md](docs/01-project-vision.md) | Why the project exists |
+| [docs/02-mvp-vision.md](docs/02-mvp-vision.md) | What version 1 is and is not |
+| [docs/03-design.md](docs/03-design.md) | Sketch, screens, visual style |
+| [docs/04-tech-stack.md](docs/04-tech-stack.md) | Stack at a glance |
+| [docs/SPEC.md](docs/SPEC.md) | **Full specification, the source of truth** |
+| [docs/STACK-AUDIT.md](docs/STACK-AUDIT.md) | Why each technical choice was made |
+| [docs/05-research.md](docs/05-research.md) | Existing tools and reusable projects |
+| [docs/06-dos-and-donts.md](docs/06-dos-and-donts.md) | Rules |
+| [docs/07-instructions.md](docs/07-instructions.md) | How to start the build |
+| [docs/START-PROMPT.md](docs/START-PROMPT.md) | Prompt for the coding agent |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Decision history |
+| [docs/10-roadmap.md](docs/10-roadmap.md) | Milestones and later layers |
+| [docs/11-open-questions.md](docs/11-open-questions.md) | Still undecided |
+| [docs/PROGRESS.md](docs/PROGRESS.md) | Build progress |
+| [BRAND-NAMING-STRATEGY.md](BRAND-NAMING-STRATEGY.md) | Naming record |
+
+If two files disagree, `docs/SPEC.md` wins.
