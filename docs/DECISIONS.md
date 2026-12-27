@@ -9,6 +9,8 @@
 6. MVP scope held; planning layers later.
 7. Added the travel-time heatmap and name switches, inspired by melbtransit.
 
+8. Final answers: all of metropolitan Melbourne, one home and two workplaces, phone first. Driving between suburb centres accepted.
+
 ## Technology
 1. Alpine.js considered, then React for AI-friendliness.
 2. Astro considered for SEO, then dropped with that priority.

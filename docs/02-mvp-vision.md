@@ -2,12 +2,14 @@
 
 **Job:** a person unfamiliar with Melbourne can place a suburb, understand it, and relate it to home or work.
 
+**Scope:** all of metropolitan Melbourne.
+
 **Success test:** enter a job location and a possible home suburb; within 30 seconds say where each is, how far apart, and how to travel between them.
 
 ## In
 - Suburb boundaries and names, water, train lines, region and council names, city centre, airport, with switches
 - Instant search
-- Home and work pins, straight-line distance, rings, scale, shareable link
+- One home, two workplaces, straight-line distance, rings, scale, shareable link
 - Suburb card: photo, pronunciation, description, up to 3 landmarks, station, trams, best public transport to the city
 - Driving distance and time; public transport options; travel-time heatmap
 

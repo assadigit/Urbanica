@@ -1,6 +1,6 @@
 # Urbanica (working name): MVP Specification (v2)
 
-First city: Melbourne.
+First city: Melbourne. **Status: final for build** (owner answers in docs/08-questions-and-answers.md).
 
 Date: 27 December 2026. Replaces the earlier version. Reasons for each technical choice: STACK-AUDIT.md.
 
@@ -22,14 +22,14 @@ One map of metropolitan Melbourne built on its **official suburb boundaries**. E
 - Map: suburb boundaries and names, water, faint train lines, region names, council names, city centre, airport.
 - On/off switches: suburb names, council names, train lines, distance rings.
 - Instant search for suburbs and train stations; addresses and places when the address service is available.
-- Home and work pins: set, swap, clear. Straight-line distance and direction.
+- One home and two workplaces (Work 1, Work 2): set, change, clear. Straight-line distance and direction to each.
 - Distance rings (5, 10, 20, 30 km), scale bar, shareable link.
 - Suburb card: photo, name, pronunciation, region, short description, up to 3 landmarks, nearest train station, tram routes, best public transport to the city.
 - Home to work: driving distance and time; up to 3 public transport options with the best highlighted.
 - Public transport travel-time heatmap from any point (0 to 60+ minutes).
 
 ### Not in the MVP (do not build)
-Accounts, database, server code, comments, "report a mistake", safety ratings, rent, density maps, shops or cafés, 3D, map warping, live vehicle positions, search engine pages per suburb, dark mode, other languages.
+Cycling times, saved favourites with notes, accounts, database, server code, comments, "report a mistake", safety ratings, rent, density maps, shops or cafés, 3D, map warping, live vehicle positions, search engine pages per suburb, dark mode, other languages.
 
 ### Later, as new layers
 Access compared with distance from the centre; 20-minute neighbourhoods; official activity centres compared with real street life; growth and housing; café density; shops; rent.
@@ -119,7 +119,7 @@ Verify each source, licence and format at build time. If one has changed, stop a
 
 No third-party map tiles.
 
-Coverage is every locality in these councils:
+**Scope: everything called Melbourne**, meaning metropolitan Melbourne (the 31 metropolitan councils, plus the part of Mitchell Shire inside the urban growth boundary, as Plan Melbourne does). Not only the City of Melbourne council. Separate cities such as Geelong are excluded. Coverage is every locality in these councils:
 - **Inner:** Melbourne, Port Phillip, Yarra
 - **Inner South East:** Bayside, Boroondara, Glen Eira, Stonnington
 - **Eastern:** Knox, Manningham, Maroondah, Monash, Whitehorse, Yarra Ranges
@@ -137,34 +137,38 @@ Coverage is every locality in these councils:
 Compute a suburb-centre to suburb-centre matrix (distance and time) with OSRM inside GitHub Actions. Show it as "typical drive between suburb centres, without traffic", with an "Open in Google Maps" link for the exact addresses. Publish data derived from OpenStreetMap under ODbL.
 
 ### Content rules
+- All suburbs get a card. Write in batches by region; unreviewed ones are labelled.
 - The coding agent writes descriptions during the build session. **No paid or live AI service.**
-- Description: 50 to 80 words, plain English, only from collected facts, no judgements about residents, safety or wealth, source linked. Text based on Wikipedia is CC BY-SA.
-- Landmarks: places inside the boundary with a Wikipedia article, ranked by 12 months of page views; no schools, stations or post offices; fewer than 3 when there are fewer; never invent one.
-- Pronunciation: only from a reliable source, as a simple respelling; otherwise hide.
-- Photo: credit and licence shown, resized, self-hosted. No AI images or Street View. None available: show the suburb outline.
+- Description: 50 to 80 words about the suburb's character, main street and main role in the city (for example shopping and cafés), plain English, only from collected facts, no judgements about residents, safety or wealth, source linked. Text based on Wikipedia is CC BY-SA.
+- Landmarks: places inside the boundary with a Wikipedia article, ranked by 12 months of page views; no schools, stations or post offices; fewer than 3 when there are fewer; never invent one. The review tool lets the owner pin or remove landmarks (popularity plus manual choice).
+- Pronunciation: written respelling from a reliable source, plus a play button using the device's voice. Hide the text if unsourced; hide the button if no suitable voice exists or it says the name badly.
+- Photo: Wikimedia now; the owner's photos in `content/photos/` override later. Credit and licence shown, resized, self-hosted. No AI images or Street View. None available: show the suburb outline.
 - `npm run review` opens a local page to Approve, Edit or Reject text and photos. Unreviewed text shows "Not yet checked"; unapproved photos are hidden.
 
 ## 6. Features and checks
 
 ### Map and search
-- Opens on inner Melbourne with the prompt "Search where you work".
+- Always opens on the whole of metropolitan Melbourne with a title, legend and the prompt "Search where you work". The title changes to the region or suburb under the mouse (on a phone, the tapped one).
 - Names appear by importance without overlapping. Tapping a suburb highlights it and opens its card; Esc closes it.
 - Suburb and station search is local and instant. Address search starts at 3 characters after 300 ms, limited to Melbourne, cancels stale requests, and fails quietly. Everything is usable by keyboard.
 
 ### Home, work, distance, link
-- Set, swap and clear. Straight-line km and compass direction, labelled "not travel distance".
-- Rings centre on the city, and on Work once set.
+- Set, change and clear home, Work 1 and Work 2. The comparison card shows home to each workplace. Straight-line km and compass direction, labelled "not travel distance".
+- Rings centre on the city, and on Work 1 once set; the user can switch them to Work 2.
 - The link holds suburb ids only, never an exact address. Opening it restores the view.
 
 ### Public transport and heatmap
 - Runs in a Web Worker with timetables loaded on first use.
-- Any map point is an origin: query from nearby stops (up to 8 within 1.2 km), add walking time (4.8 km/h, straight line x 1.3), keep the best. Values are configurable.
-- Periods: weekday morning (default), weekday midday, weekday evening, Saturday, Sunday. For each, sample several departures in the hour and use the median.
+- Any map point is an origin: query from nearby stops (up to 8 within the walking limit: 15 minutes by default, adjustable to 20), add walking time (4.8 km/h, straight line x 1.3), keep the best. Values are configurable.
+- Periods: weekday morning, departing 8:00 (default), weekday midday, weekday evening, Saturday, Sunday. For each, sample several departures in the hour and use the median.
+- Heatmap direction is "where can I go from here". Reverse (arrive by a time) is later.
 - Heatmap: H3 hexagons, colour-blind-safe scale, legend, tap a second point for time and legs. No stop dots at city zoom.
 - Home to work: up to 3 distinct options (fastest, fewest changes, train and tram only) with total time, changes, walking time and line names.
 - Label "estimated from the timetable, not live". Show "no reasonable route" rather than a guess.
 
 ## 7. Design
+- Phone first; desktop second. The app is named Urbanica.
+- English only now, prepared for Persian later: all interface text in one file, and CSS logical properties so right-to-left works.
 - Apple-like: calm, generous space, 14 px rounded panels, soft shadow, slight translucency, short transitions, reduced motion respected.
 - Font: `-apple-system, BlinkMacSystemFont, "Inter", sans-serif`, Inter self-hosted. **Never bundle SF Pro.**
 - Text `#1d1d1f`, secondary `#636366`, one accent `#0a66d8`.
@@ -186,9 +190,11 @@ Deploy only when all pass in GitHub Actions:
 Every bug fix adds a test.
 
 ## 9. Publishing
-No accounts, no tracking. "About and credits" lists data sources, licences, dates and says that typed addresses go to Photon. One title, description and link preview image. Code licence MIT. The repository is private while the project is planned; see docs/11-open-questions.md before making anything public.
+Open to anyone with the link, on the free Cloudflare address. No accounts. Statistics only through Cloudflare Web Analytics (free, cookie-free). "About and credits" lists data sources, licences, dates and says that typed addresses go to Photon. One title, description and link preview image. Code licence MIT. The repository is private while the project is planned; see docs/11-open-questions.md before making anything public.
 
 ## 10. Milestones
+
+Priority: the owner's daily use first, portfolio polish second. Target: ready to show employers within 2027.
 
 **M0. Prove the risks before building the interface.**
 a. Parse the real Victorian feed with minotor and find known trips.
@@ -210,4 +216,4 @@ Each milestone: all gates pass on the deployed site, then record progress.
 - Recheck licences before reusing anything.
 
 ## 12. What the owner provides, once
-A Cloudflare API token and account id, saved as GitHub secrets. The agent gives click-by-click instructions. Reviewing photos and text is optional and does not block release.
+A Cloudflare API token and account id, saved as GitHub secrets, and Web Analytics switched on. The agent gives click-by-click instructions. Reviewing photos and text is optional and does not block release.

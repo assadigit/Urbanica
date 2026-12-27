@@ -1,6 +1,8 @@
 Read AGENTS.md (if present), then README.md, docs/SPEC.md, docs/STACK-AUDIT.md and docs/06-dos-and-donts.md completely. SPEC.md is the source of truth.
 
-Start with milestone M0 only. It tests the risky parts before any interface is built. Report the measured numbers, say pass or fail for each, and wait for my answer.
+Before anything else, check and tell me plainly: can you clone this repository, run commands, install packages, commit, push and read GitHub Actions results? If any answer is no, stop and tell me what I need instead. Never pretend to have run something.
+
+Then start with milestone M0 only. It tests the risky parts before any interface is built. Report the measured numbers, say pass or fail for each, and wait for my answer.
 
 After I approve, build M1, M2 and M3 in order.
 

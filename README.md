@@ -1,6 +1,6 @@
 # Urbanica
 
-> Working name. First city: Melbourne. Status: **planning complete, build not started**.
+> Working name. First city: Melbourne. Status: **specification final, build not started**.
 
 A calm, Apple-like map that answers: where is this suburb, what is it like, and how does it relate to home or work?
 
@@ -18,6 +18,7 @@ A calm, Apple-like map that answers: where is this suburb, what is it like, and 
 | [docs/07-instructions.md](docs/07-instructions.md) | How to start the build |
 | [docs/START-PROMPT.md](docs/START-PROMPT.md) | Prompt for the coding agent |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Decision history |
+| [docs/08-questions-and-answers.md](docs/08-questions-and-answers.md) | Owner's answers before build |
 | [docs/10-roadmap.md](docs/10-roadmap.md) | Milestones and later layers |
 | [docs/11-open-questions.md](docs/11-open-questions.md) | Still undecided |
 | [docs/PROGRESS.md](docs/PROGRESS.md) | Build progress |
