@@ -10,17 +10,26 @@ Someone who has never been to Melbourne walks through its streets for the first 
 **Constraints:** free (no paid plan or API). All code written by AI agents.
 
 ## 2. MVP scope
-**Area:** the City of Melbourne council area only, clipped at its boundary: Melbourne (city centre), Carlton, Carlton North, Docklands, East Melbourne, Flemington, Kensington, North Melbourne, Parkville, Port Melbourne, South Wharf, Southbank, South Yarra, West Melbourne. Verify against official data. Neighbouring councils appear faintly, without cards. Wider Melbourne comes later.
+**Area:** all of metropolitan Melbourne (the 31 metropolitan councils, plus the part of Mitchell Shire inside the urban growth boundary). Separate cities such as Geelong are excluded. The map **opens on inner Melbourne**.
+
+| Tier | Where | What |
+|---|---|---|
+| Street detail | CBD (suburb "Melbourne", including Flinders Street) and Southbank | streets, major places, stations on zoom |
+| Outlines | everywhere else | faint suburb boundaries, names, water, main parks |
+
+Every suburb is clickable with a preview panel or placeholders.
+
+**Content filled first (later):** the Melbourne, Port Phillip and Yarra councils, plus South Yarra, Prahran, Windsor and Toorak.
 
 **Build:**
 - The homepage map: the most important deliverable.
 - Suburb search.
-- Preview panel for every area: tour-guide line, six tiles, placeholders where data is missing.
-- A full-page template, demonstrated on **Carlton and Docklands** only.
-- Street detail on zoom.
+- Preview panel: tour-guide line, six tiles, placeholders where data is missing.
+- A full-page template, demonstrated on **the CBD and Carlton** only.
+- Street detail for the CBD and Southbank.
 - Phone and desktop.
 
-**Do not build:** home and work, distances, rings, travel times, routing, driving, heatmap, address search, sub-areas, dark mode, favourites, map mode buttons, comparison, accounts, database, server code.
+**Do not build:** home and work, distances, rings, travel times, routing, driving, heatmap, address search, street detail elsewhere, sub-areas, dark mode, favourites, map mode buttons, comparison, accounts, database, server code.
 
 Prepare only: the layer contract, the city configuration folder and an empty `TravelTimeProvider` interface. See LATER-TRAVEL.md.
 
@@ -46,7 +55,7 @@ Overview, photo, pronunciation (text and device-voice button), 3 landmarks, tran
 
 ## 4. Map and interaction
 - Look: calm and Apple-like, as in concept 3 and the City of Melbourne screenshot: pale land, clean boundaries, blue water, green parks, quiet small labels.
-- Overview: boundaries and names. On close zoom: a free street layer with streets and places.
+- Overview: faint boundaries, names, water and main parks. Street detail appears on close zoom inside the detail area only; its edge must look intentional, not broken.
 - Desktop hover previews, click locks, double-click zooms. Phone tap opens a bottom sheet. Always show zoom buttons. Escape clears. Fully usable by keyboard, with a list alternative.
 - The boundary layer supports nested sub-areas. Draw none in the MVP.
 
@@ -75,8 +84,9 @@ Static site on Cloudflare Workers static assets, free plan, no R2, no database.
 
 Read the installed version's documentation before using it; these may be newer than your training.
 
-- Boundaries: Vicmap Admin localities (CC BY 4.0) clipped to the City of Melbourne boundary.
-- Streets: self-hosted vector tiles for this small area, built from OpenStreetMap (ODbL), styled by us. Choose a single PMTiles file or a tile folder by testing what the host serves correctly. No third-party tile service.
+- Boundaries: Vicmap Admin localities (CC BY 4.0) for the whole coverage area, simplified while keeping shared borders.
+- Water and main parks: simplified static layers (parks from the VEAC open space inventory, CC BY 4.0; keep only larger parks).
+- Streets: self-hosted vector tiles for the CBD and Southbank only, built from OpenStreetMap (ODbL). The detail area is a polygon in `config/melbourne/`, so widening it is a data change and a rebuild. No third-party tile service.
 - Files under 25 MiB, fewer than 20,000.
 - Each layer lives in `src/layers/<id>/` with title, data, source, licence, date and map components; adding one never edits `src/core/`. All data joins on a stable `suburbId`.
 - City-specific values live in `config/melbourne/`.
@@ -87,9 +97,9 @@ Read the installed version's documentation before using it; these may be newer t
 Type check, Biome, unit tests; data-status tests; Playwright on Chromium, WebKit and Firefox at phone and desktop sizes with screenshots; main content within 2.5 s on a mid-range phone.
 
 ## 8. Milestones
-- **M0:** prove official boundaries, clipping, self-hosted street tiles and MapLibre in all three browsers. Report and wait.
+- **M0:** prove metropolitan boundaries (file size and phone speed), water and parks, CBD street tiles and MapLibre in all three browsers. Report and wait.
 - **M1:** homepage map, search, interactions, preview panel with placeholders, phone layout, deploy.
-- **M2:** full-page template for Carlton and Docklands, data schema and status rules, layer proof test, credits page.
+- **M2:** full-page template for the CBD and Carlton, data schema and status rules, layer proof test, credits page.
 
 **Done when:** a newcomer can open the homepage on a phone, find any of the areas and understand where it sits; and filling real data later needs no code change.
 

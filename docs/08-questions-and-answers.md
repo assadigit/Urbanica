@@ -45,3 +45,9 @@
 | Font | System font, San Francisco on Apple devices |
 | Layout | Left panel and map |
 | Guiding rule | A tour guide for a first-time walker: essentials in the fewest words |
+
+## Third round (replaces the area answer above)
+| Topic | Answer |
+|---|---|
+| Coverage | What people generally call Melbourne: all of metropolitan Melbourne as outlines |
+| Street detail | CBD and Southbank only |

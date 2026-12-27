@@ -15,6 +15,8 @@
 
 10. Handoff reconciled into SPEC v3: City of Melbourne only; travel postponed; placeholders first; two test pages.
 
+11. Scope set to all metropolitan Melbourne as faint outlines, opening on the inner area; street detail only for the CBD and Southbank; test pages CBD and Carlton.
+
 ## Technology
 1. Alpine.js considered, then React for AI-friendliness.
 2. Astro considered for SEO, then dropped with that priority.
