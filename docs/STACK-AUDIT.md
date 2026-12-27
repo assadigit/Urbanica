@@ -1,5 +1,7 @@
 # Stack audit, 27 December 2026
 
+> Note: SPEC v3 postpones routing and adds self-hosted street tiles. Routing findings apply to the later travel phase.
+
 ## Verdict
 TypeScript, React, Vite, MapLibre and static hosting on Cloudflare stand. The routing, server, map tile, version and maintenance decisions in v1 did not.
 

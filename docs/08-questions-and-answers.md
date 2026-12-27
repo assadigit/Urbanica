@@ -27,3 +27,21 @@
 | 23 | Web address | Free Cloudflare address |
 | 24 | Statistics | Cloudflare cookie-free analytics |
 | 25 | Coding agent | Z.ai, GLM 5.3 Max |
+
+## Second round: reconciling the handoff (replaces earlier answers where they differ)
+| Topic | Answer |
+|---|---|
+| Area | City of Melbourne and its suburbs; others later |
+| Home, work, travel | Later; prepare the platform |
+| Purpose | Personal tool first, showcase second |
+| Lifestyle, rent | Placeholders now, research later |
+| Area type | Residential, mixed-use and similar; no class labels |
+| Transport, essentials, grades | Facts and counts; placeholders until real data |
+| Streets and sub-areas | Free street layer on zoom; boundaries able to show sub-areas |
+| Sub-areas inside suburbs | Later |
+| Full pages | Template with 1 or 2 test suburbs |
+| Hover, click, double-click | Keep, with tap and zoom buttons |
+| Dark mode | Later |
+| Font | System font, San Francisco on Apple devices |
+| Layout | Left panel and map |
+| Guiding rule | A tour guide for a first-time walker: essentials in the fewest words |

@@ -1,3 +1,5 @@
+> **Background only.** Merged into [../SPEC.md](../SPEC.md), which wins wherever they differ.
+
 # Urbanica — Product Design Handoff
 
 This package consolidates the product vision, UI/UX specification, visual direction, delivery roadmap, implementation instructions, and decision history.

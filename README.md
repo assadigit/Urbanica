@@ -4,9 +4,7 @@
 
 A calm, Apple-like map that answers: where is this suburb, what is it like, and how does it relate to home or work?
 
-## Latest product handoff
-
-The extracted handoff is organized under [docs/inner-melbourne-handoff/](docs/inner-melbourne-handoff/README.md), including the full product specification, roadmap, implementation instructions, context history, and visual-reference index. The original ZIP and PNG binaries are not yet committed; the connected GitHub integration currently exposes text-file writes only.
+**Current specification: [docs/SPEC.md](docs/SPEC.md) (v3).** The [handoff folder](docs/inner-melbourne-handoff/README.md) holds background and visual concepts.
 
 ## Read in this order
 | File | What it holds |
@@ -28,6 +26,7 @@ The extracted handoff is organized under [docs/inner-melbourne-handoff/](docs/in
 | [docs/12-competitors.md](docs/12-competitors.md) | Competitors and reusable code |
 | [docs/13-data-sources.md](docs/13-data-sources.md) | Data sources for current and later layers |
 | [docs/14-ideas-and-naming.md](docs/14-ideas-and-naming.md) | Parked ideas and name suggestions |
+| [docs/LATER-TRAVEL.md](docs/LATER-TRAVEL.md) | Travel phase, not for the MVP |
 | [docs/PROGRESS.md](docs/PROGRESS.md) | Build progress |
 | [BRAND-NAMING-STRATEGY.md](BRAND-NAMING-STRATEGY.md) | Naming record |
 

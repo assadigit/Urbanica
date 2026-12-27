@@ -13,6 +13,8 @@
 
 9. Competitor and data source research recorded (docs/12, docs/13). No change to the MVP.
 
+10. Handoff reconciled into SPEC v3: City of Melbourne only; travel postponed; placeholders first; two test pages.
+
 ## Technology
 1. Alpine.js considered, then React for AI-friendliness.
 2. Astro considered for SEO, then dropped with that priority.
