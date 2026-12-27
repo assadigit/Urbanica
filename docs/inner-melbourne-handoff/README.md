@@ -1,14 +1,18 @@
-# Urbanica — Inner Melbourne Design Handoff
+# Urbanica — Product Design Handoff
 
-This folder records the latest user-approved product direction for Urbanica. It is the current design handoff for the Inner Melbourne discovery experience and supersedes earlier exploratory concepts where they conflict.
+This package consolidates the product vision, UI/UX specification, visual direction, delivery roadmap, implementation instructions, and decision history.
 
-- [Product and UI/UX specification](product-spec.md)
-- [Phased delivery roadmap](roadmap.md)
-- [Design and implementation instructions](instructions.md)
-- [Compact decision history](context-history.md)
+## Documents
+- `docs/product-design-spec.md` — detailed product, UI/UX, visual, geographic, interaction, accessibility, and data-trust specification.
+- `docs/roadmap.md` — phased delivery program and exit criteria.
+- `docs/instructions.md` — practical design/implementation rules and QA checklists.
+- `docs/context-history.md` — compact record of decisions from the design discussion.
+- `assets/design-references/` — previously generated mockup images for visual reference only.
 
-## Visual concepts
-Previously generated mockups are visual references from the design discussion. They should be retained as inspiration for composition, hierarchy, boundary treatment, and preview behavior—not treated as production UI, accurate cartography, or a source of verified statistics. The mockup files were not included in this documentation-only repository commit; see the conversation handoff ZIP for the image assets.
+## Start here
+Read `docs/context-history.md` for a quick orientation, then `docs/product-design-spec.md` for the full product specification.
 
 ## Important
-The product scope is Inner Melbourne and surrounding inner suburbs, not Greater Melbourne. Verify geographic boundaries, precinct provenance, rents, transport, and neighborhood claims before production use.
+The images are inspiration, not production-ready UI or geographic data. Verify all boundaries, precincts, rent figures, transit information, and neighborhood claims before production use.
+
+**Archive note:** the extracted Markdown structure is committed here. The original ZIP and PNG binaries still need a binary upload route; the current GitHub connector can write text files but does not expose a local-file/binary upload operation.
