@@ -1,0 +1,16 @@
+Urbanica Multi-Agent Pack
+
+README.md
+spec.md
+visual/urbanica-visual-concept.png
+docs/UI-UX-LAWS.md
+docs/GEOGRAPHIC-BOUNDARIES.md
+docs/PHASING-AND-SESSIONS.md
+agents/AGENT-A-GEOGRAPHY.md
+agents/AGENT-B-MAP-LAYERS.md
+agents/AGENT-C-UI-SHELL.md
+agents/AGENT-D-CONTEXT-DATA.md
+agents/AGENT-E-QA.md
+orchestrator/ORCHESTRATION.md
+orchestrator/OWNERSHIP-MANIFEST-TEMPLATE.md
+PACK-MANIFEST.txt

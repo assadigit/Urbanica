@@ -10,15 +10,17 @@
  * (a deep link, a return from a full page).
  */
 import type { FeatureCollection } from "geojson";
-import { boundsOf, mercatorY, unmercatorY, type Corners } from "./bounds";
+import {
+	boundsOf,
+	fitBoundsCamera,
+	mercatorY,
+	type Camera as BoundsCamera,
+	type Corners,
+	type Padding,
+} from "./bounds";
+import { ZOOM_BANDS } from "./zoomBands";
 
-/** How much of each canvas edge the interface keeps to itself. */
-export type Padding = {
-	top: number;
-	right: number;
-	bottom: number;
-	left: number;
-};
+export type { Padding };
 
 /** A camera plus the canvas it renders into, in CSS pixels. */
 export type CameraView = {
@@ -29,7 +31,7 @@ export type CameraView = {
 };
 
 /** A camera to move to. */
-export type Camera = { center: [number, number]; zoom: number };
+export type Camera = BoundsCamera;
 
 /** Small suburbs are not magnified to street level (PLAN 4.2). */
 export const SELECTION_MAX_ZOOM = 15;
@@ -112,32 +114,18 @@ export function selectionCamera(
 	padding: Padding,
 	maxZoom = SELECTION_MAX_ZOOM,
 ): Camera | null {
-	if (selectionInView(corners, view, padding)) return null;
-	const [[west, south], [east, north]] = corners;
-	const lngSpan = Math.max(east - west, 1e-12);
-	const latSpan = Math.max(
-		Math.abs(mercatorY(north) - mercatorY(south)),
-		1e-12,
-	);
-	const freeWidth = Math.max(view.width - padding.left - padding.right, 1);
-	const freeHeight = Math.max(view.height - padding.top - padding.bottom, 1);
-	// fit both dimensions of the outline into the free area
-	const zoomForWidth = Math.log2((freeWidth * 360) / (512 * lngSpan));
-	const zoomForHeight = Math.log2(freeHeight / (512 * latSpan));
-	const zoom = Math.min(zoomForWidth, zoomForHeight, maxZoom);
-	// centre the outline in the free area; the zoom may be clamped, so the
-	// fit is tight in one dimension and slack in the other
-	const size = worldSize(zoom);
-	const mercCentreY = (mercatorY(north) + mercatorY(south)) / 2;
-	const freeCentreX = (padding.left + view.width - padding.right) / 2;
-	const freeCentreY = (padding.top + view.height - padding.bottom) / 2;
-	return {
-		center: [
-			(west + east) / 2 - ((freeCentreX - view.width / 2) * 360) / size,
-			unmercatorY(mercCentreY - (freeCentreY - view.height / 2) / size),
-		],
-		zoom,
-	};
+	// below the locality band no suburb is legibly "in view" (the overview
+	// shows the whole metropolis in a few hundred pixels), so a selection
+	// always frames it — a search or deep link from the overview flies (CONTRACTS
+	// §6, §5.4); from the locality band up the never-nudge rule applies
+	if (
+		view.zoom >= ZOOM_BANDS.locality &&
+		selectionInView(corners, view, padding)
+	)
+		return null;
+	// the same padded fit the opening camera uses, free to zoom out for a
+	// large suburb (the map's own minZoom applies at runtime)
+	return fitBoundsCamera(corners, view, padding, maxZoom, 0);
 }
 
 /** Corners of one suburb by id, or null when it is not in the collection. */

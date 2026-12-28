@@ -3,7 +3,7 @@
  * Coordinates are [lng, lat] pairs throughout.
  */
 
-type Ring = number[][];
+export type Ring = number[][];
 export type LngLat = [number, number];
 
 const ringArea = (ring: Ring): number => {

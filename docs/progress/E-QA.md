@@ -1,0 +1,124 @@
+# Agent E — QA, accessibility & visual regression
+
+Branch `agent/e-qa` · worktree `worktrees/e-qa` · base: contract commit `geo-map/1.0` on `integration/geographic-integrity`.
+
+Report format: `orchestrator/AGENT-RULES.md` §6. This file belongs to this agent only.
+
+## Session 2 (2026-12-29) — integrated pass
+
+### 1. Status
+
+**AGENT E — DONE** (integrated pass). Every gate is green on the tree that includes PR #42; the open items are observations, not failures (§10).
+
+### 2. Base / branch / worktree
+
+`agent/e-qa` = contract `249615f` + `origin/integration/geographic-integrity` @ `20122d5` (A #38/#40, D #36, B #37/#42, C #35/#39) merged as `20ff94e`, plus `24dd5f8` (gate adaptations) and this report's commit. Worktree `worktrees/e-qa`.
+
+### 3. Files created / modified (session 2)
+
+Modified: `tests/geography.test.ts` (A's canonical metadata keys; bbox-derived locality count; missing import), `tests/context-data.test.ts` (optional CBD file with the fallback contract; month-precision `sourceDate`), `tests/e2e/helpers.ts` (`surface`, `expandSheet`, `settleCamera`), `tests/e2e/overview.e2e.ts`, `tests/e2e/a11y.e2e.ts`, `tests/e2e/app.e2e.ts`, `scripts/e2e/lib/dom.mjs` (ignore MapLibre's 0.01 ms reflow transitions), `scripts/e2e/visual.mjs` (visible surface instance; settle logic), `docs/qa/*` (28 final captures + manifest), `docs/QA-REPORT.md`, `docs/progress/evidence/E-QA/24dd5f8-*.png`.
+
+### 4. Summary and decisions
+
+- Orchestrator decision 1 applied: `central-city-context.geojson` is optional; when absent its gates assert the fallback contract (block recorded in `docs/CONTEXT-SOURCES.md`; one `central_city` anchor named as an anchor, inside the Melbourne LGA and the perimeter; the overview callout is a `point` with `official_source`), with no skip.
+- Decision 3 applied: `metadata.json` / `qa-report.json` are read with Agent A's shipped key names; every §3.5 item is present under them (no missing key to report).
+- Decision 4 resolved: the strategic-centres failure was E's expectation (`sourceDate` required as `YYYY-MM-DD`); §4.2 fixes no format, so `2025-03` is accepted.
+- Decision 5: every phone (and desktop) e2e failure on the merged tree was triaged — see `docs/QA-REPORT.md` §4; none is an open product regression (two were fixed by B's PR #42 before the final run).
+- Fly-to-centre zoom ≈ 12 (CONTRACTS §6) — the test title follows the contract.
+
+### 5. Commands run and results (verbatim numbers, final tree)
+
+`npm run lint` exit 0 (147 files, 0 errors, 1 warning in B's `src/layers/precincts/Labels.tsx:11`) · `npm test` exit 0 (44 files, 403 passed, 1 skipped — D's own skip, 0 failed) · `npm run build` exit 0 (`index-CL328e7K.js` 396,532 bytes, `MapCanvas-CBuOGZmz.js` 1,088,814 bytes) · Chromium e2e both projects (`E2E_PORT=4180`) exit 0: **55 passed, 0 failed, 3 skipped** (4.3 min) · Firefox both projects (Xvfb `:99`) exit 0: **54 passed, 0 failed, 4 skipped** (3.6 min) · WebKit: installed, cannot launch (4 missing system libraries) · budget gate ×3: **5467 / 5483 / 5600 ms**, all pass · visual harness: **28 captured, 0 unavailable, 0 errors**, 5.31 MB, largest 324,307 bytes · fail-closed gate: passed against A's real builder (`critical gate failed: lga-completeness — missing YARRA RANGES, unexpected MITCHELL`, exit 1, files byte-identical) · lane check OK.
+
+### 6. Tests, screenshots and evidence
+
+`docs/QA-REPORT.md` (integrated numbers, manifest table, triage, a11y findings, observations) · `docs/qa/manifest.json` + 28 PNGs (commit `24dd5f8`) · `docs/progress/evidence/E-QA/` (5 final + 3 baseline captures).
+
+### 7. Sources, retrieval dates, limitations
+
+No geographic claim from pictures: identity checks cite `orchestrator/BASELINE.md` §6 and Agent A's `qa-report.json` (retrieved 2026-12-28 UTC). Limitations: WebKit unverified locally; the CBD outline stays blocked as Agent D documented; the budget headroom is thin (§10).
+
+### 8. Commits and PR
+
+Session 1: `c1e6593`, `39160b3`, `d9bd122`, `a212a37`, `a10e630`, `e278960`, `d2dc97b`. Session 2: `c860914` (merge), `20ff94e` (merge of #42), `24dd5f8` (adaptations), this report's commit. PR https://github.com/assadigit/Urbanica/pull/41.
+
+### 9. REQUESTs and proposed shared-doc text
+
+- **Agent B:** remove the unused `useEffect` import in `src/layers/precincts/Labels.tsx:11` (lint warning).
+- **Agents A / B:** the main-content budget's headroom fell to 400–530 ms (5467–5600 ms vs 4334–4979 at baseline). Consider holding `regional-context-lgas.geojson` (137 KB) out of the opening fetch chain.
+- **Agent B (calibration note):** 5 locality labels in inner Melbourne at the locality band on 390×844 (25 on desktop; the legacy opening showed 19). No contract floor applies.
+- **Orchestrator:** `orchestrator/AGENT-RULES.md` §5 — per-lane ports and kill by PID (session-1 REQUEST, unchanged); note that `xvfb-run` needs `xauth` (absent here) and that Firefox runs on a manual `Xvfb :99` display.
+
+### 10. Risks and follow-up
+
+No open product regression. Observations: budget headroom (§9); phone locality density; WebKit covered by CI only; the point-anchor callout stands until the Hoddle Grid outline can be sourced (D's §4 options).
+
+### 11. Exact next step
+
+None for this pack: once the orchestrator merges PR #41, the release evidence is `docs/QA-REPORT.md` §3 on the tree that includes `20122d5`. If any lane lands further changes, re-run `npm run lint && npm test && npm run build`, the Chromium and Firefox projects on port 4180, the budget gate ×3 and `node scripts/e2e/visual.mjs --port 4180`, and refresh §3.
+
+---
+
+## Session 1 (2026-12-29)
+
+### 1. Status
+
+**AGENT E — DONE** (session 1: harness + contract-driven gates). The integrated pass is session 2 and waits for A, D, B and C to merge.
+
+### 2. Base / branch / worktree
+
+- Contract commit: `249615fc1c3d6f0f4050c6cf4b1f3497277127bd`
+- Branch: `agent/e-qa` · worktree: `/home/z/projects/draft-99711593-56ba-4631-935e-32f2e858a9d2/worktrees/e-qa`
+
+### 3. Files created / modified
+
+Created: `tests/lib/geo.ts`, `tests/geography.test.ts`, `tests/context-data.test.ts`, `tests/fail-closed.test.ts`, `tests/fixtures/poisoned-lgas.geojson`, `tests/e2e/helpers.ts`, `tests/e2e/overview.e2e.ts`, `tests/e2e/a11y.e2e.ts`, `scripts/e2e/lib/dom.mjs`, `scripts/e2e/visual.mjs`, `docs/qa/manifest.json` + 19 PNGs, `docs/QA-REPORT.md`, `docs/progress/evidence/E-QA/249615f-baseline-{overview-1280x800,overview-390x844,locality-fringe-1280x800}.png`.
+Modified: `playwright.config.ts` (E2E_PORT), `tests/e2e/app.e2e.ts` (contract-driven rewrite), `tests/e2e/flyto.e2e.ts`, `tests/e2e/stations.e2e.ts`, `tests/e2e/budget.e2e.ts` (superseded preconditions only — §4 below).
+
+### 4. Summary and decisions
+
+- **Data gates re-derive what they check** from the shipped files and `config/city.json` through a dependency-free helper (`tests/lib/geo.ts`): membership, the §3.2 display-name rule, the perimeter as the union of the 31 LGAs (area, bbox, vertex containment, an independent mapshaper re-dissolve), regional context never reaching inside coverage, locality source identity with the BASELINE §6 Vicnames ids, metadata, qa-report and size budgets. Context gates cover D's three files; precincts stay optional by contract.
+- **Fail, never skip**, when a required file is absent — the suite is red on this branch by design and turns green as A and D land.
+- **Fail-closed release gate** drives A's named builder (`scripts/data/build-geography.mjs`) in a temp copy against a stub Vicmap Admin server whose LGA layer answers with 30 canonical LGAs + MITCHELL (`tests/fixtures/poisoned-lgas.geojson`, synthetic); it must exit non-zero naming the gate and leave `public/data` byte-identical. Implemented against A's declared interface; the poisoning is to be confirmed on the real builder.
+- **Map UX, a11y and visual harness use public interfaces only**: zoom buttons, search box, deep links, the §5.2 hooks and visible text. No canvas clicks, so the gates are engine-safe in design (WebKit/Firefox not run here).
+- **Visual harness is opt-in** (`node scripts/e2e/visual.mjs`), records the commit and the observed hooks per shot, and marks a surface the build does not render as `unavailable` instead of faking it.
+- Declared tolerances and operational definitions live in `docs/QA-REPORT.md` §7.
+
+### 5. Commands run and results (verbatim numbers)
+
+Baseline, original harness, on `249615f`: `npm run lint` exit 0 (93 files, 4 warnings, 0 errors) · `npm test` exit 0 (28 files, 232 tests) · `npm run build` exit 0 (index 378.68 KB / 116.64 KB gzip, MapCanvas 1,068.94 KB / 284.36 KB gzip) · Chromium e2e exit 0 (18 passed, 2 skipped, 1.5 min) · budget gate 4 runs: 1 failed (> 6 s, number not captured), then 4979 / 4857 / 4334 ms.
+
+After the harness work: `npm run lint` exit 0 (102 files, 0 errors, 0 warnings) · `npm test` exit 1 (31 files: 28 passed, 3 failed; 245 tests passed, 14 failed, 14 blocked by suite-level missing-file errors — all in the three new gate files) · `npm run build` exit 0 (identical hashes) · Chromium e2e (`E2E_PORT=4190`, 13.2 min) exit 1: 11 passed, 44 failed, 3 skipped; the fixed keyboard test then passed on both projects → 13 passing on this branch · `node scripts/e2e/visual.mjs --port 4180`: 19 captured, 9 unavailable (C's surfaces), 0 errors, 4.35 MB, largest 408,267 bytes.
+
+### 6. Tests, screenshots and evidence
+
+`docs/QA-REPORT.md` (baseline, superseded assertions, per-lane wait list, findings, tolerances) · `docs/qa/manifest.json` + PNGs (pre-contract baseline at 1280×800, 1024×768, 390×844; overview, transition, inner and fringe locality, selected, reduced-motion pairs) · `docs/progress/evidence/E-QA/` (3 baseline copies).
+
+### 7. Sources, retrieval dates, limitations
+
+No geographic claims from pictures: the identity checks cite `orchestrator/BASELINE.md` §6 (Vicmap Admin layers 9 and 11, retrieved 2026-12-29 UTC by the orchestrator). Limitations: WebKit/Firefox not run; `metadata.json` / `qa-report.json` key names matched by pattern (contract does not fix them); the fail-closed poisoning is to be confirmed against A's real builder; the budget gate's new definition is red until B merges.
+
+### 8. Commits and PR
+
+`c1e6593` harness port + observers · `39160b3` data gates · `d9bd122` fail-closed gate · `a212a37` map UX / a11y gates + adapted legacy gates · `a10e630` visual harness + baseline captures · this report commit. PR: https://github.com/assadigit/Urbanica/pull/41 (against `integration/geographic-integrity`).
+
+### 9. REQUESTs and proposed shared-doc text
+
+- **REQUEST (orchestrator, `orchestrator/AGENT-RULES.md` §5):** replace "Kill the server when done (`kill %1` or `pkill -f serve.mjs`)" with "Start the server on your lane's own port (`A 4173 · B 4175 · C 4176 · D 4177 · E 4180`) and kill it by PID (`kill %1`); never `pkill -f serve.mjs` — it kills every lane's server." Evidence: lane B's `pkill -f "serve.mjs --port 4174"` killed lane E's Playwright server mid-run. Also note that 4190 is a WHATWG bad port (Node `fetch` refuses it).
+- **REQUEST (orchestrator, CONTRACTS §5.1 vs §5.2):** centre layers are "non-interactive" while centre markers carry a "≥ 44 px tap target on phone". Lane E's gate checks the marker box ≥ 44×44 on phone as §5.2 says; please confirm, or state that the target applies only if markers become interactive.
+- **REQUEST (Agent A):** pin the `metadata.json` `sources` entry fields and the `qa-report.json` section names so `tests/geography.test.ts` can match exact keys instead of patterns; state in the qa-report how Little River (Greater Geelong) is treated if its locality straddles the perimeter.
+- **Observation (Agent B):** `.suburb-label` `#6b7280` is 4.55:1 on land `#f7f8fa`, 4.23:1 on the regional tone, 3.86:1 over water, 3.75:1 over parks — locality labels only meet AA on the active-land tone.
+
+### 10. Risks and follow-up
+
+- The full Chromium run takes ~13 min while red (every contract test waits for its timeout); it drops to ~2 min once B's hooks exist.
+- The budget gate is noisy on the shared sandbox (4.3–5.0 s healthy); measure 3 runs on the integrated branch.
+- WebKit/Firefox: the new gates avoid canvas input, but this is unverified until the six-project CI run.
+
+### 11. Exact next step once A, D, B and C have merged
+
+1. `git fetch origin && git merge origin/integration/geographic-integrity` (resolve only inside `tests/**`, `scripts/e2e/**`, `playwright.config.ts`, `docs/QA-REPORT.md`, `docs/qa/**`).
+2. `npm run lint && npm test && npm run build`; pin A's key names in `tests/geography.test.ts`; confirm the fail-closed poisoning against `scripts/data/build-geography.mjs` and run `npx vitest run tests/fail-closed.test.ts`.
+3. `E2E_PORT=4180 npx playwright test --project=chromium-desktop --project=chromium-phone`; then `E2E_PORT=4180 npx playwright test tests/e2e/budget.e2e.ts --project=chromium-phone` three times; try `npx playwright install webkit firefox` for the six-project run.
+4. `node scripts/e2e/visual.mjs --port 4180`; expect 28 captured / 0 unavailable; check each manifest entry's hooks against CONTRACTS §7; do the UI-UX-LAWS §8 visual checklist; refresh the evidence copies.
+5. Rewrite `docs/QA-REPORT.md` §3 with the integrated numbers, file any remaining issue with path / expected vs actual / repro, commit, push, update the PR — `AGENT E — DONE` only when every gate is green or its residual failure is documented and accepted.

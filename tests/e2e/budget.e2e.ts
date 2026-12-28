@@ -2,9 +2,15 @@
  * Main-content budget (docs/SPEC.md "Quality gates"): the main content
  * must be up within 6 s on the Lighthouse mid-range-phone profile.
  *
- * Main content is operationalised as the map canvas with at least 20
- * suburb names on screen — "a first-time visitor on a phone can find any
- * suburb and see where it sits".
+ * Main content is the opening view a first-time visitor needs. Since
+ * the geographic-integrity contract the map opens on the metropolitan
+ * overview (orchestrator/CONTRACTS.md §5.4) where the main content is
+ * the map canvas with the council labels and the CBD callout on screen —
+ * at least 10 council labels and the callout on a phone (CONTRACTS §7) —
+ * because locality labels are hidden at the overview (§5.3). This
+ * supersedes the earlier operationalisation ("20 suburb names on
+ * screen"), which the overview band deliberately does not show; the 6 s
+ * bar, the profile and the measurement are unchanged.
  *
  * Mid-range phone is emulated with the Lighthouse mobile presets on
  * Chromium: 4x CPU throttling and Slow 4G (1.6 Mbps down, 150 ms RTT).
@@ -23,6 +29,7 @@
  * (~1 s) or the sequential water/parks/streets chain (~2.5 s) still turn
  * it red.
  */
+
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(({ browserName }, testInfo) => {
@@ -53,11 +60,15 @@ test("main content is within 6 s on the Lighthouse mid-range phone profile", asy
 	await page.waitForFunction(
 		() => {
 			const canvas = document.querySelector(".maplibregl-canvas");
-			if (!canvas) return false;
-			const labels = [...document.querySelectorAll(".suburb-label")].filter(
-				(e) => (e as HTMLElement).style.display !== "none",
-			);
-			return labels.length >= 20;
+			if (!canvas || canvas.width === 0) return false;
+			const shown = (element: Element) => {
+				const style = getComputedStyle(element);
+				const rect = element.getBoundingClientRect();
+				return style.display !== "none" && style.visibility !== "hidden" && rect.width > 0 && rect.height > 0;
+			};
+			const councilLabels = [...document.querySelectorAll(".lga-label[data-lga-id]")].filter(shown).length;
+			const callout = document.querySelector(".cbd-callout");
+			return councilLabels >= 10 && callout !== null && shown(callout);
 		},
 		null,
 		{ timeout: 60_000, polling: 100 },

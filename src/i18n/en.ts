@@ -7,7 +7,10 @@ export const en = {
 	"home.eyebrow": "Metropolitan Melbourne",
 	"home.tagline": "A calm guide to metropolitan Melbourne.",
 	"home.hint": "Search above, or tap a suburb on the map to preview it.",
-	"home.count": "{count} suburbs across greater Melbourne",
+	/* Coverage statement (spec §2.4–2.5): the 31-LGA grouping is
+	   "Metropolitan Melbourne"; never "Greater Melbourne" (that is the ABS
+	   GCCSA). "Suburb" is the visitor's word and stays in guide copy. */
+	"home.count": "{count} suburbs across Metropolitan Melbourne",
 	"search.label": "Search suburbs",
 	"search.placeholder": "Search a suburb…",
 	"search.noResults": "No suburb matches “{query}”",
@@ -35,9 +38,73 @@ export const en = {
 	"page.back": "Back to the map",
 	"page.loading": "Loading…",
 	"credits.title": "Credits",
-	"credits.vicmap":
-		"Suburb boundaries, water and parks: Vicmap (© The State of Victoria, Department of Energy, Environment and Climate Action 2026), CC BY 4.0",
+	/* Locality boundaries moved to the LGA line below (Agent A's row);
+	   water and parks stay DEECA. */
+	"credits.vicmap": "Water and parks: Vicmap (© The State of Victoria, Department of Energy, Environment and Climate Action 2026), CC BY 4.0",
 	"credits.osm": "Streets, stations, landmarks and bays: © OpenStreetMap contributors, ODbL",
+	/* Verbatim from scripts/data/SOURCES-rows.md (A) and
+	   scripts/context/SOURCES-rows.md (D) on the integration branch. */
+	"credits.lga":
+		"Locality, council and metropolitan perimeter boundaries: Vicmap (© The State of Victoria, Department of Transport and Planning 2026), CC BY 4.0. The metropolitan perimeter is derived by dissolving the boundaries of the 31 metropolitan councils.",
+	"credits.centreMarkers":
+		"Metropolitan Activity Centre markers: © The State of Victoria, Department of Transport and Planning 2026 (Vicmap Planning — activity centre zones), CC BY 4.0; centre names and status from Plan for Victoria (Victorian Government, 2025)",
+	"credits.centreAnchors":
+		"Box Hill, Broadmeadows, Dandenong, Cobblebank and Melbourne central city markers: interior points of the gazetted localities of the same name, © The State of Victoria, Department of Energy, Environment and Climate Action 2026 (Vicmap Admin), CC BY 4.0 — locality anchors, not activity-centre or central-city boundaries",
+
+	/* ---- Scope card / legend (orchestrator/CONTRACTS.md §6) ----
+	   "31 council areas" is said only when lgas.geojson is present with
+	   exactly 31 features (scope.active); otherwise scope.activeUncounted
+	   never counts. The central-city entry's name comes from the data
+	   (e.g. "Hoddle Grid (CBD core)") and its status from geometryStatus.
+	   There is deliberately no Urban Growth Boundary entry. */
+	"scope.title": "Map key & coverage",
+	"scope.legendLabel": "Map key",
+	"scope.active": "Metropolitan Melbourne — {count} council areas (active coverage)",
+	"scope.activeUncounted": "Metropolitan Melbourne (active coverage)",
+	"scope.regional": "Outside MVP coverage — regional context",
+	"scope.centralCity": "{name} — central-city overlay",
+	"scope.geometryOfficial": "Official source geometry",
+	"scope.geometryIndicative": "Indicative derived extent",
+	"scope.centre": "Metropolitan Activity Centre — strategic place marker, not a boundary",
+	"scope.centreFuture": "Future Metropolitan Activity Centre — planned place marker, not a boundary",
+	/* Shown only while central-city-context.geojson is absent: the
+	   central-city strategic centre is a locality anchor point, so the
+	   legend must not claim a Hoddle Grid or CBD outline. */
+	"scope.centralCityAnchor": "{name} — locality anchor point, not a boundary",
+
+	/* ---- Council index (CONTRACTS §6): read from lgas.geojson ---- */
+	"councils.titleCount": "Councils ({count})",
+	"councils.filter": "Filter councils",
+	"councils.filterPlaceholder": "Find a council…",
+	"councils.noMatch": "No council matches “{query}”",
+	"councils.show": "Show {name} on the map",
+
+	/* ---- Key centres (CONTRACTS §6): read from strategic-centres.geojson;
+	   existing and future are told apart by text, never by colour alone ---- */
+	"centres.titleCount": "Key centres ({count})",
+	"centres.existing": "Existing centre",
+	"centres.future": "Future centre · planned",
+	"centres.show": "Show {name} on the map",
+
+	/* ---- Data & methodology (spec §2.2 wording; "locality" here) ---- */
+	"methodology.title": "Data & methodology",
+	"methodology.perimeter":
+		"Coverage perimeter derived from the official boundaries of the 31 metropolitan LGAs (Vicmap Admin LGA boundaries, aligned to property).",
+	"methodology.perimeterUncounted":
+		"Coverage perimeter derived from the official boundaries of the metropolitan LGAs (Vicmap Admin LGA boundaries, aligned to property).",
+	"methodology.localities":
+		"Localities are the bounded localities of Vicmap Admin. Only places with an official boundary are shown; not every neighbourhood has one.",
+	"methodology.localityCount":
+		"{count} bounded localities with an official boundary are shown (metadata.json); not every neighbourhood has one.",
+	"methodology.context":
+		"The central-city and strategic-centre overlays state whether they show official source geometry or an indicative derived extent.",
+	"methodology.generated": "Boundary data built on {date}.",
+
+	/* ---- Keys Agent B's map consumes (CONTRACTS §6); owned here so every
+	   English string lives in one place. ---- */
+	"map.centreFlyTo": "Fly to {name}",
+	"map.centreFuture": "Future metropolitan activity centre",
+	"map.leader": "Central city",
 } as const;
 
 export type StringKey = keyof typeof en;

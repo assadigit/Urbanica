@@ -1,13 +1,15 @@
 # Data sources for current and future layers
 
-Checked December 2026. "Confirmed" means a search or earlier inspection showed the publisher page. Nothing has been downloaded or tested by us yet.
+Checked December 2026. "Confirmed" means a search or earlier inspection showed the publisher page. The Vicmap Admin rows were built and measured by `scripts/data/build-geography.mjs` on 2026-12-28 (provenance in `public/data/metadata.json`).
 
 Trust order: 1 government, 2 research or foundation, 3 community. Commercial scraped data is not used.
 
 ## MVP
 | Data | Source | Licence | Refresh | Trust | Status and caveat |
 |---|---|---|---|---|---|
-| Suburb boundaries | Vicmap Admin, data.vic | CC BY 4.0 | ongoing | 1 | confirmed |
+| Locality boundaries (`suburbs.geojson`) | [Vicmap Admin — Locality Polygon aligned to Property](https://discover.data.vic.gov.au/dataset/vicmap-admin-locality-polygon-aligned-to-property), LOCALITY_POLYGON (layer 11 of the Vicmap Admin REST API), Department of Transport and Planning | CC BY 4.0 | ongoing (layer `lastEditDate` 2026-12-18) | 1 | built 2026-12-28: 752 candidates in the coverage bbox, 546 published, 21 numerical slivers logged; bounded localities only (no unbounded neighbourhoods) |
+| LGA boundaries, metropolitan perimeter, regional context (`lgas.geojson`, `metro-boundary.geojson`, `regional-context-lgas.geojson`) | [Vicmap Admin — LGA Polygon aligned to Property](https://discover.data.vic.gov.au/dataset/vicmap-admin-local-government-area-lga-polygon-aligned-to-property), LGA_POLYGON (layer 9), Department of Transport and Planning | CC BY 4.0 | ongoing (layer `lastEditDate` 2026-12-18) | 1 | built 2026-12-28: 31 metro LGAs, 17 regional context LGAs; the perimeter is Urbanica's dissolve of the 31 polygons, a derived product — see `docs/GEOGRAPHIC-SCOPE.md` |
+| Which 31 councils are metropolitan | [Victorian Government — Metropolitan Melbourne](https://liveinmelbourne.vic.gov.au/discover/melbourne/metropolitan-melbourne) | — | — | 1 | verified 2026-12-28: 31 names, same as `config/city.json` |
 | Timetables | Transport Victoria GTFS Schedule | CC BY 4.0 | weekly | 1 | confirmed; covers a limited period |
 | Roads | OpenStreetMap | ODbL | continuous | 3 | share-alike applies to derived data |
 | Facts, landmarks, photos | Wikipedia, Wikidata, Wikimedia Commons | per item | continuous | 3 | check each credit |

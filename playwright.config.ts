@@ -9,7 +9,12 @@
  */
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 4173;
+/**
+ * Port of the test server. 4173 is the default; when another worktree's
+ * server already holds it (orchestrator/AGENT-RULES.md §5) run the suite
+ * with `E2E_PORT=4174 npx playwright test …`.
+ */
+const PORT = Number.parseInt(process.env.E2E_PORT ?? "4173", 10);
 const baseURL = `http://127.0.0.1:${PORT}`;
 
 const desktopViewport = { width: 1280, height: 800 };

@@ -7,16 +7,20 @@ import { t } from "../i18n";
 import { BottomSheet } from "./BottomSheet";
 import { PreviewPanel } from "./PreviewPanel";
 import { SearchBox } from "./SearchBox";
+import { useScopeData } from "./scope";
 import { loadSuburbIndex, type SuburbMeta } from "./suburbs";
 
 /**
  * The map screen chrome (Agent D): logo and search on top, floating left
- * preview panel on desktop, bottom sheet on phone, Escape clears.
+ * preview panel on desktop, bottom sheet on phone, Escape clears. The
+ * scope data behind the legend, the council index and the key-centres
+ * list loads once per page, off the opening's critical path (scope.ts).
  */
 export default function Home() {
 	const [suburbs, setSuburbs] = useState<SuburbMeta[]>([]);
 	const [sheetExpanded, setSheetExpanded] = useState(false);
 	const selectedId = useSelection((s) => s.selectedId);
+	const scope = useScopeData();
 
 	useEffect(() => {
 		let live = true;
@@ -59,8 +63,8 @@ export default function Home() {
 				</Link>
 				<SearchBox suburbs={suburbs} inputId="u-search" />
 			</header>
-			<PreviewPanel suburbs={suburbs} />
-			<BottomSheet suburbs={suburbs} expanded={sheetExpanded} onToggle={setSheetExpanded} />
+			<PreviewPanel suburbs={suburbs} scope={scope} />
+			<BottomSheet suburbs={suburbs} scope={scope} expanded={sheetExpanded} onToggle={setSheetExpanded} />
 		</div>
 	);
 }

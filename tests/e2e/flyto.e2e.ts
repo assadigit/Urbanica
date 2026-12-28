@@ -10,6 +10,27 @@
  * canvas-input gap, which is documented there).
  */
 import { expect, test, type Page } from "@playwright/test";
+import { waitForMap } from "./helpers";
+
+/**
+ * The map opens on the metropolitan overview with no locality labels
+ * (orchestrator/CONTRACTS.md §5.3/§7), so the gates wait for the painted
+ * canvas rather than for a locality label that the overview hides.
+ */
+const ready = (page: Page) => waitForMap(page);
+
+/** Puts the camera on a suburb (selection camera) and clears the selection again. */
+const landOn = async (page: Page, query: string, displayName: string) => {
+	const input = page.getByTestId("search-box").locator("input");
+	await input.click();
+	await input.fill(query);
+	await page.keyboard.press("Enter");
+	await expect.poll(() => labelVisible(page, displayName), { timeout: 20_000 }).toBe(true);
+	await page.keyboard.press("Escape");
+	await expect
+		.poll(() => page.locator(".suburb-label.is-selected").count(), { timeout: 10_000 })
+		.toBe(0);
+};
 
 /** Is the named label on screen? (evaluated in the page) */
 const labelVisible = (page: Page, name: string) =>
@@ -52,9 +73,10 @@ test.beforeEach(async ({ page }) => {
 
 test("searching a far suburb flies there and its label is in the free area", async ({ page }) => {
 	await page.goto("/");
-	await expect
-		.poll(() => labelVisible(page, "Carlton"), { timeout: 30_000 })
-		.toBe(true);
+	// CONTRACTS §5.3: the overview hides locality labels, so the gate
+	// waits for the painted map instead of a Carlton label (superseded
+	// precondition: "Carlton visible at the opening")
+	await ready(page);
 
 	await search(page, "cranbourne");
 	// the flight animates; the label becomes visible once the camera lands
@@ -97,11 +119,14 @@ test("a deep link opens the map on the suburb", async ({ page }) => {
 
 test("clicking a suburb that is already fully in view does not move the map", async ({ page }) => {
 	await page.goto("/");
-	await expect
-		.poll(() => labelVisible(page, "Carlton"), { timeout: 30_000 })
-		.toBe(true);
+	await ready(page);
+	// CONTRACTS §5.4: the opening is the metropolitan overview, where
+	// Carlton has no label; fly there through the search box and clear the
+	// selection, so Carlton is fully in view and unselected (the old
+	// opening state) before the click
+	await landOn(page, "carlton", "Carlton");
 
-	// wait for the opening fitBounds animation to settle, then read the
+	// wait for the camera to settle, then read the
 	// label's position: camera moves rewrite the transform, so an unchanged
 	// transform after the click is an unmoved map
 	const carlton = page.locator(".suburb-label").filter({ hasText: /^Carlton$/ });

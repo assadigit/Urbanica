@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { boundsOf, openingBounds, openingCamera } from "./bounds";
+import {
+	boundsOf,
+	metroOpeningCamera,
+	OPENING_MAX_ZOOM,
+	openingBounds,
+	openingCamera,
+	sameCamera,
+} from "./bounds";
 import { sampleSuburbs } from "./sample";
 
 const collection = {
@@ -139,4 +146,49 @@ describe("openingCamera", () => {
                         ),
                 ).toBeNull();
         });
+});
+
+describe("metropolitan opening camera (CONTRACTS §5.4)", () => {
+	const metro = {
+		type: "FeatureCollection",
+		features: [
+			{
+				type: "Feature",
+				properties: {},
+				geometry: {
+					type: "Polygon",
+					coordinates: [[
+						[144.52, -38.26], [145.56, -38.26], [145.56, -37.34], [144.52, -37.34], [144.52, -38.26],
+					]],
+				},
+			},
+		],
+	} as typeof sampleSuburbs;
+
+	it("fits the metro boundary into the desktop free area at an overview zoom", () => {
+		const camera = metroOpeningCamera(metro, sampleSuburbs, { width: 1280, height: 800 }, false);
+		expect(camera).not.toBeNull();
+		expect(camera?.zoom).toBeGreaterThanOrEqual(8.3);
+		expect(camera?.zoom).toBeLessThanOrEqual(9.3);
+		// the map centre shifts WEST so the metro renders in the free area east of the panel
+		expect(camera?.center[0]).toBeLessThan(145.04);
+	});
+
+	it("fits on a phone above the bottom sheet and within the min zoom", () => {
+		const camera = metroOpeningCamera(metro, sampleSuburbs, { width: 390, height: 844 }, true);
+		expect(camera?.zoom).toBeGreaterThanOrEqual(7);
+		expect(camera?.zoom).toBeLessThanOrEqual(8);
+	});
+
+	it("uses the suburb extent until the boundary arrives and caps tiny extents", () => {
+		const standIn = metroOpeningCamera(null, sampleSuburbs, { width: 1280, height: 800 }, false);
+		expect(standIn?.zoom).toBe(OPENING_MAX_ZOOM);
+		expect(metroOpeningCamera(null, { type: "FeatureCollection", features: [] }, { width: 1280, height: 800 }, false)).toBeNull();
+	});
+
+	it("sameCamera tolerates sub-pixel differences only", () => {
+		const a = { center: [145, -37.8] as [number, number], zoom: 8.4 };
+		expect(sameCamera(a, { center: [145.001, -37.8] as [number, number], zoom: 8.41 })).toBe(true);
+		expect(sameCamera(a, { center: [145.1, -37.8] as [number, number], zoom: 8.41 })).toBe(false);
+	});
 });
