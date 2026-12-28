@@ -7,8 +7,8 @@
 //           -> public/data/streets/{z}/{x}/{y}.pbf + metadata.json
 // Deps beyond package.json: geojson-vt, vt-pbf (REQUEST to Agent A to add them;
 // until then install with: npm install --no-save geojson-vt@5.0.4 vt-pbf@3.1.3).
-import { CONFIG, log, mapshaperJson, writeJson, fetchWithRetry, sleep } from "./lib/shared.mjs";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { CONFIG, log, mapshaperJson, fetchWithRetry, sleep } from "./lib/shared.mjs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const GeoJSONVT = (await import("geojson-vt")).default;
@@ -104,8 +104,9 @@ for (let z = zmin; z <= zmax; z++) {
   for (let x = x0; x <= x1; x++) {
     for (let y = y0; y <= y1; y++) {
       const tile = tileIndex.getTile(z, x, y);
-      if (!tile || !tile.features.length) continue;
-                const pbf = vtPbf.fromGeojsonVt({ [streets.sourceLayer]: tile });
+      // write every tile in the bounds range, even an empty one: the SPA
+      // fallback would otherwise answer 200 HTML for a missing .pbf
+      const pbf = vtPbf.fromGeojsonVt({ [streets.sourceLayer]: tile ?? { features: [] } });
       const file = path.join("public", "data", "streets", String(z), String(x), `${y}.pbf`);
       const abs = path.join(process.cwd(), file);
       mkdirSync(path.dirname(abs), { recursive: true });

@@ -1,0 +1,227 @@
+// Data pipeline tests (Agent B lane, scripts/data/). Complements
+// tests/data.test.ts (Agent A): that file gates the shipped files as product
+// content (SuburbProps contract, tile decoding, metadata count, 25 MiB per
+// file); this one gates what the build owns — the configuration and the
+// serving invariants the product gates cannot see (a skipped street tile
+// never shows up in a decode test, but it would break the deployed site).
+// Runs with `npm test` (vitest; no network, no build).
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+const ROOT = path.resolve(import.meta.dirname, "..", "..");
+const DATA = path.join(ROOT, "public", "data");
+const readJson = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), "utf8"));
+const config = readJson("config/city.json");
+const schema = readJson("config/city.schema.json");
+
+// ---------------------------------------------------------------------------
+// Minimal JSON Schema (2020-12 subset) validator, so config/city.json is
+// actually checked against config/city.schema.json in CI without adding a
+// dependency. Supports: $ref/$defs, type, enum, required, properties,
+// additionalProperties, items, minItems/maxItems, minLength, pattern,
+// minimum/maximum/exclusiveMinimum. Returns a list of "path: message".
+function validate(node, value, root = schema, path = "config") {
+  if (node.$ref) {
+    const target = node.$ref
+      .slice(2)
+      .split("/")
+      .reduce((acc, part) => acc[part], root);
+    return validate(target, value, root, path);
+  }
+  if (node === false) return [`${path}: not allowed`];
+  if (node === true) return [];
+  const errors = [];
+  const typeOf = (v) => (v === null ? "null" : Array.isArray(v) ? "array" : typeof v);
+  if (node.type) {
+    const wants = Array.isArray(node.type) ? node.type : [node.type];
+    const ok = wants.some((want) =>
+      want === "integer" ? Number.isInteger(value) : want === typeOf(value),
+    );
+    if (!ok) return [`${path}: expected type ${wants.join("|")}, got ${typeOf(value)}`];
+  }
+  if (node.enum && !node.enum.some((option) => JSON.stringify(option) === JSON.stringify(value))) {
+    errors.push(`${path}: ${JSON.stringify(value)} not in enum`);
+  }
+  if (typeof value === "string") {
+    if (node.minLength !== undefined && value.length < node.minLength) errors.push(`${path}: shorter than minLength ${node.minLength}`);
+    if (node.pattern && !new RegExp(node.pattern).test(value)) errors.push(`${path}: does not match ${node.pattern}`);
+  }
+  if (typeof value === "number") {
+    if (node.minimum !== undefined && value < node.minimum) errors.push(`${path}: below minimum ${node.minimum}`);
+    if (node.maximum !== undefined && value > node.maximum) errors.push(`${path}: above maximum ${node.maximum}`);
+    if (node.exclusiveMinimum !== undefined && value <= node.exclusiveMinimum) errors.push(`${path}: not above ${node.exclusiveMinimum}`);
+  }
+  if (Array.isArray(value)) {
+    if (node.minItems !== undefined && value.length < node.minItems) errors.push(`${path}: fewer than ${node.minItems} items`);
+    if (node.maxItems !== undefined && value.length > node.maxItems) errors.push(`${path}: more than ${node.maxItems} items`);
+    if (node.items) {
+      value.forEach((item, i) => {
+        errors.push(...validate(node.items, item, root, `${path}[${i}]`));
+      });
+    }
+  }
+  if (typeOf(value) === "object") {
+    for (const key of node.required ?? []) {
+      if (!(key in value)) errors.push(`${path}: missing required property "${key}"`);
+    }
+    for (const [key, propSchema] of Object.entries(node.properties ?? {})) {
+      if (key in value) errors.push(...validate(propSchema, value[key], root, `${path}.${key}`));
+    }
+    if (node.additionalProperties === false) {
+      for (const key of Object.keys(value)) {
+        if (!(key in (node.properties ?? {}))) errors.push(`${path}: unexpected property "${key}"`);
+      }
+    }
+  }
+  return errors;
+}
+
+describe("config/city.json against config/city.schema.json", () => {
+  it("validates with zero errors", () => {
+    const errors = validate(schema, config);
+    if (errors.length) console.error(errors.join("\n"));
+    expect(errors).toEqual([]);
+  });
+
+  it("the schema validator actually rejects bad configs", () => {
+    // remove a required knob
+    const noStreets = structuredClone(config);
+    delete noStreets.streets;
+    expect(validate(schema, noStreets).some((e) => e.includes('missing required property "streets"'))).toBe(true);
+    // typo in a knob name (additionalProperties: false)
+    const typo = structuredClone(config);
+    typo.simplify.suburbPercent = typo.simplify.suburbsPercent;
+    delete typo.simplify.suburbsPercent;
+    expect(validate(schema, typo).some((e) => e.includes('unexpected property "suburbPercent"'))).toBe(true);
+    // wrong type
+    const wrongType = structuredClone(config);
+    wrongType.dropBelowAreaM2 = "50000";
+    expect(validate(schema, wrongType).some((e) => e.includes("expected type number"))).toBe(true);
+  });
+
+  it("bboxes are ordered and zooms ascend (beyond what JSON Schema can express)", () => {
+    for (const [label, bbox] of [["metro", config.metro.bboxWgs84], ["streets", config.streets.bboxWgs84]]) {
+      const [xmin, ymin, xmax, ymax] = bbox;
+      expect(xmin, `${label} bbox xmin < xmax`).toBeLessThan(xmax);
+      expect(ymin, `${label} bbox ymin < ymax`).toBeLessThan(ymax);
+    }
+    const [zmin, zmax] = config.streets.tileZooms;
+    expect(zmin).toBeLessThanOrEqual(zmax);
+  });
+
+  it("keeps the metro definition the SPEC describes", () => {
+    expect(config.metro.lgaNames).toHaveLength(31);
+    expect(config.metro.extraLgasInsideUrbanGrowthBoundary).toEqual(["MITCHELL"]);
+    for (const lga of config.inner.lgaNames) {
+      expect(config.metro.lgaNames, `inner LGA ${lga} must be a metro LGA`).toContain(lga);
+    }
+  });
+});
+
+describe("inner set and content semantics (suburbs, parks)", () => {
+  const suburbs = readJson("public/data/suburbs.geojson");
+  const byId = new Map(suburbs.features.map((f) => [f.properties.suburbId, f]));
+
+  it("carries exactly the SuburbProps keys and the contract's suburbId format", () => {
+    for (const feature of suburbs.features) {
+      expect(Object.keys(feature.properties).sort()).toEqual(["inner", "name", "suburbId"]);
+      expect(feature.properties.suburbId).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    }
+  });
+
+  it("the two full-page suburbs are inner", () => {
+    for (const id of ["melbourne", "carlton"]) {
+      expect(byId.has(id), `${id} must exist`).toBe(true);
+      expect(byId.get(id).properties.inner).toBe(true);
+    }
+  });
+
+  it("flags the SPEC's inner set: 3 LGAs plus South Yarra, Prahran, Windsor, Toorak", () => {
+    for (const name of config.inner.extraSuburbNames) {
+      const id = name.toLowerCase().replaceAll(" ", "-");
+      expect(byId.has(id), `${id} must exist`).toBe(true);
+      expect(byId.get(id).properties.inner, `${id} must be inner`).toBe(true);
+    }
+    const inner = suburbs.features.filter((f) => f.properties.inner);
+    expect(inner.length).toBeGreaterThanOrEqual(30);
+    expect(inner.length).toBeLessThanOrEqual(45);
+  });
+
+  it("shows the flagship parks", () => {
+    const parks = readJson("public/data/parks.geojson");
+    const names = new Set(parks.features.map((f) => f.properties.name.toUpperCase()));
+    for (const park of ["ROYAL PARK", "FITZROY GARDENS", "KINGS DOMAIN"]) {
+      expect(names.has(park), `${park} must be present`).toBe(true);
+    }
+  });
+});
+
+describe("asset sizes (SPEC: files under 25 MiB)", () => {
+  const walk = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const full = path.join(dir, entry.name);
+      return entry.isDirectory() ? walk(full) : [full];
+    });
+  const files = walk(DATA);
+
+  it("keeps every file under 5 MiB and the whole data directory under 25 MiB", () => {
+    for (const file of files) {
+      expect(statSync(file).size, `${file} under 5 MiB`).toBeLessThan(5 * 1024 * 1024);
+    }
+    const total = files.reduce((sum, file) => sum + statSync(file).size, 0);
+    expect(total, "public/data total under 25 MiB").toBeLessThan(25 * 1024 * 1024);
+  });
+});
+
+describe("public/data/streets tiles (serving)", () => {
+  const meta = readJson("public/data/streets/metadata.json");
+  const lonToX = (lon, z) => ((lon + 180) / 360) * 2 ** z;
+  const latToY = (lat, z) => {
+    const r = (lat * Math.PI) / 180;
+    return ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * 2 ** z;
+  };
+
+  it("metadata matches the config", () => {
+    expect(meta.layer).toBe(config.streets.sourceLayer);
+    expect(meta.bounds).toEqual(config.streets.bboxWgs84);
+    expect([meta.minzoom, meta.maxzoom]).toEqual(config.streets.tileZooms);
+  });
+
+  it("serves every tile within bounds × zooms (no SPA-fallback HTML for a real tile)", () => {
+    // tests/data.test.ts decodes the tiles that exist and counts them against
+    // metadata; it cannot see a tile the builder skipped. A client asks for
+    // every tile in bounds × zooms, and on the deployed site a missing .pbf
+    // gets the SPA fallback's 200 HTML, which MapLibre cannot parse.
+    const [xmin, ymin, xmax, ymax] = meta.bounds;
+    let checked = 0;
+    for (let z = meta.minzoom; z <= meta.maxzoom; z++) {
+      const x0 = Math.floor(lonToX(xmin, z));
+      const x1 = Math.ceil(lonToX(xmax, z)) - 1;
+      const y0 = Math.floor(latToY(ymax, z));
+      const y1 = Math.ceil(latToY(ymin, z)) - 1;
+      for (let x = x0; x <= x1; x++) {
+        for (let y = y0; y <= y1; y++) {
+          const file = path.join(DATA, "streets", String(z), String(x), `${y}.pbf`);
+          expect(existsSync(file), `${z}/${x}/${y}.pbf must exist`).toBe(true);
+          const raw = readFileSync(file);
+          expect(raw.length, `${z}/${x}/${y}.pbf must not be empty`).toBeGreaterThan(0);
+          checked++;
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it("metadata byte count matches the tiles on disk", () => {
+    let bytes = 0;
+    for (let z = meta.minzoom; z <= meta.maxzoom; z++) {
+      for (const x of readdirSync(path.join(DATA, "streets", String(z)))) {
+        for (const y of readdirSync(path.join(DATA, "streets", String(z), x))) {
+          if (y.endsWith(".pbf")) bytes += statSync(path.join(DATA, "streets", String(z), x, y)).size;
+        }
+      }
+    }
+    expect(meta.bytes).toBe(bytes);
+  });
+});
