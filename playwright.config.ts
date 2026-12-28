@@ -1,0 +1,92 @@
+/**
+ * Playwright gates (docs/SPEC.md "Quality gates"): Chromium, WebKit and
+ * Firefox at desktop and phone sizes, plus the main-content budget on a
+ * throttled mid-range phone. Tests live in tests/e2e/*.e2e.ts (the .e2e
+ * suffix keeps them away from vitest's *.test.* pattern).
+ *
+ * The app is served by scripts/e2e/serve.mjs (gzip + SPA fallback, the
+ * Cloudflare behaviour) so the budget measures real wire sizes.
+ */
+import { defineConfig, devices } from "@playwright/test";
+
+const PORT = 4173;
+const baseURL = `http://127.0.0.1:${PORT}`;
+
+const desktopViewport = { width: 1280, height: 800 };
+const phoneViewport = { width: 390, height: 844 };
+
+/**
+ * GitHub runners' Firefox blocklists WebGL2 ("AllowWebgl2:false restricts
+ * context creation on this system"), which leaves the map without a
+ * canvas. Forcing WebGL on is the documented remedy for CI boxes.
+ */
+const firefoxLaunch = {
+	firefoxUserPrefs: {
+		"webgl.force-enabled": true,
+		"webgl.enable-webgl2": true,
+	},
+};
+
+export default defineConfig({
+	testDir: "./tests/e2e",
+	testMatch: /.*\.e2e\.ts/,
+	timeout: 45_000,
+	expect: { timeout: 10_000 },
+	fullyParallel: true,
+	forbidOnly: Boolean(process.env.CI),
+	retries: process.env.CI ? 1 : 0,
+	reporter: process.env.CI ? [["github"], ["list"]] : "list",
+	use: {
+		baseURL,
+		screenshot: "only-on-failure",
+		trace: "retain-on-failure",
+	},
+	webServer: {
+		command: `npm run build && node scripts/e2e/serve.mjs --port ${PORT}`,
+		url: baseURL,
+		reuseExistingServer: false,
+		timeout: 120_000,
+		stdout: "ignore",
+	},
+	projects: [
+		{
+			name: "chromium-desktop",
+			use: { ...devices["Desktop Chrome"], viewport: desktopViewport },
+		},
+		{
+			name: "chromium-phone",
+			use: {
+				...devices["Desktop Chrome"],
+				viewport: phoneViewport,
+				hasTouch: true,
+				isMobile: true,
+				deviceScaleFactor: 2,
+			},
+		},
+		{
+			name: "webkit-desktop",
+			use: { ...devices["Desktop Safari"], viewport: desktopViewport },
+		},
+		{
+			name: "webkit-phone",
+			use: { ...devices["Desktop Safari"], viewport: phoneViewport, hasTouch: true },
+		},
+		{
+			name: "firefox-desktop",
+			use: {
+				...devices["Desktop Firefox"],
+				viewport: desktopViewport,
+				launchOptions: firefoxLaunch,
+			},
+		},
+		{
+			name: "firefox-phone",
+			use: {
+				...devices["Desktop Firefox"],
+				viewport: phoneViewport,
+				hasTouch: true,
+				launchOptions: firefoxLaunch,
+			},
+		},
+	],
+});

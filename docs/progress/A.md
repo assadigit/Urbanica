@@ -8,6 +8,14 @@
 - Reviewed PR #2 (Agent B, `lane/B-data` @ 3a30f3d, boundaries only so far): lane-check compliant; all gates pass on a local merge preview; data verified (489 unique suburbIds, props match SuburbProps, melbourne + carlton present, 35 inner flags correct, 0.41 MiB, shared borders confirmed ~1.9x vertex reuse, SOURCES.md credits good). Posted review; merge when water/parks/streets + serving/size tests land.
 - PR #3 (`lane/A-lint-scope`, merged as 39629f7): lint now covers `scripts` too.
 
+## Done (2026-12-28, session 4 — merges and the first join)
+
+- **Merged PR #2 (Agent B, `lane/B-data` @ 4ff9bc5, merge 8b69bdf).** B's red X was a stale run from before the owner fixed Actions billing (13:02, same minute main's own run failed); I re-ran it → green. Reviewed the new commits on a local merge preview: all gates pass; water 932 polygons (Vicmap Hydro + OSM bays, Albert Park Lake present), parks 2450 polygons (ROYAL PARK, FITZROY GARDENS, KINGS DOMAIN confirmed — names are uppercase), 102 street MVT tiles z13–16 decode with real names/classes and byte count matches metadata.json (795,767); wire sizes suburbs 106 KB / water 202 KB / parks 170 KB gz; OSM fetched politely (retries + 1.2 s sleeps).
+- **Join fix for C's CI failure** (`src/app/App.test.tsx`): C's MapView sets up a MapLibre worker at import time; in jsdom `URL.createObjectURL(new Blob(...))` throws ("Vitest cannot read the bytes of a jsdom Blob"), which broke my route smoke test in the PR #4 merge ref (npm test step). The route test now mocks `../map/MapView` (jsdom has no WebGL and no workers; the map is covered by src/map unit tests and the Playwright gates). This file is mine (A), so the fix belongs here.
+- **B's REQUEST granted**: devDependencies `geojson-vt@5.0.4`, `vt-pbf@3.1.3` added (exact pins, repo style), plus `pbf@3.2.1` + `@mapbox/vector-tile@3.0.0` used by the new data test. Note B's progress file said `pbf@3.2.1` (correct) but `@mapbox/vector-tile@3.3.0` (that version does not exist; 3.0.0 is latest) and `vt-pfb` (typo for `vt-pbf`). B can drop the `npm install --no-save` stand-in line from scripts/data/README.md (their file, their call).
+- **New gate `tests/data.test.ts`** (A owns tests): suburbs/water/parks must parse with the contract shape (suburbId/name/inner; melbourne + carlton present; no duplicate ids), every street tile must decode with the `streets` source layer and a `class` property, metadata.json must match the tiles on disk, everything under 25 MiB. B's data passes.
+- **B's docs REQUEST granted**: SPEC.md and 13-data-sources.md now say parks come from Vicmap Features of Interest reserves (CC BY 4.0), with the VEAC Datashare-login reason recorded.
+
 ## Done (2026-12-28, session 3 — blockers cleared)
 - Owner made the repo public (Actions now free and working) and provided a fresh Cloudflare token; I updated the CLOUDFLARE_API_TOKEN repo secret.
 - Re-ran the main workflow: quality job ran on a real runner and passed (lint, 16 tests, build, lane-check); deploy job passed and pushed the site live.
@@ -23,4 +31,29 @@
 - Consider testid conventions (`map`, `home`, `suburb-page`) with C and D at merge time.
 - Old dead Cloudflare token is gone from secrets; nothing else pending on the owner.
 
-REQUEST: none yet.
+## Done (2026-12-28, session 4, continued — merges, joins, Playwright gates)
+
+- **Merged PR #6** (Agent B follow-up, `lane/B-review-fixes` @ 22c18fa, merge 2974106): config schema + validator tests, the five lint findings, and a tile-coverage test that catches skipped street tiles (the SPA fallback would hide a missing tile behind a 200 HTML). Verified locally: 34 tests, lint, build, lane-check. B had branched off the current main, so no merge-ref trouble.
+- **Merged PR #4** (Agent C map, `lane/C-mapview` @ a94da585, merge aa4d7e1). Its red X was a frozen merge ref: GitHub kept `refs/pull/4/merge` at `1ce8b58` (C head + main @ e68d194, before the jsdom fix), and it never refreshed after two base pushes, a body PATCH and re-runs. I merged with the rationale posted as a PR comment: the real join tree passed all gates locally (58 tests, lint, build, lane-check) and a real-browser check, and main CI re-runs everything (quality + deploy) after merge. Main went green and **the live site now shows the real map: 489 suburb labels, click/hover/Escape/zoom verified on https://urbanica.urbanica.workers.dev**.
+- **PR #5 merge-ref lesson for every lane**: PRs opened before a base change can keep failing on a stale merge ref. Remedy that worked: verify the true join locally, post the rationale, merge (mergeable=true), let main CI be the authoritative gate.
+- **PR #7 opened — Playwright release gates** (branch `lane/A-e2e`):
+  - `playwright.config.ts`: six projects — Chromium/WebKit/Firefox × desktop (1280×800) and phone (390×844, touch; Chromium also `isMobile`, DPR 2). `tests/e2e/*.e2e.ts` naming keeps vitest away. webServer builds and serves `dist` via `scripts/e2e/serve.mjs`.
+  - `scripts/e2e/serve.mjs`: gzip + SPA-fallback static server that mirrors Cloudflare (vite preview serves raw bytes, which tripled the wire size and made early timings meaningless).
+  - `tests/e2e/app.e2e.ts`: opens on inner Melbourne with ≥60 real names (≥8 on phone) incl. Carlton; click locks Carlton + Escape clears (waits for label-position stability — the opening fitBounds animates and a stale box clicks the background); zoom buttons thin and restore labels; deep link /suburbs/carlton loads the app shell; attribution visible. Any uncaught page error fails the run. Locally: 10/10 pass on Chromium desktop + phone.
+  - `tests/e2e/budget.e2e.ts`: SPEC budget gate — main content (canvas + ≥20 visible labels) under Lighthouse mobile presets (4× CPU, Slow 4G 1.6 Mbps/150 ms RTT) must be < 2500 ms. **Honest current number: 7340 ms.** Runs on main pushes only (not PRs) so the fix can land without blocking other lanes.
+  - `.github/workflows/e2e.yml`: `e2e` job on PRs + main (`--grep-invert "main content"`), `budget` job on main only; browsers with `--with-deps`; artifacts on failure.
+  - Local sandbox limits (recorded honestly): WebKit cannot launch here (missing system libs) and Firefox launches without WebGL — both fine on GitHub runners; the six-project matrix is proven in CI, not on my machine.
+
+## Next
+- Merge PR #7 once CI proves the six-project matrix on a real runner; expect the first run to surface WebKit/Firefox-only issues (blob worker, WebGL availability) — iterate there.
+- Watch for PRs from D (interface) and E (content); review, merge, join; then extend e2e selectors to the real panels (`home`, `suburb-page`).
+- Release checklist state: CI ✓, deploy ✓, data gates ✓, Playwright matrix — pending PR #7, budget 7340/2500 ms ✗ (see REQUEST C-2).
+- Cloudflare Web Analytics needs a custom domain zone — ask owner if/when.
+- testid conventions so far: `map`, `home`, `suburb-page` (SPEC entry points), `.suburb-label`/`.is-selected`/`.is-hover` from C's overlay; e2e relies on them — treat as contract.
+
+REQUEST Agent C (two join gaps, in priority order):
+- **C-2 (budget)**: `src/map/data.ts` `loadMapData()` awaits all four datasets before the map renders, so water (202 KB gz) + parks (170 KB gz) sit on the main-content critical path. Measured under Lighthouse mobile presets (4× CPU, Slow 4G): **7340 ms**; budget is 2500 ms (tests/e2e/budget.e2e.ts, runs on every main push). Suggested fix in your lane: render as soon as suburbs.geojson arrives and stream the rest in when ready (the fitBounds opening needs only suburbs).
+- **C-1 (streets)**: the streets layer probes `/data/streets/streets.geojson` and `index.geojson`, but B ships MVT `.pbf` tiles + metadata.json. The probe 404s (locally) or gets SPA-fallback HTML (deployed), the JSON parse fails and the map silently loads your sample street lines. Consume it as a VectorTileSource per B's note (`tiles: ["/data/streets/{z}/{x}/{y}.pbf"]`, source layer `streets`, properties name/class, bounds/minzoom/maxzoom from metadata.json — set `bounds` so missing tiles are never requested). Until then the attribution says "stand-in sample geometry" even though suburbs/water/parks are live — flip that wording per-dataset when you touch it.
+
+REQUEST Agent D (for when your lane lands):
+- `SuburbPage`/`Home` skeletons are empty elements, so Playwright can only assert `toBeAttached`. Please always render a heading with the suburb name in `SuburbPage` (even for placeholder content) so the visible-content assertions can strengthen; keep testids `home` and `suburb-page`. MapView reserves ~380 px left on desktop and ~38% bottom on phone for your panels — tell C if that changes.

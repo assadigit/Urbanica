@@ -27,7 +27,7 @@ Follow docs/assets/concepts: the calm overview of 03, the six-tile panel of 05. 
 ## Technology
 TypeScript, React, Vite, React Router, MapLibre (react-map-gl), Zustand, Zod, Base UI, Tailwind, Biome, Vitest, Playwright; exact versions in package.json. Node 24. Read installed docs before using a library.
 Static site on Cloudflare's free plan (no R2), SPA fallback for direct page loads, files under 25 MiB. No third-party map tiles. Cloudflare Web Analytics only.
-Data: Vicmap localities (CC BY 4.0) simplified keeping shared borders; VEAC open space (CC BY 4.0); CBD street tiles from OpenStreetMap (ODbL), self-hosted. Credit all. More sources: 13-data-sources.md.
+Data: Vicmap localities (CC BY 4.0) simplified keeping shared borders; parks from Vicmap Features of Interest reserves (CC BY 4.0) — the VEAC open space inventory it replaced needs a Datashare account; CBD street tiles from OpenStreetMap (ODbL), self-hosted. Credit all. More sources: 13-data-sources.md.
 
 ## Contracts
 src/core/contracts.ts (content schema, polygon properties, data paths) and src/core/store.ts (hover and selection) connect the parts. `suburbId` = lowercase name with hyphens; CBD is `melbourne`. Content: content/<suburbId>.json matching `suburbContent`; missing file means placeholders. Entry points: src/map/MapView.tsx, src/features/Home.tsx, src/features/SuburbPage.tsx (default exports).
