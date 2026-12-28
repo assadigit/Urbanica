@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SuburbContent } from "../core/contracts";
 import { useSelection } from "../core/store";
 import { BottomSheet } from "./BottomSheet";
@@ -35,6 +35,7 @@ beforeEach(() => {
 
 afterEach(() => {
 	cleanup();
+	vi.unstubAllGlobals();
 	useSelection.setState({ hoveredId: null, selectedId: null });
 });
 
@@ -47,6 +48,22 @@ describe("SuburbPreview", () => {
 		);
 		expect(container.textContent).toContain("Carlton");
 		expect(container.textContent).toContain("Coming later");
+	});
+
+	it("adds the compact class only when asked", () => {
+		const full = render(
+			<MemoryRouter>
+				<SuburbPreview meta={metas[1]} content={draftContent} />
+			</MemoryRouter>,
+		);
+		expect(full.container.querySelector(".u-preview")?.classList.contains("u-preview-compact")).toBe(false);
+
+		const compact = render(
+			<MemoryRouter>
+				<SuburbPreview meta={metas[1]} content={draftContent} compact />
+			</MemoryRouter>,
+		);
+		expect(compact.container.querySelector(".u-preview")?.classList.contains("u-preview-compact")).toBe(true);
 	});
 
 	it("shows draft values with the Not yet checked chip", () => {
@@ -122,6 +139,36 @@ describe("PreviewPanel", () => {
 		});
 		fireEvent.click(close);
 		expect(useSelection.getState().selectedId).toBeNull();
+	});
+
+	it("switches the whole panel to the compact variant on short desktop windows", async () => {
+		/* The full preview needs ~870px of panel; a short window must not
+		   force users to scroll the six tiles out of view. */
+		const listeners = new Set<(event: { matches: boolean }) => void>();
+		const mql = { matches: true, addEventListener: (_: string, fn: () => void) => listeners.add(fn), removeEventListener: (_: string, fn: () => void) => listeners.delete(fn) };
+		vi.stubGlobal("matchMedia", () => mql);
+		useSelection.setState({ selectedId: "carlton" });
+		const { container } = render(
+			<MemoryRouter>
+				<PreviewPanel suburbs={metas} />
+			</MemoryRouter>,
+		);
+		await waitFor(() => {
+			expect(container.textContent).toContain("Carlton");
+		});
+		expect(container.querySelector(".u-panel")?.classList.contains("u-panel-compact")).toBe(true);
+		expect(container.querySelector(".u-preview")?.classList.contains("u-preview-compact")).toBe(true);
+		/* Compact credits: one licence line, not the two full paragraphs. */
+		const line = container.querySelector(".u-credit-line");
+		expect(line?.textContent).toContain("Vicmap");
+		expect(line?.textContent).toContain("OpenStreetMap");
+		expect(container.querySelectorAll(".u-credits p")).toHaveLength(1);
+		mql.matches = false;
+		for (const fn of listeners) fn({ matches: false });
+		await waitFor(() => {
+			expect(container.querySelector(".u-panel")?.classList.contains("u-panel-compact")).toBe(false);
+		});
+		expect(container.querySelectorAll(".u-credits p")).toHaveLength(2);
 	});
 });
 

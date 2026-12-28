@@ -6,9 +6,11 @@ import { Credits } from "./Credits";
 import { loadContent, placeholderContent } from "./content";
 import { SuburbPreview } from "./SuburbPreview";
 import type { SuburbMeta } from "./suburbs";
+import { useCompactPanel } from "./useCompactPanel";
 
 /** Floating left panel: a calm intro, or a hovered/locked suburb preview. */
 export function PreviewPanel({ suburbs }: { suburbs: SuburbMeta[] }) {
+	const compact = useCompactPanel();
 	const hoveredId = useSelection((s) => s.hoveredId);
 	const selectedId = useSelection((s) => s.selectedId);
 	const select = useSelection((s) => s.select);
@@ -31,7 +33,11 @@ export function PreviewPanel({ suburbs }: { suburbs: SuburbMeta[] }) {
 	}, [meta]);
 
 	return (
-		<aside className="u-panel" data-testid="preview-panel" aria-live="polite">
+		<aside
+			className={compact ? "u-panel u-panel-compact" : "u-panel"}
+			data-testid="preview-panel"
+			aria-live="polite"
+		>
 			{meta === undefined ? (
 				<div className="u-intro">
 					<p className="u-eyebrow">{t("home.eyebrow")}</p>
@@ -45,8 +51,9 @@ export function PreviewPanel({ suburbs }: { suburbs: SuburbMeta[] }) {
 						meta={meta}
 						content={content ?? placeholderContent(meta.suburbId)}
 						onClose={selectedId === meta.suburbId ? () => select(null) : undefined}
+						compact={compact}
 					/>
-					<Credits />
+					<Credits compact={compact} />
 				</>
 			)}
 		</aside>

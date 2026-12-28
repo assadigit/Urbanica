@@ -10,15 +10,18 @@ export function SuburbPreview({
 	meta,
 	content,
 	onClose,
+	compact = false,
 }: {
 	meta: SuburbMeta;
 	content: SuburbContent;
 	/** Shown only when the suburb is locked (selected), not while hovered. */
 	onClose?: () => void;
+	/** Tighter rhythm for the panel on short desktop windows. */
+	compact?: boolean;
 }) {
 	const guide = fieldText(content.guideLine);
 	return (
-		<div className="u-preview">
+		<div className={compact ? "u-preview u-preview-compact" : "u-preview"}>
 			<div className="u-preview-top">
 				{meta.inner && <span className="u-chip">{t("preview.inner")}</span>}
 				{onClose !== undefined && (
