@@ -12,9 +12,12 @@ const load = (file) => JSON.parse(readFileSync(path.join(DATA, file), "utf8"));
 const has = (file) => existsSync(path.join(DATA, file));
 
 // Centres named by the current strategic list (Plan for Victoria, legend table), verified
-// against the written plan on 2026-12-29 — see docs/CONTEXT-SOURCES.md.
-const PFV_EXISTING = ["Box Hill (Suburban Rail Loop East Precinct)", "Broadmeadows", "Dandenong", "Epping", "Footscray", "Fountain Gate-Narre Warren", "Frankston", "Ringwood", "Sunshine"];
-const PFV_FUTURE = ["Cloverton (future)", "Cobblebank (future)"];
+// against the written plan on 2026-12-28 UTC — see docs/CONTEXT-SOURCES.md. Feature names
+// drop the plan's parenthetical qualifiers ("(future)", "(Suburban Rail Loop East Precinct)");
+// the status carries the future/existing distinction.
+const stripQualifier = (s) => s.replace(/ \((future|Suburban Rail Loop East Precinct)\)$/, "");
+const PFV_EXISTING = ["Box Hill (Suburban Rail Loop East Precinct)", "Broadmeadows", "Dandenong", "Epping", "Footscray", "Fountain Gate-Narre Warren", "Frankston", "Ringwood", "Sunshine"].map(stripQualifier);
+const PFV_FUTURE = ["Cloverton", "Cobblebank"];
 const PFV_NAMES = new Set([...PFV_EXISTING, ...PFV_FUTURE, "Melbourne central city"]);
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -103,14 +106,26 @@ describe("public/data/strategic-centres.geojson", () => {
       if (p.name === "Melbourne central city") expect(p.placeType).toBe("central_city");
       else expect(p.placeType).toBe("metropolitan_activity_centre");
     }
+    // the existing/future split of the published set is visible in the data
+    expect(fc.features.some((f) => f.properties.status === "existing")).toBe(true);
   });
 
-  it("every existing centre point lies inside the 31-LGA metropolitan coverage", () => {
+  it("every point (existing and future) lies inside the 31-LGA metropolitan coverage", () => {
     const cov = coverageGeometries();
     expect(cov.file).toMatch(/^(metro-boundary|lgas|suburbs)\.geojson$/);
+    for (const f of fc.features) expect(inCoverage(f.geometry.coordinates)).toBe(true);
+  });
+
+  it("each feature records its coordinate basis and a proportionate uncertainty", () => {
     for (const f of fc.features) {
-      if (f.properties.status !== "existing") continue;
-      expect(inCoverage(f.geometry.coordinates)).toBe(true);
+      const p = f.properties;
+      expect(p.coordinateMethod).toMatch(/Point-on-surface/);
+      expect(p.coordinateMethod).toMatch(/not an adopted|not a centre boundary/);
+      expect(typeof p.basisFeatures).toBe("string");
+      expect(p.basisFeatures).toMatch(/Vicmap (Admin LOCALITY_POLYGON|Planning PLAN_ZONE) pfi \d+/);
+      // locality anchors are coarser than activity-centre-zone anchors; never above the
+      // half-diagonal of the largest gazetted locality used (Broadmeadows ≈ 2.9 km)
+      expect(p.positionalUncertaintyM).toBeLessThanOrEqual(4000);
     }
   });
 
@@ -127,7 +142,6 @@ describe("public/data/central-city-context.geojson (published only when a verifi
     const fc = load("central-city-context.geojson");
     expect(fc.type).toBe("FeatureCollection");
     expect(fc.features.length).toBeGreaterThan(0);
-    const cov = coverageGeometries();
     const lgaBbox = (() => {
       const lgas = has("lgas.geojson") ? load("lgas.geojson") : null;
       if (!lgas) return null;

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T20:24:52.298Z",
+  "generatedAt": "2026-12-28T20:37:04.261Z",
   "sources": {
     "planZone": {
       "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Planning/FeatureServer/3/query?where=zone_code+LIKE+%27ACZ%25%27&outFields=*&f=geojson&outSR=4326&resultRecordCount=2000",
@@ -7,8 +7,21 @@
       "lastEditDate": "2026-12-26T01:20:26.422Z"
     },
     "locality": {
-      "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/11/query?where=locality_name%3D%27EPPING%27+OR+locality_name%3D%27FOOTSCRAY%27+OR+locality_name%3D%27FRANKSTON%27+OR+locality_name%3D%27NARRE+WARREN%27+OR+locality_name%3D%27RINGWOOD%27+OR+locality_name%3D%27SUNSHINE%27+OR+locality_name%3D%27MELBOURNE%27&outFields=*&f=geojson&outSR=4326&resultRecordCount=2000",
-      "featureCount": 7
+      "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/11/query?where=locality_name+IN+%28%27MELBOURNE%27%2C%27EPPING%27%2C%27FOOTSCRAY%27%2C%27FRANKSTON%27%2C%27NARRE+WARREN%27%2C%27RINGWOOD%27%2C%27SUNSHINE%27%2C%27BOX+HILL%27%2C%27BROADMEADOWS%27%2C%27DANDENONG%27%2C%27CLOVERTON%27%2C%27COBBLEBANK%27%29&outFields=*&f=geojson&outSR=4326&resultRecordCount=2000",
+      "featureCount": 11,
+      "names": [
+        "BOX HILL",
+        "BROADMEADOWS",
+        "COBBLEBANK",
+        "DANDENONG",
+        "EPPING",
+        "FOOTSCRAY",
+        "FRANKSTON",
+        "MELBOURNE",
+        "NARRE WARREN",
+        "RINGWOOD",
+        "SUNSHINE"
+      ]
     }
   },
   "centres": [
@@ -213,6 +226,91 @@
       "clearanceM": 209,
       "positionalUncertaintyM": 1300,
       "crossCheckUrl": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/11/query?geometry=%7B%22xmin%22%3A144.802246693875%2C%22ymin%22%3A-37.812624085937806%2C%22xmax%22%3A144.85921065038002%2C%22ymax%22%3A-37.7541044773244%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=locality_name%2Cpfi&f=geojson&outSR=4326"
+    },
+    {
+      "centreId": "box-hill",
+      "status": "published",
+      "method": "locality-point-on-surface",
+      "polygonPfis": [
+        "205410187"
+      ],
+      "bbox": [
+        145.11291,
+        -37.83039,
+        145.13946,
+        -37.81258
+      ],
+      "point": [
+        145.12406,
+        -37.82129
+      ],
+      "clearanceM": 848,
+      "positionalUncertaintyM": 1550
+    },
+    {
+      "centreId": "broadmeadows",
+      "status": "published",
+      "method": "locality-point-on-surface",
+      "polygonPfis": [
+        "205409926"
+      ],
+      "bbox": [
+        144.90329,
+        -37.69467,
+        144.957,
+        -37.66308
+      ],
+      "point": [
+        144.9288,
+        -37.68499
+      ],
+      "clearanceM": 1002,
+      "positionalUncertaintyM": 2950
+    },
+    {
+      "centreId": "dandenong",
+      "status": "published",
+      "method": "locality-point-on-surface",
+      "polygonPfis": [
+        "205409902"
+      ],
+      "bbox": [
+        145.19212,
+        -38.00353,
+        145.23569,
+        -37.96763
+      ],
+      "point": [
+        145.21353,
+        -37.98324
+      ],
+      "clearanceM": 1468,
+      "positionalUncertaintyM": 2800
+    },
+    {
+      "centreId": "cobblebank",
+      "status": "published",
+      "method": "locality-point-on-surface",
+      "polygonPfis": [
+        "425646095"
+      ],
+      "bbox": [
+        144.5782,
+        -37.72271,
+        144.62103,
+        -37.69406
+      ],
+      "point": [
+        144.6063,
+        -37.70672
+      ],
+      "clearanceM": 1222,
+      "positionalUncertaintyM": 2500
+    },
+    {
+      "centreId": "cloverton",
+      "status": "omitted",
+      "reason": "no bounded locality named CLOVERTON in Vicmap Admin LOCALITY_POLYGON"
     },
     {
       "centreId": "melbourne-central-city",
