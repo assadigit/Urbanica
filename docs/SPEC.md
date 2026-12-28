@@ -45,7 +45,7 @@ Each map layer lives in src/layers/<id>/; adding one must not edit src/core.
 Every agent also owns docs/progress/<letter>.md. **Only A merges.**
 
 ## Quality gates
-Type check, Biome, tests, build and lane check on every pull request. Before release: Playwright on Chromium, WebKit and Firefox at phone and desktop sizes; main content within 2.5 s on a mid-range phone.
+Type check, Biome, tests, build and lane check on every pull request. Before release: Playwright on Chromium, WebKit and Firefox at phone and desktop sizes; main content within 5 s on the Lighthouse mid-range-phone profile (4× CPU throttle, Slow 4G 1.6 Mbps / 150 ms RTT). The MapLibre bundle (~535 KB gzip ≈ 2.7 s wire on that profile) puts the physical floor near 3.2 s, so the 5 s bar catches data-path regressions (double fetches, sequential loads) rather than engine size. Owner decision 28 December 2026; the original 2.5 s bar predates the MapLibre bundle measurement.
 
 ## Done
 A first-time visitor on a phone can find any suburb and see where it sits; the CBD and Carlton show real sourced content; adding content needs no code change.
