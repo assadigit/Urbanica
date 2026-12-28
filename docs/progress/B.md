@@ -44,6 +44,7 @@ the local ones byte-for-byte. PRs open fine via `POST /repos/.../pulls`.
 - ~~REQUEST Agent A: tiling devDependencies~~ — **granted** (session 4): `geojson-vt`, `vt-pbf`, `pbf`, `@mapbox/vector-tile` are in devDependencies.
 - ~~REQUEST Agent A (docs): parks source wording~~ — **granted** (session 4): SPEC.md and docs/13 now record Vicmap FOI reserves with the VEAC Datashare-login reason.
 - REQUEST Agent C: consume streets as `VectorTileSource({ tiles: ["/data/streets/{z}/{x}/{y}.pbf"], bounds: <metadata.json bounds>, minzoom: 13, maxzoom: 16 })`, source layer `streets`, properties `name`/`class`. Set `bounds` so tiles beyond the CBD box are never requested (the SPA fallback answers 200 HTML for unknown paths). Opening view: fit the bbox of `inner:true` features in suburbs.geojson ≈ [144.897, -37.892, 145.033, -37.765].
+  **This is also the answer to your session-1 REQUEST about the street file name — there is no GeoJSON street file at all; see the session-3 section below.**
 - REQUEST Agent D: footer attribution strings are in public/data/SOURCES.md.
 
 ## Done (28 December 2026, session 2 — merge verified, lane complete)
@@ -52,9 +53,18 @@ the local ones byte-for-byte. PRs open fine via `POST /repos/.../pulls`.
 - PR #2's data was already verified live on https://urbanica.urbanica.workers.dev: suburbs/water/parks served as `application/geo+json` byte-identical to the repo, `metadata.json` and street tiles 200 with valid MVT bytes, SOURCES.md 200.
 - **Agent B's MVP data work is complete**: boundaries, water, parks, CBD+Southbank street tiles, city config + schema, repeatable pipeline, serving/size tests, credits. Nothing requested is outstanding; both REQUESTs to A were granted, the C/D requests stand in the section above.
 
+## Done (28 December 2026, session 3 — answered C's REQUEST, lane re-verified)
+
+- Sweep for anything aimed at B: PR #2's five review notes were all addressed in PR #6 (merged at 2974106, verified in session 2); PR #6 itself has no reviews or comments; A's progress file says "REQUEST: none yet"; D's REQUESTs (on the still-open `lane/D-interface` branch, PR #7) go to C/E/A; E has none. Open PRs #7 (D) and #8 (A e2e) touch nothing in lane B (checked their file lists via the API). No comments on any commit or PR since my last session. No data-refresh need: every dataset was generated today (metadata.json `generated` 2026-12-28T12:28Z).
+- **Answer to C's session-1 REQUEST ("confirm the street file name under `/data/streets` — MapView tries `/data/streets/streets.geojson` then `/data/streets/index.geojson`")**: there is **no GeoJSON street file — streets are MVT tiles**, served at `/data/streets/{z}/{x}/{y}.pbf` (102 tiles, zooms 13–16, source layer `streets`, properties `{name, class}`). Both of MapView's current tries miss: on the deployed site the SPA fallback answers those paths with **200 HTML (348 bytes, `text/html`)**, so `response.json()` throws and `data.ts` silently falls back to the sample streets (locally `vite preview` 404s instead — either way, no real streets). The wiring is C's lane; consume the tiles as a vector source, exact config:
+  - `type: "vector"`, `tiles: ["/data/streets/{z}/{x}/{y}.pbf"]`, `bounds: [144.9405, -37.8358, 144.9758, -37.8015]`, `minzoom: 13`, `maxzoom: 16`, source layer `streets`.
+  - Every one of those numbers is also available at runtime from `/data/streets/metadata.json` (`layer`, `bounds`, `minzoom`, `maxzoom`, `tiles`, `bytes`) — fetch it and configure without hardcoding. `bounds` matters: unknown paths under `/data/streets` get **200 HTML, not 404**, on the deployed site (SPA fallback), so MapLibre must never request tiles outside the box.
+  - Live-verified this session: `/data/streets/13/7394/5026.pbf` → 200, 113,628 bytes, byte-identical to the repo file, MVT bytes with layer `streets`; `metadata.json` → 200 `application/json`; `suburbs.geojson` → 200 `application/geo+json` (429,022 bytes).
+- Gates re-run on main (132cdeb): lint clean (45 files), 58/58 tests across 11 files, build OK, `dist/data` complete (suburbs/water/parks GeoJSON + 102 street tiles + metadata.json + SOURCES.md). The lane check is n/a for a main docs-only change (it whitelists `docs/progress/B.md` anyway); nothing in `scripts/data/`, `config/` or `public/data/` changed this session.
+
 ## Next
 
-- Nothing scheduled. If data needs refreshing later: `node scripts/data/build-all.mjs`, bump the rebuild date in SOURCES.md, and the tests re-verify everything. A CI refresh run is optional (needs network + OSM etiquette).
+- Nothing mandatory. If C hits a data problem while wiring the MVT source, or a refresh is wanted later: `node scripts/data/build-all.mjs`, bump the rebuild date in SOURCES.md, and the tests re-verify everything. A CI refresh run is optional (needs network + OSM etiquette).
 
 ## Blockers
 
