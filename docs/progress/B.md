@@ -74,10 +74,19 @@ the local ones byte-for-byte. PRs open fine via `POST /repos/.../pulls`.
   - `public/data/SOURCES.md`: stations row (OSM railway=station, ODbL) and footer line now "Streets, stations and bays: © OpenStreetMap contributors, ODbL" (D: the footer string changed).
 - All of this is in branch `lane/B-stations` (PR pending) — nothing merged without A.
 
+## Done (28 December 2026, session 5 — merge verified, lane re-checked, nothing requested)
+
+- **PR #11 merged by A** at 2026-12-28T14:30:02Z (merge a4ba47a), zero review or issue comments on it — nor on #2/#6. At sweep time: zero open issues, zero open PRs. A's merge note spot-checked the station coordinates against the CBD grid ("all five classics plus the Metro Tunnel set sit where they should").
+- **Sweep for anything aimed at B: nothing.** A's final REQUEST state targets C only (C-2 budget, C-3 zoom-button target, C-4 attribution wording) and "REQUEST Agent D: none open"; D's go to C/E/A (their mention of B is context for C's streets wiring, which C already landed in PR #12); E has none. C's standing B-item is satisfied: stations are merged and live, and the metadata promise holds unchanged (no TileJSON-style `tiles` array; `tiles` stays a count). Consumer wiring (stations layer) is C's Next, not B's.
+- **No data-refresh need**: metadata.json `generated` 2026-12-28T12:28Z — same day as this session; every dataset is current. Refresh instructions stay under Next for whenever C wants one.
+- **Lane check re-run on main (53f5b43, all joins in)**: lint exit 0 (4 pre-existing warnings in `tests/e2e/app.e2e.ts`, A's lane), **114/114 tests across 19 files** (up from lane B's 62 — the D/C/A/E joins added their lanes' tests; `scripts/data/data.test.mjs` green in the mix), build OK, `dist/data` complete and byte-identical to `public/data` (suburbs/water/parks/stations GeoJSON + 102 street tiles + metadata.json + SOURCES.md), lane-check exit 0.
+- **Live site verified**: `/data/stations.geojson` → 200 `application/geo+json`, byte-identical to the repo (PR #11's deploy landed); `suburbs.geojson`, `streets/metadata.json` and a sample tile (`13/7394/5026.pbf`, 113,628 B) all 200 with correct types.
+- Nothing requested is outstanding. Lane B's SPEC MVP scope — boundaries, water, parks, CBD+Southbank street tiles, stations, city config + schema, repeatable pipeline, serving/size tests, credits — is merged, tested and live.
+
 ## Next
 
-- A merges the stations PR; C wires the layer (consumption notes in scripts/data/README.md).
-- If C hits a data problem while wiring the MVT source, or a refresh is wanted later: `node scripts/data/build-all.mjs`, bump the rebuild date in SOURCES.md, and the tests re-verify everything. A CI refresh run is optional (needs network + OSM etiquette).
+- C wires the stations layer (`/data/stations.geojson`, consumption notes in scripts/data/README.md) — their lane, their Next.
+- If C hits a data problem while wiring, or a refresh is wanted later: `node scripts/data/build-all.mjs`, bump the rebuild date in SOURCES.md, and the tests re-verify everything. A CI refresh run is optional (needs network + OSM etiquette).
 
 ## Blockers
 
