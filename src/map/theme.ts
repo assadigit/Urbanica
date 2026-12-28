@@ -1,0 +1,43 @@
+/**
+ * Colour and type constants for the map.
+ * The palette follows docs/SPEC.md ("Experience and design") and the calm
+ * light treatment of docs/assets/concepts/03. Colours are kept in one place
+ * and mirrored as CSS variables in MapView.css so DOM overlays stay in sync.
+ */
+
+export const theme = {
+	/** body text colour from the spec */
+	text: "#1d1d1f",
+	/** accent colour from the spec */
+	accent: "#1a5cff",
+	/** base land / page tone behind everything */
+	land: "#f7f8fa",
+	/** faint suburb boundary */
+	outline: "#d8dce3",
+	/** suburb name at rest */
+	label: "#6b7280",
+	/** calm water fill */
+	water: "#dce7f2",
+	/** rivers, a shade deeper than still water */
+	waterLine: "#c3d7ea",
+	/** calm park fill */
+	park: "#d5e8cf",
+	/** street casing (halo) */
+	streetCasing: "#ffffff",
+	/** street centre line */
+	street: "#c3cbd8",
+	/** selected suburb fill, pale blue over the land tone */
+	selectedFill: "#1a5cff",
+	/** hover fill, barely there */
+	hoverFill: "#1a5cff",
+} as const;
+
+export const mapTypography = {
+	family: '-apple-system, BlinkMacSystemFont, "Inter", sans-serif',
+} as const;
+
+/** Paint opacities for the accent overlays (kept pale per the spec). */
+export const opacity = {
+	hover: 0.07,
+	selectedFill: 0.16,
+} as const;
