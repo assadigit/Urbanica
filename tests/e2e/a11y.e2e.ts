@@ -24,6 +24,7 @@ import {
   countVisible,
   expandSheet,
   failOnPageError,
+  flyToLocalityBand,
   isPhone,
   listVisible,
   mapSurfaces,
@@ -171,7 +172,7 @@ test.describe("contrast — WCAG 2.2 AA (CONTRACTS §6, spec §10)", () => {
         if (ratio !== null) expect(ratio, `${selector} contrast on ${surface}`).toBeGreaterThanOrEqual(4.5);
       }
     }
-    await flyToLocality(page, "carlton");
+    await flyToLocalityBand(page, "carlton");
     for (const surface of surfaces) {
       const ratio = await contrastAgainst(page, ".suburb-label", surface);
       if (ratio !== null) expect(ratio, `.suburb-label contrast on ${surface}`).toBeGreaterThanOrEqual(4.5);
@@ -198,18 +199,6 @@ test.describe("contrast — WCAG 2.2 AA (CONTRACTS §6, spec §10)", () => {
   });
 });
 
-const flyToLocality = async (page: Page, query: string) => {
-  const input = page.getByTestId("search-box").locator("input");
-  await input.click();
-  await input.fill(query);
-  await page.keyboard.press("Enter");
-  await expect
-    .poll(async () => (await snapshot(page)).band, { timeout: 20_000 })
-    .not.toBe("overview");
-  await page.waitForTimeout(600);
-  await zoomToBand(page, "locality");
-};
-
 test.describe("prefers-reduced-motion (spec §10, UI-UX-LAWS §7)", () => {
   test.use({ reducedMotion: "reduce" });
 
@@ -233,7 +222,7 @@ test.describe("prefers-reduced-motion (spec §10, UI-UX-LAWS §7)", () => {
       .poll(() => page.evaluate(runningOverlayAnimations), { timeout: 5_000, message: "no overlay animation after zooming" })
       .toBe(0);
 
-    await flyToLocality(page, "carlton");
+    await flyToLocalityBand(page, "carlton");
     expect(await countVisible(page, ".suburb-label")).toBeGreaterThanOrEqual(1);
     await expect
       .poll(() => page.evaluate(runningOverlayAnimations), { timeout: 5_000, message: "no overlay animation after a fly-to" })

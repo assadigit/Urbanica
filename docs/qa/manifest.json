@@ -1,7 +1,7 @@
 {
   "schema": "urbanica/qa-visual/1",
-  "generatedAt": "2026-12-28T21:12:36.971Z",
-  "commit": "249615fc1c3d6f0f4050c6cf4b1f3497277127bd",
+  "generatedAt": "2026-12-28T22:36:05.314Z",
+  "commit": "24dd5f8196abb92110b1aee29d56a4333b123437",
   "branch": "agent/e-qa",
   "baseURL": "http://127.0.0.1:4180",
   "environment": {
@@ -42,16 +42,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 277076,
+      "bytes": 297964,
       "hooks": {
-        "band": null,
-        "lgaLabels": 0,
+        "band": "overview",
+        "lgaLabels": 27,
         "dimLgaLabels": 0,
-        "suburbLabels": 68,
-        "callout": null,
-        "centresExisting": 0,
-        "centresFuture": 0,
-        "centreLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 7,
         "precinctLabels": 0
       }
     },
@@ -65,16 +68,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 166971,
+      "bytes": 322194,
       "hooks": {
-        "band": null,
-        "lgaLabels": 0,
-        "dimLgaLabels": 0,
-        "suburbLabels": 19,
-        "callout": null,
-        "centresExisting": 0,
+        "band": "transition",
+        "lgaLabels": 17,
+        "dimLgaLabels": 17,
+        "suburbLabels": 49,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 7,
         "centresFuture": 0,
-        "centreLabels": 0,
+        "centreLabels": 5,
         "precinctLabels": 0
       }
     },
@@ -88,16 +94,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 408267,
+      "bytes": 172978,
       "hooks": {
-        "band": null,
+        "band": "locality",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
-        "suburbLabels": 123,
-        "callout": null,
-        "centresExisting": 0,
+        "suburbLabels": 25,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 2,
         "centresFuture": 0,
-        "centreLabels": 0,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -110,15 +119,15 @@
       "file": "locality-fringe-1280x800.png",
       "status": "captured",
       "note": {
-        "locality": "Sorrento"
+        "locality": "Warburton"
       },
       "pageErrors": [],
-      "bytes": 66723,
+      "bytes": 129097,
       "hooks": {
-        "band": null,
+        "band": "locality",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
-        "suburbLabels": 2,
+        "suburbLabels": 13,
         "callout": null,
         "centresExisting": 0,
         "centresFuture": 0,
@@ -136,12 +145,12 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 280855,
+      "bytes": 95593,
       "hooks": {
-        "band": null,
+        "band": "detail",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
-        "suburbLabels": 68,
+        "suburbLabels": 1,
         "callout": null,
         "centresExisting": 0,
         "centresFuture": 0,
@@ -156,9 +165,24 @@
       "height": 800,
       "reducedMotion": false,
       "file": "legend-open-1280x800.png",
-      "status": "unavailable",
-      "note": "scope-card (Agent C's legend / scope card) is not rendered by this build",
-      "pageErrors": []
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 297964,
+      "hooks": {
+        "band": "overview",
+        "lgaLabels": 27,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 7,
+        "precinctLabels": 0
+      }
     },
     {
       "state": "council-index",
@@ -167,9 +191,24 @@
       "height": 800,
       "reducedMotion": false,
       "file": "council-index-1280x800.png",
-      "status": "unavailable",
-      "note": "council-index (Agent C) is not rendered by this build",
-      "pageErrors": []
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 297876,
+      "hooks": {
+        "band": "overview",
+        "lgaLabels": 27,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 7,
+        "precinctLabels": 0
+      }
     },
     {
       "state": "key-centres",
@@ -178,9 +217,24 @@
       "height": 800,
       "reducedMotion": false,
       "file": "key-centres-1280x800.png",
-      "status": "unavailable",
-      "note": "key-centres (Agent C) is not rendered by this build",
-      "pageErrors": []
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 299764,
+      "hooks": {
+        "band": "overview",
+        "lgaLabels": 27,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 7,
+        "precinctLabels": 0
+      }
     },
     {
       "state": "overview",
@@ -192,16 +246,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 277076,
+      "bytes": 297964,
       "hooks": {
-        "band": null,
-        "lgaLabels": 0,
+        "band": "overview",
+        "lgaLabels": 27,
         "dimLgaLabels": 0,
-        "suburbLabels": 68,
-        "callout": null,
-        "centresExisting": 0,
-        "centresFuture": 0,
-        "centreLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 7,
         "precinctLabels": 0
       }
     },
@@ -215,16 +272,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 402705,
+      "bytes": 173389,
       "hooks": {
-        "band": null,
+        "band": "locality",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
-        "suburbLabels": 123,
-        "callout": null,
-        "centresExisting": 0,
+        "suburbLabels": 26,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 2,
         "centresFuture": 0,
-        "centreLabels": 0,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -238,16 +298,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 218793,
+      "bytes": 212030,
       "hooks": {
-        "band": null,
-        "lgaLabels": 0,
+        "band": "overview",
+        "lgaLabels": 18,
         "dimLgaLabels": 0,
-        "suburbLabels": 52,
-        "callout": null,
-        "centresExisting": 0,
-        "centresFuture": 0,
-        "centreLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 3,
         "precinctLabels": 0
       }
     },
@@ -261,16 +324,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 139370,
+      "bytes": 266155,
       "hooks": {
-        "band": null,
-        "lgaLabels": 0,
-        "dimLgaLabels": 0,
-        "suburbLabels": 15,
-        "callout": null,
-        "centresExisting": 0,
-        "centresFuture": 0,
-        "centreLabels": 0,
+        "band": "transition",
+        "lgaLabels": 22,
+        "dimLgaLabels": 22,
+        "suburbLabels": 26,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 9,
+        "centresFuture": 1,
+        "centreLabels": 7,
         "precinctLabels": 0
       }
     },
@@ -284,16 +350,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 317335,
+      "bytes": 149379,
       "hooks": {
-        "band": null,
+        "band": "locality",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
-        "suburbLabels": 101,
-        "callout": null,
-        "centresExisting": 0,
+        "suburbLabels": 23,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 2,
         "centresFuture": 0,
-        "centreLabels": 0,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -306,15 +375,15 @@
       "file": "locality-fringe-1024x768.png",
       "status": "captured",
       "note": {
-        "locality": "Sorrento"
+        "locality": "Warburton"
       },
       "pageErrors": [],
-      "bytes": 63779,
+      "bytes": 106302,
       "hooks": {
-        "band": null,
+        "band": "locality",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
-        "suburbLabels": 2,
+        "suburbLabels": 10,
         "callout": null,
         "centresExisting": 0,
         "centresFuture": 0,
@@ -332,12 +401,12 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 230469,
+      "bytes": 89611,
       "hooks": {
-        "band": null,
+        "band": "detail",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
-        "suburbLabels": 52,
+        "suburbLabels": 1,
         "callout": null,
         "centresExisting": 0,
         "centresFuture": 0,
@@ -352,9 +421,24 @@
       "height": 768,
       "reducedMotion": false,
       "file": "legend-open-1024x768.png",
-      "status": "unavailable",
-      "note": "scope-card (Agent C's legend / scope card) is not rendered by this build",
-      "pageErrors": []
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 212030,
+      "hooks": {
+        "band": "overview",
+        "lgaLabels": 18,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 3,
+        "precinctLabels": 0
+      }
     },
     {
       "state": "council-index",
@@ -363,9 +447,24 @@
       "height": 768,
       "reducedMotion": false,
       "file": "council-index-1024x768.png",
-      "status": "unavailable",
-      "note": "council-index (Agent C) is not rendered by this build",
-      "pageErrors": []
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 210696,
+      "hooks": {
+        "band": "overview",
+        "lgaLabels": 18,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 3,
+        "precinctLabels": 0
+      }
     },
     {
       "state": "key-centres",
@@ -374,9 +473,24 @@
       "height": 768,
       "reducedMotion": false,
       "file": "key-centres-1024x768.png",
-      "status": "unavailable",
-      "note": "key-centres (Agent C) is not rendered by this build",
-      "pageErrors": []
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 211049,
+      "hooks": {
+        "band": "overview",
+        "lgaLabels": 18,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 3,
+        "precinctLabels": 0
+      }
     },
     {
       "state": "overview",
@@ -388,16 +502,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 249736,
+      "bytes": 277704,
       "hooks": {
-        "band": null,
-        "lgaLabels": 0,
+        "band": "overview",
+        "lgaLabels": 13,
         "dimLgaLabels": 0,
-        "suburbLabels": 19,
-        "callout": null,
-        "centresExisting": 0,
-        "centresFuture": 0,
-        "centreLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 3,
         "precinctLabels": 0
       }
     },
@@ -411,16 +528,16 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 163415,
+      "bytes": 324307,
       "hooks": {
-        "band": null,
-        "lgaLabels": 0,
-        "dimLgaLabels": 0,
-        "suburbLabels": 6,
+        "band": "transition",
+        "lgaLabels": 3,
+        "dimLgaLabels": 3,
+        "suburbLabels": 27,
         "callout": null,
-        "centresExisting": 0,
+        "centresExisting": 3,
         "centresFuture": 0,
-        "centreLabels": 0,
+        "centreLabels": 3,
         "precinctLabels": 0
       }
     },
@@ -434,16 +551,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 360041,
+      "bytes": 125700,
       "hooks": {
-        "band": null,
+        "band": "locality",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
-        "suburbLabels": 41,
-        "callout": null,
-        "centresExisting": 0,
+        "suburbLabels": 5,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 1,
         "centresFuture": 0,
-        "centreLabels": 0,
+        "centreLabels": 1,
         "precinctLabels": 0
       }
     },
@@ -456,15 +576,15 @@
       "file": "locality-fringe-390x844.png",
       "status": "captured",
       "note": {
-        "locality": "Sorrento"
+        "locality": "Warburton"
       },
       "pageErrors": [],
-      "bytes": 75627,
+      "bytes": 118356,
       "hooks": {
-        "band": null,
+        "band": "locality",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
-        "suburbLabels": 2,
+        "suburbLabels": 6,
         "callout": null,
         "centresExisting": 0,
         "centresFuture": 0,
@@ -482,16 +602,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 254914,
+      "bytes": 80634,
       "hooks": {
-        "band": null,
+        "band": "detail",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
-        "suburbLabels": 19,
-        "callout": null,
-        "centresExisting": 0,
+        "suburbLabels": 1,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 1,
         "centresFuture": 0,
-        "centreLabels": 0,
+        "centreLabels": 1,
         "precinctLabels": 0
       }
     },
@@ -502,9 +625,24 @@
       "height": 844,
       "reducedMotion": false,
       "file": "legend-open-390x844.png",
-      "status": "unavailable",
-      "note": "scope-card (Agent C's legend / scope card) is not rendered by this build",
-      "pageErrors": []
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 140643,
+      "hooks": {
+        "band": "overview",
+        "lgaLabels": 13,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 3,
+        "precinctLabels": 0
+      }
     },
     {
       "state": "council-index",
@@ -513,9 +651,24 @@
       "height": 844,
       "reducedMotion": false,
       "file": "council-index-390x844.png",
-      "status": "unavailable",
-      "note": "council-index (Agent C) is not rendered by this build",
-      "pageErrors": []
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 127470,
+      "hooks": {
+        "band": "overview",
+        "lgaLabels": 13,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 3,
+        "precinctLabels": 0
+      }
     },
     {
       "state": "key-centres",
@@ -524,9 +677,24 @@
       "height": 844,
       "reducedMotion": false,
       "file": "key-centres-390x844.png",
-      "status": "unavailable",
-      "note": "key-centres (Agent C) is not rendered by this build",
-      "pageErrors": []
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 132419,
+      "hooks": {
+        "band": "overview",
+        "lgaLabels": 13,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 3,
+        "precinctLabels": 0
+      }
     },
     {
       "state": "overview",
@@ -538,16 +706,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 249736,
+      "bytes": 277704,
       "hooks": {
-        "band": null,
-        "lgaLabels": 0,
+        "band": "overview",
+        "lgaLabels": 13,
         "dimLgaLabels": 0,
-        "suburbLabels": 19,
-        "callout": null,
-        "centresExisting": 0,
-        "centresFuture": 0,
-        "centreLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 3,
         "precinctLabels": 0
       }
     },
@@ -561,25 +732,28 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 360041,
+      "bytes": 125700,
       "hooks": {
-        "band": null,
+        "band": "locality",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
-        "suburbLabels": 41,
-        "callout": null,
-        "centresExisting": 0,
+        "suburbLabels": 5,
+        "callout": {
+          "text": "Melbourne central city",
+          "status": "official_source"
+        },
+        "centresExisting": 1,
         "centresFuture": 0,
-        "centreLabels": 0,
+        "centreLabels": 1,
         "precinctLabels": 0
       }
     }
   ],
   "totals": {
-    "files": 19,
-    "bytes": 4562929,
-    "captured": 19,
-    "unavailable": 9,
+    "files": 28,
+    "bytes": 5572672,
+    "captured": 28,
+    "unavailable": 0,
     "errors": 0
   }
 }

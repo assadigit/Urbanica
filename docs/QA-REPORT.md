@@ -1,109 +1,111 @@
 # QA Report — Geographic Integrity & Map Experience pack (Agent E)
 
-**Session 1 — harness and contract-driven gates.** Every number below was measured in this session on branch `agent/e-qa`; nothing is claimed that was not run. The integrated pass (after A, D, B and C merge) replaces §3 with the final numbers.
+**Session 2 — integrated pass.** Final numbers come from `agent/e-qa` with `origin/integration/geographic-integrity` at `20122d5` (PR #42, Agent B's polish round) merged in (`20ff94e`) plus the gate adaptations `24dd5f8`. Every number below was measured on that tree in this session; nothing is claimed that was not run.
 
 ## 1. Environment
 
 | Item | Value |
 |---|---|
-| Branch / base | `agent/e-qa` at contract commit `249615fc1c3d6f0f4050c6cf4b1f3497277127bd` (`geo-map/1.0`); harness commits `c1e6593`, `39160b3`, `d9bd122`, `a212a37`, `a10e630` |
+| Tree | `agent/e-qa` = contract `249615f` + integration `20122d5` (A #38/#40, D #36, B #37/#42, C #35/#39) + E's commits |
 | Node / npm | v24.24.0 / 11.21.3 |
-| Playwright | 1.66.1; Chromium **161.0.8219.4** (headless). WebKit and Firefox are not installed in the sandbox — the six-project suite was not run locally |
-| Sandbox | Linux 5.10 x86_64, 2 CPUs, 8 GB (shared with the other lanes; timings are noisy) |
-| Test server | `scripts/e2e/serve.mjs` (gzip + SPA fallback). Another worktree held 4173/4174 during this session, so the Chromium runs used `E2E_PORT=4190` (Playwright) and `--port 4180` (visual harness). Use **4180** from now on: 4190 is on the WHATWG bad-port list and Node's `fetch` refuses it |
+| Playwright | 1.66.1 · Chromium **161.0.8219.4** · Firefox **162.0.1** (installed this session, 0.6 GB) · WebKit 2413 installed but **cannot launch** in the sandbox (missing `libgtk-4.so.1`, `libgraphene-1.0.so.0`, `libgstgl-1.0.so.0`, `libgstcodecparsers-1.0.so.0` — system packages outside this lane; CI covers WebKit) |
+| Sandbox | Linux 5.10 x86_64, 2 CPUs, 8 GB shared with the other lanes; 1.8 GB disk free after the browser install |
+| Test server | `scripts/e2e/serve.mjs` on port **4180** (4173/4174 are held by other lanes; 4190 is a WHATWG bad port). Firefox ran on a manual `Xvfb :99` display (`xvfb-run` needs `xauth`, which is not installed) — the same recipe as CI's `xvfb-run` |
 
-## 2. Baseline on the contract commit — original harness (before any change by Agent E)
+## 2. Session-1 baseline (contract commit `249615f`, original harness) — kept for comparison
+
+`npm run lint` 93 files / 4 warnings / 0 errors · `npm test` 28 files / 232 tests · `npm run build` exit 0 (`index` 378.68 KB, `MapCanvas` 1,068.94 KB) · Chromium e2e 18 passed / 2 skipped · budget gate 4 runs: 1 failed (> 6 s, number not captured), then 4979 / 4857 / 4334 ms. The legacy opening showed 68 / 52 / 19 locality labels at 1280 / 1024 / 390 (evidence `docs/progress/evidence/E-QA/249615f-baseline-*.png`).
+
+## 3. Gates on the final tree (integrated numbers)
 
 | Command | Result |
 |---|---|
-| `npm run lint` | exit 0 — 93 files, **4 warnings** (non-null assertions in `tests/e2e/app.e2e.ts`), 0 errors |
-| `npm test` | exit 0 — **28 files, 232 tests passed** |
-| `npm run build` | exit 0 — `index-fLaVnynX.js` 378.68 KB (116.64 KB gzip), `MapCanvas-Cfp4s6kA.js` 1,068.94 KB (284.36 KB gzip); `dist/data` 3.1 MB |
-| `E2E_PORT=4174 npx playwright test --project=chromium-desktop --project=chromium-phone` | exit 0 — **18 passed, 2 skipped** (station gate on the phone projects, by design), 1.5 min |
-| `npx playwright test tests/e2e/budget.e2e.ts --project=chromium-phone` (original "≥ 20 suburb names" definition) | 4 runs: 1 failed (> 6 s, number not captured; cold build on the shared sandbox), then **4979 ms, 4857 ms, 4334 ms** — pass |
+| `npm run lint` | exit 0 — **147 files, 0 errors, 1 warning** (`src/layers/precincts/Labels.tsx:11` unused import — Agent B's file, not fixed by this lane) |
+| `npm test` | exit 0 — **44 files, 403 tests passed, 1 skipped, 0 failed** (the skip is Agent D's own gate for the absent `central-city-context.geojson`; none of E's gates skip) |
+| `npm run build` | exit 0 — `index-CL328e7K.js` **396,532 bytes** (+17.9 KB vs baseline: C's shell), `MapCanvas-CBuOGZmz.js` **1,088,814 bytes** (+19.9 KB: B's layers); `dist/data` now includes `lgas` 206 KB, `metro-boundary` 74 KB, `regional-context` 137 KB, `strategic-centres` 13 KB, `metadata` 12 KB, `qa-report` 26 KB, `suburbs` 655 KB |
+| `E2E_PORT=4180 npx playwright test --project=chromium-desktop --project=chromium-phone` | exit 0 — **55 passed, 0 failed, 3 skipped** (4.3 min; the skips are by design: phone targets on desktop, the Chromium-only budget on the phone projects is run separately, the station drag on phones) |
+| `DISPLAY=:99 E2E_PORT=4180 npx playwright test --project=firefox-desktop --project=firefox-phone` (Xvfb) | exit 0 — **54 passed, 0 failed, 4 skipped** (3.6 min) |
+| WebKit projects | **not run** — the browser cannot launch here (see §1) |
+| budget gate ×3 (`tests/e2e/budget.e2e.ts --project=chromium-phone`, main content = overview council labels + callout) | **5467 ms · 5483 ms · 5600 ms** — all pass (< 6000 ms); headroom 400–530 ms against 1000–1700 ms at baseline (§7) |
+| `node scripts/e2e/visual.mjs --port 4180` | **28 captured, 0 unavailable, 0 errors** — 28 PNGs, 5.31 MB, largest 324,307 bytes (`docs/qa/manifest.json`) |
+| `npx vitest run tests/fail-closed.test.ts` | **passed** against Agent A's real builder: the poisoned LGA layer yields `critical gate failed: lga-completeness — {"expected":31,"received":31,"missing":["YARRA RANGES"],"duplicated":[],"unexpected":["MITCHELL"]}`, exit 1, every `public/data` file byte-identical |
 
-The baseline matches `orchestrator/BASELINE.md` §3.
+### 3.1 Data gates (vitest)
 
-## 3. Gates on this branch after the harness work
+`tests/geography.test.ts` **25 passed**: the 31 LGAs with the §3.2 names (`Merri-bek`, `Merri-bek City`, `Yarra Ranges Shire`), the perimeter as their union (area within 0.5 %, bbox within 1e-4°, every LGA and locality vertex inside-or-on, independent mapshaper re-dissolve within 1 % each way), regional context (17 LGAs) never reaching inside coverage, 546 localities with the Vicmap identity and the 14 fringe Vicnames ids of BASELINE §6 (Warburton, Powelltown, Flinders, Cape Schanck, Yarra Junction, … — all absent from the legacy file), `wallan`/`kilmore`/`seymour` absent (A's qa-report logs the 37 m² Wallan sliver), `metadata.json` with Agent A's canonical keys (§3.5 information complete; the locality query is bbox-derived: 752 candidates, all received, `OBJECTID`s unique), `qa-report.json` with every §3.6 section, and the §1 size budgets. Little River (Greater Geelong) straddles the perimeter — 37.4 % of it lies inside Wyndham; A logs it as a partial locality and only the inside part ships, which the containment gate confirms.
 
-| Command | Result | Reading |
-|---|---|---|
-| `npm run lint` | exit 0 — **102 files, 0 errors, 0 warnings** | the 4 baseline warnings left with the `app.e2e.ts` rewrite (null guard instead of `box!`) |
-| `npm test` | exit 1 — **31 files: 28 passed, 3 failed; 245 tests passed, 14 failed, 14 blocked** by suite-level missing-file errors | the 28 existing files / 232 tests are unchanged and green; the red is entirely the new data gates waiting for A and D (§5.1) |
-| `npm run build` | exit 0 — identical asset hashes to the baseline | no product code touched |
-| `E2E_PORT=4190 npx playwright test --project=chromium-desktop --project=chromium-phone` | exit 1 — **11 passed, 44 failed, 3 skipped** (13.2 min); the keyboard-pick test, fixed afterwards, passed in a targeted re-run on both projects (**13 passing** on this branch) | the green tests need no contract hook (deep links, attributions, the adapted fly-to and station gates, keyboard pick + Escape); the red waits for B's hooks and A/D's files (§5.2–5.3) |
-| budget gate with the new main-content definition | **red on this branch** — no council labels exist yet | re-measure on the integrated branch; the 6 s bar is unchanged |
-| `node scripts/e2e/visual.mjs --port 4180` | **19 captured, 9 unavailable, 0 errors — 19 PNGs, 4.35 MB, largest 408,267 bytes** | `docs/qa/manifest.json`; the captures are the pre-contract baseline (§6) |
+`tests/context-data.test.ts` **7 passed**: `strategic-centres.geojson` (11 points: 9 existing centres, 1 future, 1 `central_city` anchor; https sources; retrieval dates; existing points inside the perimeter; `sourceDate` at month precision). `central-city-context.geojson` is **not shipped** — an accepted, documented limitation (Hoddle Grid Plan figure and City of Melbourne pages unreachable; `docs/CONTEXT-SOURCES.md` §4, `orchestrator/SPEC-CORRECTIONS.md`). Per the orchestrator's decision its three gates assert the fallback contract when the file is absent: the block is recorded in `docs/CONTEXT-SOURCES.md`; exactly one `central_city` feature exists, named as an anchor ("Melbourne central city", no boundary claim) and placed inside the Melbourne LGA and the perimeter; and the overview `.cbd-callout` is a point anchor with `data-geometry-kind="point"` and `data-geometry-status="official_source"` (e2e). When the file ships, the same gates run the full CONTRACTS §4.1 checks instead.
 
-## 4. Legacy assertions the contract supersedes
+### 3.2 Visual manifest against CONTRACTS §7 and UI-UX-LAWS §8
 
-Each change below is the minimum needed to keep a legacy gate meaningful under the contract; every behavioural assertion that the contract does not touch is kept verbatim.
-
-| # | Legacy assertion (file) | Contract clause | What replaced it |
+| State | 1280×800 | 1024×768 | 390×844 |
 |---|---|---|---|
-| 1 | `app.e2e.ts` "opens on inner Melbourne with real suburb names": > 60 (desktop) / > 8 (phone) visible `.suburb-label` at `/`, including "Carlton" | §5.3 overview band — "No locality labels"; §5.4 opening view — full metropolitan overview; §7 floors | "opens on the metropolitan overview": `data-zoom-band="overview"`, ≥ 20 / ≥ 10 `.lga-label[data-lga-id]`, **0** `.suburb-label`, one `.cbd-callout` |
-| 2 | `app.e2e.ts` "clicking a suburb locks it; Escape clears": precondition — Carlton's label visible at the opening | §5.4 | the camera reaches inner Melbourne at the locality band through the search box, then Escape clears; hover → select → Escape assertions unchanged |
-| 3 | `app.e2e.ts` "zoom buttons zoom the map and thin the labels": > 8 labels at `/` and the count **drops** after zoom-in from the opening | §5.3 — the overview shows 0 locality labels and zooming in adds them | the same drop/rise assertions run in the inner-Melbourne locality band |
-| 4 | `flyto.e2e.ts` tests 1 and 3: wait for "Carlton" visible at `/` | §5.3 | test 1 waits for the painted canvas; test 3 flies to Carlton and clears the selection so Carlton is fully in view and unselected; the flight, free-area and no-move assertions are unchanged |
-| 5 | `stations.e2e.ts`: wait for > 60 `.suburb-label` at `/` | §5.3 | wait for the painted canvas; the search → zoom → drag → station-name assertions are unchanged |
-| 6 | `budget.e2e.ts`: main content = canvas + ≥ 20 `.suburb-label` | §5.3 / §7 — locality labels are hidden at the overview; the overview's main content is the council labels and the CBD callout | canvas + ≥ 10 visible `.lga-label[data-lga-id]` + the visible callout (the phone floors); 6 s bar, profile and measurement unchanged |
+| overview | band overview · **27 council labels** · **0 locality** · callout "Melbourne central city" (point, official_source) · **10 existing + 1 future** markers · 7 centre labels | 18 · 0 · callout · 10 + 1 · 3 | **13** · **0** · callout · **10** + 1 · 3 |
+| transition | 17 council labels all `is-dim` · 49 locality labels entering · callout · 7 markers | 22 dim · 26 · callout · 9 | 3 dim · 27 · callout hidden (collision) · 3 |
+| locality-inner (Carlton) | band locality · **25 locality labels** · 0 council | locality · 23 · 0 | locality · 5 · 0 |
+| locality-fringe | **Warburton**, locality band, 13 labels | Warburton · 10 | Warburton · 6 |
+| selected (Carlton) | detail band, the selected label, callout | same | same |
+| legend-open, council-index, key-centres | captured | captured | captured (in the expanded sheet) |
+| reduced motion (overview, locality-inner) | 27 / 0 and 25 — identical to the normal-motion shots | — | 13 / 0 and 5 |
 
-Not changed: `tests/e2e/flyto.e2e.ts` test 2 (deep link), the deep-link and attribution tests of `app.e2e.ts`, `tests/data.test.ts`, and every gate under `src/**` and `scripts/data/**`.
+§7 floors: desktop ≥ 20 council, 0 locality, callout, ≥ 8 existing markers — met; phone ≥ 10 council, 0 locality, callout, ≥ 6 markers — met; locality band in inner Melbourne ≥ 20 locality labels on desktop — met. §8 checklist, reviewed on the captures: white/soft-white dominant; no blurred regional basemap under text; regional context dissolves to white toward the edges with no hard band or dark vignette; the active perimeter is sharp and continuous; council labels own the overview while locality labels stay hidden; the CBD anchor callout and the strategic-centre context are visible and correctly named ("locality anchor point, not a boundary" in the legend); Cobblebank renders as a dashed muted ring and the legend carries the "Future … planned place marker" entry; the phone keeps the context through the callout, the markers and the Key centres list.
 
-## 5. What waits for which lane
+## 4. Triage of the failures seen on the merged tree
 
-### 5.1 Agent A — geography (`tests/geography.test.ts`, `tests/fail-closed.test.ts`)
-- `config/city.json`: the four legacy knobs (`metro.extraLgasInsideUrbanGrowthBoundary`, `metro.bboxWgs84`, `dropBelowAreaM2`, `sources.urbanGrowthArea`) must be gone (§2).
-- `lgas.geojson`, `metro-boundary.geojson`, `regional-context-lgas.geojson`, `metadata.json`, `qa-report.json` are absent → 3 suite-level errors + the size budgets. `suburbs.geojson` lacks the source-identity properties, the fringe localities Warburton, Powelltown, Flinders, Cape Schanck and Yarra Junction, and carries `little-river` (Greater Geelong).
-- The fail-closed gate fails on "builder must exist" until `scripts/data/build-geography.mjs` lands; the poisoning (a stub Vicmap Admin server answering the LGA layer with 30 canonical LGAs + MITCHELL) is then to be confirmed against A's real query interface.
+(a) expectation legitimately superseded · (b) product regression · (c) harness issue.
 
-### 5.2 Agent D — context data (`tests/context-data.test.ts`)
-- `central-city-context.geojson` and `strategic-centres.geojson` are absent (6 gates). `central-precincts.geojson` is optional by contract and passes when absent.
+| Gate | Symptom | Cat. | Resolution |
+|---|---|---|---|
+| central-city-context ×3 (vitest) | file absent | (a) orchestrator decision 1 | fallback-contract assertions, no skip (§3.1) |
+| strategic-centres provenance (vitest) | `sourceDate: "2025-03"` | (a) | §4.2 fixes no format; a publication month is honest precision — accepted |
+| metadata.json source keys (vitest) | `catalogUrl` key; `ReferenceError: isHttpsUrl` (E's own missing import) | (c) + (a) A's canonical keys | pinned to A's keys; import fixed; locality count = bbox-derived candidates |
+| shell surfaces (a11y, overview, visual) | `getByTestId` resolved to the panel **and** sheet copies; `type="search"` is role `searchbox`; disclosures open by default so Enter closes them; phone surfaces sit in the collapsed sheet | (c) | visible instance (`filter({ visible: true })`), labelled input, flip-both-ways keyboard check, `expandSheet` |
+| future centres distinct (overview) | the dashed ring is drawn on `.centre-marker-dot` | (c) | style signature includes the dot child |
+| reduced motion (a11y) | 13 "animations" = MapLibre's 0.01 ms font-size reflow transitions; one zoom step from the opening stays in the overview band (§5.4: opening z ≈ 8.3–9.3 / 7.2–7.8) | (c) | ignore ≤ 50 ms transitions; step to the transition band |
+| choosing a council (overview) | Yarra Ranges fits below z 9.5, so the band stays overview although the camera moved (27 → 20 council labels, the label centred in the free area) | (c) | observed through the fitted council's label and the council count |
+| attribution (overview) | control collapsed to ⓘ; wording is the orchestrator's splice ("Locality, council and metropolitan perimeter boundaries: Vicmap …", no literal "Vicmap Admin" / "LGA") | (a) + (c) | open ⓘ; assert the spliced wording (Vicmap, council boundaries, the 31-council dissolve, Plan for Victoria) |
+| app.e2e "thin the labels" (phone) | 5 locality labels at the inner-Melbourne locality band; the legacy floor (> 8) came from the old opening | (a) §7 sets no phone locality floor | floor ≥ 3, the drop and the recovery are checked |
+| flyto ×3, overview locality-band, deep link (pre-#42 tree) | selection camera / deep-link root cause | (b) **fixed by Agent B's PR #42** | green on the final tree |
+| map-label contrast (pre-#42 tree) | `.centre-label` below 4.5:1 on the regional tone | (b) **fixed by PR #42** | re-measured in §5 |
+| Firefox desktop: "thin the labels", locality floor 19 vs 20 | the selection flight was still running when the driver clicked (software rendering), so zoom clicks were overridden and labels were counted mid-flight | (c) | `settleCamera` waits for the band and the selected label's transform to settle; Firefox now 54/54 |
 
-### 5.3 Agent B — map layers (`tests/e2e/overview.e2e.ts`, `tests/e2e/a11y.e2e.ts`, the budget gate)
-- `[data-testid="map"]` carries no `data-zoom-band` (29 e2e failures name it directly); no `.lga-label`, `.cbd-callout`, `.centre-marker`, `.centre-label` exist, so the §7 floors, the identity checks, the band transitions, the marker target sizes and the map-label contrast cannot be evaluated yet. The other failures fail on `/data/lgas.geojson` / `/data/strategic-centres.geojson` not being served (8) or on the budget's council labels.
-- The attribution test additionally expects "Vicmap Admin" + "LGA" (§5.7).
+**No product regression remains open on the final tree.** Observations that are not failures are listed in §7.
 
-### 5.4 Agent C — shell (`tests/e2e/overview.e2e.ts`, `tests/e2e/a11y.e2e.ts`)
-- `scope-card`, `council-index`, `key-centres` are not rendered (the visual harness records them as unavailable). The gates use C's declared `data-testid`s plus the contract's accessible names ("Show {name} on the map", "Filter councils").
+## 5. Accessibility findings (final tree)
+
+| Check | Result |
+|---|---|
+| Contrast, map labels (computed colour vs surface) | locality `#5c6270` (PR #42): **5.75** on land `#f7f8fa`, 5.35 regional `#eef0f3`, **4.88 water `#dce7f2`, 4.74 parks `#d5e8cf`** — session 1 measured `#6b7280` at 4.55 / 4.23 / **3.86 / 3.75** (below AA over water and parks). Council `#1d1d1f` 15.84 on land; centre labels `#3a3a3c` 10.68; future centre label `#5c6270` 5.75 |
+| Contrast, UI text (nearest opaque surface) | all measured ≥ 4.5:1 (muted `#6e6e73` 5.07 on white, 4.66 on `#f5f5f7`) |
+| Targets ≥ 44 px (phone) | zoom buttons, sheet toggle, map-key toggle, list entries and centre markers all ≥ 44×44 |
+| Focus visibility | Tab reaches the zoom buttons with a visible outline; disclosures toggle from the keyboard both ways |
+| Accessible names | zoom buttons, search combobox, skip link, sheet toggle, map-key / council / key-centres toggles, "Show {name} on the map" entries, labelled "Filter councils" input |
+| Reduced motion | overview floors hold; zoom buttons still move the camera; no overlay animation runs (B sets `transition: none` for `.lga-label` and `.zoom-button` under reduce; MapLibre's reflow transitions excluded) |
+| Keyboard list alternative | search combobox: ArrowDown/Enter picks, Escape clears; council index and key centres are button lists |
 
 ## 6. Visual harness
 
-```bash
-npm run build && node scripts/e2e/visual.mjs --port 4180     # writes docs/qa/*.png + manifest.json
-node scripts/e2e/visual.mjs --only overview,transition --viewports desktop,phone   # subsets
-```
+`npm run build && node scripts/e2e/visual.mjs --port 4180` (subsets: `--only`, `--viewports`). States per §7 / §8 plus reduced-motion pairs; the manifest records the commit, environment and the observed §5.2 hooks per shot. Evidence copies: `docs/progress/evidence/E-QA/24dd5f8-*.png` (final tree) and `249615f-baseline-*.png` (session 1).
 
-States (CONTRACTS §7, UI-UX-LAWS §8): `overview`, `transition`, `locality-inner`, `locality-fringe` (Warburton → Flinders → Sorrento fallback, recorded), `selected` (Carlton through the search box), `legend-open`, `council-index`, `key-centres`, plus `overview` and `locality-inner` under `prefers-reduced-motion` on desktop and phone. Every shot records the observed §5.2 hooks in the manifest; a surface the build does not render is `unavailable`, never faked. Limits: each PNG < 400 KB, the set < 10 MB.
+## 7. Observations and remaining risks (not failures)
 
-Baseline captures on `249615f` (`docs/qa/`, evidence copies in `docs/progress/evidence/E-QA/`): the legacy inner-Melbourne opening with 68 / 52 / 19 locality labels (1280 / 1024 / 390), no council labels, no callout, no markers; legend, council index and key centres unavailable; the fringe shot is Sorrento.
+1. **Budget headroom shrank**: 5467 / 5483 / 5600 ms against 4334–4979 ms at baseline. The opening now fetches the LGA, perimeter, regional-context and centres files beside a larger `suburbs.geojson` (655 KB vs 429 KB). A noisier CI runner could cross 6 s; worth a look by A/B (e.g. the regional-context file is not needed for the first paint).
+2. **Phone locality density**: 5 locality labels in inner Melbourne at the locality band on 390×844 (25 on desktop; the legacy opening showed 19). §7 sets no phone floor; recorded for B's calibration.
+3. **Lint warning** in `src/layers/precincts/Labels.tsx:11` (unused `useEffect`) — Agent B.
+4. **WebKit** is unverified locally; CI's WebKit projects are the only evidence.
+5. The callout is a **point anchor** this round; the Hoddle Grid outline stays blocked as documented by Agent D.
 
-## 7. Tolerances and operational definitions (declared once)
+## 8. Superseded legacy assertions (unchanged from session 1)
 
-| Gate | Definition |
-|---|---|
-| Perimeter tolerance | 100 m: clipped localities share the perimeter edge and separately simplified products move shared edges by tens of metres; a real regional leak is kilometres |
-| Perimeter = union of the 31 LGAs | area within 0.5 % of the LGA sum; bbox within 1e-4°; every LGA and locality vertex inside-or-on; an independent mapshaper `-dissolve` of `lgas.geojson` clipped by the shipped perimeter within 1 % each way |
-| Regional context is context only | no regional vertex strictly inside the perimeter (deeper than the tolerance) |
-| Fringe regression | `suburbId` present **and** `vicnamesId` equal to the BASELINE §6 value |
-| Regional exclusions | `wallan`, `kilmore`, `seymour` absent; Little River is covered by the general containment gate (it may legitimately straddle the perimeter — to confirm in A's qa-report on integration) |
-| Context retrieval dates | real `YYYY-MM-DD`, ≥ 2026-01-01, ≤ UTC today + 1 day |
-| Existing centre inside coverage | point inside-or-within 1 km of the perimeter (digitised points) |
-| CBD not an LGA proxy | area < 50 % of the Melbourne LGA |
-| Contrast | 4.5:1 (WCAG 2.2 AA, normal text): UI text vs its nearest opaque background (axe's method); map labels vs the map shell's `--u-land` / regional tone + white |
-| Visible element | not `display:none` / `visibility:hidden` / opacity 0, with a non-empty box |
+| # | Legacy assertion | Contract clause | Replacement |
+|---|---|---|---|
+| 1 | `app.e2e.ts` "> 60 / > 8 locality labels at the opening, incl. Carlton" | §5.3, §5.4, §7 | overview band, ≥ 20 / ≥ 10 council labels, 0 locality labels, one callout |
+| 2 | `app.e2e.ts` "Carlton label visible at the opening" (click test precondition) | §5.4 | reach inner Melbourne through the search box, clear, then hover → select → Escape |
+| 3 | `app.e2e.ts` "zoom-in from the opening drops the label count" | §5.3 | same drop/recovery in the inner-Melbourne locality band |
+| 4 | `flyto.e2e.ts` 1 and 3: "Carlton visible at the opening" | §5.3 | painted canvas / fly and clear; flight and no-move assertions unchanged |
+| 5 | `stations.e2e.ts`: "> 60 locality labels at the opening" | §5.3 | painted canvas |
+| 6 | `budget.e2e.ts`: "≥ 20 suburb names" | §5.3, §7 | canvas + ≥ 10 council labels + callout; 6 s bar unchanged |
 
-## 8. Findings in other lanes (path, expected vs actual, reproduction)
+## 9. Tolerances and operational definitions
 
-1. **`config/city.json` (A)** — expected (§2): no `metro.extraLgasInsideUrbanGrowthBoundary`, `metro.bboxWgs84`, `dropBelowAreaM2`, `sources.urbanGrowthArea`; actual: all four present. Repro: `npx vitest run tests/geography.test.ts -t "legacy coverage knobs"`.
-2. **`public/data/suburbs.geojson` (A, legacy file)** — expected: `warburton`, `powelltown`, `flinders`, `cape-schanck`, `yarra-junction` present with their Vicnames ids and `localityName/gazettedName/vicnamesId/pfi/ufi` on every feature; actual: those five are absent (the fixed bbox), properties are `{suburbId, name, inner}` only, and `little-river` (Greater Geelong) is present. Repro: `npx vitest run tests/geography.test.ts -t "fringe regression|source identity"`.
-3. **`src/map/MapView.tsx`, `src/map/MapCanvas.tsx` (B)** — expected (§5.2): `data-zoom-band` on `[data-testid="map"]`, `.lga-label[data-lga-id]`, `.cbd-callout[data-geometry-status]`, `.centre-marker[data-centre-id][data-status]`; actual: none rendered. Repro: `E2E_PORT=4180 npx playwright test tests/e2e/overview.e2e.ts --project=chromium-desktop`.
-4. **`src/features/Home.tsx` (C)** — expected (§6): scope card, council index, key centres; copy "Metropolitan Melbourne" (never "Greater Melbourne"); actual: none of the three surfaces, and the panel reads "489 suburbs across greater Melbourne" (C's branch already changes the string). Repro: `E2E_PORT=4180 npx playwright test tests/e2e/overview.e2e.ts -g "scope card"`.
-5. **`src/map/MapView.css` (B, observation for the label calibration)** — `.suburb-label` `#6b7280` measures 4.55:1 on land `#f7f8fa` (AA, barely), 4.23:1 on the regional tone `#eef0f3`, 3.86:1 over water `#dce7f2` and 3.75:1 over parks `#d5e8cf`. Locality labels only pass AA on the active-land tone.
-6. **Process hazard (orchestrator, `orchestrator/AGENT-RULES.md` §5)** — the rule suggests `pkill -f serve.mjs`. Observed: lane B's shell ran `pkill -f "serve.mjs --port 4174"`, which killed lane E's Playwright server mid-run (connection-refused cascade) and then served B's build on the same port. REQUEST: per-lane ports, kill by PID (`kill %1`), never `pkill -f serve.mjs`.
-
-## 9. Limitations of this session
-
-- WebKit and Firefox were not run (not installed); the new gates avoid canvas input and should be engine-safe, but that is unverified.
-- `metadata.json` `sources` entries and `qa-report.json` sections are matched by key patterns because §3.5/§3.6 do not fix key names; pin them to A's names on integration.
-- The contract says centre layers are non-interactive (§5.1) yet gives centre markers a 44 px tap target on phone (§5.2); the phone target gate checks the marker box as §5.2 says. Clarification requested.
+Unchanged from session 1: perimeter tolerance 100 m; perimeter = union of the 31 LGAs (area 0.5 %, bbox 1e-4°, vertex containment, mapshaper re-dissolve 1 %); fringe = `suburbId` + BASELINE §6 `vicnamesId`; `wallan`/`kilmore`/`seymour` absent; retrieval dates real, ≥ 2026-01-01, ≤ UTC today + 1 day; `sourceDate` `YYYY-MM` or `YYYY-MM-DD`; existing centres inside-or-within 1 km; a shipped CBD outline < 50 % of the Melbourne LGA; contrast 4.5:1; "visible" = not `display:none` / `visibility:hidden` / opacity 0, with a box.

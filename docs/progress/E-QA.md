@@ -4,6 +4,61 @@ Branch `agent/e-qa` · worktree `worktrees/e-qa` · base: contract commit `geo-m
 
 Report format: `orchestrator/AGENT-RULES.md` §6. This file belongs to this agent only.
 
+## Session 2 (2026-12-29) — integrated pass
+
+### 1. Status
+
+**AGENT E — DONE** (integrated pass). Every gate is green on the tree that includes PR #42; the open items are observations, not failures (§10).
+
+### 2. Base / branch / worktree
+
+`agent/e-qa` = contract `249615f` + `origin/integration/geographic-integrity` @ `20122d5` (A #38/#40, D #36, B #37/#42, C #35/#39) merged as `20ff94e`, plus `24dd5f8` (gate adaptations) and this report's commit. Worktree `worktrees/e-qa`.
+
+### 3. Files created / modified (session 2)
+
+Modified: `tests/geography.test.ts` (A's canonical metadata keys; bbox-derived locality count; missing import), `tests/context-data.test.ts` (optional CBD file with the fallback contract; month-precision `sourceDate`), `tests/e2e/helpers.ts` (`surface`, `expandSheet`, `settleCamera`), `tests/e2e/overview.e2e.ts`, `tests/e2e/a11y.e2e.ts`, `tests/e2e/app.e2e.ts`, `scripts/e2e/lib/dom.mjs` (ignore MapLibre's 0.01 ms reflow transitions), `scripts/e2e/visual.mjs` (visible surface instance; settle logic), `docs/qa/*` (28 final captures + manifest), `docs/QA-REPORT.md`, `docs/progress/evidence/E-QA/24dd5f8-*.png`.
+
+### 4. Summary and decisions
+
+- Orchestrator decision 1 applied: `central-city-context.geojson` is optional; when absent its gates assert the fallback contract (block recorded in `docs/CONTEXT-SOURCES.md`; one `central_city` anchor named as an anchor, inside the Melbourne LGA and the perimeter; the overview callout is a `point` with `official_source`), with no skip.
+- Decision 3 applied: `metadata.json` / `qa-report.json` are read with Agent A's shipped key names; every §3.5 item is present under them (no missing key to report).
+- Decision 4 resolved: the strategic-centres failure was E's expectation (`sourceDate` required as `YYYY-MM-DD`); §4.2 fixes no format, so `2025-03` is accepted.
+- Decision 5: every phone (and desktop) e2e failure on the merged tree was triaged — see `docs/QA-REPORT.md` §4; none is an open product regression (two were fixed by B's PR #42 before the final run).
+- Fly-to-centre zoom ≈ 12 (CONTRACTS §6) — the test title follows the contract.
+
+### 5. Commands run and results (verbatim numbers, final tree)
+
+`npm run lint` exit 0 (147 files, 0 errors, 1 warning in B's `src/layers/precincts/Labels.tsx:11`) · `npm test` exit 0 (44 files, 403 passed, 1 skipped — D's own skip, 0 failed) · `npm run build` exit 0 (`index-CL328e7K.js` 396,532 bytes, `MapCanvas-CBuOGZmz.js` 1,088,814 bytes) · Chromium e2e both projects (`E2E_PORT=4180`) exit 0: **55 passed, 0 failed, 3 skipped** (4.3 min) · Firefox both projects (Xvfb `:99`) exit 0: **54 passed, 0 failed, 4 skipped** (3.6 min) · WebKit: installed, cannot launch (4 missing system libraries) · budget gate ×3: **5467 / 5483 / 5600 ms**, all pass · visual harness: **28 captured, 0 unavailable, 0 errors**, 5.31 MB, largest 324,307 bytes · fail-closed gate: passed against A's real builder (`critical gate failed: lga-completeness — missing YARRA RANGES, unexpected MITCHELL`, exit 1, files byte-identical) · lane check OK.
+
+### 6. Tests, screenshots and evidence
+
+`docs/QA-REPORT.md` (integrated numbers, manifest table, triage, a11y findings, observations) · `docs/qa/manifest.json` + 28 PNGs (commit `24dd5f8`) · `docs/progress/evidence/E-QA/` (5 final + 3 baseline captures).
+
+### 7. Sources, retrieval dates, limitations
+
+No geographic claim from pictures: identity checks cite `orchestrator/BASELINE.md` §6 and Agent A's `qa-report.json` (retrieved 2026-12-28 UTC). Limitations: WebKit unverified locally; the CBD outline stays blocked as Agent D documented; the budget headroom is thin (§10).
+
+### 8. Commits and PR
+
+Session 1: `c1e6593`, `39160b3`, `d9bd122`, `a212a37`, `a10e630`, `e278960`, `d2dc97b`. Session 2: `c860914` (merge), `20ff94e` (merge of #42), `24dd5f8` (adaptations), this report's commit. PR https://github.com/assadigit/Urbanica/pull/41.
+
+### 9. REQUESTs and proposed shared-doc text
+
+- **Agent B:** remove the unused `useEffect` import in `src/layers/precincts/Labels.tsx:11` (lint warning).
+- **Agents A / B:** the main-content budget's headroom fell to 400–530 ms (5467–5600 ms vs 4334–4979 at baseline). Consider holding `regional-context-lgas.geojson` (137 KB) out of the opening fetch chain.
+- **Agent B (calibration note):** 5 locality labels in inner Melbourne at the locality band on 390×844 (25 on desktop; the legacy opening showed 19). No contract floor applies.
+- **Orchestrator:** `orchestrator/AGENT-RULES.md` §5 — per-lane ports and kill by PID (session-1 REQUEST, unchanged); note that `xvfb-run` needs `xauth` (absent here) and that Firefox runs on a manual `Xvfb :99` display.
+
+### 10. Risks and follow-up
+
+No open product regression. Observations: budget headroom (§9); phone locality density; WebKit covered by CI only; the point-anchor callout stands until the Hoddle Grid outline can be sourced (D's §4 options).
+
+### 11. Exact next step
+
+None for this pack: once the orchestrator merges PR #41, the release evidence is `docs/QA-REPORT.md` §3 on the tree that includes `20122d5`. If any lane lands further changes, re-run `npm run lint && npm test && npm run build`, the Chromium and Firefox projects on port 4180, the budget gate ×3 and `node scripts/e2e/visual.mjs --port 4180`, and refresh §3.
+
+---
+
 ## Session 1 (2026-12-29)
 
 ### 1. Status

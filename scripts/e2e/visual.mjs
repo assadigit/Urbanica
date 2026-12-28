@@ -84,8 +84,25 @@ async function until(fn, timeout, step = 200) {
 }
 
 const bands = ["overview", "transition", "locality", "detail"];
+/** waits until the zoom band and the selected label's transform read the same twice (a flight has landed) */
+async function settleCamera(page, timeout = 20_000) {
+	let previous = "";
+	const end = Date.now() + timeout;
+	for (;;) {
+		const state = await page.evaluate(() => {
+			const band = document.querySelector('[data-testid="map"]')?.getAttribute("data-zoom-band") ?? "";
+			const selected = document.querySelector(".suburb-label.is-selected");
+			return `${band}|${selected instanceof HTMLElement ? selected.style.transform : ""}`;
+		});
+		if (state !== "" && state === previous) return state;
+		if (Date.now() > end) return state;
+		previous = state;
+		await sleep(300);
+	}
+}
 async function zoomToBand(page, target) {
 	const targetIndex = bands.indexOf(target);
+	await settleCamera(page);
 	for (let i = 0; i < 6; i++) {
 		const current = await page.evaluate(zoomBand);
 		if (current === target) return current;
@@ -97,7 +114,8 @@ async function zoomToBand(page, target) {
 		}
 		const index = bands.indexOf(current);
 		await page.getByRole("button", { name: index < targetIndex ? "Zoom in" : "Zoom out" }).click();
-		await sleep(500);
+		await sleep(400);
+		await settleCamera(page, 5_000);
 	}
 	return page.evaluate(zoomBand);
 }

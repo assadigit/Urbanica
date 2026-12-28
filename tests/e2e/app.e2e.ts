@@ -13,7 +13,7 @@
  * docs/progress notes.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { failOnPageError, waitForMap } from "./helpers";
+import { failOnPageError, waitForMap, zoomToBand } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
 	// any uncaught page error fails the test that was running
@@ -35,17 +35,8 @@ const innerMelbourneLocalityBand = async (page: Page) => {
 	await page.keyboard.press("Escape");
 	await expect(page.locator(".suburb-label.is-selected")).toHaveCount(0);
 	// the selection camera lands in the detail band; step back into locality
-	await page.waitForTimeout(600);
-	for (let i = 0; i < 4; i++) {
-		const band = await page.locator('[data-testid="map"]').getAttribute("data-zoom-band");
-		if (band === "locality") break;
-		expect(band, "data-zoom-band on the map shell (CONTRACTS §5.2)").not.toBeNull();
-		await page.getByRole("button", { name: band === "detail" ? "Zoom out" : "Zoom in" }).click();
-		await page.waitForTimeout(450);
-	}
-	await expect
-		.poll(() => page.locator('[data-testid="map"]').getAttribute("data-zoom-band"))
-		.toBe("locality");
+	// once the flight has settled (a click during the flight is overridden)
+	await zoomToBand(page, "locality");
 };
 
 test("opens on the metropolitan overview with council names and no locality names", async ({ page }) => {
