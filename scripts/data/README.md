@@ -1,8 +1,11 @@
-# Data pipeline (Agent B)
+# Data pipeline
 
-Builds the files served from `public/data/`: suburb boundaries, water, parks,
-CBD+Southbank street tiles, CBD+Southbank railway stations, and
-CBD+Southbank landmarks. Repeatable —
+Builds the files served from `public/data/`: the geographic products (locality
+boundaries, the 31 LGA polygons, the derived metropolitan perimeter, regional
+context LGAs, build metadata and the QA report), water, parks, CBD+Southbank
+street tiles, CBD+Southbank railway stations, and CBD+Southbank landmarks.
+The geographic step is owned by Agent A (geography) in the geographic-integrity
+pack; the scope it implements is `docs/GEOGRAPHIC-SCOPE.md`. Repeatable —
 every knob lives in
 [`config/city.json`](../../config/city.json) (described by
 [`config/city.schema.json`](../../config/city.schema.json)); the scripts only
@@ -13,7 +16,7 @@ and summarised in `public/data/SOURCES.md` (shown to users as credits).
 
 ```bash
 npm install                      # mapshaper, geojson-vt, vt-pbf (all in devDependencies)
-node scripts/data/build-suburbs.mjs    # boundaries first: others depend on these
+node scripts/data/build-geography.mjs  # geographic products first: parks clips to this coverage
 node scripts/data/build-water.mjs
 node scripts/data/build-parks.mjs
 node scripts/data/build-streets.mjs     # OSM grid fetch; ~40 s; be gentle, it sleeps
@@ -30,7 +33,12 @@ go to `/tmp`, nothing large lands in the repo.
 
 | File | Content | Size when built (28 Dec 2026) |
 |---|---|---|
-| `public/data/suburbs.geojson` | 489 metro localities: `suburbId`, `name`, `inner` (35 inner) | 429 KB |
+| `public/data/suburbs.geojson` | 546 bounded localities clipped to the 31-LGA coverage: `suburbId`, `name`, `inner` (35 inner) plus Vicmap identity (`localityName`, `gazettedName`, `vicnamesId`, `pfi`, `ufi`); simplified for display (DP 25 m) | 930 KB |
+| `public/data/lgas.geojson` | the 31 complete LGA polygons: `lgaId`, `lgaCode`, `name`, `officialName`, `sourceName`, `absCode`, `pfi`, `ufi`; shared borders identical (one DP 25 m pass) | 206 KB |
+| `public/data/metro-boundary.geojson` | one feature, the derived perimeter (dissolve of the 31 LGAs): `id: metro-31-lga`, `label`, `derivedFrom`, `lgaCount` | 74 KB |
+| `public/data/regional-context-lgas.geojson` | 17 adjoining non-metro LGAs (Mitchell included) as context only, same properties as `lgas.geojson` (DP 100 m) | 137 KB |
+| `public/data/metadata.json` | build provenance: definition id, commit, script versions, sources (counts, retrieval and edit dates), bbox, counts, processing, QA status | 11 KB |
+| `public/data/qa-report.json` | every gate with its numbers, per-source completeness proofs, logged slivers and partial localities, the independent dissolve comparison, fringe results | 23 KB |
 | `public/data/water.geojson` | 932 polygons: bays, rivers, lakes | 817 KB |
 | `public/data/parks.geojson` | 2450 park polygons | 787 KB |
 | `public/data/streets/{z}/{x}/{y}.pbf` | 102 MVT tiles, zooms 13–16, layer `streets` | 1.1 MB total, max tile 113 KB |
@@ -40,12 +48,67 @@ go to `/tmp`, nothing large lands in the repo.
 
 ## How the metro area is defined
 
-31 metropolitan LGAs (list in the config) plus the part of Mitchell Shire inside
-the urban growth boundary, taken as the Mitchell part of the GAIC growth
-corridor polygons (Vicmap Planning PLAN_UGA, `zone_code='GAIC'` — GAIC land is
-by definition inside the Melbourne UGB). Localities are clipped to that area;
-the northernmost surviving suburb is Whittlesea; Beveridge is in, Kilmore,
-Seymour and Wallan are out.
+**Active coverage is the complete Vicmap Admin property-aligned polygons of the
+31 metropolitan LGAs** (`metro.lgaNames` in the config — the only list). The
+perimeter is a dissolve of those polygons; the bbox for the locality query is
+derived from that dissolve at build time. There is no fixed query envelope, no
+extra LGA list and no blanket minimum area any more: Mitchell Shire, the Urban
+Growth Boundary, the Metropolitan Planning Levy area and the ABS GCCSA are
+never part of the coverage (`docs/GEOGRAPHIC-SCOPE.md`).
+
+`build-geography.mjs` (spec §5.1 order):
+
+1. Query `LGA_POLYGON` by `lga_name IN (...)` **without an envelope**; assert
+   exactly 31 features, one per name, valid geometry, stable ids.
+2. Project to EPSG:7855 (GDA2020 / MGA zone 55) and dissolve with mapshaper
+   `-dissolve` (polygon clipping with repair). Gates: one valid feature; its
+   area equals the sum of the 31 LGA areas (no overlaps, no gaps); the bbox is
+   the dissolve's bbox.
+3. Query `LOCALITY_POLYGON` by that bbox with `resultOffset` paging in
+   `OBJECTID` order and a completeness proof: the service count
+   (`returnCountOnly`) must equal the features received, `OBJECTID`s must be
+   unique across pages and the last page must not carry
+   `exceededTransferLimit`. 752 candidates on 2026-12-28.
+4. Clip the candidates to the exact dissolve (the bbox was only the fetch
+   filter). 567 localities touch the coverage; 21 are numerical slivers
+   (effective width 2·area÷perimeter below the 1 m tolerance — sub-resolution
+   hairlines along shared borders such as Wallan 37 m² / 0.05 m) and are logged
+   one by one in `qa-report.json`; 546 are published, 24 of them partial
+   (Little River 37 % inside, Beveridge 34 % — its City of Whittlesea part; its
+   Mitchell part is clipped away —, Kinglake West 41 %, …). Gisborne appears
+   only as the 0.02 % (15,221 m²) of its polygon that the source places inside
+   Hume and Melton.
+5. Properties per `CONTRACTS.md` §3.1; `suburbId` rule unchanged, duplicate
+   names suffixed in `pfi` order (none on 2026-12-28).
+6. Display copy: mapshaper `-simplify dp interval=25 keep-shapes` on the
+   projected coordinates, one pass per layer so shared borders stay identical;
+   detached parts are never dropped (7 restored from analytical geometry). The
+   build measures the displacement (25.00 m, i.e. exactly the interval) and the
+   area change (+0.005 %) and fails beyond `interval + 1 m`. The legacy
+   percentage setting displaced boundaries by up to 1,488 m.
+7. Independent reference: the same 31 polygons re-fetched as Esri JSON
+   (`f=json`), converted by ring containment, dissolved with the legacy
+   arc-merge algorithm (`-dissolve no-repair`): symmetric difference 0 m²,
+   boundary displacement 0 m, per-LGA deltas 0, one part and no holes on both
+   sides.
+8. Gates (33), budgets, then an atomic publish: files are written to a temp
+   directory and renamed into `public/data/` only after every gate passes; any
+   failure exits non-zero and leaves the previous files untouched.
+   `URBANICA_FETCH_LIMIT` is a dry-run test hook: refused when `CI` is set,
+   honoured only with `URBANICA_ALLOW_TEST_HOOKS=1`, never publishes.
+
+Measurements are in metres (EPSG:7855); published files are WGS84 rounded to
+1e-5° (about 1 m). Display locality edges can cross the display perimeter by up
+to the simplification interval where a locality boundary and the LGA boundary
+run together — the analytical geometry does not (the residual outside the
+coverage is 0 m²).
+
+Regional context: every LGA not in the list that intersects the coverage bbox
+expanded by 0.12° / 0.10° (`geography.regionalMarginDeg`) — 17 on 2026-12-28:
+Mitchell, Macedon Ranges, Moorabool, Hepburn, Greater Geelong, Queenscliffe,
+Surf Coast, Bass Coast, South Gippsland, Wellington, Latrobe, Baw Baw,
+Murrindindi, Mansfield, and the three unincorporated alpine-resort / island
+areas. They are context only; none has any area inside the coverage.
 
 ## Notes and deviations
 
@@ -94,10 +157,13 @@ Seymour and Wallan are out.
   `amenity=library` — not one of the six landmark classes — so the library
   appears through its La Trobe Reading Room (`tourism=attraction`), the
   attraction OSM actually gives it. REQUEST logged in `docs/progress/B.md`.
-- **Shared borders**: all suburbs are simplified in one mapshaper pass, so
-  adjacent suburbs share identical border vertices (verified for
-  melbourne/carlton, carlton/parkville, richmond/abbotsford,
-  southbank/south-wharf).
+- **Shared borders**: suburbs, LGAs and regional LGAs are each simplified in
+  one mapshaper pass, so adjacent polygons of the same layer share identical
+  border vertices.
+- **Parks and water** clip to envelopes and thresholds of their own
+  (`water.bboxWgs84`, `water.minAreaM2`, `parks.*`); parks are clipped to the
+  31-LGA coverage (dissolved from `LGA_POLYGON`), so the next parks rebuild
+  drops only reserves that lay inside the retired Mitchell ∩ GAIC area.
 
 ## Tile consumption (for Agent C)
 
@@ -163,7 +229,19 @@ no build):
   - `config/city.json` validates against `config/city.schema.json`
     (validator included, no extra dependency) and satisfies semantic
     invariants JSON Schema cannot express (bbox ordering, zoom ordering,
-    31 metro LGAs + Mitchell, inner LGAs ⊆ metro LGAs);
+    the canonical 31 metro LGAs and nothing else under `metro`, inner LGAs ⊆
+    metro LGAs); the retired knobs (`metro.extraLgasInsideUrbanGrowthBoundary`,
+    `metro.bboxWgs84`, `dropBelowAreaM2`, `sources.urbanGrowthArea`) and a 32nd
+    LGA are rejected by the schema;
+  - `scripts/data/geography.test.mjs` — the geographic gates of spec §6.1–§6.3
+    on the shipped files: 31 LGAs with the canonical names, the perimeter equals
+    the LGA union and is derived from `LGA_POLYGON`, Mitchell and every other
+    regional LGA outside active coverage (Wallan outside every polygon;
+    Beveridge keeps only its Whittlesea part), every locality centroid inside
+    the perimeter, candidate-versus-clip accounting (published + logged slivers
+    = intersecting), no blanket minimum area, unique ids, the fringe localities
+    present and the regional ones absent, provenance and the independent
+    dissolve within tolerance, size budgets, content ids and the 35 inner flags.
   - `parseOsmXml` (the shared OSM XML parser) pins the shape that
     displaced a station in the first stations build: a self-closing
     `<node/>` directly before a paired `<node>…</node>` must not steal

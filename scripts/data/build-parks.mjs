@@ -11,24 +11,18 @@ import { CONFIG, arcgisGeojson, log, mapshaperJson, writeJson, areaM2 } from "./
 const { metro } = CONFIG;
 const PARK_SUBTYPES = ["park", "gardens", "city square", "conservation park", "zoo"]; // cemetery excluded
 
-// 1. metro clip area
-const lgaWhere = `lga_name IN (${[...metro.lgaNames, ...metro.extraLgasInsideUrbanGrowthBoundary].map((n) => `'${n}'`).join(",")})`;
+// 1. coverage clip area: the dissolve of the 31 complete metro LGA polygons (the same
+//    definition build-geography.mjs certifies; Mitchell and every other LGA are excluded)
+const lgaWhere = `lga_name IN (${metro.lgaNames.map((n) => `'${n}'`).join(",")})`;
 const lgas = await arcgisGeojson({ url: CONFIG.sources.lga.url, where: lgaWhere, outFields: "lga_name" });
-const uga = await arcgisGeojson({ url: CONFIG.sources.urbanGrowthArea.url, where: "zone_code='GAIC'", envelope: metro.bboxWgs84, outFields: "lga" });
-const mitchell = lgas.features.filter((f) => f.properties.lga_name === "MITCHELL");
-const ugaMitchell = mapshaperJson(
-  { uga, mitch: { type: "FeatureCollection", features: mitchell } },
-  ["-clip", "mitch.geojson"],
-).features;
-const metroArea = {
-  type: "FeatureCollection",
-  features: [...lgas.features.filter((f) => metro.lgaNames.includes(f.properties.lga_name)), ...ugaMitchell],
-};
+if (lgas.features.length !== metro.lgaNames.length) throw new Error(`expected ${metro.lgaNames.length} metro LGAs, got ${lgas.features.length}`);
+const dissolved = mapshaperJson({ area: lgas }, ["-dissolve", "target=area"]);
+const metroArea = dissolved.type === "FeatureCollection" ? dissolved : { type: "FeatureCollection", features: dissolved.geometries.map((geometry) => ({ type: "Feature", properties: {}, geometry })) };
 
 // 2. park reserves in the metro bbox
 const where = `feature_type='reserve' AND feature_subtype IN (${PARK_SUBTYPES.map((s) => `'${s}'`).join(",")})`;
 log("fetching parks:", where);
-const parks = await arcgisGeojson({ url: CONFIG.sources.parks.url, where, envelope: metro.bboxWgs84, outFields: "name,feature_subtype" });
+const parks = await arcgisGeojson({ url: CONFIG.sources.parks.url, where, envelope: CONFIG.parks.bboxWgs84, outFields: "name,feature_subtype" });
 log(`park candidates in bbox: ${parks.features.length}`);
 
 // 3. clip to metro, drop slivers, keep name
@@ -37,8 +31,8 @@ const clipped = mapshaperJson(
   ["-clip", "area.geojson", "-filter-fields", "name"],
 );
 // keep parks visible at city overview zoom; smaller named reserves worth a dot
-const minBig = CONFIG.dropBelowAreaM2;
-const minNamed = CONFIG.dropBelowAreaM2 / 2.5;
+const minBig = CONFIG.parks.minAreaM2;
+const minNamed = CONFIG.parks.minNamedAreaM2;
 const kept = clipped.features.filter((f) => {
   const a = areaM2(f.geometry);
   return a >= minBig || (f.properties.name && a >= minNamed);
