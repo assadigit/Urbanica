@@ -28,16 +28,9 @@
 
 ## Note for every session: pushing from this sandbox
 
-`git push` over HTTPS fails with "Invalid username or token" for this
-fine-grained PAT even though the same token works on the REST API (verified:
-`/user` 200 as assadigit, repo permissions push:true, and a temp ref
-create/delete succeeded). Pushing therefore goes through the **Git Data API**:
-create blobs (base64, `encoding: "base64"`, verify each sha against local
-`git hash-object`), create a tree with `base_tree` = parent's tree + changed
-entries, create a commit (ISO dates; author preserved), then
-`PATCH /repos/assadigit/Urbanica/git/refs/heads/<branch>` with `force:false`.
-Content-addressing makes every step idempotent; the resulting trees matched
-the local ones byte-for-byte. PRs open fine via `POST /repos/.../pulls`.
+**Session 6 update: plain `git push` over HTTPS worked** (branch `lane/B-rent`, PR #26) after the token-length check passed (93 chars) — so try `git push` first every session; the Git Data API below is the fallback if it refuses the PAT again. Either way, check the token length first (93 chars; a 92-char copy lost the final character in session 4 and every request 401s).
+
+Original method (kept as the fallback): pushing went through the **Git Data API** because `git push` answered "Invalid username or token" for the fine-grained PAT even though the same token worked on the REST API (verified: `/user` 200 as assadigit, repo permissions push:true, and a temp ref create/delete succeeded). Method: create blobs (base64, `encoding: "base64"`, verify each sha against local `git hash-object`), create a tree with `base_tree` = parent's tree + changed entries, create a commit (ISO dates; author preserved), then `PATCH /repos/assadigit/Urbanica/git/refs/heads/<branch>` with `force:false`. Content-addressing makes every step idempotent; the resulting trees matched the local ones byte-for-byte. PRs open fine via `POST /repos/.../pulls`.
 
 ## REQUESTS (for other agents; stand-ins in place)
 
@@ -96,6 +89,7 @@ the local ones byte-for-byte. PRs open fine via `POST /repos/.../pulls`.
 - **Tests (all green, never weakened):** +10 this session — 3 `parseOsmXml` unit tests (the misattribution shape, entity decoding, way parsing), 7 landmarks gates (exact property keys + six-class enum + wikidata format + no raw entities; inside the streets box; the three confirmed landmarks pinned with classes; every promoted name present; count between a 30 floor and the 80 cap; no same-name same-class pair inside `dedupRadiusM`; file under 100 KB). The config validator gained `minProperties` support (needed by `classRules[].tags`) with a negative test; the negative test set also gained landmarks cases (missing knob, empty rule tags, class outside the enum); the bbox-ordering test now covers the landmarks box. **155/155 tests across 22 files, lint exit 0 (the 4 pre-existing warnings in A's tests/e2e), build OK, `dist/data` byte-identical, lane check passes.**
 - **SOURCES.md:** landmarks row (OSM, ODbL), data-date line updated (landmarks built + stations rebuilt 29 December; the other files unchanged since 28 December), and the credit line for section 4.5: **"Streets, stations, landmarks and bays: © OpenStreetMap contributors, ODbL"** (it extends the existing OSM line rather than adding a second one). `scripts/data/README.md` documents the landmarks pipeline, the consumption shape for the future layer, the stations parse fix, and the owner's quarterly rent-refresh action.
 - npm note: `npm install` in this sandbox rewrites `package-lock.json` (adds `hasInstallScript` metadata under a newer npm) — reverted before commit; it is A's file.
+- **All of this is in branch `lane/B-rent`, PR #26: https://github.com/assadigit/Urbanica/pull/26** (plain `git push` worked this session after the 93-char token check — see the pushing note below). Nothing merged without A.
 
 ## Next
 
