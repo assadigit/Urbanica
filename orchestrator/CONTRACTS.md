@@ -195,7 +195,7 @@ The map opens on the **full metropolitan overview**: the `metro-boundary` geomet
 
 Rendering treatment only — never geometry. Acceptance: active coverage and the perimeter stay crisp; regional context progressively dissolves to pure white toward the canvas edges and UI zones with no hard band, dark vignette, blur filter or grey overlay. Suggested technique (B may choose another that meets the laws): an `image` source whose picture is generated at runtime from the metro-boundary geometry (the polygon drawn on an offscreen canvas, heavily blurred, inverted → white where far from the metro, transparent inside and near it), georeferenced with image `coordinates` over the metro bbox plus a margin, placed as a layer directly above `regional-context-*` and below `lgas-fill`. Faint regional outlines remain visible near the perimeter and vanish with distance. Lock markers / "Outside MVP coverage" labels are optional, sparse and never inside active coverage.
 
-### 5.6 Theme tokens (B adds to `src/map/theme.ts`; C imports the same object for legend swatches)
+### 5.6 Theme tokens (committed in `src/map/theme.ts` by the contract; B calibrates the values, C imports the same object for legend swatches)
 
 | Token | Purpose | Starting value |
 |---|---|---|
@@ -221,8 +221,9 @@ B extends the map attribution line in `src/map/MapView.tsx` to name Vicmap Admin
 ## 6. Interface contract (Agent C implements; E tests)
 
 - **Scope card / legend** (desktop, in or beside the existing left panel; phone, inside the bottom sheet's empty state): entries for *Metropolitan Melbourne — 31 council areas (active coverage)*, *Outside MVP coverage — regional context*, *Hoddle Grid (CBD core) / central-city overlay* (stating official vs indicative from the data's `geometryStatus`), *Metropolitan Activity Centre — strategic place marker, not a boundary*, and *Future centre* only when the data contains `status: "future"` features. Swatches come from `theme` (§5.6). No Urban Growth Boundary entry.
-- **Council index**: a searchable list of the 31 councils read from `/data/lgas.geojson` through `fetchDataJson(DATA.lgas)` (no second download); selecting an entry flies the map to that LGA *(B exposes a `flyToLga(lgaId)`-style store action or event — if a store change is needed B files a REQUEST)*. Hidden or reduced on phones to a compact, accessible list.
-- **Key centres list**: an accessible list of strategic centres (existing and future marked distinctly) from `/data/strategic-centres.geojson`, used on narrow viewports where labels are decluttered.
+- **Council index**: a searchable list of the 31 councils read from `/data/lgas.geojson` through `fetchDataJson(DATA.lgas)` (no second download). Choosing an entry asks the map to fly to that LGA by dispatching `window.dispatchEvent(new CustomEvent("urbanica:fly-to-lga", { detail: { lgaId } }))`; B listens and fits the LGA polygon (no store change). Hidden or reduced on phones to a compact, accessible list.
+- **Key centres list**: an accessible list of strategic centres (existing and future marked distinctly) from `/data/strategic-centres.geojson`, used on narrow viewports where labels are decluttered. Choosing an entry dispatches `urbanica:fly-to-centre` with `{ centreId }`; B fits the view around the centre point (zoom ≈ 13, reduced motion honoured).
+- **Cross-lane events (no shared file edits):** `urbanica:fly-to-lga` (`detail.lgaId`, a `LgaProps.lgaId`) and `urbanica:fly-to-centre` (`detail.centreId`). Both are dispatched on `window` by C and consumed by B. Neither changes the selection store.
 - **Surfaces**: headings, cards, search and the legend sit on white / soft-white (`--u-surface`, `--u-panel`) with the existing borders and shadows. No full-map overlay gradients in `src/design`/`src/features` — the fade belongs to the map (B).
 - **i18n**: all new strings in `src/i18n/en.ts` (English), consumed through `t()`.
 - **Copy rules**: "locality" in methodology/attribution; "suburb" allowed in search copy; "31 council areas" only with the data present; "Outside MVP coverage" rather than "locked".

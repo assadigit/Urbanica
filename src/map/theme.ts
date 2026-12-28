@@ -34,6 +34,32 @@ export const theme = {
 	selectedFill: "#1a5cff",
 	/** hover fill, barely there */
 	hoverFill: "#1a5cff",
+	/**
+	 * Geographic-integrity contract tokens (orchestrator/CONTRACTS.md
+	 * §5.6). Names are the contract; Agent B calibrates the values and
+	 * Agent C's legend swatches import them here so map and legend cannot
+	 * drift apart.
+	 */
+	/** metropolitan coverage perimeter (derived from the 31 LGAs) — the strongest geographic outline */
+	perimeter: "#1f7a8c",
+	/** internal LGA boundary — quieter than the perimeter */
+	lgaOutline: "#b8c2cb",
+	/** out-of-scope regional context fill */
+	regionalLand: "#eef0f3",
+	/** out-of-scope regional context edge */
+	regionalOutline: "#dde2e7",
+	/** central-city / Hoddle Grid outline accent */
+	centralCity: "#8a5a00",
+	/** central-city tint, extremely light */
+	centralCityFill: "rgba(255, 214, 140, 0.25)",
+	/** existing Metropolitan Activity Centre marker */
+	centreDot: "#1d1d1f",
+	/** future / planned Metropolitan Activity Centre marker */
+	centreFuture: "#8e8e93",
+	/** central-city precinct outline */
+	precinctOutline: "#c9b37e",
+	/** council label text */
+	councilLabel: "#1d1d1f",
 } as const;
 
 export const mapTypography = {
