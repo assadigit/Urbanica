@@ -36,7 +36,13 @@ const clipped = mapshaperJson(
   { parks, area: metroArea },
   ["-clip", "area.geojson", "-filter-fields", "name"],
 );
-const kept = clipped.features.filter((f) => areaM2(f.geometry) >= CONFIG.dropBelowAreaM2 / 10);
+// keep parks visible at city overview zoom; smaller named reserves worth a dot
+const minBig = CONFIG.dropBelowAreaM2;
+const minNamed = CONFIG.dropBelowAreaM2 / 2.5;
+const kept = clipped.features.filter((f) => {
+  const a = areaM2(f.geometry);
+  return a >= minBig || (f.properties.name && a >= minNamed);
+});
 log(`park polygons after clip and sliver drop: ${kept.length}`);
 
 // 4. simplify, round to ~1 m

@@ -68,11 +68,19 @@
       "track"
     ]
   },
+  "water": {
+    "bays": [
+      { "query": "Port Phillip", "name": "Port Phillip Bay" },
+      { "query": "Western Port", "name": "Western Port Bay" }
+    ],
+    "nominatim": "https://nominatim.openstreetmap.org/search"
+  },
+  "userAgent": "UrbanicaData/1.0 (data build; contact: urbanica@atomicmail.io)",
   "simplify": {
     "suburbsPercent": 3,
     "waterPercent": 4,
     "parksPercent": 4,
-    "streetsPercent": 0.8,
+    "streetsPercent": 100,
     "precision": 1e-5
   },
   "dropBelowAreaM2": 50000,
