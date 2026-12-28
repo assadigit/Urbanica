@@ -1,0 +1,44 @@
+{
+	"suburbId": "abbotsford",
+	"guideLine": {
+		"status": "draft",
+		"value": "Yarra-side suburb of Victoria Park, Abbotsford Convent arts precinct and Little Saigon dining",
+		"source": "https://en.wikipedia.org/wiki/Abbotsford,_Victoria",
+		"date": "2026-12-29"
+	},
+	"tiles": {
+		"lifestyle": {
+			"status": "draft",
+			"value": "Little Saigon restaurants",
+			"source": "https://en.wikipedia.org/wiki/Abbotsford,_Victoria",
+			"date": "2026-12-29"
+		},
+		"affordability": {
+			"status": "placeholder"
+		},
+		"areaType": {
+			"status": "draft",
+			"value": "Working-class Victorian terraces",
+			"source": "https://en.wikipedia.org/wiki/Abbotsford,_Victoria",
+			"date": "2026-12-29"
+		},
+		"transport": {
+			"status": "draft",
+			"value": "Two stations, trams 109",
+			"source": "https://en.wikipedia.org/wiki/Abbotsford,_Victoria",
+			"date": "2026-12-29"
+		},
+		"knownFor": {
+			"status": "draft",
+			"value": "Victoria Park, Skipping Girl",
+			"source": "https://en.wikipedia.org/wiki/Abbotsford,_Victoria",
+			"date": "2026-12-29"
+		},
+		"essentials": {
+			"status": "draft",
+			"value": "Dights Falls, children's farm",
+			"source": "https://en.wikipedia.org/wiki/Abbotsford,_Victoria",
+			"date": "2026-12-29"
+		}
+	}
+}

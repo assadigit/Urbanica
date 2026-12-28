@@ -1,0 +1,44 @@
+{
+	"suburbId": "flemington",
+	"guideLine": {
+		"status": "draft",
+		"value": "Melbourne Cup home since 1861; cottages and terraces around Racecourse Road shops",
+		"source": "https://en.wikipedia.org/wiki/Flemington,_Victoria",
+		"date": "2026-12-29"
+	},
+	"tiles": {
+		"lifestyle": {
+			"status": "draft",
+			"value": "Racecourse Road shops, cafés",
+			"source": "https://en.wikipedia.org/wiki/Flemington,_Victoria",
+			"date": "2026-12-29"
+		},
+		"affordability": {
+			"status": "placeholder"
+		},
+		"areaType": {
+			"status": "draft",
+			"value": "Cottages, terraces, housing towers",
+			"source": "https://en.wikipedia.org/wiki/Flemington,_Victoria",
+			"date": "2026-12-29"
+		},
+		"transport": {
+			"status": "draft",
+			"value": "Two stations, two trams",
+			"source": "https://en.wikipedia.org/wiki/Flemington,_Victoria",
+			"date": "2026-12-29"
+		},
+		"knownFor": {
+			"status": "draft",
+			"value": "Melbourne Cup, Flemington Racecourse",
+			"source": "https://en.wikipedia.org/wiki/Flemington,_Victoria",
+			"date": "2026-12-29"
+		},
+		"essentials": {
+			"status": "draft",
+			"value": "Twelve parks and ovals",
+			"source": "https://en.wikipedia.org/wiki/Flemington,_Victoria",
+			"date": "2026-12-29"
+		}
+	}
+}
