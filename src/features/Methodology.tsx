@@ -9,7 +9,15 @@ import { t } from "../i18n";
  * that context overlays declare official versus indicative geometry.
  * "Locality" is the term here; "suburb" stays in the search copy.
  */
-export function Methodology({ generatedAt, covered }: { generatedAt: string | null; covered: boolean }) {
+export function Methodology({
+	generatedAt,
+	localities,
+	covered,
+}: {
+	generatedAt: string | null;
+	localities: number | null;
+	covered: boolean;
+}) {
 	const [open, setOpen] = useState(false);
 	const bodyId = useId();
 
@@ -27,7 +35,7 @@ export function Methodology({ generatedAt, covered }: { generatedAt: string | nu
 			</button>
 			<div id={bodyId} className="u-disclosure-body u-methodology" hidden={!open}>
 				<p>{covered ? t("methodology.perimeter") : t("methodology.perimeterUncounted")}</p>
-				<p>{t("methodology.localities")}</p>
+				<p>{localities !== null ? t("methodology.localityCount", { count: localities }) : t("methodology.localities")}</p>
 				<p>{t("methodology.context")}</p>
 				{generatedAt !== null && <p>{t("methodology.generated", { date: generatedAt })}</p>}
 			</div>

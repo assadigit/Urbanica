@@ -5,7 +5,7 @@ import { theme } from "../map/theme";
 import { CouncilIndex } from "./CouncilIndex";
 import { KeyCentres } from "./KeyCentres";
 import { Methodology } from "./Methodology";
-import { hasExistingCentre, hasFutureCentre, type ScopeData } from "./scope";
+import { centralCityAnchor, hasExistingCentre, hasFutureCentre, type ScopeData } from "./scope";
 
 /**
  * A legend swatch (decorative: the entry's text carries the meaning, so
@@ -38,7 +38,10 @@ export function Swatch({
  * - "31 council areas" is said only when the council index holds exactly
  *   the 31 metropolitan LGAs (scope.covered); otherwise neutral copy.
  * - the central-city entry is named from the data ("Hoddle Grid (CBD
- *   core)") and says official or indicative from `geometryStatus`.
+ *   core)") and says official or indicative from `geometryStatus`. While
+ *   central-city-context.geojson is absent, no outline exists, so the
+ *   card instead names the central-city strategic centre as a locality
+ *   anchor point — never a Hoddle Grid or CBD boundary claim.
  * - the existing-centre entry needs at least one existing centre, the
  *   future-centre entry at least one `status: "future"` feature.
  * - there is no Urban Growth Boundary entry.
@@ -58,6 +61,9 @@ export function ScopeCard({
 	const [open, setOpen] = useState(defaultOpen);
 	const bodyId = useId();
 	const future = hasFutureCentre(scope.centres);
+	/* No central-city geometry → fall back to the central-city centre as an
+	   anchor point, with the same accent the outline would use. */
+	const anchor = scope.centralCity.length === 0 ? centralCityAnchor(scope.centres) : undefined;
 
 	return (
 		<section className="u-scope" data-testid="scope-card" data-open={open}>
@@ -103,6 +109,12 @@ export function ScopeCard({
 							</span>
 						</li>
 					))}
+					{anchor !== undefined && (
+						<li className="u-legend-row" data-entry="central-city" data-geometry-status="anchor">
+							<Swatch kind="centre" color={theme.centralCity} />
+							<span>{t("scope.centralCityAnchor", { name: anchor.name })}</span>
+						</li>
+					)}
 					{hasExistingCentre(scope.centres) && (
 						<li className="u-legend-row" data-entry="centre">
 							<Swatch kind="centre" color={theme.centreDot} />
@@ -119,7 +131,7 @@ export function ScopeCard({
 				<div className="u-scope-tools">
 					<CouncilIndex councils={scope.councils} onPick={onPickLga} />
 					<KeyCentres centres={scope.centres} onPick={onPickCentre} />
-					<Methodology generatedAt={scope.generatedAt} covered={scope.covered} />
+					<Methodology generatedAt={scope.generatedAt} localities={scope.localities} covered={scope.covered} />
 				</div>
 			</div>
 		</section>

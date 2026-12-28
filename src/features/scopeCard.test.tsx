@@ -12,8 +12,8 @@ const councils31 = Array.from({ length: 31 }, (_, index) => ({
 }));
 
 const centres: KeyCentre[] = [
-	{ centreId: "a", name: "Centre A", status: "existing" },
-	{ centreId: "b", name: "Centre B", status: "future" },
+	{ centreId: "a", name: "Centre A", status: "existing", placeType: "metropolitan_activity_centre" },
+	{ centreId: "b", name: "Centre B", status: "future", placeType: "metropolitan_activity_centre" },
 ];
 
 const full: ScopeData = {
@@ -21,6 +21,7 @@ const full: ScopeData = {
 	centres,
 	centralCity: [{ name: "Hoddle Grid (CBD core)", geometryStatus: "official_source" }],
 	generatedAt: "29 December 2026",
+	localities: 546,
 	covered: true,
 };
 
@@ -59,7 +60,7 @@ describe("ScopeCard legend (CONTRACTS §6)", () => {
 	});
 
 	it("omits data-dependent entries when their data is absent", () => {
-		const empty: ScopeData = { councils: [], centres: [], centralCity: [], generatedAt: null, covered: false };
+		const empty: ScopeData = { councils: [], centres: [], centralCity: [], generatedAt: null, localities: null, covered: false };
 		const { container, queryByText } = card(empty);
 		expect(rows(container)).toEqual(["active", "regional"]);
 		expect(queryByText(/central-city overlay/)).toBeNull();
@@ -68,6 +69,28 @@ describe("ScopeCard legend (CONTRACTS §6)", () => {
 		expect(container.querySelector('[data-testid="key-centres"]')).toBeNull();
 		/* the methodology and the key itself stay */
 		expect(container.querySelector('[data-testid="methodology"]')).not.toBeNull();
+	});
+
+	it("falls back to the central-city centre as a locality anchor point (no Hoddle Grid claim) while the context file is absent", () => {
+		const anchor: ScopeData = {
+			...full,
+			centralCity: [],
+			centres: [{ centreId: "mcc", name: "Melbourne central city", status: "existing", placeType: "central_city" }, ...centres],
+		};
+		const { container, getByText, queryByText } = card(anchor);
+		expect(rows(container)).toEqual(["active", "regional", "central-city", "centre", "centre-future"]);
+		expect(getByText("Melbourne central city — locality anchor point, not a boundary")).toBeTruthy();
+		expect(queryByText(/Hoddle Grid/)).toBeNull();
+		expect(queryByText(/Official source geometry|Indicative derived extent/)).toBeNull();
+		expect(container.querySelector('[data-entry="central-city"]')?.getAttribute("data-geometry-status")).toBe("anchor");
+		const swatch = container.querySelector<HTMLElement>('[data-entry="central-city"] .u-swatch');
+		expect(swatch?.style.getPropertyValue("--u-swatch").trim()).toBe(theme.centralCity);
+	});
+
+	it("shows no central-city row at all without geometry or a central-city centre", () => {
+		const none: ScopeData = { ...full, centralCity: [], centres: [{ centreId: "a", name: "Centre A", status: "existing", placeType: "metropolitan_activity_centre" }] };
+		const { container } = card(none);
+		expect(rows(container)).toEqual(["active", "regional", "centre"]);
 	});
 
 	it("states indicative when the central-city geometry is derived", () => {
@@ -79,14 +102,14 @@ describe("ScopeCard legend (CONTRACTS §6)", () => {
 	});
 
 	it("shows the future-centre entry only when a future centre exists", () => {
-		const existingOnly = { ...full, centres: [{ centreId: "a", name: "Centre A", status: "existing" as const }] };
+		const existingOnly = { ...full, centres: [{ centreId: "a", name: "Centre A", status: "existing" as const, placeType: "metropolitan_activity_centre" as const }] };
 		const { container, queryByText } = card(existingOnly);
 		expect(rows(container)).toEqual(["active", "regional", "central-city", "centre"]);
 		expect(queryByText(/Future Metropolitan Activity Centre/)).toBeNull();
 	});
 
 	it("omits the existing-centre entry when there are no existing centres", () => {
-		const futureOnly = { ...full, centres: [{ centreId: "b", name: "Centre B", status: "future" as const }] };
+		const futureOnly = { ...full, centres: [{ centreId: "b", name: "Centre B", status: "future" as const, placeType: "metropolitan_activity_centre" as const }] };
 		const { container, queryByText } = card(futureOnly);
 		expect(rows(container)).toEqual(["active", "regional", "central-city", "centre-future"]);
 		expect(queryByText(/^Metropolitan Activity Centre/)).toBeNull();
