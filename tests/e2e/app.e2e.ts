@@ -1,65 +1,84 @@
 /**
  * Functional browser gates: the SPEC MVP loop on every engine at both
- * sizes — the map opens on inner Melbourne with real suburb names,
- * clicking locks a suburb, Escape clears, zoom buttons zoom, and a deep
- * link to a suburb page loads the app (SPA fallback).
+ * sizes. Since the geographic-integrity contract the map opens on the
+ * full metropolitan overview (orchestrator/CONTRACTS.md §5.4) with
+ * council labels and NO locality labels (§5.3, §7), so the locality
+ * interactions run in the locality band of inner Melbourne, reached
+ * through the search box (a public path); the opening view itself is
+ * gated in tests/e2e/overview.e2e.ts.
  *
  * Selectors use the SPEC entry-point testids (`map`, `suburb-page`) and
- * the classes Agent C's label overlay exposes (`.suburb-label`,
+ * the classes the label overlay exposes (`.suburb-label`, `.is-hover`,
  * `.is-selected`); they are part of the cross-agent contract recorded in
  * docs/progress notes.
  */
-import { expect, test } from "@playwright/test";
-
-/** labels the overlay currently keeps on screen */
-const visibleLabels = () =>
-	document.querySelectorAll(".suburb-label").length -
-	[...document.querySelectorAll(".suburb-label")].filter(
-		(e) => (e as HTMLElement).style.display === "none",
-	).length;
-
-const visibleLabelNames = () =>
-	[...document.querySelectorAll(".suburb-label")]
-		.filter((e) => (e as HTMLElement).style.display !== "none")
-		.map((e) => (e.textContent ?? "").trim());
+import { expect, test, type Page } from "@playwright/test";
+import { failOnPageError, waitForMap } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
 	// any uncaught page error fails the test that was running
-	page.on("pageerror", (error) => {
-		throw new Error(`page error: ${error.message}`);
-	});
+	failOnPageError(page);
 });
 
-test("opens on inner Melbourne with real suburb names", async ({ page }) => {
+/**
+ * Puts the camera in inner Melbourne at the locality band with nothing
+ * selected — the state the old opening view used to provide.
+ */
+const innerMelbourneLocalityBand = async (page: Page) => {
+	await page.goto("/");
+	await waitForMap(page);
+	const input = page.getByTestId("search-box").locator("input");
+	await input.click();
+	await input.fill("carlton");
+	await page.keyboard.press("Enter");
+	await expect(page.locator(".suburb-label.is-selected")).toHaveText("Carlton");
+	await page.keyboard.press("Escape");
+	await expect(page.locator(".suburb-label.is-selected")).toHaveCount(0);
+	// the selection camera lands in the detail band; step back into locality
+	await page.waitForTimeout(600);
+	for (let i = 0; i < 4; i++) {
+		const band = await page.locator('[data-testid="map"]').getAttribute("data-zoom-band");
+		if (band === "locality") break;
+		expect(band, "data-zoom-band on the map shell (CONTRACTS §5.2)").not.toBeNull();
+		await page.getByRole("button", { name: band === "detail" ? "Zoom out" : "Zoom in" }).click();
+		await page.waitForTimeout(450);
+	}
+	await expect
+		.poll(() => page.locator('[data-testid="map"]').getAttribute("data-zoom-band"))
+		.toBe("locality");
+};
+
+test("opens on the metropolitan overview with council names and no locality names", async ({ page }) => {
+	// CONTRACTS §5.3/§7: the opening view is the overview band — council
+	// labels are primary, locality labels are hidden. (Supersedes the
+	// legacy "opens on inner Melbourne with > 60 locality labels".)
 	await page.goto("/");
 	await expect(page.getByTestId("map")).toBeVisible();
 	await expect(page.locator(".maplibregl-canvas")).toBeVisible();
+	await expect
+		.poll(() => page.locator('[data-testid="map"]').getAttribute("data-zoom-band"))
+		.toBe("overview");
 
-	// the real data set has 489 suburbs; the stand-in has 18. Wait for the
-	// real one: plenty of labels must be on screen (fewer fit on a phone).
 	const isPhone = page.viewportSize()?.width === 390;
 	await expect
-		.poll(async () => await page.evaluate(visibleLabels), { timeout: 30_000 })
-		.toBeGreaterThan(isPhone ? 8 : 60);
-
-	const names = await page.evaluate(visibleLabelNames);
-	// the two full-page suburbs sit inside the opening view
-	expect(names, `opening labels: ${names.slice(0, 12).join(", ")}`).toEqual(
-		expect.arrayContaining(["Carlton"]),
-	);
+		.poll(() => page.locator(".lga-label[data-lga-id]:not([style*='display: none'])").count(), {
+			timeout: 30_000,
+		})
+		.toBeGreaterThanOrEqual(isPhone ? 10 : 20);
+	// locality labels exist in the DOM for all localities but are hidden
+	// at the overview (display:none, no box)
+	expect(await page.locator(".suburb-label:visible").count()).toBe(0);
+	expect(await page.locator(".cbd-callout:visible").count()).toBe(1);
 });
 
 test("clicking a suburb locks it; Escape clears", async ({ page }) => {
-	await page.goto("/");
-	await expect
-		.poll(async () => await page.evaluate(visibleLabels), { timeout: 30_000 })
-		.toBeGreaterThan(4);
+	await innerMelbourneLocalityBand(page);
 
 	// exact text: plain hasText would also match "Carlton North"
 	const carlton = page.locator(".suburb-label").filter({ hasText: /^Carlton$/ });
-	// labels exist for all 489 suburbs but hidden ones have display:none and
+	// labels exist for all localities but hidden ones have display:none and
 	// no box — wait until Carlton's is on screen AND its position is stable
-	// (the opening fitBounds moves the camera; a stale box clicks the map
+	// (a camera move rewrites the transform; a stale box clicks the map
 	// background and clears the selection instead)
 	await carlton.waitFor({ state: "visible" });
 	let previous = "";
@@ -76,8 +95,9 @@ test("clicking a suburb locks it; Escape clears", async ({ page }) => {
 		.toBe(true);
 	const box = await carlton.boundingBox();
 	expect(box, "Carlton label must have a box").not.toBeNull();
-	const x = box!.x + box!.width / 2;
-	const y = box!.y + box!.height / 2;
+	if (box === null) return;
+	const x = box.x + box.width / 2;
+	const y = box.y + box.height / 2;
 
 	// hover first: the is-hover class proves the map receives pointer
 	// events at this exact point and that the point is inside Carlton at
@@ -169,37 +189,32 @@ test("clicking a suburb locks it; Escape clears", async ({ page }) => {
 });
 
 test("zoom buttons zoom the map and thin the labels", async ({ page }) => {
-	await page.goto("/");
-	await expect
-		.poll(async () => await page.evaluate(visibleLabels), { timeout: 30_000 })
-		.toBeGreaterThan(8);
+	// CONTRACTS §5.3: at the overview locality labels are hidden and
+	// zooming in ADDS them, so the "zoom in thins the names" check runs in
+	// the locality band of inner Melbourne, where polygons grow past the
+	// viewport edge as the camera zooms in.
+	await innerMelbourneLocalityBand(page);
+	const visibleLabels = () => page.locator(".suburb-label:not([style*='display: none'])").count();
 
-	const before = await page.evaluate(visibleLabels);
+	await expect.poll(visibleLabels, { timeout: 15_000 }).toBeGreaterThan(8);
+	const before = await visibleLabels();
 	await page.getByRole("button", { name: "Zoom in" }).click();
 	await page.getByRole("button", { name: "Zoom in" }).click();
 	// zooming in makes polygons bigger on screen, so the fits-on-screen
 	// check hides names that leave the viewport — the count must drop
-	await expect
-		.poll(async () => await page.evaluate(visibleLabels), { timeout: 15_000 })
-		.toBeLessThan(before);
+	await expect.poll(visibleLabels, { timeout: 15_000 }).toBeLessThan(before);
 
 	await page.getByRole("button", { name: "Zoom out" }).click();
 	await page.getByRole("button", { name: "Zoom out" }).click();
-	await expect
-		.poll(async () => await page.evaluate(visibleLabels), { timeout: 15_000 })
-		.toBeGreaterThan(8);
+	await expect.poll(visibleLabels, { timeout: 15_000 }).toBeGreaterThan(8);
 });
 
-test("a deep link straight to a suburb page loads the app (SPA fallback)", async ({
-	page,
-}) => {
+test("a deep link straight to a suburb page loads the app (SPA fallback)", async ({ page }) => {
 	await page.goto("/suburbs/carlton");
-	// Agent D's full page renders a titled <main> for the two content
-	// suburbs; the SPA fallback must serve it on a direct load
+	// the full page renders a titled <main> for the two content suburbs;
+	// the SPA fallback must serve it on a direct load
 	await expect(page.getByTestId("suburb-page")).toBeVisible();
-	await expect(
-		page.getByRole("heading", { level: 1, name: "Carlton" }),
-	).toBeVisible();
+	await expect(page.getByRole("heading", { level: 1, name: "Carlton" })).toBeVisible();
 });
 
 test("attributions mention the data sources", async ({ page }) => {
