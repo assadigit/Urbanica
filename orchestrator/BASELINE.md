@@ -66,7 +66,7 @@ Fringe regression localities present as bounded localities in the live source (w
 
 ## 7. Contract commit
 
-The contract commit on `integration/geographic-integrity` adds: the extracted pack, `orchestrator/OWNERSHIP-MANIFEST.md`, `orchestrator/CONTRACTS.md` (`geo-map/1.0`), `orchestrator/BASELINE.md` (this file), `orchestrator/AGENT-RULES.md`, the new types and `DATA` paths in `src/core/contracts.ts`, the `agent/*` ownership map in `scripts/ci/lane-check.mjs`, and the five progress-file stubs. Its SHA is recorded in the integration branch and quoted in each agent brief; all five agent branches start from it.
+The contract commit on `integration/geographic-integrity` adds: the extracted pack, `orchestrator/OWNERSHIP-MANIFEST.md`, `orchestrator/CONTRACTS.md` (`geo-map/1.0`), `orchestrator/BASELINE.md` (this file), `orchestrator/AGENT-RULES.md`, the new types and `DATA` paths in `src/core/contracts.ts`, the `agent/*` ownership map in `scripts/ci/lane-check.mjs`, and the five progress-file stubs. Its SHA is `249615fc1c3d6f0f4050c6cf4b1f3497277127bd` (`5af1fdd` amended once to commit the theme token names in `src/map/theme.ts` and the fly-to events); all five agent branches start from it.
 
 ## 8. Risks recorded before delegation
 
