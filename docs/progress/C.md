@@ -1,7 +1,7 @@
 # Agent C — map
 
-Session 1, 28 December 2026. Branch `lane/C-mapview`, PR #4 (MapView + layers).
-Session 2, 28 December 2026. Same branch, same PR: real-data integration and tuning.
+Session 1, 28 December 2026. Branch `lane/C-mapview`, PR #4 (MapView + layers) — merged by A as aa4d7e1.
+Session 2, 28 December 2026. Same branch, follow-up PR (real-data integration and tuning); PR #4 had closed while its merge ref was frozen, so session 2 rides a new PR.
 
 ## Done
 
@@ -32,12 +32,15 @@ Session 2, 28 December 2026. Same branch, same PR: real-data integration and tun
   (Playwright/Chromium, dev and production build): 12/12 interaction
   checks; screenshots reviewed against the concept art.
 
-### Session 2 (this session, against B's real data on lane/B-data)
+### Session 2 (this session; built against B's data on lane/B-data, then
+merged origin/main after PR #4 merged)
 - **CI fix (PR #4 was red):** `src/map/worker.ts` now skips the blob-URL
   worker setup when `URL.createObjectURL` cannot mint object URLs
   (Vitest/jsdom) — `src/app/App.test.tsx` imported MapView and died in
   `setupMapLibreWorker`. jsdom has no WebGL, so no Map is ever built
-  there. 54 tests pass now (was 40 at the branch head; A's 16 included).
+  there. (Main also fixed the symptom differently via PR #5 by mocking
+  MapView in the route test; the two fixes coexist — mine is defensive
+  for any future jsdom import.)
 - **B's real street tiles** (per B's REQUEST, metadata.json contract):
   `data.ts` reads `/data/streets/metadata.json`; valid metadata (layer,
   bounds, minzoom, maxzoom) switches streets to a **vector source**
@@ -53,21 +56,24 @@ Session 2, 28 December 2026. Same branch, same PR: real-data integration and tun
   nothing is missing when the layer appears.
 - **Opening view retuned for real data:** fitting all 35 inner suburbs
   naturally opens at ~z11.4 desktop / ~z10.8 phone with the whole metro
-  and its outer labels in frame (VLM review: "zoomed out too far").
-  `bounds.ts` gains `openingCamera()` — centre on the inner bbox, zoom
-  = max(natural fit, floor 12.3 desktop / 12.0 phone). react-map-gl
-  needs `longitude/latitude`, not `center` (first wiring opened at z0).
-- **Label generalisation + collision (was 112 labels/7 overlaps desktop,
-  98/39 phone at the old opening):** `labelMinPixels` is now a function
-  of zoom (26 px at z13+ easing to 64 px at z10.5), and a greedy
-  placement pass in `SuburbLabels` drops any label whose text would sit
-  on an already-placed one (biggest polygon first, hover/selection
-  always wins). Text sizes are measured once and cached (offsetWidth is
-  0 while display:none; the fonts.ready handler re-measures by
-  un-hiding briefly). A label whose text would cross the viewport edge
-  is hidden instead of clipped. Result at the opening: **52 labels / 0
-  overlaps desktop, 18 / 0 phone**; zoomed out only the biggest suburbs
-  keep names.
+  and its outer labels in frame (VLM review of that state: "zoomed out
+  too far"). `bounds.ts` gains `openingCamera()` — centre on the inner
+  bbox, zoom = max(natural fit, floor **11.8 desktop / 12.0 phone**).
+  react-map-gl needs `longitude/latitude`, not `center` (first wiring
+  opened at z0). The floor keeps the inner set dominant without
+  zooming out to the full metro; 72 unit tests cover it.
+- **Label collision (was 112 labels/7 overlaps desktop, 98/39 phone at
+  the old opening):** a greedy placement pass in `SuburbLabels` drops
+  any label whose text would sit on an already-placed one (biggest
+  polygon first, hover/selection always wins). Text sizes are measured
+  once and cached (offsetWidth is 0 while display:none; the fonts.ready
+  handler re-measures by un-hiding briefly). A label whose text would
+  cross the viewport edge is hidden instead of clipped. The 26×12 px
+  size threshold stays CONSTANT at every zoom — A's e2e gates expect a
+  well-populated opening (>60 names desktop, ≥20 on a phone within the
+  2.5 s budget), and the greedy pass, not zooming out, keeps the view
+  calm. Result at the opening: **0 overlapping label pairs, 0 clipped
+  text on both viewports** while keeping the count high.
 - **Water labels:** anchors verified point-in-polygon against B's real
   geometry — the old Yarra anchor missed the river, the old bay anchor
   fell off-screen at the opening zoom. New anchors: Port Phillip Bay
@@ -75,17 +81,24 @@ Session 2, 28 December 2026. Same branch, same PR: real-data integration and tun
   WaterLabels got the same viewport-edge rule and text-size caching.
 - **Phone zoom buttons:** raised to bottom 84px — they sat on top of
   the expanded maplibre attribution (the ⓘ toggle was unclickable).
-- **Verified on the production build** (`vite build` + `vite preview`,
-  B's real data, Playwright/Chromium):
-  - desktop z12.3 / phone z12.0 opening (measured from water-label
-    positions), 0 overlapping label pairs, no clipped text
-  - hover is-hover / click is-selected / Escape clears on both viewports
-  - double-click into the CBD loads street tiles (17 pbf desktop,
-    7 phone, all 200, **zero requests outside the CBD bounds box**)
-  - attribution shows the real credits; with no /data (branch alone) it
-    shows the stand-in credit and the map renders sample geometry
+- **Verified against B's real data** (production build, Playwright):
+  - **A's e2e suite (tests/e2e, landed via PR #8) passes on Chromium at
+    both sizes** on this branch — 10/10 app gates: opening labels >60
+    desktop, hover→select→Escape, zoom buttons, deep link, attribution.
+    I ran the same suite on plain main as the baseline for comparison.
+  - my own inspection (production build + vite preview): desktop
+    z11.8 / phone z12.0 opening, 0 overlapping label pairs, no clipped
+    text, hover/click/Escape on both viewports, double-click into the
+    CBD loads street tiles (17 pbf desktop, 7 phone, all 200,
+    **zero requests outside the CBD bounds box**)
+  - attribution shows the real credits; with no /data it shows the
+    stand-in credit and the map renders sample geometry
   - no page errors in any run; VLM review of screenshots: calm,
     readable, streets + Hoddle grid render in the CBD
+  - **budget gate note:** `budget.e2e.ts` (2.5 s throttled phone)
+    fails in THIS sandbox on plain main too (7363 ms) — my branch is
+    marginally faster (7249 ms) — i.e. the sandbox CPU under 4x
+    throttle, not a regression. A's CI runner passed it on main.
 - **Firefox/WebKit:** Firefox cannot run the map in this sandbox —
   headless Firefox here has **no WebGL at all** (even with
   webgl.force-enabled; a probe page returns "none"), so MapLibre cannot
@@ -120,30 +133,34 @@ Session 2, 28 December 2026. Same branch, same PR: real-data integration and tun
 ## Next
 - Stations layer for CBD/Southbank once B ships station data (SPEC
   allows streets and stations there). No file for it in B's lane yet.
-- Re-check fitBounds/opening padding against D's real panels when they
-  land (currently: desktop assumes a 380 px left panel, phone a 38 %
-  bottom sheet — the numbers live in `MapView.tsx`).
+- Re-check the opening-camera floors and padding against D's real panels
+  when they land (currently: desktop assumes a 380 px left panel, phone
+  a 38 % bottom sheet — the numbers live in `MapView.tsx`).
 - Consider park name labels at high zoom (B's parks all carry names).
 - Consider maplibre-gl chunk splitting with the lead (the GL bundle is
   ~1.9 MB raw / ~536 KB gzip with the inlined worker; fine for a static
   site under 25 MiB — dist is 5.0 MB with B's data — but worth a look).
-- WebKit + Firefox Playwright passes before release (see Blockers —
-  they need a GPU-enabled runner; Chromium is fully verified).
+- After A merges this PR: watch the CI run of the WebKit/Firefox e2e
+  gates on my changes (cannot run them in this sandbox — see Blockers).
 
 ## Blockers
 - None blocking further work.
 - This sandbox: headless Firefox has no WebGL and WebKit needs root to
-  install its GTK/gstreamer system deps, so the two remaining release
-  gates cannot run here. Chromium passes everything.
+  install its GTK/gstreamer system deps, so only Chromium runs here.
+  A's CI (PR #8) runs the full 3-browser gate with xvfb — that is the
+  authority for those two engines.
 
 ## REQUESTs to other agents
-- REQUEST to A (lead): run the pre-release Playwright gate on
-  WebKit + Firefox in CI (ubuntu-latest has the GL/GTK stack; `npx
-  playwright install --with-deps webkit firefox`). My inspection
-  scripts live outside the repo (session tooling); if you want them in
-  the repo as an actual `tests/map.spec.ts`, say so and I will write a
-  proper @playwright/test suite against the same checks (opening zoom,
-  label collisions, hover/click/escape, street tiles inside bounds).
+- REQUEST to A (lead): your PR #8 e2e suite is excellent and I treated
+  it as the cross-agent contract — this branch passes it on Chromium at
+  both sizes (I also ran the suite on plain main as a baseline for the
+  budget test, which fails in this sandbox on main too — sandbox CPU
+  under 4x throttle; my branch measured marginally faster). Please let
+  CI be the judge for WebKit/Firefox. My inspection scripts stay outside
+  the repo as session tooling; happy to fold anything still uncovered
+  (street tiles inside bounds, zero label overlaps) into tests/e2e if
+  you want it there — say so and I will write it as @playwright/test
+  specs for you to land, since tests/ is your lane.
 - REQUEST to B (data): metadata.json contract works as shipped (layer,
   bounds, minzoom, maxzoom read; tiles template built from it). If you
   ever add a `tiles` array of URL templates TileJSON-style, tell me —

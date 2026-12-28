@@ -58,10 +58,11 @@ export default function MapView() {
 
         /**
          * Opening camera: inner suburbs centred, zoom at least a floor so
-         * the view reads as inner Melbourne (not the whole metro); the
-         * phone keeps room for the bottom sheet. Fitting all 35 inner
-         * suburbs naturally opens ~z11.4 desktop / ~z10.8 phone with the
-         * entire metropolitan area and its outer labels in frame.
+         * the view reads as inner Melbourne; the phone keeps room for the
+         * bottom sheet. The natural fit (whole inner bbox in the padded
+         * viewport) lands at ~z11.2-11.4 with the metro filling the frame
+         * — the floor tightens it a step; labels stay crowded-free via the
+         * greedy placement in SuburbLabels, not by zooming out.
          */
         const opening = useMemo(() => {
                 if (!data) return null;
@@ -78,7 +79,7 @@ export default function MapView() {
                 const camera = openingCamera(
                         data.suburbs,
                         viewport,
-                        phone ? 12.0 : 12.3,
+                        phone ? 12.0 : 11.8,
                 );
                 if (!camera) return null;
                 return {

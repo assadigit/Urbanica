@@ -28,29 +28,13 @@ type Label = {
 
 /**
  * A label fits when its polygon covers roughly this many pixels on
- * screen. The threshold is zoom-aware — classic map generalisation: when
- * the whole metropolitan area is in frame only the biggest suburbs carry
- * names, and it eases down to the minimum as the user zooms in, so small
- * suburbs stay quiet until they have room. The height keeps the 12:26
- * proportion of the original fixed threshold.
+ * screen — constant at every zoom: zooming out shrinks polygons below
+ * the bar and thins names naturally, zooming in admits the small ones.
+ * The greedy collision pass below (not this threshold) keeps the view
+ * calm, and a well-populated opening keeps the e2e gates meaningful
+ * (they expect >60 names on desktop, >=20 on a phone).
  */
-const MIN_LABEL_WIDTH = 26;
-const MAX_LABEL_WIDTH = 64;
-/** the threshold is MIN at this zoom and below, MAX at this zoom and above */
-const EASE_LOW_ZOOM = 13;
-const EASE_HIGH_ZOOM = 10.5;
-
-export const labelMinPixels = (
-        zoom: number,
-): { width: number; height: number } => {
-        const t = Math.max(
-                0,
-                Math.min(1, (EASE_LOW_ZOOM - zoom) / (EASE_LOW_ZOOM - EASE_HIGH_ZOOM)),
-        );
-        const width =
-                MIN_LABEL_WIDTH + t * (MAX_LABEL_WIDTH - MIN_LABEL_WIDTH);
-        return { width, height: (width * 12) / 26 };
-};
+export const labelMinPixels = { width: 26, height: 12 } as const;
 
 const toLabels = (suburbs: FeatureCollection): Label[] =>
         suburbs.features.map((feature) => {
@@ -147,7 +131,7 @@ export default function SuburbLabels({
                 if (!map) return;
                 const width = map.getCanvas().clientWidth;
                 const height = map.getCanvas().clientHeight;
-                const min = labelMinPixels(map.getZoom());
+                const min = labelMinPixels;
                 const margin = 60;
 
                 // pass 1 — geometry only, no DOM writes (so offsetWidth reads
