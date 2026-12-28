@@ -20,6 +20,7 @@ import {
   OVERVIEW_FLOORS,
   searchSuburb,
   snapshot,
+  surface,
   waitForBand,
   waitForMap,
   zoomToBand,
@@ -59,9 +60,8 @@ test.describe("opening view — the metropolitan overview (CONTRACTS §5.3, §7)
   });
 
   test("labels, callout and markers carry the shipped data's identity (CONTRACTS §5.2)", async ({ page }) => {
-    const [lgas, context, centres] = await Promise.all([
+    const [lgas, centres] = await Promise.all([
       fetchData<LgaFile>(page, "/data/lgas.geojson"),
-      fetchData<ContextFile>(page, "/data/central-city-context.geojson"),
       fetchData<CentresFile>(page, "/data/strategic-centres.geojson"),
     ]);
     const lgaById = new Map(lgas.features.map((f) => [f.properties.lgaId, f.properties.name]));
@@ -75,12 +75,26 @@ test.describe("opening view — the metropolitan overview (CONTRACTS §5.3, §7)
       expect(label.text, `.lga-label[${id}] text is LgaProps.name`).toBe(lgaById.get(id));
     }
 
-    const callout = await listVisible(page, ".cbd-callout", ["data-geometry-status"]);
+    const callout = await listVisible(page, ".cbd-callout", ["data-geometry-status", "data-geometry-kind"]);
     expect(callout, "exactly one visible callout").toHaveLength(1);
-    const names = context.features.map((f) => f.properties.name);
-    expect(names, "the callout text is the displayed feature's name").toContain(callout[0].text);
-    const shownFeature = context.features.find((f) => f.properties.name === callout[0].text);
-    expect(callout[0].attrs["data-geometry-status"], "data-geometry-status mirrors the data").toBe(shownFeature?.properties.geometryStatus);
+    // central-city-context.geojson is optional this round (CONTRACTS §5.2): a
+    // polygon callout when it ships, otherwise the point anchored to the
+    // strategic-centres feature with placeType "central_city"
+    const contextResponse = await page.request.get("/data/central-city-context.geojson");
+    if (contextResponse.status() === 200) {
+      const context = (await contextResponse.json()) as ContextFile;
+      const names = context.features.map((f) => f.properties.name);
+      expect(names, "the callout text is the displayed feature's name").toContain(callout[0].text);
+      const shownFeature = context.features.find((f) => f.properties.name === callout[0].text);
+      expect(callout[0].attrs["data-geometry-status"], "data-geometry-status mirrors the data").toBe(shownFeature?.properties.geometryStatus);
+      expect(callout[0].attrs["data-geometry-kind"], "a polygon callout").toBe("polygon");
+    } else {
+      const anchors = centres.features.filter((f) => f.properties.placeType === "central_city");
+      expect(anchors, "the fallback needs exactly one central_city feature").toHaveLength(1);
+      expect(callout[0].text, "the callout names the central-city anchor").toBe(anchors[0].properties.name);
+      expect(callout[0].attrs["data-geometry-kind"], "the fallback callout is a point anchor").toBe("point");
+      expect(callout[0].attrs["data-geometry-status"], "a sourced locality anchor is official source geometry").toBe("official_source");
+    }
 
     const byId = new Map(centres.features.map((f) => [f.properties.centreId, f.properties]));
     const markers = await listVisible(page, ".centre-marker[data-centre-id]", ["data-centre-id", "data-status"]);
@@ -107,10 +121,15 @@ test.describe("opening view — the metropolitan overview (CONTRACTS §5.3, §7)
       const out: Record<string, Set<string>> = { existing: new Set(), future: new Set() };
       for (const marker of document.querySelectorAll<HTMLElement>(".centre-marker[data-centre-id]")) {
         if (!shown(marker)) continue;
-        const s = getComputedStyle(marker);
-        const before = getComputedStyle(marker, "::before");
-        const after = getComputedStyle(marker, "::after");
-        const signature = [s.borderStyle, s.borderTopStyle, s.borderColor, s.backgroundColor, s.opacity, s.backgroundImage, before.borderStyle, before.borderColor, after.borderStyle, after.borderColor].join("|");
+        // the marker box and its dot child (B draws the future ring on the dot)
+        const styleOf = (el: Element) => {
+          const cs = getComputedStyle(el);
+          const before = getComputedStyle(el, "::before");
+          const after = getComputedStyle(el, "::after");
+          return [cs.borderStyle, cs.borderTopStyle, cs.borderColor, cs.backgroundColor, cs.opacity, cs.backgroundImage, before.borderStyle, before.borderColor, after.borderStyle, after.borderColor].join("|");
+        };
+        const dot = marker.querySelector(".centre-marker-dot");
+        const signature = [styleOf(marker), dot ? styleOf(dot) : "no-dot"].join("||");
         out[(marker.getAttribute("data-status") as "existing" | "future") ?? "existing"].add(signature);
       }
       return { existing: [...out.existing], future: [...out.future] };
@@ -192,22 +211,23 @@ test.describe("interface contract (CONTRACTS §6)", () => {
    * first; then the surface's own toggle is opened.
    */
   const openSurface = async (page: import("@playwright/test").Page, testId: string) => {
-    const surface = page.getByTestId(testId);
-    if (!(await surface.isVisible().catch(() => false))) {
+    let panel = surface(page, testId);
+    if (!(await panel.isVisible().catch(() => false))) {
       const sheet = page.getByTestId("bottom-sheet");
       if (await sheet.isVisible().catch(() => false)) {
         const toggle = sheet.locator("button[aria-expanded]").first();
         if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
-        await page.waitForTimeout(400);
+        await page.waitForTimeout(500);
       }
     }
-    await expect(surface, `${testId} surface is rendered`).toBeVisible();
-    const toggle = surface.locator("button[aria-expanded]").first();
+    panel = surface(page, testId);
+    await expect(panel, `${testId} surface is rendered`).toBeVisible();
+    const toggle = panel.locator("button[aria-expanded]").first();
     if ((await toggle.count()) > 0 && (await toggle.getAttribute("aria-expanded")) === "false") {
       await toggle.click();
       await page.waitForTimeout(300);
     }
-    return surface;
+    return panel;
   };
 
   test("the scope card states the coverage and context entries with the data's names, and no UGB entry", async ({ page }) => {
@@ -222,7 +242,9 @@ test.describe("interface contract (CONTRACTS §6)", () => {
     expect(text).toContain("Outside MVP coverage — regional context");
     const calloutName = (await listVisible(page, ".cbd-callout"))[0]?.text;
     expect(text, "the central-city entry names the displayed geometry").toContain(calloutName ?? "");
-    expect(text, "and says whether it is official or indicative").toMatch(/Official source geometry|Indicative derived extent/);
+    const hasOutline = (await page.request.get("/data/central-city-context.geojson")).status() === 200;
+    if (hasOutline) expect(text, "and says whether it is official or indicative").toMatch(/Official source geometry|Indicative derived extent/);
+    else expect(text, "the anchor entry says it is a point, not a boundary").toContain("locality anchor point, not a boundary");
     expect(text).toContain("Metropolitan Activity Centre — strategic place marker, not a boundary");
     const hasFuture = centres.features.some((f) => f.properties.status === "future");
     expect(/Future Metropolitan Activity Centre/.test(text), "a Future centre entry only when the data has future features").toBe(hasFuture);
@@ -235,17 +257,36 @@ test.describe("interface contract (CONTRACTS §6)", () => {
     expect(yarraRanges, "Yarra Ranges in lgas.geojson").toBeDefined();
     if (!yarraRanges) return;
     await openOverview(page);
+    const before = (await snapshot(page)).lgaLabels;
     await openSurface(page, "council-index");
     const entry = page.getByRole("button", { name: "Show Yarra Ranges on the map" });
     await expect(entry, "council index entries are named buttons").toBeVisible();
     await entry.click();
+    // the council is fitted into the interface-free area: its name shows
+    // there and fewer councils remain in view than at the opening (a large
+    // council such as Yarra Ranges can fit below the transition band, so
+    // the band itself is not the observable)
+    const label = page.locator('.lga-label[data-lga-id="lga-377"]');
+    await expect(label, "Yarra Ranges is on screen").toBeVisible();
     await expect
-      .poll(async () => (await snapshot(page)).band, { timeout: 20_000, message: "the camera left the overview for the LGA" })
-      .not.toBe("overview");
+      .poll(async () => (await snapshot(page)).lgaLabels, { timeout: 20_000, message: "the camera moved onto the council" })
+      .toBeLessThan(before);
+    const box = await label.boundingBox();
+    expect(box).not.toBeNull();
+    if (box) {
+      const size = page.viewportSize();
+      if (isPhone(page)) {
+        expect(box.y).toBeGreaterThanOrEqual(110);
+        expect(box.y + box.height).toBeLessThanOrEqual((size?.height ?? 844) - 120);
+      } else {
+        expect(box.x).toBeGreaterThanOrEqual(380);
+        expect(box.y).toBeGreaterThanOrEqual(70);
+      }
+    }
     await expect(page.locator(".suburb-label.is-selected"), "fly-to-lga does not touch the selection store").toHaveCount(0);
   });
 
-  test("choosing a key centre flies to it (zoom ≈ 13) without changing the selection", async ({ page }) => {
+  test("choosing a key centre flies to it (zoom ≈ 12) without changing the selection", async ({ page }) => {
     const centres = await fetchData<CentresFile>(page, "/data/strategic-centres.geojson");
     const target = centres.features.find((f) => f.properties.status === "existing" && f.properties.placeType === "metropolitan_activity_centre");
     expect(target, "an existing metropolitan activity centre").toBeDefined();
@@ -265,9 +306,19 @@ test.describe("interface contract (CONTRACTS §6)", () => {
 
   test("the map attribution names the Vicmap Admin LGA boundaries (CONTRACTS §5.7)", async ({ page }) => {
     await openOverview(page);
+    // the control is collapsed to ⓘ at every viewport (Agent B, PR #42):
+    // open it, then read the credit text
     const attribution = page.locator(".maplibregl-ctrl-attrib");
-    await expect(attribution).toContainText(/Vicmap Admin/);
-    await expect(attribution).toContainText(/LGA/);
+    const toggle = attribution.locator(".maplibregl-ctrl-attrib-button");
+    if ((await toggle.count()) > 0) await toggle.click();
+    // the credit wording is the orchestrator's splice of A's and D's rows
+    // (public/data/SOURCES.md): Vicmap for the locality / council / perimeter
+    // boundaries, the perimeter stated as a dissolve of the 31 councils, and
+    // the context sources (CONTRACTS §4.4, §5.7)
+    await expect(attribution).toContainText(/Vicmap/);
+    await expect(attribution).toContainText(/council/i);
+    await expect(attribution).toContainText(/derived by dissolving the boundaries of the 31/i);
+    await expect(attribution).toContainText(/Plan for Victoria/);
   });
 
   test("search still finds a far suburb and its name lands in the free area", async ({ page }) => {

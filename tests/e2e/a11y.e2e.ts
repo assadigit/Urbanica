@@ -22,6 +22,7 @@ import { expect, test, type Page } from "@playwright/test";
 import {
   contrastAgainst,
   countVisible,
+  expandSheet,
   failOnPageError,
   isPhone,
   listVisible,
@@ -29,6 +30,7 @@ import {
   OVERVIEW_FLOORS,
   runningOverlayAnimations,
   snapshot,
+  surface,
   uiContrast,
   waitForBand,
   waitForMap,
@@ -65,17 +67,28 @@ test.describe("accessible names (CONTRACTS §6, spec §10)", () => {
 
   test("the scope card, council index and key centres expose named, keyboard-operable controls", async ({ page }) => {
     await openOverview(page);
+    await expandSheet(page); // on a phone the surfaces sit in the sheet body
     for (const testId of ["scope-card", "council-index", "key-centres"]) {
-      const surface = page.getByTestId(testId);
-      await expect(surface, `${testId} is rendered`).toBeVisible();
-      const toggle = surface.locator("button[aria-expanded]").first();
+      const panel = surface(page, testId);
+      await expect(panel, `${testId} is rendered`).toBeVisible();
+      const toggle = panel.locator("button[aria-expanded]").first();
       await expect(toggle, `${testId} toggle has an accessible name`).not.toHaveAccessibleName("");
+      // the shell opens some disclosures by default; keyboard operability
+      // means Enter flips the state either way
+      const before = await toggle.getAttribute("aria-expanded");
       await toggle.focus();
       await page.keyboard.press("Enter");
-      expect(await toggle.getAttribute("aria-expanded"), `${testId} toggles from the keyboard`).toBe("true");
+      await expect(toggle, `${testId} toggles from the keyboard`).toHaveAttribute("aria-expanded", before === "true" ? "false" : "true");
+      // restore: the council index and key centres live inside the map key's body
+      await page.keyboard.press("Enter");
+      await expect(toggle).toHaveAttribute("aria-expanded", before ?? "true");
     }
-    await expect(page.getByRole("textbox", { name: "Filter councils" })).toBeVisible();
-    const entries = page.getByTestId("council-index").getByRole("button", { name: / on the map$/ });
+    // the keyboard round-trip restores each disclosure to its opening
+    // state; open the council index for its filter and entries
+    const councilToggle = surface(page, "council-index").locator("button[aria-expanded]").first();
+    if ((await councilToggle.getAttribute("aria-expanded")) === "false") await councilToggle.click();
+    await expect(surface(page, "council-index").getByLabel("Filter councils"), "the council filter is a labelled input").toBeVisible();
+    const entries = surface(page, "council-index").getByRole("button", { name: / on the map$/ });
     expect(await entries.count(), "council index entries are buttons").toBeGreaterThanOrEqual(31);
   });
 });
@@ -127,16 +140,16 @@ test.describe("touch targets ≥ 44 px on phone (CONTRACTS §5.2, §6)", () => {
       }
     }
 
-    const scope = page.getByTestId("scope-card");
+    const scope = surface(page, "scope-card");
     if (await scope.isVisible().catch(() => false)) {
       check("scope card toggle", await scope.locator("button[aria-expanded]").first().boundingBox());
       await scope.locator("button[aria-expanded]").first().click();
       await page.waitForTimeout(300);
     }
     for (const testId of ["council-index", "key-centres"]) {
-      const surface = page.getByTestId(testId);
-      if (!(await surface.isVisible().catch(() => false))) continue;
-      const toggle = surface.locator("button[aria-expanded]").first();
+      const panel = surface(page, testId);
+      if (!(await panel.isVisible().catch(() => false))) continue;
+      const toggle = panel.locator("button[aria-expanded]").first();
       if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
       await page.waitForTimeout(300);
       const entries = await listVisible(page, `[data-testid="${testId}"] button`);
@@ -168,7 +181,9 @@ test.describe("contrast — WCAG 2.2 AA (CONTRACTS §6, spec §10)", () => {
 
   test("UI text on white / soft-white surfaces reaches 4.5:1", async ({ page }) => {
     await openOverview(page);
-    const scope = page.getByTestId("scope-card");
+    // on a phone the scope card sits inside the collapsed sheet's body
+    await expandSheet(page);
+    const scope = surface(page, "scope-card");
     await expect(scope, "scope card").toBeVisible();
     const toggle = scope.locator("button[aria-expanded]").first();
     if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
@@ -205,17 +220,23 @@ test.describe("prefers-reduced-motion (spec §10, UI-UX-LAWS §7)", () => {
     expect(snap.lgaLabels).toBeGreaterThanOrEqual(floors.lgaLabels);
     expect(snap.suburbLabels).toBe(0);
     expect(snap.callout).not.toBeNull();
-    expect(await page.evaluate(runningOverlayAnimations), "no overlay animation runs under reduced motion").toBe(0);
-
-    await page.getByRole("button", { name: "Zoom in" }).click();
     await expect
-      .poll(async () => (await snapshot(page)).band, { timeout: 5_000, message: "zoom without animation still moves the camera" })
-      .not.toBe("overview");
+      .poll(() => page.evaluate(runningOverlayAnimations), { timeout: 5_000, message: "no overlay animation runs under reduced motion" })
+      .toBe(0);
+
+    // one step from the opening can stay inside the overview band (§5.4:
+    // the opening sits at z ≈ 8.3–9.3 desktop / 7.2–7.8 phone), so step
+    // until the band changes — the camera still moves with animation off
+    await zoomToBand(page, "transition");
     await page.waitForTimeout(500);
-    expect(await page.evaluate(runningOverlayAnimations), "no overlay animation after zooming").toBe(0);
+    await expect
+      .poll(() => page.evaluate(runningOverlayAnimations), { timeout: 5_000, message: "no overlay animation after zooming" })
+      .toBe(0);
 
     await flyToLocality(page, "carlton");
     expect(await countVisible(page, ".suburb-label")).toBeGreaterThanOrEqual(1);
-    expect(await page.evaluate(runningOverlayAnimations), "no overlay animation after a fly-to").toBe(0);
+    await expect
+      .poll(() => page.evaluate(runningOverlayAnimations), { timeout: 5_000, message: "no overlay animation after a fly-to" })
+      .toBe(0);
   });
 });

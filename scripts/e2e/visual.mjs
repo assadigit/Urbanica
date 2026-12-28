@@ -119,7 +119,8 @@ async function openOverview(page) {
 }
 
 async function openSurface(page, testId) {
-	const surface = page.getByTestId(testId);
+	// the panel and the sheet both carry the test id; the visible copy is the visitor's
+	const surface = page.getByTestId(testId).filter({ visible: true }).first();
 	const visible = async (locator) => locator.isVisible().then((v) => v, () => false);
 	if (!(await visible(surface))) {
 		const sheet = page.getByTestId("bottom-sheet");

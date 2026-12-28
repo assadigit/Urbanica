@@ -196,17 +196,21 @@ test("zoom buttons zoom the map and thin the labels", async ({ page }) => {
 	await innerMelbourneLocalityBand(page);
 	const visibleLabels = () => page.locator(".suburb-label:not([style*='display: none'])").count();
 
-	await expect.poll(visibleLabels, { timeout: 15_000 }).toBeGreaterThan(8);
+	// CONTRACTS §7 fixes no phone floor for the locality band (the opening
+	// shows none); the check is the drop and the recovery, so the floor is
+	// only "some names" (a phone shows far fewer than a desktop)
+	await expect.poll(visibleLabels, { timeout: 15_000 }).toBeGreaterThan(2);
 	const before = await visibleLabels();
 	await page.getByRole("button", { name: "Zoom in" }).click();
 	await page.getByRole("button", { name: "Zoom in" }).click();
 	// zooming in makes polygons bigger on screen, so the fits-on-screen
 	// check hides names that leave the viewport — the count must drop
 	await expect.poll(visibleLabels, { timeout: 15_000 }).toBeLessThan(before);
+	const dropped = await visibleLabels();
 
 	await page.getByRole("button", { name: "Zoom out" }).click();
 	await page.getByRole("button", { name: "Zoom out" }).click();
-	await expect.poll(visibleLabels, { timeout: 15_000 }).toBeGreaterThan(8);
+	await expect.poll(visibleLabels, { timeout: 15_000 }).toBeGreaterThan(dropped);
 });
 
 test("a deep link straight to a suburb page loads the app (SPA fallback)", async ({ page }) => {

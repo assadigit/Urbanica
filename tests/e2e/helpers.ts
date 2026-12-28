@@ -93,6 +93,25 @@ export const fetchData = async <T>(page: Page, url: string): Promise<T> => {
   return (await response.json()) as T;
 };
 
+/**
+ * A shell surface by test id. Agent C renders the scope card, council
+ * index and key centres in both the desktop panel and the phone sheet
+ * (the inactive copy is display:none), so the test id matches two
+ * elements; the visible instance is the one a visitor can use.
+ */
+export const surface = (page: Page, testId: string) => page.getByTestId(testId).filter({ visible: true }).first();
+
+/** Expands the phone bottom sheet when it is collapsed (the sheet holds the scope card on phones). */
+export const expandSheet = async (page: Page) => {
+  const sheet = page.getByTestId("bottom-sheet");
+  if (!(await sheet.isVisible().catch(() => false))) return;
+  const toggle = sheet.locator("button[aria-expanded]").first();
+  if ((await toggle.getAttribute("aria-expanded")) === "false") {
+    await toggle.click();
+    await page.waitForTimeout(500);
+  }
+};
+
 export const countVisible = (page: Page, selector: string) => page.evaluate(visibleCount, selector);
 export const listVisible = (page: Page, selector: string, attrs: string[] = []) =>
   page.evaluate(visibleElements, { selector, attrs });

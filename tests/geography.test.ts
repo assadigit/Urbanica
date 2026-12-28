@@ -36,6 +36,7 @@ import {
   hasKeyMatching,
   interiorPoint,
   isInsideOrNear,
+  isHttpsUrl,
   isIsoDate,
   localitySlug,
   pointInGeometry,
@@ -414,30 +415,42 @@ describe("metadata.json — build provenance (CONTRACTS §3.5)", () => {
     expect((metadata.qa as { status?: unknown })?.status, "qa.status").toBe("pass");
   });
 
+  /**
+   * Key names are Agent A's as shipped (public/data/metadata.json,
+   * canonical per the orchestrator, session 2); every information item
+   * CONTRACTS §3.5 lists is required under one of them.
+   */
   it("records every source layer with publisher, URLs, licence, retrieval and counts", () => {
     const sources = metadata.sources;
     expect(sources, "sources is present").toBeTypeOf("object");
-    const entries = Array.isArray(sources) ? (sources as Record<string, unknown>[]) : Object.values(sources as Record<string, unknown>);
+    const entries = Object.values(sources as Record<string, Record<string, unknown>>);
     expect(entries.length, "at least the LGA and locality layers").toBeGreaterThanOrEqual(2);
-    const findBy = (needle: RegExp) => entries.find((entry) => new RegExp(needle, "i").test(JSON.stringify(entry)));
-    const lga = findBy(/LGA_POLYGON|FeatureServer\/9/);
-    const locality = findBy(/LOCALITY_POLYGON|FeatureServer\/11/);
-    expect(lga, "the LGA_POLYGON source entry").toBeDefined();
-    expect(locality, "the LOCALITY_POLYGON source entry").toBeDefined();
+    const lga = entries.find((entry) => entry.layerId === 9);
+    const locality = entries.find((entry) => entry.layerId === 11);
+    expect(lga, "the LGA_POLYGON (layer 9) source entry").toBeDefined();
+    expect(locality, "the LOCALITY_POLYGON (layer 11) source entry").toBeDefined();
+    if (!lga || !locality) return;
     for (const entry of entries) {
-      for (const key of ["publisher", "retrievedAt", "sourceLastEditDate", "featureCountQueried", "featureCountReceived"]) {
-        expect(entry[key], `source entry key ${key}`).toBeDefined();
+      const label = String(entry.layerId);
+      for (const key of ["publisher", "datasetTitle", "layerId", "layerName", "serviceUrl", "catalogUrl", "licence", "retrievedAt", "sourceLastEditDate", "featureCountQueried", "featureCountReceived"]) {
+        expect(entry[key], `source layer ${label}: ${key}`).toBeDefined();
       }
-      expect(isHttpsUrl(entry.serviceUrl) || isHttpsUrl(entry.url), "service URL is https").toBe(true);
-      expect(isHttpsUrl(entry.catalogueUrl) || isHttpsUrl(entry.catalog) || isHttpsUrl(entry.catalogUrl), "catalogue URL is https").toBe(true);
-      expect(typeof entry.licence, "licence").toBe("string");
-      expect(Number.isInteger(entry.featureCountQueried) && Number.isInteger(entry.featureCountReceived), "feature counts are integers").toBe(true);
-      expect(String(entry.retrievedAt)).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+      expect(isHttpsUrl(entry.serviceUrl), `layer ${label} serviceUrl is https`).toBe(true);
+      expect(isHttpsUrl(entry.catalogUrl), `layer ${label} catalogUrl is https`).toBe(true);
+      expect(String(entry.retrievedAt)).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/);
+      expect(String(entry.sourceLastEditDate)).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+      expect(Number.isInteger(entry.featureCountQueried) && Number.isInteger(entry.featureCountReceived), `layer ${label} feature counts are integers`).toBe(true);
+      // the pagination proof: every requested feature arrived once, under the service's page size
+      expect(entry.featureCountReceived, `layer ${label} received what it queried`).toBe(entry.featureCountQueried);
+      expect(entry.uniqueObjectIds, `layer ${label} no duplicate OBJECTIDs`).toBe(entry.featureCountReceived);
+      expect(Number(entry.pages) * Number(entry.maxRecordCount), `layer ${label} pages × maxRecordCount cover the result`).toBeGreaterThanOrEqual(Number(entry.featureCountReceived));
     }
-    const lgaReceived = Number(lga?.featureCountReceived);
-    expect(lgaReceived, "31 LGA features received from the source").toBe(31);
-    const localityReceived = Number(locality?.featureCountReceived);
-    expect(localityReceived, "the locality layer holds ~2,973 bounded localities (BASELINE §6); pagination must be proven complete").toBeGreaterThan(2_000);
+    expect(lga.featureCountReceived, "31 LGA features received from the source").toBe(31);
+    expect(lga.datasetTitle, "the LGA entry names the LGA_POLYGON layer").toMatch(/LGA_POLYGON/);
+    expect(locality.datasetTitle, "the locality entry names the LOCALITY_POLYGON layer").toMatch(/LOCALITY_POLYGON/);
+    // the locality query is bounded by the dissolved perimeter (CONTRACTS §3.7), so it
+    // returns the metro's candidates, not the layer's 2,973 statewide features
+    expect(locality.featureCountReceived, "locality candidates in the metro envelope").toBeGreaterThan(500);
   });
 
   it("reports the dissolved bbox, matching the shipped perimeter", () => {

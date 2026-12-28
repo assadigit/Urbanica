@@ -239,7 +239,9 @@ export function focusIsVisible() {
 
 /**
  * Web Animations running on the map shell right now — must be empty
- * under prefers-reduced-motion once the view has settled.
+ * under prefers-reduced-motion once the view has settled. MapLibre's own
+ * 0.01 ms font-size transitions (a reflow device it fires at construction)
+ * are not fades and are ignored.
  * @returns {number}
  */
 export function runningOverlayAnimations() {
@@ -247,7 +249,10 @@ export function runningOverlayAnimations() {
     .getAnimations()
     .filter((animation) => {
       const target = animation.effect?.target;
-      return target instanceof Element && target.closest(".map-shell") !== null && animation.playState === "running";
+      if (!(target instanceof Element) || target.closest(".map-shell") === null) return false;
+      if (animation.playState !== "running") return false;
+      const duration = animation.effect?.getTiming?.().duration;
+      return typeof duration !== "number" || duration > 50;
     }).length;
 }
 
