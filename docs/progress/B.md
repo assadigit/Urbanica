@@ -102,7 +102,7 @@ Original method (kept as the fallback): pushing went through the **Git Data API*
   - A's progress file on main: REQUESTs to C/D/E only, none to B. E's Next has one item for *after* rent.json merges (check the 35 inner suburbs against its keys) — E's lane, noted.
   - PRs #25 (D), #27 (C), #28 (E) touch nothing in lane B (file lists checked via the API). Live site re-checked on main-as-deployed: `/data/suburbs.geojson` 200 `application/geo+json` (429,022 B), `/data/stations.geojson` 200 (1,280 B), `/data/streets/metadata.json` 200 `application/json`, `/data/SOURCES.md` 200 `text/markdown`.
 - **Gates re-run on the stacked branch (main 72c5f5d + lane/B-rent + this session's notes):** lint exit 0 (the 4 pre-existing warnings in A's `tests/e2e`), **171/171 tests across 23 files** (main's 161 from A's #24 plus #26's 10 landmarks/parse tests), `npm run build` OK, `dist/data` byte-identical to `public/data`, lane check exit 0. `npm install` churned `package-lock.json` again — reverted before commit; it is A's file. Data spot-checks behind the sweep answers: landmarks 80 features (24 monument, 19 place-of-worship, 18 attraction, 12 museum, 5 gallery, 2 market; property keys exactly `class`/`name`/`wikidata`), stations 9 features all class `station`.
-- **This session is docs-only** — this file alone changed. Branch `lane/B-rent-2` (PR pending, opened after this commit; link in the follow-up commit). Plain `git push` worked again after the 93-char token check.
+- **This session is docs-only** — this file alone changed. Branch `lane/B-rent-2`, PR #29: https://github.com/assadigit/Urbanica/pull/29 (stacked on PR #26; merge #26 first). Plain `git push` worked again after the 93-char token check.
 
 ## Next
 
