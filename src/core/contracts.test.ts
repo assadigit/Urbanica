@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TILES, suburbContent } from "./contracts";
+import { TILES, rentData, suburbContent } from "./contracts";
 
 const placeholder = { status: "placeholder" } as const;
 const placeholderTiles = () =>
@@ -83,5 +83,60 @@ describe("suburbContent contract", () => {
     const missingTile = { suburbId: "carlton", guideLine: placeholder, tiles };
     expect(suburbContent.safeParse(unknownStatus).success).toBe(false);
     expect(suburbContent.safeParse(missingTile).success).toBe(false);
+  });
+});
+
+/** The shape of docs/PLAN.md §4.1 — the fixture is that example, verbatim. */
+const rentFixture = {
+  date: "2026-06-30",
+  measure: "all-dwellings",
+  source: "https://www.dffh.vic.gov.au/moving-annual-median-rent-suburb-and-town-june-quarter-2026",
+  publisher: "Homes Victoria, Victorian Government",
+  licence: "CC BY 4.0",
+  generated: "2026-12-29T04:00:00.000Z",
+  suburbs: { carlton: { median: 520, count: 611 } },
+} as const;
+
+describe("rentData contract", () => {
+  it("accepts the §4.1 example", () => {
+    expect(rentData.safeParse(rentFixture).success).toBe(true);
+  });
+
+  it("accepts the 2-bedroom-flat measure and a suburb without count", () => {
+    const parsed = rentData.safeParse({
+      ...rentFixture,
+      measure: "2-bedroom-flat",
+      suburbs: { "st-kilda": { median: 480 } },
+    });
+    expect(parsed.success).toBe(true);
+    if (parsed.success) expect(parsed.data.suburbs["st-kilda"].count).toBeUndefined();
+  });
+
+  it("rejects a measure outside the two report columns", () => {
+    expect(rentData.safeParse({ ...rentFixture, measure: "median" }).success).toBe(false);
+  });
+
+  it("rejects a zero or negative median — a missing value is never written as zero", () => {
+    expect(rentData.safeParse({ ...rentFixture, suburbs: { carlton: { median: 0, count: 611 } } }).success).toBe(false);
+    expect(rentData.safeParse({ ...rentFixture, suburbs: { carlton: { median: -520 } } }).success).toBe(false);
+  });
+
+  it("rejects a zero or negative count", () => {
+    expect(rentData.safeParse({ ...rentFixture, suburbs: { carlton: { median: 520, count: 0 } } }).success).toBe(false);
+    expect(rentData.safeParse({ ...rentFixture, suburbs: { carlton: { median: 520, count: -1 } } }).success).toBe(false);
+  });
+
+  it("rejects a non-https source, a non-ISO date and a non-ISO generated stamp", () => {
+    expect(rentData.safeParse({ ...rentFixture, source: "http://www.dffh.vic.gov.au/report" }).success).toBe(false);
+    expect(rentData.safeParse({ ...rentFixture, date: "June 2026" }).success).toBe(false);
+    expect(rentData.safeParse({ ...rentFixture, generated: "2026-12-29 04:00" }).success).toBe(false);
+  });
+
+  it("rejects a missing publisher, licence or suburbs record", () => {
+    for (const key of ["publisher", "licence", "suburbs"] as const) {
+      const broken = { ...rentFixture } as Record<string, unknown>;
+      delete broken[key];
+      expect(rentData.safeParse(broken).success).toBe(false);
+    }
   });
 });
