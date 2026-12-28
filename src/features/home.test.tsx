@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { useSelection } from "../core/store";
 import Home from "./Home";
 
@@ -69,7 +69,7 @@ describe("Home", () => {
 			await waitFor(() => {
 				expect(spy).toHaveBeenCalled();
 			});
-			expect(spy.mock.calls.map((call) => String(call[0]))).not.toContain("/data/lgas.geojson");
+			expect(spy.mock.calls.map((call: unknown[]) => String(call[0]))).not.toContain("/data/lgas.geojson");
 		} finally {
 			spy.mockRestore();
 		}
