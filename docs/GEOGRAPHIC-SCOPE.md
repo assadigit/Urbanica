@@ -80,9 +80,10 @@ Measured on 2026-12-28 with `scripts/data/audit-legacy-coverage.mjs` against the
 | 31-LGA coverage area (dissolve) | 8,824.648 km², one part, no holes |
 | Sum of the 31 LGA polygons | 8,824.648 km² (no overlaps between LGAs) |
 | Legacy coverage area (31 LGAs + Mitchell ∩ GAIC) | 8,861.609 km² |
-| Localities with any area inside the 31-LGA coverage | 557 |
-| Localities inside the legacy coverage | 557 |
+| Localities with any area inside the 31-LGA coverage | 557 by rounded area; the certified build counts 567 clipped features, 21 of them hairline slivers below 0.5 m² that round to 0 |
+| Localities inside the legacy coverage | 557 by rounded area |
 | Shipped localities (kept) | 489 |
+| Published by the certified build (2026-12-28) | 546 (567 touching the coverage − 21 logged slivers; 24 partial) |
 | Localities dropped by the fixed envelope `[144.53, −38.35, 145.55, −37.3]` | 69 |
 | Localities dropped by the blanket 50,000 m² rule | 9 |
 | Localities present only through Mitchell ∩ GAIC | 0 (Beveridge was also inside the City of Whittlesea) |

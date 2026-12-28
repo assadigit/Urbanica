@@ -116,12 +116,32 @@ describe("config/city.json against config/city.schema.json", () => {
     expect(validate(schema, typo).some((e) => e.includes('unexpected property "suburbPercent"'))).toBe(true);
     // wrong type
     const wrongType = structuredClone(config);
-    wrongType.dropBelowAreaM2 = "50000";
+    wrongType.geography.sliverMinWidthM = "1";
     expect(validate(schema, wrongType).some((e) => e.includes("expected type number"))).toBe(true);
+    // the retired coverage knobs can never come back (spec §2.3, §4.1–§4.3)
+    const mitchell = structuredClone(config);
+    mitchell.metro.extraLgasInsideUrbanGrowthBoundary = ["MITCHELL"];
+    expect(validate(schema, mitchell).some((e) => e.includes('unexpected property "extraLgasInsideUrbanGrowthBoundary"'))).toBe(true);
+    const envelope = structuredClone(config);
+    envelope.metro.bboxWgs84 = [144.53, -38.35, 145.55, -37.3];
+    expect(validate(schema, envelope).some((e) => e.includes('unexpected property "bboxWgs84"'))).toBe(true);
+    const cutoff = structuredClone(config);
+    cutoff.dropBelowAreaM2 = 50000;
+    expect(validate(schema, cutoff).some((e) => e.includes('unexpected property "dropBelowAreaM2"'))).toBe(true);
+    const growth = structuredClone(config);
+    growth.sources.urbanGrowthArea = growth.sources.lga;
+    expect(validate(schema, growth).some((e) => e.includes('unexpected property "urbanGrowthArea"'))).toBe(true);
+    // a 32nd LGA or a name outside the pinned list
+    const extra = structuredClone(config);
+    extra.metro.lgaNames.push("MITCHELL");
+    expect(validate(schema, extra).some((e) => e.includes("more than 31 items"))).toBe(true);
+    const badName = structuredClone(config);
+    badName.metro.lgaNames[0] = "BANYULE SHIRE";
+    expect(validate(schema, badName).some((e) => e.includes("not in enum"))).toBe(true);
   });
 
   it("bboxes are ordered and zooms ascend (beyond what JSON Schema can express)", () => {
-    for (const [label, bbox] of [["metro", config.metro.bboxWgs84], ["streets", config.streets.bboxWgs84], ["stations", config.stations.bboxWgs84], ["landmarks", config.landmarks.bboxWgs84]]) {
+    for (const [label, bbox] of [["water", config.water.bboxWgs84], ["parks", config.parks.bboxWgs84], ["streets", config.streets.bboxWgs84], ["stations", config.stations.bboxWgs84], ["landmarks", config.landmarks.bboxWgs84]]) {
       const [xmin, ymin, xmax, ymax] = bbox;
       expect(xmin, `${label} bbox xmin < xmax`).toBeLessThan(xmax);
       expect(ymin, `${label} bbox ymin < ymax`).toBeLessThan(ymax);
@@ -132,7 +152,7 @@ describe("config/city.json against config/city.schema.json", () => {
 
   it("keeps the metro definition the SPEC describes", () => {
     expect(config.metro.lgaNames).toHaveLength(31);
-    expect(config.metro.extraLgasInsideUrbanGrowthBoundary).toEqual(["MITCHELL"]);
+    expect(config.metro.lgaNames).not.toContain("MITCHELL");
     for (const lga of config.inner.lgaNames) {
       expect(config.metro.lgaNames, `inner LGA ${lga} must be a metro LGA`).toContain(lga);
     }
@@ -145,7 +165,7 @@ describe("inner set and content semantics (suburbs, parks)", () => {
 
   it("carries exactly the SuburbProps keys and the contract's suburbId format", () => {
     for (const feature of suburbs.features) {
-      expect(Object.keys(feature.properties).sort()).toEqual(["inner", "name", "suburbId"]);
+      expect(Object.keys(feature.properties).sort()).toEqual(["gazettedName", "inner", "localityName", "name", "pfi", "suburbId", "ufi", "vicnamesId"]);
       expect(feature.properties.suburbId).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     }
   });

@@ -233,67 +233,102 @@ function boundarySegments(geometry) {
   return segs;
 }
 
-/** Max over points of the distance to the nearest segment, using a uniform grid index over the segments. */
+/**
+ * Max over points of the distance to the nearest segment. Segment coordinates
+ * live in one Float64Array; the bins hold segment indices only; the hot loop
+ * allocates nothing. Each point searches a window that is provably large enough
+ * for the distance found and falls back to a scan beyond a window bound.
+ */
 function directedDisplacement(points, segments) {
   if (!points.length || !segments.length) return { metres: NaN, at: null };
-  const cell = Math.max(1, Math.sqrt(segments.reduce((s, [a, b]) => s + Math.hypot(b[0] - a[0], b[1] - a[1]), 0) / segments.length));
-  const grid = new Map();
-  const key = (ix, iy) => `${ix},${iy}`;
-  for (const seg of segments) {
-    const [a, b] = seg;
-    const ix0 = Math.floor(Math.min(a[0], b[0]) / cell), ix1 = Math.floor(Math.max(a[0], b[0]) / cell);
-    const iy0 = Math.floor(Math.min(a[1], b[1]) / cell), iy1 = Math.floor(Math.max(a[1], b[1]) / cell);
-    for (let ix = ix0; ix <= ix1; ix++) for (let iy = iy0; iy <= iy1; iy++) {
-      const k = key(ix, iy);
-      if (!grid.has(k)) grid.set(k, []);
-      grid.get(k).push(seg);
+  const n = segments.length;
+  const coords = new Float64Array(n * 4);
+  let total = 0;
+  for (let i = 0; i < n; i++) {
+    const [a, b] = segments[i];
+    coords[i * 4] = a[0]; coords[i * 4 + 1] = a[1]; coords[i * 4 + 2] = b[0]; coords[i * 4 + 3] = b[1];
+    total += Math.hypot(b[0] - a[0], b[1] - a[1]);
+  }
+  const cell = Math.max(1, total / n); // one bin per average segment: a point's neighbours are one or two cells away
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (let i = 0; i < n; i++) {
+    minX = Math.min(minX, coords[i * 4], coords[i * 4 + 2]); maxX = Math.max(maxX, coords[i * 4], coords[i * 4 + 2]);
+    minY = Math.min(minY, coords[i * 4 + 1], coords[i * 4 + 3]); maxY = Math.max(maxY, coords[i * 4 + 1], coords[i * 4 + 3]);
+  }
+  const cx0 = Math.floor(minX / cell), cy0 = Math.floor(minY / cell);
+  const cols = Math.floor(maxX / cell) - cx0 + 1, rows = Math.floor(maxY / cell) - cy0 + 1;
+  const bins = new Array(cols * rows);
+  const add = (ix, iy, i) => {
+    const k = (ix - cx0) * rows + (iy - cy0);
+    if (bins[k] === undefined) bins[k] = [i];
+    else bins[k].push(i);
+  };
+  for (let i = 0; i < n; i++) {
+    // walk the segment along its major axis so a long segment occupies cells along its path, not its whole bbox
+    const o = i * 4;
+    const ax = coords[o], ay = coords[o + 1], bx = coords[o + 2], by = coords[o + 3];
+    if (Math.abs(bx - ax) >= Math.abs(by - ay)) {
+      const step = bx >= ax ? 1 : -1;
+      for (let ix = Math.floor(ax / cell); step > 0 ? ix <= Math.floor(bx / cell) : ix >= Math.floor(bx / cell); ix += step) {
+        const x = ix * cell, x2 = (ix + 1) * cell;
+        const t0 = bx === ax ? 0 : Math.max(0, Math.min(1, (Math.min(x, x2) - ax) / (bx - ax)));
+        const t1 = bx === ax ? 1 : Math.max(0, Math.min(1, (Math.max(x, x2) - ax) / (bx - ax)));
+        const ylo = ay + Math.min(t0, t1) * (by - ay), yhi = ay + Math.max(t0, t1) * (by - ay);
+        const iy0 = Math.floor(ylo / cell), iy1 = Math.floor(yhi / cell);
+        for (let iy = iy0; iy <= iy1; iy++) add(ix, iy, i);
+      }
+    } else {
+      const step = by >= ay ? 1 : -1;
+      for (let iy = Math.floor(ay / cell); step > 0 ? iy <= Math.floor(by / cell) : iy >= Math.floor(by / cell); iy += step) {
+        const y = iy * cell, y2 = (iy + 1) * cell;
+        const t0 = by === ay ? 0 : Math.max(0, Math.min(1, (Math.min(y, y2) - ay) / (by - ay)));
+        const t1 = by === ay ? 1 : Math.max(0, Math.min(1, (Math.max(y, y2) - ay) / (by - ay)));
+        const xlo = ax + Math.min(t0, t1) * (bx - ax), xhi = ax + Math.max(t0, t1) * (bx - ax);
+        const ix0 = Math.floor(xlo / cell), ix1 = Math.floor(xhi / cell);
+        for (let ix = ix0; ix <= ix1; ix++) add(ix, iy, i);
+      }
     }
   }
+  const MAX_WINDOW_CELLS = 4096;
   let best = -1, bestAt = null;
   for (const p of points) {
+    const cx = Math.floor(p[0] / cell), cy = Math.floor(p[1] / cell);
     let d2 = Infinity, radius = 1;
-    // expand the search ring until a candidate is found and the ring distance exceeds it
-    while (radius < 64) {
-      const found = nearestInRing(p, grid, cell, radius);
-      if (found.d2 < Infinity) {
-        d2 = found.d2;
-        break;
-      }
+    while ((2 * radius + 1) ** 2 <= MAX_WINDOW_CELLS) {
+      d2 = nearestInWindow(p, coords, bins, cx, cy, radius, cx0, cy0, cols, rows, d2);
+      if (d2 < Infinity) break;
       radius *= 2;
     }
-    if (d2 === Infinity) d2 = segments.reduce((m, [a, b]) => Math.min(m, pointSegDist2(p, a, b)), Infinity);
-    else {
-      // confirm with a ring large enough that no outside segment can be closer
-      const need = Math.ceil(Math.sqrt(d2) / cell) + 1;
-      if (need > radius) d2 = Math.min(d2, nearestInRing(p, grid, cell, need).d2);
+    if (d2 === Infinity || Math.ceil(Math.sqrt(d2) / cell) + 1 > radius) {
+      // not found, or the window was too small to be provably complete: scan everything
+      for (let i = 0; i < n; i++) d2 = Math.min(d2, pointSegDist2Idx(p, coords, i));
     }
-    if (d2 > best) {
-      best = d2;
-      bestAt = p;
-    }
+    if (d2 > best) { best = d2; bestAt = p; }
   }
   return { metres: Math.sqrt(best), at: bestAt };
 }
 
-function nearestInRing(p, grid, cell, radius) {
-  const cx = Math.floor(p[0] / cell), cy = Math.floor(p[1] / cell);
-  let d2 = Infinity;
-  for (let ix = cx - radius; ix <= cx + radius; ix++) {
-    for (let iy = cy - radius; iy <= cy + radius; iy++) {
-      const segs = grid.get(`${ix},${iy}`);
-      if (segs) for (const [a, b] of segs) d2 = Math.min(d2, pointSegDist2(p, a, b));
+function nearestInWindow(p, coords, bins, cx, cy, radius, cx0, cy0, cols, rows, d2) {
+  const x0 = Math.max(cx - radius, cx0), x1 = Math.min(cx + radius, cx0 + cols - 1);
+  const y0 = Math.max(cy - radius, cy0), y1 = Math.min(cy + radius, cy0 + rows - 1);
+  for (let ix = x0; ix <= x1; ix++) {
+    for (let iy = y0; iy <= y1; iy++) {
+      const list = bins[(ix - cx0) * rows + (iy - cy0)];
+      if (list === undefined) continue;
+      for (let j = 0; j < list.length; j++) d2 = Math.min(d2, pointSegDist2Idx(p, coords, list[j]));
     }
   }
-  return { d2 };
+  return d2;
 }
 
-function pointSegDist2(p, a, b) {
-  const dx = b[0] - a[0], dy = b[1] - a[1];
+function pointSegDist2Idx(p, coords, i) {
+  const o = i * 4;
+  const ax = coords[o], ay = coords[o + 1], dx = coords[o + 2] - ax, dy = coords[o + 3] - ay;
   const l2 = dx * dx + dy * dy;
-  let t = l2 === 0 ? 0 : ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2;
+  let t = l2 === 0 ? 0 : ((p[0] - ax) * dx + (p[1] - ay) * dy) / l2;
   t = Math.max(0, Math.min(1, t));
-  const x = a[0] + t * dx, y = a[1] + t * dy;
-  return (p[0] - x) ** 2 + (p[1] - y) ** 2;
+  const x = ax + t * dx - p[0], y = ay + t * dy - p[1];
+  return x * x + y * y;
 }
 
 export { log };

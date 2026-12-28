@@ -1,9 +1,12 @@
-// Build every public/data file: suburbs -> water -> parks -> street tiles -> stations -> landmarks.
-// Run: node scripts/data/build-all.mjs [--only suburbs|water|parks|streets|stations|landmarks]
+// Build every public/data file: geography -> water -> parks -> street tiles -> stations -> landmarks.
+// Run: node scripts/data/build-all.mjs [--only geography|water|parks|streets|stations|landmarks]
+// ("suburbs" is accepted as an alias of "geography": the step builds suburbs.geojson and the
+// LGA, perimeter, regional-context, metadata and QA products the later steps clip against.)
 // Knobs: config/city.json (sources, thresholds, simplification, tile zooms).
-const step = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : null;
+const ALIASES = { suburbs: "geography" };
+const step = process.argv.includes("--only") ? (ALIASES[process.argv[process.argv.indexOf("--only") + 1]] ?? process.argv[process.argv.indexOf("--only") + 1]) : null;
 const steps = {
-  suburbs: "build-suburbs.mjs",
+  geography: "build-geography.mjs",
   water: "build-water.mjs",
   parks: "build-parks.mjs",
   streets: "build-streets.mjs",

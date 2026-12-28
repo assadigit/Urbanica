@@ -65,7 +65,6 @@ const ugaMitchell = mapshaperRun(
 // 3. new coverage (31-LGA dissolve) -> bbox -> every locality that could touch either model
 const projected = projectToM({ type: "FeatureCollection", features: metroLgas });
 const newCoverage = mapshaperRun({ l: projected }, ["-dissolve", "target=l"]);
-const newBboxM = bboxOfGeometry(newCoverage.features[0].geometry);
 // bbox in WGS84 from the source polygons (envelope is a fetch filter only)
 const bboxWgs = [Infinity, Infinity, -Infinity, -Infinity];
 for (const f of metroLgas) {
