@@ -88,4 +88,20 @@ describe("SearchBox", () => {
 		fireEvent.keyDown(box, { key: "Escape" });
 		expect(options().length).toBe(0);
 	});
+
+	it("keeps the scrollable option list out of the tab order", () => {
+		/* Browsers make a scrollable box a sequential focus stop; without
+		   tabIndex -1 a Tab from the input drops focus onto <body> for one
+		   key press (measured in Chromium with the full 489-option list). */
+		renderBox();
+		const box = input() as HTMLInputElement;
+		fireEvent.focus(box);
+		expect(options().length).toBeGreaterThan(0);
+		const listbox = document.querySelector('[role="listbox"]');
+		expect(listbox?.getAttribute("tabindex")).toBe("-1");
+
+		fireEvent.change(box, { target: { value: "zzzz" } });
+		const noResults = document.querySelector('[role="status"]');
+		expect(noResults?.getAttribute("tabindex")).toBe("-1");
+	});
 });

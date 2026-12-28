@@ -88,7 +88,11 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 			/>
 			{open &&
 				(results.length > 0 ? (
-					<div id={listId} role="listbox" aria-label={t("search.label")} className="u-search-popup">
+					/* The list scrolls, and browsers make a scrollable box a
+					   sequential focus stop — focus then drops to <body> for one
+					   Tab press (Chromium). tabIndex -1 keeps it out of the tab
+					   order; the input owns focus via aria-activedescendant. */
+					<div id={listId} role="listbox" aria-label={t("search.label")} className="u-search-popup" tabIndex={-1}>
 						{results.map((suburb, index) => (
 							// biome-ignore lint/a11y/useFocusableInteractive: ARIA combobox pattern (WAI-ARIA APG): the input owns focus and announces the active option through aria-activedescendant, so options stay out of the tab order.
 							// biome-ignore lint/a11y/useKeyWithClickEvents: the arrow keys and Enter on the search input (onKeyDown above) provide the keyboard path for picking this option.
@@ -108,7 +112,7 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 						))}
 					</div>
 				) : (
-					<div className="u-search-popup u-no-results" role="status">
+					<div className="u-search-popup u-no-results" role="status" tabIndex={-1}>
 						{t("search.noResults", { query: query.trim() })}
 					</div>
 				))}
