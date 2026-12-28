@@ -38,7 +38,9 @@ Report format: `orchestrator/AGENT-RULES.md` §6. This file belongs to this agen
 
 - `node scripts/context/build-context.mjs --evidence docs/progress/evidence/D-CONTEXT-DATA` — exit 0; 214 ACZ features, 6 locality features, 7 centre features written.
 - `npx biome lint scripts/context` — 2 files, 0 errors, 0 warnings (after fixing one unused-parameter warning).
-- `npm run lint`, `npm test`, `npm run build` — see §5 addendum below (run before push; results pasted verbatim there).
+- `npm run lint` — exit 0: "Checked 96 files in 176ms. No fixes applied. Found 5 warnings." (0 errors; `npx biome lint scripts/context` reports none in Agent D's files).
+- `npm test` — exit 0: "Test Files 29 passed (29)", "Tests 240 passed | 1 skipped (241)" (the skipped test is the CBD-file check, active only when `central-city-context.geojson` exists).
+- `npm run build` — exit 0 ("✓ built in 571ms").
 
 ### 6. Tests and evidence
 
@@ -51,7 +53,7 @@ See `docs/CONTEXT-SOURCES.md` §2 (S1–S8 with UTC retrieval times) and §7. Ke
 
 ### 8. Commits and PR
 
-- Commits: see the git log of `agent/d-context-data` (`context: …`, `docs(progress): …`). PR: see the addendum in §5.
+- Commit `e546ec7` (`context: strategic-centre points from Plan for Victoria and Vicmap activity-centre zones; Hoddle Grid outline blocked`) plus the commit adding this addendum. PR: https://github.com/assadigit/Urbanica/pull/36 (base `integration/geographic-integrity`).
 
 ### 9. REQUESTs
 
