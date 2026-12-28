@@ -11,7 +11,9 @@ import { useEffect, useRef, type RefObject } from "react";
 import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
 import { useSelection } from "../core/store";
+import ParkLabels from "../layers/parks/Labels";
 import StationLabels from "../layers/stations/Labels";
+import StreetLabels from "../layers/streets/Labels";
 import {
         suburbsFillLayerId,
         suburbsSourceId,
@@ -125,6 +127,13 @@ export default function MapCanvas({
                         {data.stations ? (
                                 <StationLabels stations={data.stations} />
                         ) : null}
+                        {/* after stations in the registry order: park
+                            labels yield to suburb, water and station
+                            names (see src/map/overlay.ts) */}
+                        {data.parks ? <ParkLabels parks={data.parks} /> : null}
+                        {/* last in the registry order: street names yield
+                            to suburb, water, station and park labels */}
+                        <StreetLabels />
                 </MapCanvasGL>
         );
 }

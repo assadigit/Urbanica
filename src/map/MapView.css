@@ -10,6 +10,8 @@
         --u-label: #6b7280;
         --u-land: #f7f8fa;
         --u-water: #7a8ea3;
+        --u-park-label: #4d7a56;
+        --u-street-label: #5f6b7c;
         --u-panel: rgba(255, 255, 255, 0.94);
         --u-border: #e2e6ec;
         --u-shadow: 0 1px 4px rgba(29, 29, 31, 0.12);
@@ -34,7 +36,9 @@
 
 .suburb-labels,
 .water-labels,
-.station-labels {
+.station-labels,
+.park-labels,
+.street-labels {
         position: absolute;
         inset: 0;
         overflow: hidden;
@@ -98,6 +102,46 @@
                 0 0 2px #ffffff,
                 0 0 4px #ffffff,
                 0 1px 2px #ffffff;
+        will-change: transform;
+}
+
+/* Street names sit on the street lines, rotated to their bearing:
+ * quiet gray text with a strong white halo so they read over both the
+ * gray line and its white casing (the classic along-street label). */
+.street-label {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 1px 2px;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--u-street-label);
+        white-space: nowrap;
+        text-shadow:
+                0 0 2px #ffffff,
+                0 0 4px #ffffff,
+                0 1px 2px #ffffff;
+        will-change: transform;
+}
+
+/* B's Vicmap FOI names ship uppercase; they stay uppercase — small green
+ * letter-spaced caps over the soft park fill, white halo where a name
+ * overhangs onto streets. The variable keeps colours centralised per the
+ * spec ("Colours as variables"). */
+.park-label {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 1px 2px;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        color: var(--u-park-label);
+        white-space: nowrap;
+        text-shadow:
+                0 0 2px #ffffff,
+                0 0 4px #ffffff;
         will-change: transform;
 }
 

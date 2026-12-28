@@ -16,7 +16,14 @@ import { useMap } from "react-map-gl/maplibre";
 import type { SuburbProps } from "../../core/contracts";
 import { useSelection } from "../../core/store";
 import { labelAnchor } from "../../map/geometry";
-import { headerReservedTop, useOverlayUpdate } from "../../map/overlay";
+import {
+        clearOwnLabels,
+        headerReservedTop,
+        placeLabel,
+        rectsOverlap,
+        useOverlayUpdate,
+        type LabelRect,
+} from "../../map/overlay";
 
 type Label = {
         id: string;
@@ -78,10 +85,9 @@ const px = (map: MapRef, box: [number, number, number, number]) => {
         return { width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y) };
 };
 
-type Rect = { x1: number; y1: number; x2: number; y2: number };
+type Rect = LabelRect;
 
-const overlaps = (a: Rect, b: Rect): boolean =>
-        a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
+const overlaps = rectsOverlap;
 
 /**
  * Fully inside the viewport, give or take the label glow (text-shadow
@@ -136,6 +142,9 @@ export default function SuburbLabels({
 
         const update = useCallback(() => {
                 if (!map) return;
+                // reclaim this layer's rectangles from the registry
+                // before placing this frame's (see src/map/overlay.ts)
+                clearOwnLabels("suburbs");
                 const width = map.getCanvas().clientWidth;
                 const height = map.getCanvas().clientHeight;
                 const min = labelMinPixels;
@@ -236,6 +245,7 @@ export default function SuburbLabels({
                                 !placed.some((rect) => overlaps(candidate.text, rect))
                         ) {
                                 placed.push(candidate.text);
+                                placeLabel("suburbs", candidate.text);
                                 show.set(candidate.label.id, { point: candidate.point });
                         }
                 }

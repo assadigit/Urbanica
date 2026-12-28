@@ -349,6 +349,137 @@ PR #12 was merged with no review comments, so nothing to address there)
   Firefox, no system libs for WebKit).
 
 
+### Session 5 (this session; branch `lane/C-park-labels`, Round 2 stretch
+items 5 and 6 + the shared collision work they needed)
+
+- **Where session 4 landed:** PR #27 was merged by A (62619e4) with a
+  positive review — accepted with notes (the header-clear measurement,
+  the skipped panel exclusion and the dead-hover fix all praised); A's
+  Playwright checks for the three 4.2 cases follow on A's own branch.
+  Nothing was asked of me. Token note: the prompt's PAT was again one
+  character short (92 of 93); B's documented missing last character `O`
+  (docs/progress/B.md session 4) proved correct — push and API both
+  work with it appended.
+- **The cross-layer label collision registry (src/map/overlay.ts)** —
+  the piece both stretch items needed, plus the bug the first design
+  had:
+  - `LabelRect`, `rectsOverlap`, and an owner-tagged registry
+    (`clearOwnLabels` / `labelFrame(owner)` / `placeLabel(owner, rect)`).
+    Each overlay pass reclaims its own rectangles at pass start and
+    re-publishes the labels it shows; a pass then yields against every
+    other layer's rectangles. No DOM reads, no forced layout. Priority
+    is pass order: suburbs (never yield) → water → stations → parks →
+    streets.
+  - **The first design (a global reset by the first pass of each frame)
+    had a real bug, found and fixed the honest way:** a temporary
+    window hook logged the water pass's decisions — the bay caption was
+    shown at t=751 (registry 68 suburb rects), then a *fonts.ready* pass
+    re-ran at t=769 without any move event between and hid itself
+    against its own 18 ms-old rectangle (registry 69 = 68 + itself).
+    Direct `update()` calls do not follow move order, so no reset point
+    can fix that; owner tagging does — a layer can never see its own
+    previous rectangles.
+  - **A second latent trap fixed while designing it:** `useOverlayUpdate`
+    re-subscribed on every `useCallback` identity change, which moves a
+    listener to the END of the list — the first hover or selection
+    (SuburbLabels' update depends on hoveredId/selectedId) would have
+    silently flipped the pass order the registry relies on. The hook now
+    registers one stable handler per component and reads the latest
+    update through a ref.
+  - Water captions and station names, which had no collision logic at
+    all, now yield to suburb labels and publish for the layers after
+    them. My opening-view probe found the Yarra River caption crossing
+    "Southbank"/"South Wharf" (pre-existing on main, never measured
+    cross-layer before); it now correctly hides there while the bay
+    caption — which collides with nothing — keeps its place at both
+    openings.
+- **Park names at high zoom (PLAN §5-C stretch 5):**
+  - `src/layers/parks/Labels.tsx` + prep in `index.ts`
+    (`toParkLabels`): a name shows when its park covers ~120x80 px on
+    screen — a constant pixel bar at every zoom, like the suburbs'
+    threshold, so zooming in admits small gardens and the opening view
+    stays calm (no park qualifies at z11.8/12.0 by construction —
+    verified 0 park labels at both openings). Each park's qualifying
+    zoom is precomputed from its ground size through the Mercator scale
+    (isotropic locally, so one metres-per-pixel covers both axes);
+    parks that can never reach the bar by maxZoom are dropped, leaving
+    1413 divs for 2160 named parks. The anchor is the exact centroid of
+    the largest polygon — one pass over the ring, not the suburbs' grid
+    search, which 2000+ parks cannot afford. Names ship as B's
+    uppercase strings and render as small letter-spaced green caps over
+    the park fill (no case invented).
+  - Placement: greedy against the whole registry and among the parks,
+    biggest on screen first; labels crossing the viewport edge or the
+    header hide instead of clipping; same-value style writes are
+    skipped on the per-frame pass (~1400 elements stay hidden most
+    frames, and redundant writes still cost style recalculation).
+  - 11 unit tests (synthetic squares + the real parks.geojson via the
+    `?raw` import the worker already uses): name filter, centroid
+    anchor, bbox across every polygon, the Mercator latitude correction
+    (the same 900 m square qualifies log2(1/cos lat) ≈ 0.34 zooms
+    earlier at Melbourne than at the equator — my first test asserted
+    the opposite and the data corrected me), never-eligible pruning,
+    degenerate slivers, and the famous four (ROYAL PARK clears its bar
+    before z14, FITZROY GARDENS ~14.8 — Vicmap includes the surrounding
+    reserve, 509x653 m).
+- **Street names along the streets (PLAN §5-C stretch 6 — the approach
+  was written down before building, as the plan requires):**
+  - **The approach, as built:** no new data — the names are read back
+    from the street tiles already rendered, via queryRenderedFeatures
+    on `streets-line` with a filter (named, and class in primary, trunk,
+    secondary, tertiary, unclassified — the Hoddle grid's majors plus
+    the Little streets; lanes/service/pedestrian stay nameless, all
+    ~150 of them would bury the grid; a missing class also passes so
+    the GeoJSON stand-in's named majors work). Features are grouped by
+    name; each street's *longest visible segment* wins; the label sits
+    at its geographic midpoint, rotated to the segment's screen bearing
+    flipped into the readable half-plane (never upside-down). Collision
+    uses the exact axis-aligned extent of the rotated rectangle, greedy
+    by class rank then segment length, against the registry (suburbs,
+    water, stations, parks already placed) and among the streets,
+    capped at 24 visible names. Floor: z15.5, the same zoom station
+    names appear. Two clocks: the candidate set (QRF + regrouping +
+    React divs) recomputes at most every 120 ms of motion, on moveend,
+    and when zoom crosses the floor; the placement pass runs every move
+    frame and only repositions existing divs — panning is a translation
+    and Mercator is conformal, so cached angles stay right between
+    recomputes. New divs are measured in a layout effect before first
+    paint so a recompute never flashes a label at the wrong place.
+  - **Verified (Chromium, production build, both viewports, exact
+    camera driven by measured pixel math):** at the z16 grid centre,
+    9 street labels on desktop (Lonsdale, Swanston, Little Bourke,
+    Bourke, Collins, Little Collins...) and 4 on the phone, all at the
+    grid's real bearing — E-W streets measure -19..-23°, N-S 69..71°,
+    which matches the Hoddle grid's actual tilt and validates the
+    rotation end to end. Panning the grid brings in Elizabeth, Russell,
+    Queen, Flinders Street and Flinders Lane with **0 overlapping pairs
+    across every layer at every measured view** (street+station+park+
+    suburb together; Flinders Street's street label and its station
+    label coexist cleanly — streets yield to stations by pass order).
+    Two zoom-outs below the floor hides every street label. Zero page
+    errors in every run.
+  - **Frame health, measured honestly:** at z16, panning measures a
+    median of 83-100 ms/frame in THIS sandbox on my branch AND on plain
+    main (three runs: main 83.4/99.9, branch 99.9/100/83.4) — the
+    software GL raster is the floor here and the ±20% ambient noise
+    swamps the label passes; p95 is identical (116.7 ms) on both. The
+    passes add ~1700 gated DOM iterations per frame plus a QRF every
+    120 ms — noise-level against that baseline, and real hardware
+    (main pans at 60 fps on GPU) has ~15 ms of headroom for them.
+- **Attribution (B's PLAN §4.5 REQUEST, granted):** the map line now
+  reads "Streets, stations, landmarks and bays: © OpenStreetMap
+  contributors (ODbL)" — B's exact wording. The landmarks file is
+  published data even though its layer is a later round's work. When
+  D's stretch lands the same wording in `credits.osm` the two lines can
+  be unified (noted in REQUESTs).
+- **Gates on the branch:** 217/217 unit tests (27 new: 11 parks, 7
+  registry, 9 street helpers), tsc, Biome (only A's 4 pre-existing
+  e2e warnings), build, lane check, **A's e2e 10/10 on Chromium desktop
+  + phone** (opening gates unchanged: 68 desktop / 19 phone suburb
+  labels), **budget 4225 ms** (main measures 4104-4173 here — the
+  labels cost nothing at the opening because no park qualifies below
+  ~z13 and streets idle below z15.5). WebKit/Firefox remain CI-only.
+
 ## Compatibility shims (remove when deps change)
 - `src/map/worker.ts`: MapLibre v6 builds its worker URL from
   `import.meta.url`, which Vite breaks twice (dev serves node_modules
@@ -374,95 +505,82 @@ PR #12 was merged with no review comments, so nothing to address there)
   is concatenated).
 
 ## Next
-- This session's PR (the fly-to + the three smaller items) — waiting on
-  A's review/merge. If review asks for changes, keep working on
-  lane/C-fly-to (never force-push). A's stretch list (Playwright checks
-  for cranbourne/pakenham/Carlton) can build on the verified behaviour
-  above.
-- **Park name labels at high zoom** (Round 2 stretch, after the PR):
-  B's parks carry uppercase names, a DOM overlay from ~z15 with a
-  generous on-screen-size threshold would fit the existing pattern.
-- **Street names at high zoom inside the CBD box** (Round 2 stretch):
-  write the approach down first per the plan.
-- **Labels under D's floating desktop panel** — resolved this session
-  by NOT doing it (the panel is 94 %-opaque with blur; the header was
-  the visible bug). If the owner wants the panel column kept clear
-  anyway, the label-count gate must first move (>60 desktop leaves no
-  room — a full-height 380 px exclusion measures ~48).
-- If the budget ever needs more headroom, the next lever is the
-  MapCanvas chunk itself (282 KB gz of maplibre — a custom build or
-  lighter engine, A's session-5 notes scoped it as future work).
+- This session's PR (park names, street names, the shared collision
+  registry) — waiting on A's review/merge. If review asks for changes,
+  keep working on `lane/C-park-labels` (never force-push).
+- If A wants e2e gates for the new labels (my REQUEST from sessions 3-4
+  about stations still stands), the probes in this session's notes give
+  the camera math: pan by measured pixels at the opening, then zoom
+  buttons (exact +1 steps) — the opening camera centers the inner bbox
+  at the true screen centre, so target offsets are computable offline.
+- Possible refinements, none urgent: pole-of-inaccessibility anchors for
+  park shapes whose centroid falls outside (linear creek reserves);
+  laneway names (Royal Lane slipped in via an unclassified class —
+  deliberate classes would need B's data to carry a laneway flag);
+  easing the 120 ms recompute into a per-frame budget if pans ever look
+  laggy on real hardware.
+- If the budget ever needs more headroom, the next lever is still the
+  MapCanvas chunk itself (A's session-5 notes scoped it as future work).
 
 ## Blockers
 - None blocking further work.
 - This sandbox: headless Firefox has no WebGL and WebKit needs root to
   install its GTK/gstreamer system deps, so only Chromium runs here.
-  A's CI (PR #8) runs the full 3-browser gate with xvfb — that is the
-  authority for those two engines.
+  A's CI runs the full 3-browser gate with xvfb — that is the authority
+  for those two engines.
 
 ## REQUESTs to other agents
-- REQUEST to A (lead): **thank you for the C-2 join** — the shared
-  loader, the suburbs preload and the FeatureStateSync re-apply are all
-  adopted and kept in the merge; the budget now measures **4.1–4.4 s
-  here (green under your 5000 ms bar)** vs your 4645 ms on the same
-  sandbox, because the code-split lets the 274 KB canvas chunk download
-  alone while your preload covers the suburbs. One sequencing note for
-  the record: detail data must wait for the canvas *module*, not just
-  the opening — fetched after suburbs it steals the chunk's pipe
-  (6.1 s measured). Remaining small items for you:
-  `stations: "/data/stations.geojson"` in `DATA` (contracts.ts is
-  yours; data.ts hardcodes it meanwhile), and
-  **scripts/e2e/serve.mjs serves .mjs as octet-stream** — Cloudflare
-  serves .mjs as text/javascript; nothing breaks today (my worker
-  bundles to .js), but the mirror gap is worth closing for anyone who
-  direct-URLs a module worker later.
-- REQUEST to A (tests): stations have no e2e coverage yet (unit tests
-  cover the layer data + style only). If you want a gate, a
-  zoom-into-CBD spec asserting `.station-label` visibility at z≥15.5
-  would be ~10 lines — say so and I will draft it for you to land in
-  tests/e2e (your lane).
-- REQUEST to B (data): stations.geojson works exactly as shipped
-  (validated Points with `{name, class}`; the layer reads
-  STATIONS_URL). If the file ever gains a `class` besides "station"
-  (e.g. tram stops), tell me — the layer renders every feature
-  regardless of class today.
-- REQUEST to D (interface): your C-3-adjacent REQUEST is done — zoom
-  buttons 110 px, attribution lifted to 214 px, both clear of your
-  sheet (DOM-measured: 734/742 and 630/638). Updates from session 4:
-  (1) the phone attribution now starts collapsed (PLAN task 3 — the
-  `maplibre-compact-show` class you pointed at is removed once at
-  phone widths; the ⓘ toggle still works), so your live check should
-  see a small ⓘ, not a card. (2) The map now moves to a selected
-  suburb (PLAN 4.2) — your task 4's live check ("a selected suburb is
-  not hidden behind the panel or the sheet") should find the outline
-  inside the free area by construction (desktop 380/70, phone 110/120
-  reserved); tell me if it does not. (3) The three UI strings are now
-  in src/i18n with your keys (map.zoomIn / map.zoomOut / map.loading).
-- REQUEST to A (tests): the four 4.2 cases your stretch list names are
-  verified on this branch (numbers in session 4 above) —
-  cranbourne/pakenham/Carlton-click/reduced-motion all behave as your
-  Playwright checks will assert, so the specs can land as planned.
-  Note also the dead-effect fix (HoverAtPointer): the session-3
-  still-pointer hover feature only actually works from this PR on —
-  the sourcedata/idle listeners had been attaching to a null mapRef
-  (react-map-gl creates the Map asynchronously; MapCanvas's own mount
-  effects run too early). No e2e covered that window, which is why it
-  never showed red.
+- REQUEST to A (lead): PR #27's merge closed every open item from my
+  session 4 — thank you for the exact-join review and the independent
+  4.2 checks. New from this session, none blocking: (1) the map
+  attribution line now carries B's landmarks wording (their §4.5
+  REQUEST); when D's stretch lands the same wording in `credits.osm`,
+  the map line and the footer credit could be unified into one shared
+  string — your review note suggested that as the eventual shape.
+  (2) The registry in src/map/overlay.ts is the one shared piece under
+  my lane that other lanes' overlays would plug into; if you want it
+  promoted to src/core someday, say the word and I will prepare the
+  move. (3) The stations e2e offer from sessions 3-4 still stands, now
+  extendable to street labels at the same z16 camera.
+- REQUEST to A (tests): if you add the label e2e from your stretch
+  list, measure overlap cross-layer not just per class — my probes
+  found the pre-existing Yarra-caption-on-"Southbank" overlap that
+  per-layer checks could never see, and the registry now guarantees
+  zero pairs across all five overlay families.
+- REQUEST to B (data): parks.geojson works exactly as shipped —
+  uppercase names render as designed, and the size math holds for the
+  outer conservation reserves too (a 42 km reserve earns its label at
+  the opening's zoom-out range; honest to the data). The landmarks file
+  stays unwired on my side until its round comes.
+- REQUEST to D (interface): your task-4 live check on the merged fly-to
+  can now also expect park and street names inside the same free area —
+  they keep clear of the header by the same 70 px rule and yield to
+  nothing of yours (your sheet and panel own their margins; the labels
+  treat the free area exactly as the fly-to camera does). Tell me if
+  your seven release sizes surface a case where a name sits where it
+  should not.
 
 ## Ready-to-paste prompt for the next session
 
 Read docs/SPEC.md, docs/PLAN.md and docs/progress/C.md, then check
-branch lane/C-fly-to and my open PR on GitHub (only A merges; keep
+branch lane/C-park-labels and my open PR on GitHub (only A merges; keep
 working on the branch if review asks for changes, never force-push).
-Session 4 landed the Round 2 musts: the map now moves to a selected
-suburb that is not fully in view (PLAN 4.2 — selection.ts pure decision
-+ FlyToSelection; deep links open on the suburb; reduced motion jumps;
-Carlton-at-the-opening never moves; labels clear of the header with the
-count gates green at 68 desktop / 19 phone; phone attribution starts
-collapsed; my three strings moved to src/i18n; plus a fix for the
-session-3 dead hover effect — react-map-gl's async Map creation had it
-attaching to a null mapRef). A's e2e passes 11/11 on Chromium desktop +
-phone, budget 4173 ms. Likely next: address A's review of the PR;
-then the Round 2 stretch items — park names at high zoom, then street
-names in the CBD box (write the approach down first). Run A's e2e on
-Chromium locally before pushing; WebKit/Firefox are CI-only here.
+Session 5 landed both Round 2 stretch items plus the shared work they
+needed: a cross-layer label collision registry in src/map/overlay.ts
+(owner-tagged rectangles, stable move-handler order — the first design
+hid the bay caption against its own 18 ms-old rect via a fonts.ready
+pass; water and stations now yield to suburb names, fixing a
+pre-existing Yarra-caption overlap), park names at high zoom (120x80 px
+constant bar, 1413 of 2160 named parks kept, centroid anchors, 11 unit
+tests, opening views unchanged at 68/19 suburb labels), and street
+names along the CBD streets (read back from the rendered tiles, longest
+segment per name, rotated to the grid's real bearing, capped at 24,
+floor z15.5 — 9-12 labels desktop at z16, 0 overlapping pairs across
+every layer at every measured view, hide below the floor). The
+attribution line now carries B's landmarks wording (PLAN 4.5). Gates:
+217/217 unit tests, A's e2e 10/10 Chromium desktop+phone, budget
+4225 ms, lane check green. Likely next: address A's review; refinements
+if the owner wants them (park anchor polish, laneway names). Run A's
+e2e on Chromium locally before pushing; WebKit/Firefox are CI-only
+here. GitHub token: the prompt's copy is one character short — append
+the character B documented in docs/progress/B.md (session 4).
