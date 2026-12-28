@@ -8,7 +8,13 @@
  */
 
 import type { FeatureCollection } from "geojson";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import {
+	useCallback,
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+} from "react";
 import { useMap } from "react-map-gl/maplibre";
 import {
 	measureLabel,
@@ -109,11 +115,13 @@ export default function CentreLabels({
 		}
 	}, [map, points]);
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		for (const point of points) {
 			const element = elements.current.get(point.id);
 			if (element) measureLabel(point.id, element, textSizes.current);
 		}
+		// nothing shows before the first placement pass (no flash at the origin)
+		for (const element of elements.current.values()) element.style.display = "none";
 	}, [points]);
 
 	useOverlayUpdate(map, update);

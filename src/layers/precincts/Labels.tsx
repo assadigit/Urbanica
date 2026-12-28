@@ -6,7 +6,13 @@
  */
 
 import type { FeatureCollection } from "geojson";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import {
+	useCallback,
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+} from "react";
 import { useMap } from "react-map-gl/maplibre";
 import {
 	areaSlots,
@@ -96,11 +102,13 @@ export default function PrecinctLabels({
 		}
 	}, [map, labels]);
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		for (const label of labels) {
 			const element = elements.current.get(label.id);
 			if (element) measureLabel(label.id, element, textSizes.current);
 		}
+		// nothing shows before the first placement pass (no flash at the origin)
+		for (const element of elements.current.values()) element.style.display = "none";
 	}, [labels]);
 
 	useOverlayUpdate(map, update);

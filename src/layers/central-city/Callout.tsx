@@ -25,7 +25,13 @@
  */
 
 import type { FeatureCollection } from "geojson";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import {
+	useCallback,
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+} from "react";
 import { useMap } from "react-map-gl/maplibre";
 import {
 	areaSlots,
@@ -185,11 +191,13 @@ export default function CbdCallout({
 	}, [map, shapes]);
 
 	// seed text sizes before the first update hides the pills
-	useEffect(() => {
+	useLayoutEffect(() => {
 		for (const shape of shapes) {
 			const pill = pills.current.get(shape.id);
 			if (pill) measureLabel(shape.id, pill, textSizes.current);
 		}
+		// nothing shows before the first placement pass (no flash at the origin)
+		for (const element of pills.current.values()) element.style.display = "none";
 	}, [shapes]);
 
 	useOverlayUpdate(map, update);

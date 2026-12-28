@@ -10,7 +10,13 @@
  */
 
 import type { FeatureCollection } from "geojson";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import {
+	useCallback,
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+} from "react";
 import type { MapRef } from "react-map-gl/maplibre";
 import { useMap } from "react-map-gl/maplibre";
 import type { SuburbProps } from "../../core/contracts";
@@ -288,10 +294,13 @@ export default function SuburbLabels({
         // seeded cache the greedy pass would compare zero-size rects and
         // let every label through. Effects run in declaration order, so
         // this must sit above useOverlayUpdate.
-        useEffect(() => {
+        useLayoutEffect(() => {
                 for (const [id, element] of elements.current) {
                         measure(id, element, textSizes.current);
                 }
+                // nothing shows before the first placement pass (no flash at the origin)
+                for (const element of elements.current.values())
+                	element.style.display = "none";
                 // labels render in the same commit as their elements, so a
                 // single pass at mount seeds every current element; later
                 // updates measure visible elements live and self-heal the rest
