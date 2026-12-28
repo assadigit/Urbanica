@@ -1,0 +1,49 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { Methodology } from "./Methodology";
+
+afterEach(cleanup);
+
+describe("Methodology", () => {
+	it("is a collapsed disclosure titled Data & methodology", () => {
+		const { getByRole } = render(<Methodology generatedAt={null} covered />);
+		expect(getByRole("button", { name: "Data & methodology" }).getAttribute("aria-expanded")).toBe("false");
+	});
+
+	it("states the perimeter wording from the spec once the 31 LGAs are present", () => {
+		const { container, getByRole } = render(<Methodology generatedAt={null} covered />);
+		fireEvent.click(getByRole("button", { name: "Data & methodology" }));
+		expect(container.textContent).toContain(
+			"Coverage perimeter derived from the official boundaries of the 31 metropolitan LGAs",
+		);
+		expect(container.textContent).toContain("Vicmap Admin LGA boundaries");
+	});
+
+	it("never counts the LGAs when the index is not the 31", () => {
+		const { container, getByRole } = render(<Methodology generatedAt={null} covered={false} />);
+		fireEvent.click(getByRole("button", { name: "Data & methodology" }));
+		expect(container.textContent).not.toContain("31 metropolitan LGAs");
+		expect(container.textContent).toContain("official boundaries of the metropolitan LGAs");
+	});
+
+	it("says localities are bounded and that not every neighbourhood has one", () => {
+		const { container, getByRole } = render(<Methodology generatedAt={null} covered />);
+		fireEvent.click(getByRole("button", { name: "Data & methodology" }));
+		expect(container.textContent).toContain("bounded localities of Vicmap Admin");
+		expect(container.textContent).toContain("not every neighbourhood has one");
+		expect(container.textContent).toContain("official source geometry or an indicative derived extent");
+		/* "locality" is the term here; "suburb" is not used in the methodology */
+		expect(container.textContent).not.toMatch(/suburb/i);
+	});
+
+	it("shows the build date only when metadata.json provided one", () => {
+		const dated = render(<Methodology generatedAt="29 December 2026" covered />);
+		fireEvent.click(dated.getByRole("button", { name: "Data & methodology" }));
+		expect(dated.container.textContent).toContain("Boundary data built on 29 December 2026.");
+		cleanup();
+		const undated = render(<Methodology generatedAt={null} covered />);
+		fireEvent.click(undated.getByRole("button", { name: "Data & methodology" }));
+		expect(undated.container.textContent).not.toMatch(/Boundary data built/);
+	});
+});
