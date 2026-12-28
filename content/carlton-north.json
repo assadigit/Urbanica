@@ -1,0 +1,44 @@
+{
+  "suburbId": "carlton-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Victorian and Edwardian terraces around Rathdowne Village, Princes Park and the cemetery",
+    "source": "https://en.wikipedia.org/wiki/Carlton_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cafés, boutiques, bookshops",
+      "source": "https://en.wikipedia.org/wiki/Carlton_North",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Victorian terrace streets",
+      "source": "https://en.wikipedia.org/wiki/Carlton_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams on three streets",
+      "source": "https://en.wikipedia.org/wiki/Carlton_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "General Cemetery, Princes Park",
+      "source": "https://en.wikipedia.org/wiki/Carlton_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "No station; rail trail",
+      "source": "https://en.wikipedia.org/wiki/Carlton_North",
+      "date": "2026-12-29"
+    }
+  }
+}

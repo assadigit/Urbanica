@@ -1,0 +1,44 @@
+{
+  "suburbId": "north-melbourne",
+  "guideLine": {
+    "status": "draft",
+    "value": "Old working-class suburb noted for Victorian architecture and Errol Street",
+    "source": "https://en.wikipedia.org/wiki/North_Melbourne",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Young, cosmopolitan community",
+      "source": "https://en.wikipedia.org/wiki/North_Melbourne",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Terraces, warehouse lofts",
+      "source": "https://en.wikipedia.org/wiki/North_Melbourne",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams 57, 58, 59",
+      "source": "https://en.wikipedia.org/wiki/North_Melbourne",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "North Melbourne Football Club",
+      "source": "https://en.wikipedia.org/wiki/North_Melbourne",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Errol Street shopping strip",
+      "source": "https://en.wikipedia.org/wiki/North_Melbourne",
+      "date": "2026-12-29"
+    }
+  }
+}

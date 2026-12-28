@@ -1,0 +1,44 @@
+{
+  "suburbId": "docklands",
+  "guideLine": {
+    "status": "draft",
+    "value": "Apartment and office precinct on the old docks west of the CBD",
+    "source": "https://en.wikipedia.org/wiki/Docklands,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Waterfront walks, Webb Bridge",
+      "source": "https://en.wikipedia.org/wiki/Docklands,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Modern apartment precinct",
+      "source": "https://en.wikipedia.org/wiki/Docklands,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Southern Cross station nearby",
+      "source": "https://en.wikipedia.org/wiki/Docklands,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Docklands Stadium, Southern Cross",
+      "source": "https://en.wikipedia.org/wiki/Docklands,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Free City Circle tram",
+      "source": "https://en.wikipedia.org/wiki/Docklands,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}
