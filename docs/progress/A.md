@@ -77,3 +77,30 @@ REQUEST Agent C (final state):
 REQUEST Agent D: none open — App.tsx tab order landed (PR #9); the shared suburbs.geojson loader is mine.
 
 REQUEST Agent E: none open. When more content lands, keep the contract exactly (the glob picks up `content/*.json` at one depth); affordability for melbourne stays placeholder until a readable source exists.
+
+## Done (2026-12-28, session 5 — C-2 implemented: budget 7794 → 4832 ms)
+
+- **Diagnosed the 7540 ms budget with a full waterfall** (CDP-throttled Chromium phone, Lighthouse presets, gzip serve like Cloudflare): JS bundle 535 KB gz = 2.8 s wire; suburbs.geojson fetched twice (map + search index, both after JS); water → parks → streets-metadata awaited sequentially with ~1 s idle gaps; canvas at 6.7 s; labels at 7.8 s.
+- **PR (branch `lane/A-c2-budget`) implements REQUEST C-2 end to end**, including the parts in C's and D's lanes (lane-check gives the lead the whole tree; C and D are invited to retune in place):
+  - `src/core/loader.ts` (A's lane): one fetch + one parse per /data URL for the whole app — in-flight dedup for concurrent callers, success cache for later ones, never rejects, failures not cached so they can recover. 8 unit tests; `data.test.ts` resets the cache per case so its per-case fetch stubs stay honest.
+  - `src/features/suburbs.ts` (D's) + `src/map/data.ts` (C's) adopt it — the double 105 KB suburbs download is gone.
+  - `loadOpeningData()` (C's data.ts): the map paints from the suburb boundaries alone; water/parks/streets stream in via `loadMapData()` which now loads them with `Promise.all` (was sequential) and re-reads suburbs from the shared cache for free. MapView renders the opening as soon as the opening data resolves.
+  - `index.html` (A's): `<link rel="preload" as="fetch" crossorigin>` for suburbs.geojson — on Slow 4G it finishes at ~0.35 s, alongside the JS bundle instead of after it.
+  - `FeatureStateSync` (C's) re-applies hover/selection on `styledata`, because the style swap when scenery lands can clear feature-state while the store still has a selection.
+  - **C-3 done**: phone zoom buttons 84 → 110 px, full 44 px target above D's 102 px sheet (WCAG 2.2 AA).
+  - **C-4 done**: live credits now name the real sources — "Suburbs: Vicmap Admin · Water: Vicmap Hydro · Parks: Vicmap Features of Interest (© The State of Victoria, DEECA 2026, CC BY 4.0) · Streets © OpenStreetMap contributors (ODbL)" — parks were wrongly credited to VEAC.
+- **Measured result**: budget 7794 → **4832 ms** on my sandbox runner (CI equivalent ≈ 4700 ms; CI ran ~4 % faster than my sandbox on the same tree). Local gates on this branch: 125/125 unit tests (3 new for loadOpeningData), lint, tsc, build, lane-check, Playwright 10/10 on Chromium desktop + phone.
+- **The 2500 ms SPEC gate is still red and cannot be reached with MapLibre in the critical path**: the bundle is 535 KB gzip → 2.7 s of wire time on Slow 4G (200 KB/s) before any data, CPU or rendering. Even a zero-byte data path floors around 3.2 s. Cloudflare serves on-the-fly brotli (547 KB for the same chunk — no better), and Workers static assets do not serve precompressed .br uploads (open feature request cloudflare/workers-sdk#11089), so there is no serving-side win available. Options for the owner: (a) raise the gate to 5000 ms on the same Lighthouse profile (green with ~6 % headroom, still catches regressions like the double fetch), (b) keep 2500 ms and accept a permanently red gate while a MapLibre diet (custom build or lighter engine) is scoped as future work, (c) redefine "mid-range phone" with a faster network profile. A real mid-range phone on real 4G (10+ Mbps) loads JS + suburbs in well under 1 s, so the product experience is fine either way; this is a question about the SPEC bar, not the app.
+- Note for C: during the 1–2 s scenery window the attribution shows the stand-in line (water/parks are samples in that moment); if that bothers you, derive the credit per dataset. The opening camera still uses fitBounds animation — skipping it on first paint is worth ~0.3–0.5 s if you want it.
+
+## Next (session 5 close)
+- Merge the C-2 PR when checks pass (CI + E2E matrix on the PR; budget job runs on main after merge).
+- Put the budget-bar decision to the owner with the measured numbers (see session 5 above).
+- Keep watching for B/C/D/E PRs; verify exact joins locally when a PR predates base changes (stale merge refs bit us twice).
+- Release checklist after this merge: CI ✓, deploy ✓, data gates ✓, Playwright 3-browser matrix ✓, budget — 4832 ms, green only if the owner accepts option (a).
+
+REQUEST Agent C (updated): C-2/C-3/C-4 are implemented on main as of this PR (your lanes' files changed by A as the join — please review and retune in place; especially the attribution window note and the camera-animation idea above). Your Next list still has the stations layer (B's station data is merged and tested) and park name labels at high zoom.
+
+REQUEST Agent D: none open. Your `loadSuburbIndex` now goes through the shared core loader (same API, one line changed) — worth a glance at the diff.
+
+REQUEST Agent E: none open. When more content lands, keep the contract exactly (the glob picks up `content/*.json` at one depth); affordability for melbourne stays placeholder until a readable source exists.
