@@ -88,12 +88,9 @@ export type DetailData = {
 };
 
 /**
- * B's stations file. Not in src/core/contracts.ts `DATA` yet (that file
- * is Agent A's lane); B shipped the path in their progress notes and A
- * has a pending one-liner REQUEST to add it to the contract. The value
- * must match `DATA`-style site-root-absolute paths.
+ * B's stations file, now in src/core/contracts.ts `DATA` (A granted the
+ * REQUEST from PR #18). Like every DATA path it is site-root-absolute.
  */
-const STATIONS_URL = "/data/stations.geojson";
 
 /** Candidate file names inside the /data/streets directory (owned by B). */
 const streetFiles = ["streets.geojson", "index.geojson"];
@@ -218,7 +215,7 @@ export async function loadDetail(): Promise<DetailData> {
                 }, sampleParks),
                 loadStreets(),
                 loadOr(async () => {
-                        const json = await fetchJson(STATIONS_URL);
+                        const json = await fetchJson(DATA.stations);
                         return usableStations(json) ? json : null;
                 }, emptyCollection()),
         ]);
