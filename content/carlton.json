@@ -1,0 +1,47 @@
+{
+  "suburbId": "carlton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Italian restaurants and cafés beside the World Heritage Exhibition Building",
+    "source": "https://en.wikipedia.org/wiki/Carlton,_Victoria",
+    "date": "2026-12-28"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Italian restaurants, cafés",
+      "source": "https://en.wikipedia.org/wiki/Carlton,_Victoria",
+      "date": "2026-12-28"
+    },
+    "affordability": {
+      "status": "draft",
+      "value": "Median rent $365 weekly",
+      "source": "https://www.abs.gov.au/census/find-census-data/quickstats/2021/SAL20495",
+      "date": "2021-08-10"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Terraces and student apartments",
+      "source": "https://en.wikipedia.org/wiki/Carlton,_Victoria",
+      "date": "2026-12-28"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams on Lygon Street",
+      "source": "https://en.wikipedia.org/wiki/Carlton,_Victoria",
+      "date": "2026-12-28"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Little Italy precinct",
+      "source": "https://en.wikipedia.org/wiki/Carlton,_Victoria",
+      "date": "2026-12-28"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "No trains; use trams",
+      "source": "https://en.wikipedia.org/wiki/Carlton,_Victoria",
+      "date": "2026-12-28"
+    }
+  }
+}
