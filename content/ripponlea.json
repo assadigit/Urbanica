@@ -1,0 +1,44 @@
+{
+  "suburbId": "ripponlea",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small heritage suburb centred on the National Trust's Rippon Lea Estate",
+    "source": "https://en.wikipedia.org/wiki/Ripponlea",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Multicultural Glen Eira restaurants",
+      "source": "https://en.wikipedia.org/wiki/Ripponlea",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Small triangle-shaped suburb",
+      "source": "https://en.wikipedia.org/wiki/Ripponlea",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Ripponlea station, Sandringham line",
+      "source": "https://en.wikipedia.org/wiki/Ripponlea",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Rippon Lea Estate",
+      "source": "https://en.wikipedia.org/wiki/Ripponlea",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Glen Eira Road shops",
+      "source": "https://en.wikipedia.org/wiki/Ripponlea",
+      "date": "2026-12-29"
+    }
+  }
+}

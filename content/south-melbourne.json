@@ -1,0 +1,44 @@
+{
+  "suburbId": "south-melbourne",
+  "guideLine": {
+    "status": "draft",
+    "value": "Old Emerald Hill village with preserved Victorian streetscapes and its market",
+    "source": "https://en.wikipedia.org/wiki/South_Melbourne",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Clarendon Street cafés, market",
+      "source": "https://en.wikipedia.org/wiki/South_Melbourne",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Preserved Victorian streetscapes",
+      "source": "https://en.wikipedia.org/wiki/South_Melbourne",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Four tram routes",
+      "source": "https://en.wikipedia.org/wiki/South_Melbourne",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "South Melbourne Market",
+      "source": "https://en.wikipedia.org/wiki/South_Melbourne",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Emerald Hill Town Hall",
+      "source": "https://en.wikipedia.org/wiki/South_Melbourne",
+      "date": "2026-12-29"
+    }
+  }
+}

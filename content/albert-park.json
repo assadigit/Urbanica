@@ -1,0 +1,44 @@
+{
+  "suburbId": "albert-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "Heritage terraces and villas around St Vincent Gardens and the Grand Prix lake",
+    "source": "https://en.wikipedia.org/wiki/Albert_Park,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Lakeside park, open-air cafés",
+      "source": "https://en.wikipedia.org/wiki/Albert_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Terraces, villas, mature trees",
+      "source": "https://en.wikipedia.org/wiki/Albert_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams 1, 12, 96",
+      "source": "https://en.wikipedia.org/wiki/Albert_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Australian Grand Prix circuit",
+      "source": "https://en.wikipedia.org/wiki/Albert_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Albert Park and Lake",
+      "source": "https://en.wikipedia.org/wiki/Albert_Park,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "balaclava",
+  "guideLine": {
+    "status": "draft",
+    "value": "Orthodox Jewish community, kosher shops and Crimean War street names",
+    "source": "https://en.wikipedia.org/wiki/Balaclava,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Kosher shops, restaurants, schools",
+      "source": "https://en.wikipedia.org/wiki/Balaclava,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Victorian terraces and duplexes",
+      "source": "https://en.wikipedia.org/wiki/Balaclava,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams 3, 16, 78",
+      "source": "https://en.wikipedia.org/wiki/Balaclava,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Orthodox Jewish community",
+      "source": "https://en.wikipedia.org/wiki/Balaclava,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Carlisle Street shopping strip",
+      "source": "https://en.wikipedia.org/wiki/Balaclava,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

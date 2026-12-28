@@ -1,0 +1,44 @@
+{
+  "suburbId": "st-kilda",
+  "guideLine": {
+    "status": "draft",
+    "value": "Seaside playground of Luna Park, the Palais, pier and palm-lined streets",
+    "source": "https://en.wikipedia.org/wiki/St_Kilda,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cafés, bars, beaches, festivals",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Dense flats and mansions",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams 12, 16, 96",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Luna Park, Palais Theatre",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Little penguins on pier",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}
