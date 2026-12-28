@@ -1,0 +1,1276 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 1,
+    "ufi": 9000000,
+    "pfi": "99900000",
+    "lga_code": "300",
+    "lga_name": "BANYULE",
+    "lga_official_name": "BANYULE CITY",
+    "abs_lga_code": "21180",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145,
+       -37.9
+      ],
+      [
+       145.04,
+       -37.9
+      ],
+      [
+       145.04,
+       -37.86
+      ],
+      [
+       145,
+       -37.86
+      ],
+      [
+       145,
+       -37.9
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 2,
+    "ufi": 9000001,
+    "pfi": "99900001",
+    "lga_code": "301",
+    "lga_name": "BAYSIDE",
+    "lga_official_name": "BAYSIDE CITY",
+    "abs_lga_code": "21110",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.05,
+       -37.9
+      ],
+      [
+       145.09,
+       -37.9
+      ],
+      [
+       145.09,
+       -37.86
+      ],
+      [
+       145.05,
+       -37.86
+      ],
+      [
+       145.05,
+       -37.9
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 3,
+    "ufi": 9000002,
+    "pfi": "99900002",
+    "lga_code": "302",
+    "lga_name": "BOROONDARA",
+    "lga_official_name": "BOROONDARA CITY",
+    "abs_lga_code": "20490",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.1,
+       -37.9
+      ],
+      [
+       145.14,
+       -37.9
+      ],
+      [
+       145.14,
+       -37.86
+      ],
+      [
+       145.1,
+       -37.86
+      ],
+      [
+       145.1,
+       -37.9
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 4,
+    "ufi": 9000003,
+    "pfi": "99900003",
+    "lga_code": "303",
+    "lga_name": "BRIMBANK",
+    "lga_official_name": "BRIMBANK CITY",
+    "abs_lga_code": "21180",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.15,
+       -37.9
+      ],
+      [
+       145.19,
+       -37.9
+      ],
+      [
+       145.19,
+       -37.86
+      ],
+      [
+       145.15,
+       -37.86
+      ],
+      [
+       145.15,
+       -37.9
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 5,
+    "ufi": 9000004,
+    "pfi": "99900004",
+    "lga_code": "304",
+    "lga_name": "CARDINIA",
+    "lga_official_name": "CARDINIA SHIRE",
+    "abs_lga_code": "21210",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.2,
+       -37.9
+      ],
+      [
+       145.23999999999998,
+       -37.9
+      ],
+      [
+       145.23999999999998,
+       -37.86
+      ],
+      [
+       145.2,
+       -37.86
+      ],
+      [
+       145.2,
+       -37.9
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 6,
+    "ufi": 9000005,
+    "pfi": "99900005",
+    "lga_code": "305",
+    "lga_name": "CASEY",
+    "lga_official_name": "CASEY CITY",
+    "abs_lga_code": "21140",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.25,
+       -37.9
+      ],
+      [
+       145.29,
+       -37.9
+      ],
+      [
+       145.29,
+       -37.86
+      ],
+      [
+       145.25,
+       -37.86
+      ],
+      [
+       145.25,
+       -37.9
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 7,
+    "ufi": 9000006,
+    "pfi": "99900006",
+    "lga_code": "306",
+    "lga_name": "DAREBIN",
+    "lga_official_name": "DAREBIN CITY",
+    "abs_lga_code": "21220",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145,
+       -37.85
+      ],
+      [
+       145.04,
+       -37.85
+      ],
+      [
+       145.04,
+       -37.81
+      ],
+      [
+       145,
+       -37.81
+      ],
+      [
+       145,
+       -37.85
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 8,
+    "ufi": 9000007,
+    "pfi": "99900007",
+    "lga_code": "307",
+    "lga_name": "FRANKSTON",
+    "lga_official_name": "FRANKSTON CITY",
+    "abs_lga_code": "21270",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.05,
+       -37.85
+      ],
+      [
+       145.09,
+       -37.85
+      ],
+      [
+       145.09,
+       -37.81
+      ],
+      [
+       145.05,
+       -37.81
+      ],
+      [
+       145.05,
+       -37.85
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 9,
+    "ufi": 9000008,
+    "pfi": "99900008",
+    "lga_code": "308",
+    "lga_name": "GLEN EIRA",
+    "lga_official_name": "GLEN EIRA CITY",
+    "abs_lga_code": "21230",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.1,
+       -37.85
+      ],
+      [
+       145.14,
+       -37.85
+      ],
+      [
+       145.14,
+       -37.81
+      ],
+      [
+       145.1,
+       -37.81
+      ],
+      [
+       145.1,
+       -37.85
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 10,
+    "ufi": 9000009,
+    "pfi": "99900009",
+    "lga_code": "309",
+    "lga_name": "GREATER DANDENONG",
+    "lga_official_name": "GREATER DANDENONG CITY",
+    "abs_lga_code": "21240",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.15,
+       -37.85
+      ],
+      [
+       145.19,
+       -37.85
+      ],
+      [
+       145.19,
+       -37.81
+      ],
+      [
+       145.15,
+       -37.81
+      ],
+      [
+       145.15,
+       -37.85
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 11,
+    "ufi": 9000010,
+    "pfi": "99900010",
+    "lga_code": "310",
+    "lga_name": "HOBSONS BAY",
+    "lga_official_name": "HOBSONS BAY CITY",
+    "abs_lga_code": "21250",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.2,
+       -37.85
+      ],
+      [
+       145.23999999999998,
+       -37.85
+      ],
+      [
+       145.23999999999998,
+       -37.81
+      ],
+      [
+       145.2,
+       -37.81
+      ],
+      [
+       145.2,
+       -37.85
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 12,
+    "ufi": 9000011,
+    "pfi": "99900011",
+    "lga_code": "311",
+    "lga_name": "HUME",
+    "lga_official_name": "HUME CITY",
+    "abs_lga_code": "21260",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.25,
+       -37.85
+      ],
+      [
+       145.29,
+       -37.85
+      ],
+      [
+       145.29,
+       -37.81
+      ],
+      [
+       145.25,
+       -37.81
+      ],
+      [
+       145.25,
+       -37.85
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 13,
+    "ufi": 9000012,
+    "pfi": "99900012",
+    "lga_code": "312",
+    "lga_name": "KINGSTON",
+    "lga_official_name": "KINGSTON CITY",
+    "abs_lga_code": "21280",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145,
+       -37.8
+      ],
+      [
+       145.04,
+       -37.8
+      ],
+      [
+       145.04,
+       -37.76
+      ],
+      [
+       145,
+       -37.76
+      ],
+      [
+       145,
+       -37.8
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 14,
+    "ufi": 9000013,
+    "pfi": "99900013",
+    "lga_code": "313",
+    "lga_name": "KNOX",
+    "lga_official_name": "KNOX CITY",
+    "abs_lga_code": "21300",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.05,
+       -37.8
+      ],
+      [
+       145.09,
+       -37.8
+      ],
+      [
+       145.09,
+       -37.76
+      ],
+      [
+       145.05,
+       -37.76
+      ],
+      [
+       145.05,
+       -37.8
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 15,
+    "ufi": 9000014,
+    "pfi": "99900014",
+    "lga_code": "314",
+    "lga_name": "MANNINGHAM",
+    "lga_official_name": "MANNINGHAM CITY",
+    "abs_lga_code": "21310",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.1,
+       -37.8
+      ],
+      [
+       145.14,
+       -37.8
+      ],
+      [
+       145.14,
+       -37.76
+      ],
+      [
+       145.1,
+       -37.76
+      ],
+      [
+       145.1,
+       -37.8
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 16,
+    "ufi": 9000015,
+    "pfi": "99900015",
+    "lga_code": "315",
+    "lga_name": "MARIBYRNONG",
+    "lga_official_name": "MARIBYRNONG CITY",
+    "abs_lga_code": "21320",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.15,
+       -37.8
+      ],
+      [
+       145.19,
+       -37.8
+      ],
+      [
+       145.19,
+       -37.76
+      ],
+      [
+       145.15,
+       -37.76
+      ],
+      [
+       145.15,
+       -37.8
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 17,
+    "ufi": 9000016,
+    "pfi": "99900016",
+    "lga_code": "316",
+    "lga_name": "MAROONDAH",
+    "lga_official_name": "MAROONDAH CITY",
+    "abs_lga_code": "21340",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.2,
+       -37.8
+      ],
+      [
+       145.23999999999998,
+       -37.8
+      ],
+      [
+       145.23999999999998,
+       -37.76
+      ],
+      [
+       145.2,
+       -37.76
+      ],
+      [
+       145.2,
+       -37.8
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 18,
+    "ufi": 9000017,
+    "pfi": "99900017",
+    "lga_code": "343",
+    "lga_name": "MELBOURNE",
+    "lga_official_name": "MELBOURNE CITY",
+    "abs_lga_code": "24600",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.25,
+       -37.8
+      ],
+      [
+       145.29,
+       -37.8
+      ],
+      [
+       145.29,
+       -37.76
+      ],
+      [
+       145.25,
+       -37.76
+      ],
+      [
+       145.25,
+       -37.8
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 19,
+    "ufi": 9000018,
+    "pfi": "99900018",
+    "lga_code": "318",
+    "lga_name": "MELTON",
+    "lga_official_name": "MELTON CITY",
+    "abs_lga_code": "21350",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145,
+       -37.75
+      ],
+      [
+       145.04,
+       -37.75
+      ],
+      [
+       145.04,
+       -37.71
+      ],
+      [
+       145,
+       -37.71
+      ],
+      [
+       145,
+       -37.75
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 20,
+    "ufi": 9000019,
+    "pfi": "99900019",
+    "lga_code": "319",
+    "lga_name": "MERRI-BEK",
+    "lga_official_name": "MERRI-BEK CITY",
+    "abs_lga_code": "21360",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.05,
+       -37.75
+      ],
+      [
+       145.09,
+       -37.75
+      ],
+      [
+       145.09,
+       -37.71
+      ],
+      [
+       145.05,
+       -37.71
+      ],
+      [
+       145.05,
+       -37.75
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 21,
+    "ufi": 9000020,
+    "pfi": "99900020",
+    "lga_code": "320",
+    "lga_name": "MONASH",
+    "lga_official_name": "MONASH CITY",
+    "abs_lga_code": "21370",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.1,
+       -37.75
+      ],
+      [
+       145.14,
+       -37.75
+      ],
+      [
+       145.14,
+       -37.71
+      ],
+      [
+       145.1,
+       -37.71
+      ],
+      [
+       145.1,
+       -37.75
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 22,
+    "ufi": 9000021,
+    "pfi": "99900021",
+    "lga_code": "321",
+    "lga_name": "MOONEE VALLEY",
+    "lga_official_name": "MOONEE VALLEY CITY",
+    "abs_lga_code": "21380",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.15,
+       -37.75
+      ],
+      [
+       145.19,
+       -37.75
+      ],
+      [
+       145.19,
+       -37.71
+      ],
+      [
+       145.15,
+       -37.71
+      ],
+      [
+       145.15,
+       -37.75
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 23,
+    "ufi": 9000022,
+    "pfi": "99900022",
+    "lga_code": "322",
+    "lga_name": "MORNINGTON PENINSULA",
+    "lga_official_name": "MORNINGTON PENINSULA SHIRE",
+    "abs_lga_code": "21390",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.2,
+       -37.75
+      ],
+      [
+       145.23999999999998,
+       -37.75
+      ],
+      [
+       145.23999999999998,
+       -37.71
+      ],
+      [
+       145.2,
+       -37.71
+      ],
+      [
+       145.2,
+       -37.75
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 24,
+    "ufi": 9000023,
+    "pfi": "99900023",
+    "lga_code": "323",
+    "lga_name": "NILLUMBIK",
+    "lga_official_name": "NILLUMBIK SHIRE",
+    "abs_lga_code": "21400",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.25,
+       -37.75
+      ],
+      [
+       145.29,
+       -37.75
+      ],
+      [
+       145.29,
+       -37.71
+      ],
+      [
+       145.25,
+       -37.71
+      ],
+      [
+       145.25,
+       -37.75
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 25,
+    "ufi": 9000024,
+    "pfi": "99900024",
+    "lga_code": "324",
+    "lga_name": "PORT PHILLIP",
+    "lga_official_name": "PORT PHILLIP CITY",
+    "abs_lga_code": "21410",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145,
+       -37.699999999999996
+      ],
+      [
+       145.04,
+       -37.699999999999996
+      ],
+      [
+       145.04,
+       -37.66
+      ],
+      [
+       145,
+       -37.66
+      ],
+      [
+       145,
+       -37.699999999999996
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 26,
+    "ufi": 9000025,
+    "pfi": "99900025",
+    "lga_code": "325",
+    "lga_name": "STONNINGTON",
+    "lga_official_name": "STONNINGTON CITY",
+    "abs_lga_code": "21420",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.05,
+       -37.699999999999996
+      ],
+      [
+       145.09,
+       -37.699999999999996
+      ],
+      [
+       145.09,
+       -37.66
+      ],
+      [
+       145.05,
+       -37.66
+      ],
+      [
+       145.05,
+       -37.699999999999996
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 27,
+    "ufi": 9000026,
+    "pfi": "99900026",
+    "lga_code": "326",
+    "lga_name": "WHITEHORSE",
+    "lga_official_name": "WHITEHORSE CITY",
+    "abs_lga_code": "21430",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.1,
+       -37.699999999999996
+      ],
+      [
+       145.14,
+       -37.699999999999996
+      ],
+      [
+       145.14,
+       -37.66
+      ],
+      [
+       145.1,
+       -37.66
+      ],
+      [
+       145.1,
+       -37.699999999999996
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 28,
+    "ufi": 9000027,
+    "pfi": "99900027",
+    "lga_code": "327",
+    "lga_name": "WHITTLESEA",
+    "lga_official_name": "WHITTLESEA CITY",
+    "abs_lga_code": "21440",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.15,
+       -37.699999999999996
+      ],
+      [
+       145.19,
+       -37.699999999999996
+      ],
+      [
+       145.19,
+       -37.66
+      ],
+      [
+       145.15,
+       -37.66
+      ],
+      [
+       145.15,
+       -37.699999999999996
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 29,
+    "ufi": 9000028,
+    "pfi": "99900028",
+    "lga_code": "328",
+    "lga_name": "WYNDHAM",
+    "lga_official_name": "WYNDHAM CITY",
+    "abs_lga_code": "21450",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.2,
+       -37.699999999999996
+      ],
+      [
+       145.23999999999998,
+       -37.699999999999996
+      ],
+      [
+       145.23999999999998,
+       -37.66
+      ],
+      [
+       145.2,
+       -37.66
+      ],
+      [
+       145.2,
+       -37.699999999999996
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 30,
+    "ufi": 9000029,
+    "pfi": "99900029",
+    "lga_code": "329",
+    "lga_name": "YARRA",
+    "lga_official_name": "YARRA CITY",
+    "abs_lga_code": "21460",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145.25,
+       -37.699999999999996
+      ],
+      [
+       145.29,
+       -37.699999999999996
+      ],
+      [
+       145.29,
+       -37.66
+      ],
+      [
+       145.25,
+       -37.66
+      ],
+      [
+       145.25,
+       -37.699999999999996
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 31,
+    "ufi": 9000030,
+    "pfi": "99900030",
+    "lga_code": "330",
+    "lga_name": "MITCHELL",
+    "lga_official_name": "MITCHELL SHIRE",
+    "abs_lga_code": "21500",
+    "label_use_code": "V",
+    "note": "SYNTHETIC FIXTURE — not geographic data"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       145,
+       -37.65
+      ],
+      [
+       145.04,
+       -37.65
+      ],
+      [
+       145.04,
+       -37.61
+      ],
+      [
+       145,
+       -37.61
+      ],
+      [
+       145,
+       -37.65
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
