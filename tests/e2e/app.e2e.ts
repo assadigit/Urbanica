@@ -194,10 +194,12 @@ test("a deep link straight to a suburb page loads the app (SPA fallback)", async
 	page,
 }) => {
 	await page.goto("/suburbs/carlton");
-	// attached, not visible: the skeleton <main> is empty until Agent D's
-	// panel lands; the gate here is that the router + SPA fallback serve
-	// the app shell for a direct load of a deep link
-	await expect(page.getByTestId("suburb-page")).toBeAttached();
+	// Agent D's full page renders a titled <main> for the two content
+	// suburbs; the SPA fallback must serve it on a direct load
+	await expect(page.getByTestId("suburb-page")).toBeVisible();
+	await expect(
+		page.getByRole("heading", { level: 1, name: "Carlton" }),
+	).toBeVisible();
 });
 
 test("attributions mention the data sources", async ({ page }) => {
