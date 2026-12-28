@@ -24,3 +24,15 @@ export function useOverlayUpdate(
 		};
 	}, [map, update]);
 }
+
+/**
+ * The transparent header (logo + search, Agent D's .u-header) floats over
+ * the map's top edge: 12 px padding + a 44 px row + 12 px padding = 68 px,
+ * rounded to 70 so a name's glow does not touch the chrome either. The
+ * overlays keep their text below it — a name showing through the header
+ * reads as a bug ("Sunshine North" under the logo at the opening view,
+ * the coordinator's review, PLAN task 2). Highlighted names (hover,
+ * selection) still show anywhere, as they already do at the viewport edge.
+ */
+export const headerReservedTop = 70;
+

@@ -7,9 +7,9 @@
  * (docs/progress/A.md REQUEST C-2).
  */
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
-import { Map as MapCanvasGL } from "react-map-gl/maplibre";
+import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
 import { useSelection } from "../core/store";
 import StationLabels from "../layers/stations/Labels";
 import {
@@ -20,6 +20,7 @@ import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
 import type { MapData } from "./data";
 import FeatureStateSync from "./FeatureStateSync";
+import FlyToSelection from "./FlyToSelection";
 import { mapLib } from "./mapLib";
 import { buildStyle } from "./style";
 import { setupMapLibreWorker } from "./worker";
@@ -97,18 +98,65 @@ export default function MapCanvas({
                 }
         };
 
-        /**
-         * The map mounts before the suburbs source has loaded (the opening
-         * renders as soon as the file resolves — see MapView), so a pointer
-         * sitting still on the canvas would otherwise wait for its next
-         * move before hover works: the interactive query finds no features
-         * until the first render. Re-run the hover query at the last known
-         * pointer position whenever the suburbs source delivers data, and
-         * once when the map first goes idle — hover then activates the
-         * moment polygons appear under the pointer.
-         */
+        return (
+                <MapCanvasGL
+                        ref={mapRef}
+                        mapLib={mapLib}
+                        mapStyle={style}
+                        initialViewState={opening}
+                        minZoom={8}
+                        maxZoom={16}
+                        interactiveLayerIds={[suburbsFillLayerId]}
+                        attributionControl={{
+                                compact: true,
+                                customAttribution: credits,
+                        }}
+                        onMouseMove={onMouseMove}
+                        onMouseOut={onMouseOut}
+                        onClick={onClick}
+                >
+                        <FeatureStateSync />
+                        <FlyToSelection suburbs={data.suburbs} />
+                        <HoverAtPointer lastPointer={lastPointer} />
+                        <PhoneAttributionCollapsed />
+                        <ZoomButtons />
+                        <SuburbLabels suburbs={data.suburbs} />
+                        {data.water ? <WaterLabels /> : null}
+                        {data.stations ? (
+                                <StationLabels stations={data.stations} />
+                        ) : null}
+                </MapCanvasGL>
+        );
+}
+
+/**
+ * react-map-gl creates the MapLibre Map asynchronously — a promise inside
+ * its own mount effect — so MapCanvas's effects run while mapRef.current
+ * is still null (verified live: the hover re-query below used to attach
+ * there and never ran). Children of MapCanvasGL only render once the map
+ * exists (the pattern FeatureStateSync established); the two small
+ * children below carry the work that needs a live map once, at mount.
+ */
+
+/**
+ * The map mounts before the suburbs source has loaded (the opening
+ * renders as soon as the file resolves — see MapView), so a pointer
+ * sitting still on the canvas would otherwise wait for its next move
+ * before hover works: the interactive query finds no features until the
+ * first render. Re-run the hover query at the last known pointer position
+ * whenever the suburbs source delivers data, and once when the map first
+ * goes idle — hover then activates the moment polygons appear under the
+ * pointer.
+ */
+function HoverAtPointer({
+        lastPointer,
+}: {
+        lastPointer: RefObject<{ x: number; y: number } | null>;
+}) {
+        const { current: map } = useMap();
+        const hover = useSelection((s) => s.hover);
+
         useEffect(() => {
-                const map = mapRef.current;
                 if (!map) return;
                 const hoverAtPointer = (): void => {
                         const point = lastPointer.current;
@@ -138,32 +186,34 @@ export default function MapCanvas({
                         map.off("sourcedata", onSourceData);
                         map.off("idle", hoverAtPointer);
                 };
-        }, [hover]);
+        }, [map, hover, lastPointer]);
 
-        return (
-                <MapCanvasGL
-                        ref={mapRef}
-                        mapLib={mapLib}
-                        mapStyle={style}
-                        initialViewState={opening}
-                        minZoom={8}
-                        maxZoom={16}
-                        interactiveLayerIds={[suburbsFillLayerId]}
-                        attributionControl={{
-                                compact: true,
-                                customAttribution: credits,
-                        }}
-                        onMouseMove={onMouseMove}
-                        onMouseOut={onMouseOut}
-                        onClick={onClick}
-                >
-                        <FeatureStateSync />
-                        <ZoomButtons />
-                        <SuburbLabels suburbs={data.suburbs} />
-                        {data.water ? <WaterLabels /> : null}
-                        {data.stations ? (
-                                <StationLabels stations={data.stations} />
-                        ) : null}
-                </MapCanvasGL>
-        );
+        return null;
+}
+
+/**
+ * Phones: the attribution control opens as a large card over the map
+ * until the first drag (MapLibre's own compact design — its onAdd adds
+ * both `maplibregl-compact` and `maplibregl-compact-show`, and only a
+ * drag takes the second away; docs/PLAN.md task 3). Removing the
+ * expanded class once, at phone widths, starts it collapsed as the ⓘ;
+ * the toggle keeps working, and nothing re-adds the class (the resize
+ * handler only adds it while `maplibregl-compact` is absent, and that
+ * one stays). Breakpoint matches the sheet (768 px).
+ */
+function PhoneAttributionCollapsed() {
+        const { current: map } = useMap();
+
+        useEffect(() => {
+                if (!map) return;
+                if (!window.matchMedia("(max-width: 768px)").matches) return;
+                const expanded = map
+                        .getContainer()
+                        .querySelector(
+                                ".maplibregl-ctrl-attrib.maplibregl-compact-show",
+                        );
+                expanded?.classList.remove("maplibregl-compact-show");
+        }, [map]);
+
+        return null;
 }

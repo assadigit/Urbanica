@@ -8,7 +8,7 @@
 import type { FeatureCollection } from "geojson";
 import { useCallback, useEffect, useRef } from "react";
 import { useMap } from "react-map-gl/maplibre";
-import { useOverlayUpdate } from "../../map/overlay";
+import { headerReservedTop, useOverlayUpdate } from "../../map/overlay";
 import {
         stationLabelMinZoom,
         toStationPoints,
@@ -63,12 +63,13 @@ export default function StationLabels({
                         const size = measure(point.id, element);
                         const x = projected.x;
                         const y = projected.y + LABEL_OFFSET_PX;
-                        // a name clipped by the viewport edge reads as a bug
+                        // a name clipped by the viewport edge reads as a
+                        // bug, and so does one showing through the header
                         const inside =
                                 x - size.w / 2 >= 0 &&
                                 x + size.w / 2 <= width &&
                                 y + size.h / 2 <= height &&
-                                y - size.h / 2 >= 0;
+                                y - size.h / 2 >= headerReservedTop;
                         element.style.display = inside ? "" : "none";
                         element.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
                 }

@@ -16,7 +16,7 @@ import { useMap } from "react-map-gl/maplibre";
 import type { SuburbProps } from "../../core/contracts";
 import { useSelection } from "../../core/store";
 import { labelAnchor } from "../../map/geometry";
-import { useOverlayUpdate } from "../../map/overlay";
+import { headerReservedTop, useOverlayUpdate } from "../../map/overlay";
 
 type Label = {
         id: string;
@@ -83,13 +83,20 @@ type Rect = { x1: number; y1: number; x2: number; y2: number };
 const overlaps = (a: Rect, b: Rect): boolean =>
         a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
 
-/** Fully inside the viewport, give or take the label glow (text-shadow 6px). */
+/**
+ * Fully inside the viewport, give or take the label glow (text-shadow
+ * 6px), and below the header — names that would show through the
+ * transparent header are hidden like edge-clipped ones (PLAN task 2).
+ */
 const insideViewport = (
         rect: Rect,
         width: number,
         height: number,
 ): boolean =>
-        rect.x1 >= 0 && rect.y1 >= 0 && rect.x2 <= width && rect.y2 <= height;
+        rect.x1 >= 0 &&
+        rect.y1 >= headerReservedTop &&
+        rect.x2 <= width &&
+        rect.y2 <= height;
 
 type Candidate = {
         label: Label;

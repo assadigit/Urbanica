@@ -16,8 +16,14 @@ import {
         type ComponentType,
 } from "react";
 import { useSelection } from "../core/store";
+import { t } from "../i18n";
 import { openingCamera } from "./bounds";
 import { loadDetail, loadOpening, type DetailData } from "./data";
+import {
+        selectionCamera,
+        selectionPadding,
+        suburbCorners,
+} from "./selection";
 import type MapCanvas from "./MapCanvas";
 import "./MapView.css";
 
@@ -157,6 +163,15 @@ export default function MapView() {
          * at ~z11.2-11.4 with the metropolitan area in frame — the floor
          * tightens it a step; labels stay crowded-free via the greedy
          * placement in SuburbLabels, not by zooming out.
+         *
+         * A suburb can already be selected when the outlines arrive (a
+         * deep link such as /suburbs/pakenham redirected home, or a return
+         * from a full page): PLAN 4.2's timing case. The opening camera is
+         * then computed through the same selection decision rather than
+         * flashed and flown — the map opens looking at the suburb, with
+         * the interface padding kept free. Read from the store without
+         * subscribing: the opening is computed once, when the suburbs
+         * resolve, and must not recompute on every later selection.
          */
         const opening = useMemo(() => {
                 if (!openingData) return null;
@@ -177,11 +192,37 @@ export default function MapView() {
                         phone ? 12.0 : 11.8,
                 );
                 if (!camera) return null;
-                return {
+                let target = {
                         longitude: camera.center[0],
                         latitude: camera.center[1],
                         zoom: camera.zoom,
                 };
+                const selectedId = useSelection.getState().selectedId;
+                if (selectedId) {
+                        const corners = suburbCorners(
+                                openingData.suburbs,
+                                selectedId,
+                        );
+                        const selected = corners
+                                ? selectionCamera(
+                                        corners,
+                                        {
+                                                center: camera.center,
+                                                zoom: camera.zoom,
+                                                width: window.innerWidth,
+                                                height: window.innerHeight,
+                                        },
+                                        selectionPadding(phone),
+                                )
+                                : null;
+                        if (selected)
+                                target = {
+                                        longitude: selected.center[0],
+                                        latitude: selected.center[1],
+                                        zoom: selected.zoom,
+                                };
+                }
+                return target;
         }, [openingData]);
 
         /** The full data shape for MapCanvas; nulls until the streams land. */
@@ -207,7 +248,7 @@ export default function MapView() {
         if (!openingData || !data || !opening || !mapCanvas) {
                 return (
                         <div data-testid="map" className="map-shell">
-                                <p className="map-loading">Loading the map…</p>
+                                <p className="map-loading">{t("map.loading")}</p>
                         </div>
                 );
         }
