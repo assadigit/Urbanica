@@ -10,7 +10,7 @@ import {
 	flyToCentre,
 	flyToLga,
 	formatUtcDate,
-	loadBuildDate,
+	loadBuildMetadata,
 	loadCentralCityContext,
 	loadCouncilIndex,
 	loadKeyCentres,
@@ -234,8 +234,8 @@ describe("loadKeyCentres", () => {
 		stubFetch({ "/data/strategic-centres.geojson": centreFixture });
 		const list = await loadKeyCentres();
 		expect(list).toEqual([
-			{ centreId: "centre-a", name: "Centre A", status: "existing" },
-			{ centreId: "centre-b", name: "Centre B", status: "future" },
+			{ centreId: "centre-a", name: "Centre A", status: "existing", placeType: "metropolitan_activity_centre" },
+			{ centreId: "centre-b", name: "Centre B", status: "future", placeType: "metropolitan_activity_centre" },
 		]);
 	});
 
@@ -270,22 +270,21 @@ describe("loadCentralCityContext", () => {
 	});
 });
 
-describe("loadBuildDate", () => {
-	it("formats metadata.json generatedAt as a UTC date", async () => {
-		stubFetch({ "/data/metadata.json": { boundaryDefinitionId: "metro-31-lga-v1", generatedAt: "2026-12-29T22:30:00.000Z", lgaCount: 31 } });
-		/* 22:30 UTC is still 29 December in UTC; Melbourne would already be the 30th */
-		expect(await loadBuildDate()).toBe("29 December 2026");
+describe("loadBuildMetadata", () => {
+	it("formats metadata.json generatedAt as a UTC date and reads the published locality count", async () => {
+		stubFetch({ "/data/metadata.json": { boundaryDefinitionId: "metro-31-lga-v1", generatedAt: "2026-12-28T20:42:14.244Z", lgaCount: 31, counts: { localitiesPublished: 546 } } });
+		expect(await loadBuildMetadata()).toEqual({ generatedAt: "28 December 2026", localities: 546 });
 	});
 
-	it("resolves null when the file is absent, undated or unparseable", async () => {
+	it("resolves nulls when the file is absent, undated or without the count", async () => {
 		stubFetch({});
-		expect(await loadBuildDate()).toBeNull();
+		expect(await loadBuildMetadata()).toEqual({ generatedAt: null, localities: null });
 		__resetDataLoaderForTests();
-		stubFetch({ "/data/metadata.json": { lgaCount: 31 } });
-		expect(await loadBuildDate()).toBeNull();
+		stubFetch({ "/data/metadata.json": { lgaCount: 31, counts: { localitiesPublished: "many" } } });
+		expect(await loadBuildMetadata()).toEqual({ generatedAt: null, localities: null });
 		__resetDataLoaderForTests();
-		stubFetch({ "/data/metadata.json": { generatedAt: "yesterday" } });
-		expect(await loadBuildDate()).toBeNull();
+		stubFetch({ "/data/metadata.json": { generatedAt: "yesterday", counts: { localitiesPublished: -1 } } });
+		expect(await loadBuildMetadata()).toEqual({ generatedAt: null, localities: null });
 	});
 });
 
@@ -304,7 +303,7 @@ describe("loadScopeData", () => {
 			"/data/lgas.geojson": councilFixture(),
 			"/data/strategic-centres.geojson": centreFixture,
 			"/data/central-city-context.geojson": centralCityFixture("official_source"),
-			"/data/metadata.json": { generatedAt: "2026-12-29T22:30:00.000Z" },
+			"/data/metadata.json": { generatedAt: "2026-12-29T22:30:00.000Z", counts: { localitiesPublished: 546 } },
 		});
 		const scope = await loadScopeData();
 		expect(scope.covered).toBe(true);
@@ -312,6 +311,8 @@ describe("loadScopeData", () => {
 		expect(scope.centres).toHaveLength(2);
 		expect(scope.centralCity).toHaveLength(1);
 		expect(scope.generatedAt).toBe("29 December 2026");
+		expect(scope.localities).toBe(546);
+		expect(scope.centres.map((c) => c.placeType)).toEqual(["metropolitan_activity_centre", "metropolitan_activity_centre"]);
 		expect(fetchMock).toHaveBeenCalledTimes(4);
 		const again = await loadScopeData();
 		expect(again).toBe(scope);

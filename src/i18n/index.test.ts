@@ -72,8 +72,21 @@ describe("i18n key completeness", () => {
 		expect(missing, `keys used in components but missing from en.ts: ${missing.join(", ")}`).toEqual([]);
 	});
 
-	it("every key in en.ts is used somewhere in src", () => {
-		const unused = Object.keys(en).filter((key) => !used.has(key));
+	/* Keys Agent B's map reads (CONTRACTS §6); they live here so every
+	   English string has one home, so they are exempt from the usage check
+	   and pinned by exact text instead. */
+	const bOwned = {
+		"map.centreFlyTo": "Fly to {name}",
+		"map.centreFuture": "Future metropolitan activity centre",
+		"map.leader": "Central city",
+	};
+
+	it("pins the keys Agent B consumes to their agreed text", () => {
+		for (const [key, text] of Object.entries(bOwned)) expect(en[key as keyof typeof en]).toBe(text);
+	});
+
+	it("every key in en.ts is used somewhere in src (or pinned for Agent B)", () => {
+		const unused = Object.keys(en).filter((key) => !used.has(key) && !(key in bOwned));
 		expect(unused, `keys defined in en.ts but never used: ${unused.join(", ")}`).toEqual([]);
 	});
 
@@ -97,5 +110,7 @@ describe("i18n key completeness", () => {
 		expect(placeholders("councils.show")).toEqual(["name"]);
 		expect(placeholders("centres.show")).toEqual(["name"]);
 		expect(placeholders("methodology.generated")).toEqual(["date"]);
+		expect(placeholders("methodology.localityCount")).toEqual(["count"]);
+		expect(placeholders("scope.centralCityAnchor")).toEqual(["name"]);
 	});
 });

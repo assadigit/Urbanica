@@ -20,7 +20,7 @@ import { fetchDataJson } from "../core/loader";
 /** What the council list needs from one LGA feature (LgaProps §3.2). */
 export type CouncilEntry = Pick<LgaProps, "lgaId" | "name" | "officialName">;
 /** What the key-centres list needs from one point feature (§4.2). */
-export type KeyCentre = Pick<StrategicCentreProps, "centreId" | "name" | "status">;
+export type KeyCentre = Pick<StrategicCentreProps, "centreId" | "name" | "status" | "placeType">;
 /** What the legend's central-city entry needs (§4.1). */
 export type CentralCityEntry = Pick<CentralCityContextProps, "name" | "geometryStatus">;
 
@@ -112,7 +112,8 @@ export async function loadKeyCentres(): Promise<KeyCentre[]> {
 			const status = props.status;
 			if (centreId === undefined || name === undefined) continue;
 			if (status !== "existing" && status !== "future") continue;
-			list.push({ centreId, name, status });
+			const placeType = props.placeType === "central_city" ? "central_city" : "metropolitan_activity_centre";
+			list.push({ centreId, name, status, placeType });
 		}
 		list.sort((a, b) => a.name.localeCompare(b.name));
 		centresCache = list;
@@ -129,6 +130,8 @@ export function __resetKeyCentresForTests(): void {
 
 export const hasExistingCentre = (centres: KeyCentre[]): boolean => centres.some((c) => c.status === "existing");
 export const hasFutureCentre = (centres: KeyCentre[]): boolean => centres.some((c) => c.status === "future");
+/** The central-city strategic centre, when the list holds one (§4.2 `placeType: "central_city"`). */
+export const centralCityAnchor = (centres: KeyCentre[]): KeyCentre | undefined => centres.find((c) => c.placeType === "central_city");
 
 let centralCityCache: CentralCityEntry[] | null = null;
 let centralCityInFlight: Promise<CentralCityEntry[]> | null = null;
@@ -173,14 +176,28 @@ export function formatUtcDate(iso: unknown): string | null {
 	);
 }
 
+export type BuildMetadata = {
+	/** metadata.json `generatedAt` as a display date (CONTRACTS §3.5); null when unknown. */
+	generatedAt: string | null;
+	/** metadata.json `counts.localitiesPublished`, the bounded localities in suburbs.geojson; null when unknown. */
+	localities: number | null;
+};
+
 /**
- * `metadata.json` → `generatedAt` as a display date (CONTRACTS §3.5), or
- * null when the file is absent, malformed or undated. Never cached here:
- * the core loader already caches the parse.
+ * `metadata.json` → the build date and the published locality count
+ * (CONTRACTS §3.5), each null when the file is absent, malformed or
+ * without the key. Never cached here: the core loader already caches the
+ * parse.
  */
-export async function loadBuildDate(): Promise<string | null> {
+export async function loadBuildMetadata(): Promise<BuildMetadata> {
 	const raw = await fetchDataJson(DATA.metadata);
-	return isRecord(raw) ? formatUtcDate(raw.generatedAt) : null;
+	if (!isRecord(raw)) return { generatedAt: null, localities: null };
+	const counts = isRecord(raw.counts) ? raw.counts : {};
+	const published = counts.localitiesPublished;
+	return {
+		generatedAt: formatUtcDate(raw.generatedAt),
+		localities: typeof published === "number" && Number.isInteger(published) && published >= 0 ? published : null,
+	};
 }
 
 /* ---- cross-lane fly-to events (CONTRACTS §6) ----
@@ -203,6 +220,8 @@ export type ScopeData = {
 	centralCity: CentralCityEntry[];
 	/** metadata.json `generatedAt` as a display date; null when unknown. */
 	generatedAt: string | null;
+	/** metadata.json `counts.localitiesPublished`; null when unknown. */
+	localities: number | null;
 	/** True only when the council index holds exactly the 31 metropolitan LGAs. */
 	covered: boolean;
 };
@@ -212,6 +231,7 @@ export const EMPTY_SCOPE: ScopeData = {
 	centres: [],
 	centralCity: [],
 	generatedAt: null,
+	localities: null,
 	covered: false,
 };
 
@@ -224,12 +244,13 @@ export function loadScopeData(): Promise<ScopeData> {
 			loadCouncilIndex(),
 			loadKeyCentres(),
 			loadCentralCityContext(),
-			loadBuildDate(),
-		]).then(([councils, centres, centralCity, generatedAt]) => ({
+			loadBuildMetadata(),
+		]).then(([councils, centres, centralCity, build]) => ({
 			councils,
 			centres,
 			centralCity,
-			generatedAt,
+			generatedAt: build.generatedAt,
+			localities: build.localities,
 			covered: councils.length === METRO_LGA_COUNT,
 		}));
 	}
