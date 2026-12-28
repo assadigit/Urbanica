@@ -75,6 +75,26 @@
     "osmApi": "https://api.openstreetmap.org/api/0.6/map",
     "railwayValues": ["station"]
   },
+  "landmarks": {
+    "label": "CBD and Southbank",
+    "bboxWgs84": [144.9405, -37.8358, 144.9758, -37.8015],
+    "osmGrid": { "cols": 3, "rows": 4 },
+    "osmApi": "https://api.openstreetmap.org/api/0.6/map",
+    "maxFeatures": 80,
+    "dedupRadiusM": 300,
+    "minNodesPerWay": 3,
+    "rankTags": ["wikidata", "wikipedia"],
+    "promoteNames": ["Queen Victoria Market", "Royal Exhibition Building", "La Trobe Reading Room", "Melbourne Skydeck"],
+    "classRules": [
+      { "class": "market", "tags": { "amenity": ["marketplace"] } },
+      { "class": "museum", "tags": { "tourism": ["museum"] } },
+      { "class": "gallery", "tags": { "tourism": ["gallery"] } },
+      { "class": "monument", "tags": { "historic": ["monument", "memorial"] } },
+      { "class": "place-of-worship", "tags": { "amenity": ["place_of_worship"] } },
+      { "class": "attraction", "tags": { "tourism": ["attraction"] } }
+    ],
+    "excludeTags": { "railway": ["station"] }
+  },
   "water": {
     "bays": [
       { "query": "Port Phillip", "name": "Port Phillip Bay" },
@@ -150,6 +170,15 @@
       "id": "openstreetmap",
       "publisher": "OpenStreetMap contributors",
       "title": "OpenStreetMap railway stations in the CBD and Southbank",
+      "url": "https://api.openstreetmap.org/api/0.6/map",
+      "catalog": "https://www.openstreetmap.org/copyright",
+      "licence": "ODbL 1.0",
+      "licenceUrl": "https://opendatacommons.org/licenses/odbl/"
+    },
+    "landmarks": {
+      "id": "openstreetmap",
+      "publisher": "OpenStreetMap contributors",
+      "title": "OpenStreetMap landmarks in the CBD and Southbank (attractions, museums, galleries, markets, monuments, places of worship)",
       "url": "https://api.openstreetmap.org/api/0.6/map",
       "catalog": "https://www.openstreetmap.org/copyright",
       "licence": "ODbL 1.0",
