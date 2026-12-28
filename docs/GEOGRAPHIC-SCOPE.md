@@ -68,7 +68,7 @@ A locality that straddles the perimeter is kept as a clipped part, never dropped
 - **Localities do not tile the LGAs.** The union of locality polygons is not required to cover every hectare of the 31 LGAs (roads, water, unlocalised land). Gaps are source coverage, not build errors, and are not filled.
 - **Two layers, one alignment.** LGA and locality polygons are both aligned to Vicmap Property, but where a locality boundary runs along an LGA boundary the two edges can differ by a sub-metre hairline. The build treats clipped parts narrower than 1 m as numerical slivers and lists each one in the QA report; it never drops a positive-area part wider than that.
 - **Derived perimeter.** The perimeter is a derived product of the LGA polygons; it inherits their currency (`lastEditDate` 2026-12-18) and is not an official boundary dataset in its own right.
-- **Display geometry is simplified.** Published polygons are simplified for the web and measured against the analytical geometry (maximum boundary displacement and relative area change are in `metadata.json`); they must not be described as unmodified source geometry.
+- **Display geometry is simplified.** Published polygons are simplified for the web and measured against the analytical geometry (maximum boundary displacement and relative area change are in `metadata.json`; localities 40 m, LGAs and perimeter 25 m); they must not be described as unmodified source geometry.
 - **Positional precision.** Source coordinates are served in WGS84 (GDA2020/GDA94 treated as equivalent by the service) and published rounded to 1e-5° (about 1 m). Nothing in Urbanica should be read as survey or cadastral precision.
 
 ## 7. Phase 0 data audit of the retired build
