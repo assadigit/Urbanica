@@ -12,8 +12,9 @@ describe("the regional fade field (CONTRACTS §5.5)", () => {
 	it("is transparent at and inside the perimeter and white far outside", () => {
 		expect(fadeOpacity(1)).toBe(0);
 		expect(fadeOpacity(0.5)).toBe(0);
-		expect(fadeOpacity(0.3)).toBeGreaterThan(0);
-		expect(fadeOpacity(0.1)).toBe(1);
+		expect(fadeOpacity(0.3)).toBe(0);
+		expect(fadeOpacity(0.2)).toBeGreaterThan(0);
+		expect(fadeOpacity(0.05)).toBe(1);
 		expect(fadeOpacity(0)).toBe(1);
 	});
 

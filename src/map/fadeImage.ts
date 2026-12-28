@@ -29,8 +29,12 @@ const EXTENT_PADDING = 0.1;
 /** The fade never needs to span more than this beyond the metro bbox, degrees. */
 const EXTENT_REACH = 1.25;
 /** Blurred inside-ness at or above which the fade is fully transparent / fully opaque. */
-const TRANSPARENT_AT = 0.46;
-const OPAQUE_AT = 0.1;
+// The fade stays fully transparent until the blurred boundary has dropped to
+// this — roughly 10–15 km outside the perimeter at the overview — so the
+// adjoining regional land and edges read faintly next to the metro before
+// dissolving to white with distance (spec §9.2).
+const TRANSPARENT_AT = 0.3;
+const OPAQUE_AT = 0.05;
 
 const bbox = (
 	features: { geometry?: { type: string; coordinates?: unknown } }[],

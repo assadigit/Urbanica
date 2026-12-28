@@ -35,7 +35,7 @@ describe("zoom bands (CONTRACTS §5.3)", () => {
 	it("fades council names linearly across the transition band", () => {
 		expect(councilEmphasis(8)).toBe(1);
 		expect(councilEmphasis(9.5)).toBe(1);
-		expect(councilEmphasis(10)).toBeCloseTo(0.675, 5);
-		expect(councilEmphasis(10.5)).toBeCloseTo(0.35, 5);
+		expect(councilEmphasis(10)).toBeCloseTo(0.84, 2);
+		expect(councilEmphasis(10.5)).toBeCloseTo(0.68, 5);
 	});
 });

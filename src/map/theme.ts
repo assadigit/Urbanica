@@ -21,11 +21,18 @@ export const theme = {
 	/** faint suburb boundary */
 	outline: "#d8dce3",
 	/** suburb name at rest */
-	label: "#6b7280",
+	/** locality name at rest — ≥ 4.5:1 on land, regional, water and park fills (WCAG AA) */
+	label: "#5c6270",
 	/** calm water fill */
 	water: "#dce7f2",
 	/** rivers, a shade deeper than still water */
 	waterLine: "#c3d7ea",
+	/** water caption text (italic) — ≥ 4.5:1 on every fill */
+	waterLabel: "#4f6478",
+	/** street name text — ≥ 4.5:1 on every fill */
+	streetLabel: "#565c6b",
+	/** park name text — ≥ 4.5:1 on every fill */
+	parkLabel: "#40694a",
 	/** calm park fill */
 	park: "#d5e8cf",
 	/** street casing (halo) */
@@ -71,9 +78,9 @@ export const theme = {
 	/** strategic-centre name label (secondary weight) */
 	centreLabel: "#3a3a3c",
 	/** future centre name label */
-	centreLabelFuture: "#6e6e73",
+	centreLabelFuture: "#5c6270",
 	/** central-city precinct name label */
-	precinctLabel: "#7a6330",
+	precinctLabel: "#6b5728",
 	/** the CBD callout pill border, a shade of the central-city accent */
 	centralCityInk: "#6b4500",
 } as const;

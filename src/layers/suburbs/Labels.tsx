@@ -56,7 +56,7 @@ export const labelMinPixels = { width: 26, height: 12 } as const;
  * the first step from the overview shows the big names while the council
  * names fade, instead of the whole locality set competing at once (spec §8.2).
  */
-export const transitionLabelMinPixels = { width: 44, height: 20 } as const;
+export const transitionLabelMinPixels = { width: 72, height: 32 } as const;
 
 const toLabels = (suburbs: FeatureCollection): Label[] =>
         suburbs.features.map((feature) => {
