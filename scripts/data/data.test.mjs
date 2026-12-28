@@ -89,6 +89,10 @@ describe("config/city.json against config/city.schema.json", () => {
     const noStreets = structuredClone(config);
     delete noStreets.streets;
     expect(validate(schema, noStreets).some((e) => e.includes('missing required property "streets"'))).toBe(true);
+    // remove another required knob
+    const noStations = structuredClone(config);
+    delete noStations.stations;
+    expect(validate(schema, noStations).some((e) => e.includes('missing required property "stations"'))).toBe(true);
     // typo in a knob name (additionalProperties: false)
     const typo = structuredClone(config);
     typo.simplify.suburbPercent = typo.simplify.suburbsPercent;
@@ -101,7 +105,7 @@ describe("config/city.json against config/city.schema.json", () => {
   });
 
   it("bboxes are ordered and zooms ascend (beyond what JSON Schema can express)", () => {
-    for (const [label, bbox] of [["metro", config.metro.bboxWgs84], ["streets", config.streets.bboxWgs84]]) {
+    for (const [label, bbox] of [["metro", config.metro.bboxWgs84], ["streets", config.streets.bboxWgs84], ["stations", config.stations.bboxWgs84]]) {
       const [xmin, ymin, xmax, ymax] = bbox;
       expect(xmin, `${label} bbox xmin < xmax`).toBeLessThan(xmax);
       expect(ymin, `${label} bbox ymin < ymax`).toBeLessThan(ymax);
@@ -171,6 +175,45 @@ describe("asset sizes (SPEC: files under 25 MiB)", () => {
     }
     const total = files.reduce((sum, file) => sum + statSync(file).size, 0);
     expect(total, "public/data total under 25 MiB").toBeLessThan(25 * 1024 * 1024);
+  });
+});
+
+describe("public/data/stations.geojson (CBD and Southbank stations)", () => {
+  const stations = readJson("public/data/stations.geojson");
+  const [xmin, ymin, xmax, ymax] = config.stations.bboxWgs84;
+
+  it("carries exactly {name, class} on Point features", () => {
+    expect(stations.type).toBe("FeatureCollection");
+    for (const feature of stations.features) {
+      expect(feature.geometry.type).toBe("Point");
+      expect(Object.keys(feature.properties).sort()).toEqual(["class", "name"]);
+      expect(feature.properties.name.length).toBeGreaterThan(0);
+      expect(config.stations.railwayValues).toContain(feature.properties.class);
+    }
+  });
+
+  it("sits inside the streets box (the CBD and Southbank detail area)", () => {
+    for (const feature of stations.features) {
+      const [lon, lat] = feature.geometry.coordinates;
+      expect(lon, `${feature.properties.name} lon in box`).toBeGreaterThanOrEqual(xmin);
+      expect(lon, `${feature.properties.name} lon in box`).toBeLessThanOrEqual(xmax);
+      expect(lat, `${feature.properties.name} lat in box`).toBeGreaterThanOrEqual(ymin);
+      expect(lat, `${feature.properties.name} lat in box`).toBeLessThanOrEqual(ymax);
+    }
+  });
+
+  it("pins the five CBD railway stations and stays a curated handful", () => {
+    const names = new Set(stations.features.map((f) => f.properties.name));
+    for (const station of ["Flinders Street", "Southern Cross", "Parliament", "Melbourne Central", "Flagstaff"]) {
+      expect(names.has(station), `${station} must be present`).toBe(true);
+    }
+    expect(stations.features.length).toBeGreaterThanOrEqual(5);
+    expect(stations.features.length).toBeLessThanOrEqual(20);
+  });
+
+  it("is a tiny file", () => {
+    const bytes = statSync(path.join(DATA, "stations.geojson")).size;
+    expect(bytes).toBeLessThan(100 * 1024);
   });
 });
 

@@ -1,5 +1,5 @@
-// Build every public/data file: suburbs -> water -> parks -> street tiles.
-// Run: node scripts/data/build-all.mjs [--only suburbs|water|parks|streets]
+// Build every public/data file: suburbs -> water -> parks -> street tiles -> stations.
+// Run: node scripts/data/build-all.mjs [--only suburbs|water|parks|streets|stations]
 // Knobs: config/city.json (sources, thresholds, simplification, tile zooms).
 const step = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : null;
 const steps = {
@@ -7,6 +7,7 @@ const steps = {
   water: "build-water.mjs",
   parks: "build-parks.mjs",
   streets: "build-streets.mjs",
+  stations: "build-stations.mjs",
 };
 for (const [name, file] of Object.entries(steps)) {
   if (step && step !== name) continue;
