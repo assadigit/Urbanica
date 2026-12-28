@@ -16,6 +16,7 @@
  */
 import type { FeatureCollection } from "geojson";
 import { DATA } from "../core/contracts";
+import { fetchDataJson as fetchJson } from "../core/loader";
 import {
         sampleParks,
         sampleStreets,
@@ -175,17 +176,6 @@ const usableStations = (value: unknown): value is FeatureCollection =>
                         typeof f.properties?.name === "string",
         );
 
-async function fetchJson(url: string): Promise<unknown | null> {
-        try {
-                const response = await fetch(url);
-                if (!response.ok) return null;
-                return (await response.json()) as unknown;
-        } catch {
-                // a missing file or offline dev server is not fatal; caller falls back
-                return null;
-        }
-}
-
 async function loadOr<T>(
         loader: () => Promise<T | null>,
         fallback: T,
@@ -205,24 +195,33 @@ export async function loadOpening(): Promise<OpeningData> {
         return { suburbs: suburbs.data, standIn: suburbs.standIn };
 }
 
-/** Phase 2 — water, parks, streets and stations stream in behind it. */
+const emptyCollection = (): FeatureCollection => ({
+        type: "FeatureCollection",
+        features: [],
+});
+
+/**
+ * Phase 2 — water, parks, streets and stations, fetched in parallel
+ * with each other: by the time this runs the opening fetch has the
+ * suburbs done, so there is no pipe left to protect, and sequential
+ * awaits would leave ~1 s idle gaps between datasets.
+ */
 export async function loadDetail(): Promise<DetailData> {
-        const water = await loadOr(async () => {
-                const json = await fetchJson(DATA.water);
-                return isCollection(json) ? json : null;
-        }, sampleWater);
-
-        const parks = await loadOr(async () => {
-                const json = await fetchJson(DATA.parks);
-                return isCollection(json) ? json : null;
-        }, sampleParks);
-
-        const streets = await loadStreets();
-
-        const stations = await loadOr(async () => {
-                const json = await fetchJson(STATIONS_URL);
-                return usableStations(json) ? json : null;
-        }, emptyCollection());
+        const [water, parks, streets, stations] = await Promise.all([
+                loadOr(async () => {
+                        const json = await fetchJson(DATA.water);
+                        return isCollection(json) ? json : null;
+                }, sampleWater),
+                loadOr(async () => {
+                        const json = await fetchJson(DATA.parks);
+                        return isCollection(json) ? json : null;
+                }, sampleParks),
+                loadStreets(),
+                loadOr(async () => {
+                        const json = await fetchJson(STATIONS_URL);
+                        return usableStations(json) ? json : null;
+                }, emptyCollection()),
+        ]);
 
         return {
                 water: water.data,
@@ -238,11 +237,6 @@ export async function loadDetail(): Promise<DetailData> {
                 },
         };
 }
-
-const emptyCollection = (): FeatureCollection => ({
-        type: "FeatureCollection",
-        features: [],
-});
 
 /**
  * Street detail: B's vector tiles win, a plain GeoJSON file is a legacy
@@ -284,7 +278,10 @@ async function loadStreets(): Promise<{
  * everything at once). The map itself opens on `loadOpening()` instead.
  */
 export async function loadMapData(): Promise<MapData> {
-        const [opening, detail] = [await loadOpening(), await loadDetail()];
+        const [opening, detail] = await Promise.all([
+                loadOpening(),
+                loadDetail(),
+        ]);
         return {
                 suburbs: opening.suburbs,
                 water: detail.water,
@@ -298,3 +295,10 @@ export async function loadMapData(): Promise<MapData> {
                 },
         };
 }
+
+/**
+ * The opening view paints from the suburb boundaries alone (REQUEST C-2):
+ * `loadOpening()` resolves on the suburbs, `loadDetail()` streams the
+ * scenery in behind, and the shared core loader makes any suburbs
+ * re-read a cache hit — nothing is downloaded twice.
+ */

@@ -22,15 +22,15 @@ import type MapCanvas from "./MapCanvas";
 import "./MapView.css";
 
 /**
- * Attributions per public/data/SOURCES.md; shown once real data loads.
- * The map control carries the compressed publisher + licence form — the
- * full licence-requested wording lives in the footer credits (Agent D)
- * and B's SOURCES.md. "Streets, stations and bays" matches B's line
- * exactly; the Vicmap part covers the parks source swap from VEAC to
- * Vicmap FOI reserves (Agent A's REQUEST C-4).
+ * Attributions per docs/13-data-sources.md and public/data/SOURCES.md;
+ * shown once real data loads. Parks are Vicmap Features of Interest
+ * reserves, not VEAC (that inventory needs a Datashare login — REQUEST
+ * C-4); water is Vicmap Hydro plus OSM bays, streets AND stations are
+ * OSM (B's line). The full licence-requested wording lives in the
+ * footer credits (Agent D) and B's SOURCES.md.
  */
 const credits = {
-        live: "Vicmap (© The State of Victoria) CC BY 4.0 · Streets, stations and bays: © OpenStreetMap contributors (ODbL)",
+        live: "Suburbs: Vicmap Admin · Water: Vicmap Hydro · Parks: Vicmap Features of Interest (© The State of Victoria, DEECA 2026, CC BY 4.0) · Streets, stations and bays: © OpenStreetMap contributors (ODbL)",
         standIn: "Preview map: stand-in sample geometry",
 } as const;
 

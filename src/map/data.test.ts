@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
+import { __resetDataLoaderForTests } from "../core/loader";
 import { loadDetail, loadMapData, loadOpening, type MapData } from "./data";
 import {
         sampleParks,
@@ -6,6 +7,12 @@ import {
         sampleSuburbs,
         sampleWater,
 } from "./sample";
+
+// the shared core loader caches successful parses for the whole app;
+// every case here stubs fetch differently, so start each one clean
+beforeEach(() => {
+        __resetDataLoaderForTests();
+});
 
 describe("sample stand-in data", () => {
         it("gives every suburb the contract properties", () => {
@@ -194,6 +201,30 @@ describe("loadMapData", () => {
                 try {
                         const data = await loadMapData();
                         expect(data.standIn.suburbs).toBe(true);
+                } finally {
+                        globalThis.fetch = original;
+                }
+        });
+
+        it("shares the suburbs download through the core loader (REQUEST C-2)", async () => {
+                const original = globalThis.fetch;
+                let calls = 0;
+                globalThis.fetch = (async (url: RequestInfo | URL) => {
+                        if (url.toString().endsWith("suburbs.geojson")) {
+                                calls += 1;
+                                return new Response(JSON.stringify(sampleSuburbs), {
+                                        status: 200,
+                                });
+                        }
+                        return new Response("not found", { status: 404 });
+                }) as typeof fetch;
+                try {
+                        const [first, second] = await Promise.all([
+                                loadOpening(),
+                                loadMapData(),
+                        ]);
+                        expect(calls).toBe(1);
+                        expect(first.suburbs).toBe(second.suburbs);
                 } finally {
                         globalThis.fetch = original;
                 }
