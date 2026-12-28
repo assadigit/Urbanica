@@ -86,7 +86,7 @@ export function mapshaperJson(inputs, args, outOpts = {}) {
   for (const [name, json] of masks) writeFileSync(path.join(dir, `${name}.geojson`), JSON.stringify(json));
   const out = path.join(dir, "output.geojson");
   const outFlags = ["format=geojson", ...Object.entries(outOpts).map(([k, v]) => `${k}=${v}`)];
-  execFileSync(process.execPath, [cli, mainName + ".geojson", ...args, "-o", out, ...outFlags], { cwd: dir, stdio: "pipe" });
+  execFileSync(process.execPath, [cli, `${mainName}.geojson`, ...args, "-o", out, ...outFlags], { cwd: dir, stdio: "pipe" });
   return JSON.parse(readFileSync(out, "utf8"));
 }
 
