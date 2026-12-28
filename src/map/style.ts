@@ -4,11 +4,21 @@
  * plus B's self-hosted street tiles, per docs/SPEC.md ("No third-party
  * map tiles"). Layer order bottom-up:
  * suburbs land/outline -> water -> parks -> hover/selected fills ->
- * streets -> selected outline (keeps the blue border crisp over street
- * detail).
+ * streets -> stations -> selected outline (keeps the blue border crisp
+ * over street and station detail).
+ *
+ * The detail datasets (water, parks, streets, stations) are nullable:
+ * while the map streams its data in phases (src/map/data.ts) a null
+ * dataset simply omits its source and layers, and the next style adds
+ * them through react-map-gl's diffed setStyle.
  */
 import type { StyleSpecification } from "maplibre-gl";
 import { parksLayers, parksSource, parksSourceId } from "../layers/parks";
+import {
+        stationsLayers,
+        stationsSource,
+        stationsSourceId,
+} from "../layers/stations";
 import {
         streetsLayers,
         streetsSource,
@@ -29,16 +39,26 @@ import { theme } from "./theme";
 const streetSourceLayer = (data: Pick<MapData, "streetTiles">) =>
         data.streetTiles?.sourceLayer ?? null;
 
+/** Sources of the style: only those whose data has arrived. */
+const sources = (data: MapData): StyleSpecification["sources"] => {
+        const result: StyleSpecification["sources"] = {
+                [suburbsSourceId]: suburbsSource(data.suburbs),
+        };
+        if (data.water)
+                result[waterSourceId] = waterSource(data.water);
+        if (data.parks)
+                result[parksSourceId] = parksSource(data.parks);
+        result[streetsSourceId] = streetsSource(data);
+        if (data.stations)
+                result[stationsSourceId] = stationsSource(data.stations);
+        return result;
+};
+
 export function buildStyle(data: MapData): StyleSpecification {
         const streetLayers = streetsLayers(streetSourceLayer(data));
         return {
                 version: 8,
-                sources: {
-                        [suburbsSourceId]: suburbsSource(data.suburbs),
-                        [waterSourceId]: waterSource(data.water),
-                        [parksSourceId]: parksSource(data.parks),
-                        [streetsSourceId]: streetsSource(data),
-                },
+                sources: sources(data),
                 layers: [
                         {
                                 id: "background",
@@ -46,18 +66,19 @@ export function buildStyle(data: MapData): StyleSpecification {
                                 paint: { "background-color": theme.land },
                         },
                         ...suburbsBaseLayers,
-                        ...waterLayers,
-                        ...parksLayers,
+                        ...(data.water ? waterLayers : []),
+                        ...(data.parks ? parksLayers : []),
                         ...suburbsHighlightLayers,
                         ...streetLayers,
+                        ...(data.stations ? stationsLayers : []),
                         suburbsSelectedOutlineLayer,
                 ],
         };
 }
 
 /**
- * The drawing order of layer ids, topmost last (handy in tests). Pass the
- * source layer name when street tiles are in play.
+ * The drawing order of layer ids, topmost last (handy in tests). Pass
+ * the source layer name when street tiles are in play.
  */
 export const layerOrder = (sourceLayer: string | null = null): string[] => [
         "background",
@@ -66,5 +87,6 @@ export const layerOrder = (sourceLayer: string | null = null): string[] => [
         ...parksLayers.map((layer) => layer.id),
         ...suburbsHighlightLayers.map((layer) => layer.id),
         ...streetsLayers(sourceLayer).map((layer) => layer.id),
+        ...stationsLayers.map((layer) => layer.id),
         suburbsSelectedOutlineLayer.id,
 ];

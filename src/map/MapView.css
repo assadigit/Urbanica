@@ -33,7 +33,8 @@
 /* ---- name overlays -------------------------------------------------- */
 
 .suburb-labels,
-.water-labels {
+.water-labels,
+.station-labels {
         position: absolute;
         inset: 0;
         overflow: hidden;
@@ -83,6 +84,23 @@
         will-change: transform;
 }
 
+.station-label {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 1px 2px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: var(--u-text);
+        white-space: nowrap;
+        text-shadow:
+                0 0 2px #ffffff,
+                0 0 4px #ffffff,
+                0 1px 2px #ffffff;
+        will-change: transform;
+}
+
 /* ---- zoom buttons ---------------------------------------------------- */
 
 .zoom-buttons {
@@ -95,13 +113,30 @@
         z-index: 3;
 }
 
-/* Phones: the maplibre attribution control sits in the same corner and can
- * grow to ~64px when expanded, and D's collapsed bottom sheet is ~102px —
- * sit above both so the full 44px of every button stays tappable (WCAG
- * 2.2 AA; REQUEST C-3 — was 84px, which left ~26px under the sheet). */
-@media (max-width: 700px) {
+/* Phones: Agent D's collapsed bottom sheet is 102 px tall and spans the
+ * full width, so it covers anything docked at the very bottom. The zoom
+ * buttons sit above it with room for the full 44 px target (Agent A's
+ * REQUEST C-3; the old 84 px lift left ~26 px of the zoom-out button
+ * tappable). Breakpoint matches D's sheet (max-width: 768px). */
+@media (max-width: 768px) {
         .zoom-buttons {
                 bottom: 110px;
+        }
+
+        /* the maplibre attribution control (bottom-right) is under the sheet
+         * too — lift it above the zoom buttons so the licence link stays
+         * reachable (Agent D's REQUEST; the sheet's own credit line keeps
+         * the licences visible meanwhile). The .map-shell prefix wins the
+         * cascade over maplibre's own bottom:0, which arrives later via the
+         * lazily-loaded canvas stylesheet. The control shows the credits
+         * expanded until the first map drag (maplibre's design); a capped
+         * width keeps that expanded box a modest card, not a banner. */
+        .map-shell .maplibregl-ctrl-bottom-right {
+                bottom: 214px;
+        }
+
+        .map-shell .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+                max-width: 340px;
         }
 }
 

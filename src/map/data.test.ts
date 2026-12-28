@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { __resetDataLoaderForTests } from "../core/loader";
-import { loadMapData, loadOpeningData, type MapData } from "./data";
+import { loadDetail, loadMapData, loadOpening, type MapData } from "./data";
 import {
         sampleParks,
         sampleStreets,
@@ -8,9 +8,8 @@ import {
         sampleWater,
 } from "./sample";
 
-/* loadMapData/loadOpeningData go through the shared core loader, which
-   caches successful parses for the lifetime of the page — here every case
-   stubs its own fetch, so the cache starts empty each time. */
+// the shared core loader caches successful parses for the whole app;
+// every case here stubs fetch differently, so start each one clean
 beforeEach(() => {
         __resetDataLoaderForTests();
 });
@@ -58,10 +57,14 @@ describe("loadMapData", () => {
                                 water: true,
                                 parks: true,
                                 streets: true,
+                                stations: true,
                         });
                         expect(data.suburbs.features.length).toBeGreaterThan(0);
                         expect(data.streetTiles).toBeNull();
                         expect(data.streets?.features.length).toBeGreaterThan(0);
+                        // no stations file: an empty collection, not a crash
+                        expect(data.stations).not.toBeNull();
+                        expect(data.stations?.features.length).toBe(0);
                 } finally {
                         globalThis.fetch = original;
                 }
@@ -81,6 +84,7 @@ describe("loadMapData", () => {
                                 water: true,
                                 parks: true,
                                 streets: true,
+                                stations: true,
                         });
                         expect(data.streetTiles).toBeNull();
                 } finally {
@@ -201,67 +205,141 @@ describe("loadMapData", () => {
                         globalThis.fetch = original;
                 }
         });
+
+        it("shares the suburbs download through the core loader (REQUEST C-2)", async () => {
+                const original = globalThis.fetch;
+                let calls = 0;
+                globalThis.fetch = (async (url: RequestInfo | URL) => {
+                        if (url.toString().endsWith("suburbs.geojson")) {
+                                calls += 1;
+                                return new Response(JSON.stringify(sampleSuburbs), {
+                                        status: 200,
+                                });
+                        }
+                        return new Response("not found", { status: 404 });
+                }) as typeof fetch;
+                try {
+                        const [first, second] = await Promise.all([
+                                loadOpening(),
+                                loadMapData(),
+                        ]);
+                        expect(calls).toBe(1);
+                        expect(first.suburbs).toBe(second.suburbs);
+                } finally {
+                        globalThis.fetch = original;
+                }
+        });
 });
 
-describe("loadOpeningData", () => {
-        const goodSuburbs = {
-                type: "FeatureCollection",
-                features: [
-                        {
-                                type: "Feature",
-                                properties: { suburbId: "carlton", name: "Carlton", inner: true },
-                                geometry: { type: "Polygon", coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] },
-                        },
-                ],
-        };
+describe("phased loading (opening first, detail behind)", () => {
+        const fetchNotFound = (): typeof globalThis.fetch =>
+                (async () => new Response("not found", { status: 404 })) as typeof fetch;
 
-        it("resolves on suburbs alone, with the scenery still standing in", async () => {
+        it("loadOpening returns only the suburbs and its stand-in flag", async () => {
                 const original = globalThis.fetch;
-                globalThis.fetch = (async (url: RequestInfo | URL) =>
-                        url.toString().endsWith("suburbs.geojson")
-                                ? new Response(JSON.stringify(goodSuburbs), { status: 200 })
-                                : new Response("not found", { status: 404 })) as typeof fetch;
+                globalThis.fetch = fetchNotFound();
                 try {
-                        const data: MapData = await loadOpeningData();
-                        expect(data.standIn).toEqual({
-                                suburbs: false,
+                        const opening = await loadOpening();
+                        expect(opening.standIn).toBe(true);
+                        expect(opening.suburbs.features.length).toBeGreaterThan(0);
+                        expect(Object.keys(opening)).toEqual(["suburbs", "standIn"]);
+                } finally {
+                        globalThis.fetch = original;
+                }
+        });
+
+        it("loadDetail returns water, parks, streets and stations", async () => {
+                const original = globalThis.fetch;
+                globalThis.fetch = fetchNotFound();
+                try {
+                        const detail = await loadDetail();
+                        expect(detail.standIn).toEqual({
                                 water: true,
                                 parks: true,
                                 streets: true,
+                                stations: true,
                         });
-                        expect(data.suburbs).toEqual(goodSuburbs);
-                        expect(data.water).toBe(sampleWater);
-                        expect(data.parks).toBe(sampleParks);
-                        expect(data.streetTiles).toBeNull();
+                        expect(detail.water.features.length).toBeGreaterThan(0);
+                        expect(detail.parks.features.length).toBeGreaterThan(0);
+                        expect(detail.stations.features.length).toBe(0);
                 } finally {
                         globalThis.fetch = original;
                 }
         });
 
-        it("asks only for the suburbs file, never water/parks/streets", async () => {
+        it("loads B's stations file and keeps it when valid", async () => {
                 const original = globalThis.fetch;
-                const asked: string[] = [];
-                globalThis.fetch = (async (url: RequestInfo | URL) => {
-                        asked.push(url.toString());
-                        return url.toString().endsWith("suburbs.geojson")
-                                ? new Response(JSON.stringify(goodSuburbs), { status: 200 })
-                                : new Response("not found", { status: 404 });
-                }) as typeof fetch;
+                const stations = {
+                        type: "FeatureCollection",
+                        features: [
+                                {
+                                        type: "Feature",
+                                        properties: { name: "Flinders Street", class: "station" },
+                                        geometry: { type: "Point", coordinates: [144.96648, -37.81842] },
+                                },
+                                {
+                                        type: "Feature",
+                                        properties: { name: "Southern Cross", class: "station" },
+                                        geometry: { type: "Point", coordinates: [144.95248, -37.81842] },
+                                },
+                        ],
+                };
+                globalThis.fetch = (async (url: RequestInfo | URL) =>
+                        url.toString().endsWith("/data/stations.geojson")
+                                ? new Response(JSON.stringify(stations), {
+                                                status: 200,
+                                                headers: { "Content-Type": "application/geo+json" },
+                                        })
+                                : new Response("not found", { status: 404 })) as typeof fetch;
                 try {
-                        await loadOpeningData();
-                        expect(asked).toEqual(["/data/suburbs.geojson"]);
+                        const detail = await loadDetail();
+                        expect(detail.standIn.stations).toBe(false);
+                        expect(detail.stations?.features.length).toBe(2);
                 } finally {
                         globalThis.fetch = original;
                 }
         });
 
-        it("falls back to the sample suburbs when the file is unusable", async () => {
+        it.each([
+                [
+                        "non-point geometry",
+                        {
+                                type: "FeatureCollection",
+                                features: [
+                                        {
+                                                type: "Feature",
+                                                properties: { name: "Not a point" },
+                                                geometry: {
+                                                        type: "Polygon",
+                                                        coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]],
+                                                },
+                                        },
+                                ],
+                        },
+                ],
+                [
+                        "missing name",
+                        {
+                                type: "FeatureCollection",
+                                features: [
+                                        {
+                                                type: "Feature",
+                                                properties: {},
+                                                geometry: { type: "Point", coordinates: [1, 2] },
+                                        },
+                                ],
+                        },
+                ],
+        ])("rejects unusable stations (%s) and keeps the stand-in empty", async (_name, bad) => {
                 const original = globalThis.fetch;
-                globalThis.fetch = (async () => new Response("not found", { status: 404 })) as typeof fetch;
+                globalThis.fetch = (async (url: RequestInfo | URL) =>
+                        url.toString().endsWith("/data/stations.geojson")
+                                ? new Response(JSON.stringify(bad), { status: 200 })
+                                : new Response("not found", { status: 404 })) as typeof fetch;
                 try {
-                        const data: MapData = await loadOpeningData();
-                        expect(data.standIn.suburbs).toBe(true);
-                        expect(data.suburbs).toBe(sampleSuburbs);
+                        const detail = await loadDetail();
+                        expect(detail.standIn.stations).toBe(true);
+                        expect(detail.stations?.features.length).toBe(0);
                 } finally {
                         globalThis.fetch = original;
                 }

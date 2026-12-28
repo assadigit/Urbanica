@@ -26,6 +26,10 @@ export const theme = {
 	streetCasing: "#ffffff",
 	/** street centre line */
 	street: "#c3cbd8",
+	/** station dot, dark over the light streets */
+	stationDot: "#1d1d1f",
+	/** station dot halo, keeps dots readable over street lines */
+	stationDotCasing: "#ffffff",
 	/** selected suburb fill, pale blue over the land tone */
 	selectedFill: "#1a5cff",
 	/** hover fill, barely there */
