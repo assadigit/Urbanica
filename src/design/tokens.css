@@ -1,0 +1,104 @@
+/*
+	Urbanica design tokens (Agent D).
+	SPEC: text #1d1d1f, accent #1a5cff (darkened for small text), soft 16px
+	panels, colours as variables, system font stack (never SF Pro), WCAG AA.
+*/
+
+:root {
+	--u-font-sans: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+
+	--u-text: #1d1d1f;
+	--u-text-muted: #6e6e73;
+	--u-accent: #1a5cff;
+	--u-accent-ink: #0b46d1; /* accent darkened for small text on white */
+	--u-accent-soft: #e9f0ff; /* pale blue fill for a selected suburb */
+	--u-bg: #f5f5f7;
+	--u-surface: #ffffff;
+	--u-panel: rgba(255, 255, 255, 0.94);
+
+	--u-border: rgba(0, 0, 0, 0.12);
+	--u-divider: rgba(0, 0, 0, 0.07);
+	--u-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+	--u-radius: 16px;
+	--u-focus: var(--u-accent);
+
+	--u-size-display: clamp(24px, 4vw, 30px);
+	--u-size-page: clamp(30px, 6vw, 42px);
+	--u-size-title: 20px;
+	--u-size-lede: 17px;
+	--u-size-body: 16px;
+	--u-size-small: 14px;
+	--u-size-tiny: 12px;
+
+	color-scheme: light;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+	margin: 0;
+	padding: 0;
+	block-size: 100%;
+}
+
+body {
+	font-family: var(--u-font-sans);
+	font-size: var(--u-size-body);
+	color: var(--u-text);
+	background: var(--u-bg);
+	-webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+p,
+h1,
+h2,
+h3,
+ul {
+	margin: 0;
+	padding: 0;
+}
+
+button,
+input {
+	font: inherit;
+	color: inherit;
+}
+
+ul {
+	list-style: none;
+}
+
+a {
+	color: var(--u-accent-ink);
+}
+
+[hidden] {
+	/* biome-ignore lint/complexity/noImportantStyles: display from component classes (e.g. .u-sheet-body) must not beat the hidden attribute. */
+	display: none !important;
+}
+
+:focus-visible {
+	outline: 2px solid var(--u-focus);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		/* biome-ignore lint/complexity/noImportantStyles: reduced motion must override every animation and transition, including inline styles. */
+		animation-duration: 0.01ms !important;
+		/* biome-ignore lint/complexity/noImportantStyles: same reason: reduced motion overrides everything. */
+		animation-iteration-count: 1 !important;
+		/* biome-ignore lint/complexity/noImportantStyles: same reason: reduced motion overrides everything. */
+		transition-duration: 0.01ms !important;
+		/* biome-ignore lint/complexity/noImportantStyles: same reason: reduced motion overrides everything. */
+		scroll-behavior: auto !important;
+	}
+}

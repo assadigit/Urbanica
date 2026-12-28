@@ -1,1 +1,129 @@
-export default function SuburbPage() { return <main data-testid="suburb-page" />; }
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router";
+import "../design/tokens.css";
+import "../design/ui.css";
+import { TILES, type SuburbContent } from "../core/contracts";
+import { useSelection } from "../core/store";
+import { Tile } from "../design/Tile";
+import { t, tileLabels } from "../i18n";
+import { Credits } from "./Credits";
+import { formatDate, loadContent, placeholderContent, sourceHost } from "./content";
+import { fieldText } from "./fields";
+import { FULL_PAGE_IDS, loadSuburbIndex, type SuburbMeta } from "./suburbs";
+
+/**
+ * The full guide page — the CBD and Carlton only (SPEC). Every other
+ * suburb redirects home with it selected, so the preview panel shows it.
+ */
+export default function SuburbPage() {
+	const { suburbId = "" } = useParams();
+	const navigate = useNavigate();
+	const select = useSelection((s) => s.select);
+	const fullPage = FULL_PAGE_IDS.has(suburbId);
+	const [suburbs, setSuburbs] = useState<SuburbMeta[] | null>(null);
+	const [content, setContent] = useState<SuburbContent | null>(null);
+
+	useEffect(() => {
+		let live = true;
+		loadSuburbIndex().then((list) => {
+			if (live) setSuburbs(list);
+		});
+		return () => {
+			live = false;
+		};
+	}, []);
+
+	/* Full pages exist only for the CBD and Carlton. */
+	useEffect(() => {
+		if (suburbs === null || fullPage) return;
+		if (suburbs.some((s) => s.suburbId === suburbId)) select(suburbId);
+		navigate("/", { replace: true });
+	}, [suburbs, fullPage, suburbId, navigate, select]);
+
+	useEffect(() => {
+		if (!fullPage) return;
+		setContent(null);
+		let live = true;
+		loadContent(suburbId).then((loaded) => {
+			if (live) setContent(loaded);
+		});
+		return () => {
+			live = false;
+		};
+	}, [suburbId, fullPage]);
+
+	if (!fullPage || suburbs === null) {
+		return (
+			<main className="u-page" data-testid="suburb-page">
+				<div className="u-page-inner u-loading">{t("page.loading")}</div>
+			</main>
+		);
+	}
+
+	const meta = suburbs.find((s) => s.suburbId === suburbId);
+	const view = content ?? placeholderContent(suburbId);
+	const guide = fieldText(view.guideLine);
+	const back = () => select(suburbId);
+
+	return (
+		<main className="u-page" data-testid="suburb-page">
+			<div className="u-page-inner">
+				<div className="u-page-top">
+					<Link to="/" className="u-back" onClick={back}>
+						<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+							<path
+								d="M10 3 5 8l5 5"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="1.8"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+							/>
+						</svg>
+						{t("page.back")}
+					</Link>
+					<Link to="/" className="u-logo">
+						{t("app.name")}
+					</Link>
+				</div>
+				<h1 className="u-page-title">{meta?.name ?? suburbId}</h1>
+				<p className={guide.faint ? "u-lede u-faint" : "u-lede"}>
+					{guide.text}
+					{view.guideLine.status === "draft" && (
+						<>
+							{" "}
+							<span className="u-chip">{t("content.draftNote")}</span>
+						</>
+					)}
+				</p>
+				<div className="u-tile-grid u-tile-grid-wide">
+					{TILES.map((tile) => {
+						const field = view.tiles[tile];
+						const value = fieldText(field);
+						return (
+							<Tile
+								key={tile}
+								label={tileLabels[tile]}
+								value={value.text}
+								faint={value.faint}
+								badge={field.status === "draft" ? t("content.draftNote") : undefined}
+								meta={
+									field.status !== "placeholder" ? (
+										<span>
+											{t("content.sourceLabel")}:{" "}
+											<a href={field.source} rel="noreferrer" target="_blank">
+												{sourceHost(field.source)}
+											</a>
+											, {formatDate(field.date)}
+										</span>
+									) : undefined
+								}
+							/>
+						);
+					})}
+				</div>
+				<Credits titled />
+			</div>
+		</main>
+	);
+}
