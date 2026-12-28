@@ -1,0 +1,44 @@
+{
+	"suburbId": "richmond",
+	"guideLine": {
+		"status": "draft",
+		"value": "Victorian terraces, Little Saigon and Bridge Road outlets in a gentrified former factory suburb",
+		"source": "https://en.wikipedia.org/wiki/Richmond,_Victoria",
+		"date": "2026-12-29"
+	},
+	"tiles": {
+		"lifestyle": {
+			"status": "draft",
+			"value": "Little Saigon, factory outlets",
+			"source": "https://en.wikipedia.org/wiki/Richmond,_Victoria",
+			"date": "2026-12-29"
+		},
+		"affordability": {
+			"status": "placeholder"
+		},
+		"areaType": {
+			"status": "draft",
+			"value": "Terraces, warehouses, high-rise flats",
+			"source": "https://en.wikipedia.org/wiki/Richmond,_Victoria",
+			"date": "2026-12-29"
+		},
+		"transport": {
+			"status": "draft",
+			"value": "Five stations, seven trams",
+			"source": "https://en.wikipedia.org/wiki/Richmond,_Victoria",
+			"date": "2026-12-29"
+		},
+		"knownFor": {
+			"status": "draft",
+			"value": "Richmond Football Club",
+			"source": "https://en.wikipedia.org/wiki/Richmond,_Victoria",
+			"date": "2026-12-29"
+		},
+		"essentials": {
+			"status": "draft",
+			"value": "Bridge Road shopping strip",
+			"source": "https://en.wikipedia.org/wiki/Richmond,_Victoria",
+			"date": "2026-12-29"
+		}
+	}
+}

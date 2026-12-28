@@ -1,0 +1,44 @@
+{
+	"suburbId": "cremorne",
+	"guideLine": {
+		"status": "draft",
+		"value": "Pocket-sized tech and media precinct of converted factories between river, rail and main roads",
+		"source": "https://en.wikipedia.org/wiki/Cremorne,_Victoria",
+		"date": "2026-12-29"
+	},
+	"tiles": {
+		"lifestyle": {
+			"status": "draft",
+			"value": "Bars, galleries, tech offices",
+			"source": "https://en.wikipedia.org/wiki/Cremorne,_Victoria",
+			"date": "2026-12-29"
+		},
+		"affordability": {
+			"status": "placeholder"
+		},
+		"areaType": {
+			"status": "draft",
+			"value": "Cottages beside converted factories",
+			"source": "https://en.wikipedia.org/wiki/Cremorne,_Victoria",
+			"date": "2026-12-29"
+		},
+		"transport": {
+			"status": "draft",
+			"value": "East Richmond station, trams",
+			"source": "https://en.wikipedia.org/wiki/Cremorne,_Victoria",
+			"date": "2026-12-29"
+		},
+		"knownFor": {
+			"status": "draft",
+			"value": "Nylex Clock, tech hub",
+			"source": "https://en.wikipedia.org/wiki/Cremorne,_Victoria",
+			"date": "2026-12-29"
+		},
+		"essentials": {
+			"status": "draft",
+			"value": "Swan Street shopping strip",
+			"source": "https://en.wikipedia.org/wiki/Cremorne,_Victoria",
+			"date": "2026-12-29"
+		}
+	}
+}

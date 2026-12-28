@@ -1,0 +1,44 @@
+{
+	"suburbId": "prahran",
+	"guideLine": {
+		"status": "draft",
+		"value": "Chapel Street fashion, Greville Street cafés and grand heritage emporiums",
+		"source": "https://en.wikipedia.org/wiki/Prahran",
+		"date": "2026-12-29"
+	},
+	"tiles": {
+		"lifestyle": {
+			"status": "draft",
+			"value": "Boutiques, cafés, bars",
+			"source": "https://en.wikipedia.org/wiki/Prahran",
+			"date": "2026-12-29"
+		},
+		"affordability": {
+			"status": "placeholder"
+		},
+		"areaType": {
+			"status": "draft",
+			"value": "Victorian and Edwardian terraces",
+			"source": "https://en.wikipedia.org/wiki/Prahran",
+			"date": "2026-12-29"
+		},
+		"transport": {
+			"status": "draft",
+			"value": "Sandringham line, five trams",
+			"source": "https://en.wikipedia.org/wiki/Prahran",
+			"date": "2026-12-29"
+		},
+		"knownFor": {
+			"status": "draft",
+			"value": "Chapel Street shopping strip",
+			"source": "https://en.wikipedia.org/wiki/Prahran",
+			"date": "2026-12-29"
+		},
+		"essentials": {
+			"status": "draft",
+			"value": "Prahran Square, Victoria Gardens",
+			"source": "https://en.wikipedia.org/wiki/Prahran",
+			"date": "2026-12-29"
+		}
+	}
+}
