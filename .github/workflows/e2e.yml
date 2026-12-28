@@ -1,0 +1,63 @@
+name: E2E
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-${{ github.event_name == 'pull_request' && format('pr-{0}', github.pull_request.number) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  e2e:
+    name: Playwright — Chromium, WebKit, Firefox at desktop and phone sizes
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install browsers with system dependencies
+        run: npx playwright install --with-deps chromium webkit firefox
+      - name: Run the functional suite (all six projects)
+        run: npx playwright test --grep-invert "main content"
+      - name: Upload test artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-artifacts
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 7
+
+  budget:
+    name: main-content budget (2.5 s on a throttled mid-range phone)
+    # SPEC quality gate "before release": measured on every main push, not
+    # on PRs, so the number is visible while the fix (suburbs-first data
+    # loading, see docs/progress/A.md) lands without blocking other lanes.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Measure the main-content budget
+        run: npx playwright test tests/e2e/budget.e2e.ts --project=chromium-phone
+      - name: Upload budget trace on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: budget-trace
+          path: test-results/
+          retention-days: 7
