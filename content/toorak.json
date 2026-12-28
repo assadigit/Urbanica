@@ -1,0 +1,44 @@
+{
+	"suburbId": "toorak",
+	"guideLine": {
+		"status": "draft",
+		"value": "Melbourne's most elite suburb: grand mansions, heritage churches and the Toorak Village shops",
+		"source": "https://en.wikipedia.org/wiki/Toorak",
+		"date": "2026-12-29"
+	},
+	"tiles": {
+		"lifestyle": {
+			"status": "draft",
+			"value": "Toorak Village cafés, restaurants",
+			"source": "https://en.wikipedia.org/wiki/Toorak",
+			"date": "2026-12-29"
+		},
+		"affordability": {
+			"status": "placeholder"
+		},
+		"areaType": {
+			"status": "draft",
+			"value": "Mansions, apartments, townhouses",
+			"source": "https://en.wikipedia.org/wiki/Toorak",
+			"date": "2026-12-29"
+		},
+		"transport": {
+			"status": "draft",
+			"value": "One station, two trams",
+			"source": "https://en.wikipedia.org/wiki/Toorak",
+			"date": "2026-12-29"
+		},
+		"knownFor": {
+			"status": "draft",
+			"value": "Highest property values, mansions",
+			"source": "https://en.wikipedia.org/wiki/Toorak",
+			"date": "2026-12-29"
+		},
+		"essentials": {
+			"status": "draft",
+			"value": "Royal South Yarra tennis",
+			"source": "https://en.wikipedia.org/wiki/Toorak",
+			"date": "2026-12-29"
+		}
+	}
+}

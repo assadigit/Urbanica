@@ -1,0 +1,44 @@
+{
+	"suburbId": "fairfield",
+	"guideLine": {
+		"status": "draft",
+		"value": "Mostly residential suburb on the Yarra with Station Street shops and a polytechnic campus",
+		"source": "https://en.wikipedia.org/wiki/Fairfield,_Victoria",
+		"date": "2026-12-29"
+	},
+	"tiles": {
+		"lifestyle": {
+			"status": "draft",
+			"value": "Station Street shops, cafés",
+			"source": "https://en.wikipedia.org/wiki/Fairfield,_Victoria",
+			"date": "2026-12-29"
+		},
+		"affordability": {
+			"status": "placeholder"
+		},
+		"areaType": {
+			"status": "draft",
+			"value": "Mostly residential, some industry",
+			"source": "https://en.wikipedia.org/wiki/Fairfield,_Victoria",
+			"date": "2026-12-29"
+		},
+		"transport": {
+			"status": "draft",
+			"value": "Fairfield station; six buses",
+			"source": "https://en.wikipedia.org/wiki/Fairfield,_Victoria",
+			"date": "2026-12-29"
+		},
+		"knownFor": {
+			"status": "draft",
+			"value": "Grandview Hotel, sports centre",
+			"source": "https://en.wikipedia.org/wiki/Fairfield,_Victoria",
+			"date": "2026-12-29"
+		},
+		"essentials": {
+			"status": "draft",
+			"value": "Yarra Bend golf course",
+			"source": "https://en.wikipedia.org/wiki/Fairfield,_Victoria",
+			"date": "2026-12-29"
+		}
+	}
+}

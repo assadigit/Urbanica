@@ -1,0 +1,44 @@
+{
+	"suburbId": "collingwood",
+	"guideLine": {
+		"status": "draft",
+		"value": "Historic former industrial suburb: Smith Street nightlife, gay village, arts precinct",
+		"source": "https://en.wikipedia.org/wiki/Collingwood,_Victoria",
+		"date": "2026-12-29"
+	},
+	"tiles": {
+		"lifestyle": {
+			"status": "draft",
+			"value": "Smith Street nightlife, retail",
+			"source": "https://en.wikipedia.org/wiki/Collingwood,_Victoria",
+			"date": "2026-12-29"
+		},
+		"affordability": {
+			"status": "placeholder"
+		},
+		"areaType": {
+			"status": "draft",
+			"value": "Workers' cottages, warehouses, flats",
+			"source": "https://en.wikipedia.org/wiki/Collingwood,_Victoria",
+			"date": "2026-12-29"
+		},
+		"transport": {
+			"status": "draft",
+			"value": "Trams 12, 86, 109",
+			"source": "https://en.wikipedia.org/wiki/Collingwood,_Victoria",
+			"date": "2026-12-29"
+		},
+		"knownFor": {
+			"status": "draft",
+			"value": "Collingwood Football Club",
+			"source": "https://en.wikipedia.org/wiki/Collingwood,_Victoria",
+			"date": "2026-12-29"
+		},
+		"essentials": {
+			"status": "draft",
+			"value": "30 km/h, Collingwood Yards",
+			"source": "https://en.wikipedia.org/wiki/Collingwood,_Victoria",
+			"date": "2026-12-29"
+		}
+	}
+}

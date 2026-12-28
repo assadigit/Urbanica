@@ -1,0 +1,44 @@
+{
+	"suburbId": "fitzroy-north",
+	"guideLine": {
+		"status": "draft",
+		"value": "Wide, leafy streets of Victorian and Edwardian terraces around Edinburgh Gardens",
+		"source": "https://en.wikipedia.org/wiki/Fitzroy_North",
+		"date": "2026-12-29"
+	},
+	"tiles": {
+		"lifestyle": {
+			"status": "draft",
+			"value": "Quieter, leafier streets",
+			"source": "https://en.wikipedia.org/wiki/Fitzroy_North",
+			"date": "2026-12-29"
+		},
+		"affordability": {
+			"status": "placeholder"
+		},
+		"areaType": {
+			"status": "draft",
+			"value": "Victorian, Edwardian terraces",
+			"source": "https://en.wikipedia.org/wiki/Fitzroy_North",
+			"date": "2026-12-29"
+		},
+		"transport": {
+			"status": "draft",
+			"value": "Rushall station, three trams",
+			"source": "https://en.wikipedia.org/wiki/Fitzroy_North",
+			"date": "2026-12-29"
+		},
+		"knownFor": {
+			"status": "draft",
+			"value": "Edinburgh Gardens",
+			"source": "https://en.wikipedia.org/wiki/Fitzroy_North",
+			"date": "2026-12-29"
+		},
+		"essentials": {
+			"status": "draft",
+			"value": "Linear park, bike trail",
+			"source": "https://en.wikipedia.org/wiki/Fitzroy_North",
+			"date": "2026-12-29"
+		}
+	}
+}

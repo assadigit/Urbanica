@@ -1,0 +1,44 @@
+{
+	"suburbId": "fitzroy",
+	"guideLine": {
+		"status": "draft",
+		"value": "Melbourne's first suburb: cultural hub of Brunswick Street cafés, street art and live music",
+		"source": "https://en.wikipedia.org/wiki/Fitzroy,_Victoria",
+		"date": "2026-12-29"
+	},
+	"tiles": {
+		"lifestyle": {
+			"status": "draft",
+			"value": "Cafés, bars, galleries, markets",
+			"source": "https://en.wikipedia.org/wiki/Fitzroy,_Victoria",
+			"date": "2026-12-29"
+		},
+		"affordability": {
+			"status": "placeholder"
+		},
+		"areaType": {
+			"status": "draft",
+			"value": "Victorian terraces, heritage precinct",
+			"source": "https://en.wikipedia.org/wiki/Fitzroy,_Victoria",
+			"date": "2026-12-29"
+		},
+		"transport": {
+			"status": "draft",
+			"value": "No station; three trams",
+			"source": "https://en.wikipedia.org/wiki/Fitzroy,_Victoria",
+			"date": "2026-12-29"
+		},
+		"knownFor": {
+			"status": "draft",
+			"value": "Brunswick Street, Fringe Festival",
+			"source": "https://en.wikipedia.org/wiki/Fitzroy,_Victoria",
+			"date": "2026-12-29"
+		},
+		"essentials": {
+			"status": "draft",
+			"value": "Rose Street Artists' Market",
+			"source": "https://en.wikipedia.org/wiki/Fitzroy,_Victoria",
+			"date": "2026-12-29"
+		}
+	}
+}

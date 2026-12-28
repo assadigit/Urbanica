@@ -1,0 +1,44 @@
+{
+	"suburbId": "clifton-hill",
+	"guideLine": {
+		"status": "draft",
+		"value": "Elevated planned streets, 1880s 'Toorak of Collingwood', parks and Merri Creek trail",
+		"source": "https://en.wikipedia.org/wiki/Clifton_Hill,_Victoria",
+		"date": "2026-12-29"
+	},
+	"tiles": {
+		"lifestyle": {
+			"status": "draft",
+			"value": "Queens Parade shops, parks",
+			"source": "https://en.wikipedia.org/wiki/Clifton_Hill,_Victoria",
+			"date": "2026-12-29"
+		},
+		"affordability": {
+			"status": "placeholder"
+		},
+		"areaType": {
+			"status": "draft",
+			"value": "Elevated Victorian-era streets",
+			"source": "https://en.wikipedia.org/wiki/Clifton_Hill,_Victoria",
+			"date": "2026-12-29"
+		},
+		"transport": {
+			"status": "draft",
+			"value": "Mernda-Hurstbridge junction, tram 86",
+			"source": "https://en.wikipedia.org/wiki/Clifton_Hill,_Victoria",
+			"date": "2026-12-29"
+		},
+		"knownFor": {
+			"status": "draft",
+			"value": "Toorak of Collingwood nickname",
+			"source": "https://en.wikipedia.org/wiki/Clifton_Hill,_Victoria",
+			"date": "2026-12-29"
+		},
+		"essentials": {
+			"status": "draft",
+			"value": "Darling Gardens, Quarries Park",
+			"source": "https://en.wikipedia.org/wiki/Clifton_Hill,_Victoria",
+			"date": "2026-12-29"
+		}
+	}
+}

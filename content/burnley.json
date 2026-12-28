@@ -1,0 +1,44 @@
+{
+	"suburbId": "burnley",
+	"guideLine": {
+		"status": "draft",
+		"value": "Tiny Richmond pocket with parks, a horticulture campus and Yarra riverfront",
+		"source": "https://en.wikipedia.org/wiki/Burnley,_Victoria",
+		"date": "2026-12-29"
+	},
+	"tiles": {
+		"lifestyle": {
+			"status": "draft",
+			"value": "Parks, golf course, riverbank",
+			"source": "https://en.wikipedia.org/wiki/Burnley,_Victoria",
+			"date": "2026-12-29"
+		},
+		"affordability": {
+			"status": "placeholder"
+		},
+		"areaType": {
+			"status": "draft",
+			"value": "Workers' housing, narrow streets",
+			"source": "https://en.wikipedia.org/wiki/Burnley,_Victoria",
+			"date": "2026-12-29"
+		},
+		"transport": {
+			"status": "draft",
+			"value": "Burnley station, tram 70",
+			"source": "https://en.wikipedia.org/wiki/Burnley,_Victoria",
+			"date": "2026-12-29"
+		},
+		"knownFor": {
+			"status": "draft",
+			"value": "Horticultural college, Burnley Tunnel",
+			"source": "https://en.wikipedia.org/wiki/Burnley,_Victoria",
+			"date": "2026-12-29"
+		},
+		"essentials": {
+			"status": "draft",
+			"value": "Burnley Park and oval",
+			"source": "https://en.wikipedia.org/wiki/Burnley,_Victoria",
+			"date": "2026-12-29"
+		}
+	}
+}
