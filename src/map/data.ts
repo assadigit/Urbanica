@@ -6,6 +6,7 @@
  */
 import type { FeatureCollection } from "geojson";
 import { DATA } from "../core/contracts";
+import { fetchDataJson as fetchJson } from "../core/loader";
 import {
         sampleParks,
         sampleStreets,
@@ -118,17 +119,6 @@ const usableSuburbs = (value: unknown): value is FeatureCollection => {
         );
 };
 
-async function fetchJson(url: string): Promise<unknown | null> {
-        try {
-                const response = await fetch(url);
-                if (!response.ok) return null;
-                return (await response.json()) as unknown;
-        } catch {
-                // a missing file or offline dev server is not fatal; caller falls back
-                return null;
-        }
-}
-
 async function loadOr<T>(
         loader: () => Promise<T | null>,
         fallback: T,
@@ -173,22 +163,21 @@ async function loadStreets(): Promise<{
 }
 
 export async function loadMapData(): Promise<MapData> {
-        const suburbs = await loadOr(async () => {
-                const json = await fetchJson(DATA.suburbs);
-                return usableSuburbs(json) ? json : null;
-        }, sampleSuburbs);
-
-        const water = await loadOr(async () => {
-                const json = await fetchJson(DATA.water);
-                return isCollection(json) ? json : null;
-        }, sampleWater);
-
-        const parks = await loadOr(async () => {
-                const json = await fetchJson(DATA.parks);
-                return isCollection(json) ? json : null;
-        }, sampleParks);
-
-        const streets = await loadStreets();
+        const [suburbs, water, parks, streets] = await Promise.all([
+                loadOr(async () => {
+                        const json = await fetchJson(DATA.suburbs);
+                        return usableSuburbs(json) ? json : null;
+                }, sampleSuburbs),
+                loadOr(async () => {
+                        const json = await fetchJson(DATA.water);
+                        return isCollection(json) ? json : null;
+                }, sampleWater),
+                loadOr(async () => {
+                        const json = await fetchJson(DATA.parks);
+                        return isCollection(json) ? json : null;
+                }, sampleParks),
+                loadStreets(),
+        ]);
 
         return {
                 suburbs: suburbs.data,
@@ -201,6 +190,32 @@ export async function loadMapData(): Promise<MapData> {
                         water: water.standIn,
                         parks: parks.standIn,
                         streets: streets.standIn,
+                },
+        };
+}
+
+/**
+ * The opening view paints from the suburb boundaries alone (REQUEST C-2):
+ * water, parks and streets stream in via loadMapData afterwards. The
+ * shared core loader makes the follow-up's suburbs fetch a cache hit, so
+ * nothing is downloaded twice.
+ */
+export async function loadOpeningData(): Promise<MapData> {
+        const suburbs = await loadOr(async () => {
+                const json = await fetchJson(DATA.suburbs);
+                return usableSuburbs(json) ? json : null;
+        }, sampleSuburbs);
+        return {
+                suburbs: suburbs.data,
+                water: sampleWater,
+                parks: sampleParks,
+                streets: sampleStreets,
+                streetTiles: null,
+                standIn: {
+                        suburbs: suburbs.standIn,
+                        water: true,
+                        parks: true,
+                        streets: true,
                 },
         };
 }

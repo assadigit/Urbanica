@@ -96,11 +96,12 @@
 }
 
 /* Phones: the maplibre attribution control sits in the same corner and can
- * grow to ~64px when expanded — keep the zoom buttons above it so both
- * stay tappable (the attribution toggle was unclickable under them). */
+ * grow to ~64px when expanded, and D's collapsed bottom sheet is ~102px —
+ * sit above both so the full 44px of every button stays tappable (WCAG
+ * 2.2 AA; REQUEST C-3 — was 84px, which left ~26px under the sheet). */
 @media (max-width: 700px) {
         .zoom-buttons {
-                bottom: 84px;
+                bottom: 110px;
         }
 }
 

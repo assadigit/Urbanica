@@ -16,7 +16,7 @@ import { suburbsFillLayerId } from "../layers/suburbs";
 import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
 import { openingCamera } from "./bounds";
-import { loadMapData, type MapData } from "./data";
+import { loadMapData, loadOpeningData, type MapData } from "./data";
 import FeatureStateSync from "./FeatureStateSync";
 import { mapLib } from "./mapLib";
 import { buildStyle } from "./style";
@@ -27,9 +27,14 @@ import "./MapView.css";
 // before any Map instance exists (workers are created at Map construction)
 setupMapLibreWorker();
 
-/** Attributions per docs/13-data-sources.md; shown once real data loads. */
+/**
+ * Attributions per docs/13-data-sources.md and public/data/SOURCES.md;
+ * shown once real data loads. Parks are Vicmap Features of Interest
+ * reserves, not VEAC (that inventory needs a Datashare login — REQUEST
+ * C-4); water is Vicmap Hydro plus OSM bays.
+ */
 const credits = {
-        live: "Suburbs: Vicmap Admin (CC BY 4.0) · Open space: VEAC (CC BY 4.0) · Streets © OpenStreetMap contributors (ODbL)",
+        live: "Suburbs: Vicmap Admin · Water: Vicmap Hydro · Parks: Vicmap Features of Interest (© The State of Victoria, DEECA 2026, CC BY 4.0) · Streets © OpenStreetMap contributors (ODbL)",
         standIn: "Preview map: stand-in sample geometry",
 } as const;
 
@@ -46,8 +51,15 @@ export default function MapView() {
 
         useEffect(() => {
                 let alive = true;
-                loadMapData().then((loaded) => {
-                        if (alive) setData(loaded);
+                // REQUEST C-2: paint as soon as the suburb boundaries resolve,
+                // then stream the scenery in (suburbs come from the shared
+                // loader's cache on the second pass)
+                loadOpeningData().then((opening) => {
+                        if (!alive) return;
+                        setData(opening);
+                        loadMapData().then((full) => {
+                                if (alive) setData(full);
+                        });
                 });
                 return () => {
                         alive = false;
