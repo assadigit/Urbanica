@@ -45,7 +45,9 @@ export const councilLabelsAllowed = (band: ZoomBand): boolean =>
 	band === "overview" || band === "transition";
 
 /** Opacity of a council name at a zoom: 1 in overview, fading across transition. */
-export const COUNCIL_FADE_FLOOR = 0.35;
+// The floor keeps the dimmed name at ≥ 4.5:1 on every fill (0.68 measured
+// 5.0–5.6:1) so the transition band never shows sub-contrast text.
+export const COUNCIL_FADE_FLOOR = 0.68;
 
 /**
  * The council-label emphasis at a zoom (CSS opacity). Constant 1 through the

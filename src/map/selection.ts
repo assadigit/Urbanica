@@ -18,6 +18,7 @@ import {
 	type Corners,
 	type Padding,
 } from "./bounds";
+import { ZOOM_BANDS } from "./zoomBands";
 
 export type { Padding };
 
@@ -113,7 +114,15 @@ export function selectionCamera(
 	padding: Padding,
 	maxZoom = SELECTION_MAX_ZOOM,
 ): Camera | null {
-	if (selectionInView(corners, view, padding)) return null;
+	// below the locality band no suburb is legibly "in view" (the overview
+	// shows the whole metropolis in a few hundred pixels), so a selection
+	// always frames it — a search or deep link from the overview flies (CONTRACTS
+	// §6, §5.4); from the locality band up the never-nudge rule applies
+	if (
+		view.zoom >= ZOOM_BANDS.locality &&
+		selectionInView(corners, view, padding)
+	)
+		return null;
 	// the same padded fit the opening camera uses, free to zoom out for a
 	// large suburb (the map's own minZoom applies at runtime)
 	return fitBoundsCamera(corners, view, padding, maxZoom, 0);
