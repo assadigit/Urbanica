@@ -170,7 +170,7 @@ Labels, callouts and markers are DOM overlays (no glyph server), `aria-hidden="t
 |---|---|
 | `.lga-label[data-lga-id="lga-343"]` | council label; text is `LgaProps.name`; `is-dim` class when faded in the transition band *(agent-calibrated)* |
 | `.suburb-label` | locality label (existing selector, unchanged) |
-| `.cbd-callout` | the central-city callout; text equals the displayed feature's `name`; `data-geometry-status="official_source" \| "indicative_derived"` |
+| `.cbd-callout` | the central-city callout; text equals the displayed feature's `name`; `data-geometry-status="official_source" \| "indicative_derived"`; `data-geometry-kind="polygon"` when `central-city-context.geojson` is present, else `"point"` anchored to the strategic-centres feature with `placeType: "central_city"` (a sourced locality anchor, never a boundary claim) |
 | `.centre-marker[data-centre-id][data-status="existing" \| "future"]` | strategic-centre marker; ≥ 44 px tap target on phone |
 | `.centre-label[data-centre-id]` | strategic-centre name label |
 | `.precinct-label[data-precinct-id]` | central precinct label (when the layer exists) |
@@ -222,7 +222,7 @@ B extends the map attribution line in `src/map/MapView.tsx` to name Vicmap Admin
 
 - **Scope card / legend** (desktop, in or beside the existing left panel; phone, inside the bottom sheet's empty state): entries for *Metropolitan Melbourne — 31 council areas (active coverage)*, *Outside MVP coverage — regional context*, *Hoddle Grid (CBD core) / central-city overlay* (stating official vs indicative from the data's `geometryStatus`), *Metropolitan Activity Centre — strategic place marker, not a boundary*, and *Future centre* only when the data contains `status: "future"` features. Swatches come from `theme` (§5.6). No Urban Growth Boundary entry.
 - **Council index**: a searchable list of the 31 councils read from `/data/lgas.geojson` through `fetchDataJson(DATA.lgas)` (no second download). Choosing an entry asks the map to fly to that LGA by dispatching `window.dispatchEvent(new CustomEvent("urbanica:fly-to-lga", { detail: { lgaId } }))`; B listens and fits the LGA polygon (no store change). Hidden or reduced on phones to a compact, accessible list.
-- **Key centres list**: an accessible list of strategic centres (existing and future marked distinctly) from `/data/strategic-centres.geojson`, used on narrow viewports where labels are decluttered. Choosing an entry dispatches `urbanica:fly-to-centre` with `{ centreId }`; B fits the view around the centre point (zoom ≈ 13, reduced motion honoured).
+- **Key centres list**: an accessible list of strategic centres (existing and future marked distinctly) from `/data/strategic-centres.geojson`, used on narrow viewports where labels are decluttered. Choosing an entry dispatches `urbanica:fly-to-centre` with `{ centreId }`; B fits the view around the centre point (zoom ≈ 12 — the published points carry ±1.3–3 km uncertainty; reduced motion honoured).
 - **Cross-lane events (no shared file edits):** `urbanica:fly-to-lga` (`detail.lgaId`, a `LgaProps.lgaId`) and `urbanica:fly-to-centre` (`detail.centreId`). Both are dispatched on `window` by C and consumed by B. Neither changes the selection store.
 - **Surfaces**: headings, cards, search and the legend sit on white / soft-white (`--u-surface`, `--u-panel`) with the existing borders and shadows. No full-map overlay gradients in `src/design`/`src/features` — the fade belongs to the map (B).
 - **i18n**: all new strings in `src/i18n/en.ts` (English), consumed through `t()`.
