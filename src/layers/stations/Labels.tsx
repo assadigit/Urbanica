@@ -8,7 +8,14 @@
 import type { FeatureCollection } from "geojson";
 import { useCallback, useEffect, useRef } from "react";
 import { useMap } from "react-map-gl/maplibre";
-import { headerReservedTop, useOverlayUpdate } from "../../map/overlay";
+import {
+        clearOwnLabels,
+        headerReservedTop,
+        labelFrame,
+        placeLabel,
+        rectsOverlap,
+        useOverlayUpdate,
+} from "../../map/overlay";
 import {
         stationLabelMinZoom,
         toStationPoints,
@@ -48,6 +55,7 @@ export default function StationLabels({
 
         const update = useCallback(() => {
                 if (!map) return;
+                clearOwnLabels("stations");
                 const zoomed = map.getZoom() >= stationLabelMinZoom;
                 const width = map.getCanvas().clientWidth;
                 const height = map.getCanvas().clientHeight;
@@ -70,8 +78,32 @@ export default function StationLabels({
                                 x + size.w / 2 <= width &&
                                 y + size.h / 2 <= height &&
                                 y - size.h / 2 >= headerReservedTop;
-                        element.style.display = inside ? "" : "none";
+                        // yield to suburb names and water captions placed
+                        // earlier this frame (registry order in overlay.ts)
+                        const free =
+                                inside &&
+                                !labelFrame("stations").some((rect) =>
+                                        rectsOverlap(
+                                                {
+                                                        x1: x - size.w / 2,
+                                                        y1: y - size.h / 2,
+                                                        x2: x + size.w / 2,
+                                                        y2: y + size.h / 2,
+                                                },
+                                                rect,
+                                        ),
+                                );
+                        element.style.display = free ? "" : "none";
                         element.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+                        // publish for the cross-layer collision registry
+                        // (park and street labels yield to station names)
+                        if (free)
+                                placeLabel("stations", {
+                                        x1: x - size.w / 2,
+                                        y1: y - size.h / 2,
+                                        x2: x + size.w / 2,
+                                        y2: y + size.h / 2,
+                                });
                 }
         }, [map, measure]);
 

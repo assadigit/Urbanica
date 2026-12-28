@@ -3,26 +3,40 @@
  * of the MapLibre canvas. DOM overlays instead of MapLibre symbol layers
  * keep typography under the project font stack and avoid glyph servers.
  */
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { MapRef } from "react-map-gl/maplibre";
 
 /**
  * Runs `update` on every map move (already throttled to the frame by the
  * map's own render loop) plus once immediately. Overlays write DOM styles
  * directly here so pans stay smooth without React re-renders.
+ *
+ * One handler is registered per component for its whole lifetime and the
+ * latest `update` is read through a ref: re-subscribing on every
+ * `useCallback` identity change would move the listener to the END of
+ * the list — the pass order that the collision registry relies on
+ * (suburbs first) would silently flip the first time a hover changed
+ * the suburbs pass's dependencies.
  */
 export function useOverlayUpdate(
 	map: MapRef | undefined,
 	update: () => void,
 ): void {
+	const latest = useRef(update);
+	useEffect(() => {
+		latest.current = update;
+	});
 	useEffect(() => {
 		if (!map) return;
-		map.on("move", update);
-		update();
-		return () => {
-			map.off("move", update);
+		const handler = (): void => {
+			latest.current();
 		};
-	}, [map, update]);
+		map.on("move", handler);
+		handler();
+		return () => {
+			map.off("move", handler);
+		};
+	}, [map]);
 }
 
 /**
@@ -36,3 +50,55 @@ export function useOverlayUpdate(
  */
 export const headerReservedTop = 70;
 
+/**
+ * A rectangle of label text on screen, used by the collision passes.
+ */
+export type LabelRect = { x1: number; y1: number; x2: number; y2: number };
+
+/** True when two label rectangles overlap (strictly — touching edges don't). */
+export const rectsOverlap = (a: LabelRect, b: LabelRect): boolean =>
+	a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
+
+/**
+ * Cross-layer label collision, without DOM reads. Every overlay pass
+ * owns its rects: it clears them at the start of the pass (`clearOwnLabels`)
+ * and re-publishes the ones it shows (`placeLabel`). A pass then yields
+ * against everything else in the registry (`labelFrame`), which is the
+ * fresh output of the passes that ran earlier this frame plus the
+ * one-frame-old rects of passes that have not run yet (a direct
+ * `update()` call outside a move — mount, fonts.ready — sees the last
+ * frame's registry; the next move settles it).
+ *
+ * Owner tagging exists because a layer must never collide against its
+ * own previous rects: the session-5 probe caught the bay caption hiding
+ * against its own 18 ms-old rectangle when the fonts.ready pass re-ran
+ * without a move in between. A global per-frame reset cannot fix that
+ * (direct updates do not follow move order), but a pass that reclaims
+ * its own rects can.
+ *
+ * Priority is the pass order: suburbs (the SPEC's primary labels, never
+ * yielding), then water captions, station names, park names, street
+ * names — each thinning itself around whatever is already placed. The
+ * order is stable because useOverlayUpdate registers one handler per
+ * component for its whole lifetime (see below).
+ */
+type PlacedLabel = { owner: string; rect: LabelRect };
+
+const placedLabels: PlacedLabel[] = [];
+
+/** Drop the owner's previous rectangles; call at the start of a pass. */
+export const clearOwnLabels = (owner: string): void => {
+	for (let i = placedLabels.length - 1; i >= 0; i--)
+		if (placedLabels[i].owner === owner) placedLabels.splice(i, 1);
+};
+
+/** Every rectangle except the owner's own — what a pass yields against. */
+export const labelFrame = (owner: string): LabelRect[] =>
+	placedLabels
+		.filter((placed) => placed.owner !== owner)
+		.map((placed) => placed.rect);
+
+/** Claim a rectangle for a visible label. */
+export const placeLabel = (owner: string, rect: LabelRect): void => {
+	placedLabels.push({ owner, rect });
+};

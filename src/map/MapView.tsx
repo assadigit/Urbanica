@@ -33,10 +33,13 @@ import "./MapView.css";
  * reserves, not VEAC (that inventory needs a Datashare login — REQUEST
  * C-4); water is Vicmap Hydro plus OSM bays, streets AND stations are
  * OSM (B's line). The full licence-requested wording lives in the
- * footer credits (Agent D) and B's SOURCES.md.
+ * footer credits (Agent D) and B's SOURCES.md. The OSM segment names
+ * streets, stations, landmarks and bays — B's PLAN 4.5 wording: the
+ * landmarks file is published data even though its layer is a later
+ * round's work.
  */
 const credits = {
-        live: "Suburbs: Vicmap Admin · Water: Vicmap Hydro · Parks: Vicmap Features of Interest (© The State of Victoria, DEECA 2026, CC BY 4.0) · Streets, stations and bays: © OpenStreetMap contributors (ODbL)",
+        live: "Suburbs: Vicmap Admin · Water: Vicmap Hydro · Parks: Vicmap Features of Interest (© The State of Victoria, DEECA 2026, CC BY 4.0) · Streets, stations, landmarks and bays: © OpenStreetMap contributors (ODbL)",
         standIn: "Preview map: stand-in sample geometry",
 } as const;
 

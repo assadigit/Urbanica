@@ -6,7 +6,14 @@
  */
 import { useCallback, useEffect, useRef } from "react";
 import { useMap } from "react-map-gl/maplibre";
-import { headerReservedTop, useOverlayUpdate } from "../../map/overlay";
+import {
+        clearOwnLabels,
+        headerReservedTop,
+        labelFrame,
+        placeLabel,
+        rectsOverlap,
+        useOverlayUpdate,
+} from "../../map/overlay";
 import { waterLabels } from "./index";
 
 /** Text size of a label element; caches because offsetWidth is 0 while hidden. */
@@ -29,6 +36,7 @@ export default function WaterLabels() {
 
         const update = useCallback(() => {
                 if (!map) return;
+                clearOwnLabels("water");
                 const width = map.getCanvas().clientWidth;
                 const height = map.getCanvas().clientHeight;
                 const margin = 80;
@@ -47,8 +55,34 @@ export default function WaterLabels() {
                                 point.y - size.h / 2 >= headerReservedTop &&
                                 point.x + size.w / 2 <= width &&
                                 point.y + size.h / 2 <= height;
-                        element.style.display = onScreen && textInside ? "" : "none";
+                        // yield to whatever the suburb pass placed this
+                        // frame (the registry order in src/map/overlay.ts);
+                        // the probe found the Yarra caption crossing
+                        // "Southbank"/"South Wharf" at the opening
+                        const free =
+                                textInside &&
+                                !labelFrame("water").some((rect) =>
+                                        rectsOverlap(
+                                                {
+                                                        x1: point.x - size.w / 2,
+                                                        y1: point.y - size.h / 2,
+                                                        x2: point.x + size.w / 2,
+                                                        y2: point.y + size.h / 2,
+                                                },
+                                                rect,
+                                        ),
+                                );
+                        element.style.display = onScreen && free ? "" : "none";
                         element.style.transform = `translate(-50%, -50%) translate(${point.x}px, ${point.y}px)`;
+                        // publish for the cross-layer collision registry
+                        // (park and street labels yield to water captions)
+                        if (onScreen && free)
+                                placeLabel("water", {
+                                        x1: point.x - size.w / 2,
+                                        y1: point.y - size.h / 2,
+                                        x2: point.x + size.w / 2,
+                                        y2: point.y + size.h / 2,
+                                });
                 }
         }, [map]);
 
