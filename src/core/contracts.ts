@@ -32,6 +32,121 @@ export const rentData = z.object({
   ),
 });
 export type RentData = z.infer<typeof rentData>;
-/** properties of each polygon in public/data/suburbs.geojson */
-export type SuburbProps = { suburbId: string; name: string; inner: boolean };
-export const DATA = { suburbs: "/data/suburbs.geojson", water: "/data/water.geojson", parks: "/data/parks.geojson", streets: "/data/streets", stations: "/data/stations.geojson", rent: "/data/rent.json" } as const;
+/**
+ * properties of each polygon in public/data/suburbs.geojson.
+ * `suburbId`, `name` and `inner` are the original contract (unchanged). The
+ * source identity fields were added by the geographic-integrity contract
+ * (orchestrator/CONTRACTS.md §3.1): they are required on the real file and
+ * optional here only so the stand-in sample geometry still type-checks.
+ */
+export type SuburbProps = {
+  suburbId: string;
+  name: string;
+  inner: boolean;
+  /** Vicmap `locality_name` exactly as published (upper case) */
+  localityName?: string;
+  /** Vicmap `gazetted_locality_name`; null when the source gives none */
+  gazettedName?: string | null;
+  /** Vicnames identifier of the bounded locality (Vicmap `vicnames_id`) */
+  vicnamesId?: number | null;
+  /** Vicmap persistent feature identifier */
+  pfi?: string | null;
+  /** Vicmap unique feature identifier at retrieval time */
+  ufi?: number | null;
+};
+/** properties of each polygon in public/data/lgas.geojson and regional-context-lgas.geojson (orchestrator/CONTRACTS.md §3.2) */
+export type LgaProps = {
+  /** `"lga-" + lgaCode`, e.g. "lga-343" — the stable key for labels and tests */
+  lgaId: string;
+  /** Vicmap `lga_code` (three digits) */
+  lgaCode: string;
+  /** display name: "Melbourne", "Merri-bek", "Yarra Ranges" (CONTRACTS §3.2 naming rule) */
+  name: string;
+  /** "Melbourne City", "Yarra Ranges Shire" */
+  officialName: string;
+  /** Vicmap `lga_name` exactly as published (upper case) */
+  sourceName: string;
+  /** ABS LGA code */
+  absCode: string;
+  /** Vicmap persistent feature identifier */
+  pfi: string;
+  /** Vicmap unique feature identifier at retrieval time */
+  ufi: number | null;
+};
+/** the single feature in public/data/metro-boundary.geojson (CONTRACTS §3.3) */
+export type MetroBoundaryProps = {
+  id: "metro-31-lga";
+  label: string;
+  derivedFrom: string;
+  lgaCount: number;
+};
+/** public/data/central-city-context.geojson (CONTRACTS §4.1) */
+export type CentralCityContextProps = {
+  contextId: string;
+  /** the displayed callout text, e.g. "Hoddle Grid (CBD core)" */
+  name: string;
+  sourceName: string;
+  publisher: string;
+  sourceUrl: string;
+  schemeClause?: string;
+  mapVersion?: string;
+  /** YYYY-MM-DD */
+  retrievedOn: string;
+  geometryStatus: "official_source" | "indicative_derived";
+  derivationMethod?: string;
+  positionalUncertaintyM?: number;
+};
+/** public/data/strategic-centres.geojson points (CONTRACTS §4.2) */
+export type StrategicCentreProps = {
+  centreId: string;
+  name: string;
+  placeType: "central_city" | "metropolitan_activity_centre";
+  status: "existing" | "future";
+  source: string;
+  sourceUrl: string;
+  sourceDate?: string;
+  /** YYYY-MM-DD */
+  retrievedOn: string;
+  coordinateMethod: string;
+  positionalUncertaintyM?: number;
+};
+/** public/data/central-precincts.geojson (CONTRACTS §4.3) */
+export type CentralPrecinctProps = {
+  precinctId: string;
+  name: string;
+  placeType: "local_area" | "urban_renewal_area" | "activity_centre" | "other";
+  designation: string;
+  source: string;
+  sourceUrl: string;
+  sourceDate?: string;
+  /** YYYY-MM-DD */
+  retrievedOn: string;
+  geometryStatus: "official_source" | "indicative_derived";
+  derivationMethod?: string;
+  positionalUncertaintyM?: number;
+};
+/** public/data/metadata.json — the build provenance summary (CONTRACTS §3.5); only the keys the UI reads are typed */
+export type BuildMetadata = {
+  boundaryDefinitionId: string;
+  /** ISO 8601 UTC */
+  generatedAt: string;
+  lgaCount: number;
+  counts: Record<string, number>;
+  qa: { status: "pass" | "fail"; [key: string]: unknown };
+  [key: string]: unknown;
+};
+export const DATA = {
+  suburbs: "/data/suburbs.geojson",
+  lgas: "/data/lgas.geojson",
+  metroBoundary: "/data/metro-boundary.geojson",
+  regionalContextLgas: "/data/regional-context-lgas.geojson",
+  centralCityContext: "/data/central-city-context.geojson",
+  strategicCentres: "/data/strategic-centres.geojson",
+  centralPrecincts: "/data/central-precincts.geojson",
+  metadata: "/data/metadata.json",
+  water: "/data/water.geojson",
+  parks: "/data/parks.geojson",
+  streets: "/data/streets",
+  stations: "/data/stations.geojson",
+  rent: "/data/rent.json",
+} as const;
