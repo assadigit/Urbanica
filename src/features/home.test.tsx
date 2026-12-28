@@ -61,15 +61,16 @@ describe("Home", () => {
 		   bundle (docs/SPEC.md "Quality gates"). */
 		const spy = vi.spyOn(globalThis, "fetch");
 		try {
-			render(
+			const { container } = render(
 				<MemoryRouter>
 					<Home />
 				</MemoryRouter>,
 			);
 			await waitFor(() => {
-				expect(spy).toHaveBeenCalled();
+				expect(container.textContent).toContain("A calm guide to metropolitan Melbourne.");
 			});
 			expect(spy.mock.calls.map((call: unknown[]) => String(call[0]))).not.toContain("/data/lgas.geojson");
+			expect(spy.mock.calls.map((call: unknown[]) => String(call[0]))).not.toContain("/data/strategic-centres.geojson");
 		} finally {
 			spy.mockRestore();
 		}
