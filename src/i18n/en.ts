@@ -52,7 +52,7 @@ export const en = {
 	"scope.legendLabel": "Map key",
 	"scope.active": "Metropolitan Melbourne — {count} council areas (active coverage)",
 	"scope.activeUncounted": "Metropolitan Melbourne (active coverage)",
-	"scope.regional": "Outside MVP coverage — regional context, not part of this guide",
+	"scope.regional": "Outside MVP coverage — regional context",
 	"scope.centralCity": "{name} — central-city overlay",
 	"scope.geometryOfficial": "Official source geometry",
 	"scope.geometryIndicative": "Indicative derived extent",

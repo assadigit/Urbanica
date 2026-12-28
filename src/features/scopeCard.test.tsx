@@ -37,7 +37,7 @@ describe("ScopeCard legend (CONTRACTS §6)", () => {
 		const { container, getByText } = card(full);
 		expect(rows(container)).toEqual(["active", "regional", "central-city", "centre", "centre-future"]);
 		expect(getByText("Metropolitan Melbourne — 31 council areas (active coverage)")).toBeTruthy();
-		expect(getByText("Outside MVP coverage — regional context, not part of this guide")).toBeTruthy();
+		expect(getByText("Outside MVP coverage — regional context")).toBeTruthy();
 		expect(getByText("Hoddle Grid (CBD core) — central-city overlay")).toBeTruthy();
 		expect(getByText("Official source geometry")).toBeTruthy();
 		expect(getByText("Metropolitan Activity Centre — strategic place marker, not a boundary")).toBeTruthy();

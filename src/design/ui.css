@@ -305,7 +305,7 @@
 .u-scope {
 	display: grid;
 	gap: 4px;
-	margin-block-start: 16px;
+	margin-block-start: 12px;
 	padding-block-start: 4px;
 	border-block-start: 1px solid var(--u-divider);
 }
@@ -330,7 +330,7 @@
 	grid-template-columns: 28px minmax(0, 1fr);
 	align-items: start;
 	column-gap: 10px;
-	padding-block: 5px;
+	padding-block: 4px;
 	font-size: var(--u-size-small);
 	line-height: 1.4;
 }
