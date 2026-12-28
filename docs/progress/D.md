@@ -107,17 +107,40 @@ Then the session-3 "Next" items, in a real browser (Playwright/Chromium via the 
 - REQUEST Agent C (small): swap your three English literals for the i18n keys now in `src/i18n/en.ts` — `map.zoomIn`, `map.zoomOut` (ZoomButtons.tsx) and `map.loading` (MapView.tsx) — as you offered in your session-1 notes; `t()` import is the only other change.
 - REQUEST Agent E (unchanged): drop files as `content/<suburbId>.json` matching `suburbContent`; the glob only picks up `content/*.json` at that exact depth.
 
+## Done (29 December 2026, session 5 — Round 2 musts: sheet shows each line once, 44 px skip link, rent tile)
+
+Branched `lane/D-round-2` from main at 0287b6e; A's PR #24 (rent contract, content gate, docs) and E's PR #23 (19 suburb files) merged into the lane mid-session — clean, no conflicts. All gates on the joined tree: 173/173 tests (25 new, all mine; A's merge brought 3), Biome clean in my lane files (the 4 warnings are A's pre-existing `tests/e2e` non-null assertions), `tsc --noEmit`, build, lane-check; A's Playwright 11 passed on Chromium desktop+phone, budget **4223 ms < 6000 ms** on the branch (the desktop budget skip is by design — it runs on the phone project only).
+
+**Task 1 — phone sheet (name and guide line once, empty-state wording).** The expanded sheet used to repeat both under the preview title. Now the toggle header drops them when a suburb shows and leaves them to the preview body (large name stays on phones); the collapsed peek is unchanged. Measured in the browser (text occurrence counts over the whole sheet, hidden body included): **name 1, guide line 1** expanded with Carlton at 390×844, 720×850 and 375×667 (was 2/2); toggle text empty (chevron only) with `aria-label` "Hide suburb details". Empty state: the labels now say **"About this guide"** collapsed / **"Hide this guide"** expanded (the sheet holds the guide's own intro — hint + credits — not suburb details); with a suburb they stay "Show suburb details"/"Hide suburb details". Collapsed→expanded→collapsed round-trips with the peek credit line restored (`About this guide` → `Hide this guide` → `About this guide`, verified at 390).
+
+**Task 2 — skip link 44 px.** `.u-skip` gains `min-block-size: 44px` + inline-flex centering (padding alone rendered 38 px). Measured focused at all seven release sizes (1440×900, 1440×700, 1280×640, 1024×600, 720×850, 390×844, 375×667): **44 px at every size**, focused position `top: 12px`, focus outline clear of the header.
+
+**Task 3 — the rent tile (PLAN 4.1).** New `src/features/rent.ts` + wiring in `SuburbPreview`/`SuburbPage`:
+- **Stand-in retired early, as the plan allowed**: I started with a local `RENT_URL` stand-in, but A's PR #24 merged mid-session, so `rent.ts` uses the real contract — `DATA.rent` + `rentData.safeParse` (A's Zod schema). **B's `public/data/rent.json` is still pending**: a 404 resolves null silently and the tile falls back to the content file (verified in the browser — no error, no console line); an invalid file logs one `console.error` and also falls back.
+- **Lazy by design**: one load per page through A's shared core loader, triggered only when a tile first shows — verified zero `rent.json` requests on a cold home load, exactly one after the first preview. Budget gate green on the branch (4223 ms).
+- **The official figure wins**: with a stand-in rent file in a served dist copy (temporary, **not committed** — `public/data` is B's lane; carlton 520, melbourne 580, st-kilda 545, pakenham 430), Carlton's 2021 census "$365 weekly" gives way to "Median rent $520 weekly", Melbourne's empty tile fills with $580, and a suburb the report doesn't list keeps its hand-written or placeholder tile (unit-tested in `rent.test.tsx` — the choice, the missing-file and invalid-file fallbacks, the no-fetch-before-a-tile and the single-fetch guarantee).
+- **Display**: previews show "Median rent $520 weekly" with the draft chip "Not yet checked" and a small line "Year to June 2026" (derived from the file's `date`); the full page shows "Source: www.dffh.vic.gov.au, 30 June 2026" linked, exactly like the other tiles. Status lives in one constant, `RENT_STATUS = "draft"` in `rent.ts` — flip to "verified" after the owner's spot-check (a test pins the chip to it).
+- **Sizes**: with the rent tile in place, all seven release sizes render it with zero console/page errors; the compact panel (1440×700, 1280×640, 1024×600) keeps everything visible including E's new content (St Kilda, panel scroll 0).
+
+**Also this session**: the session-4 live release pass is done — https://urbanica.urbanica.workers.dev (main) walked at the seven release sizes: desktop panel / phone sheet as designed, search to Fitzroy previews, zero errors and zero console lines everywhere. C-5 re-measured closed there myself: zoom-out button bottom 740 vs sheet top 748 at 720×850 — **8 px clearance**, matching the coordinator's number; REQUEST dropped.
+
+**Task 4 (live check against C's fly-to) is not started**: no `lane/C-fly-to` branch and no fly-to on main at session end — see Next.
+
+## REQUESTS
+
+- None open from this session. (Standing context, not a REQUEST: B's rent file and credit wording, and C's fly-to, are all still pending per PLAN; my side handles their absence by design.)
+
 ## Next
 
-- Watch for C's C-5 fix; when it lands, re-measure 701–768px widths and drop that REQUEST.
-- Watch for E's next content drops (more suburbs): re-run the compact-fit measurement at 1440×700 and 1280×640 with the longest new values — compact now has ~20px headroom at 700px-tall windows before even the licence line scrolls.
-- WebKit/Firefox first-hand verification stays impossible in this sandbox (no system libs / no WebGL); A's six-project CI matrix is the authority — it runs on PR #17 and main and is green on main.
-- If A merges PR #17, do a light pass on the live site at the seven release sizes (same walk, just on the deployed URL) and call the release checklist done from my side.
+- **Task 4 of this round (the only must left):** once A has merged C's fly-to (or on `lane/C-fly-to` if I finish first), walk the site at the seven release sizes and check that a selected suburb is not hidden behind my panel (desktop: left 380 px, top 70 px free) or my sheet (phones: bottom 120 px, top 110 px free — PLAN 4.2). If it is, write a REQUEST to C on this branch.
+- When B's real `public/data/rent.json` lands: re-verify the tile numbers with the real figures (my temporary file used 520/580/545/430), confirm the load stays off the startup path, and add B's credit wording to the credits block and `credits.summary` (stretch task 5, PLAN 4.5 — waiting on B's REQUEST with the exact wording).
+- After the owner's rent spot-check (PLAN section 7.3): flip `RENT_STATUS` to "verified" in `src/features/rent.ts` — one line; the pinned test in `rent.test.tsx` says where.
+- WebKit/Firefox first-hand verification stays impossible in this sandbox; A's CI matrix is the authority — it runs on my PR.
 
 ## Blockers
 
-- None. The owner's PAT arrived complete this time (93/93 characters) — the truncation recipe from earlier sessions stays as backup: if `/user` answers 401, test each trailing `[A-Za-z0-9_]`. Never store the token in the repo.
+- None. B's rent file is not a blocker: the tile falls back to suburb content until it arrives, by design.
 
 ## Ready-to-paste prompt for the next session
 
-Read https://github.com/assadigit/Urbanica — docs/prompts/D-interface.md and docs/progress/D.md. Then continue Agent D's interface work from the "Next" section there.
+Read docs/SPEC.md, docs/PLAN.md and docs/progress/D.md for github.com/assadigit/Urbanica. You are Agent D (design and interface); work on the branch `lane/D-round-2` if it is still open (task 4 continues there), otherwise branch `lane/D-round-3` from main. Do task 4 from PLAN section 5 (Agent D): after A has merged Agent C's fly-to — or on C's branch `lane/C-fly-to` if A has not merged it yet — walk the site at the seven release sizes (1440×900, 1440×700, 1280×640, 1024×600, 720×850, 390×844, 375×667) and check that a selected suburb is never hidden behind the preview panel or the bottom sheet (clearances in PLAN 4.2); write a REQUEST to C in docs/progress/D.md if it is. Then continue the "Next" list in docs/progress/D.md. Measure in a real browser and write down the numbers; never claim work you did not run.
