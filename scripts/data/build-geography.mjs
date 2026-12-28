@@ -193,33 +193,68 @@ gate("suburb-ids-unique", new Set(suburbAnalytical.features.map((f) => f.propert
 
 // ---- 7. measured Douglas-Peucker simplification on projected coordinates, one pass per layer ----
 function simplifyMeasured(analytical, intervalM) {
-  const simplified = mapshaperRun({ l: analytical }, ["-simplify", "dp", `interval=${intervalM}`, "keep-shapes", "target=l"]);
+  const label = (f) => f.properties.localityName ?? f.properties.name ?? f.properties.pfi;
   const byPfi = new Map(analytical.features.map((f) => [f.properties.pfi, f]));
-  let maxDisp = 0, fallbacks = 0;
-  const features = simplified.features.map((f) => {
+  // a display feature is acceptable when it keeps every detached part and no boundary point moved more than the interval
+  const collapsed = (geometry, analytical) =>
+    componentCount(geometry) < componentCount(analytical.geometry) || maxBoundaryDisplacement(geometry, analytical.geometry).metres > intervalM + 1;
+  const simplified = mapshaperRun({ l: analytical }, ["-simplify", "dp", `interval=${intervalM}`, "keep-shapes", "target=l"]);
+  log(`  simplify ${intervalM} m: mapshaper done, checking ${simplified.features.length} features`);
+  // stage 1: keep every detached part — a part mapshaper dropped is added back at analytical resolution
+  let restoredParts = 0;
+  const withAllParts = (f) => {
     const a = byPfi.get(f.properties.pfi);
-    let geometry = f.geometry;
-    if (componentCount(geometry) < componentCount(a.geometry)) { geometry = a.geometry; fallbacks++; } // never lose a detached part
-    maxDisp = Math.max(maxDisp, maxBoundaryDisplacement(geometry, a.geometry).metres);
-    return { ...f, geometry };
-  });
+    const aParts = polygonsOf(a.geometry), sParts = polygonsOf(f.geometry);
+    if (sParts.length >= aParts.length) return f;
+    const sPolys = sParts.map((p) => [p.outer, ...p.holes]);
+    const sGeoms = sPolys.map((c) => ({ type: "Polygon", coordinates: c }));
+    const sBoxes = sGeoms.map((g) => bboxOfGeometry(g));
+    const dropped = aParts.filter((p) => {
+      const box = bboxOfGeometry({ type: "Polygon", coordinates: [p.outer] });
+      const represented = pointInPolygons(centroidOfPolygon([p.outer]), sGeoms) || sBoxes.some((b, j) => b[0] <= box[0] && b[1] <= box[1] && b[2] >= box[2] && b[3] >= box[3] && Math.abs(planarAreaM2(sGeoms[j]) - planarAreaM2({ type: "Polygon", coordinates: [p.outer] })) < 0.2 * planarAreaM2({ type: "Polygon", coordinates: [p.outer] }));
+      return !represented;
+    });
+    restoredParts += dropped.length;
+    return { ...f, geometry: { type: "MultiPolygon", coordinates: [...sPolys, ...dropped.map((p) => [p.outer, ...p.holes])] } };
+  };
+  let features = simplified.features.map((f) => withAllParts({ ...f, geometry: f.geometry }));
+  let failing = features.filter((f) => collapsed(f.geometry, byPfi.get(f.properties.pfi)));
+  // stage 2: features that would collapse at the interval (thin spurs, detached parts) are simplified again at half the interval
+  const fallbackIntervalM = intervalM / 2;
+  let atFallback = [];
+  if (failing.length) {
+    const again = mapshaperRun({ l: { type: "FeatureCollection", features: failing.map((f) => byPfi.get(f.properties.pfi)) } }, ["-simplify", "dp", `interval=${fallbackIntervalM}`, "keep-shapes", "target=l"]);
+    const againByPfi = new Map(again.features.map((f) => [f.properties.pfi, withAllParts(f)]));
+    features = features.map((f) => (failing.includes(f) ? { ...f, geometry: againByPfi.get(f.properties.pfi).geometry } : f));
+    atFallback = failing;
+    failing = features.filter((f) => collapsed(f.geometry, byPfi.get(f.properties.pfi)));
+  }
+  // stage 3: anything still collapsing is published at analytical resolution
+  const atAnalytical = failing;
+  features = features.map((f) => (atAnalytical.includes(f) ? { ...f, geometry: byPfi.get(f.properties.pfi).geometry } : f));
+  let maxDisp = 0;
+  for (const f of features) maxDisp = Math.max(maxDisp, maxBoundaryDisplacement(f.geometry, byPfi.get(f.properties.pfi).geometry).metres);
   const area = (fc) => fc.features.reduce((s, f) => s + planarAreaM2(f.geometry), 0);
   const vertices = (fc) => fc.features.reduce((s, f) => s + vertexCount(f.geometry), 0);
-  log(`  simplify ${intervalM} m: mapshaper done, measuring displacement over ${features.length} features`);
   const invalid = features.flatMap((f) => geometryProblems(f.geometry)).length;
   return {
     fc: { type: "FeatureCollection", features },
     metrics: {
       method: "mapshaper -simplify dp interval=<m> keep-shapes (Douglas-Peucker), one pass per layer so shared borders keep identical vertices; applied to EPSG:7855 coordinates",
-      intervalM, maxBoundaryDisplacementM: round(maxDisp, 3), areaBeforeM2: round(area(analytical), 1), areaAfterM2: round(area({ type: "FeatureCollection", features }), 1),
+      intervalM, fallbackIntervalM, maxBoundaryDisplacementM: round(maxDisp, 3), areaBeforeM2: round(area(analytical), 1), areaAfterM2: round(area({ type: "FeatureCollection", features }), 1),
       areaChangePct: round(((area({ type: "FeatureCollection", features }) - area(analytical)) / area(analytical)) * 100, 5),
-      verticesBefore: vertices(analytical), verticesAfter: vertices({ type: "FeatureCollection", features }), partsRestoredFromAnalytical: fallbacks, invalidGeometries: invalid,
+      verticesBefore: vertices(analytical), verticesAfter: vertices({ type: "FeatureCollection", features }),
+      fallback: {
+        rule: "detached parts mapshaper drops are added back at analytical resolution; a feature that would still move a boundary point by more than the interval is simplified again at half the interval; only if it still collapses is it published at analytical resolution",
+        detachedPartsRestored: restoredParts, featuresAtHalfInterval: atFallback.filter((f) => !atAnalytical.includes(f)).map(label), featuresAtAnalyticalResolution: atAnalytical.map(label),
+      },
+      invalidGeometries: invalid,
     },
   };
 }
-log("simplifying localities…");
 const suburbsSimp = simplifyMeasured(suburbAnalytical, S.suburbsIntervalM);
 log("localities simplified", JSON.stringify(suburbsSimp.metrics));
+gate("simplify-fallback-bounded", suburbsSimp.metrics.fallback.featuresAtHalfInterval.length + suburbsSimp.metrics.fallback.featuresAtAnalyticalResolution.length <= 25, suburbsSimp.metrics.fallback);
 const lgaAnalytical = { type: "FeatureCollection", features: metroProjected.features.map((f) => ({ type: "Feature", properties: lgaProps(f), geometry: f.geometry })) };
 log("simplifying LGAs…");
 const lgasSimp = simplifyMeasured(lgaAnalytical, S.lgasIntervalM);

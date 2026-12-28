@@ -33,7 +33,7 @@ go to `/tmp`, nothing large lands in the repo.
 
 | File | Content | Size when built (28 Dec 2026) |
 |---|---|---|
-| `public/data/suburbs.geojson` | 546 bounded localities clipped to the 31-LGA coverage: `suburbId`, `name`, `inner` (35 inner) plus Vicmap identity (`localityName`, `gazettedName`, `vicnamesId`, `pfi`, `ufi`); simplified for display (DP 25 m) | 930 KB |
+| `public/data/suburbs.geojson` | 546 bounded localities clipped to the 31-LGA coverage: `suburbId`, `name`, `inner` (35 inner) plus Vicmap identity (`localityName`, `gazettedName`, `vicnamesId`, `pfi`, `ufi`); simplified for display (DP 40 m) | 655 KB |
 | `public/data/lgas.geojson` | the 31 complete LGA polygons: `lgaId`, `lgaCode`, `name`, `officialName`, `sourceName`, `absCode`, `pfi`, `ufi`; shared borders identical (one DP 25 m pass) | 206 KB |
 | `public/data/metro-boundary.geojson` | one feature, the derived perimeter (dissolve of the 31 LGAs): `id: metro-31-lga`, `label`, `derivedFrom`, `lgaCount` | 74 KB |
 | `public/data/regional-context-lgas.geojson` | 17 adjoining non-metro LGAs (Mitchell included) as context only, same properties as `lgas.geojson` (DP 100 m) | 137 KB |
@@ -80,11 +80,16 @@ never part of the coverage (`docs/GEOGRAPHIC-SCOPE.md`).
    Hume and Melton.
 5. Properties per `CONTRACTS.md` §3.1; `suburbId` rule unchanged, duplicate
    names suffixed in `pfi` order (none on 2026-12-28).
-6. Display copy: mapshaper `-simplify dp interval=25 keep-shapes` on the
-   projected coordinates, one pass per layer so shared borders stay identical;
-   detached parts are never dropped (7 restored from analytical geometry). The
-   build measures the displacement (25.00 m, i.e. exactly the interval) and the
-   area change (+0.005 %) and fails beyond `interval + 1 m`. The legacy
+6. Display copy: mapshaper `-simplify dp interval=40 keep-shapes` on the
+   projected coordinates (LGAs, perimeter and regional context keep their own
+   intervals — 25 m for LGAs so the perimeter stays crisp), one pass per layer
+   so shared borders stay identical. Douglas-Peucker can collapse a thin spur
+   or drop a tiny detached part at a coarser interval, so the build checks every
+   feature: dropped parts are added back at analytical resolution (8), features
+   whose boundary would still move more than the interval are simplified again
+   at half the interval (2), and only a feature that still collapses is published
+   at analytical resolution (1). Measured: maximum displacement 39.998 m (the
+   interval), area change +0.0099 %, 0 invalid geometries. The retired
    percentage setting displaced boundaries by up to 1,488 m.
 7. Independent reference: the same 31 polygons re-fetched as Esri JSON
    (`f=json`), converted by ring containment, dissolved with the legacy
@@ -99,7 +104,7 @@ never part of the coverage (`docs/GEOGRAPHIC-SCOPE.md`).
 
 Measurements are in metres (EPSG:7855); published files are WGS84 rounded to
 1e-5° (about 1 m). Display locality edges can cross the display perimeter by up
-to the simplification interval where a locality boundary and the LGA boundary
+to the locality simplification interval (40 m) where a locality boundary and the LGA boundary
 run together — the analytical geometry does not (the residual outside the
 coverage is 0 m²).
 

@@ -118,7 +118,7 @@
   },
   "userAgent": "UrbanicaData/1.0 (data build; contact: urbanica@atomicmail.io)",
   "simplify": {
-    "suburbsIntervalM": 25,
+    "suburbsIntervalM": 40,
     "lgasIntervalM": 25,
     "metroIntervalM": 25,
     "regionalIntervalM": 100,
