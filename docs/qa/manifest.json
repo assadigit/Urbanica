@@ -1,0 +1,585 @@
+{
+  "schema": "urbanica/qa-visual/1",
+  "generatedAt": "2026-12-28T21:12:36.971Z",
+  "commit": "249615fc1c3d6f0f4050c6cf4b1f3497277127bd",
+  "branch": "agent/e-qa",
+  "baseURL": "http://127.0.0.1:4180",
+  "environment": {
+    "node": "v24.24.0",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4"
+  },
+  "limits": {
+    "maxFileBytes": 409600,
+    "maxTotalBytes": 10485760
+  },
+  "viewports": [
+    {
+      "label": "desktop",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "label": "narrow-desktop",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "label": "phone",
+      "width": 390,
+      "height": 844,
+      "mobile": true
+    }
+  ],
+  "shots": [
+    {
+      "state": "overview",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "reducedMotion": false,
+      "file": "overview-1280x800.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 277076,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 68,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "transition",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "reducedMotion": false,
+      "file": "transition-1280x800.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 166971,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 19,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "locality-inner",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "reducedMotion": false,
+      "file": "locality-inner-1280x800.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 408267,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 123,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "locality-fringe",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "reducedMotion": false,
+      "file": "locality-fringe-1280x800.png",
+      "status": "captured",
+      "note": {
+        "locality": "Sorrento"
+      },
+      "pageErrors": [],
+      "bytes": 66723,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 2,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "selected",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "reducedMotion": false,
+      "file": "selected-1280x800.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 280855,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 68,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "legend-open",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "reducedMotion": false,
+      "file": "legend-open-1280x800.png",
+      "status": "unavailable",
+      "note": "scope-card (Agent C's legend / scope card) is not rendered by this build",
+      "pageErrors": []
+    },
+    {
+      "state": "council-index",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "reducedMotion": false,
+      "file": "council-index-1280x800.png",
+      "status": "unavailable",
+      "note": "council-index (Agent C) is not rendered by this build",
+      "pageErrors": []
+    },
+    {
+      "state": "key-centres",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "reducedMotion": false,
+      "file": "key-centres-1280x800.png",
+      "status": "unavailable",
+      "note": "key-centres (Agent C) is not rendered by this build",
+      "pageErrors": []
+    },
+    {
+      "state": "overview",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "reducedMotion": true,
+      "file": "overview-reduced-motion-1280x800.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 277076,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 68,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "locality-inner",
+      "viewport": "desktop",
+      "width": 1280,
+      "height": 800,
+      "reducedMotion": true,
+      "file": "locality-inner-reduced-motion-1280x800.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 402705,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 123,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "overview",
+      "viewport": "narrow-desktop",
+      "width": 1024,
+      "height": 768,
+      "reducedMotion": false,
+      "file": "overview-1024x768.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 218793,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 52,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "transition",
+      "viewport": "narrow-desktop",
+      "width": 1024,
+      "height": 768,
+      "reducedMotion": false,
+      "file": "transition-1024x768.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 139370,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 15,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "locality-inner",
+      "viewport": "narrow-desktop",
+      "width": 1024,
+      "height": 768,
+      "reducedMotion": false,
+      "file": "locality-inner-1024x768.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 317335,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 101,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "locality-fringe",
+      "viewport": "narrow-desktop",
+      "width": 1024,
+      "height": 768,
+      "reducedMotion": false,
+      "file": "locality-fringe-1024x768.png",
+      "status": "captured",
+      "note": {
+        "locality": "Sorrento"
+      },
+      "pageErrors": [],
+      "bytes": 63779,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 2,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "selected",
+      "viewport": "narrow-desktop",
+      "width": 1024,
+      "height": 768,
+      "reducedMotion": false,
+      "file": "selected-1024x768.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 230469,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 52,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "legend-open",
+      "viewport": "narrow-desktop",
+      "width": 1024,
+      "height": 768,
+      "reducedMotion": false,
+      "file": "legend-open-1024x768.png",
+      "status": "unavailable",
+      "note": "scope-card (Agent C's legend / scope card) is not rendered by this build",
+      "pageErrors": []
+    },
+    {
+      "state": "council-index",
+      "viewport": "narrow-desktop",
+      "width": 1024,
+      "height": 768,
+      "reducedMotion": false,
+      "file": "council-index-1024x768.png",
+      "status": "unavailable",
+      "note": "council-index (Agent C) is not rendered by this build",
+      "pageErrors": []
+    },
+    {
+      "state": "key-centres",
+      "viewport": "narrow-desktop",
+      "width": 1024,
+      "height": 768,
+      "reducedMotion": false,
+      "file": "key-centres-1024x768.png",
+      "status": "unavailable",
+      "note": "key-centres (Agent C) is not rendered by this build",
+      "pageErrors": []
+    },
+    {
+      "state": "overview",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "reducedMotion": false,
+      "file": "overview-390x844.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 249736,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 19,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "transition",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "reducedMotion": false,
+      "file": "transition-390x844.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 163415,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 6,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "locality-inner",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "reducedMotion": false,
+      "file": "locality-inner-390x844.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 360041,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 41,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "locality-fringe",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "reducedMotion": false,
+      "file": "locality-fringe-390x844.png",
+      "status": "captured",
+      "note": {
+        "locality": "Sorrento"
+      },
+      "pageErrors": [],
+      "bytes": 75627,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 2,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "selected",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "reducedMotion": false,
+      "file": "selected-390x844.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 254914,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 19,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "legend-open",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "reducedMotion": false,
+      "file": "legend-open-390x844.png",
+      "status": "unavailable",
+      "note": "scope-card (Agent C's legend / scope card) is not rendered by this build",
+      "pageErrors": []
+    },
+    {
+      "state": "council-index",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "reducedMotion": false,
+      "file": "council-index-390x844.png",
+      "status": "unavailable",
+      "note": "council-index (Agent C) is not rendered by this build",
+      "pageErrors": []
+    },
+    {
+      "state": "key-centres",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "reducedMotion": false,
+      "file": "key-centres-390x844.png",
+      "status": "unavailable",
+      "note": "key-centres (Agent C) is not rendered by this build",
+      "pageErrors": []
+    },
+    {
+      "state": "overview",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "reducedMotion": true,
+      "file": "overview-reduced-motion-390x844.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 249736,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 19,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    },
+    {
+      "state": "locality-inner",
+      "viewport": "phone",
+      "width": 390,
+      "height": 844,
+      "reducedMotion": true,
+      "file": "locality-inner-reduced-motion-390x844.png",
+      "status": "captured",
+      "note": {},
+      "pageErrors": [],
+      "bytes": 360041,
+      "hooks": {
+        "band": null,
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 41,
+        "callout": null,
+        "centresExisting": 0,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      }
+    }
+  ],
+  "totals": {
+    "files": 19,
+    "bytes": 4562929,
+    "captured": 19,
+    "unavailable": 9,
+    "errors": 0
+  }
+}
