@@ -9,6 +9,7 @@ import { t, tileLabels } from "../i18n";
 import { Credits } from "./Credits";
 import { formatDate, loadContent, placeholderContent, sourceHost } from "./content";
 import { fieldText } from "./fields";
+import { rentView, useRent } from "./rent";
 import { FULL_PAGE_IDS, loadSuburbIndex, type SuburbMeta } from "./suburbs";
 
 /**
@@ -22,6 +23,10 @@ export default function SuburbPage() {
 	const fullPage = FULL_PAGE_IDS.has(suburbId);
 	const [suburbs, setSuburbs] = useState<SuburbMeta[] | null>(null);
 	const [content, setContent] = useState<SuburbContent | null>(null);
+	/* Official rent figure (PLAN 4.1) — loaded when the tiles show, never
+	   at startup; the full page shows the source and date like other tiles. */
+	const rent = useRent();
+	const officialRent = rentView(rent, suburbId);
 
 	useEffect(() => {
 		let live = true;
@@ -98,6 +103,25 @@ export default function SuburbPage() {
 				</p>
 				<div className="u-tile-grid u-tile-grid-wide">
 					{TILES.map((tile) => {
+						if (tile === "affordability" && officialRent !== null) {
+							return (
+								<Tile
+									key={tile}
+									label={tileLabels[tile]}
+									value={officialRent.value}
+									badge={officialRent.badge}
+									meta={
+										<span>
+											{t("content.sourceLabel")}:{" "}
+											<a href={officialRent.source} rel="noreferrer" target="_blank">
+												{officialRent.host}
+											</a>
+											, {officialRent.dateLine}
+										</span>
+									}
+								/>
+							);
+						}
 						const field = view.tiles[tile];
 						const value = fieldText(field);
 						return (

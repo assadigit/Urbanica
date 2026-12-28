@@ -3,6 +3,7 @@ import { TILES, type SuburbContent } from "../core/contracts";
 import { Tile } from "../design/Tile";
 import { t, tileLabels } from "../i18n";
 import { fieldText } from "./fields";
+import { rentView, useRent } from "./rent";
 import { FULL_PAGE_IDS, type SuburbMeta } from "./suburbs";
 
 /** Guide line and six tiles for one suburb; used by panel and bottom sheet. */
@@ -20,6 +21,13 @@ export function SuburbPreview({
 	compact?: boolean;
 }) {
 	const guide = fieldText(content.guideLine);
+	/* Official rent figure (PLAN 4.1): when the report lists this suburb
+	   it replaces the hand-written affordability value. Calling useRent
+	   here means the file loads when a tile is first shown, never at
+	   startup. Previews show the "Year to …" line under the value; the
+	   full page shows the source and date. */
+	const rent = useRent();
+	const officialRent = rentView(rent, meta.suburbId);
 	return (
 		<div className={compact ? "u-preview u-preview-compact" : "u-preview"}>
 			<div className="u-preview-top">
@@ -37,6 +45,17 @@ export function SuburbPreview({
 			</p>
 			<div className="u-tile-grid">
 				{TILES.map((tile) => {
+					if (tile === "affordability" && officialRent !== null) {
+						return (
+							<Tile
+								key={tile}
+								label={tileLabels[tile]}
+								value={officialRent.value}
+								badge={officialRent.badge}
+								meta={officialRent.yearLine}
+							/>
+						);
+					}
 					const value = fieldText(content.tiles[tile]);
 					return (
 						<Tile

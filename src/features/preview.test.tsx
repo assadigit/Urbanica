@@ -194,6 +194,67 @@ describe("BottomSheet", () => {
 		expect(expanded).toBe(true);
 	});
 
+	it("shows the suburb name and guide line once each when expanded", async () => {
+		/* Round 2: the header used to repeat both under the preview title. */
+		useSelection.setState({ selectedId: "carlton" });
+		const { container } = render(
+			<MemoryRouter>
+				<BottomSheet suburbs={metas} expanded onToggle={() => {}} />
+			</MemoryRouter>,
+		);
+		await waitFor(() => {
+			expect(container.querySelector(".u-sheet-body")?.textContent).toContain("Italian restaurants and cafés");
+		});
+		const occurrences = (needle: string) =>
+			(container.textContent ?? "").split(needle).length - 1;
+		expect(occurrences("Carlton")).toBe(1);
+		expect(occurrences("Italian restaurants and cafés")).toBe(1);
+		/* The header leaves both to the preview body. */
+		expect(container.querySelector<HTMLButtonElement>(".u-sheet-toggle")?.textContent).not.toContain("Carlton");
+		expect(container.querySelector<HTMLButtonElement>(".u-sheet-toggle")?.textContent).not.toContain(
+			"Italian restaurants",
+		);
+	});
+
+	it("labels the toggle for the empty state, not suburb details", () => {
+		const collapsed = render(
+			<MemoryRouter>
+				<BottomSheet suburbs={metas} expanded={false} onToggle={() => {}} />
+			</MemoryRouter>,
+		);
+		expect(collapsed.container.querySelector('[aria-controls]')?.getAttribute("aria-label")).toBe(
+			"About this guide",
+		);
+		const expanded = render(
+			<MemoryRouter>
+				<BottomSheet suburbs={metas} expanded onToggle={() => {}} />
+			</MemoryRouter>,
+		);
+		expect(expanded.container.querySelector('[aria-controls]')?.getAttribute("aria-label")).toBe(
+			"Hide this guide",
+		);
+	});
+
+	it("labels the toggle for suburb details while a suburb shows", async () => {
+		useSelection.setState({ selectedId: "carlton" });
+		const collapsed = render(
+			<MemoryRouter>
+				<BottomSheet suburbs={metas} expanded={false} onToggle={() => {}} />
+			</MemoryRouter>,
+		);
+		expect(collapsed.container.querySelector('[aria-controls]')?.getAttribute("aria-label")).toBe(
+			"Show suburb details",
+		);
+		const expanded = render(
+			<MemoryRouter>
+				<BottomSheet suburbs={metas} expanded onToggle={() => {}} />
+			</MemoryRouter>,
+		);
+		expect(expanded.container.querySelector('[aria-controls]')?.getAttribute("aria-label")).toBe(
+			"Hide suburb details",
+		);
+	});
+
 	it("shows the app tagline when nothing is selected", () => {
 		const { container } = render(
 			<MemoryRouter>

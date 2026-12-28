@@ -19,6 +19,15 @@ export const en = {
 	"map.loading": "Loading the map…",
 	"sheet.expand": "Show suburb details",
 	"sheet.collapse": "Hide suburb details",
+	/* Empty state: no suburb is selected, so the sheet holds the guide's
+	   own intro (hint + credits), not suburb details. */
+	"sheet.expandEmpty": "About this guide",
+	"sheet.collapseEmpty": "Hide this guide",
+	/* Official rent figures (PLAN section 4.1): {rent} is the median
+	   weekly rent in dollars; {year} is the moving year, e.g. "June 2026". */
+	// biome-ignore lint/suspicious/noTemplateCurlyInString: not a template literal — t() replaces {rent}, the $ is the currency
+	"rent.value": "Median rent ${rent} weekly",
+	"rent.yearTo": "Year to {year}",
 	"credits.summary": "Vicmap (CC BY 4.0) · © OpenStreetMap contributors (ODbL)",
 	"content.placeholder": "Coming later",
 	"content.draftNote": "Not yet checked",
