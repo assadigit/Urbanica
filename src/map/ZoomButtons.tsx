@@ -1,12 +1,12 @@
 /**
  * Zoom buttons (docs/SPEC.md "zoom buttons"): a calm vertical + / − pair
  * at the map's bottom-right, above the attribution. 44 px targets per
- * WCAG 2.2 AA, and motion respects `prefers-reduced-motion`.
+ * WCAG 2.2 AA, and motion respects `prefers-reduced-motion`. The labels
+ * live in src/i18n with D's keys (map.zoomIn / map.zoomOut).
  */
 import { useCallback, useMemo } from "react";
 import { useMap } from "react-map-gl/maplibre";
-
-export const zoomButtonLabels = { in: "Zoom in", out: "Zoom out" } as const;
+import { t } from "../i18n";
 
 export function ZoomButtons() {
 	const { current: map } = useMap();
@@ -33,8 +33,8 @@ export function ZoomButtons() {
 			<button
 				type="button"
 				className="zoom-button"
-				aria-label={zoomButtonLabels.in}
-				title={zoomButtonLabels.in}
+				aria-label={t("map.zoomIn")}
+				title={t("map.zoomIn")}
 				onClick={() => step(1)}
 			>
 				<span aria-hidden="true">+</span>
@@ -42,8 +42,8 @@ export function ZoomButtons() {
 			<button
 				type="button"
 				className="zoom-button"
-				aria-label={zoomButtonLabels.out}
-				title={zoomButtonLabels.out}
+				aria-label={t("map.zoomOut")}
+				title={t("map.zoomOut")}
 				onClick={() => step(-1)}
 			>
 				<span aria-hidden="true">&minus;</span>
