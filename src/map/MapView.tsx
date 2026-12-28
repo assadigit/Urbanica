@@ -12,6 +12,7 @@
  * in and the camera is refined to the derived boundary in place; the scenery
  * (regional context, water, parks, streets, stations) follows.
  */
+import type { FeatureCollection } from "geojson";
 import {
 	useEffect,
 	useMemo,
@@ -26,6 +27,8 @@ import {
 	type Camera,
 	type Corners,
 } from "./bounds";
+
+const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
 import {
 	loadDetail,
 	loadHierarchy,
@@ -55,7 +58,7 @@ import "./MapView.css";
  * at Map construction, so the line is static.
  */
 const credits = {
-	live: "Suburbs: Vicmap Admin · Council (LGA) boundaries, regional context and the derived perimeter: Vicmap Admin · Water: Vicmap Hydro · Parks: Vicmap Features of Interest (© The State of Victoria, DEECA 2026, CC BY 4.0) · Streets, stations, landmarks and bays: © OpenStreetMap contributors (ODbL) · Metropolitan Activity Centre markers: © The State of Victoria, Department of Transport and Planning 2026 (Vicmap Planning — activity centre zones), CC BY 4.0; centre names and status from Plan for Victoria (Victorian Government, 2025) · Box Hill, Broadmeadows, Dandenong, Cobblebank and Melbourne central city markers: interior points of the gazetted localities of the same name, © The State of Victoria, Department of Energy, Environment and Climate Action 2026 (Vicmap Admin), CC BY 4.0 — locality anchors, not activity-centre or central-city boundaries",
+	live: "Locality, council and metropolitan perimeter boundaries: Vicmap (© The State of Victoria, Department of Transport and Planning 2026), CC BY 4.0. The metropolitan perimeter is derived by dissolving the boundaries of the 31 metropolitan councils · Regional context: same source, context only · Water: Vicmap Hydro · Parks: Vicmap Features of Interest (© The State of Victoria, DEECA 2026, CC BY 4.0) · Streets, stations, landmarks and bays: © OpenStreetMap contributors (ODbL) · Metropolitan Activity Centre markers: © The State of Victoria, Department of Transport and Planning 2026 (Vicmap Planning — activity centre zones), CC BY 4.0; centre names and status from Plan for Victoria (Victorian Government, 2025) · Box Hill, Broadmeadows, Dandenong, Cobblebank and Melbourne central city markers: interior points of the gazetted localities of the same name, © The State of Victoria, Department of Energy, Environment and Climate Action 2026 (Vicmap Admin), CC BY 4.0 — locality anchors, not activity-centre or central-city boundaries",
 	standIn: "Preview map: stand-in sample geometry",
 } as const;
 
@@ -114,6 +117,18 @@ export default function MapView() {
 	const [detail, setDetail] = useState<DetailData | null>(null);
 	const mapCanvas = useMapCanvas();
 
+		// phase 1 — the overview hierarchy (small, preloaded): the map opens on it
+	useEffect(() => {
+		let alive = true;
+		loadHierarchy().then((loaded) => {
+			if (alive) setHierarchy(loaded);
+		});
+		return () => {
+			alive = false;
+		};
+	}, []);
+
+	// phase 2 — the localities stream in behind the overview
 	useEffect(() => {
 		let alive = true;
 		loadOpening().then((loaded) => {
@@ -125,18 +140,13 @@ export default function MapView() {
 	}, []);
 
 	/**
-	 * The hierarchy waits for the canvas module (the gate-critical bytes,
-	 * docs/progress/C.md session 3), then the scenery follows it so the
-	 * council names, perimeter and CBD callout are never stuck behind the
-	 * water and parks downloads.
+	 * Phase 3 — the scenery waits for the canvas module and the localities
+	 * (docs/progress/C.md session 3) so it never competes with the overview.
 	 */
 	useEffect(() => {
 		if (!mapCanvas || !openingData) return;
 		let alive = true;
 		(async () => {
-			const loadedHierarchy = await loadHierarchy();
-			if (!alive) return;
-			setHierarchy(loadedHierarchy);
 			const loadedDetail = await loadDetail();
 			if (alive) setDetail(loadedDetail);
 		})();
@@ -171,13 +181,15 @@ export default function MapView() {
 		[],
 	);
 	const opening = useMemo(() => {
-		if (!openingData) return null;
+		const suburbs = openingData?.suburbs ?? null;
+		const metro = hierarchy?.metroBoundary ?? null;
+		if (!metro && !suburbs) return null; // nothing to frame yet
 		const viewport = {
 			width: window.innerWidth,
 			height: window.innerHeight,
 		};
 		const phone = isPhone();
-		const camera = metroOpeningCamera(null, openingData.suburbs, viewport, phone);
+		const camera = metroOpeningCamera(metro, suburbs ?? EMPTY, viewport, phone);
 		if (!camera) return null;
 		let target = {
 			longitude: camera.center[0],
@@ -185,9 +197,9 @@ export default function MapView() {
 			zoom: camera.zoom,
 		};
 		const selectedId = useSelection.getState().selectedId;
-		if (selectedId) {
+		if (selectedId && suburbs) {
 			const corners: Corners | null = suburbCorners(
-				openingData.suburbs,
+				suburbs,
 				selectedId,
 			);
 			const selected = corners
@@ -210,7 +222,7 @@ export default function MapView() {
 				};
 		}
 		return target;
-	}, [openingData]);
+	}, [openingData, hierarchy]);
 
 	/** The precise fit once the derived boundary lands (skipped after a deep link). */
 	const refinedOpening = useMemo<Camera | null>(() => {
@@ -233,7 +245,7 @@ export default function MapView() {
 			centralCity: hierarchy?.centralCity ?? null,
 			strategicCentres: hierarchy?.strategicCentres ?? null,
 			centralPrecincts: hierarchy?.centralPrecincts ?? null,
-			suburbs: openingData.suburbs,
+			suburbs: openingData?.suburbs ?? null,
 			regionalContext: detail?.regionalContext ?? null,
 			water: detail?.water ?? null,
 			parks: detail?.parks ?? null,
@@ -241,7 +253,7 @@ export default function MapView() {
 			streetTiles: detail?.streetTiles ?? null,
 			stations: detail?.stations ?? null,
 			standIn: {
-				suburbs: openingData.standIn,
+				suburbs: openingData?.standIn ?? false,
 				water: detail?.standIn.water ?? false,
 				parks: detail?.standIn.parks ?? false,
 				streets: detail?.standIn.streets ?? false,
@@ -265,7 +277,7 @@ export default function MapView() {
 				data={data}
 				opening={opening}
 				refinedOpening={refinedOpening}
-				credits={creditsLine(openingData.standIn, detail)}
+					credits={creditsLine(openingData?.standIn ?? false, detail)}
 			/>
 		</div>
 	);

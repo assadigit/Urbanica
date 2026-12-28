@@ -125,7 +125,7 @@ export default function MapCanvas({
 			onClick={onClick}
 		>
 			<FeatureStateSync />
-			<FlyToSelection suburbs={data.suburbs} />
+			{data.suburbs ? <FlyToSelection suburbs={data.suburbs} /> : null}
 			<HoverAtPointer lastPointer={lastPointer} />
 			<PhoneAttributionCollapsed />
 			<ZoomBandSync />
@@ -149,7 +149,7 @@ export default function MapCanvas({
 			{data.strategicCentres ? (
 				<CentreLabels centres={data.strategicCentres} />
 			) : null}
-			<SuburbLabels suburbs={data.suburbs} />
+			{data.suburbs ? <SuburbLabels suburbs={data.suburbs} /> : null}
 			{data.water ? <WaterLabels /> : null}
 			{data.stations ? (
 				<StationLabels stations={data.stations} />

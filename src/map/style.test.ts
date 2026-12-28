@@ -151,3 +151,15 @@ describe("existing detail layers", () => {
 		expect(style.layers.map((l) => l.id)).toEqual(layerOrder("streets"));
 	});
 });
+
+describe("the overview renders before the localities stream in", () => {
+	it("omits every suburbs layer (and source) while suburbs is null", () => {
+		const style = buildStyle({ ...full, suburbs: null });
+		const names = style.layers.map((l) => l.id);
+		expect(names).not.toContain("suburbs-fill");
+		expect(names).not.toContain("suburbs-selected-outline");
+		expect(style.sources?.suburbs).toBeUndefined();
+		for (const id of ["lgas-fill", "metro-perimeter", "regional-context-fill"]) expect(names).toContain(id);
+		expect(names.at(-1)).toBe("stations-dot");
+	});
+});

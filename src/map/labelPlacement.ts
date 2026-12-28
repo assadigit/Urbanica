@@ -113,11 +113,14 @@ export function areaSlots(
 	w: number,
 	h: number,
 ): Slot[] {
-	return [
-		{ point: anchor, rect: rectAround(anchor.x, anchor.y, w, h), rank: 0 },
-		{ point: { x: anchor.x, y: anchor.y - h }, rect: rectAround(anchor.x, anchor.y - h, w, h), rank: 1 },
-		{ point: { x: anchor.x, y: anchor.y + h }, rect: rectAround(anchor.x, anchor.y + h, w, h), rank: 2 },
-	];
+	// centred, then one and two text heights above and below: the inner
+	// councils are far smaller than their names, so a name two lines away
+	// still reads as theirs and lets the cluster share the space
+	return [0, -h, h, -2 * h, 2 * h].map((dy, rank) => ({
+		point: { x: anchor.x, y: anchor.y + dy },
+		rect: rectAround(anchor.x, anchor.y + dy, w, h),
+		rank,
+	}));
 }
 
 /** Rings of increasing distance for a leader-line callout, nearest first. */

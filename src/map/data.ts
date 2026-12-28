@@ -2,19 +2,18 @@
  * Loads map datasets in phases so the map can open as early as possible
  * (docs/progress/A.md REQUEST C-2, the main-content budget):
  *
- *  1. `loadOpening()` — suburbs.geojson only, the one dataset the opening
- *     camera needs (its bbox stands in for the metropolitan extent until the
- *     derived perimeter arrives). The map renders as soon as it resolves.
- *  2. `loadHierarchy()` — the overview's name hierarchy: lgas, the derived
+ *  1. `loadHierarchy()` — the overview's name hierarchy: lgas, the derived
  *     metro boundary, the central-city outline, the strategic centres and
- *     the optional precincts. Fetched once the canvas module and the suburbs
- *     have landed (the canvas chunk is the gate-critical download; fetching
- *     these beside it would delay the first paint — measured in
- *     docs/progress/C.md session 3), and before the scenery so the council
- *     labels, perimeter and CBD callout are never stuck behind 1.6 MB of
- *     water and parks on a slow phone.
- *  3. `loadDetail()` — the background scenery: regional context (the fade's
- *     canvas), water, parks, street tiles and stations.
+ *     the optional precincts (~75 KB gz together, preloaded from index.html).
+ *     The map renders as soon as the boundary (or the councils) resolves, so
+ *     the metropolitan overview is up before the 930 KB locality file lands.
+ *  2. `loadOpening()` — suburbs.geojson: locality outlines, the search index
+ *     and the deep-link selection camera stream in behind the overview. The
+ *     opening camera comes from the metro boundary and falls back to the
+ *     suburb bbox only when the boundary is absent.
+ *  3. `loadDetail()` — the background scenery once the canvas module and the
+ *     suburbs have landed: regional context (the fade's canvas), water, parks,
+ *     street tiles and stations.
  *
  *  Everything after phase 1 applies through a diffed setStyle (react-map-gl
  *  maps a changed mapStyle prop onto map.setStyle with diff:true).
@@ -77,7 +76,8 @@ export type HierarchyData = {
  * the source and its layers until it appears.
  */
 export type MapData = HierarchyData & {
-	suburbs: FeatureCollection;
+	/** the localities; null until they stream in behind the overview (the hierarchy renders first — the main-content budget) */
+	suburbs: FeatureCollection | null;
 	/** adjoining non-metro councils, context only (regional-context-lgas.geojson) */
 	regionalContext: FeatureCollection | null;
 	water: FeatureCollection | null;

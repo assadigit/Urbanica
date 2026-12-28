@@ -43,6 +43,7 @@ import {
 	placeLabel,
 	useOverlayUpdate,
 } from "../../map/overlay";
+import { t } from "../../i18n";
 import { LGA_LABELS_OWNER, MARKERS_OWNER } from "../lgas/Labels";
 import { centralCityFromCentres, toCentralCityShapes } from "./index";
 
@@ -222,7 +223,7 @@ export default function CbdCallout({
 				aria-hidden="true"
 				focusable="false"
 			>
-				<title>Leader line to the central-city anchor</title>
+				<title>{t("map.leader")}</title>
 				{shapes.map((shape) => (
 					<line
 						key={shape.id}

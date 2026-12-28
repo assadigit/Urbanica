@@ -69,9 +69,8 @@ const streetSourceLayer = (data: Pick<MapData, "streetTiles">) =>
 
 /** Sources of the style: only those whose data has arrived. */
 const sources = (data: MapData): StyleSpecification["sources"] => {
-	const result: StyleSpecification["sources"] = {
-		[suburbsSourceId]: suburbsSource(data.suburbs),
-	};
+	const result: StyleSpecification["sources"] = {};
+	if (data.suburbs) result[suburbsSourceId] = suburbsSource(data.suburbs);
 	if (data.regionalContext)
 		result[regionalSourceId] = regionalSource(data.regionalContext);
 	if (data.metroBoundary) {
@@ -105,16 +104,17 @@ export function buildStyle(data: MapData): StyleSpecification {
 			// the fade draws only when its image could be rasterised
 			...(builtSources[regionalFadeSourceId] ? [regionalFadeLayer] : []),
 			...(data.lgas ? lgasLayers : []),
-			...suburbsBaseLayers,
+			// localities stream in behind the overview (phase 2)
+			...(data.suburbs ? suburbsBaseLayers : []),
 			...(data.water ? waterLayers : []),
 			...(data.parks ? parksLayers : []),
-			...suburbsHighlightLayers,
+			...(data.suburbs ? suburbsHighlightLayers : []),
 			...(data.centralPrecincts ? precinctsLayers : []),
 			...(data.centralCity ? centralCityLayers : []),
 			...streetsLayers(streetSourceLayer(data)),
 			...(data.metroBoundary ? [metroPerimeterLayer] : []),
 			...(data.stations ? stationsLayers : []),
-			suburbsSelectedOutlineLayer,
+			...(data.suburbs ? [suburbsSelectedOutlineLayer] : []),
 		],
 	};
 }

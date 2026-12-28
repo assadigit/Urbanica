@@ -402,3 +402,10 @@
                 transition: none;
         }
 }
+
+/* Its own stacking context: the shell's floating panel and header (Agent C,
+   positioned with a z-index) always paint above the map chrome, including
+   MapLibre's attribution bar when the panel reaches its height cap (1024×768). */
+.map-shell {
+        isolation: isolate;
+}

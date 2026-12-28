@@ -27,6 +27,7 @@ import { isPhone } from "../../map/motion";
 import { rectAround } from "../../map/labelPlacement";
 import { clearOwnLabels, placeLabel, useOverlayUpdate } from "../../map/overlay";
 import { MARKERS_OWNER } from "../lgas/Labels";
+import { t } from "../../i18n";
 import { toCentralCityShapes } from "../central-city";
 import { toCentrePoints } from "./index";
 
@@ -110,7 +111,11 @@ export default function CentreMarkers({
 					data-centre-id={point.id}
 					data-status={point.status}
 					data-place-type={point.placeType}
-					aria-label={point.name}
+					aria-label={
+						point.status === "future"
+							? `${t("map.centreFuture")} — ${point.name}`
+							: t("map.centreFlyTo", { name: point.name })
+					}
 					title={point.name}
 					style={{ display: "none" }}
 					onClick={() => flyTo(point.id)}

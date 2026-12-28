@@ -25,7 +25,11 @@ import {
 } from "../../map/overlay";
 import { centrePriority, toCentrePoints } from "./index";
 import { CBD_CALLOUT_OWNER } from "../central-city/Callout";
-import { LGA_LABELS_OWNER, MARKERS_OWNER } from "../lgas/Labels";
+import {
+	LGA_LABELS_OWNER,
+	MARKERS_OWNER,
+	visibleCouncilNames,
+} from "../lgas/Labels";
 
 export const CENTRE_LABELS_OWNER = "centre-labels";
 
@@ -58,6 +62,11 @@ export default function CentreLabels({
 		for (const point of points) {
 			const element = elements.current.get(point.id);
 			if (!element) continue;
+			// a council label already spells this name: no second "Frankston"
+			if (visibleCouncilNames.has(point.name)) {
+				skipped.push(element);
+				continue;
+			}
 			const projected = map.project([point.lng, point.lat]);
 			if (
 				projected.x < -MARGIN ||

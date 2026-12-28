@@ -52,6 +52,13 @@ export const MARKERS_OWNER = "markers";
 
 const MARGIN = 60;
 
+/**
+ * Names shown by the last council pass. Centre labels of the same name are
+ * then dropped (a "Frankston" activity-centre label beside the "Frankston"
+ * council label reads as a duplicate).
+ */
+export const visibleCouncilNames = new Set<string>();
+
 /** The label polygon's bbox size on screen — the greedy priority. */
 const px = (
 	map: { project: (p: [number, number]) => { x: number; y: number } },
@@ -90,10 +97,12 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 		const dim = band === "transition";
 		// point symbols placed earlier this frame; never another label
 		const blocked = labelsOf(MARKERS_OWNER);
+		visibleCouncilNames.clear();
 
 		// pass 1 — candidates: geometry and text sizes, no visibility writes
 		const entries: {
 			id: string;
+			name: string;
 			element: HTMLDivElement;
 			candidate: Candidate<string>;
 		}[] = [];
@@ -122,6 +131,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 			const box = label.box ? px(map, label.box) : { width: 0, height: 0 };
 			entries.push({
 				id: label.id,
+				name: label.name,
 				element,
 				candidate: {
 					key: label.id,
@@ -150,6 +160,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 			element.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
 			element.style.opacity = opacity;
 			element.classList.toggle("is-dim", dim);
+			visibleCouncilNames.add(entry.name);
 			// publish for every later pass (CBD callout, centre names, localities…)
 			placeLabel(LGA_LABELS_OWNER, slot.rect);
 		}

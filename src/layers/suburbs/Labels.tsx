@@ -45,6 +45,13 @@ type Label = {
  */
 export const labelMinPixels = { width: 26, height: 12 } as const;
 
+/**
+ * In the transition band only localities clearly larger than this enter, so
+ * the first step from the overview shows the big names while the council
+ * names fade, instead of the whole locality set competing at once (spec §8.2).
+ */
+export const transitionLabelMinPixels = { width: 44, height: 20 } as const;
+
 const toLabels = (suburbs: FeatureCollection): Label[] =>
         suburbs.features.map((feature) => {
                 const properties = (feature.properties ?? {}) as SuburbProps;
@@ -157,7 +164,10 @@ export default function SuburbLabels({
 			}
                 const width = map.getCanvas().clientWidth;
                 const height = map.getCanvas().clientHeight;
-                const min = labelMinPixels;
+                const min =
+				zoomBand(map.getZoom()) === "transition"
+					? transitionLabelMinPixels
+					: labelMinPixels;
                 const margin = 60;
 
                 // pass 1 — geometry only, no DOM writes (so offsetWidth reads

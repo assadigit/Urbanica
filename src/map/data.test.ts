@@ -74,7 +74,7 @@ describe("loadMapData", () => {
                                 streets: true,
                                 stations: true,
                         });
-                        expect(data.suburbs.features.length).toBeGreaterThan(0);
+                        expect(data.suburbs?.features.length).toBeGreaterThan(0);
                         expect(data.streetTiles).toBeNull();
                         expect(data.streets?.features.length).toBeGreaterThan(0);
                         // no stations file: an empty collection, not a crash
