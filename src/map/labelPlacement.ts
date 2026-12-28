@@ -116,7 +116,7 @@ export function areaSlots(
 	// centred, then one and two text heights above and below: the inner
 	// councils are far smaller than their names, so a name two lines away
 	// still reads as theirs and lets the cluster share the space
-	return [0, -h, h, -2 * h, 2 * h].map((dy, rank) => ({
+	return [0, -h, h, -2 * h, 2 * h, -3 * h, 3 * h].map((dy, rank) => ({
 		point: { x: anchor.x, y: anchor.y + dy },
 		rect: rectAround(anchor.x, anchor.y + dy, w, h),
 		rank,

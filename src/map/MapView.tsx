@@ -184,6 +184,9 @@ export default function MapView() {
 		const suburbs = openingData?.suburbs ?? null;
 		const metro = hierarchy?.metroBoundary ?? null;
 		if (!metro && !suburbs) return null; // nothing to frame yet
+		// a deep link (a selection that predates the canvas) opens ON the suburb:
+		// wait for the localities rather than flashing the overview first (§5.4)
+		if (openedOnSelection && !suburbs) return null;
 		const viewport = {
 			width: window.innerWidth,
 			height: window.innerHeight,
@@ -222,7 +225,7 @@ export default function MapView() {
 				};
 		}
 		return target;
-	}, [openingData, hierarchy]);
+	}, [openingData, hierarchy, openedOnSelection]);
 
 	/** The precise fit once the derived boundary lands (skipped after a deep link). */
 	const refinedOpening = useMemo<Camera | null>(() => {

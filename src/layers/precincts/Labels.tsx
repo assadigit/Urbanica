@@ -6,13 +6,7 @@
  */
 
 import type { FeatureCollection } from "geojson";
-import {
-	useCallback,
-	useEffect,
-	useLayoutEffect,
-	useMemo,
-	useRef,
-} from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef } from "react";
 import { useMap } from "react-map-gl/maplibre";
 import {
 	areaSlots,
@@ -124,6 +118,7 @@ export default function PrecinctLabels({
 					}}
 					className="precinct-label"
 					data-precinct-id={label.id}
+					style={{ display: "none" }}
 				>
 					{label.name}
 				</div>

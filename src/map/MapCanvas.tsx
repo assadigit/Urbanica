@@ -127,7 +127,7 @@ export default function MapCanvas({
 			<FeatureStateSync />
 			{data.suburbs ? <FlyToSelection suburbs={data.suburbs} /> : null}
 			<HoverAtPointer lastPointer={lastPointer} />
-			<PhoneAttributionCollapsed />
+			<AttributionCollapsed />
 			<ZoomBandSync />
 			<RefineOpening initial={opening} target={refinedOpening} />
 			<FlyToEvents lgas={data.lgas} strategicCentres={data.strategicCentres} />
@@ -203,13 +203,17 @@ function HoverAtPointer({
 	return null;
 }
 
-/** Phones: start the attribution control collapsed (see docs/progress/C.md). */
-function PhoneAttributionCollapsed() {
+/**
+ * The attribution control starts collapsed at every viewport (MapLibre opens
+ * it expanded until the first drag): the credit line is four lines long and
+ * would cover the map. The ⓘ toggle still opens it; the footer credits carry
+ * the full wording.
+ */
+function AttributionCollapsed() {
 	const { current: map } = useMap();
 
 	useEffect(() => {
 		if (!map) return;
-		if (!window.matchMedia("(max-width: 768px)").matches) return;
 		map.getContainer()
 			.querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")
 			?.classList.remove("maplibregl-compact-show");

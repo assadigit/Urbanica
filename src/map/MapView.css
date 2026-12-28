@@ -7,7 +7,7 @@
 .map-shell {
         --u-text: #1d1d1f;
         --u-accent: #1a5cff;
-        --u-label: #6b7280;
+        --u-label: #5c6270;
         --u-canvas: #ffffff;
         --u-land: #f4f6f8;
         --u-perimeter: #1f7a8c;
@@ -17,12 +17,12 @@
         --u-centre-dot: #1d1d1f;
         --u-centre-future: #8e8e93;
         --u-centre-label: #3a3a3c;
-        --u-centre-label-future: #6e6e73;
+        --u-centre-label-future: #5c6270;
         --u-precinct-outline: #c9b37e;
-        --u-precinct-label: #7a6330;
-        --u-water: #7a8ea3;
-        --u-park-label: #4d7a56;
-        --u-street-label: #5f6b7c;
+        --u-precinct-label: #6b5728;
+        --u-water: #4f6478;
+        --u-park-label: #40694a;
+        --u-street-label: #565c6b;
         --u-panel: rgba(255, 255, 255, 0.94);
         --u-border: #e2e6ec;
         --u-shadow: 0 1px 4px rgba(29, 29, 31, 0.12);
@@ -241,9 +241,9 @@
         position: absolute;
         top: 0;
         left: 0;
-        max-width: 10em;
+        max-width: 9em;
         padding: 1px 3px;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 600;
         letter-spacing: 0.01em;
         line-height: 1.2;
