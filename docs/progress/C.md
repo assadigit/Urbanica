@@ -99,6 +99,17 @@ merged origin/main after PR #4 merged)
     fails in THIS sandbox on plain main too (7363 ms) — my branch is
     marginally faster (7249 ms) — i.e. the sandbox CPU under 4x
     throttle, not a regression. A's CI runner passed it on main.
+- **CI on PR #12 (commit 5da1e6a): all checks green** — `lint, test,
+  build, lane check` and A's **Playwright gate: Chromium, WebKit and
+  Firefox at desktop and phone sizes — success**. So the two engines
+  this sandbox cannot run have validated the changes on A's CI runners.
+- Mid-session course correction, recorded for honesty: my first retune
+  (zoom-aware size threshold + a 12.3 zoom floor) made a beautiful
+  0-overlap map but starved the opening below A's e2e contract
+  (41 names at 1280×800 vs the >60 gate) — A's suite is the product
+  spec in executable form. Reverted to the constant 26×12 threshold,
+  softened the floor to 11.8/12.0, and let the greedy collision pass
+  carry the calm.
 - **Firefox/WebKit:** Firefox cannot run the map in this sandbox —
   headless Firefox here has **no WebGL at all** (even with
   webgl.force-enabled; a probe page returns "none"), so MapLibre cannot
@@ -140,8 +151,9 @@ merged origin/main after PR #4 merged)
 - Consider maplibre-gl chunk splitting with the lead (the GL bundle is
   ~1.9 MB raw / ~536 KB gzip with the inlined worker; fine for a static
   site under 25 MiB — dist is 5.0 MB with B's data — but worth a look).
-- After A merges this PR: watch the CI run of the WebKit/Firefox e2e
-  gates on my changes (cannot run them in this sandbox — see Blockers).
+- PR #12 (this session) is green across all CI checks including the
+  3-browser Playwright gate — waiting on A's review/merge. If review asks
+  for changes, keep working on lane/C-mapview (never force-push).
 
 ## Blockers
 - None blocking further work.
