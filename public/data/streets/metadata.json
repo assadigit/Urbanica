@@ -1,0 +1,16 @@
+{
+  "layer": "streets",
+  "bounds": [
+    144.9405,
+    -37.8358,
+    144.9758,
+    -37.8015
+  ],
+  "label": "CBD and Southbank",
+  "minzoom": 13,
+  "maxzoom": 16,
+  "tiles": 102,
+  "bytes": 795767,
+  "generated": "2026-12-28T12:28:32.081Z",
+  "source": "OpenStreetMap (ODbL)"
+}
