@@ -253,7 +253,10 @@ export default function SuburbLabels({
                 for (const [id, element] of elements.current) {
                         measure(id, element, textSizes.current);
                 }
-        }, [labels]);
+                // labels render in the same commit as their elements, so a
+                // single pass at mount seeds every current element; later
+                // updates measure visible elements live and self-heal the rest
+        }, []);
 
         useOverlayUpdate(map, update);
 
