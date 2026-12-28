@@ -1,0 +1,44 @@
+{
+  "suburbId": "south-yarra",
+  "guideLine": {
+    "status": "draft",
+    "value": "Fashionable Chapel Street shopping and café strip south-east of the city",
+    "source": "https://en.wikipedia.org/wiki/South_Yarra",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Trendy shopping, cafés, nightclubs",
+      "source": "https://en.wikipedia.org/wiki/South_Yarra",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Apartments and heritage mansions",
+      "source": "https://en.wikipedia.org/wiki/South_Yarra",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "South Yarra station junction",
+      "source": "https://en.wikipedia.org/wiki/South_Yarra",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Chapel Street, Jam Factory",
+      "source": "https://en.wikipedia.org/wiki/South_Yarra",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Ranked Melbourne's most liveable",
+      "source": "https://en.wikipedia.org/wiki/South_Yarra",
+      "date": "2026-12-29"
+    }
+  }
+}

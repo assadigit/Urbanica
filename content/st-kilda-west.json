@@ -1,0 +1,44 @@
+{
+  "suburbId": "st-kilda-west",
+  "guideLine": {
+    "status": "draft",
+    "value": "Quiet bayside residential pocket of terraces and villas on Port Phillip",
+    "source": "https://en.wikipedia.org/wiki/St_Kilda_West",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Beach and Catani Gardens",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda_West",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Terraces, villas, hi-rise flats",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda_West",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Tram 12 terminus",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda_West",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Bay-facing hi-rise towers",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda_West",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Shops in nearby suburbs",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda_West",
+      "date": "2026-12-29"
+    }
+  }
+}

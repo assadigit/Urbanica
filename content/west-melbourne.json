@@ -1,0 +1,44 @@
+{
+  "suburbId": "west-melbourne",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential pocket and dockside rail yards beside the north-west CBD",
+    "source": "https://en.wikipedia.org/wiki/West_Melbourne,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Flagstaff Gardens, Festival Hall",
+      "source": "https://en.wikipedia.org/wiki/West_Melbourne,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Terraces, warehouses, docks",
+      "source": "https://en.wikipedia.org/wiki/West_Melbourne,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "North Melbourne station here",
+      "source": "https://en.wikipedia.org/wiki/West_Melbourne,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Docks and rail yards",
+      "source": "https://en.wikipedia.org/wiki/West_Melbourne,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Queen Victoria Market nearby",
+      "source": "https://en.wikipedia.org/wiki/West_Melbourne,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

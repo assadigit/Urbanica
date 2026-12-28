@@ -1,0 +1,44 @@
+{
+  "suburbId": "middle-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "Victorian seaside suburb between Albert Park Lake and the bay",
+    "source": "https://en.wikipedia.org/wiki/Middle_Park,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Armstrong Street village",
+      "source": "https://en.wikipedia.org/wiki/Middle_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Terraces along Canterbury Road",
+      "source": "https://en.wikipedia.org/wiki/Middle_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Light rail, tram stops",
+      "source": "https://en.wikipedia.org/wiki/Middle_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Middle Park Hotel",
+      "source": "https://en.wikipedia.org/wiki/Middle_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Albert Park Lake nearby",
+      "source": "https://en.wikipedia.org/wiki/Middle_Park,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

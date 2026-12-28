@@ -1,0 +1,44 @@
+{
+  "suburbId": "parkville",
+  "guideLine": {
+    "status": "draft",
+    "value": "University, hospitals and zoo around Royal Park",
+    "source": "https://en.wikipedia.org/wiki/Parkville,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Campus, parkland, tree-lined streets",
+      "source": "https://en.wikipedia.org/wiki/Parkville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Terraces and campus precinct",
+      "source": "https://en.wikipedia.org/wiki/Parkville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Twelve tram routes",
+      "source": "https://en.wikipedia.org/wiki/Parkville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "University of Melbourne",
+      "source": "https://en.wikipedia.org/wiki/Parkville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Zoo in Royal Park",
+      "source": "https://en.wikipedia.org/wiki/Parkville,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "elwood",
+  "guideLine": {
+    "status": "draft",
+    "value": "Bayside beach suburb of Edwardian and interwar homes on leafy streets",
+    "source": "https://en.wikipedia.org/wiki/Elwood,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Beach walks, windsurfing, cycling",
+      "source": "https://en.wikipedia.org/wiki/Elwood,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Edwardian and interwar homes",
+      "source": "https://en.wikipedia.org/wiki/Elwood,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; trams, buses",
+      "source": "https://en.wikipedia.org/wiki/Elwood,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Elwood Beach, Point Ormond",
+      "source": "https://en.wikipedia.org/wiki/Elwood,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Point Ormond Reserve",
+      "source": "https://en.wikipedia.org/wiki/Elwood,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

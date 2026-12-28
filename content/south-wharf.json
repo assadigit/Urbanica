@@ -1,0 +1,41 @@
+{
+  "suburbId": "south-wharf",
+  "guideLine": {
+    "status": "draft",
+    "value": "Convention centre and maritime museum on the renewed Yarra riverbank",
+    "source": "https://en.wikipedia.org/wiki/South_Wharf",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Exhibition centre, outlet shopping",
+      "source": "https://en.wikipedia.org/wiki/South_Wharf",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Apartments and exhibition halls",
+      "source": "https://en.wikipedia.org/wiki/South_Wharf",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Polly Woodside heritage ship",
+      "source": "https://en.wikipedia.org/wiki/South_Wharf",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Tea House, 1888 warehouse",
+      "source": "https://en.wikipedia.org/wiki/South_Wharf",
+      "date": "2026-12-29"
+    }
+  }
+}

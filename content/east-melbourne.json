@@ -1,0 +1,44 @@
+{
+  "suburbId": "east-melbourne",
+  "guideLine": {
+    "status": "draft",
+    "value": "One of Melbourne's oldest, most affluent suburbs of terraces and gardens",
+    "source": "https://en.wikipedia.org/wiki/East_Melbourne",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Parks, gardens, heritage streetscapes",
+      "source": "https://en.wikipedia.org/wiki/East_Melbourne",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Victorian terraces and mansions",
+      "source": "https://en.wikipedia.org/wiki/East_Melbourne",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams and Parliament station",
+      "source": "https://en.wikipedia.org/wiki/East_Melbourne",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "MCG, Parliament, cathedral",
+      "source": "https://en.wikipedia.org/wiki/East_Melbourne",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Treasury Gardens beside Parliament",
+      "source": "https://en.wikipedia.org/wiki/East_Melbourne",
+      "date": "2026-12-29"
+    }
+  }
+}

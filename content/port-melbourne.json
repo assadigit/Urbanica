@@ -1,0 +1,44 @@
+{
+  "suburbId": "port-melbourne",
+  "guideLine": {
+    "status": "draft",
+    "value": "Historic port and piers, now bayside renewal with beaches and apartments",
+    "source": "https://en.wikipedia.org/wiki/Port_Melbourne",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Bay Street cafés, beaches",
+      "source": "https://en.wikipedia.org/wiki/Port_Melbourne",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Cottages to new apartments",
+      "source": "https://en.wikipedia.org/wiki/Port_Melbourne",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Tram 109 light rail",
+      "source": "https://en.wikipedia.org/wiki/Port_Melbourne",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Piers, West Gate Bridge",
+      "source": "https://en.wikipedia.org/wiki/Port_Melbourne",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Beacon Cove waterfront promenade",
+      "source": "https://en.wikipedia.org/wiki/Port_Melbourne",
+      "date": "2026-12-29"
+    }
+  }
+}

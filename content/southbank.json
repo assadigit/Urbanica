@@ -1,0 +1,44 @@
+{
+  "suburbId": "southbank",
+  "guideLine": {
+    "status": "draft",
+    "value": "High-rise entertainment precinct on the Yarra's south bank opposite the CBD",
+    "source": "https://en.wikipedia.org/wiki/Southbank,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Promenade dining, Crown Casino",
+      "source": "https://en.wikipedia.org/wiki/Southbank,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Australia's tallest apartment towers",
+      "source": "https://en.wikipedia.org/wiki/Southbank,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams on Clarendon Street",
+      "source": "https://en.wikipedia.org/wiki/Southbank,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Australia 108, Eureka Tower",
+      "source": "https://en.wikipedia.org/wiki/Southbank,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Riverside promenade walk",
+      "source": "https://en.wikipedia.org/wiki/Southbank,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}
