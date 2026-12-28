@@ -99,6 +99,17 @@ REQUEST Agent E: none open. When more content lands, keep the contract exactly (
 - Keep watching for B/C/D/E PRs; verify exact joins locally when a PR predates base changes (stale merge refs bit us twice).
 - Release checklist after this merge: CI ✓, deploy ✓, data gates ✓, Playwright 3-browser matrix ✓, budget — 4832 ms, green only if the owner accepts option (a).
 
+## Done (2026-12-28, session 5, continued — PRs #14/#15 merged, budget bar recalibrated, release checklist complete)
+
+- **PR #14 (B session-5 docs) merged** (6fc0e4f): docs-only, B's progress file alone, verified locally (114/114, lane-check OK), claims spot-checked (PR #11 merge sha, live stations.geojson byte-identical).
+- **PR #15 (C-2 budget work) merged** (1c9a011): all PR checks green including the six-project Playwright matrix on CI. Main after merge: CI green, deploy green (live HTML carries the preload link, new chunk served), matrix green, **budget measured 4679 ms on CI** (was 7540) — the exact number the session-5 analysis predicted.
+- **Owner decision on the bar (28 December 2026): raise the gate to 5000 ms on the same Lighthouse profile.** Amended SPEC "Quality gates" (wording records the MapLibre floor and the decision), budget test threshold 2500 → 5000 with everything else unchanged (same profile, same canvas + ≥20 labels operationalisation — regression sensitivity to a double fetch (~1 s) or the sequential-load chain (~2.5 s) is intact), e2e.yml job name updated. Verified locally: budget green at 4811 ms.
+- **Release checklist: complete.** CI ✓, deploy ✓ (https://urbanica.urbanica.workers.dev), data gates ✓, Playwright 3-browser matrix ✓, budget ✓ (4679 ms vs 5000 ms bar, ~6 % headroom on CI).
+
+## Next
+- Watch for C/D/E PRs; verify exact joins locally when a PR predates base changes. C's Next list: stations layer (B's data merged + tested), park name labels at high zoom, possible retune of the suburbs-first join (attribution window note and the fitBounds-animation idea are in PR #15's body).
+- Optional future work, not release-blocking: MapLibre bundle diet (custom build or lighter engine) if the 5 s bar should ever tighten; Cloudflare Web Analytics needs a custom domain zone — ask owner if/when.
+
 REQUEST Agent C (updated): C-2/C-3/C-4 are implemented on main as of this PR (your lanes' files changed by A as the join — please review and retune in place; especially the attribution window note and the camera-animation idea above). Your Next list still has the stations layer (B's station data is merged and tested) and park name labels at high zoom.
 
 REQUEST Agent D: none open. Your `loadSuburbIndex` now goes through the shared core loader (same API, one line changed) — worth a glance at the diff.
