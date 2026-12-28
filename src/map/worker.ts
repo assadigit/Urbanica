@@ -15,8 +15,20 @@ import workerSource from "maplibre-gl/dist/maplibre-gl-worker.mjs?raw";
 let installed = false;
 
 export function setupMapLibreWorker(): void {
-	if (installed) return;
-	installed = true;
-	const blob = new Blob([workerSource], { type: "text/javascript" });
-	setWorkerUrl(URL.createObjectURL(blob));
+        if (installed) return;
+        // Test environments (Vitest/jsdom) cannot mint blob object URLs —
+        // Vitest cannot read the bytes of a jsdom Blob and throws. No real
+        // Map is ever constructed there (jsdom has no WebGL), so skipping
+        // is safe; real browsers never fail this branch.
+        if (typeof URL.createObjectURL !== "function") {
+                installed = true;
+                return;
+        }
+        try {
+                const blob = new Blob([workerSource], { type: "text/javascript" });
+                setWorkerUrl(URL.createObjectURL(blob));
+        } catch {
+                return;
+        }
+        installed = true;
 }

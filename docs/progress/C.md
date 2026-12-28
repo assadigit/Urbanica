@@ -1,8 +1,11 @@
 # Agent C — map
 
 Session 1, 28 December 2026. Branch `lane/C-mapview`, PR #4 (MapView + layers).
+Session 2, 28 December 2026. Same branch, same PR: real-data integration and tuning.
 
 ## Done
+
+### Session 1
 - `src/map/MapView.tsx` (contract entry point): loads datasets, builds the
   style, renders the map, wires pointer behaviour to the shared store.
   Opening view frames inner Melbourne (`inner: true` features) via
@@ -14,25 +17,84 @@ Session 1, 28 December 2026. Branch `lane/C-mapview`, PR #4 (MapView + layers).
 - Layers in `src/layers/<id>/` per the SPEC: `suburbs` (land + faint
   outline + hover + selected pale-blue fill + blue outline, DOM name
   overlay), `water` (bay fill + river line + italic names), `parks`
-  (soft green), `streets` (white casing + gray line, minzoom 12, CBD +
+  (soft green), `streets` (white casing + gray line, CBD +
   Southbank only). Drawing order: land → water → parks → hover/selected
   fills → streets → selected outline.
 - Names are DOM overlays (no glyph server, no third-party tiles), fonts
-  stay in the spec stack; labels hide when their polygon is under ~26 px
-  on screen so zooming out de-clutters naturally.
+  stay in the spec stack.
 - Stand-in sample data inside `src/map/sample.ts` until B merges: 18
   inner-Melbourne suburbs (incl. `melbourne`, `carlton`, `southbank`),
   bay + river, 8 parks, 15 street lines. `data.ts` tries the real
   `DATA` paths first and falls back per dataset; attribution switches
   from "stand-in sample geometry" to the real credits (Vicmap / VEAC /
   OSM) when all real files load.
-- 24 unit tests (style assembly + layer order, bounds, pole-of-
-  inaccessibility label anchors, data fallback), all passing.
-- Verified in a real browser (Playwright/Chromium, dev and production
-  build): 12/12 interaction checks pass — labels, water names, zoom
-  buttons, hover is-hover, click is-selected, zoom-in keeps selection,
-  Escape clears, double-click zoom + select, no page errors. Screenshots
-  reviewed against the concept art.
+- 24 unit tests, all passing; verified in a real browser
+  (Playwright/Chromium, dev and production build): 12/12 interaction
+  checks; screenshots reviewed against the concept art.
+
+### Session 2 (this session, against B's real data on lane/B-data)
+- **CI fix (PR #4 was red):** `src/map/worker.ts` now skips the blob-URL
+  worker setup when `URL.createObjectURL` cannot mint object URLs
+  (Vitest/jsdom) — `src/app/App.test.tsx` imported MapView and died in
+  `setupMapLibreWorker`. jsdom has no WebGL, so no Map is ever built
+  there. 54 tests pass now (was 40 at the branch head; A's 16 included).
+- **B's real street tiles** (per B's REQUEST, metadata.json contract):
+  `data.ts` reads `/data/streets/metadata.json`; valid metadata (layer,
+  bounds, minzoom, maxzoom) switches streets to a **vector source**
+  with `bounds` on the source so no tile outside the CBD box is ever
+  requested (the SPA fallback answers unknown paths with 200 HTML);
+  GeoJSON file candidates remain a legacy fallback, then the sample.
+  Tile URL is made **absolute** from `window.location.origin` —
+  MapLibre v6 fetches tiles from its worker and inside the blob-URL
+  worker a relative URL throws "Failed to parse URL". New jsdom test
+  covers the browser path (`data.url.test.ts`).
+  Streets fade in from **zoom 14** now (was 12): the opening view is
+  calmer and street detail arrives on zoom-in; B's tiles start at 13 so
+  nothing is missing when the layer appears.
+- **Opening view retuned for real data:** fitting all 35 inner suburbs
+  naturally opens at ~z11.4 desktop / ~z10.8 phone with the whole metro
+  and its outer labels in frame (VLM review: "zoomed out too far").
+  `bounds.ts` gains `openingCamera()` — centre on the inner bbox, zoom
+  = max(natural fit, floor 12.3 desktop / 12.0 phone). react-map-gl
+  needs `longitude/latitude`, not `center` (first wiring opened at z0).
+- **Label generalisation + collision (was 112 labels/7 overlaps desktop,
+  98/39 phone at the old opening):** `labelMinPixels` is now a function
+  of zoom (26 px at z13+ easing to 64 px at z10.5), and a greedy
+  placement pass in `SuburbLabels` drops any label whose text would sit
+  on an already-placed one (biggest polygon first, hover/selection
+  always wins). Text sizes are measured once and cached (offsetWidth is
+  0 while display:none; the fonts.ready handler re-measures by
+  un-hiding briefly). A label whose text would cross the viewport edge
+  is hidden instead of clipped. Result at the opening: **52 labels / 0
+  overlaps desktop, 18 / 0 phone**; zoomed out only the biggest suburbs
+  keep names.
+- **Water labels:** anchors verified point-in-polygon against B's real
+  geometry — the old Yarra anchor missed the river, the old bay anchor
+  fell off-screen at the opening zoom. New anchors: Port Phillip Bay
+  (144.945, -37.8475, over Hobsons Bay), Yarra River (144.957, -37.823).
+  WaterLabels got the same viewport-edge rule and text-size caching.
+- **Phone zoom buttons:** raised to bottom 84px — they sat on top of
+  the expanded maplibre attribution (the ⓘ toggle was unclickable).
+- **Verified on the production build** (`vite build` + `vite preview`,
+  B's real data, Playwright/Chromium):
+  - desktop z12.3 / phone z12.0 opening (measured from water-label
+    positions), 0 overlapping label pairs, no clipped text
+  - hover is-hover / click is-selected / Escape clears on both viewports
+  - double-click into the CBD loads street tiles (17 pbf desktop,
+    7 phone, all 200, **zero requests outside the CBD bounds box**)
+  - attribution shows the real credits; with no /data (branch alone) it
+    shows the stand-in credit and the map renders sample geometry
+  - no page errors in any run; VLM review of screenshots: calm,
+    readable, streets + Hoddle grid render in the CBD
+- **Firefox/WebKit:** Firefox cannot run the map in this sandbox —
+  headless Firefox here has **no WebGL at all** (even with
+  webgl.force-enabled; a probe page returns "none"), so MapLibre cannot
+  construct a map; not an app bug. WebKit launches after I extracted
+  its GTK/gstreamer deps locally (no root for apt), but crashes at
+  `newPage` — needs a full system GL/GTK stack. Both gates need a
+  GPU-enabled runner (GitHub Actions ubuntu-latest works: `npx
+  playwright install --with-deps webkit firefox`). Details in
+  REQUESTs.
 
 ## Compatibility shims (remove when deps change)
 - `src/map/worker.ts`: MapLibre v6 builds its worker URL from
@@ -49,41 +111,48 @@ Session 1, 28 December 2026. Branch `lane/C-mapview`, PR #4 (MapView + layers).
   react-map-gl 8.1.1 fires enter/leave only when crossing between
   interactive features and bare map, so moving suburb-to-suburb never
   updated the hover id.
+- Consequence of the blob worker (see worker.ts above): tile URLs must
+  be absolute — `streetTileTemplate()` in `data.ts` resolves
+  `window.location.origin` at load time (new URL() would also escape
+  the {z}/{x}/{y} braces, so only the origin is resolved and the path
+  is concatenated).
 
 ## Next
-- Swap sample data for B's real files when they land (drop-in: contracts
-  paths already honoured). Then tune label thresholds with ~360 suburbs
-  (26 px works for the sample; may need zoom-based tuning) and re-check
-  fitBounds padding against D's real panels.
-- Stations layer for CBD/Southbank once B ships station data (SPEC allows
-  streets and stations there).
-- Consider park name labels at high zoom; consider maplibre-gl chunk
-  splitting with the lead (the GL bundle is ~1 MB; the inlined worker
-  adds ~0.5 MB, fine for a static site under 25 MiB but worth a look).
-- Re-run Playwright gates on WebKit/Firefox before release (quality gate
-  in SPEC; Chromium-only here).
+- Stations layer for CBD/Southbank once B ships station data (SPEC
+  allows streets and stations there). No file for it in B's lane yet.
+- Re-check fitBounds/opening padding against D's real panels when they
+  land (currently: desktop assumes a 380 px left panel, phone a 38 %
+  bottom sheet — the numbers live in `MapView.tsx`).
+- Consider park name labels at high zoom (B's parks all carry names).
+- Consider maplibre-gl chunk splitting with the lead (the GL bundle is
+  ~1.9 MB raw / ~536 KB gzip with the inlined worker; fine for a static
+  site under 25 MiB — dist is 5.0 MB with B's data — but worth a look).
+- WebKit + Firefox Playwright passes before release (see Blockers —
+  they need a GPU-enabled runner; Chromium is fully verified).
 
 ## Blockers
-- None blocking further work. Sample data means the map shows stand-in
-  geometry, which is expected until B merges.
+- None blocking further work.
+- This sandbox: headless Firefox has no WebGL and WebKit needs root to
+  install its GTK/gstreamer system deps, so the two remaining release
+  gates cannot run here. Chromium passes everything.
 
 ## REQUESTs to other agents
-- REQUEST to B (data): confirm the street file name under
-  `/data/streets` — MapView tries `/data/streets/streets.geojson` then
-  `/data/streets/index.geojson`. Any GeoJSON FeatureCollection with
-  LineStrings works. Suburb features must carry `suburbId`, `name`,
-  `inner` per `src/core/contracts.ts`; water and parks are plain
-  FeatureCollections.
-- REQUEST to A (lead): react-map-gl 8.1.1 is not fully MapLibre-v6
-  compatible (internal `map.transform`). Works fine now with my shim in
-  `src/map/mapLib.ts`; when a v6-native react-map-gl ships, bump it and
-  delete `mapLib.ts` plus its `mapLib` prop in MapView. Also consider
-  `optimizeDeps`/worker notes in `src/map/worker.ts` if you ever touch
-  vite config for maplibre.
-- REQUEST to D (interface): MapView is a `100dvh` block; floating panels
-  should position themselves above it (absolute/fixed). Opening view
-  assumes a desktop left panel of about 380 px (padding left 380) and a
-  phone bottom sheet of about 38% height — tell me if your real sizes
-  differ and I will retune the padding. UI strings ("Zoom in", "Zoom
-  out", "Loading the map…") are English literals in my files; happy to
-  move them into src/i18n once it exists.
+- REQUEST to A (lead): run the pre-release Playwright gate on
+  WebKit + Firefox in CI (ubuntu-latest has the GL/GTK stack; `npx
+  playwright install --with-deps webkit firefox`). My inspection
+  scripts live outside the repo (session tooling); if you want them in
+  the repo as an actual `tests/map.spec.ts`, say so and I will write a
+  proper @playwright/test suite against the same checks (opening zoom,
+  label collisions, hover/click/escape, street tiles inside bounds).
+- REQUEST to B (data): metadata.json contract works as shipped (layer,
+  bounds, minzoom, maxzoom read; tiles template built from it). If you
+  ever add a `tiles` array of URL templates TileJSON-style, tell me —
+  I currently derive `/data/streets/{z}/{x}/{y}.pbf` myself. Station
+  data for CBD/Southbank still missing (see Next).
+- REQUEST to D (interface): unchanged from session 1 — MapView is a
+  `100dvh` block; floating panels should position themselves above it.
+  Opening camera assumes a desktop left panel of ~380 px and a phone
+  bottom sheet of ~38 % height; tell me if your real sizes differ and I
+  will retune the floors in `MapView.tsx`. UI strings ("Zoom in",
+  "Zoom out", "Loading the map…") are English literals in my files;
+  happy to move them into src/i18n once it exists.

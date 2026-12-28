@@ -15,7 +15,7 @@ import { useSelection } from "../core/store";
 import { suburbsFillLayerId } from "../layers/suburbs";
 import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
-import { openingBounds } from "./bounds";
+import { openingCamera } from "./bounds";
 import { loadMapData, type MapData } from "./data";
 import FeatureStateSync from "./FeatureStateSync";
 import { mapLib } from "./mapLib";
@@ -29,132 +29,147 @@ setupMapLibreWorker();
 
 /** Attributions per docs/13-data-sources.md; shown once real data loads. */
 const credits = {
-	live: "Suburbs: Vicmap Admin (CC BY 4.0) · Open space: VEAC (CC BY 4.0) · Streets © OpenStreetMap contributors (ODbL)",
-	standIn: "Preview map: stand-in sample geometry",
+        live: "Suburbs: Vicmap Admin (CC BY 4.0) · Open space: VEAC (CC BY 4.0) · Streets © OpenStreetMap contributors (ODbL)",
+        standIn: "Preview map: stand-in sample geometry",
 } as const;
 
 const suburbIdOf = (event: MapLayerMouseEvent): string | null => {
-	const feature = event.features?.[0];
-	const id = feature?.properties?.suburbId;
-	return typeof id === "string" ? id : null;
+        const feature = event.features?.[0];
+        const id = feature?.properties?.suburbId;
+        return typeof id === "string" ? id : null;
 };
 
 export default function MapView() {
-	const hover = useSelection((s) => s.hover);
-	const select = useSelection((s) => s.select);
-	const [data, setData] = useState<MapData | null>(null);
+        const hover = useSelection((s) => s.hover);
+        const select = useSelection((s) => s.select);
+        const [data, setData] = useState<MapData | null>(null);
 
-	useEffect(() => {
-		let alive = true;
-		loadMapData().then((loaded) => {
-			if (alive) setData(loaded);
-		});
-		return () => {
-			alive = false;
-		};
-	}, []);
+        useEffect(() => {
+                let alive = true;
+                loadMapData().then((loaded) => {
+                        if (alive) setData(loaded);
+                });
+                return () => {
+                        alive = false;
+                };
+        }, []);
 
-	const style = useMemo(() => (data ? buildStyle(data) : null), [data]);
+        const style = useMemo(() => (data ? buildStyle(data) : null), [data]);
 
-	/** Opening camera: inner suburbs framed; phone keeps room for the sheet. */
-	const opening = useMemo(() => {
-		if (!data) return null;
-		const bounds = openingBounds(data.suburbs);
-		if (!bounds) return null;
-		const phone = window.matchMedia("(max-width: 700px)").matches;
-		const padding = phone
-			? {
-					top: 20,
-					left: 16,
-					right: 16,
-					bottom: Math.round(window.innerHeight * 0.38),
-				}
-			: { top: 64, bottom: 64, left: 380, right: 96 };
-		return { bounds, fitBoundsOptions: { padding, maxZoom: 11.5 } };
-	}, [data]);
+        /**
+         * Opening camera: inner suburbs centred, zoom at least a floor so
+         * the view reads as inner Melbourne (not the whole metro); the
+         * phone keeps room for the bottom sheet. Fitting all 35 inner
+         * suburbs naturally opens ~z11.4 desktop / ~z10.8 phone with the
+         * entire metropolitan area and its outer labels in frame.
+         */
+        const opening = useMemo(() => {
+                if (!data) return null;
+                const phone = window.matchMedia("(max-width: 700px)").matches;
+                const viewport = phone
+                        ? {
+                                        width: window.innerWidth - 32,
+                                        height: Math.round(window.innerHeight * 0.62) - 20,
+                                }
+                        : {
+                                        width: window.innerWidth - 380 - 96,
+                                        height: window.innerHeight - 128,
+                                };
+                const camera = openingCamera(
+                        data.suburbs,
+                        viewport,
+                        phone ? 12.0 : 12.3,
+                );
+                if (!camera) return null;
+                return {
+                        longitude: camera.center[0],
+                        latitude: camera.center[1],
+                        zoom: camera.zoom,
+                };
+        }, [data]);
 
-	/** docs/SPEC.md: "Escape clears" — works for hover and selection. */
-	useEffect(() => {
-		const onKey = (event: KeyboardEvent) => {
-			if (event.key === "Escape") {
-				select(null);
-				hover(null);
-			}
-		};
-		window.addEventListener("keydown", onKey);
-		return () => window.removeEventListener("keydown", onKey);
-	}, [select, hover]);
+        /** docs/SPEC.md: "Escape clears" — works for hover and selection. */
+        useEffect(() => {
+                const onKey = (event: KeyboardEvent) => {
+                        if (event.key === "Escape") {
+                                select(null);
+                                hover(null);
+                        }
+                };
+                window.addEventListener("keydown", onKey);
+                return () => window.removeEventListener("keydown", onKey);
+        }, [select, hover]);
 
-	/**
-	 * Hover previews. react-map-gl 8.1.1 fires onMouseEnter/Leave only
-	 * when the pointer crosses between interactive features and bare map,
-	 * not when it moves between features, so hover is tracked per mouse
-	 * move — the freshest features win.
-	 */
-	const onMouseMove = (event: MapLayerMouseEvent) => {
-		const id = suburbIdOf(event);
-		hover(id);
-		const canvas = (
-			event.target as { getCanvas?: () => { style: CSSStyleDeclaration } }
-		).getCanvas?.();
-		if (canvas) canvas.style.cursor = id ? "pointer" : "";
-	};
+        /**
+         * Hover previews. react-map-gl 8.1.1 fires onMouseEnter/Leave only
+         * when the pointer crosses between interactive features and bare map,
+         * not when it moves between features, so hover is tracked per mouse
+         * move — the freshest features win.
+         */
+        const onMouseMove = (event: MapLayerMouseEvent) => {
+                const id = suburbIdOf(event);
+                hover(id);
+                const canvas = (
+                        event.target as { getCanvas?: () => { style: CSSStyleDeclaration } }
+                ).getCanvas?.();
+                if (canvas) canvas.style.cursor = id ? "pointer" : "";
+        };
 
-	/** pointer left the map: drop the hover preview and the cursor */
-	const onMouseOut = (event: MapLayerMouseEvent) => {
-		hover(null);
-		const canvas = (
-			event.target as { getCanvas?: () => { style: CSSStyleDeclaration } }
-		).getCanvas?.();
-		if (canvas) canvas.style.cursor = "";
-	};
+        /** pointer left the map: drop the hover preview and the cursor */
+        const onMouseOut = (event: MapLayerMouseEvent) => {
+                hover(null);
+                const canvas = (
+                        event.target as { getCanvas?: () => { style: CSSStyleDeclaration } }
+                ).getCanvas?.();
+                if (canvas) canvas.style.cursor = "";
+        };
 
-	const onClick = (event: MapLayerMouseEvent) => {
-		const id = suburbIdOf(event);
-		// clicking a suburb locks it; clicking bare map (water, background) clears
-		if (id) select(id);
-		else {
-			select(null);
-			hover(null);
-		}
-	};
+        const onClick = (event: MapLayerMouseEvent) => {
+                const id = suburbIdOf(event);
+                // clicking a suburb locks it; clicking bare map (water, background) clears
+                if (id) select(id);
+                else {
+                        select(null);
+                        hover(null);
+                }
+        };
 
-	if (!data || !style || !opening) {
-		return (
-			<div data-testid="map" className="map-shell">
-				<p className="map-loading">Loading the map…</p>
-			</div>
-		);
-	}
+        if (!data || !style || !opening) {
+                return (
+                        <div data-testid="map" className="map-shell">
+                                <p className="map-loading">Loading the map…</p>
+                        </div>
+                );
+        }
 
-	return (
-		<div data-testid="map" className="map-shell">
-			<MapCanvas
-				mapLib={mapLib}
-				mapStyle={style}
-				initialViewState={opening}
-				minZoom={8}
-				maxZoom={16}
-				interactiveLayerIds={[suburbsFillLayerId]}
-				attributionControl={{
-					compact: true,
-					customAttribution:
-						data.standIn.suburbs ||
-						data.standIn.water ||
-						data.standIn.parks ||
-						data.standIn.streets
-							? credits.standIn
-							: credits.live,
-				}}
-				onMouseMove={onMouseMove}
-				onMouseOut={onMouseOut}
-				onClick={onClick}
-			>
-				<FeatureStateSync />
-				<ZoomButtons />
-				<SuburbLabels suburbs={data.suburbs} />
-				<WaterLabels />
-			</MapCanvas>
-		</div>
-	);
+        return (
+                <div data-testid="map" className="map-shell">
+                        <MapCanvas
+                                mapLib={mapLib}
+                                mapStyle={style}
+                                initialViewState={opening}
+                                minZoom={8}
+                                maxZoom={16}
+                                interactiveLayerIds={[suburbsFillLayerId]}
+                                attributionControl={{
+                                        compact: true,
+                                        customAttribution:
+                                                data.standIn.suburbs ||
+                                                data.standIn.water ||
+                                                data.standIn.parks ||
+                                                data.standIn.streets
+                                                        ? credits.standIn
+                                                        : credits.live,
+                                }}
+                                onMouseMove={onMouseMove}
+                                onMouseOut={onMouseOut}
+                                onClick={onClick}
+                        >
+                                <FeatureStateSync />
+                                <ZoomButtons />
+                                <SuburbLabels suburbs={data.suburbs} />
+                                <WaterLabels />
+                        </MapCanvas>
+                </div>
+        );
 }
