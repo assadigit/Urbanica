@@ -1,1 +1,60 @@
-export default function Home() { return <aside data-testid="home" />; }
+import { useEffect, useState } from "react";
+import { Link } from "react-router";
+import "../design/tokens.css";
+import "../design/ui.css";
+import { useSelection } from "../core/store";
+import { t } from "../i18n";
+import { BottomSheet } from "./BottomSheet";
+import { PreviewPanel } from "./PreviewPanel";
+import { SearchBox } from "./SearchBox";
+import { loadSuburbIndex, type SuburbMeta } from "./suburbs";
+
+/**
+ * The map screen chrome (Agent D): logo and search on top, floating left
+ * preview panel on desktop, bottom sheet on phone, Escape clears.
+ */
+export default function Home() {
+	const [suburbs, setSuburbs] = useState<SuburbMeta[]>([]);
+	const [sheetExpanded, setSheetExpanded] = useState(false);
+	const selectedId = useSelection((s) => s.selectedId);
+
+	useEffect(() => {
+		let live = true;
+		loadSuburbIndex().then((list) => {
+			if (live) setSuburbs(list);
+		});
+		return () => {
+			live = false;
+		};
+	}, []);
+
+	/* SPEC: Escape clears. */
+	useEffect(() => {
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key === "Escape") useSelection.getState().select(null);
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, []);
+
+	/* Collapse the sheet once nothing is selected. */
+	useEffect(() => {
+		if (selectedId === null) setSheetExpanded(false);
+	}, [selectedId]);
+
+	return (
+		<div data-testid="home">
+			<header className="u-header">
+				<a className="u-skip" href="#u-search">
+					{t("a11y.skipToSearch")}
+				</a>
+				<Link className="u-logo" to="/">
+					{t("app.name")}
+				</Link>
+				<SearchBox suburbs={suburbs} inputId="u-search" />
+			</header>
+			<PreviewPanel suburbs={suburbs} />
+			<BottomSheet suburbs={suburbs} expanded={sheetExpanded} onToggle={setSheetExpanded} />
+		</div>
+	);
+}

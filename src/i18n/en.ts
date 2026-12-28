@@ -1,0 +1,40 @@
+import type { TILES } from "../core/contracts";
+
+/** English UI strings (SPEC: English strings live in src/i18n). */
+export const en = {
+	"app.name": "Urbanica",
+	"a11y.skipToSearch": "Skip to suburb search",
+	"home.eyebrow": "Metropolitan Melbourne",
+	"home.tagline": "A calm guide to metropolitan Melbourne.",
+	"home.hint": "Search above, or tap a suburb on the map to preview it.",
+	"home.count": "{count} suburbs across greater Melbourne",
+	"search.label": "Search suburbs",
+	"search.placeholder": "Search a suburb…",
+	"search.noResults": "No suburb matches “{query}”",
+	"preview.inner": "Inner Melbourne",
+	"preview.close": "Clear the selected suburb",
+	"preview.readMore": "Read the full guide",
+	"sheet.expand": "Show suburb details",
+	"sheet.collapse": "Hide suburb details",
+	"content.placeholder": "Coming later",
+	"content.draftNote": "Not yet checked",
+	"content.sourceLabel": "Source",
+	"page.back": "Back to the map",
+	"page.loading": "Loading…",
+	"credits.title": "Credits",
+	"credits.vicmap":
+		"Suburb boundaries, water and parks: Vicmap (© The State of Victoria, Department of Energy, Environment and Climate Action 2026), CC BY 4.0",
+	"credits.osm": "Streets and bays: © OpenStreetMap contributors, ODbL",
+} as const;
+
+export type StringKey = keyof typeof en;
+
+/** Display labels for the six content tiles (SPEC tile order). */
+export const tileLabels: Record<(typeof TILES)[number], string> = {
+	lifestyle: "Lifestyle",
+	affordability: "Affordability",
+	areaType: "Area type",
+	transport: "Transport",
+	knownFor: "Known for",
+	essentials: "Essentials",
+};

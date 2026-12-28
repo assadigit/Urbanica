@@ -1,0 +1,56 @@
+import { Link } from "react-router";
+import { TILES, type SuburbContent } from "../core/contracts";
+import { Tile } from "../design/Tile";
+import { t, tileLabels } from "../i18n";
+import { fieldText } from "./fields";
+import { FULL_PAGE_IDS, type SuburbMeta } from "./suburbs";
+
+/** Guide line and six tiles for one suburb; used by panel and bottom sheet. */
+export function SuburbPreview({
+	meta,
+	content,
+	onClose,
+}: {
+	meta: SuburbMeta;
+	content: SuburbContent;
+	/** Shown only when the suburb is locked (selected), not while hovered. */
+	onClose?: () => void;
+}) {
+	const guide = fieldText(content.guideLine);
+	return (
+		<div className="u-preview">
+			<div className="u-preview-top">
+				{meta.inner && <span className="u-chip">{t("preview.inner")}</span>}
+				{onClose !== undefined && (
+					<button type="button" className="u-iconbtn" aria-label={t("preview.close")} onClick={onClose}>
+						×
+					</button>
+				)}
+			</div>
+			<h2 className="u-display">{meta.name}</h2>
+			<p className={guide.faint ? "u-lede u-faint" : "u-lede"}>
+				{guide.text}
+				{content.guideLine.status === "draft" && <>{" "}<span className="u-chip">{t("content.draftNote")}</span></>}
+			</p>
+			<div className="u-tile-grid">
+				{TILES.map((tile) => {
+					const value = fieldText(content.tiles[tile]);
+					return (
+						<Tile
+							key={tile}
+							label={tileLabels[tile]}
+							value={value.text}
+							faint={value.faint}
+							badge={content.tiles[tile].status === "draft" ? t("content.draftNote") : undefined}
+						/>
+					);
+				})}
+			</div>
+			{FULL_PAGE_IDS.has(meta.suburbId) && (
+				<Link className="u-btn u-btn-primary u-preview-more" to={`/suburbs/${meta.suburbId}`}>
+					{t("preview.readMore")}
+				</Link>
+			)}
+		</div>
+	);
+}
