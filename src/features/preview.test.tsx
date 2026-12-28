@@ -7,6 +7,7 @@ import { useSelection } from "../core/store";
 import { BottomSheet } from "./BottomSheet";
 import { placeholderContent } from "./content";
 import { PreviewPanel } from "./PreviewPanel";
+import { EMPTY_SCOPE } from "./scope";
 import { SuburbPreview } from "./SuburbPreview";
 import type { SuburbMeta } from "./suburbs";
 
@@ -99,7 +100,7 @@ describe("PreviewPanel", () => {
 	it("shows the calm intro when nothing is hovered or selected", () => {
 		const { container } = render(
 			<MemoryRouter>
-				<PreviewPanel suburbs={metas} />
+				<PreviewPanel suburbs={metas} scope={EMPTY_SCOPE} />
 			</MemoryRouter>,
 		);
 		expect(container.textContent).toContain("A calm guide to metropolitan Melbourne.");
@@ -109,7 +110,7 @@ describe("PreviewPanel", () => {
 		useSelection.setState({ selectedId: "carlton", hoveredId: null });
 		const { container } = render(
 			<MemoryRouter>
-				<PreviewPanel suburbs={metas} />
+				<PreviewPanel suburbs={metas} scope={EMPTY_SCOPE} />
 			</MemoryRouter>,
 		);
 		await waitFor(() => {
@@ -129,7 +130,7 @@ describe("PreviewPanel", () => {
 		useSelection.setState({ selectedId: "carlton" });
 		const { container } = render(
 			<MemoryRouter>
-				<PreviewPanel suburbs={metas} />
+				<PreviewPanel suburbs={metas} scope={EMPTY_SCOPE} />
 			</MemoryRouter>,
 		);
 		const close = await waitFor(() => {
@@ -150,7 +151,7 @@ describe("PreviewPanel", () => {
 		useSelection.setState({ selectedId: "carlton" });
 		const { container } = render(
 			<MemoryRouter>
-				<PreviewPanel suburbs={metas} />
+				<PreviewPanel suburbs={metas} scope={EMPTY_SCOPE} />
 			</MemoryRouter>,
 		);
 		await waitFor(() => {
@@ -168,7 +169,10 @@ describe("PreviewPanel", () => {
 		await waitFor(() => {
 			expect(container.querySelector(".u-panel")?.classList.contains("u-panel-compact")).toBe(false);
 		});
-		expect(container.querySelectorAll(".u-credits p")).toHaveLength(2);
+		/* full credits: water/parks, A's LGA line, D's two lines, OSM */
+		expect(container.querySelectorAll(".u-credits p")).toHaveLength(5);
+		expect(container.textContent).toContain("derived by dissolving the boundaries of the 31 metropolitan councils");
+		expect(container.textContent).toContain("Plan for Victoria (Victorian Government, 2025)");
 	});
 });
 
@@ -179,6 +183,7 @@ describe("BottomSheet", () => {
 		const { container } = render(
 			<MemoryRouter>
 				<BottomSheet
+					scope={EMPTY_SCOPE}
 					suburbs={metas}
 					expanded={expanded}
 					onToggle={(next) => {
@@ -199,7 +204,7 @@ describe("BottomSheet", () => {
 		useSelection.setState({ selectedId: "carlton" });
 		const { container } = render(
 			<MemoryRouter>
-				<BottomSheet suburbs={metas} expanded onToggle={() => {}} />
+				<BottomSheet scope={EMPTY_SCOPE} suburbs={metas} expanded onToggle={() => {}} />
 			</MemoryRouter>,
 		);
 		await waitFor(() => {
@@ -219,7 +224,7 @@ describe("BottomSheet", () => {
 	it("labels the toggle for the empty state, not suburb details", () => {
 		const collapsed = render(
 			<MemoryRouter>
-				<BottomSheet suburbs={metas} expanded={false} onToggle={() => {}} />
+				<BottomSheet scope={EMPTY_SCOPE} suburbs={metas} expanded={false} onToggle={() => {}} />
 			</MemoryRouter>,
 		);
 		expect(collapsed.container.querySelector('[aria-controls]')?.getAttribute("aria-label")).toBe(
@@ -227,7 +232,7 @@ describe("BottomSheet", () => {
 		);
 		const expanded = render(
 			<MemoryRouter>
-				<BottomSheet suburbs={metas} expanded onToggle={() => {}} />
+				<BottomSheet scope={EMPTY_SCOPE} suburbs={metas} expanded onToggle={() => {}} />
 			</MemoryRouter>,
 		);
 		expect(expanded.container.querySelector('[aria-controls]')?.getAttribute("aria-label")).toBe(
@@ -239,7 +244,7 @@ describe("BottomSheet", () => {
 		useSelection.setState({ selectedId: "carlton" });
 		const collapsed = render(
 			<MemoryRouter>
-				<BottomSheet suburbs={metas} expanded={false} onToggle={() => {}} />
+				<BottomSheet scope={EMPTY_SCOPE} suburbs={metas} expanded={false} onToggle={() => {}} />
 			</MemoryRouter>,
 		);
 		expect(collapsed.container.querySelector('[aria-controls]')?.getAttribute("aria-label")).toBe(
@@ -247,7 +252,7 @@ describe("BottomSheet", () => {
 		);
 		const expanded = render(
 			<MemoryRouter>
-				<BottomSheet suburbs={metas} expanded onToggle={() => {}} />
+				<BottomSheet scope={EMPTY_SCOPE} suburbs={metas} expanded onToggle={() => {}} />
 			</MemoryRouter>,
 		);
 		expect(expanded.container.querySelector('[aria-controls]')?.getAttribute("aria-label")).toBe(
@@ -255,14 +260,48 @@ describe("BottomSheet", () => {
 		);
 	});
 
-	it("shows the app tagline when nothing is selected", () => {
+	it("names the coverage in the empty peek and shows the app tagline when nothing is selected", () => {
+		/* The peek used to repeat the wordmark; the header already carries
+		   it, so the one scope surface on a phone now names the coverage. */
 		const { container } = render(
 			<MemoryRouter>
-				<BottomSheet suburbs={metas} expanded={false} onToggle={() => {}} />
+				<BottomSheet scope={EMPTY_SCOPE} suburbs={metas} expanded={false} onToggle={() => {}} />
 			</MemoryRouter>,
 		);
 		expect(container.textContent).toContain("A calm guide to metropolitan Melbourne.");
-		expect(container.textContent).toContain("Urbanica");
+		expect(container.querySelector(".u-sheet-title")?.textContent).toBe("Metropolitan Melbourne");
+	});
+
+	it("carries the scope card in its empty body and collapses after a council is chosen", async () => {
+		/* CONTRACTS §6: the phone's legend lives in the sheet's empty state.
+		   Choosing a council flies the map there, so the expanded sheet must
+		   get out of the way and hand focus to its toggle (the pressed row
+		   is inside the now-hidden body). */
+		const seen: string[] = [];
+		const listener = (event: Event) => seen.push((event as CustomEvent<{ lgaId: string }>).detail.lgaId);
+		window.addEventListener("urbanica:fly-to-lga", listener);
+		const onToggle = vi.fn();
+		const scope = {
+			...EMPTY_SCOPE,
+			councils: [{ lgaId: "lga-343", name: "Melbourne", officialName: "Melbourne City" }],
+			covered: false,
+		};
+		try {
+			const { container, getByRole, getAllByRole } = render(
+				<MemoryRouter>
+					<BottomSheet scope={scope} suburbs={metas} expanded onToggle={onToggle} />
+				</MemoryRouter>,
+			);
+			expect(container.querySelector('[data-testid="scope-card"]')).not.toBeNull();
+			expect(container.textContent).toContain("Metropolitan Melbourne (active coverage)");
+			fireEvent.click(getByRole("button", { name: "Councils (1)" }));
+			fireEvent.click(getAllByRole("button", { name: /^Show / })[0] as HTMLElement);
+			expect(document.activeElement).toBe(container.querySelector(".u-sheet-toggle"));
+		} finally {
+			window.removeEventListener("urbanica:fly-to-lga", listener);
+		}
+		expect(seen).toEqual(["lga-343"]);
+		expect(onToggle).toHaveBeenCalledWith(false);
 	});
 
 	it("keeps the licence line visible while collapsed and drops it when expanded", () => {
@@ -270,7 +309,7 @@ describe("BottomSheet", () => {
 		   the collapsed peek must credit the data sources on its own. */
 		const collapsed = render(
 			<MemoryRouter>
-				<BottomSheet suburbs={metas} expanded={false} onToggle={() => {}} />
+				<BottomSheet scope={EMPTY_SCOPE} suburbs={metas} expanded={false} onToggle={() => {}} />
 			</MemoryRouter>,
 		);
 		const credit = collapsed.container.querySelector(".u-sheet-credit");
@@ -279,7 +318,7 @@ describe("BottomSheet", () => {
 
 		const expanded = render(
 			<MemoryRouter>
-				<BottomSheet suburbs={metas} expanded onToggle={() => {}} />
+				<BottomSheet scope={EMPTY_SCOPE} suburbs={metas} expanded onToggle={() => {}} />
 			</MemoryRouter>,
 		);
 		/* Expanded: no duplicate line — the full credits block carries it. */

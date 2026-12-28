@@ -1,7 +1,10 @@
 /*
-	Urbanica design tokens (Agent D).
+	Urbanica design tokens (Agent C).
 	SPEC: text #1d1d1f, accent #1a5cff (darkened for small text), soft 16px
 	panels, colours as variables, system font stack (never SF Pro), WCAG AA.
+	UI laws §1: white / soft-white surfaces, quiet borders, subtle elevation,
+	no blur. --u-panel is therefore opaque: a card is never a blurred
+	composite of the map beneath it (the regional fade belongs to the map).
 */
 
 :root {
@@ -12,14 +15,16 @@
 	--u-accent: #1a5cff;
 	--u-accent-ink: #0b46d1; /* accent darkened for small text on white */
 	--u-accent-soft: #e9f0ff; /* pale blue fill for a selected suburb */
-	--u-bg: #f5f5f7;
-	--u-surface: #ffffff;
-	--u-panel: rgba(255, 255, 255, 0.94);
+	--u-bg: #f5f5f7; /* soft-white: search field, chips, hover rows, page ground */
+	--u-surface: #ffffff; /* white: cards, tiles, controls */
+	--u-panel: #ffffff; /* floating panel, sheet, header — opaque */
 
-	--u-border: rgba(0, 0, 0, 0.12);
-	--u-divider: rgba(0, 0, 0, 0.07);
-	--u-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+	--u-border: #d2d2d7; /* control hairline */
+	--u-divider: #e8e8ed; /* divider hairline inside a white surface */
+	--u-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+	--u-shadow-sheet: 0 -6px 24px rgba(0, 0, 0, 0.08);
 	--u-radius: 16px;
+	--u-radius-control: 12px;
 	--u-focus: var(--u-accent);
 
 	--u-size-display: clamp(24px, 4vw, 30px);

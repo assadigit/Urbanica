@@ -10,7 +10,13 @@
  */
 
 import type { FeatureCollection } from "geojson";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import {
+	useCallback,
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+} from "react";
 import type { MapRef } from "react-map-gl/maplibre";
 import { useMap } from "react-map-gl/maplibre";
 import type { SuburbProps } from "../../core/contracts";
@@ -19,11 +25,13 @@ import { labelAnchor } from "../../map/geometry";
 import {
         clearOwnLabels,
         headerReservedTop,
+	labelFrame,
         placeLabel,
         rectsOverlap,
         useOverlayUpdate,
         type LabelRect,
 } from "../../map/overlay";
+import { localityLabelsAllowed, zoomBand } from "../../map/zoomBands";
 
 type Label = {
         id: string;
@@ -42,6 +50,13 @@ type Label = {
  * (they expect >60 names on desktop, >=20 on a phone).
  */
 export const labelMinPixels = { width: 26, height: 12 } as const;
+
+/**
+ * In the transition band only localities clearly larger than this enter, so
+ * the first step from the overview shows the big names while the council
+ * names fade, instead of the whole locality set competing at once (spec §8.2).
+ */
+export const transitionLabelMinPixels = { width: 44, height: 20 } as const;
 
 const toLabels = (suburbs: FeatureCollection): Label[] =>
         suburbs.features.map((feature) => {
@@ -145,9 +160,20 @@ export default function SuburbLabels({
                 // reclaim this layer's rectangles from the registry
                 // before placing this frame's (see src/map/overlay.ts)
                 clearOwnLabels("suburbs");
+			// overview band: no locality name at all (spec §8.1) — not even a
+			// hovered or selected one; the preview panel carries the name
+			if (!localityLabelsAllowed(zoomBand(map.getZoom()))) {
+				for (const element of elements.current.values())
+					if (element.style.display !== "none")
+						element.style.display = "none";
+				return;
+			}
                 const width = map.getCanvas().clientWidth;
                 const height = map.getCanvas().clientHeight;
-                const min = labelMinPixels;
+                const min =
+				zoomBand(map.getZoom()) === "transition"
+					? transitionLabelMinPixels
+					: labelMinPixels;
                 const margin = 60;
 
                 // pass 1 — geometry only, no DOM writes (so offsetWidth reads
@@ -228,7 +254,9 @@ export default function SuburbLabels({
 
                 // pass 2 — greedy placement: highlighted first, then biggest;
                 // a label whose text would overlap an already-placed one hides
-                const placed: Rect[] = [];
+                // Localities yield to every earlier pass (point symbols, council names,
+				// the CBD callout, centre names — registry order in overlay.ts)
+				const placed: Rect[] = [...labelFrame("suburbs")];
                 const order = candidates
                         .filter((c) => c.area >= 0)
                         .sort((a, b) =>
@@ -266,10 +294,13 @@ export default function SuburbLabels({
         // seeded cache the greedy pass would compare zero-size rects and
         // let every label through. Effects run in declaration order, so
         // this must sit above useOverlayUpdate.
-        useEffect(() => {
+        useLayoutEffect(() => {
                 for (const [id, element] of elements.current) {
                         measure(id, element, textSizes.current);
                 }
+                // nothing shows before the first placement pass (no flash at the origin)
+                for (const element of elements.current.values())
+                	element.style.display = "none";
                 // labels render in the same commit as their elements, so a
                 // single pass at mount seeds every current element; later
                 // updates measure visible elements live and self-heal the rest

@@ -9,15 +9,14 @@
 // clipped to the map extent rectangle rather than the LGA union.
 import { CONFIG, arcgisGeojson, log, mapshaperJson, writeJson, areaM2, fetchWithRetry } from "./lib/shared.mjs";
 
-const { metro } = CONFIG;
 const bays = CONFIG.water?.bays ?? [
   { query: "Port Phillip", name: "Port Phillip Bay" },
   { query: "Western Port", name: "Western Port Bay" },
 ];
 
 // 1. water areas in the metro bbox
-log("fetching water areas with envelope", metro.bboxWgs84);
-const water = await arcgisGeojson({ url: CONFIG.sources.water.url, where: "1=1", envelope: metro.bboxWgs84, outFields: "name,feature_type_code" });
+log("fetching water areas with envelope", CONFIG.water.bboxWgs84);
+const water = await arcgisGeojson({ url: CONFIG.sources.water.url, where: "1=1", envelope: CONFIG.water.bboxWgs84, outFields: "name,feature_type_code" });
 log(`Vicmap hydro polygons in bbox: ${water.features.length}`);
 
 // 2. bays as polygons from OSM via Nominatim (one request per bay, ~1/s per policy)
@@ -33,7 +32,7 @@ for (const { query, name } of bays) {
 }
 
 // 3. clip to the metro map extent, keep name, drop slivers
-const [xmin, ymin, xmax, ymax] = metro.bboxWgs84;
+const [xmin, ymin, xmax, ymax] = CONFIG.water.bboxWgs84;
 const extent = {
   type: "FeatureCollection",
   features: [{ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[xmin, ymin], [xmax, ymin], [xmax, ymax], [xmin, ymax], [xmin, ymin]]] } }],
@@ -43,8 +42,8 @@ const clipped = mapshaperJson(
   ["-clip", "extent.geojson", "-filter-fields", "name"],
 );
 // keep anything of decent size, and smaller named water (rivers, named lakes)
-const minBig = CONFIG.dropBelowAreaM2;
-const minNamed = CONFIG.dropBelowAreaM2 / 10;
+const minBig = CONFIG.water.minAreaM2;
+const minNamed = CONFIG.water.minNamedAreaM2;
 const kept = clipped.features.filter((f) => {
   const a = areaM2(f.geometry);
   return a >= minBig || (f.properties.name && a >= minNamed);

@@ -34,9 +34,14 @@
       "WYNDHAM",
       "YARRA",
       "YARRA RANGES"
-    ],
-    "extraLgasInsideUrbanGrowthBoundary": ["MITCHELL"],
-    "bboxWgs84": [144.53, -38.35, 145.55, -37.3]
+    ]
+  },
+  "geography": {
+    "boundaryDefinitionId": "metro-31-lga-v1",
+    "coverageLabel": "Metropolitan Melbourne — 31 local government areas",
+    "regionalMarginDeg": { "lon": 0.12, "lat": 0.1 },
+    "sliverMinWidthM": 1,
+    "crs": "EPSG:7855"
   },
   "inner": {
     "lgaNames": ["MELBOURNE", "PORT PHILLIP", "YARRA"],
@@ -96,46 +101,50 @@
     "excludeTags": { "railway": ["station"] }
   },
   "water": {
+    "bboxWgs84": [144.53, -38.35, 145.55, -37.3],
+    "minAreaM2": 50000,
+    "minNamedAreaM2": 5000,
     "bays": [
       { "query": "Port Phillip", "name": "Port Phillip Bay" },
       { "query": "Western Port", "name": "Western Port Bay" }
     ],
     "nominatim": "https://nominatim.openstreetmap.org/search"
   },
+  "parks": {
+    "label": "metropolitan Melbourne (31-LGA coverage)",
+    "bboxWgs84": [144.53, -38.35, 145.55, -37.3],
+    "minAreaM2": 50000,
+    "minNamedAreaM2": 20000
+  },
   "userAgent": "UrbanicaData/1.0 (data build; contact: urbanica@atomicmail.io)",
   "simplify": {
-    "suburbsPercent": 3,
+    "suburbsIntervalM": 40,
+    "lgasIntervalM": 25,
+    "metroIntervalM": 25,
+    "regionalIntervalM": 100,
     "waterPercent": 4,
     "parksPercent": 4,
     "streetsPercent": 100,
     "precision": 1e-5
   },
-  "dropBelowAreaM2": 50000,
   "sources": {
     "suburbs": {
       "id": "vicmap-admin-rest-api",
-      "publisher": "Department of Energy, Environment and Climate Action (Vicmap), Victoria",
+      "publisher": "Department of Transport and Planning (Vicmap), Victoria",
       "title": "Vicmap Admin - Locality Boundaries (aligned to Property), LOCALITY_POLYGON",
       "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/11/query",
       "catalog": "https://discover.data.vic.gov.au/dataset/vicmap-admin-rest-api",
+      "datasetCatalog": "https://discover.data.vic.gov.au/dataset/vicmap-admin-locality-polygon-aligned-to-property",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     "lga": {
       "id": "vicmap-admin-rest-api",
-      "publisher": "Department of Energy, Environment and Climate Action (Vicmap), Victoria",
+      "publisher": "Department of Transport and Planning (Vicmap), Victoria",
       "title": "Vicmap Admin - Local Government Area Boundaries (aligned to Property), LGA_POLYGON",
       "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/9/query",
       "catalog": "https://discover.data.vic.gov.au/dataset/vicmap-admin-rest-api",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
-    },
-    "urbanGrowthArea": {
-      "id": "vicmap-planning-api",
-      "publisher": "Department of Transport and Planning (Vicmap), Victoria",
-      "title": "Vicmap Planning - Planning scheme Urban Growth Area (GAIC growth corridors), PLAN_UGA",
-      "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Planning/FeatureServer/1/query",
-      "catalog": "https://discover.data.vic.gov.au/dataset/vicmap-planning-api",
+      "datasetCatalog": "https://discover.data.vic.gov.au/dataset/vicmap-admin-local-government-area-lga-polygon-aligned-to-property",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
     },

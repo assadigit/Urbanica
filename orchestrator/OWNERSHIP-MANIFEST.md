@@ -3,7 +3,7 @@
 **Pack:** `urbanica-multi-agent-pack.zip` v1.0 (extracted: `spec.md`, `agents/`, `docs/{UI-UX-LAWS,GEOGRAPHIC-BOUNDARIES,PHASING-AND-SESSIONS}.md`, `visual/`, `orchestrator/`).
 **Pinned base commit:** `51e9f7c29486204c84cc3f8a00656fce405d93db` (`main`, "Add files via upload").
 **Integration branch:** `integration/geographic-integrity` (created from the pinned base; promoted to `main` only by the orchestrator after every gate passes).
-**Contract version / commit:** `geo-map/1.0` — the commit that adds `orchestrator/CONTRACTS.md` (SHA recorded in `orchestrator/BASELINE.md` §6 and in every agent brief).
+**Contract version / commit:** `geo-map/1.0` — `249615fc1c3d6f0f4050c6cf4b1f3497277127bd` on `integration/geographic-integrity` (the five agent branches start from it).
 **Enforcement:** `scripts/ci/lane-check.mjs` (orchestrator-owned) rejects any `agent/*` branch that changes a path outside its row below, diffed against the pull request's base branch. The orchestrator reviews diff scope before every merge.
 
 > **Letter mapping warning.** The repository's original lanes (`docs/SPEC.md`, `docs/progress/A.md`–`E.md`, `docs/prompts/`) use A = lead, B = data, C = map, D = interface, E = content. **This pack re-maps the letters** (A = geography, B = map layers, C = UI shell, D = context data, E = QA). Pack agents write to `docs/progress/<LETTER>-<ROLE>.md`, never to the legacy `docs/progress/<letter>.md` files. Where `spec.md` §13 refers to "Agent A (Lead)" or "Agent B (Data)" in the old sense, read "orchestrator" and "Agent A (Geography)" respectively.

@@ -10,8 +10,14 @@ export const theme = {
 	text: "#1d1d1f",
 	/** accent colour from the spec */
 	accent: "#1a5cff",
-	/** base land / page tone behind everything */
-	land: "#f7f8fa",
+	/**
+	 * the blank canvas behind every layer: pure white, the tone the regional
+	 * context dissolves into (spec §9.2) — so the far map and the fade's
+	 * far edge are indistinguishable
+	 */
+	canvas: "#ffffff",
+	/** active land tone (lgas-fill, suburbs-fill) — a hair off white so the open coverage reads as a surface */
+	land: "#f4f6f8",
 	/** faint suburb boundary */
 	outline: "#d8dce3",
 	/** suburb name at rest */
@@ -58,8 +64,18 @@ export const theme = {
 	centreFuture: "#8e8e93",
 	/** central-city precinct outline */
 	precinctOutline: "#c9b37e",
+	/** central-city precinct tint (detail band only) */
+	precinctFill: "rgba(201, 179, 126, 0.12)",
 	/** council label text */
 	councilLabel: "#1d1d1f",
+	/** strategic-centre name label (secondary weight) */
+	centreLabel: "#3a3a3c",
+	/** future centre name label */
+	centreLabelFuture: "#6e6e73",
+	/** central-city precinct name label */
+	precinctLabel: "#7a6330",
+	/** the CBD callout pill border, a shade of the central-city accent */
+	centralCityInk: "#6b4500",
 } as const;
 
 export const mapTypography = {

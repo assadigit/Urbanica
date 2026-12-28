@@ -14,6 +14,9 @@ export function Credits({ titled = false, compact = false }: { titled?: boolean;
 			) : (
 				<>
 					<p>{t("credits.vicmap")}</p>
+					<p>{t("credits.lga")}</p>
+					<p>{t("credits.centreMarkers")}</p>
+					<p>{t("credits.centreAnchors")}</p>
 					<p>{t("credits.osm")}</p>
 				</>
 			)}
