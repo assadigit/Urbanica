@@ -1,11 +1,19 @@
-import { describe, expect, it } from "vitest";
-import { loadMapData, type MapData } from "./data";
+import { beforeEach, describe, expect, it } from "vitest";
+import { __resetDataLoaderForTests } from "../core/loader";
+import { loadMapData, loadOpeningData, type MapData } from "./data";
 import {
         sampleParks,
         sampleStreets,
         sampleSuburbs,
         sampleWater,
 } from "./sample";
+
+/* loadMapData/loadOpeningData go through the shared core loader, which
+   caches successful parses for the lifetime of the page — here every case
+   stubs its own fetch, so the cache starts empty each time. */
+beforeEach(() => {
+        __resetDataLoaderForTests();
+});
 
 describe("sample stand-in data", () => {
         it("gives every suburb the contract properties", () => {
@@ -189,6 +197,71 @@ describe("loadMapData", () => {
                 try {
                         const data = await loadMapData();
                         expect(data.standIn.suburbs).toBe(true);
+                } finally {
+                        globalThis.fetch = original;
+                }
+        });
+});
+
+describe("loadOpeningData", () => {
+        const goodSuburbs = {
+                type: "FeatureCollection",
+                features: [
+                        {
+                                type: "Feature",
+                                properties: { suburbId: "carlton", name: "Carlton", inner: true },
+                                geometry: { type: "Polygon", coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] },
+                        },
+                ],
+        };
+
+        it("resolves on suburbs alone, with the scenery still standing in", async () => {
+                const original = globalThis.fetch;
+                globalThis.fetch = (async (url: RequestInfo | URL) =>
+                        url.toString().endsWith("suburbs.geojson")
+                                ? new Response(JSON.stringify(goodSuburbs), { status: 200 })
+                                : new Response("not found", { status: 404 })) as typeof fetch;
+                try {
+                        const data: MapData = await loadOpeningData();
+                        expect(data.standIn).toEqual({
+                                suburbs: false,
+                                water: true,
+                                parks: true,
+                                streets: true,
+                        });
+                        expect(data.suburbs).toEqual(goodSuburbs);
+                        expect(data.water).toBe(sampleWater);
+                        expect(data.parks).toBe(sampleParks);
+                        expect(data.streetTiles).toBeNull();
+                } finally {
+                        globalThis.fetch = original;
+                }
+        });
+
+        it("asks only for the suburbs file, never water/parks/streets", async () => {
+                const original = globalThis.fetch;
+                const asked: string[] = [];
+                globalThis.fetch = (async (url: RequestInfo | URL) => {
+                        asked.push(url.toString());
+                        return url.toString().endsWith("suburbs.geojson")
+                                ? new Response(JSON.stringify(goodSuburbs), { status: 200 })
+                                : new Response("not found", { status: 404 });
+                }) as typeof fetch;
+                try {
+                        await loadOpeningData();
+                        expect(asked).toEqual(["/data/suburbs.geojson"]);
+                } finally {
+                        globalThis.fetch = original;
+                }
+        });
+
+        it("falls back to the sample suburbs when the file is unusable", async () => {
+                const original = globalThis.fetch;
+                globalThis.fetch = (async () => new Response("not found", { status: 404 })) as typeof fetch;
+                try {
+                        const data: MapData = await loadOpeningData();
+                        expect(data.standIn.suburbs).toBe(true);
+                        expect(data.suburbs).toBe(sampleSuburbs);
                 } finally {
                         globalThis.fetch = original;
                 }

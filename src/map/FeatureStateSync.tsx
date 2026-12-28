@@ -51,5 +51,24 @@ export default function FeatureStateSync() {
 		}
 	}, [map, selectedId]);
 
+	/**
+	 * The suburbs-first load (REQUEST C-2) swaps in the full style once
+	 * water/parks/streets arrive. If that rebuilds the sources, MapLibre
+	 * resets feature-state while the store still says a suburb is hovered
+	 * or selected — re-apply the current state whenever style data lands
+	 * (idempotent, and a no-op while nothing is highlighted).
+	 */
+	useEffect(() => {
+		if (!map) return;
+		const reapply = () => {
+			paint(map, hoveredId, "hover", true);
+			paint(map, selectedId, "selected", true);
+		};
+		map.on("styledata", reapply);
+		return () => {
+			map.off("styledata", reapply);
+		};
+	}, [map, hoveredId, selectedId]);
+
 	return null;
 }
