@@ -148,6 +148,11 @@
 	inset-block-start: -100px;
 	inset-inline-start: 16px;
 	z-index: 60;
+	display: inline-flex;
+	align-items: center;
+	/* SPEC: 44 px targets — the focused link must measure 44 px tall
+	   (it rendered 38 px with padding alone). */
+	min-block-size: 44px;
 	background: var(--u-surface);
 	color: var(--u-text);
 	border-radius: 10px;

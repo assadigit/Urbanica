@@ -11,6 +11,9 @@ import type { SuburbMeta } from "./suburbs";
 /**
  * Phone-first bottom sheet (SPEC): a collapsed peek with the suburb name
  * and guide line; tap the toggle to expand the full preview and credits.
+ * Expanded with a suburb, the header leaves the name and guide line to
+ * the preview (each shown once); expanded with nothing selected it keeps
+ * the app intro, and the labels describe the intro, not suburb details.
  */
 export function BottomSheet({
 	suburbs,
@@ -43,6 +46,14 @@ export function BottomSheet({
 	}, [meta]);
 
 	const guideText = meta !== undefined ? fieldText((content ?? placeholderContent(meta.suburbId)).guideLine).text : "";
+	/* Empty state: nothing is selected, so the sheet holds the guide's
+	   intro, not suburb details — the labels say so. */
+	const toggleLabel = expanded
+		? t(meta !== undefined ? "sheet.collapse" : "sheet.collapseEmpty")
+		: t(meta !== undefined ? "sheet.expand" : "sheet.expandEmpty");
+	/* Expanded with a suburb: the preview body carries the name and guide
+	   line, so the header drops them instead of showing each twice. */
+	const showPeek = !expanded || meta === undefined;
 
 	return (
 		<section className="u-sheet" data-testid="bottom-sheet" data-expanded={expanded}>
@@ -52,13 +63,17 @@ export function BottomSheet({
 				className="u-sheet-toggle"
 				aria-expanded={expanded}
 				aria-controls={bodyId}
-				aria-label={expanded ? t("sheet.collapse") : t("sheet.expand")}
+				aria-label={toggleLabel}
 				onClick={() => onToggle(!expanded)}
 			>
-				<span className="u-sheet-title">{meta !== undefined ? meta.name : t("app.name")}</span>
-				<span className="u-sheet-sub">
-					{meta !== undefined ? guideText : t("home.tagline")}
-				</span>
+				{showPeek && (
+					<>
+						<span className="u-sheet-title">{meta !== undefined ? meta.name : t("app.name")}</span>
+						<span className="u-sheet-sub">
+							{meta !== undefined ? guideText : t("home.tagline")}
+						</span>
+					</>
+				)}
 				<svg className="u-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16">
 					<path
 						d="M3 6l5 5 5-5"
