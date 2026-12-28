@@ -1,0 +1,44 @@
+{
+  "suburbId": "melbourne",
+  "guideLine": {
+    "status": "draft",
+    "value": "Victoria's government and finance hub on the historic Hoddle Grid",
+    "source": "https://en.wikipedia.org/wiki/Melbourne_central_business_district",
+    "date": "2026-12-28"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Laneways, arcades, galleries",
+      "source": "https://en.wikipedia.org/wiki/Melbourne_central_business_district",
+      "date": "2026-12-28"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Dense city core",
+      "source": "https://en.wikipedia.org/wiki/Melbourne_central_business_district",
+      "date": "2026-12-28"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Free Tram Zone throughout",
+      "source": "https://www.visitmelbourne.com/practical-information/getting-here-and-around/public-transport",
+      "date": "2026-12-28"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Chinatown, Flinders Street station",
+      "source": "https://en.wikipedia.org/wiki/Melbourne_central_business_district",
+      "date": "2026-12-28"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "One-mile by half-mile grid",
+      "source": "https://en.wikipedia.org/wiki/Melbourne_central_business_district",
+      "date": "2026-12-28"
+    }
+  }
+}
