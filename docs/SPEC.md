@@ -5,8 +5,8 @@
 A tour guide for someone walking Melbourne for the first time: **the most essential facts in the fewest words**. First a personal tool, then a showcase of AI, map and design skill. Free to run; built by AI.
 
 ## MVP
-- Map of all metropolitan Melbourne (31 councils plus Mitchell inside the urban growth boundary; no separate cities). Opens on inner Melbourne (`inner` = Melbourne, Port Phillip, Yarra councils plus South Yarra, Prahran, Windsor, Toorak).
-- Faint suburb outlines, names, water, main parks everywhere. Streets and stations only in the CBD and Southbank.
+- Map of all metropolitan Melbourne: the 31 metropolitan local government areas listed once in `config/city.json` → `metro.lgaNames`, each complete; the displayed perimeter is derived by dissolving their Vicmap Admin polygons (`docs/GEOGRAPHIC-SCOPE.md`). Mitchell Shire, the Urban Growth Boundary, the Metropolitan Planning Levy area and the ABS Greater Melbourne GCCSA are not part of the coverage. Opens on the full metropolitan overview — council names, the Melbourne central-city callout and Metropolitan Activity Centre markers; locality names appear from the locality zoom band (`inner` = Melbourne, Port Phillip, Yarra councils plus South Yarra, Prahran, Windsor, Toorak still flags the inner localities). Interfaces and zoom bands: `orchestrator/CONTRACTS.md`.
+- Faint locality outlines and zoom-dependent names, water, main parks everywhere; council (LGA) labels at the overview. Streets and stations only in the CBD and Southbank.
 - Suburb search; preview panel for every suburb; full page for the CBD (`melbourne`) and Carlton only.
 - Real sourced guide line and six tiles for those two as `draft`; all else placeholders.
 
@@ -33,7 +33,7 @@ Follow docs/assets/concepts: the calm overview of 03, the six-tile panel of 05. 
 ## Technology
 TypeScript, React, Vite, React Router, MapLibre (react-map-gl), Zustand, Zod, Base UI, Tailwind, Biome, Vitest, Playwright; exact versions in package.json. Node 24. Read installed docs before using a library.
 Static site on Cloudflare's free plan (no R2), SPA fallback for direct page loads, files under 25 MiB. No third-party map tiles. Cloudflare Web Analytics only.
-Data: Vicmap localities (CC BY 4.0) simplified keeping shared borders; parks from Vicmap Features of Interest reserves (CC BY 4.0) — the VEAC open space inventory it replaced needs a Datashare account; CBD street tiles from OpenStreetMap (ODbL), self-hosted. Credit all. More sources: 13-data-sources.md.
+Data: Vicmap Admin bounded localities and LGA polygons (CC BY 4.0; catalogue publisher Department of Transport and Planning) simplified with measured displacement keeping shared borders; strategic-centre points from Vicmap Planning activity-centre zones and gazetted localities (Plan for Victoria names and status); parks from Vicmap Features of Interest reserves (CC BY 4.0) — the VEAC open space inventory it replaced needs a Datashare account; CBD street tiles from OpenStreetMap (ODbL), self-hosted. Credit all. More sources: 13-data-sources.md.
 
 ## Contracts
 src/core/contracts.ts (content schema, polygon properties, data paths) and src/core/store.ts (hover and selection) connect the parts. `suburbId` = lowercase name with hyphens; CBD is `melbourne`. Content: content/<suburbId>.json matching `suburbContent`; missing file means placeholders. Entry points: src/map/MapView.tsx, src/features/Home.tsx, src/features/SuburbPage.tsx (default exports).
