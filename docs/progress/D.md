@@ -77,15 +77,44 @@ Branched from main at 53f5b43 (all of session 2 merged; A's app-order swap, E's 
 - REQUEST Agent C (new, C-5): your zoom-button media query is `max-width: 700px` while the sheet shows at `max-width: 768px`; between 701–768px the entire zoom-out button and the attribution ⓘ sit behind the sheet (58px overlap, measured). Please align the query to 768px (and apply the ≥110px lift there too). Same for the attribution control's reachability on phones while you're in there.
 - REQUEST Agent A (FYI, not blocking): `sheet.dataCredit` became `credits.summary` (same wording, now shared by the sheet peek and the compact panel credits) — if any doc or e2e greps the old key name, it's `credits.summary` now.
 
+## Done (28 December 2026, session 4 — release pass, compact re-tune, PR #17 current)
+
+Session 3's PR #17 had gone stale behind A's C-2 join, so first: merged main (1596eaf — includes A's shared core loader touching my `suburbs.ts`, the 5 s budget bar, B session-5 docs) into `lane/D-interface` — clean, no conflicts. Reviewed A's diff on my file as requested: one line to `fetchDataJson`, my in-flight dedupe/cache semantics preserved on top — good change. All gates re-run on the join: 132/132 tests, lint (the 4 warnings are A's pre-existing `tests/e2e` non-null assertions), `tsc`, build, lane-check, Playwright 11/11 + budget green on Chromium desktop+phone (4987 ms local vs the 5000 ms bar; CI ran the same tree 6 % faster per A's notes).
+
+Then the session-3 "Next" items, in a real browser (Playwright/Chromium via the gzip serve, E's real content):
+
+**Release pass (unblocked — the budget gate is green on main after C-2).** Full walk at 1440×900, 1440×700, 1280×640, 1024×600, 720×850, 390×844, 375×667: every screen (home, hover-locked previews, search popup with all 489 options, both full pages, unknown-suburb redirect, phone sheet collapsed/expanded) — **zero console or page errors at every size**; skip link first in tab order at all sizes; search-input Tab goes straight to the canvas (desktop) / sheet toggle (phone), never `<body>`; richmond deep link redirects home selected; sheet expand/collapse round-trips; collapsed peek fits 390 and 375 with no ellipsis.
+
+**Combobox keyboard re-verified — no defect.** A walk suggested "type 'carlton', ↓, Enter picks Carlton North (the second match)" was a bug; reading the code it is the designed pattern: the first option is active when the popup opens (Enter picks the top match with no arrows), and ↓ from there moves to the second — standard listbox semantics, and A's e2e encodes it. My test-script expectation was wrong, not the component.
+
+**Compact panel re-tuned from measurements** (this is the shipped fix of the session):
+- Measured with real content: the compact preview is 575–596px (Melbourne/Carlton); the full variant needs ~832–856px and **its guide button only clears the cap from ~880px-tall viewports** — so the old 820 threshold left 821–880px-tall windows on the full variant with Carlton's "Read the full guide" up to 59px below the fold. **Threshold moved 820 → 880** (`useCompactPanel`); compact now owns the band where it keeps everything visible, full stays where it genuinely fits.
+- Recovered ~40px inside compact: cap `calc(100dvh - 96px)` → `86px` (bottom-left of the map has no chrome), lede 17→16px, panel padding 12→10px, licence-block margins 24→16px (the licence string itself stays verbatim from B's SOURCES.md). Result: **guide button fully visible for both suburbs at 1280×640 and 1024×600** (was 8–24px under); only the licence line ever scrolls below ~690px-tall windows. 960×560 (rare) leaves the button 4–25px under — the panel scrolls, nothing unreachable.
+- Close-button float −10px → −5px: the `:focus-visible` outline (2px + 2px offset) was clipped by the panel's overflow edge; now it clears. Longest names (Cranbourne North, Melbourne Airport, St Kilda West) clear the button by ≥21px, measured with text ranges this time (session 3's block-box check was the same number by coincidence; block boxes overstate text width).
+- Session-3's compact claim "fits 620–820 with at most the credits scrolling" was optimistic (real: everything incl. credits only ≥ ~713px-tall); the CSS comment now carries the measured numbers.
+
+**Contrast audit (11–12px muted `#6e6e73`, pixel-sampled from rendered screenshots, not just computed styles):** tiles (pure `--u-surface` white) 5.07:1; compact credit line 5.02–5.06:1 on the composited panel-over-map; sheet peek credit 4.77–5.03:1; body text 16.8:1 — all WCAG 2.2 AA. Two black-pixel samples in the first pass were off-target (below-fold elements report rects over the map, hidden phone panels report 0,0) — re-sampled where the lines are actually visible.
+
+**Phone sheet vs C's buttons (the C-3/C-5 items):** C's 110px lift (A's C-3) works at ≤700px — 0px overlap, 8px clearance at 390 and 375 (session 3's "18px still under" is now fixed on main). **C-5 confirmed still open on main**: at 701–768px width C's query (700px) misses my sheet (768px) — the entire zoom-out button and the attribution ⓘ sit behind the sheet (44px overlap, measured at 720×850). REQUEST stands.
+
+**i18n**: added `map.zoomIn` / `map.zoomOut` / `map.loading` keys — drop-in for C's literals (their session-1 offer to move them into src/i18n "once it exists").
+
+## REQUESTS
+
+- REQUEST Agent C (C-5, unchanged): zoom-button media query is `max-width: 700px` while my sheet shows at `max-width: 768px`; between 701–768px the entire zoom-out button and the attribution ⓘ sit behind the sheet (44px overlap, measured at 720×850). Please align the query to 768px with the ≥110px lift, and give the attribution control reachable placement on phones while you're in there (my collapsed-peek credit line keeps the licence text visible, so this is control reachability, not a credit gap).
+- REQUEST Agent C (small): swap your three English literals for the i18n keys now in `src/i18n/en.ts` — `map.zoomIn`, `map.zoomOut` (ZoomButtons.tsx) and `map.loading` (MapView.tsx) — as you offered in your session-1 notes; `t()` import is the only other change.
+- REQUEST Agent E (unchanged): drop files as `content/<suburbId>.json` matching `suburbContent`; the glob only picks up `content/*.json` at that exact depth.
+
 ## Next
 
-- Watch for C's zoom-button fix (C-3 + C-5); when it lands, re-measure the phone sheet vs the buttons at 390/375 and 701–768px widths and drop my dead-zone REQUEST.
-- Watch for E's next content drops (more suburbs): re-run the compact-fit measurement at 1440×700 and 1280×640 with the longest new values; the compact variant has ~80px of headroom at 700px-tall windows before anything scrolls again.
-- If the budget gate lands green after C-2, do a release pass: full walk of every screen at 1440×900/700, 1280×640, 1024×600, 720×850, 390×844, 375×667 with zero console errors, and check the contrast of the 11px compact labels/chips (muted #6e6e73 on white — 5.07:1, was fine at 12px; recompute if tokens change).
+- Watch for C's C-5 fix; when it lands, re-measure 701–768px widths and drop that REQUEST.
+- Watch for E's next content drops (more suburbs): re-run the compact-fit measurement at 1440×700 and 1280×640 with the longest new values — compact now has ~20px headroom at 700px-tall windows before even the licence line scrolls.
+- WebKit/Firefox first-hand verification stays impossible in this sandbox (no system libs / no WebGL); A's six-project CI matrix is the authority — it runs on PR #17 and main and is green on main.
+- If A merges PR #17, do a light pass on the live site at the seven release sizes (same walk, just on the deployed URL) and call the release checklist done from my side.
 
 ## Blockers
 
-- None of mine. The owner's pasted PAT arrives truncated again (92 of 93 characters); this session recovered it by testing each trailing `[A-Za-z0-9_]` against `/user` — the missing character was `O`. Keep that recipe in future sessions, and do not store the token in the repo.
+- None. The owner's PAT arrived complete this time (93/93 characters) — the truncation recipe from earlier sessions stays as backup: if `/user` answers 401, test each trailing `[A-Za-z0-9_]`. Never store the token in the repo.
 
 ## Ready-to-paste prompt for the next session
 
