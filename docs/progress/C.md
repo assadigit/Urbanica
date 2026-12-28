@@ -246,6 +246,109 @@ PR #12 was merged with no review comments, so nothing to address there)
   (this sandbox has no WebGL on headless Firefox, no system libs for
   WebKit — unchanged).
 
+### Session 4 (this session; branch `lane/C-fly-to`, Round 2 tasks 1-4)
+
+- **Task 1 — the map moves to a selected suburb (PLAN § 4.2, the SPEC's
+  "see where it sits"):**
+  - `src/map/selection.ts` (new): the move-or-not decision and the target
+    camera as pure functions. "In view" means the whole outline sits
+    inside the free area — canvas minus interface padding (desktop
+    left 380 + top 70, phone top 110 + bottom 120, PLAN's numbers;
+    phone breakpoint 768 px matching D's sheet) — with a 2 px slack so
+    an effectively-visible suburb is never nudged. The target camera
+    fits the outline into that same free area, zoom capped at 15
+    (SELECTION_MAX_ZOOM) but allowed to zoom out for large suburbs, and
+    centres the outline in the free area (not the canvas). Screen
+    rect from bbox corners is exact (x and y are each monotonic in
+    projection). `mercatorY` is now exported from bounds.ts, plus the
+    new inverse `unmercatorY`. 19 unit tests, including the real
+    opening cameras: **Carlton is in view at both openings** (desktop
+    rect x 608-695 / y 168-268; phone x 158-258 / y 155-271), so the
+    click gate holds by construction.
+  - `src/map/FlyToSelection.tsx` (new): watches `selectedId` inside
+    MapCanvas the way FeatureStateSync does (hover never enters it;
+    clearing skips it). On a selection change it runs the decision
+    against the live camera and flies (`map.flyTo`, maplibre's
+    distance-based duration), or jumps at once under
+    prefers-reduced-motion. A re-evaluation at execution time means a
+    user who has already moved the map so the suburb is fully in view
+    is never yanked ("Never" clauses in 4.2).
+  - `MapView`: a selection that predates the outlines (PLAN 4.2's
+    timing case — a deep link such as /suburbs/pakenham redirected home,
+    or returning from a full page) opens the camera *on* the suburb via
+    the same decision instead of flashing inner Melbourne and flying;
+    the store is read once via `getState()` inside the memo (computed
+    when the suburbs resolve, never recomputed on later selections).
+    FlyToSelection's mount-time evaluation is then a no-op (the suburb
+    is already in view at the camera we opened with) — one decision
+    path, two entry points.
+  - **Verified in a real browser (Chromium, production build + the gzip
+    serve)**, all four PLAN cases plus the guards, with the measured
+    camera cross-checked against an independent reimplementation of
+    the math (delta 0.00 px at the settled position):
+    - search "cranbourne" + Enter: animated flight; outline lands
+      x 623-1037 / y 70-800 at zoom 12.62 — flush with the free area,
+      clear of the panel; panel shows Cranbourne.
+    - /suburbs/pakenham (desktop): map opens on Pakenham, label in the
+      free area, no flash of the inner view.
+    - click Carlton at the opening view (desktop AND phone): label
+      transforms unchanged before/after — the map did not move.
+    - prefers-reduced-motion (desktop, emulated): camera already at
+      the target at +250 ms — no animation; lands on the predicted
+      camera.
+    - phone: Cranbourne outline x 21-369 / y 110-724 (flush with header
+      and sheet margins); /suburbs/pakenham on phone same.
+    - Escape + re-select the same suburb: no move (already in view);
+      user pans away after a selection: no yank back.
+    - returning from /suburbs/carlton full page: Carlton selected, no
+      movement (in view at the opening).
+    - zero page errors in every run.
+- **Task 2 — labels under the header:** `headerReservedTop = 70` in
+  src/map/overlay.ts (D's .u-header is 12 + 44 + 12 = 68 px; 70 covers
+  the label glow) is now the top bound for suburb, water and station
+  name placement — "Sunshine North" under the logo is hidden at the
+  opening (display: none, DOM-measured), and no non-highlighted label
+  crosses y < 68 at the desktop opening (measured: none). Highlighted
+  names still show anywhere, as before. **Opening label counts: 68
+  desktop / 19 phone (were 73 / ~20) — both gates green (>60 / >8)**;
+  the five hidden names are the price of the fix. I did NOT add the
+  left-380 panel padding to the placement pass: simulating it drops the
+  desktop count to ~48 (<60, gate red), and D's panel is 94 %-opaque
+  with blur, so names under it are already invisible — the header was
+  the visible bug the coordinator reported.
+- **Task 3 — phone attribution starts collapsed:** MapLibre's compact
+  control opens as a large card until the first drag (`onAdd` sets
+  `maplibregl-compact-show`); a new `PhoneAttributionCollapsed` child
+  removes that class once at phone widths — the ⓘ starts collapsed,
+  the (i) toggle still expands it (DOM-verified), and nothing re-adds
+  the class (maplibre's resize handler only adds it while
+  `maplibregl-compact` is absent, which stays).
+- **Task 4 — i18n:** "Zoom in" / "Zoom out" (ZoomButtons) and "Loading
+  the map…" (MapView) now use D's keys via t() — the literals are gone
+  from my files; the exported zoomButtonLabels constant is removed
+  (nothing else imported it).
+- **Found and fixed en route (my lane, pre-existing): the session-3
+  hover re-query was dead code.** react-map-gl creates the MapLibre Map
+  asynchronously (a promise inside its mount effect), so MapCanvas's own
+  effects run while `mapRef.current` is still null — the effect that
+  re-ran the hover query on sourcedata/idle attached to nothing and
+  never ran (verified live with a probe: `mapRef.current = null`). My
+  first attribution fix hit the same trap. Both now live in small
+  child components (`HoverAtPointer`, `PhoneAttributionCollapsed`)
+  rendered inside MapCanvasGL, whose children only mount once the map
+  exists — the FeatureStateSync pattern. Verified: with the suburbs
+  fetch throttled 2.5 s, a parked pointer over Carlton activates hover
+  the moment the source lands.
+- **Gates:** 164/164 unit tests (19 new), tsc, Biome (only A's 4
+  pre-existing e2e warnings), build, lane check, and **A's Playwright
+  suite on Chromium desktop + phone: 11/11, budget 4173 ms** (first
+  full-suite run had the budget test fail on parallel-load contention
+  in this sandbox; isolated re-run and a second full run both green —
+  main measures 4104 ms here for comparison, my branch 4092-4173 ms).
+  WebKit/Firefox remain CI-only (this sandbox has no WebGL on headless
+  Firefox, no system libs for WebKit).
+
+
 ## Compatibility shims (remove when deps change)
 - `src/map/worker.ts`: MapLibre v6 builds its worker URL from
   `import.meta.url`, which Vite breaks twice (dev serves node_modules
@@ -271,18 +374,21 @@ PR #12 was merged with no review comments, so nothing to address there)
   is concatenated).
 
 ## Next
-- This session's PR (stations, C-2/C-3/C-4 merged with A's join) —
-  waiting on A's review/merge. If review asks for changes, keep working
-  on lane/C-mapview (never force-push).
-- **Park name labels at high zoom** — not started this session (the
-  budget work took priority); B's parks carry uppercase names, a DOM
-  overlay from ~z15 with a generous on-screen-size threshold would fit
-  the existing pattern.
-- **Labels under D's floating desktop panel** — outer suburb names sit
-  beneath the panel (map is full-bleed under the chrome by design; the
-  VLM review flagged it). If we want them hidden, the placement pass
-  would need the panel's 376 px footprint as extra viewport padding —
-  careful with the >60-labels e2e gate; D's call as much as mine.
+- This session's PR (the fly-to + the three smaller items) — waiting on
+  A's review/merge. If review asks for changes, keep working on
+  lane/C-fly-to (never force-push). A's stretch list (Playwright checks
+  for cranbourne/pakenham/Carlton) can build on the verified behaviour
+  above.
+- **Park name labels at high zoom** (Round 2 stretch, after the PR):
+  B's parks carry uppercase names, a DOM overlay from ~z15 with a
+  generous on-screen-size threshold would fit the existing pattern.
+- **Street names at high zoom inside the CBD box** (Round 2 stretch):
+  write the approach down first per the plan.
+- **Labels under D's floating desktop panel** — resolved this session
+  by NOT doing it (the panel is 94 %-opaque with blur; the header was
+  the visible bug). If the owner wants the panel column kept clear
+  anyway, the label-count gate must first move (>60 desktop leaves no
+  room — a full-height 380 px exclusion measures ~48).
 - If the budget ever needs more headroom, the next lever is the
   MapCanvas chunk itself (282 KB gz of maplibre — a custom build or
   lighter engine, A's session-5 notes scoped it as future work).
@@ -322,32 +428,41 @@ PR #12 was merged with no review comments, so nothing to address there)
   regardless of class today.
 - REQUEST to D (interface): your C-3-adjacent REQUEST is done — zoom
   buttons 110 px, attribution lifted to 214 px, both clear of your
-  sheet (DOM-measured: 734/742 and 630/638). Two notes: (1) the
-  maplibre attribution shows credits expanded until the first drag
-  (maplibre's own behaviour) — on phone it floats above the zoom
-  buttons as a capped 2–3-line card; if you'd rather it never
-  auto-expand there, the class to suppress is `maplibre-compact-show`
-  on the details element. (2) Outer suburb labels sit under your
-  floating desktop panel (see Next) — say the word and I'll treat the
-  panel footprint as viewport padding in the placement pass. UI strings
-  ("Zoom in", "Zoom out", "Loading the map…") are still English
-  literals in my files; happy to move them into src/i18n.
+  sheet (DOM-measured: 734/742 and 630/638). Updates from session 4:
+  (1) the phone attribution now starts collapsed (PLAN task 3 — the
+  `maplibre-compact-show` class you pointed at is removed once at
+  phone widths; the ⓘ toggle still works), so your live check should
+  see a small ⓘ, not a card. (2) The map now moves to a selected
+  suburb (PLAN 4.2) — your task 4's live check ("a selected suburb is
+  not hidden behind the panel or the sheet") should find the outline
+  inside the free area by construction (desktop 380/70, phone 110/120
+  reserved); tell me if it does not. (3) The three UI strings are now
+  in src/i18n with your keys (map.zoomIn / map.zoomOut / map.loading).
+- REQUEST to A (tests): the four 4.2 cases your stretch list names are
+  verified on this branch (numbers in session 4 above) —
+  cranbourne/pakenham/Carlton-click/reduced-motion all behave as your
+  Playwright checks will assert, so the specs can land as planned.
+  Note also the dead-effect fix (HoverAtPointer): the session-3
+  still-pointer hover feature only actually works from this PR on —
+  the sourcedata/idle listeners had been attaching to a null mapRef
+  (react-map-gl creates the Map asynchronously; MapCanvas's own mount
+  effects run too early). No e2e covered that window, which is why it
+  never showed red.
 
 ## Ready-to-paste prompt for the next session
 
-Read https://github.com/assadigit/Urbanica — docs/prompts/C-map.md and
-docs/progress/C.md, then check branch lane/C-mapview and my open PR on
-GitHub (only A merges; keep working on the branch if review asks for
-changes, never force-push). Session 3 landed the stations layer (dots
-from z14, names from z15.5, B's PR #11 data), merged A's C-2 join
-(shared loader + preload) with my code-split MapCanvas + worker-as-.js-
-asset (critical chunk 112 KB gz; budget 4.1–4.4 s here — green under
-the owner's new 5000 ms bar), C-3 (zoom buttons 110 px, attribution
-214 px on phone) and the C-4/B attribution wording; A's e2e passes
-11/11 on Chromium desktop+phone including the budget. Likely next:
-address A's review of the PR if it asks for changes; park name labels
-at high zoom; optionally hide labels under D's desktop panel (their
-call); draft a stations e2e spec for A if they take the REQUEST; if
-the budget ever needs more, the next lever is trimming the MapCanvas
-chunk (282 KB gz is maplibre itself). Run A's e2e on Chromium locally
-before pushing; WebKit/Firefox are CI-only in this sandbox.
+Read docs/SPEC.md, docs/PLAN.md and docs/progress/C.md, then check
+branch lane/C-fly-to and my open PR on GitHub (only A merges; keep
+working on the branch if review asks for changes, never force-push).
+Session 4 landed the Round 2 musts: the map now moves to a selected
+suburb that is not fully in view (PLAN 4.2 — selection.ts pure decision
++ FlyToSelection; deep links open on the suburb; reduced motion jumps;
+Carlton-at-the-opening never moves; labels clear of the header with the
+count gates green at 68 desktop / 19 phone; phone attribution starts
+collapsed; my three strings moved to src/i18n; plus a fix for the
+session-3 dead hover effect — react-map-gl's async Map creation had it
+attaching to a null mapRef). A's e2e passes 11/11 on Chromium desktop +
+phone, budget 4173 ms. Likely next: address A's review of the PR;
+then the Round 2 stretch items — park names at high zoom, then street
+names in the CBD box (write the approach down first). Run A's e2e on
+Chromium locally before pushing; WebKit/Firefox are CI-only here.

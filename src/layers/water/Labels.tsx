@@ -6,7 +6,7 @@
  */
 import { useCallback, useEffect, useRef } from "react";
 import { useMap } from "react-map-gl/maplibre";
-import { useOverlayUpdate } from "../../map/overlay";
+import { headerReservedTop, useOverlayUpdate } from "../../map/overlay";
 import { waterLabels } from "./index";
 
 /** Text size of a label element; caches because offsetWidth is 0 while hidden. */
@@ -44,7 +44,7 @@ export default function WaterLabels() {
                                 point.y < height + margin;
                         const textInside =
                                 point.x - size.w / 2 >= 0 &&
-                                point.y - size.h / 2 >= 0 &&
+                                point.y - size.h / 2 >= headerReservedTop &&
                                 point.x + size.w / 2 <= width &&
                                 point.y + size.h / 2 <= height;
                         element.style.display = onScreen && textInside ? "" : "none";

@@ -61,10 +61,17 @@ export function openingBounds(
 }
 
 /** Web-mercator y fraction (0 = north pole, 1 = south pole) for a latitude. */
-const mercatorY = (lat: number): number => {
+export const mercatorY = (lat: number): number => {
         const clamped = Math.max(-85.05, Math.min(85.05, lat));
         const rad = (clamped * Math.PI) / 180;
         return (1 - Math.asinh(Math.tan(rad)) / Math.PI) / 2;
+};
+
+/** Latitude for a web-mercator y fraction — the inverse of mercatorY. */
+export const unmercatorY = (y: number): number => {
+        const clamped = Math.max(0, Math.min(1, y));
+        const rad = Math.atan(Math.sinh(Math.PI * (1 - 2 * clamped)));
+        return (rad * 180) / Math.PI;
 };
 
 /**
