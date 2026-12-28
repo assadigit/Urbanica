@@ -5,7 +5,7 @@
   "description": "Every knob of the data pipeline in scripts/data/. The build scripts contain pipeline logic only; source URLs, licences, thresholds and zooms live here. Semantic invariants that plain JSON Schema cannot express (bbox ordering, tileZooms[0] <= tileZooms[1]) are checked by scripts/data/data.test.mjs.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["city", "metro", "inner", "streets", "stations", "water", "userAgent", "simplify", "dropBelowAreaM2", "sources"],
+  "required": ["city", "metro", "inner", "streets", "stations", "landmarks", "water", "userAgent", "simplify", "dropBelowAreaM2", "sources"],
   "properties": {
     "$schema": { "type": "string" },
     "city": { "type": "string", "minLength": 1 },
@@ -105,6 +105,88 @@
         }
       }
     },
+    "landmarks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "bboxWgs84", "osmGrid", "osmApi", "maxFeatures", "dedupRadiusM", "minNodesPerWay", "rankTags", "promoteNames", "classRules", "excludeTags"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "bboxWgs84": { "$ref": "#/$defs/bboxWgs84" },
+        "osmGrid": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cols", "rows"],
+          "properties": {
+            "cols": { "type": "integer", "minimum": 1 },
+            "rows": { "type": "integer", "minimum": 1 }
+          },
+          "description": "The OSM /map fetch grid over the bbox (same shape as streets and stations); keep each cell well under the 50k-node API limit."
+        },
+        "osmApi": { "$ref": "#/$defs/httpUrl" },
+        "maxFeatures": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200,
+          "description": "Hard cap on shipped landmark features; the plan fixes it at 80 so the list stays useful."
+        },
+        "dedupRadiusM": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Same-name, same-class features closer than this collapse into one (a site mapped as both node and way, or as several sections)."
+        },
+        "minNodesPerWay": {
+          "type": "integer",
+          "minimum": 2,
+          "description": "Ways with fewer known nodes than this are skipped (not enough geometry for a centroid)."
+        },
+        "rankTags": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Ordered OSM tag names whose presence ranks a feature for the cap, strongest first (wikidata, then wikipedia — a linked article is the same notability signal)."
+        },
+        "promoteNames": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Headliner names ranked above the tag signals because OSM carries no wikidata for them (the plan's pinned landmarks plus famous places the wikidata proxy misses). The build fails if a promoted name is absent from the fetched data, so renames surface instead of silently dropping the place."
+        },
+        "classRules": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Ordered: the first rule whose tag set matches decides the class, so specific classes come before the generic attraction rule.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["class", "tags"],
+            "properties": {
+              "class": {
+                "enum": ["attraction", "museum", "gallery", "market", "monument", "place-of-worship"],
+                "description": "The landmark classes the plan fixes for public/data/landmarks.geojson."
+              },
+              "tags": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string", "minLength": 1 }
+                },
+                "description": "OSM tag name to accepted values; a feature matches when its value for the tag is in the list."
+              }
+            }
+          }
+        },
+        "excludeTags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "description": "Features carrying any of these tag values are excluded (railway=station already has its own layer)."
+        }
+      }
+    },
     "water": {
       "type": "object",
       "additionalProperties": false,
@@ -155,7 +237,7 @@
     "sources": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["suburbs", "lga", "urbanGrowthArea", "water", "parks", "streets", "stations"],
+      "required": ["suburbs", "lga", "urbanGrowthArea", "water", "parks", "streets", "stations", "landmarks"],
       "properties": {
         "suburbs": { "$ref": "#/$defs/source" },
         "lga": { "$ref": "#/$defs/source" },
@@ -163,7 +245,8 @@
         "water": { "$ref": "#/$defs/source" },
         "parks": { "$ref": "#/$defs/source" },
         "streets": { "$ref": "#/$defs/source" },
-        "stations": { "$ref": "#/$defs/source" }
+        "stations": { "$ref": "#/$defs/source" },
+        "landmarks": { "$ref": "#/$defs/source" }
       }
     }
   },
