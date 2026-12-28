@@ -1,6 +1,6 @@
 # Agent C — map
 
-Session 1, 28 December 2026. Branch `lane/C-mapview`, PR #1 (MapView + layers).
+Session 1, 28 December 2026. Branch `lane/C-mapview`, PR #4 (MapView + layers).
 
 ## Done
 - `src/map/MapView.tsx` (contract entry point): loads datasets, builds the
