@@ -76,11 +76,15 @@ export const rectsOverlap = (a: LabelRect, b: LabelRect): boolean =>
  * (direct updates do not follow move order), but a pass that reclaims
  * its own rects can.
  *
- * Priority is the pass order: suburbs (the SPEC's primary labels, never
- * yielding), then water captions, station names, park names, street
- * names — each thinning itself around whatever is already placed. The
- * order is stable because useOverlayUpdate registers one handler per
- * component for its whole lifetime (see below).
+ * Priority is the pass order (the registry order in MapCanvas): point
+ * markers (centre dots and the CBD anchor — labels never cover a symbol),
+ * council names (the SPEC's primary overview labels, never yielding to
+ * another label), the CBD callout, centre names, locality names (hidden in
+ * the overview band, always yielding to the four above), then water
+ * captions, station names, park names, precinct names and street names —
+ * each thinning itself around whatever is already placed. The order is
+ * stable because useOverlayUpdate registers one handler per component for
+ * its whole lifetime (see below).
  */
 type PlacedLabel = { owner: string; rect: LabelRect };
 
@@ -96,6 +100,19 @@ export const clearOwnLabels = (owner: string): void => {
 export const labelFrame = (owner: string): LabelRect[] =>
 	placedLabels
 		.filter((placed) => placed.owner !== owner)
+		.map((placed) => placed.rect);
+
+/**
+ * Only one owner's rectangles. A pass with several candidate positions per
+ * label (council names, the CBD callout, centre names) blocks on exactly the
+ * owners before it in the pass order, never on `labelFrame` — the frame
+ * also holds the one-frame-old rectangles of the passes that have not run
+ * yet, and a label choosing between slots would flicker between them from
+ * stale rectangles while the map zooms.
+ */
+export const labelsOf = (owner: string): LabelRect[] =>
+	placedLabels
+		.filter((placed) => placed.owner === owner)
 		.map((placed) => placed.rect);
 
 /** Claim a rectangle for a visible label. */

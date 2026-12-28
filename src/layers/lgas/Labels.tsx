@@ -1,0 +1,210 @@
+/**
+ * Council names as a DOM overlay (spec §8.1): the primary area labels of
+ * the metropolitan overview, independent of SuburbLabels and never derived
+ * from locality names. No glyph server — plain divs over the canvas in the
+ * project font stack.
+ *
+ * Placement is collision-aware and deterministic:
+ *  - the anchor is the interior point of the council farthest from its
+ *    boundary (labelAnchor), never a raw centroid;
+ *  - each name may sit centred on the anchor or one text height above or
+ *    below it (areaSlots), so crowded inner councils can share the cluster;
+ *  - a greedy pass places the largest on-screen council first and drops any
+ *    name whose every slot would sit on an already-placed label;
+ *  - this pass is the FIRST label pass in the registry (src/map/overlay.ts):
+ *    it yields to no other label, only to the point symbols (centre dots
+ *    and the CBD anchor) placed before it — a name never covers a marker.
+ *
+ * Zoom bands (src/map/zoomBands.ts): shown in the overview band at full
+ * emphasis, fading linearly through the transition band (`is-dim`), hidden
+ * from the locality band up where locality names are primary. The fade is a
+ * function of the camera position, so it needs no animation and is identical
+ * under prefers-reduced-motion.
+ *
+ * Nothing here forces all 31 names onto a phone: whatever does not fit is
+ * simply not shown, and the council index (Agent C) lists the rest.
+ */
+
+import type { FeatureCollection } from "geojson";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useMap } from "react-map-gl/maplibre";
+import {
+	clearOwnLabels,
+	labelsOf,
+	placeLabel,
+	useOverlayUpdate,
+} from "../../map/overlay";
+import {
+	areaSlots,
+	measureLabel,
+	placeGreedy,
+	rectInsideViewport,
+	type Candidate,
+	type Slot,
+} from "../../map/labelPlacement";
+import { zoomBand, councilEmphasis, councilLabelsAllowed } from "../../map/zoomBands";
+import { toLgaLabels } from "./index";
+
+/** Registry owner of this pass (first label pass; see src/map/overlay.ts). */
+export const LGA_LABELS_OWNER = "lgas";
+/** Registry owner of the point-symbol pass placed before every label. */
+export const MARKERS_OWNER = "markers";
+
+const MARGIN = 60;
+
+/** The label polygon's bbox size on screen — the greedy priority. */
+const px = (
+	map: { project: (p: [number, number]) => { x: number; y: number } },
+	box: [number, number, number, number],
+) => {
+	const a = map.project([box[0], box[1]]);
+	const b = map.project([box[2], box[3]]);
+	return { width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y) };
+};
+
+	const hide = (element: HTMLDivElement): void => {
+		if (element.style.display !== "none") element.style.display = "none";
+	};
+
+export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
+	const { current: map } = useMap();
+	const labels = useMemo(() => toLgaLabels(lgas), [lgas]);
+	const elements = useRef(new Map<string, HTMLDivElement>());
+	/** measured text sizes (offsetWidth is 0 while display:none) */
+	const textSizes = useRef(new Map<string, { w: number; h: number }>());
+
+	const update = useCallback(() => {
+		if (!map) return;
+		// reclaim this layer's rectangles before placing this frame
+		clearOwnLabels(LGA_LABELS_OWNER);
+		const width = map.getCanvas().clientWidth;
+		const height = map.getCanvas().clientHeight;
+		const zoom = map.getZoom();
+		const band = zoomBand(zoom);
+		if (!councilLabelsAllowed(band)) {
+			for (const element of elements.current.values()) hide(element);
+			return;
+		}
+		const emphasis = councilEmphasis(zoom);
+		const opacity = emphasis.toFixed(2);
+		const dim = band === "transition";
+		// point symbols placed earlier this frame; never another label
+		const blocked = labelsOf(MARKERS_OWNER);
+
+		// pass 1 — candidates: geometry and text sizes, no visibility writes
+		const entries: {
+			id: string;
+			element: HTMLDivElement;
+			candidate: Candidate<string>;
+		}[] = [];
+		const skipped: HTMLDivElement[] = [];
+		for (const label of labels) {
+			const element = elements.current.get(label.id);
+			if (!element || !label.anchor) continue;
+			const point = map.project(label.anchor);
+			if (
+				point.x < -MARGIN ||
+				point.y < -MARGIN ||
+				point.x > width + MARGIN ||
+				point.y > height + MARGIN
+			) {
+				skipped.push(element);
+				continue;
+			}
+			const size = measureLabel(label.id, element, textSizes.current);
+			const slots: Slot[] = areaSlots(point, size.w, size.h).filter(
+				(slot) => rectInsideViewport(slot.rect, width, height),
+			);
+			if (slots.length === 0) {
+				skipped.push(element);
+				continue;
+			}
+			const box = label.box ? px(map, label.box) : { width: 0, height: 0 };
+			entries.push({
+				id: label.id,
+				element,
+				candidate: {
+					key: label.id,
+					priority: box.width * box.height,
+					slots,
+				},
+			});
+		}
+
+		// pass 2 — greedy: biggest council first, first free slot wins
+		const placed = placeGreedy(
+			entries.map((entry) => entry.candidate),
+			blocked,
+		);
+
+		// pass 3 — one write per element (31 elements: no write cache needed)
+		for (const element of skipped) hide(element);
+		for (const entry of entries) {
+			const slot = placed.get(entry.id);
+			const element = entry.element;
+			if (!slot) {
+				hide(element);
+				continue;
+			}
+			element.style.display = "";
+			element.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
+			element.style.opacity = opacity;
+			element.classList.toggle("is-dim", dim);
+			// publish for every later pass (CBD callout, centre names, localities…)
+			placeLabel(LGA_LABELS_OWNER, slot.rect);
+		}
+	}, [map, labels]);
+
+	// seed text sizes before the first map update hides elements: hidden
+	// elements cannot be measured (offsetWidth is 0 while display:none), and
+	// without seeded sizes the greedy pass would compare empty rects. Effects
+	// run in declaration order, so this sits above useOverlayUpdate.
+	useEffect(() => {
+		for (const label of labels) {
+			const element = elements.current.get(label.id);
+			if (element) measureLabel(label.id, element, textSizes.current);
+		}
+	}, [labels]);
+
+	useOverlayUpdate(map, update);
+
+	// re-measure once the webfont has settled; unhide briefly so sizes are
+	// real, then restore and place again
+	useEffect(() => {
+		let alive = true;
+		document.fonts?.ready.then(() => {
+			if (!alive) return;
+			const hidden: HTMLDivElement[] = [];
+			for (const [id, element] of elements.current) {
+				if (element.style.display === "none") {
+					element.style.display = "";
+					hidden.push(element);
+				}
+				measureLabel(id, element, textSizes.current);
+			}
+			for (const element of hidden) element.style.display = "none";
+			update();
+		});
+		return () => {
+			alive = false;
+		};
+	}, [update]);
+
+	return (
+		<div className="lga-labels" aria-hidden="true">
+			{labels.map((label) => (
+				<div
+					key={label.id}
+					ref={(element) => {
+						if (element) elements.current.set(label.id, element);
+						else elements.current.delete(label.id);
+					}}
+					className="lga-label"
+					data-lga-id={label.id}
+				>
+					{label.name}
+				</div>
+			))}
+		</div>
+	);
+}

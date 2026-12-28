@@ -19,11 +19,13 @@ import { labelAnchor } from "../../map/geometry";
 import {
         clearOwnLabels,
         headerReservedTop,
+	labelFrame,
         placeLabel,
         rectsOverlap,
         useOverlayUpdate,
         type LabelRect,
 } from "../../map/overlay";
+import { localityLabelsAllowed, zoomBand } from "../../map/zoomBands";
 
 type Label = {
         id: string;
@@ -145,6 +147,14 @@ export default function SuburbLabels({
                 // reclaim this layer's rectangles from the registry
                 // before placing this frame's (see src/map/overlay.ts)
                 clearOwnLabels("suburbs");
+			// overview band: no locality name at all (spec §8.1) — not even a
+			// hovered or selected one; the preview panel carries the name
+			if (!localityLabelsAllowed(zoomBand(map.getZoom()))) {
+				for (const element of elements.current.values())
+					if (element.style.display !== "none")
+						element.style.display = "none";
+				return;
+			}
                 const width = map.getCanvas().clientWidth;
                 const height = map.getCanvas().clientHeight;
                 const min = labelMinPixels;
@@ -228,7 +238,9 @@ export default function SuburbLabels({
 
                 // pass 2 — greedy placement: highlighted first, then biggest;
                 // a label whose text would overlap an already-placed one hides
-                const placed: Rect[] = [];
+                // Localities yield to every earlier pass (point symbols, council names,
+				// the CBD callout, centre names — registry order in overlay.ts)
+				const placed: Rect[] = [...labelFrame("suburbs")];
                 const order = candidates
                         .filter((c) => c.area >= 0)
                         .sort((a, b) =>

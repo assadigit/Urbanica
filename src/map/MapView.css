@@ -8,7 +8,18 @@
         --u-text: #1d1d1f;
         --u-accent: #1a5cff;
         --u-label: #6b7280;
-        --u-land: #f7f8fa;
+        --u-canvas: #ffffff;
+        --u-land: #f4f6f8;
+        --u-perimeter: #1f7a8c;
+        --u-council-label: #1d1d1f;
+        --u-central-city: #8a5a00;
+        --u-central-city-ink: #6b4500;
+        --u-centre-dot: #1d1d1f;
+        --u-centre-future: #8e8e93;
+        --u-centre-label: #3a3a3c;
+        --u-centre-label-future: #6e6e73;
+        --u-precinct-outline: #c9b37e;
+        --u-precinct-label: #7a6330;
         --u-water: #7a8ea3;
         --u-park-label: #4d7a56;
         --u-street-label: #5f6b7c;
@@ -20,7 +31,7 @@
         inline-size: 100%;
         block-size: 100dvh;
         overflow: hidden;
-        background-color: var(--u-land);
+        background-color: var(--u-canvas);
         color: var(--u-text);
         font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
 }
@@ -34,6 +45,10 @@
 
 /* ---- name overlays -------------------------------------------------- */
 
+.lga-labels,
+.cbd-callout-layer,
+.centre-labels,
+.precinct-labels,
 .suburb-labels,
 .water-labels,
 .station-labels,
@@ -212,6 +227,178 @@
 
 @media (prefers-reduced-motion: reduce) {
         .zoom-button {
+                transition: none;
+        }
+}
+
+/* ---- geographic-integrity overlays (src/map/theme.ts mirrors) -------- */
+
+/* Council names: the overview's primary labels — larger, semibold, dark,
+   wrapping at ~10em so long names stay over their council. The fade through
+   the transition band is zoom-driven (inline opacity, see LgaLabels); the
+   transition below only softens the steps between frames. */
+.lga-label {
+        position: absolute;
+        top: 0;
+        left: 0;
+        max-width: 10em;
+        padding: 1px 3px;
+        font-size: 13.5px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        line-height: 1.2;
+        text-align: center;
+        color: var(--u-council-label);
+        text-shadow:
+                0 0 3px var(--u-land),
+                0 0 6px var(--u-land);
+        will-change: transform;
+        transition: opacity 180ms ease-out;
+}
+
+.lga-label.is-dim {
+        letter-spacing: 0.005em;
+}
+
+@media (max-width: 768px) {
+        .lga-label {
+                font-size: 12px;
+                font-weight: 600;
+        }
+}
+
+/* CBD callout: a small pill beside the true geometry with a leader line;
+   the dot sits on the geometry itself whenever the polygon is tiny. */
+.cbd-leader {
+        position: absolute;
+        inset: 0;
+        overflow: visible;
+        pointer-events: none;
+}
+
+.cbd-leader-line {
+        stroke: var(--u-central-city);
+        stroke-width: 1.25;
+}
+
+.cbd-anchor {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 2px solid var(--u-central-city);
+        background-color: #ffffff;
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
+        will-change: transform;
+}
+
+.cbd-callout {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid var(--u-central-city);
+        background-color: rgba(255, 255, 255, 0.92);
+        color: var(--u-central-city-ink);
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        line-height: 1.3;
+        white-space: nowrap;
+        box-shadow: 0 1px 3px rgba(29, 29, 31, 0.12);
+        will-change: transform;
+}
+
+/* Strategic-centre markers: a 44 px tap target with a 10 px visible dot;
+   future centres are a hollow dashed ring in the future tone. */
+.centre-markers {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+}
+
+.centre-marker {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        display: grid;
+        place-items: center;
+        pointer-events: auto;
+        cursor: pointer;
+        will-change: transform;
+}
+
+.centre-marker-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: var(--u-centre-dot);
+        box-shadow:
+                0 0 0 2px #ffffff,
+                0 0 0 3px rgba(29, 29, 31, 0.15);
+}
+
+.centre-marker[data-status="future"] .centre-marker-dot {
+        background-color: #ffffff;
+        border: 2px dashed var(--u-centre-future);
+        box-shadow: 0 0 0 2px #ffffff;
+}
+
+.centre-marker:focus-visible {
+        outline: 2px solid var(--u-accent);
+        outline-offset: 2px;
+        border-radius: 50%;
+}
+
+.centre-label {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 1px 2px;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        line-height: 1.25;
+        color: var(--u-centre-label);
+        white-space: nowrap;
+        text-shadow:
+                0 0 3px var(--u-land),
+                0 0 6px var(--u-land);
+        will-change: transform;
+}
+
+.centre-label[data-status="future"] {
+        color: var(--u-centre-label-future);
+        font-style: italic;
+}
+
+.precinct-label {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 1px 2px;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--u-precinct-label);
+        white-space: nowrap;
+        text-shadow:
+                0 0 3px #ffffff,
+                0 0 5px #ffffff;
+        will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+        .lga-label {
                 transition: none;
         }
 }
