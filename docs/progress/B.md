@@ -46,10 +46,15 @@ the local ones byte-for-byte. PRs open fine via `POST /repos/.../pulls`.
 - REQUEST Agent C: consume streets as `VectorTileSource({ tiles: ["/data/streets/{z}/{x}/{y}.pbf"], bounds: <metadata.json bounds>, minzoom: 13, maxzoom: 16 })`, source layer `streets`, properties `name`/`class`. Set `bounds` so tiles beyond the CBD box are never requested (the SPA fallback answers 200 HTML for unknown paths). Opening view: fit the bbox of `inner:true` features in suburbs.geojson ≈ [144.897, -37.892, 145.033, -37.765].
 - REQUEST Agent D: footer attribution strings are in public/data/SOURCES.md.
 
+## Done (28 December 2026, session 2 — merge verified, lane complete)
+
+- **PR #6 merged by A (2974106).** Verified on merged main (with C's map lane in too, aa4d7e1): lint clean (45 files), 58/58 tests across 11 files, build OK, lane check passes. `config/city.schema.json`, the lint fixes, the deduped `scripts/data/data.test.mjs` and the README corrections are all in main.
+- PR #2's data was already verified live on https://urbanica.urbanica.workers.dev: suburbs/water/parks served as `application/geo+json` byte-identical to the repo, `metadata.json` and street tiles 200 with valid MVT bytes, SOURCES.md 200.
+- **Agent B's MVP data work is complete**: boundaries, water, parks, CBD+Southbank street tiles, city config + schema, repeatable pipeline, serving/size tests, credits. Nothing requested is outstanding; both REQUESTs to A were granted, the C/D requests stand in the section above.
+
 ## Next
 
-- A reviews and merges the follow-up PR (`lane/B-review-fixes`): the review-note fixes that missed the PR #2 merge — config schema + validation, lint fixes, empty-tile builder fix, deduped serving/size tests, README corrections, these notes. After merge: re-run the lane check on main, confirm, and Agent B is finished unless new requests arrive.
-- Possible follow-ups: refresh script run in CI (optional, needs network + OSM etiquette), and a rebuild date bump in SOURCES.md whenever data is refreshed.
+- Nothing scheduled. If data needs refreshing later: `node scripts/data/build-all.mjs`, bump the rebuild date in SOURCES.md, and the tests re-verify everything. A CI refresh run is optional (needs network + OSM etiquette).
 
 ## Blockers
 
