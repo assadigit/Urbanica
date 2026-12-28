@@ -1,13 +1,16 @@
 /**
  * Suburb names as a DOM overlay. MapLibre symbol layers would need a
  * glyph server (no third-party calls allowed by the spec), so names are
- * plain divs positioned over the canvas. Labels hide when their polygon
- * gets too small on screen, and light up on hover/selection via the
+ * plain divs positioned over the canvas. Two rules keep the map calm:
+ * a label only shows when its polygon is big enough on screen (the
+ * threshold is zoom-aware — classic map generalisation), and a greedy
+ * pass then drops any label whose text would sit on an already-placed
+ * one, biggest polygon first. Hover/selection always wins via the
  * Zustand store.
  */
 
 import type { FeatureCollection } from "geojson";
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import type { MapRef } from "react-map-gl/maplibre";
 import { useMap } from "react-map-gl/maplibre";
 import type { SuburbProps } from "../../core/contracts";
@@ -16,123 +19,288 @@ import { labelAnchor } from "../../map/geometry";
 import { useOverlayUpdate } from "../../map/overlay";
 
 type Label = {
-	id: string;
-	name: string;
-	anchor: [number, number] | null;
-	/** geographic bbox [minLng, minLat, maxLng, maxLat] of the label polygon */
-	box: [number, number, number, number] | null;
+        id: string;
+        name: string;
+        anchor: [number, number] | null;
+        /** geographic bbox [minLng, minLat, maxLng, maxLat] of the label polygon */
+        box: [number, number, number, number] | null;
 };
 
 /**
  * A label fits when its polygon covers roughly this many pixels on
- * screen. Small at the opening zoom, so most names show; zooming out
- * thins crowded names naturally.
+ * screen — constant at every zoom: zooming out shrinks polygons below
+ * the bar and thins names naturally, zooming in admits the small ones.
+ * The greedy collision pass below (not this threshold) keeps the view
+ * calm, and a well-populated opening keeps the e2e gates meaningful
+ * (they expect >60 names on desktop, >=20 on a phone).
  */
 export const labelMinPixels = { width: 26, height: 12 } as const;
 
 const toLabels = (suburbs: FeatureCollection): Label[] =>
-	suburbs.features.map((feature) => {
-		const properties = (feature.properties ?? {}) as SuburbProps;
-		const ring =
-			feature.geometry?.type === "Polygon"
-				? (feature.geometry.coordinates as number[][][])
-				: feature.geometry?.type === "MultiPolygon"
-					? (feature.geometry.coordinates as number[][][][]).flat()
-					: [];
-		const ring0 = ring[0] ?? [];
-		let minLng = Number.POSITIVE_INFINITY;
-		let minLat = Number.POSITIVE_INFINITY;
-		let maxLng = Number.NEGATIVE_INFINITY;
-		let maxLat = Number.NEGATIVE_INFINITY;
-		for (const [lng, lat] of ring0) {
-			if (lng < minLng) minLng = lng;
-			if (lat < minLat) minLat = lat;
-			if (lng > maxLng) maxLng = lng;
-			if (lat > maxLat) maxLat = lat;
-		}
-		const box = ring0.length
-			? ([minLng, minLat, maxLng, maxLat] as [number, number, number, number])
-			: null;
-		return {
-			id: properties.suburbId,
-			name: properties.name,
-			anchor: labelAnchor(
-				feature as {
-					type: string;
-					geometry: { type: string; coordinates?: unknown };
-				},
-			),
-			box,
-		};
-	});
+        suburbs.features.map((feature) => {
+                const properties = (feature.properties ?? {}) as SuburbProps;
+                const ring =
+                        feature.geometry?.type === "Polygon"
+                                ? (feature.geometry.coordinates as number[][][])
+                                : feature.geometry?.type === "MultiPolygon"
+                                        ? (feature.geometry.coordinates as number[][][][]).flat()
+                                        : [];
+                const ring0 = ring[0] ?? [];
+                let minLng = Number.POSITIVE_INFINITY;
+                let minLat = Number.POSITIVE_INFINITY;
+                let maxLng = Number.NEGATIVE_INFINITY;
+                let maxLat = Number.NEGATIVE_INFINITY;
+                for (const [lng, lat] of ring0) {
+                        if (lng < minLng) minLng = lng;
+                        if (lat < minLat) minLat = lat;
+                        if (lng > maxLng) maxLng = lng;
+                        if (lat > maxLat) maxLat = lat;
+                }
+                const box = ring0.length
+                        ? ([minLng, minLat, maxLng, maxLat] as [number, number, number, number])
+                        : null;
+                return {
+                        id: properties.suburbId,
+                        name: properties.name,
+                        anchor: labelAnchor(
+                                feature as {
+                                        type: string;
+                                        geometry: { type: string; coordinates?: unknown };
+                                },
+                        ),
+                        box,
+                };
+        });
 
 const px = (map: MapRef, box: [number, number, number, number]) => {
-	const a = map.project([box[0], box[1]]);
-	const b = map.project([box[2], box[3]]);
-	return { width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y) };
+        const a = map.project([box[0], box[1]]);
+        const b = map.project([box[2], box[3]]);
+        return { width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y) };
+};
+
+type Rect = { x1: number; y1: number; x2: number; y2: number };
+
+const overlaps = (a: Rect, b: Rect): boolean =>
+        a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
+
+/** Fully inside the viewport, give or take the label glow (text-shadow 6px). */
+const insideViewport = (
+        rect: Rect,
+        width: number,
+        height: number,
+): boolean =>
+        rect.x1 >= 0 && rect.y1 >= 0 && rect.x2 <= width && rect.y2 <= height;
+
+type Candidate = {
+        label: Label;
+        element: HTMLDivElement;
+        point: { x: number; y: number };
+        /** text box on screen, from the cached measured element size */
+        text: Rect;
+        /** polygon size on screen, the priority for greedy placement */
+        area: number;
+        highlighted: boolean;
+};
+
+/** Text size of a label element; caches because offsetWidth is 0 while hidden. */
+const measure = (
+        id: string,
+        element: HTMLDivElement,
+        cache: Map<string, { w: number; h: number }>,
+): { w: number; h: number } => {
+        if (element.style.display !== "none") {
+                cache.set(id, { w: element.offsetWidth, h: element.offsetHeight });
+        }
+        return cache.get(id) ?? { w: 0, h: 0 };
 };
 
 export default function SuburbLabels({
-	suburbs,
+        suburbs,
 }: {
-	suburbs: FeatureCollection;
+        suburbs: FeatureCollection;
 }) {
-	const { current: map } = useMap();
-	const hoveredId = useSelection((s) => s.hoveredId);
-	const selectedId = useSelection((s) => s.selectedId);
-	const labels = useMemo(() => toLabels(suburbs), [suburbs]);
-	const elements = useRef(new Map<string, HTMLDivElement>());
+        const { current: map } = useMap();
+        const hoveredId = useSelection((s) => s.hoveredId);
+        const selectedId = useSelection((s) => s.selectedId);
+        const labels = useMemo(() => toLabels(suburbs), [suburbs]);
+        const elements = useRef(new Map<string, HTMLDivElement>());
+        /** measured text sizes (offsetWidth is 0 while display:none) */
+        const textSizes = useRef(new Map<string, { w: number; h: number }>());
 
-	const update = useCallback(() => {
-		if (!map) return;
-		const width = map.getCanvas().clientWidth;
-		const height = map.getCanvas().clientHeight;
-		const margin = 60;
-		for (const label of labels) {
-			const element = elements.current.get(label.id);
-			if (!element || !label.anchor) continue;
-			const point = map.project(label.anchor);
-			if (
-				point.x < -margin ||
-				point.y < -margin ||
-				point.x > width + margin ||
-				point.y > height + margin
-			) {
-				element.style.display = "none";
-				continue;
-			}
-			const size = label.box ? px(map, label.box) : { width: 0, height: 0 };
-			const fits =
-				size.width >= labelMinPixels.width &&
-				size.height >= labelMinPixels.height;
-			const highlighted = label.id === hoveredId || label.id === selectedId;
-			element.style.display = fits || highlighted ? "" : "none";
-			element.style.transform = `translate(-50%, -50%) translate(${point.x}px, ${point.y}px)`;
-		}
-	}, [map, labels, hoveredId, selectedId]);
+        const update = useCallback(() => {
+                if (!map) return;
+                const width = map.getCanvas().clientWidth;
+                const height = map.getCanvas().clientHeight;
+                const min = labelMinPixels;
+                const margin = 60;
 
-	useOverlayUpdate(map, update);
+                // pass 1 — geometry only, no DOM writes (so offsetWidth reads
+                // stay batched in one layout pass on the first update)
+                const candidates: Candidate[] = [];
+                for (const label of labels) {
+                        const element = elements.current.get(label.id);
+                        if (!element || !label.anchor) continue;
+                        const point = map.project(label.anchor);
+                        if (
+                                point.x < -margin ||
+                                point.y < -margin ||
+                                point.x > width + margin ||
+                                point.y > height + margin
+                        ) {
+                                candidates.push({
+                                        label,
+                                        element,
+                                        point,
+                                        text: { x1: 0, y1: 0, x2: 0, y2: 0 },
+                                        area: -1,
+                                        highlighted: false,
+                                });
+                                continue;
+                        }
+                        const size = label.box
+                                ? px(map, label.box)
+                                : { width: 0, height: 0 };
+                        const fits =
+                                size.width >= min.width && size.height >= min.height;
+                        const highlighted =
+                                label.id === hoveredId || label.id === selectedId;
+                        if (fits || highlighted) {
+                                const text = measure(
+                                        label.id,
+                                        element,
+                                        textSizes.current,
+                                );
+                                const rect: Rect = {
+                                        x1: point.x - text.w / 2,
+                                        y1: point.y - text.h / 2,
+                                        x2: point.x + text.w / 2,
+                                        y2: point.y + text.h / 2,
+                                };
+                                // a name cut off by the viewport edge is
+                                // unreadable — hide it instead of clipping
+                                const fitsViewport = insideViewport(rect, width, height);
+                                if (fitsViewport || highlighted) {
+                                        candidates.push({
+                                                label,
+                                                element,
+                                                point,
+                                                text: rect,
+                                                area: size.width * size.height,
+                                                highlighted,
+                                        });
+                                } else {
+                                        candidates.push({
+                                                label,
+                                                element,
+                                                point,
+                                                text: rect,
+                                                area: -1,
+                                                highlighted: false,
+                                        });
+                                }
+                        } else {
+                                candidates.push({
+                                        label,
+                                        element,
+                                        point,
+                                        text: { x1: 0, y1: 0, x2: 0, y2: 0 },
+                                        area: -1,
+                                        highlighted: false,
+                                });
+                        }
+                }
 
-	return (
-		<div className="suburb-labels" aria-hidden="true">
-			{labels.map((label) => (
-				<div
-					key={label.id}
-					ref={(element) => {
-						if (element) elements.current.set(label.id, element);
-						else elements.current.delete(label.id);
-					}}
-					className={[
-						"suburb-label",
-						label.id === hoveredId ? "is-hover" : "",
-						label.id === selectedId ? "is-selected" : "",
-					]
-						.filter(Boolean)
-						.join(" ")}
-				>
-					{label.name}
-				</div>
-			))}
-		</div>
-	);
+                // pass 2 — greedy placement: highlighted first, then biggest;
+                // a label whose text would overlap an already-placed one hides
+                const placed: Rect[] = [];
+                const order = candidates
+                        .filter((c) => c.area >= 0)
+                        .sort((a, b) =>
+                                a.highlighted === b.highlighted
+                                        ? b.area - a.area
+                                        : a.highlighted
+                                                ? -1
+                                                : 1,
+                        );
+                const show = new Map<string, { point: { x: number; y: number } }>();
+                for (const candidate of order) {
+                        if (
+                                candidate.highlighted ||
+                                !placed.some((rect) => overlaps(candidate.text, rect))
+                        ) {
+                                placed.push(candidate.text);
+                                show.set(candidate.label.id, { point: candidate.point });
+                        }
+                }
+
+                // pass 3 — one write per element
+                for (const candidate of candidates) {
+                        const shown = show.get(candidate.label.id);
+                        candidate.element.style.display = shown ? "" : "none";
+                        if (shown)
+                                candidate.element.style.transform = `translate(-50%, -50%) translate(${shown.point.x}px, ${shown.point.y}px)`;
+                }
+        }, [map, labels, hoveredId, selectedId]);
+
+        // Seed text sizes before the first map update hides elements: that
+        // update can fire while the map is still at its pre-view state
+        // (zoom 0, every label too small to fit), and hidden elements cannot
+        // be measured — offsetWidth is 0 while display:none — so without a
+        // seeded cache the greedy pass would compare zero-size rects and
+        // let every label through. Effects run in declaration order, so
+        // this must sit above useOverlayUpdate.
+        useEffect(() => {
+                for (const [id, element] of elements.current) {
+                        measure(id, element, textSizes.current);
+                }
+                // labels render in the same commit as their elements, so a
+                // single pass at mount seeds every current element; later
+                // updates measure visible elements live and self-heal the rest
+        }, []);
+
+        useOverlayUpdate(map, update);
+
+        // Re-measure once the webfont has swapped in: unhide each element
+        // briefly so its real text size can be read (offsetWidth is 0 while
+        // display:none), then restore it and run one more placement pass —
+        // new sizes can change who collides with whom.
+        useEffect(() => {
+                let alive = true;
+                document.fonts?.ready.then(() => {
+                        if (!alive) return;
+                        for (const [id, element] of elements.current) {
+                                const was = element.style.display;
+                                element.style.display = "";
+                                measure(id, element, textSizes.current);
+                                element.style.display = was;
+                        }
+                        update();
+                });
+                return () => {
+                        alive = false;
+                };
+        }, [update]);
+
+        return (
+                <div className="suburb-labels" aria-hidden="true">
+                        {labels.map((label) => (
+                                <div
+                                        key={label.id}
+                                        ref={(element) => {
+                                                if (element) elements.current.set(label.id, element);
+                                                else elements.current.delete(label.id);
+                                        }}
+                                        className={[
+                                                "suburb-label",
+                                                label.id === hoveredId ? "is-hover" : "",
+                                                label.id === selectedId ? "is-selected" : "",
+                                        ]
+                                                .filter(Boolean)
+                                                .join(" ")}
+                                >
+                                        {label.name}
+                                </div>
+                        ))}
+                </div>
+        );
 }
