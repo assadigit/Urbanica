@@ -84,7 +84,64 @@ test("clicking a suburb locks it; Escape clears", async ({ page }) => {
 	// click time (SPEC: "hover previews"). Without this, a WebKit click on
 	// a subtly stale coordinate silently cleared the selection instead.
 	await page.mouse.move(x, y);
-	await expect(page.locator(".suburb-label.is-hover")).toHaveText("Carlton");
+	const hover = page.locator(".suburb-label.is-hover");
+	try {
+		await expect(hover).toHaveText("Carlton");
+	} catch (error) {
+		// WebKit failed here on CI (no is-hover at all). Dump everything
+		// that discriminates the causes so the error names the culprit.
+		const diag = await page.evaluate(
+			({ x, y }) => {
+				const canvas = document.querySelector(".maplibregl-canvas");
+				const rect = canvas.getBoundingClientRect();
+				const stack = document
+					.elementsFromPoint(x, y)
+					.map((e) => `${e.tagName}${e.className ? `.${String(e.className).slice(0, 30)}` : ""}`);
+				// a synthetic mousemove straight at the canvas: if this
+				// produces is-hover, MapLibre is fine and the browser input
+				// pipeline is the culprit (and vice versa)
+				canvas.dispatchEvent(
+					new MouseEvent("mousemove", {
+						bubbles: true,
+						clientX: x,
+						clientY: y,
+					}),
+				);
+				return new Promise((resolve) => {
+					setTimeout(() => {
+						resolve({
+							dpr: window.devicePixelRatio,
+							canvasCss: {
+								w: Math.round(rect.width),
+								h: Math.round(rect.height),
+							},
+							canvasBacking: { w: canvas.width, h: canvas.height },
+							atPoint: stack.slice(0, 6),
+							anyHoverBeforeSynthetic: document.querySelector(
+								".suburb-label.is-hover",
+							)
+								? document.querySelector(".suburb-label.is-hover")
+										?.textContent
+								: null,
+							anyHoverAfterSynthetic: document.querySelector(
+								".suburb-label.is-hover",
+							)
+								? document.querySelector(".suburb-label.is-hover")
+										?.textContent
+								: null,
+							visibleLabels: [...document.querySelectorAll(".suburb-label")].filter(
+								(e) => (e as HTMLElement).style.display !== "none",
+							).length,
+						});
+					}, 400);
+				});
+			},
+			{ x, y },
+		);
+		throw new Error(
+			`hover did not lock Carlton. diagnostics: ${JSON.stringify(diag)}\n${error}`,
+		);
+	}
 
 	// the label overlay is aria-hidden with pointer-events: none, so the
 	// click lands on the map canvas underneath
