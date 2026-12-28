@@ -1,0 +1,238 @@
+{
+  "generatedAt": "2026-12-28T20:24:52.298Z",
+  "sources": {
+    "planZone": {
+      "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Planning/FeatureServer/3/query?where=zone_code+LIKE+%27ACZ%25%27&outFields=*&f=geojson&outSR=4326&resultRecordCount=2000",
+      "featureCount": 214,
+      "lastEditDate": "2026-12-26T01:20:26.422Z"
+    },
+    "locality": {
+      "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/11/query?where=locality_name%3D%27EPPING%27+OR+locality_name%3D%27FOOTSCRAY%27+OR+locality_name%3D%27FRANKSTON%27+OR+locality_name%3D%27NARRE+WARREN%27+OR+locality_name%3D%27RINGWOOD%27+OR+locality_name%3D%27SUNSHINE%27+OR+locality_name%3D%27MELBOURNE%27&outFields=*&f=geojson&outSR=4326&resultRecordCount=2000",
+      "featureCount": 7
+    }
+  },
+  "centres": [
+    {
+      "centreId": "epping",
+      "status": "published",
+      "method": "acz-point-on-surface (ACZ1)",
+      "polygonPfis": [
+        3091904,
+        3091909,
+        3091820,
+        3091907,
+        3099717,
+        3091906,
+        3091829,
+        3091908
+      ],
+      "polygonCount": 8,
+      "localityTally": {
+        "EPPING": 7,
+        "LALOR": 1
+      },
+      "bbox": [
+        145.01013,
+        -37.66252,
+        145.03504,
+        -37.6432
+      ],
+      "point": [
+        145.01758,
+        -37.64748
+      ],
+      "clearanceM": 404,
+      "positionalUncertaintyM": 1550,
+      "crossCheckUrl": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/11/query?geometry=%7B%22xmin%22%3A144.990128884594%2C%22ymin%22%3A-37.6825188973311%2C%22xmax%22%3A145.05503714801%2C%22ymax%22%3A-37.623198989233295%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=locality_name%2Cpfi&f=geojson&outSR=4326"
+    },
+    {
+      "centreId": "footscray",
+      "status": "published",
+      "method": "acz-point-on-surface (ACZ1)",
+      "polygonPfis": [
+        3074438,
+        3074436,
+        3074445,
+        4264333,
+        3074435,
+        3099565,
+        3074442,
+        3074437,
+        3074439,
+        3074443,
+        3074441,
+        3074431,
+        3074434,
+        3074433
+      ],
+      "polygonCount": 14,
+      "localityTally": {
+        "FOOTSCRAY": 13,
+        "SEDDON": 1
+      },
+      "bbox": [
+        144.88989,
+        -37.80758,
+        144.91241,
+        -37.79465
+      ],
+      "point": [
+        144.90286,
+        -37.80277
+      ],
+      "clearanceM": 188,
+      "positionalUncertaintyM": 1250,
+      "crossCheckUrl": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/11/query?geometry=%7B%22xmin%22%3A144.86988978805698%2C%22ymin%22%3A-37.8275820843483%2C%22xmax%22%3A144.932414921635%2C%22ymax%22%3A-37.774652801966496%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=locality_name%2Cpfi&f=geojson&outSR=4326"
+    },
+    {
+      "centreId": "frankston",
+      "status": "published",
+      "method": "acz-point-on-surface (ACZ1)",
+      "polygonPfis": [
+        4284875,
+        4284876,
+        4284878,
+        4284879,
+        4284877,
+        4284882,
+        4284881,
+        4284874,
+        4285461
+      ],
+      "polygonCount": 9,
+      "localityTally": {
+        "FRANKSTON": 9
+      },
+      "bbox": [
+        145.11851,
+        -38.14742,
+        145.13583,
+        -38.12864
+      ],
+      "point": [
+        145.12307,
+        -38.14449
+      ],
+      "clearanceM": 191,
+      "positionalUncertaintyM": 1300,
+      "crossCheckUrl": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/11/query?geometry=%7B%22xmin%22%3A145.09851198816398%2C%22ymin%22%3A-38.167420388714504%2C%22xmax%22%3A145.155826198697%2C%22ymax%22%3A-38.108639904067395%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=locality_name%2Cpfi&f=geojson&outSR=4326"
+    },
+    {
+      "centreId": "fountain-gate-narre-warren",
+      "status": "published",
+      "method": "acz-point-on-surface (ACZ2)",
+      "polygonPfis": [
+        3100786,
+        1743180,
+        1743179
+      ],
+      "polygonCount": 3,
+      "localityTally": {
+        "NARRE WARREN": 3
+      },
+      "bbox": [
+        145.29594,
+        -38.02832,
+        145.31915,
+        -38.01456
+      ],
+      "point": [
+        145.30348,
+        -38.018
+      ],
+      "clearanceM": 300,
+      "positionalUncertaintyM": 1300,
+      "crossCheckUrl": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/11/query?geometry=%7B%22xmin%22%3A145.275942923746%2C%22ymin%22%3A-38.048316089797005%2C%22xmax%22%3A145.339148691951%2C%22ymax%22%3A-37.9945600263168%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=locality_name%2Cpfi&f=geojson&outSR=4326"
+    },
+    {
+      "centreId": "ringwood",
+      "status": "published",
+      "method": "acz-point-on-surface (ACZ1)",
+      "polygonPfis": [
+        1725674,
+        4368221,
+        1725815,
+        1725671,
+        1725677,
+        1725670,
+        1725675,
+        1725664,
+        4368219,
+        1725678,
+        1725673,
+        1725672,
+        1725665
+      ],
+      "polygonCount": 13,
+      "localityTally": {
+        "RINGWOOD": 12,
+        "RINGWOOD EAST": 1
+      },
+      "bbox": [
+        145.21347,
+        -37.81941,
+        145.24139,
+        -37.8108
+      ],
+      "point": [
+        145.22369,
+        -37.81387
+      ],
+      "clearanceM": 309,
+      "positionalUncertaintyM": 1350,
+      "crossCheckUrl": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/11/query?geometry=%7B%22xmin%22%3A145.193474470697%2C%22ymin%22%3A-37.8394141580889%2C%22xmax%22%3A145.261394771786%2C%22ymax%22%3A-37.790796805842%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=locality_name%2Cpfi&f=geojson&outSR=4326"
+    },
+    {
+      "centreId": "sunshine",
+      "status": "published",
+      "method": "acz-point-on-surface (ACZ1)",
+      "polygonPfis": [
+        4264326,
+        4264331,
+        4264327,
+        4264332,
+        4264328,
+        4264329
+      ],
+      "polygonCount": 6,
+      "localityTally": {
+        "SUNSHINE NORTH": 3,
+        "SUNSHINE": 2,
+        "ALBION": 1
+      },
+      "bbox": [
+        144.82225,
+        -37.79262,
+        144.83921,
+        -37.7741
+      ],
+      "point": [
+        144.83059,
+        -37.78111
+      ],
+      "clearanceM": 209,
+      "positionalUncertaintyM": 1300,
+      "crossCheckUrl": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/11/query?geometry=%7B%22xmin%22%3A144.802246693875%2C%22ymin%22%3A-37.812624085937806%2C%22xmax%22%3A144.85921065038002%2C%22ymax%22%3A-37.7541044773244%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=locality_name%2Cpfi&f=geojson&outSR=4326"
+    },
+    {
+      "centreId": "melbourne-central-city",
+      "status": "published",
+      "method": "locality-point-on-surface",
+      "polygonPfis": [
+        "205410007"
+      ],
+      "bbox": [
+        144.95144,
+        -37.85551,
+        144.9891,
+        -37.79943
+      ],
+      "point": [
+        144.9643,
+        -37.81329
+      ],
+      "clearanceM": 711,
+      "positionalUncertaintyM": 3550
+    }
+  ]
+}
