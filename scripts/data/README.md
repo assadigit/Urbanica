@@ -2,15 +2,15 @@
 
 Builds the files served from `public/data/`: suburb boundaries, water, parks,
 and CBD+Southbank street tiles. Repeatable — every knob lives in
-[`config/city.json`](../../config/city.json); the scripts only contain pipeline
-logic. All source URLs and licences are also in the config, and summarised in
-`public/data/SOURCES.md` (shown to users as credits).
+[`config/city.json`](../../config/city.json) (described by
+[`config/city.schema.json`](../../config/city.schema.json)); the scripts only
+contain pipeline logic. All source URLs and licences are also in the config,
+and summarised in `public/data/SOURCES.md` (shown to users as credits).
 
 ## Run
 
 ```bash
-npm install                      # mapshaper (already in devDependencies)
-npm install --no-save geojson-vt@5.0.4 vt-pbf@3.1.3   # until Agent A adds them (REQUEST logged)
+npm install                      # mapshaper, geojson-vt, vt-pbf (all in devDependencies)
 node scripts/data/build-suburbs.mjs    # boundaries first: others depend on these
 node scripts/data/build-water.mjs
 node scripts/data/build-parks.mjs
@@ -70,5 +70,38 @@ new maplibregl.VectorTileSource({
 });
 ```
 
-Missing tiles return 404 — that is expected outside the CBD box; MapLibre
-tolerates it. `metadata.json` in the same directory carries the bounds.
+**Set `bounds` from `metadata.json`** (same directory). On the deployed site
+the SPA fallback (`not_found_handling: single-page-application`) answers every
+unknown path — including a missing `.pbf` — with **200 HTML**, not 404, which
+MapLibre cannot parse. Inside bounds × zooms every tile therefore exists by
+construction: the build script writes all of them, empty ones included.
+`npm test` pins that to the committed files (see below). Local `vite preview`
+differs: it answers 404 for missing files, so test serving on the deployed
+site or with the SPA fallback enabled.
+
+## Tests
+
+Data gates are split by lane, both run with `npm test` (vitest; no network,
+no build):
+
+- `tests/data.test.ts` (Agent A) — the product gates on the shipped files:
+  suburbs carry the `SuburbProps` contract with unique ids and
+  `melbourne`/`carlton` present, water/parks are polygon collections, every
+  street tile decodes with the `streets` source layer, metadata matches the
+  tiles on disk, each file under 25 MiB.
+- `scripts/data/data.test.mjs` (this lane) — what the build owns:
+  - `config/city.json` validates against `config/city.schema.json`
+    (validator included, no extra dependency) and satisfies semantic
+    invariants JSON Schema cannot express (bbox ordering, zoom ordering,
+    31 metro LGAs + Mitchell, inner LGAs ⊆ metro LGAs);
+  - the `inner` flags match the SPEC's inner set (the four extra inner
+    suburbs present and inner, `suburbId` format, flagship parks present);
+  - sizes: every file under 5 MiB and the whole `public/data` directory
+    under 25 MiB;
+  - **streets serving: every tile within `metadata.json` bounds × zooms
+    exists** — a missing tile would get the SPA fallback's 200 HTML, which
+    MapLibre cannot parse. A's decode test only sees tiles that exist, so
+    this coverage check is the guard against the builder ever skipping one.
+
+Tile decode verification offline (not part of `npm test`): the devDependencies
+`pbf` and `@mapbox/vector-tile` decode any `.pbf` directly.

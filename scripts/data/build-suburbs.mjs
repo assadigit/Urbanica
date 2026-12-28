@@ -41,7 +41,7 @@ const metroArea = {
 
 // 3. Localities within the metro bbox
 log("fetching localities with envelope", metro.bboxWgs84);
-let localities = await arcgisGeojson({ url: CONFIG.sources.suburbs.url, where: "1=1", envelope: metro.bboxWgs84, outFields: "locality_name,gazetted_locality_name" });
+const localities = await arcgisGeojson({ url: CONFIG.sources.suburbs.url, where: "1=1", envelope: metro.bboxWgs84, outFields: "locality_name,gazetted_locality_name" });
 if (FETCH_LIMIT > 0) localities.features = localities.features.slice(0, FETCH_LIMIT);
 log(`locality candidates in bbox: ${localities.features.length}`);
 

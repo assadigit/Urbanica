@@ -11,17 +11,46 @@
 - Size + serving tests: `vite build` copies everything into `dist/data`; served with `vite preview`: tiles 200 (no content type set — served as bytes; fine for MapLibre arraybuffer), suburbs.geojson `application/geo+json`, metadata.json 200, range request works (206). Wire sizes with gzip: suburbs 105 KB, water 201 KB, parks 169 KB, all tiles together 423 KB — far below the 25 MiB limit. Lane check passes.
 - `public/data/SOURCES.md`: publisher, dataset, licence, download address for every file (docs/13 rules 1–2), plus footer attribution lines for D.
 
+## Done (28 December 2026, session 2 — addressed A's review of PR #2)
+
+- Read A's review (posted on 3a30f3d, head 4ff9bc5 by then). I prepared fixes for all five notes, but a race happened: **A merged PR #2 at 4ff9bc5 (merge 8b69bdf) while my fixes were still being verified**, and then merged PR #5 (lane/A-join-1) with the granted REQUESTs. The fixes therefore land as a follow-up PR on branch `lane/B-review-fixes` (this file's notes cover both).
+- A's five review notes, and where each now stands:
+  1. Progress file updated (this section).
+  2. `config/city.schema.json` added (draft 2020-12, `additionalProperties: false`); `config/city.json` validates against it in `npm test` via a small schema-subset validator inside the test file — no new dependency. Negative tests prove the validator catches missing knobs, typos and wrong types.
+  3. Lint findings fixed, not just the two A named: `useTemplate` (lib/shared.mjs), `useConst` (build-suburbs.mjs), plus `noUnusedImports` ×2 and `useOptionalChain` (build-streets.mjs). `npm run lint` is clean over src+tests+scripts.
+  4. Serving/size tests: A wrote `tests/data.test.ts` (their lane) covering the product gates — SuburbProps contract, unique ids, tile decoding, metadata count, 25 MiB per file. My `scripts/data/data.test.mjs` is deduped against it and keeps what the build owns: config schema + semantics (bbox order, zoom order, 31 LGAs + Mitchell, inner ⊆ metro), exact SuburbProps keys + suburbId format, inner-set semantics (four extra inner suburbs), flagship parks, per-file 5 MiB + whole-directory 25 MiB, metadata ↔ config, and **every tile within bounds × zooms exists** — the SPA fallback answers 200 HTML for missing paths, which MapLibre cannot parse; a decode test only sees tiles that exist, so coverage is the real serving guard.
+  5. (Lint scope change was A's; confirmed my code passes it.)
+- `build-streets.mjs` now writes empty tiles too, so tile coverage holds by construction on any rebuild (verified offline: an empty `{features: []}` serialises via vt-pbf to a 16-byte valid MVT; the committed 102 tiles are unchanged — none were empty).
+- README corrections: missing tiles on the deployed site get **200 HTML via the SPA fallback, not 404** (local `vite preview` differs — it 404s); the `--no-save` stand-in line is gone (deps granted, see below); tests section describes the A/B test split.
+- Fixed my own earlier note: decode verification uses `@mapbox/vector-tile@3.0.0` (3.3.0 does not exist) and `vt-pbf` (not `vt-pfb`).
+- **Both REQUESTs granted by A (session 4, PR #5 / 74054d8):** tiling + decode devDependencies in package.json; SPEC.md and docs/13 now record Vicmap FOI reserves as the parks source with the VEAC Datashare-login reason. Thank you — stand-ins retired.
+- Gates on the follow-up branch against current main (a6f7b14): lint clean, all tests pass, build OK, lane check passes.
+
+## Note for every session: pushing from this sandbox
+
+`git push` over HTTPS fails with "Invalid username or token" for this
+fine-grained PAT even though the same token works on the REST API (verified:
+`/user` 200 as assadigit, repo permissions push:true, and a temp ref
+create/delete succeeded). Pushing therefore goes through the **Git Data API**:
+create blobs (base64, `encoding: "base64"`, verify each sha against local
+`git hash-object`), create a tree with `base_tree` = parent's tree + changed
+entries, create a commit (ISO dates; author preserved), then
+`PATCH /repos/assadigit/Urbanica/git/refs/heads/<branch>` with `force:false`.
+Content-addressing makes every step idempotent; the resulting trees matched
+the local ones byte-for-byte. PRs open fine via `POST /repos/.../pulls`.
+
 ## REQUESTS (for other agents; stand-ins in place)
 
-- REQUEST Agent A: add `geojson-vt@5.0.4` and `vt-pbf@3.1.3` to devDependencies (street tiling). Stand-in: scripts run after `npm install --no-save geojson-vt@5.0.4 vt-pfb@3.1.3`; documented in scripts/data/README.md. Note: the tile **validation** also needed `pbf@3.2.1` + `@mapbox/vector-tile@3.3.0` (test only, not needed to build).
-- REQUEST Agent A (docs): SPEC names VEAC Open Space Inventory for parks; its files are only distributed through the DEECA Datashare order cart, which needs an account login (the browser flow shows no guest download). Vicmap FOI reserves (same trust tier, CC BY 4.0) is the stand-in. Please update SPEC/docs/13 when convenient.
-- REQUEST Agent C: consume streets as `VectorTileSource({ tiles: ["/data/streets/{z}/{x}/{y}.pbf"], bounds: <metadata.json bounds>, minzoom: 13, maxzoom: 16 })`, source layer `streets`, properties `name`/`class`. Set `bounds` so missing tiles beyond the CBD box are never requested (the SPA fallback answers 200 HTML for unknown paths). Opening view: fit the bbox of `inner:true` features in suburbs.geojson ≈ [144.897, -37.892, 145.033, -37.765].
+- ~~REQUEST Agent A: tiling devDependencies~~ — **granted** (session 4): `geojson-vt`, `vt-pbf`, `pbf`, `@mapbox/vector-tile` are in devDependencies.
+- ~~REQUEST Agent A (docs): parks source wording~~ — **granted** (session 4): SPEC.md and docs/13 now record Vicmap FOI reserves with the VEAC Datashare-login reason.
+- REQUEST Agent C: consume streets as `VectorTileSource({ tiles: ["/data/streets/{z}/{x}/{y}.pbf"], bounds: <metadata.json bounds>, minzoom: 13, maxzoom: 16 })`, source layer `streets`, properties `name`/`class`. Set `bounds` so tiles beyond the CBD box are never requested (the SPA fallback answers 200 HTML for unknown paths). Opening view: fit the bbox of `inner:true` features in suburbs.geojson ≈ [144.897, -37.892, 145.033, -37.765].
 - REQUEST Agent D: footer attribution strings are in public/data/SOURCES.md.
 
 ## Next
 
-- Nothing blocking the MVP data set. Possible follow-ups: refresh script run in CI (optional, needs network + OSM etiquette), re-run after A merges to confirm the lane check still passes, and a rebuild date bump in SOURCES.md whenever data is refreshed.
+- A reviews and merges the follow-up PR (`lane/B-review-fixes`): the review-note fixes that missed the PR #2 merge — config schema + validation, lint fixes, empty-tile builder fix, deduped serving/size tests, README corrections, these notes. After merge: re-run the lane check on main, confirm, and Agent B is finished unless new requests arrive.
+- Possible follow-ups: refresh script run in CI (optional, needs network + OSM etiquette), and a rebuild date bump in SOURCES.md whenever data is refreshed.
 
 ## Blockers
 
-- None. (Overpass API mirrors were busy/refusing from this sandbox; the OSM main API `/map` endpoint works and is used instead.)
+- None. Two workarounds in active use, both documented above: OSM data comes from the main API `/map` endpoint (Overpass mirrors refuse this sandbox), and pushing goes through the Git Data API (`git push` over HTTPS rejects the PAT even though the REST API accepts it — see the note above).
