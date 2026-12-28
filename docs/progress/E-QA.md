@@ -45,7 +45,7 @@ No geographic claims from pictures: the identity checks cite `orchestrator/BASEL
 
 ### 8. Commits and PR
 
-`c1e6593` harness port + observers · `39160b3` data gates · `d9bd122` fail-closed gate · `a212a37` map UX / a11y gates + adapted legacy gates · `a10e630` visual harness + baseline captures · this report commit. PR: see the PR URL in the final message (opened against `integration/geographic-integrity`).
+`c1e6593` harness port + observers · `39160b3` data gates · `d9bd122` fail-closed gate · `a212a37` map UX / a11y gates + adapted legacy gates · `a10e630` visual harness + baseline captures · this report commit. PR: https://github.com/assadigit/Urbanica/pull/41 (against `integration/geographic-integrity`).
 
 ### 9. REQUESTs and proposed shared-doc text
 
