@@ -1,4 +1,5 @@
 import { DATA, type SuburbProps } from "../core/contracts";
+import { fetchDataJson } from "../core/loader";
 
 /** What the interface needs to know about a suburb from the boundaries file. */
 export type SuburbMeta = { suburbId: string; name: string; inner: boolean };
@@ -11,23 +12,23 @@ let inFlight: Promise<SuburbMeta[]> | null = null;
 
 /** Load the suburb index from the boundaries file once; never rejects.
  * Concurrent callers share one fetch (Home, SuburbPage and the preview
- * panel all ask on first paint). */
+ * panel all ask on first paint), and the fetch itself goes through the
+ * shared core loader so the map's copy of the same file is never a
+ * second download (REQUEST C-2). */
 export async function loadSuburbIndex(): Promise<SuburbMeta[]> {
 	if (cache) return cache;
 	if (inFlight) return inFlight;
 	inFlight = (async () => {
 		let metas: SuburbMeta[] = [];
-		try {
-			const response = await fetch(DATA.suburbs);
-			if (!response.ok) throw new Error(`HTTP ${response.status}`);
-			const geojson = (await response.json()) as { features?: { properties?: SuburbProps }[] };
+		const geojson = (await fetchDataJson(DATA.suburbs)) as {
+			features?: { properties?: SuburbProps }[];
+		} | null;
+		if (geojson) {
 			metas = (geojson.features ?? [])
 				.map((feature) => feature.properties)
 				.filter((props): props is SuburbProps => props !== undefined && typeof props.suburbId === "string")
 				.map((props) => ({ suburbId: props.suburbId, name: props.name, inner: props.inner === true }))
 				.sort((a, b) => a.name.localeCompare(b.name));
-		} catch {
-			metas = [];
 		}
 		cache = metas;
 		return metas;
