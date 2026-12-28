@@ -13,4 +13,4 @@ export const suburbContent = z.object({
 export type SuburbContent = z.infer<typeof suburbContent>;
 /** properties of each polygon in public/data/suburbs.geojson */
 export type SuburbProps = { suburbId: string; name: string; inner: boolean };
-export const DATA = { suburbs: "/data/suburbs.geojson", water: "/data/water.geojson", parks: "/data/parks.geojson", streets: "/data/streets" } as const;
+export const DATA = { suburbs: "/data/suburbs.geojson", water: "/data/water.geojson", parks: "/data/parks.geojson", streets: "/data/streets", stations: "/data/stations.geojson" } as const;
