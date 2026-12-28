@@ -7,7 +7,7 @@
 //              centroids) -> dedup by OSM id -> keep points inside the box
 //           -> public/data/stations.geojson with properties {name, class}
 // Same source and licence as the street tiles (OpenStreetMap, ODbL).
-import { CONFIG, log, writeJson, fetchWithRetry, sleep, centroidOfPolygon } from "./lib/shared.mjs";
+import { CONFIG, log, writeJson, fetchWithRetry, sleep, centroidOfPolygon, parseOsmXml } from "./lib/shared.mjs";
 
 const stations = CONFIG.stations;
 const [xmin, ymin, xmax, ymax] = stations.bboxWgs84;
@@ -23,41 +23,35 @@ for (let r = 0; r < rows; r++) {
     cells.push([xmin + c * cellW, ymin + r * cellH, xmin + (c + 1) * cellW, ymin + (r + 1) * cellH]);
   }
 }
-const nodes = new Map(); // id -> [lon, lat]
 const tagged = new Map(); // dedup key -> { name, railway, point }
 for (const cell of cells) {
   const url = `${stations.osmApi}?bbox=${cell.join(",")}`;
   log("fetching OSM cell", url);
   const res = await fetchWithRetry(url, { headers: { "User-Agent": CONFIG.userAgent }, tries: 3, waitMs: 30000 });
-  const xml = await res.text();
-  for (const m of xml.matchAll(/<node id="(\d+)"[^>]*lat="([-\d.]+)" lon="([-\d.]+)"/g)) {
-    nodes.set(m[1], [Number.parseFloat(m[3]), Number.parseFloat(m[2])]);
-  }
-  // station nodes: paired <node> form only (tagged nodes are never self-closing)
-  for (const m of xml.matchAll(/<node id="(\d+)"[^>]*?>([\s\S]*?)<\/node>/g)) {
-    const tags = tagMap(m[2]);
+  const { nodes, nodeTags, ways } = parseOsmXml(await res.text());
+  // station nodes
+  for (const [id, tags] of nodeTags) {
     if (!stations.railwayValues.includes(tags.railway)) continue;
-    tagged.set(`n${m[1]}`, {
+    tagged.set(`n${id}`, {
       name: tags.name ?? "",
       railway: tags.railway,
-      point: nodes.get(m[1]),
+      point: nodes.get(id),
     });
   }
   // station ways: centroid of the (closed) way polygon
-  for (const m of xml.matchAll(/<way id="(\d+)"[^>]*>([\s\S]*?)<\/way>/g)) {
-    const tags = tagMap(m[2]);
-    if (!stations.railwayValues.includes(tags.railway)) continue;
-    const nds = [...m[2].matchAll(/<nd ref="(\d+)"\/>/g)].map((n) => nodes.get(n[1]));
+  for (const way of ways) {
+    if (!stations.railwayValues.includes(way.tags.railway)) continue;
+    const nds = way.nds.map((id) => nodes.get(id));
     if (nds.some((p) => !p) || nds.length < 3) continue;
-    tagged.set(`w${m[1]}`, {
-      name: tags.name ?? "",
-      railway: tags.railway,
+    tagged.set(`w${way.id}`, {
+      name: way.tags.name ?? "",
+      railway: way.tags.railway,
       point: centroidOfPolygon([nds]),
     });
   }
   await sleep(1200); // be polite to the OSM API
 }
-log(`OSM nodes: ${nodes.size}, station features: ${tagged.size}`);
+log(`station features: ${tagged.size}`);
 
 // 2. keep points inside the box (a way returned by a cell can stick out), sort
 // by name so the file is stable between runs
@@ -81,9 +75,3 @@ if (!features.length) throw new Error("no station features produced — check th
 const out = writeJson("public/data/stations.geojson", { type: "FeatureCollection", features });
 log(`wrote ${out} (${features.length} stations)`);
 for (const f of features) log("station:", f.properties.name, JSON.stringify(f.geometry.coordinates));
-
-function tagMap(body) {
-  const tags = {};
-  for (const t of body.matchAll(/<tag k="([^"]+)" v="([^"]*)"/g)) tags[t[1]] = t[2];
-  return tags;
-}

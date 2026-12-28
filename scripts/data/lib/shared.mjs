@@ -90,6 +90,62 @@ export function mapshaperJson(inputs, args, outOpts = {}) {
   return JSON.parse(readFileSync(out, "utf8"));
 }
 
+/**
+ * Parse an OSM main-API /map XML document into nodes and ways with their tags.
+ * Correct on the subtlety that displaced a station in the first stations
+ * build: a self-closing <node .../> followed by a paired <node ...>…</node>.
+ * A naive "<node id=…[^>]*?>(…)…</node>" regex attaches the paired node's
+ * tags to the self-closing node's id, silently relocating the feature to a
+ * nearby node's coordinates. An opening tag is only a container when it does
+ * NOT end in "/". Relations are not parsed (this pipeline keeps nodes and
+ * ways only, like the stations build).
+ */
+export function parseOsmXml(xml) {
+  const nodes = new Map(); // id -> [lon, lat]
+  const nodeTags = new Map(); // id -> tags, only nodes that carry tags
+  for (const m of xml.matchAll(/<node id="(\d+)"([^>]*)>/g)) {
+    const attrs = m[2];
+    const lat = / lat="([-\d.]+)"/.exec(attrs)?.[1];
+    const lon = / lon="([-\d.]+)"/.exec(attrs)?.[1];
+    if (lat && lon) nodes.set(m[1], [Number.parseFloat(lon), Number.parseFloat(lat)]);
+    if (attrs.endsWith("/")) continue; // self-closing node: no tags
+    const bodyEnd = xml.indexOf("</node>", m.index + m[0].length);
+    if (bodyEnd < 0) continue;
+    const tags = tagMap(xml.slice(m.index + m[0].length, bodyEnd));
+    if (Object.keys(tags).length) nodeTags.set(m[1], tags);
+  }
+  const ways = []; // { id, nds: [nodeId], tags }
+  for (const m of xml.matchAll(/<way id="(\d+)"([^>]*)>/g)) {
+    if (m[2].endsWith("/")) continue;
+    const bodyEnd = xml.indexOf("</way>", m.index + m[0].length);
+    if (bodyEnd < 0) continue;
+    const body = xml.slice(m.index + m[0].length, bodyEnd);
+    const nds = [...body.matchAll(/<nd ref="(\d+)"\/>/g)].map((n) => n[1]);
+    const tags = tagMap(body);
+    ways.push({ id: m[1], nds, tags });
+  }
+  return { nodes, nodeTags, ways };
+}
+
+function tagMap(body) {
+  const tags = {};
+  for (const t of body.matchAll(/<tag k="([^"]+)" v="([^"]*)"/g)) tags[t[1]] = decodeXmlEntities(t[2]);
+  return tags;
+}
+
+/** Decode the XML predefined entities and numeric character references in a tag value. */
+function decodeXmlEntities(value) {
+  if (!value.includes("&")) return value;
+  return value
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number.parseInt(dec, 10)))
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, "&"); // last, so a doubly-escaped "&amp;lt;" stays "&lt;"
+}
+
 // ---- small geometry helpers (WGS84 lon/lat, degrees) ----
 
 export function bboxOf(fc) {
