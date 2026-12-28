@@ -1,6 +1,21 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { __resetDataLoaderForTests } from "../core/loader";
-import { loadDetail, loadMapData, loadOpening, type MapData } from "./data";
+import {
+	emptyHierarchy,
+	loadDetail,
+	loadHierarchy,
+	loadMapData,
+	loadOpening,
+	type MapData,
+} from "./data";
+import {
+	fixtureCentralCity,
+	fixtureCentralPrecincts,
+	fixtureLgas,
+	fixtureMetroBoundary,
+	fixtureRegionalContext,
+	fixtureStrategicCentres,
+} from "./fixtures";
 import {
         sampleParks,
         sampleStreets,
@@ -344,4 +359,73 @@ describe("phased loading (opening first, detail behind)", () => {
                         globalThis.fetch = original;
                 }
         });
+});
+
+describe("fail-closed geographic datasets (CONTRACTS §1)", () => {
+	const respond = (body: unknown) => async () =>
+		new Response(JSON.stringify(body), {
+			status: 200,
+			headers: { "Content-Type": "application/json" },
+		});
+
+	it("leaves every hierarchy slot null when the files are missing", async () => {
+		const original = globalThis.fetch;
+		globalThis.fetch = (async () => new Response("not found", { status: 404 })) as typeof fetch;
+		try {
+			const hierarchy = await loadHierarchy();
+			expect(hierarchy).toEqual(emptyHierarchy());
+			expect((await loadDetail()).regionalContext).toBeNull();
+		} finally {
+			globalThis.fetch = original;
+		}
+	});
+
+	it("keeps valid files and never substitutes for malformed ones", async () => {
+		const original = globalThis.fetch;
+		const badLgas = { ...fixtureLgas, features: [{ type: "Feature", properties: { lgaId: "x" }, geometry: { type: "Polygon", coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] } }] };
+		globalThis.fetch = (async (url: RequestInfo | URL) => {
+			const path = url.toString();
+			if (path.endsWith("/data/lgas.geojson")) return respond(badLgas)();
+			if (path.endsWith("/data/metro-boundary.geojson")) return respond(fixtureMetroBoundary)();
+			if (path.endsWith("/data/strategic-centres.geojson")) return respond(fixtureStrategicCentres)();
+			return new Response("not found", { status: 404 });
+		}) as typeof fetch;
+		try {
+			const hierarchy = await loadHierarchy();
+			expect(hierarchy.lgas).toBeNull();
+			expect(hierarchy.metroBoundary?.features).toHaveLength(1);
+			expect(hierarchy.strategicCentres?.features).toHaveLength(11);
+			expect(hierarchy.centralCity).toBeNull();
+			expect(hierarchy.centralPrecincts).toBeNull();
+		} finally {
+			globalThis.fetch = original;
+		}
+	});
+
+	it("accepts the synthetic fixtures as shape-conformant and rejects a two-feature perimeter", async () => {
+		const original = globalThis.fetch;
+		globalThis.fetch = (async (url: RequestInfo | URL) => {
+			const path = url.toString();
+			const map: Record<string, unknown> = {
+				"/data/lgas.geojson": fixtureLgas,
+				"/data/metro-boundary.geojson": { ...fixtureMetroBoundary, features: [...fixtureMetroBoundary.features, ...fixtureMetroBoundary.features] },
+				"/data/central-city-context.geojson": fixtureCentralCity,
+				"/data/central-precincts.geojson": fixtureCentralPrecincts,
+				"/data/regional-context-lgas.geojson": fixtureRegionalContext,
+			};
+			for (const [suffix, body] of Object.entries(map))
+				if (path.endsWith(suffix)) return respond(body)();
+			return new Response("not found", { status: 404 });
+		}) as typeof fetch;
+		try {
+			const hierarchy = await loadHierarchy();
+			expect(hierarchy.lgas?.features).toHaveLength(31);
+			expect(hierarchy.metroBoundary).toBeNull();
+			expect(hierarchy.centralCity?.features).toHaveLength(1);
+			expect(hierarchy.centralPrecincts?.features).toHaveLength(4);
+			expect((await loadDetail()).regionalContext?.features).toHaveLength(12);
+		} finally {
+			globalThis.fetch = original;
+		}
+	});
 });
