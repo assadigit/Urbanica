@@ -16,6 +16,7 @@ export const en = {
 	"preview.readMore": "Read the full guide",
 	"sheet.expand": "Show suburb details",
 	"sheet.collapse": "Hide suburb details",
+	"sheet.dataCredit": "Vicmap (CC BY 4.0) · © OpenStreetMap contributors (ODbL)",
 	"content.placeholder": "Coming later",
 	"content.draftNote": "Not yet checked",
 	"content.sourceLabel": "Source",

@@ -156,4 +156,28 @@ describe("BottomSheet", () => {
 		expect(container.textContent).toContain("A calm guide to metropolitan Melbourne.");
 		expect(container.textContent).toContain("Urbanica");
 	});
+
+	it("keeps the licence line visible while collapsed and drops it when expanded", () => {
+		/* The map's attribution control sits behind the sheet on phones, so
+		   the collapsed peek must credit the data sources on its own. */
+		const collapsed = render(
+			<MemoryRouter>
+				<BottomSheet suburbs={metas} expanded={false} onToggle={() => {}} />
+			</MemoryRouter>,
+		);
+		const credit = collapsed.container.querySelector(".u-sheet-credit");
+		expect(credit?.textContent).toContain("Vicmap");
+		expect(credit?.textContent).toContain("OpenStreetMap");
+
+		const expanded = render(
+			<MemoryRouter>
+				<BottomSheet suburbs={metas} expanded onToggle={() => {}} />
+			</MemoryRouter>,
+		);
+		/* Expanded: no duplicate line — the full credits block carries it. */
+		expect(expanded.container.querySelector(".u-sheet-credit")).toBeNull();
+		expect(expanded.container.querySelector(".u-sheet-body")?.textContent).toContain(
+			"© The State of Victoria",
+		);
+	});
 });

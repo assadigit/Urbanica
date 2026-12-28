@@ -70,6 +70,10 @@ export function BottomSheet({
 					/>
 				</svg>
 			</button>
+			{/* Collapsed peek: the map's own attribution control is hidden behind
+			    the sheet on phones, so the licences stay visible here (full wording
+			    in the expanded body). */}
+			{!expanded && <p className="u-sheet-credit">{t("sheet.dataCredit")}</p>}
 			<div id={bodyId} className="u-sheet-body" hidden={!expanded}>
 				{meta !== undefined ? (
 					<SuburbPreview meta={meta} content={content ?? placeholderContent(meta.suburbId)} />

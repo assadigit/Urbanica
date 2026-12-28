@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { filterSuburbs, FULL_PAGE_IDS, loadSuburbIndex, type SuburbMeta } from "./suburbs";
 
 const list: SuburbMeta[] = [
@@ -39,6 +39,37 @@ describe("loadSuburbIndex", () => {
 		/* Node's fetch rejects relative URLs, exactly like jsdom without a server. */
 		const result = await loadSuburbIndex();
 		expect(Array.isArray(result)).toBe(true);
+	});
+
+	it("shares one fetch between concurrent callers", async () => {
+		/* Home, SuburbPage and the previews all ask on first paint; the
+		   boundaries file (~106 KB) must be requested once, not per caller. */
+		vi.resetModules();
+		const fetchMock = vi.fn(
+			async () =>
+				new Response(
+					JSON.stringify({
+						features: [
+							{ properties: { suburbId: "brunswick", name: "Brunswick", inner: true } },
+							{ properties: { suburbId: "carlton", name: "Carlton", inner: true } },
+						],
+					}),
+					{ headers: { "content-type": "application/geo+json" } },
+				),
+		);
+		vi.stubGlobal("fetch", fetchMock);
+		try {
+			const fresh = await import("./suburbs");
+			const [first, second] = await Promise.all([fresh.loadSuburbIndex(), fresh.loadSuburbIndex()]);
+			expect(fetchMock).toHaveBeenCalledTimes(1);
+			expect(first.map((s) => s.suburbId)).toEqual(["brunswick", "carlton"]);
+			expect(second).toEqual(first);
+			/* settled: later callers get the cache, still no second fetch */
+			await fresh.loadSuburbIndex();
+			expect(fetchMock).toHaveBeenCalledTimes(1);
+		} finally {
+			vi.unstubAllGlobals();
+		}
 	});
 });
 

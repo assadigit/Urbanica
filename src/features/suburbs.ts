@@ -7,24 +7,32 @@ export type SuburbMeta = { suburbId: string; name: string; inner: boolean };
 export const FULL_PAGE_IDS: ReadonlySet<string> = new Set(["melbourne", "carlton"]);
 
 let cache: SuburbMeta[] | null = null;
+let inFlight: Promise<SuburbMeta[]> | null = null;
 
-/** Load the suburb index from the boundaries file once; never rejects. */
+/** Load the suburb index from the boundaries file once; never rejects.
+ * Concurrent callers share one fetch (Home, SuburbPage and the preview
+ * panel all ask on first paint). */
 export async function loadSuburbIndex(): Promise<SuburbMeta[]> {
 	if (cache) return cache;
-	try {
-		const response = await fetch(DATA.suburbs);
-		if (!response.ok) throw new Error(`HTTP ${response.status}`);
-		const geojson = (await response.json()) as { features?: { properties?: SuburbProps }[] };
-		const metas = (geojson.features ?? [])
-			.map((feature) => feature.properties)
-			.filter((props): props is SuburbProps => props !== undefined && typeof props.suburbId === "string")
-			.map((props) => ({ suburbId: props.suburbId, name: props.name, inner: props.inner === true }))
-			.sort((a, b) => a.name.localeCompare(b.name));
+	if (inFlight) return inFlight;
+	inFlight = (async () => {
+		let metas: SuburbMeta[] = [];
+		try {
+			const response = await fetch(DATA.suburbs);
+			if (!response.ok) throw new Error(`HTTP ${response.status}`);
+			const geojson = (await response.json()) as { features?: { properties?: SuburbProps }[] };
+			metas = (geojson.features ?? [])
+				.map((feature) => feature.properties)
+				.filter((props): props is SuburbProps => props !== undefined && typeof props.suburbId === "string")
+				.map((props) => ({ suburbId: props.suburbId, name: props.name, inner: props.inner === true }))
+				.sort((a, b) => a.name.localeCompare(b.name));
+		} catch {
+			metas = [];
+		}
 		cache = metas;
-	} catch {
-		cache = [];
-	}
-	return cache;
+		return metas;
+	})();
+	return inFlight;
 }
 
 /** Suburbs whose name starts with the query first, then those containing it. */

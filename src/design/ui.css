@@ -430,6 +430,17 @@
 	padding: 0 20px 8px;
 }
 
+/* Collapsed-peek licence line: the map's attribution control sits behind
+   the sheet on phones, so the sources stay credited without expanding. */
+.u-sheet-credit {
+	padding: 0 20px 10px;
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
 /* ---- suburb full page ---- */
 
 .u-page {
