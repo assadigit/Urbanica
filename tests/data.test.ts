@@ -6,11 +6,11 @@
  * (src/core/contracts.ts `DATA`, docs/SPEC.md "Data" and "Technology":
  * files under 25 MiB, credited sources).
  */
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import Pbf from "pbf";
 import { VectorTile } from "@mapbox/vector-tile";
 import { describe, expect, it } from "vitest";
-import { DATA } from "../src/core/contracts";
+import { DATA, rentData } from "../src/core/contracts";
 
 /** DATA paths are site URLs; the shipped files live under public/. */
 const file = (url: string) => `public${url}`;
@@ -66,6 +66,38 @@ describe("water and parks", () => {
 			}
 			expect(statSync(file(path)).size).toBeLessThan(25 * MIB);
 		}
+	});
+});
+
+describe("rent", () => {
+	/**
+	 * `public/data/rent.json` is Agent B's Fill-phase pipeline (docs/PLAN.md
+	 * §4.1); until it ships, the affordability tile falls back to the
+	 * hand-written content files, so the gate checks the file only when it
+	 * exists. When it does: the §4.1 contract, every key a real suburb, and
+	 * the 100 KB budget.
+	 */
+	it("matches the rentData contract when it exists", () => {
+		if (!existsSync(file(DATA.rent))) {
+			console.info("rent: public/data/rent.json not shipped yet — skipping the file gate");
+			return;
+		}
+		expect(statSync(file(DATA.rent)).size).toBeLessThan(100 * 1024);
+		const result = rentData.safeParse(read(DATA.rent));
+		if (!result.success) console.error(result.error.issues);
+		expect(result.success).toBe(true);
+	});
+
+	it("only lists suburbs the map knows", () => {
+		if (!existsSync(file(DATA.rent))) return;
+		const known = new Set(
+			asCollection(read(DATA.suburbs)).map(
+				(f) => (f.properties as Record<string, unknown>).suburbId as string,
+			),
+		);
+		const rent = read(DATA.rent) as { suburbs: Record<string, unknown> };
+		const unknown = Object.keys(rent.suburbs).filter((id) => !known.has(id));
+		expect(unknown, "rent.json keys that are not suburbs in suburbs.geojson").toEqual([]);
 	});
 });
 

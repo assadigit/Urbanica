@@ -12,6 +12,12 @@ A tour guide for someone walking Melbourne for the first time: **the most essent
 
 **Not now:** home/work, distances, travel times, routing, address search, sub-areas, dark mode, favourites, map modes, accounts, server, database.
 
+### After the MVP (started 29 December 2026)
+- The affordability tile for every suburb comes from the Homes Victoria Rental Report (moving annual median weekly rent, CC BY 4.0), shown as "Median rent $N weekly" with its year and source. A hand-written figure is used only where the report has none.
+- The 35 inner-Melbourne suburbs get sourced draft content, one council at a time. Everything else stays placeholders.
+- The map moves to show a selected suburb that is not fully in view.
+- Landmark data for the CBD is prepared from OpenStreetMap for a later map layer.
+
 ## Content rules
 Guide line up to 15 words; tiles up to 4: lifestyle, affordability (housing price level), area type, transport, known for, essentials.
 `placeholder` shows "Coming later". `draft` and `verified` need source and date; `draft` shows "Not yet checked". Never invent a figure or grade; no class labels.
@@ -41,11 +47,12 @@ Each map layer lives in src/layers/<id>/; adding one must not edit src/core.
 | C map | src/map, src/layers |
 | D interface | src/design, src/features, src/i18n |
 | E content | content |
+| Coordinator | `docs/PLAN.md`. Writes the round plan and reviews the work; merges no code. |
 
 Every agent also owns docs/progress/<letter>.md. **Only A merges.**
 
 ## Quality gates
-Type check, Biome, tests, build and lane check on every pull request. Before release: Playwright on Chromium, WebKit and Firefox at phone and desktop sizes; main content within 6 s on the Lighthouse mid-range-phone profile (4× CPU throttle, Slow 4G 1.6 Mbps / 150 ms RTT). The MapLibre bundle (~535 KB gzip ≈ 2.7 s wire on that profile) puts the physical floor near 3.2 s, and GitHub runners add ±10 % noise (the same code measured 4664–5162 ms), so the 6 s bar stays green on a slow runner while catching data-path regressions (double fetches +1 s, sequential loads +2.5 s) rather than engine size. Owner decisions 28 December 2026; the original 2.5 s bar predates the MapLibre bundle measurement.
+Type check, Biome, tests, build and lane check on every pull request, and every `content/*.json` must pass the content schema in CI. Before release: Playwright on Chromium, WebKit and Firefox at phone and desktop sizes; main content within 6 s on the Lighthouse mid-range-phone profile (4× CPU throttle, Slow 4G 1.6 Mbps / 150 ms RTT). The MapLibre bundle (~535 KB gzip ≈ 2.7 s wire on that profile) puts the physical floor near 3.2 s, and GitHub runners add ±10 % noise (the same code measured 4664–5162 ms), so the 6 s bar stays green on a slow runner while catching data-path regressions (double fetches +1 s, sequential loads +2.5 s) rather than engine size. Owner decisions 28 December 2026; the original 2.5 s bar predates the MapLibre bundle measurement.
 
 ## Done
 A first-time visitor on a phone can find any suburb and see where it sits; the CBD and Carlton show real sourced content; adding content needs no code change.
