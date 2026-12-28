@@ -107,3 +107,24 @@ See the PR opened against `integration/geographic-integrity` from `agent/b-map-l
 6. Tune the fade (`FADE_RAMP`, `TRANSPARENT_AT`, `theme.regionalLand`) so regional outlines stay visible near the perimeter and vanish toward the canvas edges with no band.
 7. Replace the attribution placeholder with D's wording; measure whether an `index.html` preload for `lgas.geojson` / `metro-boundary.geojson` helps the budget (only then add it).
 8. Run lint, tests, build and the rewritten Chromium gates; commit the evidence and the final values.
+
+## Session 1 addendum (2026-12-29) — integration update from the orchestrator
+
+- **Merged** `origin/integration/geographic-integrity` (merge commit `e1593bc`, after D's PR #36) into `agent/b-map-layers` — no rebase, no force-push. Agent A's geographic files are still not merged, so LGAs, perimeter and regional context remain synthetic fixtures in the evidence; the strategic centres are D's **real** `public/data/strategic-centres.geojson` (11 features: 10 existing incl. `melbourne-central-city` placeType `central_city`, 1 future `Cobblebank`).
+- **Central-city callout without an outline** (`src/layers/central-city/index.ts` `centralCityFromCentres`, `Callout.tsx`): `central-city-context.geojson` is not published this round, so the callout anchors to the `central_city` strategic centre — text = its name ("Melbourne central city"), `data-geometry-status="official_source"`, `data-geometry-kind="point"`, leader line to the centre's own marker (no second dot). With a published outline the anchor is the polygon and `data-geometry-kind="polygon"` as before. The copy is always the feature's own `name`; "Hoddle Grid" appears only if the Hoddle Grid outline is ever the geometry.
+- **Fly-to-centre zoom** is **12** (`CENTRE_FLY_ZOOM`), per the orchestrator (locality anchors carry ±1.5–3 km uncertainty) — CONTRACTS §6 still says "zoom ≈ 13"; REQUEST below.
+- **Attribution** (`MapView.tsx`) now carries D's two credit lines verbatim from `scripts/context/SOURCES-rows.md` (Metropolitan Activity Centre markers — DTP 2026, Vicmap Planning, CC BY 4.0, names/status from Plan for Victoria 2025; locality-anchor markers — DEECA 2026, Vicmap Admin, CC BY 4.0, "locality anchors, not activity-centre or central-city boundaries").
+- **Checks with the real centres (fixtures for LGAs/perimeter/regional, no CBD file), Playwright Chromium, zero page errors:**
+
+| View | band | `.lga-label` | `.suburb-label` | `.cbd-callout` (text / kind) | existing / future markers | `.centre-label` |
+|---|---|---|---|---|---|---|
+| desktop 1280×800 overview | overview | 26 | 0 | 1 — "Melbourne central city" / point | 10 / 1 | 8 |
+| desktop transition | transition | 20 | 118 | 1 / point | 9 / 1 | 10 |
+| phone 390×844 overview | overview | 20 | 0 | 1 — "Melbourne central city" / point | 10 / 1 | 5 |
+| phone transition | transition | 8 | 54 | 1 / point | 7 / 0 | 6 |
+
+  Marker floors (desktop ≥ 8, phone ≥ 6 existing) hold; Cobblebank renders as the hollow dashed future marker with an italic grey label. The merged integration branch also brought Agent C's scope card; it sits clear of the fitted perimeter at 1280×800.
+- **Gates after the merge:** `npx tsc --noEmit` clean · `npm run lint` 0 errors, the same 4 pre-existing warnings · `npx vitest run` **40 files, 342 passed, 1 skipped** (C's merged tests included; new: `src/layers/central-city/index.test.ts`, real-centres cases in `flyTo.test.ts`) · `npm run build` ok.
+- **Evidence (8 files, all < 400 KB):** `docs/progress/evidence/B-MAP-LAYERS/{desktop,phone}-{overview,transition,locality}-realcentres-fixturelgas-*.png` (real strategic centres + attribution; synthetic LGAs/perimeter/regional; real suburb/water base) and `{desktop,phone}-detail-fixtures-*.png` (synthetic precincts). The earlier fixture-only overview/transition/locality files were removed to stay within the 10-file limit.
+- **REQUEST → orchestrator (CONTRACTS §6):** change "B fits the view around the centre point (zoom ≈ 13 …)" to "zoom ≈ 12" so the contract matches the orchestrator's decision and the code.
+- **Still open:** the i18n keys and the Agent E triage from §11; the Agent A integration and the §13 tuning steps (council-label floors on real LGAs, opening zoom, fade ramp) once A's PR merges.

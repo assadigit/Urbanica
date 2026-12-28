@@ -55,7 +55,7 @@ import "./MapView.css";
  * at Map construction, so the line is static.
  */
 const credits = {
-	live: "Suburbs: Vicmap Admin · Council (LGA) boundaries, regional context and the derived perimeter: Vicmap Admin · Water: Vicmap Hydro · Parks: Vicmap Features of Interest (© The State of Victoria, DEECA 2026, CC BY 4.0) · Streets, stations, landmarks and bays: © OpenStreetMap contributors (ODbL) · Central city and strategic centres: see Credits",
+	live: "Suburbs: Vicmap Admin · Council (LGA) boundaries, regional context and the derived perimeter: Vicmap Admin · Water: Vicmap Hydro · Parks: Vicmap Features of Interest (© The State of Victoria, DEECA 2026, CC BY 4.0) · Streets, stations, landmarks and bays: © OpenStreetMap contributors (ODbL) · Metropolitan Activity Centre markers: © The State of Victoria, Department of Transport and Planning 2026 (Vicmap Planning — activity centre zones), CC BY 4.0; centre names and status from Plan for Victoria (Victorian Government, 2025) · Box Hill, Broadmeadows, Dandenong, Cobblebank and Melbourne central city markers: interior points of the gazetted localities of the same name, © The State of Victoria, Department of Energy, Environment and Climate Action 2026 (Vicmap Admin), CC BY 4.0 — locality anchors, not activity-centre or central-city boundaries",
 	standIn: "Preview map: stand-in sample geometry",
 } as const;
 

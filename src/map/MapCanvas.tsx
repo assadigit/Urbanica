@@ -140,7 +140,12 @@ export default function MapCanvas({
 				/>
 			) : null}
 			{data.lgas ? <LgaLabels lgas={data.lgas} /> : null}
-			{data.centralCity ? <CbdCallout centralCity={data.centralCity} /> : null}
+			{data.centralCity || data.strategicCentres ? (
+				<CbdCallout
+					centralCity={data.centralCity}
+					centres={data.strategicCentres}
+				/>
+			) : null}
 			{data.strategicCentres ? (
 				<CentreLabels centres={data.strategicCentres} />
 			) : null}

@@ -9,6 +9,7 @@ import type { FeatureCollection } from "geojson";
 import type { LayerSpecification, SourceSpecification } from "maplibre-gl";
 import type { CentralCityContextProps } from "../../core/contracts";
 import { centroidOfRing, mainRing, type LngLat, type Ring } from "../../map/geometry";
+import { toCentrePoints } from "../centres";
 import { theme } from "../../map/theme";
 
 export const centralCitySourceId = "central-city" as const;
@@ -42,6 +43,8 @@ export const centralCityLayers: LayerSpecification[] = [
 
 export type CentralCityShape = {
 	id: string;
+	/** "polygon": a published outline; "point": the central-city centre anchor (no outline published) */
+	kind: "point" | "polygon";
 	/** the callout text — exactly the feature's `name` */
 	name: string;
 	geometryStatus: CentralCityContextProps["geometryStatus"];
@@ -82,6 +85,7 @@ export const toCentralCityShapes = (
 		return [
 			{
 				id: p.contextId,
+				kind: "polygon",
 				name: p.name,
 				geometryStatus: p.geometryStatus,
 				// the CBD core is compact; the exact centroid of its ring is
@@ -92,4 +96,35 @@ export const toCentralCityShapes = (
 			},
 		];
 	});
+};
+
+/**
+ * The fallback anchor when no central-city outline is published (the
+ * central-city-context file is absent this round — see
+ * docs/CONTEXT-SOURCES.md §4): the strategic-centres feature with
+ * placeType "central_city", a sourced interior point of the gazetted
+ * locality. Its own name is the callout text ("Melbourne central city"),
+ * never "Hoddle Grid"; the status is the source's (official Vicmap Admin
+ * locality point) and the kind says plainly that this is a point, not a
+ * boundary.
+ */
+export const centralCityFromCentres = (
+	centres: FeatureCollection | null,
+): CentralCityShape[] => {
+	if (!centres) return [];
+	const centre = toCentrePoints(centres).find(
+		(candidate) => candidate.placeType === "central_city",
+	);
+	if (!centre) return [];
+	return [
+		{
+			id: centre.id,
+			kind: "point",
+			name: centre.name,
+			geometryStatus: "official_source",
+			anchor: [centre.lng, centre.lat],
+			box: null,
+			order: 0,
+		},
+	];
 };

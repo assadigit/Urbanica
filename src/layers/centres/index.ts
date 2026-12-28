@@ -55,5 +55,10 @@ export const toCentrePoints = (
 export const centrePriority = (centre: CentrePoint): number =>
 	(centre.status === "existing" ? 0 : 1) * 1000 + centre.order;
 
-/** Zoom the view settles at when flying to a centre (CONTRACTS §6). */
-export const CENTRE_FLY_ZOOM = 13;
+/**
+ * Zoom the view settles at when flying to a centre. CONTRACTS §6 says
+ * "zoom ≈ 13"; the orchestrator set it to 12 for this round because several
+ * centre points are locality anchors with ±1.5–3 km uncertainty (Box Hill,
+ * Broadmeadows, Dandenong, Cobblebank, Melbourne central city).
+ */
+export const CENTRE_FLY_ZOOM = 12;

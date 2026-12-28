@@ -1,26 +1,35 @@
 /**
  * The central-city callout (spec §8.6A, CONTRACTS §5.2): a DOM pill whose
- * text is the displayed feature's `name` ("Hoddle Grid (CBD core)" or
- * "Melbourne Central City (indicative extent)" — whatever the data says)
- * with `data-geometry-status` from the source. At the metropolitan overview
- * the true polygon is a few pixels wide, so the pill sits beside it with a
- * leader line ending at the geometry's own anchor — the geometry is never
- * enlarged or moved. Once the polygon is large on screen the name sits on it
- * like an area label and the leader disappears.
+ * text is the displayed feature's own `name` and whose `data-geometry-status`
+ * comes from the source — never a name the geometry does not support.
+ *
+ * Two kinds of anchor, exposed as `data-geometry-kind`:
+ *  - "polygon": a published central-city outline (central-city-context.geojson).
+ *    At the metropolitan overview the true polygon is a few pixels wide, so
+ *    the pill sits beside it with a leader line ending at the geometry's own
+ *    anchor — the geometry is never enlarged or moved; a dot marks the anchor
+ *    while the polygon is tiny. Once the polygon is large on screen the name
+ *    sits on it like an area label and the leader disappears.
+ *  - "point": no outline is published this round (the Hoddle Grid Plan figure
+ *    could not be verified, see docs/CONTEXT-SOURCES.md §4). The callout then
+ *    anchors to the strategic-centres feature with placeType "central_city" —
+ *    a sourced locality anchor (an interior point of the gazetted locality),
+ *    not a boundary — and its name ("Melbourne central city") is the copy.
+ *    The centre's own marker is the dot; the callout adds only pill + leader.
  *
  * Placement yields to the point symbols and the council names (registry
- * order), trying rings of candidate positions nearest-first. If every slot
- * is taken the primary callout still shows at its nearest slot: an
- * invisible central city would fail the overview's first job (spec §8.6),
- * so visibility wins over the no-overlap rule in that one extreme.
+ * order), trying rings of candidate positions nearest-first. If every slot is
+ * taken the primary callout still shows at its nearest slot: an invisible
+ * central city would fail the overview's first job (spec §8.6), so visibility
+ * wins over the no-overlap rule in that one extreme.
  */
 
 import type { FeatureCollection } from "geojson";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useMap } from "react-map-gl/maplibre";
 import {
-	calloutSlots,
 	areaSlots,
+	calloutSlots,
 	leaderEnd,
 	measureLabel,
 	placeGreedy,
@@ -34,12 +43,12 @@ import {
 	placeLabel,
 	useOverlayUpdate,
 } from "../../map/overlay";
-import { toCentralCityShapes } from "./index";
 import { LGA_LABELS_OWNER, MARKERS_OWNER } from "../lgas/Labels";
+import { centralCityFromCentres, toCentralCityShapes } from "./index";
 
 export const CBD_CALLOUT_OWNER = "cbd";
 
-/** Below this on-screen size the polygon reads as a dot and gets a leader. */
+/** Below this on-screen size a polygon reads as a dot and gets a leader. */
 const DIRECT_LABEL_MIN = { width: 110, height: 60 };
 /** Gap between the anchor and the pill. */
 const GAP = 12;
@@ -56,11 +65,18 @@ const px = (
 
 export default function CbdCallout({
 	centralCity,
+	centres,
 }: {
-	centralCity: FeatureCollection;
+	/** the published outline(s), or null when the file is absent */
+	centralCity: FeatureCollection | null;
+	/** strategic centres — the fallback anchor for the central city */
+	centres: FeatureCollection | null;
 }) {
 	const { current: map } = useMap();
-	const shapes = useMemo(() => toCentralCityShapes(centralCity), [centralCity]);
+	const shapes = useMemo(() => {
+		const outline = toCentralCityShapes(centralCity);
+		return outline.length > 0 ? outline : centralCityFromCentres(centres);
+	}, [centralCity, centres]);
 	const pills = useRef(new Map<string, HTMLDivElement>());
 	const anchors = useRef(new Map<string, HTMLDivElement>());
 	const lines = useRef(new Map<string, SVGLineElement>());
@@ -77,9 +93,12 @@ export default function CbdCallout({
 			id: string;
 			point: Point;
 			candidate: Candidate<string>;
-			tiny: boolean;
+			/** leader mode: a point anchor, or a polygon too small to label directly */
+			leader: boolean;
+			/** the dot on the anchor exists for polygons only (points have their marker) */
+			dot: boolean;
 		}[] = [];
-		const hidden: { id: string; onScreen: boolean }[] = [];
+		const hidden: { id: string; onScreen: boolean; dot: boolean }[] = [];
 		for (const shape of shapes) {
 			const pill = pills.current.get(shape.id);
 			if (!pill || !shape.anchor) continue;
@@ -89,27 +108,31 @@ export default function CbdCallout({
 				point.y > -MARGIN &&
 				point.x < width + MARGIN &&
 				point.y < height + MARGIN;
+			const dot = shape.kind === "polygon";
 			if (!onScreen) {
-				hidden.push({ id: shape.id, onScreen: false });
+				hidden.push({ id: shape.id, onScreen: false, dot });
 				continue;
 			}
 			const size = measureLabel(shape.id, pill, textSizes.current);
 			const box = shape.box ? px(map, shape.box) : { width: 0, height: 0 };
-			const tiny =
-				box.width < DIRECT_LABEL_MIN.width || box.height < DIRECT_LABEL_MIN.height;
-			const slots = (tiny
+			const leader =
+				shape.kind === "point" ||
+				box.width < DIRECT_LABEL_MIN.width ||
+				box.height < DIRECT_LABEL_MIN.height;
+			const slots = (leader
 				? calloutSlots(point, size.w, size.h, GAP)
 				: areaSlots(point, size.w, size.h)
 			).filter((slot) => rectInsideViewport(slot.rect, width, height));
 			if (slots.length === 0) {
-				hidden.push({ id: shape.id, onScreen: true });
+				hidden.push({ id: shape.id, onScreen: true, dot });
 				continue;
 			}
 			entries.push({
 				id: shape.id,
 				point,
 				candidate: { key: shape.id, priority: -shape.order, slots },
-				tiny,
+				leader,
+				dot,
 			});
 		}
 
@@ -119,15 +142,16 @@ export default function CbdCallout({
 		);
 		// the primary feature never disappears: fall back to its nearest slot
 		const primary = entries[0];
-		if (primary && !placed.has(primary.id)) placed.set(primary.id, primary.candidate.slots[0]);
+		if (primary && !placed.has(primary.id))
+			placed.set(primary.id, primary.candidate.slots[0]);
 
-		for (const { id, onScreen } of hidden) {
+		for (const { id, onScreen, dot } of hidden) {
 			const pill = pills.current.get(id);
 			const anchorDot = anchors.current.get(id);
 			const line = lines.current.get(id);
 			if (pill) pill.style.display = "none";
 			if (line) line.style.display = "none";
-			if (anchorDot) anchorDot.style.display = onScreen ? "" : "none";
+			if (anchorDot) anchorDot.style.display = onScreen && dot ? "" : "none";
 		}
 		for (const entry of entries) {
 			const slot = placed.get(entry.id);
@@ -138,11 +162,13 @@ export default function CbdCallout({
 			if (!pill) continue;
 			pill.style.display = "";
 			pill.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
-			// the dot marks the true geometry whenever the polygon is tiny
-			if (anchorDot) anchorDot.style.display = entry.tiny ? "" : "none";
-			if (anchorDot) anchorDot.style.transform = `translate(-50%, -50%) translate(${entry.point.x}px, ${entry.point.y}px)`;
+			if (anchorDot) {
+				anchorDot.style.display = entry.dot && entry.leader ? "" : "none";
+				if (entry.dot)
+					anchorDot.style.transform = `translate(-50%, -50%) translate(${entry.point.x}px, ${entry.point.y}px)`;
+			}
 			if (line) {
-				if (entry.tiny) {
+				if (entry.leader) {
 					const end = leaderEnd(slot, entry.point);
 					line.style.display = "";
 					line.setAttribute("x1", String(entry.point.x));
@@ -196,7 +222,7 @@ export default function CbdCallout({
 				aria-hidden="true"
 				focusable="false"
 			>
-				<title>Leader line to the central-city outline</title>
+				<title>Leader line to the central-city anchor</title>
 				{shapes.map((shape) => (
 					<line
 						key={shape.id}
@@ -229,6 +255,7 @@ export default function CbdCallout({
 					}}
 					className="cbd-callout"
 					data-geometry-status={shape.geometryStatus}
+					data-geometry-kind={shape.kind}
 					data-context-id={shape.id}
 				>
 					{shape.name}

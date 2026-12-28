@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { fixtureLgas, fixtureStrategicCentres } from "./fixtures";
+import strategicCentresRaw from "../../public/data/strategic-centres.geojson?raw";
+import type { FeatureCollection } from "geojson";
+import { centralCityFromCentres } from "../layers/central-city";
+import { toCentrePoints } from "../layers/centres";
 import type { CameraView } from "./selection";
 import {
 	bindFlyToEvents,
@@ -29,7 +33,7 @@ describe("fly-to events (CONTRACTS §6)", () => {
 
 	it("centres a centre at z13 in the free area and ignores unknown ids", () => {
 		const camera = flyToCentreCamera(fixtureStrategicCentres, "fixture-centre-b", view, false);
-		expect(camera?.zoom).toBe(13);
+		expect(camera?.zoom).toBe(12);
 		expect(flyToCentreCamera(fixtureStrategicCentres, "nope", view, false)).toBeNull();
 		expect(flyToLgaCamera(fixtureLgas, "nope", view, false)).toBeNull();
 		expect(flyToLgaCamera(null, "lga-f01", view, false)).toBeNull();
@@ -63,5 +67,23 @@ describe("fly-to events (CONTRACTS §6)", () => {
 		stop();
 		target.dispatchEvent(new CustomEvent(FLY_TO_LGA_EVENT, { detail: { lgaId: "lga-f02" } }));
 		expect(moved).toHaveLength(2);
+	});
+});
+
+describe("the real strategic-centres file (Agent D, merged)", () => {
+	const centres = JSON.parse(strategicCentresRaw) as FeatureCollection;
+	it("is usable: 9 activity centres + the central city, Cobblebank future", () => {
+		const points = toCentrePoints(centres);
+		expect(points).toHaveLength(11);
+		expect(points.filter((p) => p.status === "existing")).toHaveLength(10);
+		expect(points.filter((p) => p.status === "future").map((p) => p.name)).toEqual(["Cobblebank"]);
+		const [callout] = centralCityFromCentres(centres);
+		expect(callout.name).toBe("Melbourne central city");
+		expect(callout.kind).toBe("point");
+	});
+
+	it("flies to a centre at z12", () => {
+		const camera = flyToCentreCamera(centres, "box-hill", view, true);
+		expect(camera?.zoom).toBe(12);
 	});
 });
