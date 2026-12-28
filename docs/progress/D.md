@@ -126,21 +126,49 @@ Branched `lane/D-round-2` from main at 0287b6e; A's PR #24 (rent contract, conte
 
 **Task 4 (live check against C's fly-to) is not started**: no `lane/C-fly-to` branch and no fly-to on main at session end — see Next.
 
+## Done (29 December 2026, session 6 — fly-to clearances from my side, sheet-collapse fix, landmarks credit)
+
+Task 4's precondition is **still absent**: no `lane/C-fly-to` branch exists (checked the fetched branch list and the PR list via the API — C's last push is their Round-1 `lane/C-mapview`, fully merged; their progress file on main has no fly-to session). So the fly-to live walk itself remains open. What I could honestly do this session — my side of the PLAN 4.2 contract, measured in a real browser (Playwright/Chromium via `agent-browser` on the `scripts/e2e/serve.mjs` gzip build of this branch, real B data):
+
+**My chrome vs the 4.2 reservations, all seven release sizes (empty state and with a suburb selected via search — the numbers are identical):**
+
+| size | header | desktop panel | phone sheet (peek) |
+|---|---|---|---|
+| 1440×900 | 0→68 ≤ 70 ✓ | L16→R360 ≤ 380 ✓ | — |
+| 1440×700 | 0→68 ✓ | L16→R360 ✓ | — |
+| 1280×640 | 0→68 ✓ | L16→R360 ✓ (compact) | — |
+| 1024×600 | 0→68 ✓ | L16→R360 ✓ (compact) | — |
+| 720×850 | 0→68 ≤ 110 ✓ | — | 102 ≤ 120 ✓ |
+| 390×844 | 0→68 ✓ | — | 102 ✓ |
+| 375×667 | 0→68 ✓ | — | 102 ✓ |
+
+C's zoom buttons clear the collapsed peek by 8 px at all three phone sizes; the MapLibre attribution control is clear of the sheet too (measured top 542→bottom 626 at 720×850, i.e. 224 px above the viewport bottom — C's lift works). **No REQUEST to C on footprints: PLAN 4.2's reservations (left 380 / top 70 desktop, bottom 120 / top 110 phone) are sufficient as written — C can build against them unchanged** (20 px spare on the left, 2 px on the top, 18 px on the bottom).
+
+**One real fly-to interaction hazard found and fixed (mine):** `Home.tsx` collapsed the sheet only when the selection *cleared* — picking a different suburb while the sheet was expanded kept it expanded (up to 78dvh ≈ 620 px at 390×844, measured), which would bury any suburb C's fly-to shows in the bottom 120 px. Now a *changed* selection (search, keyboard pick, deep link, map tap — the store cannot distinguish the source, and 4.2 says all of them move the map) returns the sheet to its 102 px peek; re-picking the same suburb keeps it open. Browser-verified at 390×844: expanded 620 px → search Fitzroy → collapsed 102 px peek; re-picking the same suburb stays expanded; `/suburbs/richmond` deep link lands home with the peek showing Richmond; back from `/suburbs/carlton` lands collapsed with Carlton in the peek. Unit tests for all three (+3, 176 total).
+
+**B's credit REQUEST applied (stretch task 5, PLAN 4.5).** `credits.osm` now reads **"Streets, stations, landmarks and bays: © OpenStreetMap contributors, ODbL"** — B's exact wording from their PR #26 notes; `credits.summary` unchanged (landmarks add no new publisher), as B specified. Verified rendered in the expanded phone sheet and on the suburb page; A's attribution e2e still green. **Note for A's merge order**: this string credits landmarks data that ships in B's open PR #26 — merge B's #26 before or with my PR, or cherry-pick around it if C stalls long.
+
+**Full error sweep re-run after the changes**: all seven sizes walked (home, search select, sheet expand/collapse on phones, Escape clear, deep link, full page) — zero page errors, zero console lines everywhere; compact panel active at 1440×700 / 1280×640 / 1024×600, full at 1440×900.
+
+**Gates on the branch after everything**: 176/176 tests (24 files; +3 mine), Biome (4 pre-existing warnings in A's `tests/e2e`), `tsc --noEmit`, build, lane-check — all green. A's Playwright on Chromium desktop+phone: **11 passed, 1 skipped (desktop budget skip by design), budget 4338 ms < 6000 ms**.
+
 ## REQUESTS
 
-- None open from this session. (Standing context, not a REQUEST: B's rent file and credit wording, and C's fly-to, are all still pending per PLAN; my side handles their absence by design.)
+- REQUEST Agent A (merge-order note, not blocking): my new `credits.osm` string ("…landmarks…") credits B's `landmarks.geojson`, which sits in open PR #26 — merge B's #26 before or together with mine so the wording never runs ahead of the file.
+- REQUEST Agent E (unchanged): drop files as `content/<suburbId>.json` matching `suburbContent`; the glob only picks up `content/*.json` at that exact depth.
 
 ## Next
 
-- **Task 4 of this round (the only must left):** once A has merged C's fly-to (or on `lane/C-fly-to` if I finish first), walk the site at the seven release sizes and check that a selected suburb is not hidden behind my panel (desktop: left 380 px, top 70 px free) or my sheet (phones: bottom 120 px, top 110 px free — PLAN 4.2). If it is, write a REQUEST to C on this branch.
-- When B's real `public/data/rent.json` lands: re-verify the tile numbers with the real figures (my temporary file used 520/580/545/430), confirm the load stays off the startup path, and add B's credit wording to the credits block and `credits.summary` (stretch task 5, PLAN 4.5 — waiting on B's REQUEST with the exact wording).
+- **Task 4 (the live fly-to walk) stays open, blocked on C**: no `lane/C-fly-to` branch or PR exists as of this session. The moment it lands (or A merges it), walk the seven sizes against the real movement and check the visible outline's clearances — my side now guarantees the collapsed-peek footprints above, including on every selection change.
+- When B's real `public/data/rent.json` lands: re-verify the tile numbers with the real figures (my temporary file used 520/580/545/430), confirm the load stays off the startup path, and add the third credit line ("Median rents: Homes Victoria…") B promised for that moment.
 - After the owner's rent spot-check (PLAN section 7.3): flip `RENT_STATUS` to "verified" in `src/features/rent.ts` — one line; the pinned test in `rent.test.tsx` says where.
 - WebKit/Firefox first-hand verification stays impossible in this sandbox; A's CI matrix is the authority — it runs on my PR.
 
 ## Blockers
 
-- None. B's rent file is not a blocker: the tile falls back to suburb content until it arrives, by design.
+- Task 4 (the fly-to live walk) is blocked on Agent C: no `lane/C-fly-to` branch or PR existed at session 6's end (C's progress file on main ends at their Round-1 stations work). Everything on my side of the PLAN 4.2 clearances is measured and green, and the sheet now collapses on every selection change, so C's work can proceed and the walk can happen the moment their branch appears.
+- B's rent file is not a blocker: the tile falls back to suburb content until it arrives, by design.
 
 ## Ready-to-paste prompt for the next session
 
-Read docs/SPEC.md, docs/PLAN.md and docs/progress/D.md for github.com/assadigit/Urbanica. You are Agent D (design and interface); work on the branch `lane/D-round-2` if it is still open (task 4 continues there), otherwise branch `lane/D-round-3` from main. Do task 4 from PLAN section 5 (Agent D): after A has merged Agent C's fly-to — or on C's branch `lane/C-fly-to` if A has not merged it yet — walk the site at the seven release sizes (1440×900, 1440×700, 1280×640, 1024×600, 720×850, 390×844, 375×667) and check that a selected suburb is never hidden behind the preview panel or the bottom sheet (clearances in PLAN 4.2); write a REQUEST to C in docs/progress/D.md if it is. Then continue the "Next" list in docs/progress/D.md. Measure in a real browser and write down the numbers; never claim work you did not run.
+Read docs/SPEC.md, docs/PLAN.md and docs/progress/D.md for github.com/assadigit/Urbanica. You are Agent D (design and interface); work on the branch `lane/D-round-2` if it is still open (task 4 continues there), otherwise branch `lane/D-round-3` from main. Do task 4 from PLAN section 5 (Agent D): after A has merged Agent C's fly-to — or on C's branch `lane/C-fly-to` if A has not merged it yet — walk the site at the seven release sizes (1440×900, 1440×700, 1280×640, 1024×600, 720×850, 390×844, 375×667) and check that a selected suburb is never hidden behind the preview panel or the bottom sheet (clearances in PLAN 4.2, numbers to beat in session 6's table); write a REQUEST to C in docs/progress/D.md if it is. Then continue the "Next" list in docs/progress/D.md — first items there: the real-rent re-verification when B's `rent.json` lands, and `RENT_STATUS` after the owner's spot-check. Measure in a real browser and write down the numbers; never claim work you did not run.

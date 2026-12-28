@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import "../design/tokens.css";
 import "../design/ui.css";
@@ -37,9 +37,15 @@ export default function Home() {
 		return () => window.removeEventListener("keydown", onKeyDown);
 	}, []);
 
-	/* Collapse the sheet once nothing is selected. */
+	/* Collapse the sheet once nothing is selected, and when a different
+	   suburb is picked (search, keyboard, deep link, map tap): the map may
+	   fly to the new suburb, and the collapsed peek — not the expanded
+	   body — is what keeps the bottom 120 px clear for it (PLAN 4.2).
+	   Re-picking the same suburb changes nothing, so the sheet stays. */
+	const previousId = useRef(selectedId);
 	useEffect(() => {
-		if (selectedId === null) setSheetExpanded(false);
+		if (selectedId !== previousId.current) setSheetExpanded(false);
+		previousId.current = selectedId;
 	}, [selectedId]);
 
 	return (

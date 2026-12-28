@@ -43,4 +43,51 @@ describe("Home", () => {
 		fireEvent.keyDown(window, { key: "Escape" });
 		expect(useSelection.getState().selectedId).toBeNull();
 	});
+
+	/* The expanded sheet covers far more than the bottom 120 px that the
+	   map's fly-to keeps free (PLAN 4.2), so a changed selection — search,
+	   keyboard, deep link, map tap — returns the sheet to its peek. */
+	describe("sheet collapse on selection change", () => {
+		async function renderExpandedWithCarlton() {
+			useSelection.setState({ selectedId: "carlton" });
+			const { container } = render(
+				<MemoryRouter>
+					<Home />
+				</MemoryRouter>,
+			);
+			await waitFor(() => {
+				expect(container.textContent).toContain("A calm guide to metropolitan Melbourne.");
+			});
+			const sheet = container.querySelector('[data-testid="bottom-sheet"]');
+			const toggle = sheet?.querySelector(".u-sheet-toggle");
+			if (!(sheet instanceof HTMLElement) || !(toggle instanceof HTMLElement)) {
+				throw new Error("sheet or toggle missing");
+			}
+			fireEvent.click(toggle);
+			expect(sheet.getAttribute("data-expanded")).toBe("true");
+			return { sheet };
+		}
+
+		it("collapses the expanded sheet when a different suburb is picked", async () => {
+			const { sheet } = await renderExpandedWithCarlton();
+			useSelection.setState({ selectedId: "fitzroy" });
+			await waitFor(() => {
+				expect(sheet.getAttribute("data-expanded")).toBe("false");
+			});
+		});
+
+		it("keeps the expanded sheet when the same suburb is picked again", async () => {
+			const { sheet } = await renderExpandedWithCarlton();
+			useSelection.getState().select("carlton");
+			expect(sheet.getAttribute("data-expanded")).toBe("true");
+		});
+
+		it("collapses the expanded sheet when the selection clears", async () => {
+			const { sheet } = await renderExpandedWithCarlton();
+			useSelection.getState().select(null);
+			await waitFor(() => {
+				expect(sheet.getAttribute("data-expanded")).toBe("false");
+			});
+		});
+	});
 });

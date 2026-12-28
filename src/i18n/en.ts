@@ -37,7 +37,7 @@ export const en = {
 	"credits.title": "Credits",
 	"credits.vicmap":
 		"Suburb boundaries, water and parks: Vicmap (© The State of Victoria, Department of Energy, Environment and Climate Action 2026), CC BY 4.0",
-	"credits.osm": "Streets and bays: © OpenStreetMap contributors, ODbL",
+	"credits.osm": "Streets, stations, landmarks and bays: © OpenStreetMap contributors, ODbL",
 } as const;
 
 export type StringKey = keyof typeof en;
