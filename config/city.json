@@ -1,0 +1,135 @@
+{
+  "$schema": "./city.schema.json",
+  "city": "Melbourne",
+  "metro": {
+    "lgaNames": [
+      "BANYULE",
+      "BAYSIDE",
+      "BOROONDARA",
+      "BRIMBANK",
+      "CARDINIA",
+      "CASEY",
+      "DAREBIN",
+      "FRANKSTON",
+      "GLEN EIRA",
+      "GREATER DANDENONG",
+      "HOBSONS BAY",
+      "HUME",
+      "KINGSTON",
+      "KNOX",
+      "MANNINGHAM",
+      "MARIBYRNONG",
+      "MAROONDAH",
+      "MELBOURNE",
+      "MELTON",
+      "MERRI-BEK",
+      "MONASH",
+      "MOONEE VALLEY",
+      "MORNINGTON PENINSULA",
+      "NILLUMBIK",
+      "PORT PHILLIP",
+      "STONNINGTON",
+      "WHITEHORSE",
+      "WHITTLESEA",
+      "WYNDHAM",
+      "YARRA",
+      "YARRA RANGES"
+    ],
+    "extraLgasInsideUrbanGrowthBoundary": ["MITCHELL"],
+    "bboxWgs84": [144.53, -38.35, 145.55, -37.3]
+  },
+  "inner": {
+    "lgaNames": ["MELBOURNE", "PORT PHILLIP", "YARRA"],
+    "extraSuburbNames": ["SOUTH YARRA", "PRAHRAN", "WINDSOR", "TOORAK"]
+  },
+  "streets": {
+    "label": "CBD and Southbank",
+    "bboxWgs84": [144.9405, -37.8358, 144.9758, -37.8015],
+    "osmGrid": { "cols": 3, "rows": 4 },
+    "osmApi": "https://api.openstreetmap.org/api/0.6/map",
+    "tileZooms": [13, 16],
+    "sourceLayer": "streets",
+    "highwayValues": [
+      "motorway",
+      "motorway_link",
+      "trunk",
+      "trunk_link",
+      "primary",
+      "primary_link",
+      "secondary",
+      "secondary_link",
+      "tertiary",
+      "tertiary_link",
+      "residential",
+      "living_street",
+      "unclassified",
+      "pedestrian",
+      "service",
+      "track"
+    ]
+  },
+  "simplify": {
+    "suburbsPercent": 3,
+    "waterPercent": 4,
+    "parksPercent": 4,
+    "streetsPercent": 0.8,
+    "precision": 1e-5
+  },
+  "dropBelowAreaM2": 50000,
+  "sources": {
+    "suburbs": {
+      "id": "vicmap-admin-rest-api",
+      "publisher": "Department of Energy, Environment and Climate Action (Vicmap), Victoria",
+      "title": "Vicmap Admin - Locality Boundaries (aligned to Property), LOCALITY_POLYGON",
+      "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/11/query",
+      "catalog": "https://discover.data.vic.gov.au/dataset/vicmap-admin-rest-api",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "lga": {
+      "id": "vicmap-admin-rest-api",
+      "publisher": "Department of Energy, Environment and Climate Action (Vicmap), Victoria",
+      "title": "Vicmap Admin - Local Government Area Boundaries (aligned to Property), LGA_POLYGON",
+      "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Admin/FeatureServer/9/query",
+      "catalog": "https://discover.data.vic.gov.au/dataset/vicmap-admin-rest-api",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "urbanGrowthArea": {
+      "id": "vicmap-planning-api",
+      "publisher": "Department of Transport and Planning (Vicmap), Victoria",
+      "title": "Vicmap Planning - Planning scheme Urban Growth Area (GAIC growth corridors), PLAN_UGA",
+      "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Planning/FeatureServer/1/query",
+      "catalog": "https://discover.data.vic.gov.au/dataset/vicmap-planning-api",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "water": {
+      "id": "vicmap-hydro-rest-api",
+      "publisher": "Department of Energy, Environment and Climate Action (Vicmap), Victoria",
+      "title": "Vicmap Hydro - Water Area, HY_WATER_AREA_POLYGON",
+      "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Hydro/FeatureServer/1/query",
+      "catalog": "https://discover.data.vic.gov.au/dataset/vicmap-hydro-rest-api",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "parks": {
+      "id": "vicmap-features-of-interest-rest-api",
+      "publisher": "Department of Energy, Environment and Climate Action (Vicmap), Victoria",
+      "title": "Vicmap Features of Interest - Polygon (reserve: park, gardens, city square, conservation park, zoo), FOI_POLYGON",
+      "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Features_of_Interest/FeatureServer/3/query",
+      "catalog": "https://discover.data.vic.gov.au/dataset/vicmap-features-of-interest-rest-api",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "streets": {
+      "id": "openstreetmap",
+      "publisher": "OpenStreetMap contributors",
+      "title": "OpenStreetMap ways with a highway tag in the CBD and Southbank",
+      "url": "https://api.openstreetmap.org/api/0.6/map",
+      "catalog": "https://www.openstreetmap.org/copyright",
+      "licence": "ODbL 1.0",
+      "licenceUrl": "https://opendatacommons.org/licenses/odbl/"
+    }
+  }
+}
