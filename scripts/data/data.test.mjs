@@ -8,6 +8,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { parseOsmXml } from "./lib/shared.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const DATA = path.join(ROOT, "public", "data");
@@ -19,8 +20,8 @@ const schema = readJson("config/city.schema.json");
 // Minimal JSON Schema (2020-12 subset) validator, so config/city.json is
 // actually checked against config/city.schema.json in CI without adding a
 // dependency. Supports: $ref/$defs, type, enum, required, properties,
-// additionalProperties, items, minItems/maxItems, minLength, pattern,
-// minimum/maximum/exclusiveMinimum. Returns a list of "path: message".
+// additionalProperties, items, minItems/maxItems, minProperties, minLength,
+// pattern, minimum/maximum/exclusiveMinimum. Returns a list of "path: message".
 function validate(node, value, root = schema, path = "config") {
   if (node.$ref) {
     const target = node.$ref
@@ -65,6 +66,9 @@ function validate(node, value, root = schema, path = "config") {
     for (const key of node.required ?? []) {
       if (!(key in value)) errors.push(`${path}: missing required property "${key}"`);
     }
+    if (node.minProperties !== undefined && Object.keys(value).length < node.minProperties) {
+      errors.push(`${path}: fewer than minProperties ${node.minProperties}`);
+    }
     for (const [key, propSchema] of Object.entries(node.properties ?? {})) {
       if (key in value) errors.push(...validate(propSchema, value[key], root, `${path}.${key}`));
     }
@@ -93,6 +97,18 @@ describe("config/city.json against config/city.schema.json", () => {
     const noStations = structuredClone(config);
     delete noStations.stations;
     expect(validate(schema, noStations).some((e) => e.includes('missing required property "stations"'))).toBe(true);
+    // remove the landmarks knob
+    const noLandmarks = structuredClone(config);
+    delete noLandmarks.landmarks;
+    expect(validate(schema, noLandmarks).some((e) => e.includes('missing required property "landmarks"'))).toBe(true);
+    // a class rule with no tags at all
+    const emptyTags = structuredClone(config);
+    emptyTags.landmarks.classRules[0].tags = {};
+    expect(validate(schema, emptyTags).some((e) => e.includes("fewer than minProperties 1"))).toBe(true);
+    // a class outside the plan's fixed enum (a library, say)
+    const badClass = structuredClone(config);
+    badClass.landmarks.classRules[0].class = "library";
+    expect(validate(schema, badClass).some((e) => e.includes("not in enum"))).toBe(true);
     // typo in a knob name (additionalProperties: false)
     const typo = structuredClone(config);
     typo.simplify.suburbPercent = typo.simplify.suburbsPercent;
@@ -105,7 +121,7 @@ describe("config/city.json against config/city.schema.json", () => {
   });
 
   it("bboxes are ordered and zooms ascend (beyond what JSON Schema can express)", () => {
-    for (const [label, bbox] of [["metro", config.metro.bboxWgs84], ["streets", config.streets.bboxWgs84], ["stations", config.stations.bboxWgs84]]) {
+    for (const [label, bbox] of [["metro", config.metro.bboxWgs84], ["streets", config.streets.bboxWgs84], ["stations", config.stations.bboxWgs84], ["landmarks", config.landmarks.bboxWgs84]]) {
       const [xmin, ymin, xmax, ymax] = bbox;
       expect(xmin, `${label} bbox xmin < xmax`).toBeLessThan(xmax);
       expect(ymin, `${label} bbox ymin < ymax`).toBeLessThan(ymax);
@@ -213,6 +229,135 @@ describe("public/data/stations.geojson (CBD and Southbank stations)", () => {
 
   it("is a tiny file", () => {
     const bytes = statSync(path.join(DATA, "stations.geojson")).size;
+    expect(bytes).toBeLessThan(100 * 1024);
+  });
+});
+
+describe("scripts/data/lib/shared.mjs parseOsmXml", () => {
+  // The shape that displaced North Melbourne station in the first stations
+  // build: a self-closing <node/> directly before a paired <node>…</node>.
+  // A naive "<node id=…[^>]*?>(…)…</node>" regex attaches the paired node's
+  // tags to the self-closing node's id, silently relocating the feature to
+  // the self-closing node's coordinates.
+  const FIXTURE = `<osm version="0.6" generator="test">
+<node id="1" lat="-37.1" lon="144.1"/>
+<node id="2" lat="-37.2" lon="144.2">
+  <tag k="railway" v="station"/>
+  <tag k="name" v="Right Attributed Station"/>
+</node>
+<node id="3" lat="-37.3" lon="144.3">
+  <tag k="tourism" v="attraction"/>
+  <tag k="name" v="Ampersand &amp; Sons"/>
+</node>
+<way id="10">
+  <nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="1"/>
+  <tag k="tourism" v="museum"/>
+  <tag k="name" v="Fixture Museum"/>
+</way>
+<way id="11"/>
+</osm>`;
+
+  it("attributes a paired node's tags to the paired node, not the self-closing node before it", () => {
+    const { nodes, nodeTags } = parseOsmXml(FIXTURE);
+    expect(nodes.size).toBe(3);
+    expect(nodes.get("1")).toEqual([144.1, -37.1]);
+    expect(nodeTags.size).toBe(2); // node 1 carries no tags
+    expect(nodeTags.get("1")).toBeUndefined(); // the old parser failed here
+    expect(nodeTags.get("2")).toEqual({ railway: "station", name: "Right Attributed Station" });
+  });
+
+  it("decodes XML entities in tag values", () => {
+    const { nodeTags } = parseOsmXml(FIXTURE);
+    expect(nodeTags.get("3").name).toBe("Ampersand & Sons");
+  });
+
+  it("parses ways with their node refs and tags, skipping self-closing ways", () => {
+    const { ways } = parseOsmXml(FIXTURE);
+    expect(ways).toHaveLength(1); // way 11 is self-closing: no body to parse
+    expect(ways[0].id).toBe("10");
+    expect(ways[0].nds).toEqual(["1", "2", "3", "1"]);
+    expect(ways[0].tags).toEqual({ tourism: "museum", name: "Fixture Museum" });
+  });
+});
+
+describe("public/data/landmarks.geojson (CBD and Southbank landmarks)", () => {
+  const landmarks = readJson("public/data/landmarks.geojson");
+  const [xmin, ymin, xmax, ymax] = config.landmarks.bboxWgs84;
+  const CLASSES = ["attraction", "museum", "gallery", "market", "monument", "place-of-worship"];
+
+  it("carries {name, class} and an optional wikidata id on Point features", () => {
+    expect(landmarks.type).toBe("FeatureCollection");
+    for (const feature of landmarks.features) {
+      expect(feature.geometry.type).toBe("Point");
+      const keys = Object.keys(feature.properties);
+      expect(keys.every((k) => ["name", "class", "wikidata"].includes(k)), "no properties beyond name/class/wikidata").toBe(true);
+      expect(keys).toContain("name");
+      expect(keys).toContain("class");
+      expect(feature.properties.name.length).toBeGreaterThan(0);
+      expect(CLASSES).toContain(feature.properties.class);
+      if ("wikidata" in feature.properties) {
+        expect(feature.properties.wikidata).toMatch(/^Q\d+$/);
+      }
+      // the parser decodes XML entities; none may leak into the shipped names
+      expect(feature.properties.name).not.toMatch(/&(amp|lt|gt|quot|apos|#\d+);/);
+    }
+  });
+
+  it("sits inside the same box as the street tiles (the CBD and Southbank detail area)", () => {
+    expect(config.landmarks.bboxWgs84).toEqual(config.streets.bboxWgs84);
+    for (const feature of landmarks.features) {
+      const [lon, lat] = feature.geometry.coordinates;
+      expect(lon, `${feature.properties.name} lon in box`).toBeGreaterThanOrEqual(xmin);
+      expect(lon, `${feature.properties.name} lon in box`).toBeLessThanOrEqual(xmax);
+      expect(lat, `${feature.properties.name} lat in box`).toBeGreaterThanOrEqual(ymin);
+      expect(lat, `${feature.properties.name} lat in box`).toBeLessThanOrEqual(ymax);
+    }
+  });
+
+  it("pins the plan's confirmed landmarks with their classes", () => {
+    // PLAN 4.4 pins Queen Victoria Market, State Library of Victoria and the
+    // Royal Exhibition Building, "confirmed to carry the chosen tags". OSM
+    // confirms all three carry them — but the State Library building
+    // (way 22820458, OSM name "State Library Victoria") carries only
+    // amenity=library, which is not one of the six classes; the attraction
+    // OSM gives the library is its La Trobe Reading Room (node 9858417037,
+    // tourism=attraction). Pinned accordingly; REQUEST in docs/progress/B.md.
+    const byName = new Map(landmarks.features.map((f) => [f.properties.name, f.properties.class]));
+    expect(byName.get("Queen Victoria Market")).toBe("market");
+    expect(byName.get("Royal Exhibition Building")).toBe("attraction");
+    expect(byName.get("La Trobe Reading Room")).toBe("attraction");
+  });
+
+  it("keeps every promoted headliner (they carry no wikidata in OSM, so the cap cannot cut them)", () => {
+    const names = new Set(landmarks.features.map((f) => f.properties.name));
+    for (const name of config.landmarks.promoteNames) {
+      expect(names.has(name), `${name} must be present`).toBe(true);
+    }
+  });
+
+  it("stays within the feature cap and above a floor of real data", () => {
+    expect(landmarks.features.length).toBeLessThanOrEqual(config.landmarks.maxFeatures);
+    expect(landmarks.features.length).toBeGreaterThanOrEqual(30);
+  });
+
+  it("has no same-name same-class pair closer than the dedup radius", () => {
+    const mPerDegLat = 111132;
+    const mPerDegLon = (lat) => 111320 * Math.cos((lat * Math.PI) / 180);
+    const distanceM = (a, b) => Math.hypot((a[0] - b[0]) * mPerDegLon((a[1] + b[1]) / 2), (a[1] - b[1]) * mPerDegLat);
+    const features = landmarks.features;
+    for (let i = 0; i < features.length; i++) {
+      for (let j = i + 1; j < features.length; j++) {
+        const a = features[i];
+        const b = features[j];
+        if (a.properties.name !== b.properties.name || a.properties.class !== b.properties.class) continue;
+        const d = distanceM(a.geometry.coordinates, b.geometry.coordinates);
+        expect(d, `${a.properties.name} appears twice within ${config.landmarks.dedupRadiusM} m`).toBeGreaterThanOrEqual(config.landmarks.dedupRadiusM);
+      }
+    }
+  });
+
+  it("is a tiny file", () => {
+    const bytes = statSync(path.join(DATA, "landmarks.geojson")).size;
     expect(bytes).toBeLessThan(100 * 1024);
   });
 });
