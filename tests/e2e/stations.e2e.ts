@@ -23,6 +23,7 @@
  * is shared).
  */
 import { expect, test, type Page } from "@playwright/test";
+import { waitForMap } from "./helpers";
 
 const visibleStationNames = (page: Page) =>
 	page.evaluate(() =>
@@ -56,18 +57,10 @@ test("a station name is visible at zoom 15.5 or higher in the CBD", async (
 		"needs trusted canvas drag — see the file comment for the engine and size analysis",
 	);
 	await page.goto("/");
-	await expect
-		.poll(
-			() =>
-				page.evaluate(
-					() =>
-						document.querySelectorAll(
-							".suburb-label:not([style*='display: none'])",
-						).length,
-				),
-			{ timeout: 30_000 },
-		)
-		.toBeGreaterThan(60);
+	// the opening is the metropolitan overview with no locality labels
+	// (orchestrator/CONTRACTS.md §5.3/§7) — wait for the painted canvas
+	// (supersedes the legacy "> 60 locality labels at the opening")
+	await waitForMap(page);
 
 	// land a known camera far away, then fly to East Melbourne: its fit
 	// is not in view from Cranbourne, so the fly-to (§4.2) really moves
