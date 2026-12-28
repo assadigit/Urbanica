@@ -76,13 +76,19 @@ test("clicking a suburb locks it; Escape clears", async ({ page }) => {
 		.toBe(true);
 	const box = await carlton.boundingBox();
 	expect(box, "Carlton label must have a box").not.toBeNull();
+	const x = box!.x + box!.width / 2;
+	const y = box!.y + box!.height / 2;
 
-	// the label overlay sits above the canvas; click the canvas point where
-	// the suburb is (labels are aria-hidden, pointer events pass through)
-	await page.mouse.click(
-		box!.x + box!.width / 2,
-		box!.y + box!.height / 2,
-	);
+	// hover first: the is-hover class proves the map receives pointer
+	// events at this exact point and that the point is inside Carlton at
+	// click time (SPEC: "hover previews"). Without this, a WebKit click on
+	// a subtly stale coordinate silently cleared the selection instead.
+	await page.mouse.move(x, y);
+	await expect(page.locator(".suburb-label.is-hover")).toHaveText("Carlton");
+
+	// the label overlay is aria-hidden with pointer-events: none, so the
+	// click lands on the map canvas underneath
+	await page.mouse.click(x, y);
 	await expect(page.locator(".suburb-label.is-selected")).toHaveText("Carlton");
 
 	await page.keyboard.press("Escape");

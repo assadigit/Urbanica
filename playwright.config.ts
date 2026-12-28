@@ -15,6 +15,18 @@ const baseURL = `http://127.0.0.1:${PORT}`;
 const desktopViewport = { width: 1280, height: 800 };
 const phoneViewport = { width: 390, height: 844 };
 
+/**
+ * GitHub runners' Firefox blocklists WebGL2 ("AllowWebgl2:false restricts
+ * context creation on this system"), which leaves the map without a
+ * canvas. Forcing WebGL on is the documented remedy for CI boxes.
+ */
+const firefoxLaunch = {
+	firefoxUserPrefs: {
+		"webgl.force-enabled": true,
+		"webgl.enable-webgl2": true,
+	},
+};
+
 export default defineConfig({
 	testDir: "./tests/e2e",
 	testMatch: /.*\.e2e\.ts/,
@@ -61,11 +73,20 @@ export default defineConfig({
 		},
 		{
 			name: "firefox-desktop",
-			use: { ...devices["Desktop Firefox"], viewport: desktopViewport },
+			use: {
+				...devices["Desktop Firefox"],
+				viewport: desktopViewport,
+				launchOptions: firefoxLaunch,
+			},
 		},
 		{
 			name: "firefox-phone",
-			use: { ...devices["Desktop Firefox"], viewport: phoneViewport, hasTouch: true },
+			use: {
+				...devices["Desktop Firefox"],
+				viewport: phoneViewport,
+				hasTouch: true,
+				launchOptions: firefoxLaunch,
+			},
 		},
 	],
 });
