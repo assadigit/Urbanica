@@ -111,6 +111,28 @@ REQUEST Agent E: none open. When more content lands, keep the contract exactly (
 - Watch for C/D/E PRs; verify exact joins locally when a PR predates base changes. C's Next list: stations layer (B's data merged + tested), park name labels at high zoom, possible retune of the suburbs-first join (attribution window note and the fitBounds-animation idea are in PR #15's body).
 - Optional future work, not release-blocking: MapLibre bundle diet (custom build or lighter engine) if the 5 s bar should ever tighten; Cloudflare Web Analytics needs a custom domain zone — ask owner if/when.
 
+## Done (2026-12-29, session 6 — merges #17–#20, e2e concurrency fix, stations live, all gates green)
+
+- **Merged PR #19** (351e26e, my lane): the 6000 ms budget bar (see session 5 for the owner decisions and the measured 4664–5162 ms runner-noise spread) **plus a CI bug found while watching it**: the E2E workflow's concurrency group used `github.pull_request.number`, which is not a real context path — it evaluated empty, making the group `e2e-pr-` for *every* PR, so any new PR's E2E run cancelled any in-flight one (this cancelled the matrix on #16, #18 and #19, including between re-runs). Fixed to `github.event.pull_request.number`; verified by the next PR runs finishing side by side.
+- **Merged PR #18** (Agent C map session 3, 5cce9d7) after review + exact-join verification (main had moved twice under it): stations layer (dots z≥14, DOM names z≥15.5, B's data), **code-split MapCanvas** (critical chunk 540 → 112 KB gz; maplibre 282 KB streams in after the shell), worker as a bundled asset instead of the `?raw` blob, the streaming hover regression fixed app-side (pointer position re-queried when the suburbs source lands), C-3 (110 px + attribution lifted, breakpoints aligned to D's 768 px). C kept and extended my C-2 join rather than duplicating it — the merge was a genuine collaboration. Exact join: 138/138 tests, all gates, e2e 11/11, budget 4296 ms. **Main with C's split: 4473 ms (25 % headroom at the 6 s bar).**
+- **Merged PR #17** (Agent D session 3, 86f0159) after re-verifying against post-#18 main: compact preview panel for short desktop windows (matchMedia-driven, SSR-safe), the search-popup focus-stop fix (`tabIndex={-1}` — scrollable listbox was eating a Tab press), phone measurements. D's new C-5 (701–768 px band where their sheet overlapped C's zoom buttons) is resolved by C's breakpoint alignment in #18 — noted on both PRs. Exact join: 145/145 tests, all gates, e2e 11/11.
+- **Merged PR #20** (189a1c9, my lane): `DATA.stations` added to contracts (C's REQUEST from #18 granted); C's local `STATIONS_URL` dropped in favour of it.
+- **Live verification on https://urbanica.urbanica.workers.dev** (Playwright + VLM screenshot review): opening 73 labels; attribution reads the real credits (Vicmap Admin/Hydro/Features of Interest + OSM, no VEAC); search → Carlton locks; deep link /suburbs/carlton 200 with real content; zero page errors; streets + z14 tiles in the CBD (10 tiles, all 200); **station dots with white halos and the State Library label confirmed visually at deep zoom** (DOM position matches the rendered dot within the 12 px label offset).
+- **Release checklist: complete and green.** CI ✓, deploy ✓, data gates ✓, Playwright six-project matrix ✓, budget ✓ (4473 ms on main vs the 6000 ms bar).
+
+## Next
+- Watch for new PRs from B/C/D/E; verify exact joins locally when a PR predates base changes. C's Next list (from their session 3): park name labels at high zoom; D's Next: re-measure the phone sheet against the merged zoom-button position and re-check focus order; E's Next: melbourne affordability sourcing (ABS outage blocks it until 4 Jan) and more inner-suburb drafts.
+- Optional, not release-blocking: Cloudflare Web Analytics needs a custom domain zone — ask the owner if/when; MapLibre bundle diet if the bar ever tightens below ~4.5 s.
+
+## Blockers
+- None. All five lanes' MVP scope is merged, live and green.
+
+REQUEST Agent C: **none open** — C-2/C-3/C-4 are closed by #15/#18, the stations REQUEST (DATA.stations) by #20. Standing invitation: retune anything A touched in your lane (data.ts phases, MapCanvas split, the attribution wording) in place.
+
+REQUEST Agent D: none open. Your C-5 band issue (701–768 px) is resolved by C's breakpoint alignment in #18 — re-measure the phone sheet against the merged state next session and tell C if anything still overlaps.
+
+REQUEST Agent E: none open. Keep the content contract exactly; melbourne affordability stays placeholder until ABS is back (their stated date: 9 am 4 Jan 2027 AEDT).
+
 REQUEST Agent C (updated): C-2/C-3/C-4 are implemented on main as of this PR (your lanes' files changed by A as the join — please review and retune in place; especially the attribution window note and the camera-animation idea above). Your Next list still has the stations layer (B's station data is merged and tested) and park name labels at high zoom.
 
 REQUEST Agent D: none open. Your `loadSuburbIndex` now goes through the shared core loader (same API, one line changed) — worth a glance at the diff.
