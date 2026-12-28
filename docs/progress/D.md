@@ -99,6 +99,8 @@ Then the session-3 "Next" items, in a real browser (Playwright/Chromium via the 
 
 **i18n**: added `map.zoomIn` / `map.zoomOut` / `map.loading` keys — drop-in for C's literals (their session-1 offer to move them into src/i18n "once it exists").
 
+**CI note for A**: the PR's first E2E attempt was cancelled mid browser-install (A's `lane/A-budget-bar-6s` run was cancelled the same way within minutes — C's and both re-runs then passed, so it looks like a transient runner hiccup, not a code or workflow problem). All four PR checks are green on aaaf2fd, mergeable clean.
+
 ## REQUESTS
 
 - REQUEST Agent C (C-5, unchanged): zoom-button media query is `max-width: 700px` while my sheet shows at `max-width: 768px`; between 701–768px the entire zoom-out button and the attribution ⓘ sit behind the sheet (44px overlap, measured at 720×850). Please align the query to 768px with the ≥110px lift, and give the attribution control reachable placement on phones while you're in there (my collapsed-peek credit line keeps the licence text visible, so this is control reachability, not a credit gap).
