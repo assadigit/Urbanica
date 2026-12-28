@@ -61,7 +61,7 @@ No geographic claim is made from the screenshots. The shell reads only the CONTR
 
 ### 8. Commits and pull request
 
-`730847a` docs(progress): audit · `bcd869c` ui: surfaces, scope card, council index, key centres, methodology, deferred scope data · `bd45014`, `d5ee617`, `d0df851` tests · then the legend trim, evidence and this report (SHAs in the PR). PR against `integration/geographic-integrity`: see the PR URL in the final message.
+`730847a` docs(progress): audit · `bcd869c` ui: surfaces, scope card, council index, key centres, methodology, deferred scope data · `bd45014`, `d5ee617`, `d0df851` tests · `cd70483` legend trim, evidence and this report. PR #35 against `integration/geographic-integrity`: https://github.com/assadigit/Urbanica/pull/35
 
 ### 9. REQUESTs
 
