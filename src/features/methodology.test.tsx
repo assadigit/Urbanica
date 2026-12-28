@@ -7,12 +7,12 @@ afterEach(cleanup);
 
 describe("Methodology", () => {
 	it("is a collapsed disclosure titled Data & methodology", () => {
-		const { getByRole } = render(<Methodology generatedAt={null} covered />);
+		const { getByRole } = render(<Methodology generatedAt={null} localities={546} covered />);
 		expect(getByRole("button", { name: "Data & methodology" }).getAttribute("aria-expanded")).toBe("false");
 	});
 
 	it("states the perimeter wording from the spec once the 31 LGAs are present", () => {
-		const { container, getByRole } = render(<Methodology generatedAt={null} covered />);
+		const { container, getByRole } = render(<Methodology generatedAt={null} localities={null} covered />);
 		fireEvent.click(getByRole("button", { name: "Data & methodology" }));
 		expect(container.textContent).toContain(
 			"Coverage perimeter derived from the official boundaries of the 31 metropolitan LGAs",
@@ -21,16 +21,17 @@ describe("Methodology", () => {
 	});
 
 	it("never counts the LGAs when the index is not the 31", () => {
-		const { container, getByRole } = render(<Methodology generatedAt={null} covered={false} />);
+		const { container, getByRole } = render(<Methodology generatedAt={null} localities={546} covered={false} />);
 		fireEvent.click(getByRole("button", { name: "Data & methodology" }));
 		expect(container.textContent).not.toContain("31 metropolitan LGAs");
 		expect(container.textContent).toContain("official boundaries of the metropolitan LGAs");
 	});
 
 	it("says localities are bounded and that not every neighbourhood has one", () => {
-		const { container, getByRole } = render(<Methodology generatedAt={null} covered />);
+		const { container, getByRole } = render(<Methodology generatedAt={null} localities={546} covered />);
 		fireEvent.click(getByRole("button", { name: "Data & methodology" }));
-		expect(container.textContent).toContain("bounded localities of Vicmap Admin");
+		expect(container.textContent).toContain("546 bounded localities with an official boundary are shown");
+		expect(container.textContent).toContain("not every neighbourhood has one");
 		expect(container.textContent).toContain("not every neighbourhood has one");
 		expect(container.textContent).toContain("official source geometry or an indicative derived extent");
 		/* "locality" is the term here; "suburb" is not used in the methodology */
@@ -38,11 +39,11 @@ describe("Methodology", () => {
 	});
 
 	it("shows the build date only when metadata.json provided one", () => {
-		const dated = render(<Methodology generatedAt="29 December 2026" covered />);
+		const dated = render(<Methodology generatedAt="29 December 2026" localities={546} covered />);
 		fireEvent.click(dated.getByRole("button", { name: "Data & methodology" }));
 		expect(dated.container.textContent).toContain("Boundary data built on 29 December 2026.");
 		cleanup();
-		const undated = render(<Methodology generatedAt={null} covered />);
+		const undated = render(<Methodology generatedAt={null} localities={546} covered />);
 		fireEvent.click(undated.getByRole("button", { name: "Data & methodology" }));
 		expect(undated.container.textContent).not.toMatch(/Boundary data built/);
 	});

@@ -6,8 +6,8 @@ import { KeyCentres } from "./KeyCentres";
 import type { KeyCentre } from "./scope";
 
 const centres: KeyCentre[] = [
-	{ centreId: "a", name: "Centre A", status: "existing" },
-	{ centreId: "b", name: "Centre B", status: "future" },
+	{ centreId: "a", name: "Centre A", status: "existing", placeType: "metropolitan_activity_centre" },
+	{ centreId: "b", name: "Centre B", status: "future", placeType: "metropolitan_activity_centre" },
 ];
 
 afterEach(() => {
