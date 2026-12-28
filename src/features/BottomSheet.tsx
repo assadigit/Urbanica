@@ -1,10 +1,13 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { SuburbContent } from "../core/contracts";
 import { useSelection } from "../core/store";
 import { t } from "../i18n";
+import { Chevron } from "../design/Chevron";
 import { loadContent, placeholderContent } from "./content";
 import { Credits } from "./Credits";
 import { fieldText } from "./fields";
+import { ScopeCard } from "./ScopeCard";
+import type { ScopeData } from "./scope";
 import { SuburbPreview } from "./SuburbPreview";
 import type { SuburbMeta } from "./suburbs";
 
@@ -13,14 +16,20 @@ import type { SuburbMeta } from "./suburbs";
  * and guide line; tap the toggle to expand the full preview and credits.
  * Expanded with a suburb, the header leaves the name and guide line to
  * the preview (each shown once); expanded with nothing selected it keeps
- * the app intro, and the labels describe the intro, not suburb details.
+ * the guide's intro, and the labels describe the intro, not suburb
+ * details. The empty state's body carries the scope card (CONTRACTS §6):
+ * the map key, the council index, the key-centres list and the
+ * methodology. Its collapsed peek names the coverage ("Metropolitan
+ * Melbourne") rather than repeating the wordmark already in the header.
  */
 export function BottomSheet({
 	suburbs,
+	scope,
 	expanded,
 	onToggle,
 }: {
 	suburbs: SuburbMeta[];
+	scope: ScopeData;
 	expanded: boolean;
 	onToggle: (next: boolean) => void;
 }) {
@@ -30,6 +39,7 @@ export function BottomSheet({
 	const meta = id !== null ? suburbs.find((s) => s.suburbId === id) : undefined;
 	const [content, setContent] = useState<SuburbContent | null>(null);
 	const bodyId = useId();
+	const toggleRef = useRef<HTMLButtonElement>(null);
 
 	useEffect(() => {
 		if (meta === undefined) {
@@ -55,10 +65,20 @@ export function BottomSheet({
 	   line, so the header drops them instead of showing each twice. */
 	const showPeek = !expanded || meta === undefined;
 
+	/* Choosing a council or centre flies the map there (CONTRACTS §6
+	   events); the expanded sheet would cover the result, so it returns
+	   to its peek and focus moves to the toggle — the row that was just
+	   pressed is inside the now-hidden body. */
+	const afterPick = () => {
+		onToggle(false);
+		toggleRef.current?.focus();
+	};
+
 	return (
 		<section className="u-sheet" data-testid="bottom-sheet" data-expanded={expanded}>
 			<span className="u-sheet-grabber" aria-hidden="true" />
 			<button
+				ref={toggleRef}
 				type="button"
 				className="u-sheet-toggle"
 				aria-expanded={expanded}
@@ -68,22 +88,13 @@ export function BottomSheet({
 			>
 				{showPeek && (
 					<>
-						<span className="u-sheet-title">{meta !== undefined ? meta.name : t("app.name")}</span>
+						<span className="u-sheet-title">{meta !== undefined ? meta.name : t("home.eyebrow")}</span>
 						<span className="u-sheet-sub">
 							{meta !== undefined ? guideText : t("home.tagline")}
 						</span>
 					</>
 				)}
-				<svg className="u-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16">
-					<path
-						d="M3 6l5 5 5-5"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="1.8"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-					/>
-				</svg>
+				<Chevron className="u-chevron" />
 			</button>
 			{/* Collapsed peek: the map's own attribution control is hidden behind
 			    the sheet on phones, so the licences stay visible here (full wording
@@ -91,9 +102,21 @@ export function BottomSheet({
 			{!expanded && <p className="u-sheet-credit">{t("credits.summary")}</p>}
 			<div id={bodyId} className="u-sheet-body" hidden={!expanded}>
 				{meta !== undefined ? (
-					<SuburbPreview meta={meta} content={content ?? placeholderContent(meta.suburbId)} />
+					<>
+						<SuburbPreview meta={meta} content={content ?? placeholderContent(meta.suburbId)} />
+						<ScopeCard
+							key="suburb"
+							scope={scope}
+							defaultOpen={false}
+							onPickLga={afterPick}
+							onPickCentre={afterPick}
+						/>
+					</>
 				) : (
-					<p className="u-small">{t("home.hint")}</p>
+					<>
+						<p className="u-small">{t("home.hint")}</p>
+						<ScopeCard key="intro" scope={scope} onPickLga={afterPick} onPickCentre={afterPick} />
+					</>
 				)}
 				<Credits />
 			</div>

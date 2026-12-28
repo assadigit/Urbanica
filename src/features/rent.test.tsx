@@ -7,6 +7,7 @@ import { __resetDataLoaderForTests } from "../core/loader";
 import { useSelection } from "../core/store";
 import { __resetRentForTests, rentView, RENT_STATUS } from "./rent";
 import { PreviewPanel } from "./PreviewPanel";
+import { EMPTY_SCOPE } from "./scope";
 import { SuburbPreview } from "./SuburbPreview";
 import type { SuburbMeta } from "./suburbs";
 
@@ -144,7 +145,7 @@ describe("the affordability tile", () => {
 		/* Nothing selected: the intro shows no tile, so nothing is fetched. */
 		const intro = render(
 			<MemoryRouter>
-				<PreviewPanel suburbs={metas} />
+				<PreviewPanel suburbs={metas} scope={EMPTY_SCOPE} />
 			</MemoryRouter>,
 		);
 		expect(intro.container.textContent).toContain("A calm guide to metropolitan Melbourne.");
