@@ -1,10 +1,22 @@
 import type { FeatureCollection } from "geojson";
 import { describe, expect, it } from "vitest";
+import { stationsSourceId } from "../layers/stations";
 import { suburbsSourceId } from "../layers/suburbs";
 import { loadMapData, type MapData, type StreetTiles } from "./data";
 import { sampleStreets, sampleSuburbs, sampleWater } from "./sample";
 import { buildStyle, layerOrder } from "./style";
 import { theme } from "./theme";
+
+const stations: FeatureCollection = {
+        type: "FeatureCollection",
+        features: [
+            {
+                type: "Feature",
+                properties: { name: "Flinders Street", class: "station" },
+                geometry: { type: "Point", coordinates: [144.96648, -37.81842] },
+            },
+        ],
+};
 
 const data: MapData = {
         suburbs: sampleSuburbs,
@@ -15,7 +27,14 @@ const data: MapData = {
         } satisfies FeatureCollection,
         streets: sampleStreets,
         streetTiles: null,
-        standIn: { suburbs: true, water: true, parks: true, streets: true },
+        stations,
+        standIn: {
+                suburbs: true,
+                water: true,
+                parks: true,
+                streets: true,
+                stations: true,
+        },
 };
 
 const tiles: StreetTiles = {
@@ -29,9 +48,10 @@ const tiles: StreetTiles = {
 describe("buildStyle", () => {
         const style = buildStyle(data);
 
-        it("has the four GeoJSON sources and no tiles or glyphs (sample mode)", () => {
+        it("has the five GeoJSON sources and no tiles or glyphs (sample mode)", () => {
                 expect(Object.keys(style.sources ?? {}).sort()).toEqual([
                         "parks",
+                        "stations",
                         "streets",
                         "suburbs",
                         "water",
@@ -48,7 +68,7 @@ describe("buildStyle", () => {
                 expect(source?.type === "geojson" && source.promoteId).toBe("suburbId");
         });
 
-        it("keeps the drawing order: land, water, parks, tints, streets, blue outline", () => {
+        it("keeps the drawing order: land, water, parks, tints, streets, stations, blue outline", () => {
                 expect(layerOrder().indexOf("suburbs-outline")).toBeLessThan(
                         layerOrder().indexOf("water-fill"),
                 );
@@ -58,6 +78,9 @@ describe("buildStyle", () => {
                 expect(layerOrder().indexOf("suburbs-selected")).toBeLessThan(
                         layerOrder().indexOf("streets-casing"),
                 );
+                expect(layerOrder().indexOf("streets-line")).toBeLessThan(
+                        layerOrder().indexOf("stations-dot"),
+                );
                 expect(layerOrder().at(-1)).toBe("suburbs-selected-outline");
                 expect(style.layers.map((layer) => layer.id)).toEqual(layerOrder());
         });
@@ -65,6 +88,12 @@ describe("buildStyle", () => {
         it("hides street detail until zoom 14 (the opening view stays calm)", () => {
                 const street = style.layers.find((layer) => layer.id === "streets-line");
                 expect(street?.minzoom).toBe(14);
+        });
+
+        it("shows station dots from zoom 14 together with the streets", () => {
+                const dot = style.layers.find((layer) => layer.id === "stations-dot");
+                expect(dot?.minzoom).toBe(14);
+                expect(dot?.type).toBe("circle");
         });
 
         it("uses the spec accent for the selection outline", () => {
@@ -119,6 +148,58 @@ describe("buildStyle with B's street tiles", () => {
         });
 });
 
+describe("buildStyle while the detail phase is still in flight", () => {
+        const openingOnly: MapData = {
+                suburbs: sampleSuburbs,
+                water: null,
+                parks: null,
+                streets: null,
+                streetTiles: null,
+                stations: null,
+                standIn: {
+                        suburbs: false,
+                        water: false,
+                        parks: false,
+                        streets: false,
+                        stations: false,
+                },
+        };
+
+        it("omits the detail sources and layers until their data arrives", () => {
+                const style = buildStyle(openingOnly);
+                expect(Object.keys(style.sources ?? {}).sort()).toEqual([
+                        "streets",
+                        "suburbs",
+                ]);
+                expect(style.layers.map((layer) => layer.id)).not.toContain(
+                        "water-fill",
+                );
+                expect(style.layers.map((layer) => layer.id)).not.toContain(
+                        "parks-fill",
+                );
+                expect(style.layers.map((layer) => layer.id)).not.toContain(
+                        "stations-dot",
+                );
+                // the street source stays present (empty GeoJSON) so the later
+                // vector swap is a plain source diff
+                expect(style.sources?.streets?.type).toBe("geojson");
+                expect(style.layers.at(-1)?.id).toBe("suburbs-selected-outline");
+        });
+
+        it("adds the detail layers once the same style gets full data", () => {
+                const before = buildStyle(openingOnly).layers.map((l) => l.id);
+                const after = buildStyle(data).layers.map((l) => l.id);
+                // every opening layer survives the diff (pure additions only)
+                for (const id of before) {
+                        expect(after).toContain(id);
+                }
+                expect(after).toContain("water-fill");
+                expect(after).toContain("parks-fill");
+                expect(after).toContain("stations-dot");
+                expect(after.length).toBeGreaterThan(before.length);
+        });
+});
+
 describe("style loads with the async loader too", () => {
         it("builds from loadMapData output", async () => {
                 const original = globalThis.fetch;
@@ -128,6 +209,8 @@ describe("style loads with the async loader too", () => {
                         const loaded = await loadMapData();
                         const style = buildStyle(loaded);
                         expect(style.layers.length).toBeGreaterThan(5);
+                        // stations are the stand-in empty collection here
+                        expect(style.sources?.[stationsSourceId]).toBeDefined();
                 } finally {
                         globalThis.fetch = original;
                 }

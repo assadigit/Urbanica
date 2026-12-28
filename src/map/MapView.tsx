@@ -1,93 +1,124 @@
 /**
  * MapView — the map entry point required by docs/SPEC.md "Contracts".
- * Owns: opening view (inner Melbourne), layer assembly, and the pointer
- * behaviours (hover previews, click locks, double-click zooms, zoom
- * buttons, Escape clears) — all selection state flows through the shared
- * Zustand store in src/core/store.ts so other lanes can read and drive
- * the same highlight. Until Agent B's files appear under public/data this
+ * Owns the data pipeline (open on the suburbs, stream the rest in —
+ * docs/progress/A.md REQUEST C-2, the main-content budget), the opening
+ * camera (inner Melbourne) and the lazy chunk that holds MapLibre.
+ * Pointer behaviours, the store wiring and the overlays live in
+ * MapCanvas (loaded on demand so the heavy map code does not block the
+ * first paint). Until Agent B's files appear under public/data this
  * loads the stand-in sample geometry in src/map/sample.ts.
  */
-import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useMemo, useState } from "react";
-import type { MapLayerMouseEvent } from "react-map-gl/maplibre";
-import { Map as MapCanvas } from "react-map-gl/maplibre";
+import {
+        useEffect,
+        useMemo,
+        useState,
+        type ComponentProps,
+        type ComponentType,
+} from "react";
 import { useSelection } from "../core/store";
-import { suburbsFillLayerId } from "../layers/suburbs";
-import SuburbLabels from "../layers/suburbs/Labels";
-import WaterLabels from "../layers/water/Labels";
 import { openingCamera } from "./bounds";
-import { loadMapData, type MapData } from "./data";
-import FeatureStateSync from "./FeatureStateSync";
-import { mapLib } from "./mapLib";
-import { buildStyle } from "./style";
-import { setupMapLibreWorker } from "./worker";
-import { ZoomButtons } from "./ZoomButtons";
+import { loadDetail, loadOpening, type DetailData } from "./data";
+import type MapCanvas from "./MapCanvas";
 import "./MapView.css";
 
-// before any Map instance exists (workers are created at Map construction)
-setupMapLibreWorker();
-
-/** Attributions per docs/13-data-sources.md; shown once real data loads. */
+/**
+ * Attributions per public/data/SOURCES.md; shown once real data loads.
+ * The map control carries the compressed publisher + licence form — the
+ * full licence-requested wording lives in the footer credits (Agent D)
+ * and B's SOURCES.md. "Streets, stations and bays" matches B's line
+ * exactly; the Vicmap part covers the parks source swap from VEAC to
+ * Vicmap FOI reserves (Agent A's REQUEST C-4).
+ */
 const credits = {
-        live: "Suburbs: Vicmap Admin (CC BY 4.0) · Open space: VEAC (CC BY 4.0) · Streets © OpenStreetMap contributors (ODbL)",
+        live: "Vicmap (© The State of Victoria) CC BY 4.0 · Streets, stations and bays: © OpenStreetMap contributors (ODbL)",
         standIn: "Preview map: stand-in sample geometry",
 } as const;
 
-const suburbIdOf = (event: MapLayerMouseEvent): string | null => {
-        const feature = event.features?.[0];
-        const id = feature?.properties?.suburbId;
-        return typeof id === "string" ? id : null;
-};
+/**
+ * The map opens as soon as the suburbs resolve; water, parks, streets
+ * and stations stream in behind. A dataset that fell back to the sample
+ * switches the whole line to the stand-in credit — but while the detail
+ * phase is still in flight the live line is shown (the files exist in
+ * practice and arrive moments later; the attribution control is built
+ * once at Map construction and does not re-render).
+ */
+const creditsLine = (
+        openingStandIn: boolean,
+        detail: DetailData | null,
+): string =>
+        openingStandIn ||
+        (detail !== null &&
+                (detail.standIn.water ||
+                        detail.standIn.parks ||
+                        detail.standIn.streets ||
+                        detail.standIn.stations))
+                ? credits.standIn
+                : credits.live;
 
-export default function MapView() {
-        const hover = useSelection((s) => s.hover);
-        const select = useSelection((s) => s.select);
-        const [data, setData] = useState<MapData | null>(null);
+type MapCanvasComponent = ComponentType<ComponentProps<typeof MapCanvas>>;
+
+/**
+ * The MapLibre canvas module, loaded on demand (see MapCanvas). Kept in
+ * component state rather than React.lazy so a failed chunk load can
+ * retry once and then surface honestly in the console instead of
+ * spinning forever.
+ */
+function useMapCanvas(): MapCanvasComponent | null {
+        const [component, setComponent] = useState<MapCanvasComponent | null>(
+                null,
+        );
 
         useEffect(() => {
                 let alive = true;
-                loadMapData().then((loaded) => {
-                        if (alive) setData(loaded);
-                });
+                const load = (attempt: number): void => {
+                        import("./MapCanvas")
+                                .then((module) => {
+                                        if (alive)
+                                                setComponent(() => module.default);
+                                })
+                                .catch((error: unknown) => {
+                                        if (!alive) return;
+                                        // one retry rides out a flaky connection
+                                        if (attempt === 0) {
+                                                window.setTimeout(() => load(1), 1500);
+                                                return;
+                                        }
+                                        console.error(error);
+                                });
+                };
+                load(0);
                 return () => {
                         alive = false;
                 };
         }, []);
 
-        const style = useMemo(() => (data ? buildStyle(data) : null), [data]);
+        return component;
+}
 
-        /**
-         * Opening camera: inner suburbs centred, zoom at least a floor so
-         * the view reads as inner Melbourne; the phone keeps room for the
-         * bottom sheet. The natural fit (whole inner bbox in the padded
-         * viewport) lands at ~z11.2-11.4 with the metro filling the frame
-         * — the floor tightens it a step; labels stay crowded-free via the
-         * greedy placement in SuburbLabels, not by zooming out.
-         */
-        const opening = useMemo(() => {
-                if (!data) return null;
-                const phone = window.matchMedia("(max-width: 700px)").matches;
-                const viewport = phone
-                        ? {
-                                        width: window.innerWidth - 32,
-                                        height: Math.round(window.innerHeight * 0.62) - 20,
-                                }
-                        : {
-                                        width: window.innerWidth - 380 - 96,
-                                        height: window.innerHeight - 128,
-                                };
-                const camera = openingCamera(
-                        data.suburbs,
-                        viewport,
-                        phone ? 12.0 : 11.8,
-                );
-                if (!camera) return null;
-                return {
-                        longitude: camera.center[0],
-                        latitude: camera.center[1],
-                        zoom: camera.zoom,
+export default function MapView() {
+        const hover = useSelection((s) => s.hover);
+        const select = useSelection((s) => s.select);
+        const [openingData, setOpeningData] = useState<Awaited<
+                ReturnType<typeof loadOpening>
+        > | null>(null);
+        const [detail, setDetail] = useState<DetailData | null>(null);
+        const mapCanvas = useMapCanvas();
+
+        useEffect(() => {
+                let alive = true;
+                loadOpening().then((loaded) => {
+                        if (!alive) return;
+                        setOpeningData(loaded);
+                        // detail follows the opening fetch, not beside it: on a
+                        // slow connection the suburbs need the whole pipe first
+                        loadDetail().then((loadedDetail) => {
+                                if (alive) setDetail(loadedDetail);
+                        });
+                });
+                return () => {
+                        alive = false;
                 };
-        }, [data]);
+        }, []);
 
         /** docs/SPEC.md: "Escape clears" — works for hover and selection. */
         useEffect(() => {
@@ -102,40 +133,63 @@ export default function MapView() {
         }, [select, hover]);
 
         /**
-         * Hover previews. react-map-gl 8.1.1 fires onMouseEnter/Leave only
-         * when the pointer crosses between interactive features and bare map,
-         * not when it moves between features, so hover is tracked per mouse
-         * move — the freshest features win.
+         * Opening camera: inner suburbs centred, zoom at least a floor so
+         * the view reads as inner Melbourne; the phone keeps room for the
+         * bottom sheet (Agent D's measurements, docs/progress/D.md: a
+         * ~376 px desktop panel footprint against the 380 px assumed
+         * here, a 102 px collapsed phone sheet inside the 38 % reserved).
+         * The natural fit (whole inner bbox in the padded viewport) lands
+         * at ~z11.2-11.4 with the metropolitan area in frame — the floor
+         * tightens it a step; labels stay crowded-free via the greedy
+         * placement in SuburbLabels, not by zooming out.
          */
-        const onMouseMove = (event: MapLayerMouseEvent) => {
-                const id = suburbIdOf(event);
-                hover(id);
-                const canvas = (
-                        event.target as { getCanvas?: () => { style: CSSStyleDeclaration } }
-                ).getCanvas?.();
-                if (canvas) canvas.style.cursor = id ? "pointer" : "";
-        };
+        const opening = useMemo(() => {
+                if (!openingData) return null;
+                // phone breakpoint matches Agent D's bottom sheet (768 px)
+                const phone = window.matchMedia("(max-width: 768px)").matches;
+                const viewport = phone
+                        ? {
+                                        width: window.innerWidth - 32,
+                                        height: Math.round(window.innerHeight * 0.62) - 20,
+                                }
+                        : {
+                                        width: window.innerWidth - 380 - 96,
+                                        height: window.innerHeight - 128,
+                                };
+                const camera = openingCamera(
+                        openingData.suburbs,
+                        viewport,
+                        phone ? 12.0 : 11.8,
+                );
+                if (!camera) return null;
+                return {
+                        longitude: camera.center[0],
+                        latitude: camera.center[1],
+                        zoom: camera.zoom,
+                };
+        }, [openingData]);
 
-        /** pointer left the map: drop the hover preview and the cursor */
-        const onMouseOut = (event: MapLayerMouseEvent) => {
-                hover(null);
-                const canvas = (
-                        event.target as { getCanvas?: () => { style: CSSStyleDeclaration } }
-                ).getCanvas?.();
-                if (canvas) canvas.style.cursor = "";
-        };
+        /** The full data shape for MapCanvas; nulls until the streams land. */
+        const data = useMemo(() => {
+                if (!openingData) return null;
+                return {
+                        suburbs: openingData.suburbs,
+                        water: detail?.water ?? null,
+                        parks: detail?.parks ?? null,
+                        streets: detail?.streets ?? null,
+                        streetTiles: detail?.streetTiles ?? null,
+                        stations: detail?.stations ?? null,
+                        standIn: {
+                                suburbs: openingData.standIn,
+                                water: detail?.standIn.water ?? false,
+                                parks: detail?.standIn.parks ?? false,
+                                streets: detail?.standIn.streets ?? false,
+                                stations: detail?.standIn.stations ?? false,
+                        },
+                };
+        }, [openingData, detail]);
 
-        const onClick = (event: MapLayerMouseEvent) => {
-                const id = suburbIdOf(event);
-                // clicking a suburb locks it; clicking bare map (water, background) clears
-                if (id) select(id);
-                else {
-                        select(null);
-                        hover(null);
-                }
-        };
-
-        if (!data || !style || !opening) {
+        if (!openingData || !data || !opening || !mapCanvas) {
                 return (
                         <div data-testid="map" className="map-shell">
                                 <p className="map-loading">Loading the map…</p>
@@ -143,34 +197,14 @@ export default function MapView() {
                 );
         }
 
+        const Canvas = mapCanvas;
         return (
                 <div data-testid="map" className="map-shell">
-                        <MapCanvas
-                                mapLib={mapLib}
-                                mapStyle={style}
-                                initialViewState={opening}
-                                minZoom={8}
-                                maxZoom={16}
-                                interactiveLayerIds={[suburbsFillLayerId]}
-                                attributionControl={{
-                                        compact: true,
-                                        customAttribution:
-                                                data.standIn.suburbs ||
-                                                data.standIn.water ||
-                                                data.standIn.parks ||
-                                                data.standIn.streets
-                                                        ? credits.standIn
-                                                        : credits.live,
-                                }}
-                                onMouseMove={onMouseMove}
-                                onMouseOut={onMouseOut}
-                                onClick={onClick}
-                        >
-                                <FeatureStateSync />
-                                <ZoomButtons />
-                                <SuburbLabels suburbs={data.suburbs} />
-                                <WaterLabels />
-                        </MapCanvas>
+                        <Canvas
+                                data={data}
+                                opening={opening}
+                                credits={creditsLine(openingData.standIn, detail)}
+                        />
                 </div>
         );
 }

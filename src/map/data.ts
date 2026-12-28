@@ -1,7 +1,17 @@
 /**
- * Loads map datasets. Real files under public/data are tried first (paths
- * come from src/core/contracts.ts `DATA`, produced by Agent B); when a file
- * is missing or malformed we fall back to the small stand-ins in src/map
+ * Loads map datasets in two phases so the map can open as early as
+ * possible (docs/progress/A.md REQUEST C-2, the main-content budget):
+ *
+ *  1. `loadOpening()` — suburbs.geojson only, the one dataset the
+ *     opening camera and the first labels need. The map renders as soon
+ *     as it resolves.
+ *  2. `loadDetail()` — water, parks, street tiles and stations stream in
+ *     after, applied through a diffed setStyle (react-map-gl maps a
+ *     changed mapStyle prop onto map.setStyle with diff:true).
+ *
+ * Real files under public/data are tried first (paths come from
+ * src/core/contracts.ts `DATA`, produced by Agent B); when a file is
+ * missing or malformed we fall back to the small stand-ins in src/map
  * so the map keeps working while B's pipeline is under construction.
  */
 import type { FeatureCollection } from "geojson";
@@ -30,22 +40,59 @@ export type StreetTiles = {
         maxzoom: number;
 };
 
+/**
+ * Everything the map needs, with the datasets of the detail phase
+ * nullable: null means "not loaded yet" (or failed) and the style omits
+ * the source and its layers until it appears.
+ */
 export type MapData = {
         suburbs: FeatureCollection;
-        water: FeatureCollection;
-        parks: FeatureCollection;
+        water: FeatureCollection | null;
+        parks: FeatureCollection | null;
         /** GeoJSON streets (sample stand-in, or a real file); null when tiles are used */
         streets: FeatureCollection | null;
         /** B's vector street tiles; null until they land under /data/streets */
         streetTiles: StreetTiles | null;
+        /** CBD+Southbank railway stations (B's stations.geojson); null until loaded */
+        stations: FeatureCollection | null;
         /** true when the real file for a dataset is absent or unusable */
         standIn: {
                 suburbs: boolean;
                 water: boolean;
                 parks: boolean;
                 streets: boolean;
+                stations: boolean;
         };
 };
+
+/** Phase 1: just the suburbs, for the opening camera and first labels. */
+export type OpeningData = {
+        suburbs: FeatureCollection;
+        standIn: boolean;
+};
+
+/** Phase 2: everything the opening view does not need immediately. */
+export type DetailData = {
+        water: FeatureCollection;
+        parks: FeatureCollection;
+        streets: FeatureCollection | null;
+        streetTiles: StreetTiles | null;
+        stations: FeatureCollection;
+        standIn: {
+                water: boolean;
+                parks: boolean;
+                streets: boolean;
+                stations: boolean;
+        };
+};
+
+/**
+ * B's stations file. Not in src/core/contracts.ts `DATA` yet (that file
+ * is Agent A's lane); B shipped the path in their progress notes and A
+ * has a pending one-liner REQUEST to add it to the contract. The value
+ * must match `DATA`-style site-root-absolute paths.
+ */
+const STATIONS_URL = "/data/stations.geojson";
 
 /** Candidate file names inside the /data/streets directory (owned by B). */
 const streetFiles = ["streets.geojson", "index.geojson"];
@@ -89,10 +136,11 @@ const DEFAULT_STREET_TILE_MAXZOOM = 16;
 
 /**
  * Tile URLs must be absolute: MapLibre v6 fetches tiles from its worker,
- * and inside the blob-URL worker (src/map/worker.ts) a relative URL has
- * nothing to resolve against — `new Request("/data/…")` throws
- * "Failed to parse URL". Derived from the current origin at load time,
- * so dev, workers.dev and any future host all work unchanged.
+ * and inside the worker (an asset-URL or blob-URL worker, see
+ * src/map/worker.ts) a relative URL has nothing to resolve against —
+ * `new Request("/data/…")` throws "Failed to parse URL". Derived from
+ * the current origin at load time, so dev, workers.dev and any future
+ * host all work unchanged.
  */
 const streetTileTemplate = (): string => {
         const path = `${DATA.streets}/{z}/{x}/{y}.pbf`;
@@ -118,6 +166,15 @@ const usableSuburbs = (value: unknown): value is FeatureCollection => {
         );
 };
 
+/** Stations are Points named per B's stations.geojson contract. */
+const usableStations = (value: unknown): value is FeatureCollection =>
+        isCollection(value) &&
+        value.features.every(
+                (f) =>
+                        f.geometry?.type === "Point" &&
+                        typeof f.properties?.name === "string",
+        );
+
 async function fetchJson(url: string): Promise<unknown | null> {
         try {
                 const response = await fetch(url);
@@ -139,6 +196,54 @@ async function loadOr<T>(
                 : { data: loaded, standIn: false };
 }
 
+/** Phase 1 — the suburbs, the only dataset the opening view needs. */
+export async function loadOpening(): Promise<OpeningData> {
+        const suburbs = await loadOr(async () => {
+                const json = await fetchJson(DATA.suburbs);
+                return usableSuburbs(json) ? json : null;
+        }, sampleSuburbs);
+        return { suburbs: suburbs.data, standIn: suburbs.standIn };
+}
+
+/** Phase 2 — water, parks, streets and stations stream in behind it. */
+export async function loadDetail(): Promise<DetailData> {
+        const water = await loadOr(async () => {
+                const json = await fetchJson(DATA.water);
+                return isCollection(json) ? json : null;
+        }, sampleWater);
+
+        const parks = await loadOr(async () => {
+                const json = await fetchJson(DATA.parks);
+                return isCollection(json) ? json : null;
+        }, sampleParks);
+
+        const streets = await loadStreets();
+
+        const stations = await loadOr(async () => {
+                const json = await fetchJson(STATIONS_URL);
+                return usableStations(json) ? json : null;
+        }, emptyCollection());
+
+        return {
+                water: water.data,
+                parks: parks.data,
+                streets: streets.streets,
+                streetTiles: streets.streetTiles,
+                stations: stations.data,
+                standIn: {
+                        water: water.standIn,
+                        parks: parks.standIn,
+                        streets: streets.standIn,
+                        stations: stations.standIn,
+                },
+        };
+}
+
+const emptyCollection = (): FeatureCollection => ({
+        type: "FeatureCollection",
+        features: [],
+});
+
 /**
  * Street detail: B's vector tiles win, a plain GeoJSON file is a legacy
  * fallback, and the sample is the stand-in of last resort.
@@ -157,9 +262,11 @@ async function loadStreets(): Promise<{
                                 sourceLayer: streetsJson.layer,
                                 bounds: streetsJson.bounds,
                                 minzoom:
-                                        streetsJson.minzoom ?? DEFAULT_STREET_TILE_MINZOOM,
+                                        streetsJson.minzoom ??
+                                        DEFAULT_STREET_TILE_MINZOOM,
                                 maxzoom:
-                                        streetsJson.maxzoom ?? DEFAULT_STREET_TILE_MAXZOOM,
+                                        streetsJson.maxzoom ??
+                                        DEFAULT_STREET_TILE_MAXZOOM,
                         },
                         standIn: false,
                 };
@@ -172,35 +279,22 @@ async function loadStreets(): Promise<{
         return { streets: sampleStreets, streetTiles: null, standIn: true };
 }
 
+/**
+ * The whole bundle in one await (tests, and any consumer that wants
+ * everything at once). The map itself opens on `loadOpening()` instead.
+ */
 export async function loadMapData(): Promise<MapData> {
-        const suburbs = await loadOr(async () => {
-                const json = await fetchJson(DATA.suburbs);
-                return usableSuburbs(json) ? json : null;
-        }, sampleSuburbs);
-
-        const water = await loadOr(async () => {
-                const json = await fetchJson(DATA.water);
-                return isCollection(json) ? json : null;
-        }, sampleWater);
-
-        const parks = await loadOr(async () => {
-                const json = await fetchJson(DATA.parks);
-                return isCollection(json) ? json : null;
-        }, sampleParks);
-
-        const streets = await loadStreets();
-
+        const [opening, detail] = [await loadOpening(), await loadDetail()];
         return {
-                suburbs: suburbs.data,
-                water: water.data,
-                parks: parks.data,
-                streets: streets.streets,
-                streetTiles: streets.streetTiles,
+                suburbs: opening.suburbs,
+                water: detail.water,
+                parks: detail.parks,
+                streets: detail.streets,
+                streetTiles: detail.streetTiles,
+                stations: detail.stations,
                 standIn: {
-                        suburbs: suburbs.standIn,
-                        water: water.standIn,
-                        parks: parks.standIn,
-                        streets: streets.standIn,
+                        suburbs: opening.standIn,
+                        ...detail.standIn,
                 },
         };
 }

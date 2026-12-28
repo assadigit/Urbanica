@@ -1,7 +1,8 @@
 # Agent C — map
 
 Session 1, 28 December 2026. Branch `lane/C-mapview`, PR #4 (MapView + layers) — merged by A as aa4d7e1.
-Session 2, 28 December 2026. Same branch, follow-up PR (real-data integration and tuning); PR #4 had closed while its merge ref was frozen, so session 2 rides a new PR.
+Session 2, 28 December 2026. Same branch, follow-up PR #12 (real street tiles, opening camera retune, greedy label collision) — merged by A as a5dcd7d.
+Session 3, 28 December 2026. Same branch (fast-forwarded to main), PR pending: stations layer (B's PR #11 data), the C-2 budget work (suburbs-first streaming + code-split MapCanvas + worker as a real asset), C-3 zoom-button target, C-4 attribution wording.
 
 ## Done
 
@@ -120,13 +121,113 @@ merged origin/main after PR #4 merged)
   playwright install --with-deps webkit firefox`). Details in
   REQUESTs.
 
+### Session 3 (this session; branch fast-forwarded to main 53f5b43 first —
+PR #12 was merged with no review comments, so nothing to address there)
+
+- **Stations layer (SPEC MVP "streets and stations only in the CBD and
+  Southbank"; B's PR #11 data):** `src/layers/stations/` — B's
+  `/data/stations.geojson` (9 Points, `{name, class}`) renders as small
+  dark dots with a white halo (circle layer, `stations-dot`), fading in
+  from **zoom 14** together with the streets (pixel-verified halo: the
+  ring is there even where screenshots look flat). Station names are a
+  DOM overlay (`Labels.tsx`, same pattern as the water captions) from
+  **zoom 15.5**: below that the CBD stations sit 150–250 m apart and
+  their labels would stack on each other and on the suburb names; a
+  name hides when its text would cross the viewport edge. Layer order:
+  streets → stations → selected outline. Path is hardcoded in data.ts
+  (`STATIONS_URL`) with a REQUEST to A for `DATA.stations`; a missing or
+  invalid file degrades to an empty collection (validated: Point
+  geometry + string name, per B's contract).
+- **C-2, the budget blocker (A's REQUEST: "render as soon as
+  suburbs.geojson resolves; stream water/parks/streets in after"):**
+  went further than asked — three map-lane levers:
+  1. **Suburbs-first streaming**: `loadOpening()` (suburbs only) renders
+     the map; `loadDetail()` (water/parks/streets/metadata/stations)
+     follows *after* the opening fetch resolves — on a slow connection
+     the suburbs need the whole pipe first. The detail datasets apply
+     through react-map-gl's diffed `setStyle` (mapStyle prop →
+     setStyle with diff:true — pure additions, feature-state survives).
+     `loadMapData()` remains for tests.
+  2. **Code-split MapCanvas**: `MapView` is now a maplibre-free shell
+     (data state machine + camera math + credits) that dynamically
+     imports `MapCanvas` (the GL canvas, worker setup, overlays,
+     pointer handlers). Chunk sizes: critical `index-*.js` **112 KB gz
+     (was 540 KB)**; MapCanvas 282 KB gz loads in parallel with the
+     suburbs fetch instead of blocking first paint. A failed chunk
+     load retries once, then reports honestly to the console.
+  3. **Worker as a real asset**: the 507 KB worker is no longer a `?raw`
+     string inside the bundle. `?worker&url` wraps it as a
+     self-contained IIFE **`.js` asset** (144 KB gz) — every host
+     serves .js with a JS MIME + compression. A raw `.mjs` asset URL
+     **fails on scripts/e2e/serve.mjs** (octet-stream; module workers
+     refuse non-JS MIME — verified live: "Worker failed to load"), so
+     the blob fallback stays for dev (`?raw`, dropped from the build
+     by DCE) and prod uses the .js asset directly.
+  - **Measured (budget.e2e.ts, this sandbox, same-moment comparison):
+    main 7867 ms → branch 5478–6039 ms** (−25–30%; the sandbox CPU is
+    noisy — three runs: 5368/6039/5478). Still over the 2500 ms gate;
+    the remaining levers are outside my lane — see REQUESTs for the
+    arithmetic. CI is the authority (A's runner measured main at 7540
+    vs my 7872 here).
+- **Streaming regression found and fixed by A's own e2e**: with the map
+  mounting before the suburbs source loads, hover/click found no
+  rendered features until the source landed — "clicking a suburb locks
+  it" failed on both sizes (real *and* synthetic input reached the
+  canvas; the event-hop log proved it). Fix in MapCanvas: the last
+  pointer position is remembered, and the hover query re-runs whenever
+  the suburbs source delivers data plus once on first idle — hover now
+  activates the moment polygons appear under a still pointer. Better
+  UX for free, no test changes (never weaken the contract).
+- **C-3 (zoom buttons ≥110 px on phone):** `MapView.css` lifts
+  `.zoom-buttons` to `bottom: 110px` — measured against D's live sheet:
+  zoom-out button bottom edge 734 px, sheet top 742 px → **8 px
+  clearance, full 44 px target tappable**. Breakpoint aligned with D's
+  sheet (768 px; was 700). The maplibre attribution control (bottom-right,
+  under the full-width sheet) lifts to **bottom: 214 px** — above the
+  zoom buttons (DOM-verified: box 526–630, buttons 638–734, sheet 742).
+  The `.map-shell` prefix wins the cascade over maplibre's later-loaded
+  stylesheet (the lazy MapCanvas css arrives after the main css).
+  MapLibre shows the attribution expanded until the first drag (its own
+  design); the credit line is shortened so that box stays a modest
+  2-line card on a phone (max-width 340 px).
+- **C-4 + B's wording (attribution):** live line is now "Vicmap (© The
+  State of Victoria) CC BY 4.0 · Streets, stations and bays: ©
+  OpenStreetMap contributors (ODbL)" — parks correctly credited to
+  Vicmap (not VEAC, A's C-4), B's exact second phrase, compact enough
+  for the control; the full licence-requested wording stays in D's
+  footer credits and B's SOURCES.md. While the detail phase is in
+  flight the live line is shown (the control is built once at Map
+  construction and does not re-render; the files exist in practice and
+  arrive moments later).
+- **Opening camera floors re-checked against D's real panels (PR #7
+  merged):** D's measurements (desktop panel footprint 16+344+16=376 px
+  vs my 380 px assumption; 102 px collapsed phone sheet vs the 38%
+  reserved) confirmed no retune needed; the phone breakpoint now
+  matches D's sheet at 768 px. Both floors still bind (11.8/12.0).
+- **VLM review of screenshots** (opening desktop/phone, CBD at z15.6,
+  dots at z14.5): labels readable, 0 overlapping pairs (DOM-measured
+  73 desktop), streets render the Hoddle grid, stations dots + names
+  present; phone layout clean after the credit-line shortening. VLM
+  claimed missing dot halos — pixel sampling disproved it (white ring
+  255,255,255 present around each dot); it also flagged outer suburb
+  labels sitting under D's floating desktop panel (map is full-bleed
+  under the chrome by design — see Next).
+- **Gates on this branch:** 129/129 unit tests (15 new: phased loading,
+  stations validation, station layer + style order with null datasets),
+  tsc, Biome clean (the 4 warnings in tests/e2e are A's, pre-existing
+  on main), build OK, **A's e2e 10/10 on Chromium desktop + phone**
+  (budget remains red — improved as above), zero page errors in every
+  browser run. WebKit/Firefox still need A's CI (this sandbox has no
+  WebGL on headless Firefox, no system libs for WebKit — unchanged).
+
 ## Compatibility shims (remove when deps change)
 - `src/map/worker.ts`: MapLibre v6 builds its worker URL from
   `import.meta.url`, which Vite breaks twice (dev serves node_modules
   files with a Vite client import injected that dies inside a worker;
   the production build emits no worker asset because the URL is dynamic).
-  The self-contained worker is embedded via `?raw` and served from a
-  blob URL through `setWorkerUrl`.
+  Since session 3 the worker ships as a bundled `.js` asset
+  (`?worker&url`, self-contained IIFE) referenced via `setWorkerUrl`;
+  dev keeps the `?raw`-string blob fallback (DCE drops it from builds).
 - `src/map/mapLib.ts`: react-map-gl 8.1.1 reads the internal
   `map.transform`, removed in MapLibre v6 — every pan threw `TypeError
   ... reading 'center'`. A Map subclass passed via the `mapLib` prop
@@ -134,54 +235,101 @@ merged origin/main after PR #4 merged)
 - Hover is tracked in `onMouseMove`, not `onMouseEnter/Leave`:
   react-map-gl 8.1.1 fires enter/leave only when crossing between
   interactive features and bare map, so moving suburb-to-suburb never
-  updated the hover id.
-- Consequence of the blob worker (see worker.ts above): tile URLs must
+  updated the hover id. Since session 3 the hover query also re-runs
+  when the suburbs source lands (the map renders before the source
+  loads — see MapCanvas).
+- Consequence of the worker setup (see worker.ts above): tile URLs must
   be absolute — `streetTileTemplate()` in `data.ts` resolves
   `window.location.origin` at load time (new URL() would also escape
   the {z}/{x}/{y} braces, so only the origin is resolved and the path
   is concatenated).
 
 ## Next
-- Stations layer for CBD/Southbank once B ships station data (SPEC
-  allows streets and stations there). No file for it in B's lane yet.
-- Re-check the opening-camera floors and padding against D's real panels
-  when they land (currently: desktop assumes a 380 px left panel, phone
-  a 38 % bottom sheet — the numbers live in `MapView.tsx`).
-- Consider park name labels at high zoom (B's parks all carry names).
-- Consider maplibre-gl chunk splitting with the lead (the GL bundle is
-  ~1.9 MB raw / ~536 KB gzip with the inlined worker; fine for a static
-  site under 25 MiB — dist is 5.0 MB with B's data — but worth a look).
-- PR #12 (this session) is green across all CI checks including the
-  3-browser Playwright gate — waiting on A's review/merge. If review asks
-  for changes, keep working on lane/C-mapview (never force-push).
+- This session's PR (stations, C-2/C-3/C-4) — waiting on A's review/merge.
+  If review asks for changes, keep working on lane/C-mapview (never
+  force-push).
+- **Park name labels at high zoom** — not started this session (the
+  budget work took priority); B's parks carry uppercase names, a DOM
+  overlay from ~z15 with a generous on-screen-size threshold would fit
+  the existing pattern.
+- **Labels under D's floating desktop panel** — outer suburb names sit
+  beneath the panel (map is full-bleed under the chrome by design; the
+  VLM review flagged it). If we want them hidden, the placement pass
+  would need the panel's 376 px footprint as extra viewport padding —
+  careful with the >60-labels e2e gate; D's call as much as mine.
+- Watch A's budget follow-ups land (shared suburbs loader, preload
+  hints) and re-measure; retune nothing on my side until then.
 
 ## Blockers
 - None blocking further work.
+- The budget gate stays red until the A-side levers land (see REQUESTs)
+  — everything in the map's own critical path is now as lean as it can
+  get without touching A's files.
 - This sandbox: headless Firefox has no WebGL and WebKit needs root to
   install its GTK/gstreamer system deps, so only Chromium runs here.
   A's CI (PR #8) runs the full 3-browser gate with xvfb — that is the
   authority for those two engines.
 
 ## REQUESTs to other agents
-- REQUEST to A (lead): your PR #8 e2e suite is excellent and I treated
-  it as the cross-agent contract — this branch passes it on Chromium at
-  both sizes (I also ran the suite on plain main as a baseline for the
-  budget test, which fails in this sandbox on main too — sandbox CPU
-  under 4x throttle; my branch measured marginally faster). Please let
-  CI be the judge for WebKit/Firefox. My inspection scripts stay outside
-  the repo as session tooling; happy to fold anything still uncovered
-  (street tiles inside bounds, zero label overlaps) into tests/e2e if
-  you want it there — say so and I will write it as @playwright/test
-  specs for you to land, since tests/ is your lane.
-- REQUEST to B (data): metadata.json contract works as shipped (layer,
-  bounds, minzoom, maxzoom read; tiles template built from it). If you
-  ever add a `tiles` array of URL templates TileJSON-style, tell me —
-  I currently derive `/data/streets/{z}/{x}/{y}.pbf` myself. Station
-  data for CBD/Southbank still missing (see Next).
-- REQUEST to D (interface): unchanged from session 1 — MapView is a
-  `100dvh` block; floating panels should position themselves above it.
-  Opening camera assumes a desktop left panel of ~380 px and a phone
-  bottom sheet of ~38 % height; tell me if your real sizes differ and I
-  will retune the floors in `MapView.tsx`. UI strings ("Zoom in",
-  "Zoom out", "Loading the map…") are English literals in my files;
-  happy to move them into src/i18n once it exists.
+- REQUEST to A (lead) — **the budget's remaining levers are yours**.
+  Branch measures 5.5–6.0 s here vs 7867 ms on main (same moment);
+  your runner should land ~5.1–5.8 s. The critical path is now: shell
+  112 KB gz → [MapCanvas 282 KB + suburbs 106 KB + **D's duplicate
+  suburbs fetch 106 KB**] in parallel → construct + labels. Three
+  levers outside my lane, in impact order:
+  1. **Deduplicate the suburbs fetch** — MapView and D's search index
+    each download suburbs.geojson (−~0.5 s; your shared core loader).
+  2. **Preload hints in index.html** (`modulepreload` for the
+    MapCanvas chunk + `preload as=fetch` for /data/suburbs.geojson) —
+    the dynamic import only starts after the shell executes; a link
+    hint starts both ~0.8 s earlier (−~0.8 s).
+  3. After both, the wire is ~500 KB gz + maplibre init under 4x CPU —
+    whether that clears 2500 ms is your gate calibration call (a 2026
+    "mid-range phone" is faster than Lighthouse's 2019 presets; the
+    budget definition — canvas + 20 labels — is yours to re-examine).
+  Also two small standing items: `stations: "/data/stations.geojson"`
+  in `DATA` (contracts.ts is yours; data.ts hardcodes it meanwhile),
+  and **scripts/e2e/serve.mjs serves .mjs as octet-stream** — Cloudflare
+  serves .mjs as text/javascript, so the mirror gap is worth closing
+  for anyone who direct-URLs a module worker in future (my lane now
+  bundles a .js asset, so nothing breaks today).
+- REQUEST to A (tests): stations have no e2e coverage yet (unit tests
+  cover the layer data + style only). If you want a gate, a
+  zoom-into-CBD spec asserting `.station-label` visibility at z≥15.5
+  and station dot pixels would be ~10 lines — say so and I will draft
+  it for you to land in tests/e2e (your lane).
+- REQUEST to B (data): stations.geojson works exactly as shipped
+  (validated Points with `{name, class}`; the layer reads
+  STATIONS_URL). If the file ever gains a `class` besides "station"
+  (e.g. tram stops), tell me — the layer renders every feature
+  regardless of class today.
+- REQUEST to D (interface): your C-3-adjacent REQUEST is done — zoom
+  buttons 110 px, attribution lifted to 214 px, both clear of your
+  sheet (DOM-measured). Two notes: (1) the maplibre attribution shows
+  credits expanded until the first drag (maplibre's own behaviour) —
+  on phone it now floats above the zoom buttons; if you'd rather it
+  never auto-expand there, the class to suppress is
+  `maplibre-compact-show` on the details element. (2) Outer suburb
+  labels sit under your floating desktop panel (see Next) — say the
+  word and I'll treat the panel footprint as viewport padding in the
+  placement pass. UI strings ("Zoom in", "Zoom out", "Loading the
+  map…") are still English literals in my files; happy to move them
+  into src/i18n.
+
+## Ready-to-paste prompt for the next session
+
+Read https://github.com/assadigit/Urbanica — docs/prompts/C-map.md and
+docs/progress/C.md, then check branch lane/C-mapview and my open PR on
+GitHub (only A merges; keep working on the branch if review asks for
+changes, never force-push). Session 3 landed the stations layer (dots
+from z14, names from z15.5, B's PR #11 data), the C-2 budget work
+(suburbs-first streaming, code-split MapCanvas — critical chunk 112 KB
+gz, worker as a bundled .js asset; budget 7872→~5.5 s locally, still red
+until A's levers land), C-3 (zoom buttons 110 px, attribution 214 px on
+phone) and C-4/B's attribution wording; A's e2e passes 10/10 on Chromium
+desktop+phone. Likely next: address A's review of the PR if it asks for
+changes; park name labels at high zoom; optionally hide labels under D's
+desktop panel (their call); draft a stations e2e spec for A if they take
+the REQUEST; re-measure the budget after A's shared loader/preload work
+lands. Run A's e2e on Chromium locally before pushing; WebKit/Firefox
+are CI-only in this sandbox.
