@@ -1,0 +1,16 @@
+import { writeFileSync } from "node:fs";
+const e = [144.53, -38.35, 145.55, -37.3];
+const env = { xmin: e[0], ymin: e[1], xmax: e[2], ymax: e[3], spatialReference: { wkid: 4326 } };
+const url = `https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Planning/FeatureServer/1/query?where=zone_code%3D%27GAIC%27&outFields=lga,zone_code&outSR=4326&f=geojson&resultRecordCount=2000&geometry=${encodeURIComponent(JSON.stringify(env))}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects`;
+const meta = await (await fetch("https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Planning/FeatureServer/1?f=json")).json();
+console.log("PLAN_UGA layer:", meta.name, "lastEditDate:", meta.editingInfo?.lastEditDate ? new Date(meta.editingInfo.lastEditDate).toISOString() : meta.editingInfo, "maxRecordCount:", meta.maxRecordCount);
+const t = new Date().toISOString();
+const res = await fetch(url);
+const text = await res.text();
+const j = JSON.parse(text);
+console.log("retrieved", t, "http", res.status, "bytes", text.length, "features", j.features?.length, "exceeded", j.properties?.exceededTransferLimit, "error", j.error);
+const lgas = {};
+for (const f of j.features) lgas[f.properties.lga] = (lgas[f.properties.lga] ?? 0) + 1;
+console.log("by lga:", lgas);
+writeFileSync("/tmp/geo-audit/uga.geojson", text);
+writeFileSync("/tmp/geo-audit/uga-layer-meta.json", JSON.stringify({ retrievedAt: t, name: meta.name, id: meta.id, editingInfo: meta.editingInfo, maxRecordCount: meta.maxRecordCount }));
