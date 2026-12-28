@@ -63,6 +63,10 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 
 	return (
 		<div className="u-search" ref={rootRef} data-testid="search-box">
+			<svg className="u-search-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" focusable="false">
+				<circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+				<path d="M10 10l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+			</svg>
 			<input
 				id={inputId}
 				className="u-search-input"

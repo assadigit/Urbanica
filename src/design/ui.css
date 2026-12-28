@@ -1,8 +1,14 @@
 /*
-	Urbanica interface components (Agent D): header, search combobox,
-	floating preview panel, phone bottom sheet, suburb page, tiles, credits.
+	Urbanica interface components (Agent C; originally Agent D): header,
+	search combobox, floating preview panel with the scope card, phone
+	bottom sheet, suburb page, tiles, credits, legend, council index,
+	key-centres list and methodology.
 	Layout follows SPEC: desktop logo + search on top, floating left panel,
 	map dominant; phone bottom sheet. Logical CSS properties throughout.
+
+	Surfaces (docs/UI-UX-LAWS.md §1): white and soft-white only, quiet
+	hairline borders, subtle two-layer elevation, and no backdrop blur —
+	text never sits on a blurred map. The regional fade is the map's (B).
 */
 
 /* ---- shared typography helpers ---- */
@@ -11,7 +17,7 @@
 	font-size: var(--u-size-tiny);
 	font-weight: 600;
 	text-transform: uppercase;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.06em;
 	color: var(--u-text-muted);
 }
 
@@ -38,12 +44,13 @@
 	font-weight: 400;
 }
 
+/* Soft chips (content status, "Inner Melbourne"): a quiet fill, no outline. */
 .u-chip {
 	display: inline-flex;
 	align-items: center;
-	border: 1px solid var(--u-border);
 	border-radius: 999px;
-	padding: 1px 9px;
+	padding: 2px 8px;
+	background: var(--u-bg);
 	font-size: var(--u-size-tiny);
 	color: var(--u-text-muted);
 	white-space: nowrap;
@@ -58,7 +65,7 @@
 	gap: 8px;
 	min-block-size: 44px;
 	padding: 10px 18px;
-	border-radius: var(--u-radius);
+	border-radius: var(--u-radius-control);
 	border: 1px solid var(--u-border);
 	background: var(--u-surface);
 	color: var(--u-text);
@@ -69,7 +76,7 @@
 }
 
 .u-btn:hover {
-	background: #f0f0f3;
+	background: var(--u-bg);
 }
 
 .u-btn-primary {
@@ -100,11 +107,15 @@
 }
 
 .u-iconbtn:hover {
-	background: rgba(0, 0, 0, 0.06);
+	background: var(--u-bg);
 	color: var(--u-text);
 }
 
-/* ---- header: logo + search on top ---- */
+/* ---- header: a white bar, logo + search on top ----
+   A solid surface, not a transparent row: the wordmark never sits on
+   map detail (UI laws §1). 68 px tall, inside the 70 px the map keeps
+   free (CONTRACTS §5.4); the hairline is drawn as a shadow so it adds no
+   height. */
 
 .u-header {
 	position: fixed;
@@ -116,11 +127,8 @@
 	gap: 12px;
 	padding: 12px 16px;
 	padding-block-start: max(12px, env(safe-area-inset-top));
-	pointer-events: none;
-}
-
-.u-header > * {
-	pointer-events: auto;
+	background: var(--u-panel);
+	box-shadow: 0 1px 0 var(--u-divider);
 }
 
 .u-logo {
@@ -155,7 +163,7 @@
 	min-block-size: 44px;
 	background: var(--u-surface);
 	color: var(--u-text);
-	border-radius: 10px;
+	border-radius: var(--u-radius-control);
 	padding: 10px 16px;
 	font-weight: 600;
 	box-shadow: var(--u-shadow);
@@ -167,7 +175,7 @@
 	inset-block-start: 12px;
 }
 
-/* ---- search combobox ---- */
+/* ---- search combobox: a soft-white field with a search icon ---- */
 
 .u-search {
 	position: relative;
@@ -175,15 +183,23 @@
 	max-inline-size: 420px;
 }
 
+.u-search-icon {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-start: 13px;
+	transform: translateY(-50%);
+	color: var(--u-text-muted);
+	pointer-events: none;
+}
+
 .u-search-input {
 	inline-size: 100%;
 	min-block-size: 44px;
-	border-radius: var(--u-radius);
+	border-radius: var(--u-radius-control);
 	border: 1px solid var(--u-border);
-	background: var(--u-panel);
-	backdrop-filter: blur(10px);
-	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-	padding: 10px 16px;
+	background: var(--u-bg);
+	padding-block: 10px;
+	padding-inline: 38px 16px;
 	font-size: var(--u-size-body);
 }
 
@@ -200,7 +216,6 @@
 	overflow: auto;
 	border-radius: var(--u-radius);
 	background: var(--u-panel);
-	backdrop-filter: blur(12px);
 	border: 1px solid var(--u-divider);
 	box-shadow: var(--u-shadow);
 	padding-block: 6px;
@@ -218,11 +233,11 @@
 }
 
 .u-option:hover {
-	background: rgba(0, 0, 0, 0.04);
+	background: var(--u-bg);
 }
 
 .u-option[aria-selected="true"] {
-	background: rgba(26, 92, 255, 0.09);
+	background: var(--u-accent-soft);
 }
 
 .u-option-badge {
@@ -237,7 +252,7 @@
 	color: var(--u-text-muted);
 }
 
-/* ---- floating left preview panel (desktop) ---- */
+/* ---- floating left panel (desktop) ---- */
 
 .u-panel {
 	position: fixed;
@@ -249,7 +264,6 @@
 	overflow: auto;
 	border-radius: var(--u-radius);
 	background: var(--u-panel);
-	backdrop-filter: blur(12px);
 	border: 1px solid var(--u-divider);
 	box-shadow: var(--u-shadow);
 	padding: 20px;
@@ -284,6 +298,217 @@
 	font-weight: 700;
 	letter-spacing: -0.02em;
 	line-height: 1.2;
+}
+
+/* ---- scope card: map key, council index, key centres, methodology ---- */
+
+.u-scope {
+	display: grid;
+	gap: 4px;
+	margin-block-start: 16px;
+	padding-block-start: 4px;
+	border-block-start: 1px solid var(--u-divider);
+}
+
+.u-scope-toggle {
+	font-size: var(--u-size-tiny);
+}
+
+.u-scope-body {
+	display: grid;
+	gap: 8px;
+}
+
+.u-legend {
+	display: grid;
+	gap: 2px;
+	padding-block-end: 4px;
+}
+
+.u-legend-row {
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr);
+	align-items: start;
+	column-gap: 10px;
+	padding-block: 5px;
+	font-size: var(--u-size-small);
+	line-height: 1.4;
+}
+
+.u-legend-sub {
+	display: block;
+	margin-block-start: 1px;
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+}
+
+/* Swatches: decorative (aria-hidden); the colour comes from the map theme
+   through --u-swatch / --u-swatch-2 (CONTRACTS §5.6), the shape from the
+   kind, so an entry never depends on colour alone. */
+.u-swatch {
+	display: block;
+	inline-size: 24px;
+	block-size: 16px;
+	margin-block-start: 2px;
+	box-sizing: border-box;
+}
+
+.u-swatch-perimeter {
+	border: 2px solid var(--u-swatch);
+	border-radius: 4px;
+	background: var(--u-surface);
+}
+
+.u-swatch-regional {
+	border: 1px solid var(--u-swatch-2);
+	border-radius: 3px;
+	background: var(--u-swatch);
+}
+
+.u-swatch-central-city {
+	border: 1.5px solid var(--u-swatch);
+	border-radius: 3px;
+	background: var(--u-swatch-2);
+}
+
+.u-swatch-centre,
+.u-swatch-centre-future {
+	inline-size: 10px;
+	block-size: 10px;
+	margin-block-start: 5px;
+	margin-inline-start: 7px;
+	border-radius: 50%;
+}
+
+.u-swatch-centre {
+	background: var(--u-swatch);
+	box-shadow: 0 0 0 2px var(--u-surface);
+}
+
+.u-swatch-centre-future {
+	border: 2px dashed var(--u-swatch);
+}
+
+.u-scope-tools {
+	display: grid;
+}
+
+.u-disclosure {
+	border-block-start: 1px solid var(--u-divider);
+}
+
+.u-disclosure:last-child {
+	border-block-end: 1px solid var(--u-divider);
+}
+
+.u-disclosure-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	inline-size: 100%;
+	min-block-size: 44px;
+	padding: 8px 0;
+	background: none;
+	border: none;
+	text-align: start;
+	font-size: var(--u-size-body);
+	font-weight: 600;
+	color: var(--u-text);
+	cursor: pointer;
+}
+
+.u-disclosure-toggle:hover {
+	color: var(--u-accent-ink);
+}
+
+.u-disclosure-body {
+	display: grid;
+	gap: 8px;
+	padding-block-end: 8px;
+}
+
+/* Chevron placements in ascending specificity (the sheet's expanded rule
+   follows later, at a higher one). */
+.u-chevron {
+	flex: none;
+	color: var(--u-text-muted);
+	transition: transform 200ms ease;
+}
+
+.u-sheet .u-chevron {
+	grid-column: 2;
+	grid-row: 1 / 3;
+}
+
+.u-disclosure-toggle[aria-expanded="true"] .u-chevron {
+	transform: rotate(180deg);
+}
+
+/* Filter field for the council index (same field style as the search). */
+.u-filter {
+	inline-size: 100%;
+	min-block-size: 44px;
+	border-radius: var(--u-radius-control);
+	border: 1px solid var(--u-border);
+	background: var(--u-bg);
+	padding: 10px 14px;
+	font-size: var(--u-size-body);
+}
+
+.u-filter::placeholder {
+	color: var(--u-text-muted);
+}
+
+.u-list {
+	display: grid;
+	gap: 2px;
+}
+
+.u-list-item {
+	display: grid;
+	gap: 1px;
+	inline-size: 100%;
+	min-block-size: 44px;
+	padding: 8px 10px;
+	border: none;
+	border-radius: var(--u-radius-control);
+	background: none;
+	text-align: start;
+	color: var(--u-text);
+	cursor: pointer;
+}
+
+.u-list-item:hover {
+	background: var(--u-bg);
+}
+
+.u-list-name {
+	font-size: var(--u-size-body);
+	font-weight: 500;
+	line-height: 1.3;
+}
+
+.u-list-sub {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+	line-height: 1.4;
+}
+
+/* Inline centre marker inside a list row. */
+.u-list-sub .u-swatch {
+	inline-size: 10px;
+	block-size: 10px;
+	margin: 0;
+	flex: none;
+}
+
+.u-methodology p {
+	font-size: var(--u-size-small);
+	line-height: 1.5;
 }
 
 /* ---- tiles ---- */
@@ -365,9 +590,11 @@
 	gap: 3px;
 }
 
+/* 12 px is the floor for every label (was 11 px): readable, and the only
+   size the muted colour was contrast-checked at. */
 .u-preview-compact .u-tile-label,
 .u-preview-compact .u-chip {
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .u-preview-compact .u-tile-value {
@@ -450,11 +677,10 @@
 		max-block-size: min(78dvh, 620px);
 		overflow: auto;
 		background: var(--u-panel);
-		backdrop-filter: blur(12px);
 		border-block-start: 1px solid var(--u-divider);
 		border-start-start-radius: var(--u-radius);
 		border-start-end-radius: var(--u-radius);
-		box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.16);
+		box-shadow: var(--u-shadow-sheet);
 		padding-block-end: max(12px, env(safe-area-inset-bottom));
 	}
 }
@@ -470,7 +696,7 @@
 	inline-size: 36px;
 	block-size: 4px;
 	border-radius: 999px;
-	background: rgba(0, 0, 0, 0.2);
+	background: var(--u-border);
 }
 
 .u-sheet-toggle {
@@ -503,13 +729,6 @@
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
-}
-
-.u-chevron {
-	grid-column: 2;
-	grid-row: 1 / 3;
-	color: var(--u-text-muted);
-	transition: transform 200ms ease;
 }
 
 .u-sheet[data-expanded="true"] .u-chevron {

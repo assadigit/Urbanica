@@ -30,6 +30,51 @@ describe("Home", () => {
 		expect(container.textContent).toContain("A calm guide to metropolitan Melbourne.");
 	});
 
+	it("carries the scope card in the desktop panel and in the phone sheet", async () => {
+		/* CONTRACTS §6: desktop in the left panel, phone inside the sheet's
+		   empty state. With no scope data yet (the load is deferred) the
+		   legend shows its two unconditional rows and neutral copy. */
+		const { container } = render(
+			<MemoryRouter>
+				<Home />
+			</MemoryRouter>,
+		);
+		await waitFor(() => {
+			expect(container.textContent).toContain("A calm guide to metropolitan Melbourne.");
+		});
+		const panel = container.querySelector('[data-testid="preview-panel"]') as HTMLElement;
+		const sheet = container.querySelector('[data-testid="bottom-sheet"]') as HTMLElement;
+		const cards = container.querySelectorAll('[data-testid="scope-card"]');
+		expect(cards).toHaveLength(2);
+		expect(panel.contains(cards[0])).toBe(true);
+		expect(sheet.contains(cards[1])).toBe(true);
+		expect(panel.textContent).toContain("Metropolitan Melbourne (active coverage)");
+		expect(panel.textContent).toContain("Outside MVP coverage");
+		expect(panel.textContent).not.toContain("council areas");
+		/* the sheet body (which holds its card) is collapsed until expanded */
+		expect(sheet.querySelector(".u-sheet-body")?.hasAttribute("hidden")).toBe(true);
+	});
+
+	it("defers the scope files until after the opening (budget gate)", async () => {
+		/* The council and context files are not needed for the first paint;
+		   requested at mount they would share the Slow-4G pipe with the map
+		   bundle (docs/SPEC.md "Quality gates"). */
+		const spy = vi.spyOn(globalThis, "fetch");
+		try {
+			render(
+				<MemoryRouter>
+					<Home />
+				</MemoryRouter>,
+			);
+			await waitFor(() => {
+				expect(spy).toHaveBeenCalled();
+			});
+			expect(spy.mock.calls.map((call) => String(call[0]))).not.toContain("/data/lgas.geojson");
+		} finally {
+			spy.mockRestore();
+		}
+	});
+
 	it("clears the locked selection when Escape is pressed (SPEC: Escape clears)", async () => {
 		useSelection.setState({ selectedId: "carlton" });
 		const { container } = render(
