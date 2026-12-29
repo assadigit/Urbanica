@@ -33,7 +33,7 @@ describe("Home", () => {
 	it("carries the scope card in the desktop panel and in the phone sheet", async () => {
 		/* CONTRACTS §6: desktop in the left panel, phone inside the sheet's
 		   empty state. With no scope data yet (the load is deferred) the
-		   legend shows its two unconditional rows and neutral copy. */
+		   floating legend shows its two unconditional rows and neutral copy. */
 		const { container } = render(
 			<MemoryRouter>
 				<Home />
@@ -48,9 +48,18 @@ describe("Home", () => {
 		expect(cards).toHaveLength(2);
 		expect(panel.contains(cards[0])).toBe(true);
 		expect(sheet.contains(cards[1])).toBe(true);
-		expect(panel.textContent).toContain("Metropolitan Melbourne (active coverage)");
-		expect(panel.textContent).toContain("Outside MVP coverage");
-		expect(panel.textContent).not.toContain("council areas");
+		/* the map key is the floating legend (spec §5): rendered once, outside
+		   the panel and the sheet; the panel keeps the three lists and no legend */
+		const legends = container.querySelectorAll('[data-testid="map-legend"]');
+		expect(legends).toHaveLength(1);
+		expect(panel.contains(legends[0])).toBe(false);
+		expect(sheet.contains(legends[0])).toBe(false);
+		expect(legends[0].textContent).toContain("Metropolitan Melbourne (active coverage)");
+		expect(legends[0].textContent).toContain("Outside MVP coverage");
+		expect(legends[0].textContent).not.toContain("council areas");
+		expect(panel.textContent).not.toContain("active coverage");
+		expect(panel.textContent).not.toContain("Outside MVP coverage");
+		expect(panel.textContent).toContain("Councils, centres & methodology");
 		/* the sheet body (which holds its card) is collapsed until expanded */
 		expect(sheet.querySelector(".u-sheet-body")?.hasAttribute("hidden")).toBe(true);
 	});

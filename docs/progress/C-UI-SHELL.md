@@ -163,3 +163,61 @@ No geographic claim is made from any screenshot; the skyline is an abstract illu
 ### Next step once upstream PRs merge
 
 Merge `origin/integration/visual-fidelity` into `agent/c-ui-fidelity`; confirm in Chromium that `--u-map-teal` on `:root` equals `theme.accentTeal`; re-run lint, test, build and the two Chromium projects; re-capture the `r2/` set on the merged tree (the map behind the shell will have changed).
+
+## Session 4 (2026-12-29) — map interaction corrective round: the floating legend on `agent/c-ui-legend` — AGENT C — DONE (one REQUEST changes an Agent E gate)
+
+Scope: `docs/MAP-INTERACTION-AND-LEGEND-SPEC.md` §5. Agent B's zoom and council work is `agent/b-map-corrective` (PR #55).
+
+### 1. Base, branch, worktree
+- Base `origin/main` @ `e798472` (PR #48 merged before any edit; the no-race protocol of spec §6 was checked first). Branch `agent/c-ui-legend`, lane-checked against `integration/map-interaction-legend`.
+
+### 2. Files changed (all in Agent C's paths)
+- `src/features/MapLegend.tsx` (new) — the legend: skyline band with the "{count} council areas" pill, a "Map key & coverage" disclosure (the former card's heading, per spec §5.1; the list itself stays labelled "Map key"), the entry list. Open by default where it fits (desktop), a collapsed trigger on phones.
+- `src/design/Swatch.tsx` (new) — `Swatch` moved here from ScopeCard (KeyCentres and MapLegend both draw it).
+- `src/features/ScopeCard.tsx` — the legend, pill and band removed; keeps Councils, Key Centres and Methodology in order under a retitled toggle.
+- `src/features/KeyCentres.tsx` — imports `Swatch` from `src/design`.
+- `src/features/Home.tsx` — renders `<MapLegend>` once, beside the panel and the sheet (never inside them).
+- `src/i18n/en.ts` — `scope.title` keeps its text "Map key & coverage" and now names the floating legend's trigger; new key `scope.toolsTitle` = "Councils, centres & methodology" names the left-panel card (it no longer holds the key). No other string changed.
+- `src/design/ui.css` — `.u-legend-card` (bottom-right card; phone trigger above the sheet). Nothing in `src/map/MapView.css` was touched: the map shell fills the viewport, so a fixed card is anchored to the map.
+- Tests: `mapLegend.test.tsx` (new; every former legend assertion moved here unchanged), `scopeCard.test.tsx`, `home.test.tsx`, `preview.test.tsx`.
+- Evidence: `docs/progress/evidence/C-UI-SHELL/r3/` (6 PNG: legend, toggled, phone open, both viewports; Chromium 1.66.1, DPR 1).
+
+### 3. Placement (measured, CSS px)
+| | 1280×800 | 390×844 |
+|---|---|---|
+| Legend | x 912–1212, y 438–756 (300 × 318; the entry list scrolls inside under a fixed header) | trigger x 12–213, y 680–734 (201 × 54 with the full heading); open x 12–322, y 464–734 |
+| Zoom column | x 1224–1268, y 602–756 | x 334–378, y 580–734 |
+| Attribution | x 1236–1280, y 756–800 | x 346–390, y 528–572 |
+| Left panel / sheet | x 16–360 | sheet from y 742 |
+
+No overlap with the zoom controls, the attribution, the panel or the sheet in either state (22/22 browser checks). The card is 12 px left of the zoom column and bottom-aligned with the reset button; on phones it sits above the sheet's 102 px peek plus `env(safe-area-inset-bottom)` and never reaches the zoom column. The card honours the existing 44 px toggle, focus-visible and reduced-motion rules.
+
+### 4. Preserved
+Every entry and condition of the old legend: active coverage (count only with exactly 31 councils, else the neutral copy), regional context, the central-city entry named from the data with "Official source geometry" / "Indicative derived extent", the locality-anchor fallback while no outline exists, existing and future centre markers only when the data has them, and no Urban Growth Boundary entry. The legend is rendered exactly once; the panel and the sheet carry none of its text (asserted in `home.test.tsx` and `preview.test.tsx`). The Councils, Key Centres and Data & Methodology disclosures keep their place, order and behaviour; the Calm Guide copy is unchanged.
+
+### 5. Gates (run on this branch)
+| Gate | Result |
+|---|---|
+| `npm run lint` | clean |
+| `npm test` | 48 files, **471 passed**, 1 skipped (138 in the interface lanes; the legend tests moved to `mapLegend.test.tsx`) |
+| `npm run build` | ok |
+| lane check against `integration/map-interaction-legend` | exit 0 |
+| `E2E_PORT=4184 npx playwright test --project=chromium-desktop --project=chromium-phone --grep-invert "main content"` | **72 passed, 2 failed** (7.1 min) — both failures are the same Agent E gate, `tests/e2e/overview.e2e.ts:247` "the scope card states the coverage and context entries…", which reads the legend from `scope-card` (desktop and phone). Everything else — swatch contrast, 44 px targets, palette, a11y — passes. |
+| Browser verification script | 22 / 22 (placement, overlaps, single render, keyboard toggle, phone open/dismiss, no page errors) |
+| WebKit / Firefox | not run locally; CI runs them on the PR |
+
+### 6. REQUESTs
+1. **REQUEST → Agent E (`tests/e2e/overview.e2e.ts:247`)**: read the legend from `[data-testid="map-legend"]` instead of `scope-card` (on the phone project, click its `.u-legend-toggle` first — the legend starts collapsed there). Every assertion can stay as written. Also add the §7 gates: legend absent from the panel and present at the bottom-right on desktop; no overlap with the zoom controls and attribution at 1280×800 and 390×844.
+2. **REQUEST → orchestrator (optional, CONTRACTS §5.4)**: at the opening view the desktop card covers the perimeter's south-east corner (eastern Cardinia / Western Port shore). A bottom-right reservation in the opening padding would uncover it at the cost of a slightly smaller map; not changed here.
+
+### 7. Risks and follow-up
+- A fixed card with `overflow: auto` mis-composites in headless Chromium's **full-viewport** screenshots (a white rectangle appears above the card's column; clipped captures and the real framebuffer are correct — verified at the same instant on three builds). The card therefore does not scroll itself: the entry list scrolls inside it. Agent E's full-page captures should be taken with that in mind.
+- The map's label registry does not know the legend's rectangle, so a council name can sit under the card at some zooms (the same is true of the panel today).
+- The skyline band is kept at 36 px on desktop and dropped on phones for space.
+- The expanded attribution (before the first drag) is a wide bar on desktop and runs under the card — pre-existing.
+
+### 8. Next step
+After Agent E's gate update and Agent B's PR #55, integrated QA on the integration branch (legend vs zoom column at both viewports is already measured clean on both branches).
+
+### 9. QA follow-up (read-only review of `5b76075`)
+The reviewer found no blocking defect in this lane and one low-severity copy finding, fixed in the follow-up commit: spec §5.1 moves the "Map Key & Coverage" heading with the legend, but the floating card's trigger read "Map key". The trigger now carries `scope.title` ("Map key & coverage") and the left-panel card's three lists are titled by the new `scope.toolsTitle` ("Councils, centres & methodology"); the entry list keeps its `aria-label` "Map key". A test pins the heading. On the phone the collapsed trigger grows from 110 to 201 px wide — still clear of the zoom column (x 334–378) and above the sheet.

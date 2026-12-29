@@ -914,3 +914,64 @@
 	text-align: center;
 	color: var(--u-text-muted);
 }
+
+/* ---- floating map legend (map-interaction round, spec §5.3) -------------
+   A compact card at the map's bottom-right. The map shell fills the viewport,
+   so a fixed card is anchored to the map itself; it sits left of the zoom
+   column (12 px margin + 44 px buttons) and bottom-aligned with the reset
+   button, clear of the collapsed attribution (bottom-right) and of the
+   floating panel. White surface, quiet border, restrained shadow — the
+   shell's own tokens. On phones the zoom column owns the bottom-right, so
+   the legend collapses to a trigger above the bottom sheet's peek (102 px)
+   and opens upward, never wider than the space left of the zoom column. */
+.u-legend-card {
+	position: fixed;
+	inset-inline-end: 68px;
+	inset-block-end: 44px;
+	z-index: 10;
+	inline-size: 300px;
+	padding: 10px 14px 6px;
+	border: 1px solid var(--u-divider);
+	border-radius: var(--u-radius);
+	background: var(--u-panel);
+	box-shadow: var(--u-shadow);
+}
+
+/* the band and the count pill as the card's header: shorter than the panel's */
+.u-legend-card .u-skyband {
+	block-size: 36px;
+	margin-block-end: 4px;
+}
+
+.u-legend-card .u-pill {
+	inset-block-end: 4px;
+}
+
+.u-legend-card .u-legend-toggle {
+	padding-block: 6px;
+}
+
+/* a legend, not a panel: the entries scroll inside the card, under a fixed header */
+.u-legend-card .u-legend {
+	max-block-size: min(30dvh, 216px);
+	overflow: auto;
+	/* room for the scrollbar so the swatches keep their column */
+	padding-inline-end: 4px;
+}
+
+
+@media (max-width: 768px) {
+	.u-legend-card {
+		inset-inline-start: 12px;
+		inset-inline-end: auto;
+		inset-block-end: calc(110px + env(safe-area-inset-bottom, 0px));
+		inline-size: fit-content;
+		max-inline-size: min(310px, calc(100vw - 80px));
+		padding: 4px 12px 4px 14px;
+	}
+
+	/* the strip is decoration; a phone keeps the map */
+	.u-legend-card .u-skyband {
+		display: none;
+	}
+}
