@@ -38,7 +38,7 @@
 | `docs/progress/D-CONTEXT-DATA.md`, `docs/progress/evidence/D-CONTEXT-DATA/**` | **Agent D** | |
 | `tests/**` (vitest gates, `tests/e2e/**`, `tests/fixtures/**`) | **Agent E** | product gates incl. `tests/data.test.ts` |
 | `playwright.config.ts`, `scripts/e2e/**` | **Agent E** | browser harness and gzip/SPA test server |
-| `docs/QA-REPORT.md`, `docs/qa/**` | **Agent E** | final QA report, screenshots, checklists |
+| `docs/QA-REPORT.md`, `docs/SPEC-COMPLIANCE.md`, `docs/qa/**` | **Agent E** | final QA report, clause-by-clause spec compliance matrix, screenshots, checklists |
 | `docs/progress/E-QA.md`, `docs/progress/evidence/E-QA/**` | **Agent E** | |
 | `src/core/**` (`contracts.ts`, `loader.ts`, `store.ts`, tests) | **Orchestrator** | shared contracts — REQUEST only |
 | `package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig.json`, `wrangler.jsonc` | **Orchestrator** | dependency/config changes — REQUEST only |

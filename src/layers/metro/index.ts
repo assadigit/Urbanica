@@ -12,9 +12,7 @@ import { theme } from "../../map/theme";
 export const metroSourceId = "metro-boundary" as const;
 export const metroPerimeterLayerId = "metro-perimeter" as const;
 
-export const metroSource = (
-	data: FeatureCollection,
-): SourceSpecification => ({
+export const metroSource = (data: FeatureCollection): SourceSpecification => ({
 	type: "geojson",
 	data,
 });
@@ -27,16 +25,6 @@ export const metroPerimeterLayer: LayerSpecification = {
 	layout: { "line-join": "round", "line-cap": "round" },
 	paint: {
 		"line-color": theme.perimeter,
-		"line-width": [
-			"interpolate",
-			["linear"],
-			["zoom"],
-			7,
-			1.4,
-			10,
-			2,
-			13,
-			2.6,
-		],
+		"line-width": ["interpolate", ["linear"], ["zoom"], 7, 1.4, 10, 2, 13, 2.6],
 	},
 };
