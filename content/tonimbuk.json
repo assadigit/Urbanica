@@ -29,7 +29,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Adjoins Bunyip State Park",
+      "source": "https://www.victorianplaces.com.au/tonimbuk",
+      "date": "2026-12-29"
     }
   }
 }

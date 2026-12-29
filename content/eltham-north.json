@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Glen Park local shops",
+      "source": "https://www.victorianplaces.com.au/eltham-north",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -20,7 +23,10 @@
       "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Buses 517/580; no station",
+      "source": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",
@@ -29,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Bushland reserves and playgrounds",
+      "source": "https://www.victorianplaces.com.au/eltham-north",
+      "date": "2026-12-29"
     }
   }
 }

@@ -32,7 +32,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Red Gum Nature Reserve",
+      "source": "https://www.openstreetmap.org/relation/2397984",
+      "date": "2026-12-29"
     }
   }
 }

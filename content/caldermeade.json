@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Dairy farm and cafe",
+      "source": "https://www.victorianplaces.com.au/caldermeade",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Soldier-settlement dairy farms",
+      "source": "https://www.victorianplaces.com.au/caldermeade",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

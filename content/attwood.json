@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Airport motel, tourist village",
+      "source": "https://www.openstreetmap.org/relation/2402477",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Late-1990s housing subdivisions",
+      "source": "https://www.victorianplaces.com.au/attwood",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -29,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Attwood Creek Linear Reserve",
+      "source": "https://www.openstreetmap.org/relation/2402477",
+      "date": "2026-12-29"
     }
   }
 }

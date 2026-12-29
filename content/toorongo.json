@@ -14,16 +14,25 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Unpopulated; Toorongo Falls Reserve",
+      "source": "https://en.wikipedia.org/wiki/Toorongo",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "placeholder"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Toorongo Falls (19 m)",
+      "source": "https://en.wikipedia.org/wiki/Toorongo_Falls",
+      "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Toorongo Falls Reserve walk",
+      "source": "https://en.wikipedia.org/wiki/Toorongo_Falls",
+      "date": "2026-12-29"
     }
   }
 }

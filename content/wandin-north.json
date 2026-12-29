@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Shopping centre; community house",
+      "source": "https://www.victorianplaces.com.au/wandin",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

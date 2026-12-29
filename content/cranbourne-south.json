@@ -29,7 +29,10 @@
       "status": "placeholder"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Morning Mist Recreation Reserve",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne,_Victoria",
+      "date": "2026-12-29"
     }
   }
 }

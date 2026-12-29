@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Corner shops; Ace GoKarts",
+      "source": "https://en.wikipedia.org/wiki/Albion,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

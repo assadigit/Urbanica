@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Golf course, museum, gardens",
+      "source": "https://www.victorianplaces.com.au/hmas-cerberus",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -20,7 +23,10 @@
       "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Adjoins Crib Point station",
+      "source": "https://www.victorianplaces.com.au/hmas-cerberus",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",

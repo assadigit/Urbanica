@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Bacchus Marsh airfield, speedway",
+      "source": "https://www.victorianplaces.com.au/parwan",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -20,7 +23,10 @@
       "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Ararat line; no station",
+      "source": "https://en.wikipedia.org/wiki/Parwan_railway_station",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",

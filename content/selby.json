@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Neighbourhood House; few shops",
+      "source": "https://en.wikipedia.org/wiki/Selby,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

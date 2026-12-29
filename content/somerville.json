@@ -35,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Fruitgrowers Reserve war memorial",
+      "source": "https://en.wikipedia.org/wiki/Somerville,_Victoria",
+      "date": "2026-12-29"
     }
   }
 }

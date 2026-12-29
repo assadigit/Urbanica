@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Bowls club, bayside jetty",
+      "source": "https://www.victorianplaces.com.au/seaholme",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

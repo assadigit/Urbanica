@@ -23,7 +23,10 @@
       "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "V/Line station; Gippsland line",
+      "source": "https://en.wikipedia.org/wiki/Garfield_railway_station",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",

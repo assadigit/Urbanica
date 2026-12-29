@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Hilly rural village, farms",
+      "source": "https://www.victorianplaces.com.au/harkaway",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
