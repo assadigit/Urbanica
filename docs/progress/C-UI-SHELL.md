@@ -146,7 +146,7 @@ No geographic claim is made from any screenshot; the skyline is an abstract illu
 
 ### Commits and pull request
 
-`0922622` ui: teal logo mark, brand dot, skyline band and council-areas pill · `f018ef6` tests: brand teal bridge, logo mark, skyline band and pill; pin map.resetView and map.lockOutsideCoverage · evidence + this report: see the PR. PR: `gh pr create --base integration/visual-fidelity --head agent/c-ui-fidelity` — URL in the final report.
+`0922622` ui: teal logo mark, brand dot, skyline band and council-areas pill · `f018ef6` tests: brand teal bridge, logo mark, skyline band and pill; pin map.resetView and map.lockOutsideCoverage · `99f30ce` docs(progress): round-2 evidence and session 3 report. PR #44 against `integration/visual-fidelity`: https://github.com/assadigit/Urbanica/pull/44
 
 ### REQUESTs
 
