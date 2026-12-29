@@ -12,10 +12,14 @@ import {
   contrastRatio,
   focusIsVisible,
   mapReady,
+  markerAnchors,
   minContrastAgainst,
   overlaySnapshot,
   runningOverlayAnimations,
+  samplePatches,
+  setCanvasOnly,
   shellColor,
+  transitionDurations,
   uiContrast,
   visibleCount,
   visibleElements,
@@ -142,6 +146,24 @@ export const expandSheet = async (page: Page) => {
   }
 };
 
+/**
+ * Opens a disclosure surface by its test id (the shell's public hook):
+ * on phones it lives inside the bottom sheet, so the sheet is expanded
+ * first; then the surface's own toggle is opened.
+ */
+export const openSurface = async (page: Page, testId: string) => {
+  let panel = surface(page, testId);
+  if (!(await panel.isVisible().catch(() => false))) await expandSheet(page);
+  panel = surface(page, testId);
+  await expect(panel, `${testId} surface is rendered`).toBeVisible();
+  const toggle = panel.locator("button[aria-expanded]").first();
+  if ((await toggle.count()) > 0 && (await toggle.getAttribute("aria-expanded")) === "false") {
+    await toggle.click();
+    await page.waitForTimeout(300);
+  }
+  return panel;
+};
+
 export const countVisible = (page: Page, selector: string) => page.evaluate(visibleCount, selector);
 export const listVisible = (page: Page, selector: string, attrs: string[] = []) =>
   page.evaluate(visibleElements, { selector, attrs });
@@ -155,6 +177,7 @@ export {
   minContrastAgainst,
   runningOverlayAnimations,
   shellColor,
+  transitionDurations,
   uiContrast,
   zoomBand,
 };
@@ -164,6 +187,21 @@ export const failOnPageError = (page: Page) => {
   page.on("pageerror", (error) => {
     throw new Error(`page error: ${error.message}`);
   });
+};
+
+/**
+ * Opens the app on the metropolitan overview and waits until the
+ * council-label floor is met and the first placement passes settle.
+ */
+export const openOverview = async (page: Page, settleMs = 800) => {
+  await page.goto("/");
+  await waitForMap(page);
+  await waitForBand(page, "overview");
+  const floors = isPhone(page) ? OVERVIEW_FLOORS.phone : OVERVIEW_FLOORS.desktop;
+  await expect
+    .poll(async () => (await snapshot(page)).lgaLabels, { timeout: 30_000, message: "council labels at the opening view" })
+    .toBeGreaterThanOrEqual(floors.lgaLabels);
+  await page.waitForTimeout(settleMs);
 };
 
 /**
@@ -178,3 +216,119 @@ export const mapSurfaces = async (page: Page): Promise<string[]> => {
   for (const colour of [land, regional]) if (colour) surfaces.add(colour);
   return [...surfaces];
 };
+
+/**
+ * A screen projection of the current view, fitted from public hooks
+ * alone: the visible `.centre-marker[data-centre-id]` elements (CONTRACTS
+ * §5.2) are centred on the projected point of the strategic-centres
+ * feature with the same id (fetched as the app fetches it). MapLibre's
+ * Web Mercator screen position is linear in longitude and in the Mercator
+ * ordinate of latitude (at the opening view bearing 0, pitch 0), so a
+ * least-squares line through the markers' anchors reproduces
+ * `map.project()` for every other coordinate. With ≥ 3 markers the
+ * residuals prove it: they must stay under 1 CSS px, or the fit (or the
+ * marker anchoring) is wrong and the gate stops rather than sampling
+ * the wrong pixel. The inverse is exact too, so a screen position can be
+ * asked of the shipped polygons.
+ */
+export type Projection = {
+  project: (lngLat: [number, number]) => { x: number; y: number };
+  unproject: (point: { x: number; y: number }) => [number, number];
+  /** CSS px per degree of longitude */
+  scale: number;
+  /** the equivalent zoom (256 px tiles), for the report */
+  zoom: number;
+  markers: number;
+  maxResidualPx: number;
+};
+
+const mercatorY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+const mercatorLat = (y: number) => ((Math.atan(Math.sinh(y)) * 2 - Math.PI / 2) * 180) / Math.PI;
+
+const fitLine = (xs: number[], ys: number[]) => {
+  const n = xs.length;
+  const mx = xs.reduce((a, b) => a + b, 0) / n;
+  const my = ys.reduce((a, b) => a + b, 0) / n;
+  let numerator = 0;
+  let denominator = 0;
+  for (let i = 0; i < n; i++) {
+    numerator += (xs[i] - mx) * (ys[i] - my);
+    denominator += (xs[i] - mx) ** 2;
+  }
+  const slope = numerator / denominator;
+  const intercept = my - slope * mx;
+  const residuals = xs.map((x, i) => Math.abs(slope * x + intercept - ys[i]));
+  return { slope, intercept, maxResidual: Math.max(...residuals) };
+};
+
+type CentresFile = { features: { geometry: { coordinates: [number, number] }; properties: { centreId: string } }[] };
+
+export const fitProjection = async (page: Page): Promise<Projection> => {
+  const centres = await fetchData<CentresFile>(page, "/data/strategic-centres.geojson");
+  const byId = new Map(centres.features.map((f) => [f.properties.centreId, f.geometry.coordinates]));
+  const anchors = await page.evaluate(markerAnchors);
+  const used = anchors.filter((anchor) => byId.has(anchor.id));
+  expect(used.length, "visible .centre-marker[data-centre-id] anchors matched to strategic-centres.geojson").toBeGreaterThanOrEqual(3);
+  for (const anchor of used) {
+    if (anchor.tx === null || anchor.ty === null) continue;
+    expect(Math.hypot(anchor.x - anchor.tx, anchor.y - anchor.ty), `${anchor.id}: the marker box centre is the projected point (the app's translate(-50%, -50%))`).toBeLessThanOrEqual(1);
+  }
+  const coordinates = used.map((anchor) => byId.get(anchor.id) ?? [Number.NaN, Number.NaN]);
+  const lngs = coordinates.map(([lng]) => lng);
+  const ys = coordinates.map(([, lat]) => mercatorY(lat));
+  const fitX = fitLine(lngs, used.map((anchor) => anchor.x));
+  const fitY = fitLine(ys, used.map((anchor) => anchor.y));
+  const maxResidualPx = Math.max(fitX.maxResidual, fitY.maxResidual);
+  expect(maxResidualPx, "projection residuals (CSS px) — the view is an unrotated Web Mercator frame and the markers are centred on their points").toBeLessThanOrEqual(1);
+  return {
+    project: ([lng, lat]) => ({ x: fitX.slope * lng + fitX.intercept, y: fitY.slope * mercatorY(lat) + fitY.intercept }),
+    unproject: (point) => [(point.x - fitX.intercept) / fitX.slope, mercatorLat((point.y - fitY.intercept) / fitY.slope)],
+    scale: fitX.slope,
+    zoom: Math.log2((fitX.slope * 360) / 256),
+    markers: used.length,
+    maxResidualPx,
+  };
+};
+
+/** A rectangular pixel patch of the viewport, in CSS px (inclusive edges). */
+export type Patch = { id: string; x1: number; y1: number; x2: number; y2: number };
+
+/** A square patch of ±radius CSS px around a projected point. */
+export const around = (id: string, centre: { x: number; y: number }, radius: number): Patch => ({
+  id,
+  x1: Math.floor(centre.x - radius),
+  y1: Math.floor(centre.y - radius),
+  x2: Math.ceil(centre.x + radius),
+  y2: Math.ceil(centre.y + radius),
+});
+
+export type PatchStats = {
+  id: string;
+  /** device-px box: x, y, width, height */
+  box: [number, number, number, number];
+  /** per-channel median RGB */
+  median: [number, number, number];
+  classes: { white: number; dark: number; blue: number; green: number; other: number };
+  top: { colour: string; count: number }[];
+};
+
+/**
+ * Screenshots the current view with the DOM overlays hidden (so the
+ * sample is what MapLibre painted, not a label over it), decodes the PNG
+ * in the page and summarises the patches. Overlays are restored after
+ * the capture. Returns the PNG too, for evidence.
+ */
+export const sampleCanvas = async (page: Page, patches: Patch[]): Promise<{ png: Buffer; image: [number, number]; scale: [number, number]; patches: PatchStats[] }> => {
+  const hidden = await page.evaluate(setCanvasOnly, true);
+  expect(hidden, "overlay roots hidden for the canvas-only capture").toBeGreaterThan(0);
+  try {
+    await page.waitForTimeout(150); // one compositor frame with the overlays hidden
+    const png = await page.screenshot({ type: "png" });
+    const result = await page.evaluate(samplePatches, { b64: png.toString("base64"), patches });
+    return { png, image: result.image, scale: result.scale, patches: result.patches };
+  } finally {
+    await page.evaluate(setCanvasOnly, false);
+  }
+};
+
+export const hexOf = (rgb: number[]) => `#${rgb.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
