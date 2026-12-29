@@ -1,0 +1,41 @@
+{
+  "suburbId": "koo-wee-rup",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town on the former Koo Wee Rup Swamp, now market gardens and potato country",
+    "source": "https://en.wikipedia.org/wiki/Koo_Wee_Rup",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Market garden town",
+      "source": "https://en.wikipedia.org/wiki/Koo_Wee_Rup",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Ventura bus to Pakenham",
+      "source": "https://en.wikipedia.org/wiki/Koo_Wee_Rup",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Potato growing; beef farming",
+      "source": "https://en.wikipedia.org/wiki/Koo_Wee_Rup",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Harewood homestead",
+      "source": "https://en.wikipedia.org/wiki/Koo_Wee_Rup",
+      "date": "2026-12-29"
+    }
+  }
+}

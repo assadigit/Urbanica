@@ -1,0 +1,44 @@
+{
+  "suburbId": "altona-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Industrial-residential suburb with the Toyota plant, ExxonMobil refinery and Paisley Park sporting complex",
+    "source": "https://en.wikipedia.org/wiki/Altona_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Altona Gate Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Altona_North",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Commission housing, industrial precinct",
+      "source": "https://en.wikipedia.org/wiki/Altona_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus routes only",
+      "source": "https://en.wikipedia.org/wiki/Altona_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Altona Gate, Paisley Park",
+      "source": "https://en.wikipedia.org/wiki/Altona_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Kororoit Creek Trail",
+      "source": "https://en.wikipedia.org/wiki/Altona_North",
+      "date": "2026-12-29"
+    }
+  }
+}

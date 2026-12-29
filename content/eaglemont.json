@@ -1,0 +1,44 @@
+{
+  "suburbId": "eaglemont",
+  "guideLine": {
+    "status": "draft",
+    "value": "Garden suburb designed by the Griffins where Heidelberg School artists painted",
+    "source": "https://en.wikipedia.org/wiki/Eaglemont",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Eaglemont Village shops, cafés",
+      "source": "https://en.wikipedia.org/wiki/Eaglemont",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Griffin garden suburb houses",
+      "source": "https://en.wikipedia.org/wiki/Eaglemont",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Hurstbridge line, Eaglemont station",
+      "source": "https://en.wikipedia.org/wiki/Eaglemont",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Heidelberg School, Griffin estates",
+      "source": "https://en.wikipedia.org/wiki/Eaglemont",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Historic Homestead walking trail",
+      "source": "https://en.wikipedia.org/wiki/Eaglemont",
+      "date": "2026-12-29"
+    }
+  }
+}

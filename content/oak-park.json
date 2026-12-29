@@ -1,0 +1,44 @@
+{
+  "suburbId": "oak-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "Postwar suburb on Moonee Ponds Creek with a Craigieburn line station",
+    "source": "https://en.wikipedia.org/wiki/Oak_Park,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Winifred Street shopping centre",
+      "source": "https://en.wikipedia.org/wiki/Oak_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Postwar houses",
+      "source": "https://en.wikipedia.org/wiki/Oak_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Oak Park station, buses",
+      "source": "https://en.wikipedia.org/wiki/Oak_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Moonee Ponds Creek reserves",
+      "source": "https://en.wikipedia.org/wiki/Oak_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Moonee Ponds Creek Trail",
+      "source": "https://en.wikipedia.org/wiki/Oak_Park,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "ashburton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Alamein line suburb with a village shopping strip and WWII-named streets",
+    "source": "https://en.wikipedia.org/wiki/Ashburton,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Ashburton Village, High Street",
+      "source": "https://en.wikipedia.org/wiki/Ashburton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Alamein line, two stations",
+      "source": "https://en.wikipedia.org/wiki/Ashburton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Ashburton Village, Ashy Dasher",
+      "source": "https://en.wikipedia.org/wiki/Ashburton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "WWII-named streets, creek trail",
+      "source": "https://en.wikipedia.org/wiki/Ashburton,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

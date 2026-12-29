@@ -1,0 +1,44 @@
+{
+  "suburbId": "blackburn",
+  "guideLine": {
+    "status": "draft",
+    "value": "Bushland suburb around Blackburn Lake with two stations on the Belgrave/Lilydale lines",
+    "source": "https://en.wikipedia.org/wiki/Blackburn,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Blackburn Hotel",
+      "source": "https://en.wikipedia.org/wiki/Blackburn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Post-war houses, heritage precinct",
+      "source": "https://en.wikipedia.org/wiki/Blackburn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Belgrave/Lilydale lines; Laburnum/Blackburn stations",
+      "source": "https://en.wikipedia.org/wiki/Blackburn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Blackburn Lake Sanctuary, Creeklands",
+      "source": "https://en.wikipedia.org/wiki/Blackburn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Historic lake day-trip destination",
+      "source": "https://en.wikipedia.org/wiki/Blackburn,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

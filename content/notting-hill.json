@@ -1,0 +1,41 @@
+{
+  "suburbId": "notting-hill",
+  "guideLine": {
+    "status": "draft",
+    "value": "Tiny suburb of a 1950s planned estate, industry and an 1891 pub beside Monash University",
+    "source": "https://en.wikipedia.org/wiki/Notting_Hill,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Notting Hill Hotel",
+      "source": "https://en.wikipedia.org/wiki/Notting_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1950s planned housing estate",
+      "source": "https://en.wikipedia.org/wiki/Notting_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Natural Confectionery Company",
+      "source": "https://en.wikipedia.org/wiki/Notting_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Monash University campus nearby",
+      "source": "https://en.wikipedia.org/wiki/Notting_Hill,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "roxburgh-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "Master-planned 1990s suburb on the Craigieburn line, promoted then as 'where dreams come true'",
+    "source": "https://en.wikipedia.org/wiki/Roxburgh_Park",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Three shopping centres, hotel",
+      "source": "https://en.wikipedia.org/wiki/Roxburgh_Park",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Master-planned community",
+      "source": "https://en.wikipedia.org/wiki/Roxburgh_Park",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Craigieburn line station; buses",
+      "source": "https://en.wikipedia.org/wiki/Roxburgh_Park",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Broadmeadows Valley Trail",
+      "source": "https://en.wikipedia.org/wiki/Roxburgh_Park",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Somerton Road commercial hub",
+      "source": "https://en.wikipedia.org/wiki/Roxburgh_Park",
+      "date": "2026-12-29"
+    }
+  }
+}

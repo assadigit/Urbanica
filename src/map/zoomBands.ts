@@ -45,9 +45,13 @@ export const councilLabelsAllowed = (band: ZoomBand): boolean =>
 	band === "overview" || band === "transition";
 
 /** Opacity of a council name at a zoom: 1 in overview, fading across transition. */
-// The floor keeps the dimmed name at ≥ 4.5:1 on every fill (0.68 measured
-// 5.0–5.6:1) so the transition band never shows sub-contrast text.
-export const COUNCIL_FADE_FLOOR = 0.68;
+// The floor keeps the dimmed navy name (theme.councilLabel #1d2f4e, round-2
+// palette) at ≥ 4.5:1 on every fill: blended at 0.75 it measures 5.76:1 on
+// land, 5.12:1 on water, 5.13:1 on parks, 5.65:1 on the regional context
+// and 5.05:1 on the selection tint, so the transition band never shows
+// sub-contrast text. (0.68, the floor for the older near-black names,
+// dropped to 4.20–4.28:1 on water, parks and the selection tint.)
+export const COUNCIL_FADE_FLOOR = 0.75;
 
 /**
  * The council-label emphasis at a zoom (CSS opacity). Constant 1 through the

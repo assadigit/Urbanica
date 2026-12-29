@@ -20,10 +20,18 @@
  * exactly its own layers (fail-closed) and nothing is ever substituted.
  */
 import type { StyleSpecification } from "maplibre-gl";
-import { centralCityLayers, centralCitySource, centralCitySourceId } from "../layers/central-city";
+import {
+	centralCityLayers,
+	centralCitySource,
+	centralCitySourceId,
+} from "../layers/central-city";
 import { lgasLayers, lgasSource, lgasSourceId } from "../layers/lgas";
-import { metroPerimeterLayer, metroSource, metroSourceId } from "../layers/metro";
-import { parksLayers, } from "../layers/parks";
+import {
+	metroPerimeterLayer,
+	metroSource,
+	metroSourceId,
+} from "../layers/metro";
+import { parksLayers, parksSource, parksSourceId } from "../layers/parks";
 import {
 	precinctsLayers,
 	precinctsSource,
@@ -56,7 +64,7 @@ import {
 	suburbsSource,
 	suburbsSourceId,
 } from "../layers/suburbs";
-import { waterLayers, } from "../layers/water";
+import { waterLayers, waterSource, waterSourceId } from "../layers/water";
 import type { MapData } from "./data";
 import { theme } from "./theme";
 
@@ -84,8 +92,14 @@ const sources = (data: MapData): StyleSpecification["sources"] => {
 	if (data.centralCity)
 		result[centralCitySourceId] = centralCitySource(data.centralCity);
 	result[streetsSourceId] = streetsSource(data);
-	if (data.stations)
-		result[stationsSourceId] = stationsSource(data.stations);
+	if (data.stations) result[stationsSourceId] = stationsSource(data.stations);
+	// the scenery: water and parks paint above the land (and the fade) as soon
+	// as each collection arrives. Both sources must be registered in the same
+	// style as their layers — a layer whose source is missing makes MapLibre
+	// reject the whole style update (PR #37 dropped every scenery layer this
+	// way until round 2; see style.test.ts "every layer's source exists").
+	if (data.water) result[waterSourceId] = waterSource(data.water);
+	if (data.parks) result[parksSourceId] = parksSource(data.parks);
 	return result;
 };
 

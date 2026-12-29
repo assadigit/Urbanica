@@ -1,0 +1,44 @@
+{
+  "suburbId": "eynesbury",
+  "guideLine": {
+    "status": "draft",
+    "value": "Estate town with 1872 homestead and one of Victoria's largest grey box forests",
+    "source": "https://en.wikipedia.org/wiki/Eynesbury,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Homestead wedding centre; golf",
+      "source": "https://en.wikipedia.org/wiki/Eynesbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Residential estate township",
+      "source": "https://en.wikipedia.org/wiki/Eynesbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 452 to Melton",
+      "source": "https://en.wikipedia.org/wiki/Eynesbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Grey box forest; homestead",
+      "source": "https://en.wikipedia.org/wiki/Eynesbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "High bushfire risk area",
+      "source": "https://en.wikipedia.org/wiki/Eynesbury,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

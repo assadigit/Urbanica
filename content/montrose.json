@@ -1,0 +1,41 @@
+{
+  "suburbId": "montrose",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential foothills suburb below Mount Dandenong, once an orchard district",
+    "source": "https://en.wikipedia.org/wiki/Montrose,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Residential foothills suburb",
+      "source": "https://en.wikipedia.org/wiki/Montrose,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Mooroolbark station; Telebus",
+      "source": "https://en.wikipedia.org/wiki/Montrose,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Kevin Heinze garden",
+      "source": "https://en.wikipedia.org/wiki/Montrose,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Telebus home pickup, dropoff",
+      "source": "https://en.wikipedia.org/wiki/Montrose,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

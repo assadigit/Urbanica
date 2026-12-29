@@ -1,0 +1,38 @@
+{
+  "suburbId": "ardeer",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small two-enclave suburb named for Scotland's Ardeer explosives site, on Kororoit Creek",
+    "source": "https://en.wikipedia.org/wiki/Ardeer,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Ardeer station, Serviceton line",
+      "source": "https://en.wikipedia.org/wiki/Ardeer,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Vietnamese, Ukrainian, Polish churches",
+      "source": "https://en.wikipedia.org/wiki/Ardeer,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Kororoit Creek Trail",
+      "source": "https://en.wikipedia.org/wiki/Ardeer,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

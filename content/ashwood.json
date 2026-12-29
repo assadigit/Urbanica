@@ -1,0 +1,44 @@
+{
+  "suburbId": "ashwood",
+  "guideLine": {
+    "status": "draft",
+    "value": "1950s cream-brick suburb between Ashburton and Burwood with a Robin Boyd heritage landmark",
+    "source": "https://en.wikipedia.org/wiki/Ashwood,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Warrigal Road shopping strip",
+      "source": "https://en.wikipedia.org/wiki/Ashwood,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Double-fronted cream brick houses",
+      "source": "https://en.wikipedia.org/wiki/Ashwood,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Holmesglen/Jordanville stations; buses",
+      "source": "https://en.wikipedia.org/wiki/Ashwood,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Robin Boyd's Igloo supermarket",
+      "source": "https://en.wikipedia.org/wiki/Ashwood,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Gardiners Creek bicycle trail",
+      "source": "https://en.wikipedia.org/wiki/Ashwood,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

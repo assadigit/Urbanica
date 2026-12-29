@@ -1,0 +1,35 @@
+{
+  "suburbId": "keilor-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Green-wedge suburb of 67 people beside Organ Pipes National Park",
+    "source": "https://en.wikipedia.org/wiki/Keilor_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Rare native grasslands",
+      "source": "https://en.wikipedia.org/wiki/Keilor_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Organ Pipes National Park",
+      "source": "https://en.wikipedia.org/wiki/Keilor_North",
+      "date": "2026-12-29"
+    }
+  }
+}

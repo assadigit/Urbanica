@@ -1,0 +1,32 @@
+{
+  "suburbId": "macclesfield",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town 47 km east of Melbourne known for flower and potato growing",
+    "source": "https://en.wikipedia.org/wiki/Macclesfield,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Flower growing; alpacas, goats",
+      "source": "https://en.wikipedia.org/wiki/Macclesfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

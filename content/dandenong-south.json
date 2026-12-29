@@ -1,0 +1,38 @@
+{
+  "suburbId": "dandenong-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Industrial district south of Dandenong with factories and gas storage",
+    "source": "https://en.wikipedia.org/wiki/Dandenong_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Factories and industrial plants",
+      "source": "https://en.wikipedia.org/wiki/Dandenong_South",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Former General Motors station",
+      "source": "https://en.wikipedia.org/wiki/Dandenong_South",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Holden Dandenong Plant",
+      "source": "https://en.wikipedia.org/wiki/Dandenong_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

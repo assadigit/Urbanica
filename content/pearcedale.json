@@ -1,0 +1,44 @@
+{
+  "suburbId": "pearcedale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Township and rural locality on Western Port's north-western corner, 49 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Pearcedale",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Pearcedale Village, farmers market",
+      "source": "https://en.wikipedia.org/wiki/Pearcedale",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Hobby properties, market gardens",
+      "source": "https://en.wikipedia.org/wiki/Pearcedale",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses to Frankston, Cranbourne",
+      "source": "https://en.wikipedia.org/wiki/Pearcedale",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Moonlit Sanctuary",
+      "source": "https://en.wikipedia.org/wiki/Pearcedale",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Mangrove saltmarshes not accessible",
+      "source": "https://en.wikipedia.org/wiki/Pearcedale",
+      "date": "2026-12-29"
+    }
+  }
+}

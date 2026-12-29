@@ -1,0 +1,44 @@
+{
+  "suburbId": "mckinnon",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb around McKinnon Road's café strip and a Frankston line station",
+    "source": "https://en.wikipedia.org/wiki/McKinnon,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "McKinnon Road café strip",
+      "source": "https://en.wikipedia.org/wiki/McKinnon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "California bungalows, new apartments",
+      "source": "https://en.wikipedia.org/wiki/McKinnon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "McKinnon station, bus 626",
+      "source": "https://en.wikipedia.org/wiki/McKinnon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "McKinnon Secondary College",
+      "source": "https://en.wikipedia.org/wiki/McKinnon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Wattle Grove, Allnutt Park",
+      "source": "https://en.wikipedia.org/wiki/McKinnon,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

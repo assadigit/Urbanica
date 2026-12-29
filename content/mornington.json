@@ -1,0 +1,44 @@
+{
+  "suburbId": "mornington",
+  "guideLine": {
+    "status": "draft",
+    "value": "Most populous peninsula town, with bay beaches, wineries, pier and Wednesday street market",
+    "source": "https://en.wikipedia.org/wiki/Mornington,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cafes, restaurants, wineries",
+      "source": "https://en.wikipedia.org/wiki/Mornington,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Seaside suburban town",
+      "source": "https://en.wikipedia.org/wiki/Mornington,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus routes; heritage railway",
+      "source": "https://en.wikipedia.org/wiki/Mornington,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Pier, Main Street precinct",
+      "source": "https://en.wikipedia.org/wiki/Mornington,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Wednesday main street market",
+      "source": "https://en.wikipedia.org/wiki/Mornington,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

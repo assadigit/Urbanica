@@ -1,0 +1,32 @@
+{
+  "suburbId": "guys-hill",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural locality halfway between Beaconsfield and Upper Beaconsfield",
+    "source": "https://en.wikipedia.org/wiki/Guys_Hill",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Golf at Berwick-Montuna",
+      "source": "https://en.wikipedia.org/wiki/Guys_Hill",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

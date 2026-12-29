@@ -1,0 +1,44 @@
+{
+  "suburbId": "burwood-east",
+  "guideLine": {
+    "status": "draft",
+    "value": "Business park suburb on Burwood Highway with Australia's first Kmart",
+    "source": "https://en.wikipedia.org/wiki/Burwood_East",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Burwood Brickworks rooftop farm",
+      "source": "https://en.wikipedia.org/wiki/Burwood_East",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing and business parks",
+      "source": "https://en.wikipedia.org/wiki/Burwood_East",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Tram 75; buses 703/732/735/736",
+      "source": "https://en.wikipedia.org/wiki/Burwood_East",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "First Kmart, Tally Ho",
+      "source": "https://en.wikipedia.org/wiki/Burwood_East",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "RSPCA animal shelter",
+      "source": "https://en.wikipedia.org/wiki/Burwood_East",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "mulgrave",
+  "guideLine": {
+    "status": "draft",
+    "value": "Two-part suburb with the redeveloped Waverley Park AFL ground and a Sunday farmers' market",
+    "source": "https://en.wikipedia.org/wiki/Mulgrave,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Waverley Gardens Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Mulgrave,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses, two SmartBus routes",
+      "source": "https://en.wikipedia.org/wiki/Mulgrave,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Waverley Park, Jacksons Road",
+      "source": "https://en.wikipedia.org/wiki/Mulgrave,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Sunday Mulgrave Farmers' Market",
+      "source": "https://en.wikipedia.org/wiki/Mulgrave,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

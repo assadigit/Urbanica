@@ -1,0 +1,41 @@
+{
+  "suburbId": "cranbourne",
+  "guideLine": {
+    "status": "draft",
+    "value": "Historic town and terminus of the Cranbourne line, 43 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Cranbourne,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cranbourne Park, High Street",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Cranbourne line terminus; buses",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Casey Fields sporting complex",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Avenue of Honour oaks",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

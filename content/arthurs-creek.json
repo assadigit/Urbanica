@@ -1,0 +1,35 @@
+{
+  "suburbId": "arthurs-creek",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural Nillumbik locality on former orchard land, now vineyards and lifestyle properties",
+    "source": "https://en.wikipedia.org/wiki/Arthurs_Creek",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Vineyards, orchards, lifestyle properties",
+      "source": "https://en.wikipedia.org/wiki/Arthurs_Creek",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Black Saturday bushfires, 2009",
+      "source": "https://en.wikipedia.org/wiki/Arthurs_Creek",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

@@ -17,11 +17,12 @@
  *    not a boundary — and its name ("Melbourne central city") is the copy.
  *    The centre's own marker is the dot; the callout adds only pill + leader.
  *
- * Placement yields to the point symbols and the council names (registry
- * order), trying rings of candidate positions nearest-first. If every slot is
- * taken the primary callout still shows at its nearest slot: an invisible
- * central city would fail the overview's first job (spec §8.6), so visibility
- * wins over the no-overlap rule in that one extreme.
+ * Placement yields to the point symbols (registry order; since round 2 the
+ * callout precedes the council names — see src/map/overlay.ts), trying
+ * rings of candidate positions nearest-first. If every slot is taken the
+ * primary callout still shows at its nearest slot: an invisible central
+ * city would fail the overview's first job (spec §8.6), so visibility wins
+ * over the no-overlap rule in that one extreme.
  */
 
 import type { FeatureCollection } from "geojson";
@@ -44,21 +45,26 @@ import {
 	type Point,
 } from "../../map/labelPlacement";
 import {
+	CBD_CALLOUT_OWNER,
 	clearOwnLabels,
 	labelsOf,
 	placeLabel,
 	useOverlayUpdate,
 } from "../../map/overlay";
 import { t } from "../../i18n";
-import { LGA_LABELS_OWNER, MARKERS_OWNER } from "../lgas/Labels";
+import { isPhone } from "../../map/motion";
+import { MARKERS_OWNER } from "../lgas/Labels";
 import { centralCityFromCentres, toCentralCityShapes } from "./index";
 
-export const CBD_CALLOUT_OWNER = "cbd";
+export { CBD_CALLOUT_OWNER } from "../../map/overlay";
 
 /** Below this on-screen size a polygon reads as a dot and gets a leader. */
 const DIRECT_LABEL_MIN = { width: 110, height: 60 };
 /** Gap between the anchor and the pill. */
 const GAP = 12;
+/** How far the pill may travel from the anchor (rings of calloutSlots): further on desktop, where the inner cluster is crowded. */
+const CALL_OUT_RINGS_PHONE = 3;
+const CALL_OUT_RINGS_DESKTOP = 5;
 const MARGIN = 80;
 
 const px = (
@@ -94,7 +100,10 @@ export default function CbdCallout({
 		clearOwnLabels(CBD_CALLOUT_OWNER);
 		const width = map.getCanvas().clientWidth;
 		const height = map.getCanvas().clientHeight;
-		const blocked = [...labelsOf(MARKERS_OWNER), ...labelsOf(LGA_LABELS_OWNER)];
+		// round 2: the callout precedes the council names (it is the second
+		// half of the central-city marker and must sit beside its target), so
+		// it yields to the point symbols only
+		const blocked = labelsOf(MARKERS_OWNER);
 
 		const entries: {
 			id: string;
@@ -127,7 +136,13 @@ export default function CbdCallout({
 				box.width < DIRECT_LABEL_MIN.width ||
 				box.height < DIRECT_LABEL_MIN.height;
 			const slots = (leader
-				? calloutSlots(point, size.w, size.h, GAP)
+				? calloutSlots(
+						point,
+						size.w,
+						size.h,
+						GAP,
+						isPhone() ? CALL_OUT_RINGS_PHONE : CALL_OUT_RINGS_DESKTOP,
+					)
 				: areaSlots(point, size.w, size.h)
 			).filter((slot) => rectInsideViewport(slot.rect, width, height));
 			if (slots.length === 0) {

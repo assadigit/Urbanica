@@ -1,0 +1,44 @@
+{
+  "suburbId": "beaumaris",
+  "guideLine": {
+    "status": "draft",
+    "value": "Bay suburb known for fossil cliffs, Ricketts Point marine sanctuary and modernist houses",
+    "source": "https://en.wikipedia.org/wiki/Beaumaris,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Ricketts Point Tea House",
+      "source": "https://en.wikipedia.org/wiki/Beaumaris,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Beaumaris Modern timber houses",
+      "source": "https://en.wikipedia.org/wiki/Beaumaris,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; Frankston, Sandringham lines",
+      "source": "https://en.wikipedia.org/wiki/Beaumaris,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Ricketts Point, fossil cliffs",
+      "source": "https://en.wikipedia.org/wiki/Beaumaris,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Bayside Coastal Art Trail",
+      "source": "https://en.wikipedia.org/wiki/Beaumaris,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

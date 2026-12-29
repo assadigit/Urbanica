@@ -1,0 +1,44 @@
+{
+  "suburbId": "aintree",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb gazetted 2017 in Melbourne's west, developed from the Woodlea estate near Rockbank",
+    "source": "https://en.wikipedia.org/wiki/Aintree,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Parks, parkrun, rugby club",
+      "source": "https://en.wikipedia.org/wiki/Aintree,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New housing estate",
+      "source": "https://en.wikipedia.org/wiki/Aintree,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Rockbank V/Line station; buses",
+      "source": "https://en.wikipedia.org/wiki/Aintree,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Woodlea estate",
+      "source": "https://en.wikipedia.org/wiki/Aintree,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Aintree Walk of Honour",
+      "source": "https://en.wikipedia.org/wiki/Aintree,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "chelsea",
+  "guideLine": {
+    "status": "draft",
+    "value": "Bayside centre between Mordialloc and Frankston, popular summer beach destination",
+    "source": "https://en.wikipedia.org/wiki/Chelsea,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Beachgoing, Chelsea Yacht Club",
+      "source": "https://en.wikipedia.org/wiki/Chelsea,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Postwar houses, 1960s units",
+      "source": "https://en.wikipedia.org/wiki/Chelsea,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Frankston line, Chelsea station",
+      "source": "https://en.wikipedia.org/wiki/Chelsea,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Beach, Bicentennial Park",
+      "source": "https://en.wikipedia.org/wiki/Chelsea,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Mount Chelsea adventure playground",
+      "source": "https://en.wikipedia.org/wiki/Chelsea,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

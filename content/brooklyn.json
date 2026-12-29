@@ -1,0 +1,41 @@
+{
+  "suburbId": "brooklyn",
+  "guideLine": {
+    "status": "draft",
+    "value": "Industrial suburb with a small residential pocket, where the Federation Trail begins",
+    "source": "https://en.wikipedia.org/wiki/Brooklyn,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Industrial estate, low-density residential",
+      "source": "https://en.wikipedia.org/wiki/Brooklyn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 232/411/412/414/903",
+      "source": "https://en.wikipedia.org/wiki/Brooklyn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Former Huntsman chemical plant",
+      "source": "https://en.wikipedia.org/wiki/Brooklyn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Federation Trail starts here",
+      "source": "https://en.wikipedia.org/wiki/Brooklyn,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

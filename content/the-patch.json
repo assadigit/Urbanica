@@ -1,0 +1,38 @@
+{
+  "suburbId": "the-patch",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small rural-residential township near Monbulk, historically a berry-growing district",
+    "source": "https://en.wikipedia.org/wiki/The_Patch,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "General store",
+      "source": "https://en.wikipedia.org/wiki/The_Patch,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Houses, nurseries, rural residential",
+      "source": "https://en.wikipedia.org/wiki/The_Patch,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Berry-growing history, Monbulk Jams",
+      "source": "https://en.wikipedia.org/wiki/The_Patch,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

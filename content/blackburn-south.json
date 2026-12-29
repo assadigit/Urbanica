@@ -1,0 +1,44 @@
+{
+  "suburbId": "blackburn-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Post-war housing estate suburb with a Canterbury Road shopping hub and creekside trails",
+    "source": "https://en.wikipedia.org/wiki/Blackburn_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Canterbury Road shops, Woolworths",
+      "source": "https://en.wikipedia.org/wiki/Blackburn_South",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Post-war housing estates",
+      "source": "https://en.wikipedia.org/wiki/Blackburn_South",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Laburnum station; PTV buses",
+      "source": "https://en.wikipedia.org/wiki/Blackburn_South",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Wurrundjeri wetlands, Eley Park",
+      "source": "https://en.wikipedia.org/wiki/Blackburn_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Creekside Wurundjeri Walk trail",
+      "source": "https://en.wikipedia.org/wiki/Blackburn_South",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "suburbId": "nar-nar-goon-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural locality with horse-riding tracks in Bunyip State Park",
+    "source": "https://en.wikipedia.org/wiki/Nar_Nar_Goon_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural suburb",
+      "source": "https://en.wikipedia.org/wiki/Nar_Nar_Goon_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Bunyip State Park bushland",
+      "source": "https://en.wikipedia.org/wiki/Nar_Nar_Goon_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Horse riding tracks; lessons",
+      "source": "https://en.wikipedia.org/wiki/Nar_Nar_Goon_North",
+      "date": "2026-12-29"
+    }
+  }
+}

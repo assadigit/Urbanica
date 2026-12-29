@@ -1,0 +1,44 @@
+{
+  "suburbId": "beaconsfield",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb 44 km south-east of Melbourne with a shopping plaza, cafés and Sunday market",
+    "source": "https://en.wikipedia.org/wiki/Beaconsfield,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cafés, restaurants, takeaways",
+      "source": "https://en.wikipedia.org/wiki/Beaconsfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Residential suburb",
+      "source": "https://en.wikipedia.org/wiki/Beaconsfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Beaconsfield railway station",
+      "source": "https://en.wikipedia.org/wiki/Beaconsfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Sunday Akoonah Park Market",
+      "source": "https://en.wikipedia.org/wiki/Beaconsfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "War cenotaph; Shipwatcher's lookout",
+      "source": "https://en.wikipedia.org/wiki/Beaconsfield,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

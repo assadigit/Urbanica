@@ -1,0 +1,38 @@
+{
+  "suburbId": "parkdale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Beachside suburb between Mentone and Mordialloc, 750 metres from station to beach",
+    "source": "https://en.wikipedia.org/wiki/Parkdale,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Frankston line; buses",
+      "source": "https://en.wikipedia.org/wiki/Parkdale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Beach, Kingston Library",
+      "source": "https://en.wikipedia.org/wiki/Parkdale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Beach 750m from station",
+      "source": "https://en.wikipedia.org/wiki/Parkdale,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

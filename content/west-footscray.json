@@ -1,0 +1,44 @@
+{
+  "suburbId": "west-footscray",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb split by the Sunbury line, with the Barkly Village grocers strip",
+    "source": "https://en.wikipedia.org/wiki/West_Footscray",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Barkly Village ethnic grocers",
+      "source": "https://en.wikipedia.org/wiki/West_Footscray",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Residential north, mixed-use south",
+      "source": "https://en.wikipedia.org/wiki/West_Footscray",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "West Footscray, Tottenham stations",
+      "source": "https://en.wikipedia.org/wiki/West_Footscray",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "'Stoneopolis' bluestone quarries",
+      "source": "https://en.wikipedia.org/wiki/West_Footscray",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Hansen Reserve skyline views",
+      "source": "https://en.wikipedia.org/wiki/West_Footscray",
+      "date": "2026-12-29"
+    }
+  }
+}

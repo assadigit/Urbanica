@@ -1,0 +1,44 @@
+{
+  "suburbId": "melton-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Home of Melton railway station and the Toolern Creek cycle trail",
+    "source": "https://en.wikipedia.org/wiki/Melton_South,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Station Road Coles shopping",
+      "source": "https://en.wikipedia.org/wiki/Melton_South,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Suburban housing",
+      "source": "https://en.wikipedia.org/wiki/Melton_South,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Melton V/Line station; buses",
+      "source": "https://en.wikipedia.org/wiki/Melton_South,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Mount Carberry; creek trail",
+      "source": "https://en.wikipedia.org/wiki/Melton_South,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "V/Line trains to Melbourne",
+      "source": "https://en.wikipedia.org/wiki/Melton_South,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

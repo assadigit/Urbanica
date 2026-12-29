@@ -1,0 +1,44 @@
+{
+  "suburbId": "kew",
+  "guideLine": {
+    "status": "draft",
+    "value": "Private schools, historic mansions and Studley Park on the Yarra, centred on Kew Junction",
+    "source": "https://en.wikipedia.org/wiki/Kew,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Kew Junction, historic pubs",
+      "source": "https://en.wikipedia.org/wiki/Kew,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Victorian and Edwardian mansions",
+      "source": "https://en.wikipedia.org/wiki/Kew,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; trams 16/48/72/109",
+      "source": "https://en.wikipedia.org/wiki/Kew,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Willsmere, Xavier College",
+      "source": "https://en.wikipedia.org/wiki/Kew,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Trains at Hawthorn/Glenferrie stations",
+      "source": "https://en.wikipedia.org/wiki/Kew,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

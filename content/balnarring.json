@@ -1,0 +1,44 @@
+{
+  "suburbId": "balnarring",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural crossroads town between Hastings and Flinders, home of Balnarring picnic races",
+    "source": "https://en.wikipedia.org/wiki/Balnarring",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cafes, Emu Plains market",
+      "source": "https://en.wikipedia.org/wiki/Balnarring",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural crossroads township",
+      "source": "https://en.wikipedia.org/wiki/Balnarring",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "782 bus to Frankston",
+      "source": "https://en.wikipedia.org/wiki/Balnarring",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Balnarring Cup picnic races",
+      "source": "https://en.wikipedia.org/wiki/Balnarring",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Australia Day Balnarring Cup",
+      "source": "https://en.wikipedia.org/wiki/Balnarring",
+      "date": "2026-12-29"
+    }
+  }
+}

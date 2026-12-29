@@ -1,0 +1,41 @@
+{
+  "suburbId": "glen-iris",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb straddling Gardiners Creek with three stations and the Harold Holt Swim Centre",
+    "source": "https://en.wikipedia.org/wiki/Glen_Iris,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "High Street shopping precinct",
+      "source": "https://en.wikipedia.org/wiki/Glen_Iris_railway_station",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Three stations, trams 5/6/72/75",
+      "source": "https://en.wikipedia.org/wiki/Glen_Iris,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Harold Holt Swim Centre",
+      "source": "https://en.wikipedia.org/wiki/Glen_Iris,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Gardiners Creek, wetlands",
+      "source": "https://en.wikipedia.org/wiki/Glen_Iris,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

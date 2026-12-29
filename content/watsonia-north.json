@@ -1,0 +1,38 @@
+{
+  "suburbId": "watsonia-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb north of Watsonia, built on a former WWII military camp",
+    "source": "https://en.wikipedia.org/wiki/Watsonia_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing Commission emergency housing",
+      "source": "https://en.wikipedia.org/wiki/Watsonia_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Most tightly held suburb",
+      "source": "https://en.wikipedia.org/wiki/Watsonia_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Binnak Park",
+      "source": "https://en.wikipedia.org/wiki/Watsonia_North",
+      "date": "2026-12-29"
+    }
+  }
+}

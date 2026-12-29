@@ -1,0 +1,38 @@
+{
+  "suburbId": "black-rock",
+  "guideLine": {
+    "status": "draft",
+    "value": "Seaside suburb on Half Moon Bay, home to the sunken HMVS Cerberus breakwater",
+    "source": "https://en.wikipedia.org/wiki/Black_Rock,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Partly postwar residential",
+      "source": "https://en.wikipedia.org/wiki/Black_Rock,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Half Moon Bay",
+      "source": "https://en.wikipedia.org/wiki/Black_Rock,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Cerberus, Black Rock House",
+      "source": "https://en.wikipedia.org/wiki/Black_Rock,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

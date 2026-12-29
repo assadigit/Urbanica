@@ -1,0 +1,32 @@
+{
+  "suburbId": "dixons-creek",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural town 46 km north-east of Melbourne where Black Saturday bushfires destroyed many houses",
+    "source": "https://en.wikipedia.org/wiki/Dixons_Creek",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Black Saturday bushfires",
+      "source": "https://en.wikipedia.org/wiki/Dixons_Creek",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

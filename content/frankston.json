@@ -1,0 +1,44 @@
+{
+  "suburbId": "frankston",
+  "guideLine": {
+    "status": "draft",
+    "value": "Seaside CBD at the Frankston line terminus, gateway to the Mornington Peninsula",
+    "source": "https://en.wikipedia.org/wiki/Frankston,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Waterfront cafés and restaurants",
+      "source": "https://en.wikipedia.org/wiki/Frankston,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Quarter-acre houses; CBD apartments",
+      "source": "https://en.wikipedia.org/wiki/Frankston,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Frankston line terminus; buses",
+      "source": "https://en.wikipedia.org/wiki/Frankston,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Frankston Waterfront and pier",
+      "source": "https://en.wikipedia.org/wiki/Frankston,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Frankston Beach and boardwalk",
+      "source": "https://en.wikipedia.org/wiki/Frankston,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

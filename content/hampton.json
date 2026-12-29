@@ -1,0 +1,41 @@
+{
+  "suburbId": "hampton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Beachside suburb on the Sandringham line, centred on the Hampton Street café strip",
+    "source": "https://en.wikipedia.org/wiki/Hampton,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Hampton Street cafés, restaurants",
+      "source": "https://en.wikipedia.org/wiki/Hampton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Hampton station, Sandringham line",
+      "source": "https://en.wikipedia.org/wiki/Hampton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Hampton Street shopping strip",
+      "source": "https://en.wikipedia.org/wiki/Hampton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Picnic Point foreshore",
+      "source": "https://en.wikipedia.org/wiki/Hampton,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "suburbId": "brookfield",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb 39 km west of Melbourne built from 1980s estates onward",
+    "source": "https://en.wikipedia.org/wiki/Brookfield,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing estates",
+      "source": "https://en.wikipedia.org/wiki/Brookfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Madison Gardens; Botanica Springs",
+      "source": "https://en.wikipedia.org/wiki/Brookfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

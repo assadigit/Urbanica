@@ -1,0 +1,44 @@
+{
+  "suburbId": "ferntree-gully",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb at the foothills of the Dandenong Ranges, centred on the historic Ferntree Gully Village",
+    "source": "https://en.wikipedia.org/wiki/Ferntree_Gully",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Village restaurants, cafes, pubs",
+      "source": "https://en.wikipedia.org/wiki/Ferntree_Gully",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1960s housing estates",
+      "source": "https://en.wikipedia.org/wiki/Ferntree_Gully",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Belgrave line; station, buses",
+      "source": "https://en.wikipedia.org/wiki/Ferntree_Gully",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Dandenong Ranges foothills",
+      "source": "https://en.wikipedia.org/wiki/Ferntree_Gully",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "1000 Steps; Upper Gully",
+      "source": "https://en.wikipedia.org/wiki/Ferntree_Gully",
+      "date": "2026-12-29"
+    }
+  }
+}

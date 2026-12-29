@@ -1,0 +1,44 @@
+{
+  "suburbId": "viewbank",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb beside the Yarra River parklands with an archaeological homestead site",
+    "source": "https://en.wikipedia.org/wiki/Viewbank",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "No cafes or dining",
+      "source": "https://en.wikipedia.org/wiki/Viewbank",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Mainly 1960s housing",
+      "source": "https://en.wikipedia.org/wiki/Viewbank",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Rosanna station, 10-minute drive",
+      "source": "https://en.wikipedia.org/wiki/Viewbank",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Viewbank homestead archaeological site",
+      "source": "https://en.wikipedia.org/wiki/Viewbank",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Banyule Flats Reserve wetland",
+      "source": "https://en.wikipedia.org/wiki/Viewbank",
+      "date": "2026-12-29"
+    }
+  }
+}

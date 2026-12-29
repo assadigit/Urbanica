@@ -1,0 +1,38 @@
+{
+  "suburbId": "mount-evelyn",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb on the Lilydale-Warburton Rail Trail, with Dandenong Ranges National Park reserves",
+    "source": "https://en.wikipedia.org/wiki/Mount_Evelyn,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No train; Rail Trail",
+      "source": "https://en.wikipedia.org/wiki/Mount_Evelyn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Rail Trail, Aqueduct Walk",
+      "source": "https://en.wikipedia.org/wiki/Mount_Evelyn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Lilydale-Warburton Rail Trail",
+      "source": "https://en.wikipedia.org/wiki/Mount_Evelyn,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "tarneit",
+  "guideLine": {
+    "status": "draft",
+    "value": "Fast-growing western suburb on the Regional Rail Link, built on new housing estates",
+    "source": "https://en.wikipedia.org/wiki/Tarneit",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Tarneit Central, Wyndham Village",
+      "source": "https://en.wikipedia.org/wiki/Tarneit",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New housing estates",
+      "source": "https://en.wikipedia.org/wiki/Tarneit",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Tarneit station; V/Line; buses",
+      "source": "https://en.wikipedia.org/wiki/Tarneit",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Western United football stadium",
+      "source": "https://en.wikipedia.org/wiki/Tarneit",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Doherty's House bluestone ruins",
+      "source": "https://en.wikipedia.org/wiki/Tarneit",
+      "date": "2026-12-29"
+    }
+  }
+}

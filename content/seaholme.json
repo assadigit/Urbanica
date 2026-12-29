@@ -1,0 +1,41 @@
+{
+  "suburbId": "seaholme",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small 1920s bayside suburb on the Werribee line, bounded by Altona Coastal Park",
+    "source": "https://en.wikipedia.org/wiki/Seaholme",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1920s housing estate",
+      "source": "https://en.wikipedia.org/wiki/Seaholme",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Werribee line station; buses",
+      "source": "https://en.wikipedia.org/wiki/Seaholme",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Bayside enclave within Altona",
+      "source": "https://en.wikipedia.org/wiki/Seaholme",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Altona Coastal Park",
+      "source": "https://en.wikipedia.org/wiki/Seaholme",
+      "date": "2026-12-29"
+    }
+  }
+}

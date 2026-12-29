@@ -1,0 +1,41 @@
+{
+  "suburbId": "yarra-glen",
+  "guideLine": {
+    "status": "draft",
+    "value": "Racing town 55 km north-east of Melbourne; Grand Hotel, Gulf Station heritage farm",
+    "source": "https://en.wikipedia.org/wiki/Yarra_Glen",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Grand Hotel, race meetings",
+      "source": "https://en.wikipedia.org/wiki/Yarra_Glen",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Township, heritage farm",
+      "source": "https://en.wikipedia.org/wiki/Yarra_Glen",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Grand Hotel, Gulf Station",
+      "source": "https://en.wikipedia.org/wiki/Yarra_Glen",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Yarra Glen Cup races",
+      "source": "https://en.wikipedia.org/wiki/Yarra_Glen",
+      "date": "2026-12-29"
+    }
+  }
+}

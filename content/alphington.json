@@ -1,0 +1,44 @@
+{
+  "suburbId": "alphington",
+  "guideLine": {
+    "status": "draft",
+    "value": "Riverside suburb of Edwardian and interwar houses beside Darebin Parklands",
+    "source": "https://en.wikipedia.org/wiki/Alphington,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Yarralea Street village shops",
+      "source": "https://en.wikipedia.org/wiki/Alphington,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Detached Edwardian, interwar houses",
+      "source": "https://en.wikipedia.org/wiki/Alphington,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Alphington station, Hurstbridge line",
+      "source": "https://en.wikipedia.org/wiki/Alphington,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Darebin Parklands, Chandler Highway",
+      "source": "https://en.wikipedia.org/wiki/Alphington,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Pre-settlement river red gums",
+      "source": "https://en.wikipedia.org/wiki/Alphington,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

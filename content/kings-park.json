@@ -1,0 +1,41 @@
+{
+  "suburbId": "kings-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "1970s housing estate suburb that draws crowds for its Christmas light display",
+    "source": "https://en.wikipedia.org/wiki/Kings_Park,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1970s housing estate",
+      "source": "https://en.wikipedia.org/wiki/Kings_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 418/420/424/425",
+      "source": "https://en.wikipedia.org/wiki/Kings_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Gillespie Road Christmas lights",
+      "source": "https://en.wikipedia.org/wiki/Kings_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Radio-synced music light show",
+      "source": "https://en.wikipedia.org/wiki/Kings_Park,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "rosanna",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hilly suburb with train station and shops on Lower Plenty Road",
+    "source": "https://en.wikipedia.org/wiki/Rosanna,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Lower Plenty Road shops",
+      "source": "https://en.wikipedia.org/wiki/Rosanna,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Houses along hilly streets",
+      "source": "https://en.wikipedia.org/wiki/Rosanna,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Hurstbridge line; buses 513/517",
+      "source": "https://en.wikipedia.org/wiki/Rosanna,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Elliston Estate, Boyd house",
+      "source": "https://en.wikipedia.org/wiki/Rosanna,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Rosanna Parklands",
+      "source": "https://en.wikipedia.org/wiki/Rosanna,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

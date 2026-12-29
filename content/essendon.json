@@ -1,0 +1,41 @@
+{
+  "suburbId": "essendon",
+  "guideLine": {
+    "status": "draft",
+    "value": "Home of the Essendon Football Club, with heritage mansions and cycling trails",
+    "source": "https://en.wikipedia.org/wiki/Essendon,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Terraces and heritage mansions",
+      "source": "https://en.wikipedia.org/wiki/Essendon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Craigieburn line, trams 59",
+      "source": "https://en.wikipedia.org/wiki/Essendon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Essendon Bombers, Earlsbrae Hall",
+      "source": "https://en.wikipedia.org/wiki/Essendon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "River and creek trails",
+      "source": "https://en.wikipedia.org/wiki/Essendon,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "thornbury",
+  "guideLine": {
+    "status": "draft",
+    "value": "Strip suburb between Northcote and Preston centred on the High Street Thornbury Village",
+    "source": "https://en.wikipedia.org/wiki/Thornbury,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "High Street shopping strip",
+      "source": "https://en.wikipedia.org/wiki/Thornbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Victorian, Federation, interwar housing",
+      "source": "https://en.wikipedia.org/wiki/Thornbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams 86, 11; trains",
+      "source": "https://en.wikipedia.org/wiki/Thornbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Thornbury Village, DISC velodrome",
+      "source": "https://en.wikipedia.org/wiki/Thornbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Merri, Darebin creek trails",
+      "source": "https://en.wikipedia.org/wiki/Thornbury,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

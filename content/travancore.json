@@ -1,0 +1,41 @@
+{
+  "suburbId": "travancore",
+  "guideLine": {
+    "status": "draft",
+    "value": "Inner north-western suburb named for an Indian kingdom, with streets named Baroda, Lucknow, Bengal",
+    "source": "https://en.wikipedia.org/wiki/Travancore,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Residential towers, English-style houses",
+      "source": "https://en.wikipedia.org/wiki/Travancore,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Mount Alexander Road trams",
+      "source": "https://en.wikipedia.org/wiki/Essendon_tram_depot",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Indian-named streets, tram depot",
+      "source": "https://en.wikipedia.org/wiki/Travancore,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Mansion gates, primary school",
+      "source": "https://en.wikipedia.org/wiki/Travancore,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

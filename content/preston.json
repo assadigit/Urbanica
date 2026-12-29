@@ -1,0 +1,44 @@
+{
+  "suburbId": "preston",
+  "guideLine": {
+    "status": "draft",
+    "value": "North-eastern suburb centred on High Street dining and the Northland shopping centre",
+    "source": "https://en.wikipedia.org/wiki/Preston,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "High Street cafés, restaurants",
+      "source": "https://en.wikipedia.org/wiki/Preston,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Low-density housing; medium-density redevelopment",
+      "source": "https://en.wikipedia.org/wiki/Preston,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bell, Preston stations; trams",
+      "source": "https://en.wikipedia.org/wiki/Preston,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Northland, Preston City Oval",
+      "source": "https://en.wikipedia.org/wiki/Preston,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Darebin Music Feast",
+      "source": "https://en.wikipedia.org/wiki/Preston,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "box-hill-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb with corner shops and creek trails, east of Box Hill",
+    "source": "https://en.wikipedia.org/wiki/Box_Hill_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Corner shopping strips",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill_North",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Post-war residential housing",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses, SmartBus 903",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Kerrimuir, Elgar Park",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Nearest station: Box Hill",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill_North",
+      "date": "2026-12-29"
+    }
+  }
+}

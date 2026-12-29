@@ -1,0 +1,44 @@
+{
+  "suburbId": "frankston-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hilly residential suburb beside Sweetwater Creek with Port Phillip views",
+    "source": "https://en.wikipedia.org/wiki/Frankston_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Small neighbourhood shopping strips",
+      "source": "https://en.wikipedia.org/wiki/Frankston_South",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Houses on large subdivisions",
+      "source": "https://en.wikipedia.org/wiki/Frankston_South",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; Nepean Highway",
+      "source": "https://en.wikipedia.org/wiki/Frankston_South",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Olivers Hill, Scout Jamboree",
+      "source": "https://en.wikipedia.org/wiki/Frankston_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Sweetwater Creek Nature Reserve",
+      "source": "https://en.wikipedia.org/wiki/Frankston_South",
+      "date": "2026-12-29"
+    }
+  }
+}

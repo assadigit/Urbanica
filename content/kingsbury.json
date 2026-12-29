@@ -1,0 +1,41 @@
+{
+  "suburbId": "kingsbury",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small postwar suburb beside La Trobe University, named for VC recipient Bruce Kingsbury",
+    "source": "https://en.wikipedia.org/wiki/Kingsbury,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1960s weatherboard, brick homes",
+      "source": "https://en.wikipedia.org/wiki/Kingsbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Tram 86; Reservoir station",
+      "source": "https://en.wikipedia.org/wiki/Kingsbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Bruce Kingsbury VC statue",
+      "source": "https://en.wikipedia.org/wiki/Kingsbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Sunday community market",
+      "source": "https://en.wikipedia.org/wiki/Kingsbury,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

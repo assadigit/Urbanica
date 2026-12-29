@@ -1,0 +1,44 @@
+{
+  "suburbId": "brunswick",
+  "guideLine": {
+    "status": "draft",
+    "value": "Sydney Road dining and live music in a former brickworks suburb",
+    "source": "https://en.wikipedia.org/wiki/Brunswick,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Sydney Road restaurants, cafés",
+      "source": "https://en.wikipedia.org/wiki/Brunswick,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Workers' cottages, apartments",
+      "source": "https://en.wikipedia.org/wiki/Brunswick,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Upfield line; trams 19",
+      "source": "https://en.wikipedia.org/wiki/Brunswick,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Sydney Road, live music",
+      "source": "https://en.wikipedia.org/wiki/Brunswick,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Brunswick City Baths",
+      "source": "https://en.wikipedia.org/wiki/Brunswick,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

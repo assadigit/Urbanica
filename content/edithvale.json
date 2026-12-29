@@ -1,0 +1,41 @@
+{
+  "suburbId": "edithvale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Beachside suburb with white-sand beach, bathing boxes and Ramsar wetlands",
+    "source": "https://en.wikipedia.org/wiki/Edithvale",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Large beachfront houses",
+      "source": "https://en.wikipedia.org/wiki/Edithvale",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Frankston line, 902 SmartBus",
+      "source": "https://en.wikipedia.org/wiki/Edithvale",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Edithvale-Seaford Wetlands, bathing boxes",
+      "source": "https://en.wikipedia.org/wiki/Edithvale",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Birdwatching at the wetlands",
+      "source": "https://en.wikipedia.org/wiki/Edithvale",
+      "date": "2026-12-29"
+    }
+  }
+}

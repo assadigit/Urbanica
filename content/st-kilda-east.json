@@ -1,0 +1,44 @@
+{
+  "suburbId": "st-kilda-east",
+  "guideLine": {
+    "status": "draft",
+    "value": "Dense flats, Hasidic synagogues and Carlisle Street arts community around Alma Park",
+    "source": "https://en.wikipedia.org/wiki/St_Kilda_East",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Carlisle Street arts community",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda_East",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Dominated by 1960s flats",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda_East",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Balaclava, Ripponlea stations; trams",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda_East",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Alma Park, Yeshiva Centre",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda_East",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Alfred Deakin's grave",
+      "source": "https://en.wikipedia.org/wiki/St_Kilda_East",
+      "date": "2026-12-29"
+    }
+  }
+}

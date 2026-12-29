@@ -1,0 +1,41 @@
+{
+  "suburbId": "essendon-fields",
+  "guideLine": {
+    "status": "draft",
+    "value": "Airport and retail employment precinct on Essendon Airport land",
+    "source": "https://en.wikipedia.org/wiki/Essendon_Fields,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "iFLY skydiving, Hyatt Place",
+      "source": "https://en.wikipedia.org/wiki/Essendon_Fields,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Airport, showrooms, offices",
+      "source": "https://en.wikipedia.org/wiki/Essendon_Fields,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Essendon Airport, DFO Essendon",
+      "source": "https://en.wikipedia.org/wiki/Essendon_Fields,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "No residents permitted",
+      "source": "https://en.wikipedia.org/wiki/Essendon_Fields,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

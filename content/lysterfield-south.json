@@ -1,0 +1,35 @@
+{
+  "suburbId": "lysterfield-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Outer suburb, 30 km south-east, containing Churchill National Park",
+    "source": "https://en.wikipedia.org/wiki/Lysterfield_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Churchill National Park",
+      "source": "https://en.wikipedia.org/wiki/Lysterfield_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Enter via Army Road",
+      "source": "https://en.wikipedia.org/wiki/Lysterfield_South",
+      "date": "2026-12-29"
+    }
+  }
+}

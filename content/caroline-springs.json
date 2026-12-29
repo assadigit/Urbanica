@@ -1,0 +1,44 @@
+{
+  "suburbId": "caroline-springs",
+  "guideLine": {
+    "status": "draft",
+    "value": "Master-planned suburb around CS Square and Lake Caroline, west of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Caroline_Springs",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "CS Square; WestWaters hotel",
+      "source": "https://en.wikipedia.org/wiki/Caroline_Springs",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Master-planned suburb",
+      "source": "https://en.wikipedia.org/wiki/Caroline_Springs",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "V/Line Ararat/Ballarat lines; buses",
+      "source": "https://en.wikipedia.org/wiki/Caroline_Springs",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "CS Square; Lake Caroline",
+      "source": "https://en.wikipedia.org/wiki/Caroline_Springs",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Station actually in Ravenhall",
+      "source": "https://en.wikipedia.org/wiki/Caroline_Springs",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "coburg-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Housing Commission brick suburb with a drive-in cinema and Olympic pool",
+    "source": "https://en.wikipedia.org/wiki/Coburg_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Merlynston cafés, corner shops",
+      "source": "https://en.wikipedia.org/wiki/Coburg_North",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Brick Housing Commission houses",
+      "source": "https://en.wikipedia.org/wiki/Coburg_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Two stations, tram 19",
+      "source": "https://en.wikipedia.org/wiki/Coburg_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Coburg drive-in cinema, pool",
+      "source": "https://en.wikipedia.org/wiki/Coburg_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Upfield, Merri Creek trails",
+      "source": "https://en.wikipedia.org/wiki/Coburg_North",
+      "date": "2026-12-29"
+    }
+  }
+}

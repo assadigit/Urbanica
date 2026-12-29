@@ -1,0 +1,41 @@
+{
+  "suburbId": "elsternwick",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rippon Lea Estate, Classic Cinemas and cafés around Glen Huntly Road",
+    "source": "https://en.wikipedia.org/wiki/Elsternwick",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Glenhuntly Road cafés, restaurants",
+      "source": "https://en.wikipedia.org/wiki/Elsternwick",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Sandringham line; tram 67",
+      "source": "https://en.wikipedia.org/wiki/Elsternwick",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Rippon Lea, Classic Cinemas",
+      "source": "https://en.wikipedia.org/wiki/Elsternwick",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Classic Cinemas since 1911",
+      "source": "https://en.wikipedia.org/wiki/Elsternwick",
+      "date": "2026-12-29"
+    }
+  }
+}

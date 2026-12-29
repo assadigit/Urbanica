@@ -1,0 +1,35 @@
+{
+  "suburbId": "sunshine-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb beside the Maribyrnong River and heritage Albion Viaduct, home of Melbourne Knights",
+    "source": "https://en.wikipedia.org/wiki/Sunshine_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Melbourne Knights, Albion Viaduct",
+      "source": "https://en.wikipedia.org/wiki/Sunshine_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Maribyrnong River Trail",
+      "source": "https://en.wikipedia.org/wiki/Sunshine_North",
+      "date": "2026-12-29"
+    }
+  }
+}

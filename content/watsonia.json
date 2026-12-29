@@ -1,0 +1,41 @@
+{
+  "suburbId": "watsonia",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb 16 km north-east with a shopping precinct around Watsonia station",
+    "source": "https://en.wikipedia.org/wiki/Watsonia,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shopping precinct near station",
+      "source": "https://en.wikipedia.org/wiki/Watsonia,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Watsonia station, Hurstbridge line",
+      "source": "https://en.wikipedia.org/wiki/Watsonia,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Loyola College, army barracks",
+      "source": "https://en.wikipedia.org/wiki/Watsonia,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Library beside train station",
+      "source": "https://en.wikipedia.org/wiki/Watsonia,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

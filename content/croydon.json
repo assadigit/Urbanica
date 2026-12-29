@@ -1,0 +1,44 @@
+{
+  "suburbId": "croydon",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb 30 km east of Melbourne with a 187-trader Main Street, on the Lilydale line",
+    "source": "https://en.wikipedia.org/wiki/Croydon,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Main Street eateries, shops",
+      "source": "https://en.wikipedia.org/wiki/Croydon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Dual-occupancy housing, redeveloped blocks",
+      "source": "https://en.wikipedia.org/wiki/Croydon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Lilydale line; bus interchange",
+      "source": "https://en.wikipedia.org/wiki/Croydon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Main Street, Croydon Park",
+      "source": "https://en.wikipedia.org/wiki/Croydon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Station closed; level-crossing works",
+      "source": "https://en.wikipedia.org/wiki/Croydon,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}
