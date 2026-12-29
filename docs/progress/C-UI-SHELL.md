@@ -234,3 +234,12 @@ The branch merged `origin/main` (`c86830a`; brings the media lane, PRs #51/#52 �
 - Not run locally: WebKit and Firefox (CI only).
 
 PR #53 marked ready for review. Still open: REQUEST 2 (caption ruling — recommended "Rent"), REQUEST 3 (Agent B, zoom controls), REQUEST 4 (Agent E, icons e2e), REQUEST 5 (conventions/sequencing).
+
+### Session 3 addendum 2 — rent-index round merged; icons re-verified on `main@0c76a5c`
+
+The owner's PR #63 (rent index on the affordability tile) landed on `main` while this branch was in review; the branch merged it cleanly (`4f39a1a` — both `icon={tile}` and the new `indexLine` meta coexist). Re-verified on the new base against a fresh build of `main@0c76a5c`:
+
+- `npm run lint` 211 files, 0 errors · `npm test` **746 passed, 2 skipped** · `npm run build` ok · lane check exit 0.
+- Bundle vs `main@0c76a5c`: main chunk +3,032 B raw / **+916 B gzip**; CSS +919 B raw / +180 B gzip; `svg-0` count 10; no Tabler-named chunk.
+- Browser, same capture on both trees: tile heights identical on every surface (compact panel 89.9/107.4/152.3 · 1280×1000 and phone 116/137.6/178.4 px — the taller tiles and the wrapped "Lifestyle" caption come from the rent-index content, not the icons). The only branch-caused difference remains the "Affordability" caption overflow at 1280×1000 (REQUEST 2 still open). Evidence files 02/03/05 replaced with captures on the new base.
+- The earlier CI run on `f17ea74` was cancelled mid-run while the owner was landing PR #63; this push supersedes it.
