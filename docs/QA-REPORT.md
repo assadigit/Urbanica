@@ -1,5 +1,23 @@
 # QA Report — Geographic Integrity & Map Experience pack (Agent E)
 
+## Round 4 (2026-12-30): the selected-label yield and the visual budget — orchestrator branch `orchestrator/centre-label-yield` on `main` `8593d7e` + `1865213`
+
+**Change.** Round-3 observation 1 is fixed: with a locality selected, its bold label is the user's locked focus, and the "Melbourne central city" centre label now takes another slot of its marker (at the real camera: the slot above) or hides when none is free — never the reverse. The yield is computed fresh in `CentreLabels` from the locality anchor's projection and the bold element's measured size (`selectedLabelRect`, `src/map/labelPlacement.ts`), never from the one-frame-old registry; the pass also re-runs directly on a selection that lands without a camera move. Unit tests and an e2e gate (`tests/e2e/overview.e2e.ts`, Melbourne selected at the locality band) pin it. Round-3 observation 2 is fixed the same round: `scripts/e2e/visual.mjs` now re-encodes an over-budget shot as a ≤256-colour palette PNG (sharp, a declared devDependency; the manifest records `quantizedFrom`), and `transition-390x844.png` ships at **181,082 bytes** against the 409,600-byte budget — the orchestrator's call on E's REQUEST: keep both the 400 KB rule (AGENT-RULES §4) and the 2× phone captures, and compress the one offender at the source (visually lossless for this map's flat fills; the white fade dithers cleanly; the in-page pixel sampling reads the raw capture before any re-encode, so the scenery classes are unchanged).
+
+**Gates on this branch (all run here, nothing carried over).**
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | 0 errors, 0 warnings |
+| `npm test` | 55 files, **711 passed**, 2 skipped (3 new `selectedLabelRect` unit tests) |
+| `npm run build` | exit 0 |
+| Chromium e2e `overview.e2e.ts`, desktop + phone | 30 passed (new: the Melbourne-selected collision gate) |
+| `node scripts/e2e/visual.mjs --port 4180` | **28 captured, 0 unavailable, 0 errors**; 31 files (28 states + 3 canvas-only overviews), 7.82 MB; `transition-390x844.png` 416,279 → **181,082 bytes** (`quantizedFrom` recorded); **0 budget failures** |
+
+**Resolved round-3 observations.** (1) The label collision — before/after evidence in `docs/progress/evidence/B-MAP-LAYERS/` (`r4-before/after-melbourne-selected-*`, the measured boxes beside each shot): the 21×15 px overlap is gone at 1280×800 and 390×844; the centre name sits above its marker; the full record is in `docs/progress/B-MAP-LAYERS.md` round 4. (2) `transition-390x844.png` 416,626 → 181,082 bytes after the palette re-encode; the set is 7.82 MB against the 10 MB limit.
+
+**Observations (not failures).** (1) The bold selected label still covers the centre marker dot at the CBD anchor (14×14, fully covered) — unchanged from round 3, by design: a highlighted locality label is placed unconditionally at its anchor, and the dot keeps its 44 px tap target (labels are `pointer-events: none`), so the marker still works. Hiding the dot under a selected label is a separate lane-B call for a future round. (2) `overview-390x844.png` (405 KB raw) is under the budget; should a future capture cross it, the same re-encode applies automatically and the manifest will say so. (3) Firefox and WebKit were not run in the sandbox; CI's matrix is the evidence for the new gate.
+
 ## Round 3 (2026-12-29): the CBD extent and its callout — orchestrator branch `orchestrator/cbd-label` on `main` `e798472`
 
 **Change.** `public/data/central-city-context.geojson` ships one `indicative_derived` Polygon — the Hoddle Grid between Spencer, Flinders, Spring and La Trobe Streets, derived from OpenStreetMap street centrelines (`scripts/context/build-cbd.mjs`; `docs/CONTEXT-SOURCES.md` §4). The callout now reads **"CBD"** and anchors to the polygon's area centroid. No application code changed; the gates run on the polygon branch they already contained.

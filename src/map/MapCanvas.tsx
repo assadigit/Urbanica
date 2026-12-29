@@ -10,6 +10,9 @@
  * point symbols → CBD callout → council names → centre names → locality
  * names → water → stations → parks → precincts → streets → the sparse
  * "Outside MVP coverage" lock markers (last: they yield to everything).
+ * Round 4 exception, in CentreLabels only: a SELECTED locality's bold
+ * label (the user's locked focus) is blocked against centre names, which
+ * then move to another slot of their marker or hide under it.
  */
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, type RefObject } from "react";
@@ -153,7 +156,7 @@ export default function MapCanvas({
 			) : null}
 			{data.lgas ? <LgaLabels lgas={data.lgas} /> : null}
 			{data.strategicCentres ? (
-				<CentreLabels centres={data.strategicCentres} />
+				<CentreLabels centres={data.strategicCentres} suburbs={data.suburbs} />
 			) : null}
 			{data.suburbs ? <SuburbLabels suburbs={data.suburbs} /> : null}
 			{data.water ? <WaterLabels /> : null}
