@@ -12,45 +12,88 @@
  *     opening camera comes from the metro boundary and falls back to the
  *     suburb bbox only when the boundary is absent.
  *  3. `loadDetail()` — the background scenery once the canvas module and the
- *     suburbs have landed: regional context (the fade's canvas), water, parks,
- *     street tiles and stations.
+ *     suburbs have landed: regional context (the fade's canvas), water, parks
+ *     and the metadata of the map-detail tiles (CONTRACTS-DETAIL §10). The
+ *     tiles themselves are requested by MapLibre through the urbanica-tiles
+ *     protocol only where the camera shows them (zoom ≥ 14, inside the set's
+ *     bounds) — the opening view fetches none.
+ *  4. Transit lines (CONTRACTS-DETAIL §10) are lazy: `loadTransitLines(mode)`
+ *     fetches a mode's line file the first time the camera reaches its zoom
+ *     (`TRANSIT_MIN_ZOOM`); the bus file only while the legend switch is on.
+ *     src/layers/transit/Loader.tsx watches the camera; nothing here runs on
+ *     the opening view.
  *
  *  Everything after phase 1 applies through a diffed setStyle (react-map-gl
  *  maps a changed mapStyle prop onto map.setStyle with diff:true).
  *
  * Real files under public/data are tried first (paths come from
- * src/core/contracts.ts `DATA`). The suburbs keep their stand-in sample
- * (src/map/sample.ts). The six geographic/context datasets of the
+ * src/core/contracts.ts `DATA`). The suburbs, water and parks keep their
+ * stand-in samples (src/map/sample.ts). The six geographic/context datasets of the
  * geographic-integrity contract (CONTRACTS §1) are FAIL-CLOSED: a missing or
  * malformed file simply omits its layers — no stand-in exists and the app
  * never renders fabricated councils, perimeters, CBD outlines or centres.
  */
 import type { FeatureCollection } from "geojson";
+import type { DetailTiles, TransitMode } from "../core/contracts";
 import { DATA } from "../core/contracts";
 import { fetchDataJson as fetchJson } from "../core/loader";
-import {
-	sampleParks,
-	sampleStreets,
-	sampleSuburbs,
-	sampleWater,
-} from "./sample";
+import { sampleParks, sampleSuburbs, sampleWater } from "./sample";
 
 /**
- * Street detail as Mapbox Vector Tiles in CBD/Southbank (Agent B's
- * pipeline). `bounds` comes from B's metadata.json and must stay on the
- * source so MapLibre never requests tiles outside the CBD box — the SPA
- * fallback would answer those with 200 HTML.
+ * The map-detail tiles (orchestrator/CONTRACTS-DETAIL.md §1, §9, §10). The
+ * source is `{type: "vector", tiles: [template], minzoom: 14, maxzoom: 15,
+ * bounds}`; `bounds` stays on it so MapLibre never asks for a tile outside
+ * the set — the SPA fallback would answer with 200 HTML (the protocol turns
+ * such an answer into an empty tile anyway, src/map/protocol.ts).
  */
-export type StreetTiles = {
-	/** URL template relative to the site root, e.g. /data/streets/{z}/{x}/{y}.pbf */
-	template: string;
-	/** the source layer the street lines live on */
-	sourceLayer: string;
-	/** [west, south, east, north] */
-	bounds: [number, number, number, number];
-	minzoom: number;
-	maxzoom: number;
-};
+export const DETAIL_TILE_TEMPLATE = "urbanica-tiles://detail/{z}/{x}/{y}.pbf";
+/** The zooms the set carries (§1): zoom 16 overzooms the zoom-15 tiles. */
+export const DETAIL_MIN_ZOOM = 14;
+export const DETAIL_MAX_ZOOM = 15;
+/** The source layers the contract's tiles carry (§2), as detail.json lists them. */
+export const DETAIL_TILE_LAYERS = [
+	"water",
+	"parks",
+	"waterway",
+	"roads",
+	"rail",
+	"stops",
+	"landmarks",
+	"shopping",
+] as const;
+export type DetailTileLayer = (typeof DETAIL_TILE_LAYERS)[number];
+
+/**
+ * When each transit line file is fetched (CONTRACTS-DETAIL §6, §10): the
+ * first time the camera reaches the zoom, inclusive. The opening view
+ * (zoom ≈ 9.6) reaches none of them. Buses also need the legend switch on.
+ */
+export const TRANSIT_MIN_ZOOM = { train: 11, tram: 12.5, bus: 14.5 } as const;
+export const TRANSIT_MODES: readonly TransitMode[] = ["train", "tram", "bus"];
+/** The line files, loaded lazily; null until loaded (or when the file is unusable). */
+export type TransitData = Record<TransitMode, FeatureCollection | null>;
+export const emptyTransit = (): TransitData => ({ train: null, tram: null, bus: null });
+
+/**
+ * The modes whose line file is due at this zoom and has not been requested
+ * yet — the lazy-loading rule in one pure function. `requested` carries the
+ * modes already asked for (loaded or failed), so a missing file is not
+ * re-requested on every camera move.
+ */
+export function transitDue(
+	zoom: number,
+	busRoutes: boolean,
+	requested: ReadonlySet<TransitMode>,
+): TransitMode[] {
+	const due: TransitMode[] = [];
+	for (const mode of TRANSIT_MODES) {
+		if (requested.has(mode)) continue;
+		if (zoom < TRANSIT_MIN_ZOOM[mode]) continue;
+		if (mode === "bus" && !busRoutes) continue;
+		due.push(mode);
+	}
+	return due;
+}
 
 /**
  * The overview's name hierarchy (CONTRACTS §3.2, §3.3, §4). Every dataset is
@@ -82,19 +125,15 @@ export type MapData = HierarchyData & {
 	regionalContext: FeatureCollection | null;
 	water: FeatureCollection | null;
 	parks: FeatureCollection | null;
-	/** GeoJSON streets (sample stand-in, or a real file); null when tiles are used */
-	streets: FeatureCollection | null;
-	/** B's vector street tiles; null until they land under /data/streets */
-	streetTiles: StreetTiles | null;
-	/** CBD+Southbank railway stations (B's stations.geojson); null until loaded */
-	stations: FeatureCollection | null;
+	/** the map-detail tiles (CONTRACTS-DETAIL §10); null until detail.json arrives, or for good when it is missing or malformed */
+	detailTiles: DetailTiles | null;
+	/** the transit line files, loaded lazily by zoom (see `TRANSIT_MIN_ZOOM`) */
+	transit: TransitData;
 	/** true when the real file for a dataset is absent or unusable */
 	standIn: {
 		suburbs: boolean;
 		water: boolean;
 		parks: boolean;
-		streets: boolean;
-		stations: boolean;
 	};
 };
 
@@ -110,14 +149,11 @@ export type DetailData = {
 	regionalContext: FeatureCollection | null;
 	water: FeatureCollection;
 	parks: FeatureCollection;
-	streets: FeatureCollection | null;
-	streetTiles: StreetTiles | null;
-	stations: FeatureCollection;
+	/** null when detail.json is missing or malformed: no source, no detail layers */
+	detailTiles: DetailTiles | null;
 	standIn: {
 		water: boolean;
 		parks: boolean;
-		streets: boolean;
-		stations: boolean;
 	};
 };
 
@@ -129,67 +165,6 @@ export const emptyHierarchy = (): HierarchyData => ({
 	strategicCentres: null,
 	centralPrecincts: null,
 });
-
-/**
- * B's stations file, now in src/core/contracts.ts `DATA` (A granted the
- * REQUEST from PR #18). Like every DATA path it is site-root-absolute.
- */
-
-/** Candidate file names inside the /data/streets directory (owned by B). */
-const streetFiles = ["streets.geojson", "index.geojson"];
-
-/** Shape of B's public/data/streets/metadata.json. */
-type StreetsMetadata = {
-	layer: string;
-	bounds: [number, number, number, number];
-	minzoom?: number;
-	maxzoom?: number;
-};
-
-const usableStreetsMetadata = (value: unknown): value is StreetsMetadata => {
-	if (typeof value !== "object" || value === null) return false;
-	const metadata = value as Record<string, unknown>;
-	if (typeof metadata.layer !== "string" || metadata.layer === "")
-		return false;
-	const bounds = metadata.bounds;
-	if (
-		!Array.isArray(bounds) ||
-		bounds.length !== 4 ||
-		!bounds.every(
-			(n) => typeof n === "number" && Number.isFinite(n),
-		)
-	)
-		return false;
-	// [west, south, east, north] must actually span something
-	if (bounds[0] >= bounds[2] || bounds[1] >= bounds[3]) return false;
-	if (
-		(metadata.minzoom !== undefined &&
-			typeof metadata.minzoom !== "number") ||
-		(metadata.maxzoom !== undefined &&
-			typeof metadata.maxzoom !== "number")
-	)
-		return false;
-	return true;
-};
-
-const DEFAULT_STREET_TILE_MINZOOM = 13;
-const DEFAULT_STREET_TILE_MAXZOOM = 16;
-
-/**
- * Tile URLs must be absolute: MapLibre v6 fetches tiles from its worker,
- * and inside the worker (an asset-URL or blob-URL worker, see
- * src/map/worker.ts) a relative URL has nothing to resolve against —
- * `new Request("/data/…")` throws "Failed to parse URL". Derived from
- * the current origin at load time, so dev, workers.dev and any future
- * host all work unchanged.
- */
-const streetTileTemplate = (): string => {
-	const path = `${DATA.streets}/{z}/{x}/{y}.pbf`;
-	if (typeof window === "undefined") return path;
-	// only the origin is resolved — {z}/{x}/{y} must stay literal
-	// braces for MapLibre's substitution (new URL would escape them)
-	return `${new URL(window.location.href).origin}${path}`;
-};
 
 const isCollection = (value: unknown): value is FeatureCollection =>
 	typeof value === "object" &&
@@ -248,15 +223,6 @@ const usableSuburbs = (value: unknown): value is FeatureCollection => {
 			typeof f.properties?.name === "string",
 	);
 };
-
-/** Stations are Points named per B's stations.geojson contract. */
-const usableStations = (value: unknown): value is FeatureCollection =>
-	isCollection(value) &&
-	value.features.every(
-		(f) =>
-			f.geometry?.type === "Point" &&
-			typeof f.properties?.name === "string",
-	);
 
 /**
  * LgaProps (CONTRACTS §3.2): the full property set, on polygons, with
@@ -442,13 +408,16 @@ export async function loadHierarchy(): Promise<HierarchyData> {
 }
 
 /**
- * Phase 3 — the scenery, fetched in parallel with each other: by the time
- * this runs the opening and hierarchy fetches are done, so there is no pipe
- * left to protect, and sequential awaits would leave ~1 s idle gaps between
- * datasets. The regional context (the fade's canvas) has no stand-in.
+ * Phase 3 — the scenery and the detail-tile metadata, fetched in parallel:
+ * by the time this runs the opening and hierarchy fetches are done, so
+ * there is no pipe left to protect, and sequential awaits would leave ~1 s
+ * idle gaps between datasets. The regional context (the fade's canvas) has
+ * no stand-in. No tile and no transit file is fetched here (CONTRACTS-DETAIL
+ * §10): MapLibre asks for tiles through the protocol once the camera needs
+ * them, and the transit files wait for their zoom.
  */
 export async function loadDetail(): Promise<DetailData> {
-	const [regionalContext, water, parks, streets, stations] = await Promise.all([
+	const [regionalContext, water, parks, detailTiles] = await Promise.all([
 		loadValidated(DATA.regionalContextLgas, usableLgaCollection),
 		loadOr(async () => {
 			const json = await fetchJson(DATA.water);
@@ -458,62 +427,109 @@ export async function loadDetail(): Promise<DetailData> {
 			const json = await fetchJson(DATA.parks);
 			return isCollection(json) ? json : null;
 		}, sampleParks),
-		loadStreets(),
-		loadOr(async () => {
-			const json = await fetchJson(DATA.stations);
-			return usableStations(json) ? json : null;
-		}, emptyCollection()),
+		loadDetailTiles(),
 	]);
 
 	return {
 		regionalContext,
 		water: water.data,
 		parks: parks.data,
-		streets: streets.streets,
-		streetTiles: streets.streetTiles,
-		stations: stations.data,
+		detailTiles,
 		standIn: {
 			water: water.standIn,
 			parks: parks.standIn,
-			streets: streets.standIn,
-			stations: stations.standIn,
 		},
 	};
 }
 
+/** Shape of public/data/detail.json (CONTRACTS-DETAIL §1.1) as the map reads it. */
+type DetailMeta = {
+	bounds: [number, number, number, number];
+	minzoom: number;
+	maxzoom: number;
+	layers: string[];
+};
+
+const isBounds = (value: unknown): value is [number, number, number, number] => {
+	if (!Array.isArray(value) || value.length !== 4) return false;
+	const [west, south, east, north] = value as unknown[];
+	if (![west, south, east, north].every((n) => typeof n === "number" && Number.isFinite(n)))
+		return false;
+	const [w, s, e, n] = value as number[];
+	// [west, south, east, north] must actually span something, on Earth
+	return w < e && s < n && w >= -180 && e <= 180 && s >= -90 && n <= 90;
+};
+
 /**
- * Street detail: B's vector tiles win, a plain GeoJSON file is a legacy
- * fallback, and the sample is the stand-in of last resort.
+ * detail.json is usable when its bounds span something, its zooms are the
+ * contract's (14 and 15 — the browser draws from those thresholds and
+ * overzooms beyond 15) and its layer list names only layers the contract's
+ * tiles carry. Anything else is malformed → null → no source and no layers.
  */
-async function loadStreets(): Promise<{
-	streets: FeatureCollection | null;
-	streetTiles: StreetTiles | null;
-	standIn: boolean;
-}> {
-	const streetsJson = await fetchJson(`${DATA.streets}/metadata.json`);
-	if (usableStreetsMetadata(streetsJson)) {
-		return {
-			streets: null,
-			streetTiles: {
-				template: streetTileTemplate(),
-				sourceLayer: streetsJson.layer,
-				bounds: streetsJson.bounds,
-				minzoom:
-					streetsJson.minzoom ??
-					DEFAULT_STREET_TILE_MINZOOM,
-				maxzoom:
-					streetsJson.maxzoom ??
-					DEFAULT_STREET_TILE_MAXZOOM,
-			},
-			standIn: false,
-		};
-	}
-	for (const file of streetFiles) {
-		const json = await fetchJson(`${DATA.streets}/${file}`);
-		if (isCollection(json))
-			return { streets: json, streetTiles: null, standIn: false };
-	}
-	return { streets: sampleStreets, streetTiles: null, standIn: true };
+export const usableDetailMeta = (value: unknown): value is DetailMeta => {
+	if (typeof value !== "object" || value === null) return false;
+	const meta = value as Record<string, unknown>;
+	if (!isBounds(meta.bounds)) return false;
+	if (meta.minzoom !== DETAIL_MIN_ZOOM || meta.maxzoom !== DETAIL_MAX_ZOOM)
+		return false;
+	const layers = meta.layers;
+	if (!Array.isArray(layers) || layers.length === 0) return false;
+	const known = DETAIL_TILE_LAYERS as readonly string[];
+	return (
+		layers.every((layer) => typeof layer === "string" && known.includes(layer)) &&
+		new Set(layers).size === layers.length
+	);
+};
+
+/**
+ * The detail tiles: metadata validated, shaped for the source. The
+ * template goes through the urbanica-tiles protocol (src/map/protocol.ts).
+ * Missing or malformed → null, and the map draws no detail set.
+ */
+async function loadDetailTiles(): Promise<DetailTiles | null> {
+	const json = await fetchJson(DATA.detailMeta);
+	if (!usableDetailMeta(json)) return null;
+	return {
+		template: DETAIL_TILE_TEMPLATE,
+		bounds: json.bounds,
+		minzoom: json.minzoom,
+		maxzoom: json.maxzoom,
+		layers: [...json.layers],
+	};
+}
+
+const TRANSIT_OPERATORS: Record<TransitMode, readonly string[]> = {
+	train: ["metro", "vline"],
+	tram: ["ptv"],
+	bus: ["ptv"],
+};
+
+/** One mode's line file (CONTRACTS-DETAIL §3.2): MultiLineStrings with the contract's properties, on this mode. */
+const usableTransit = (value: unknown, mode: TransitMode): value is FeatureCollection => {
+	if (!isCollection(value) || value.features.length === 0) return false;
+	return value.features.every((feature) => {
+		const p = feature.properties ?? {};
+		return (
+			feature.geometry?.type === "MultiLineString" &&
+			p.mode === mode &&
+			isString(p.id) &&
+			isString(p.name) &&
+			TRANSIT_OPERATORS[mode].includes(p.operator as string) &&
+			Array.isArray(p.routes) &&
+			p.routes.every((route) => typeof route === "string")
+		);
+	});
+};
+
+/**
+ * Lazy transit loading (CONTRACTS-DETAIL §10): one mode's line file, or
+ * null when it is missing or malformed. Called by
+ * src/layers/transit/Loader.tsx the first time the camera reaches the
+ * mode's zoom; the shared core loader makes a repeat call a cache hit.
+ */
+export async function loadTransitLines(mode: TransitMode): Promise<FeatureCollection | null> {
+	const json = await fetchJson(`${DATA.transit}/${mode}-lines.geojson`);
+	return usableTransit(json, mode) ? json : null;
 }
 
 /**
@@ -533,9 +549,9 @@ export async function loadMapData(): Promise<MapData> {
 		regionalContext: detail.regionalContext,
 		water: detail.water,
 		parks: detail.parks,
-		streets: detail.streets,
-		streetTiles: detail.streetTiles,
-		stations: detail.stations,
+		detailTiles: detail.detailTiles,
+		// never fetched here: the map loads them by zoom (see transitDue)
+		transit: emptyTransit(),
 		standIn: {
 			suburbs: opening.standIn,
 			...detail.standIn,
