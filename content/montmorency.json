@@ -1,0 +1,44 @@
+{
+  "suburbId": "montmorency",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hilly suburb nicknamed Monty with an independent shopping strip in Were Street",
+    "source": "https://en.wikipedia.org/wiki/Montmorency,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Were Street strip, RSL",
+      "source": "https://en.wikipedia.org/wiki/Montmorency,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Post-war housing, former orchards",
+      "source": "https://en.wikipedia.org/wiki/Montmorency,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Hurstbridge line; buses 293/901/513/514",
+      "source": "https://en.wikipedia.org/wiki/Montmorency,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Were Street windmill, mosaics",
+      "source": "https://en.wikipedia.org/wiki/Montmorency,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Plenty River parklands",
+      "source": "https://en.wikipedia.org/wiki/Montmorency,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

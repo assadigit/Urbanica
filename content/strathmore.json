@@ -1,0 +1,38 @@
+{
+  "suburbId": "strathmore",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb on Moonee Ponds Creek with a protected red-gum woodland",
+    "source": "https://en.wikipedia.org/wiki/Strathmore,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Strathmore station, Craigieburn line",
+      "source": "https://en.wikipedia.org/wiki/Strathmore,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Napier Park red gums",
+      "source": "https://en.wikipedia.org/wiki/Strathmore,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Moonee Ponds Creek Trail",
+      "source": "https://en.wikipedia.org/wiki/Strathmore,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "sandringham",
+  "guideLine": {
+    "status": "draft",
+    "value": "Bayside beach village at the terminus of the Sandringham railway line",
+    "source": "https://en.wikipedia.org/wiki/Sandringham,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cafés, restaurants, village shops",
+      "source": "https://en.wikipedia.org/wiki/Sandringham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Multi-storey apartments, historic buildings",
+      "source": "https://en.wikipedia.org/wiki/Sandringham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Sandringham line terminus; buses",
+      "source": "https://en.wikipedia.org/wiki/Sandringham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Yacht club, bayside village",
+      "source": "https://en.wikipedia.org/wiki/Sandringham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "27-minute train from CBD",
+      "source": "https://en.wikipedia.org/wiki/Sandringham,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "northcote",
+  "guideLine": {
+    "status": "draft",
+    "value": "Inner northern suburb on High Street with cafés, bars and the Northcote Theatre",
+    "source": "https://en.wikipedia.org/wiki/Northcote,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "High Street cafés, bars",
+      "source": "https://en.wikipedia.org/wiki/Northcote,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams 86, 11; trains",
+      "source": "https://en.wikipedia.org/wiki/Northcote,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Northcote Theatre, Ruckers Hill",
+      "source": "https://en.wikipedia.org/wiki/Northcote,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "All Nations Park",
+      "source": "https://en.wikipedia.org/wiki/Northcote,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

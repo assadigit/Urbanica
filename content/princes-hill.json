@@ -1,35 +1,44 @@
 {
-	"suburbId": "princes-hill",
-	"guideLine": {
-		"status": "draft",
-		"value": "Small suburb 3 km north of the CBD, named for Prince Albert",
-		"source": "https://en.wikipedia.org/wiki/Princes_Hill",
-		"date": "2026-12-29"
-	},
-	"tiles": {
-		"lifestyle": {
-			"status": "placeholder"
-		},
-		"affordability": {
-			"status": "placeholder"
-		},
-		"areaType": {
-			"status": "placeholder"
-		},
-		"transport": {
-			"status": "placeholder"
-		},
-		"knownFor": {
-			"status": "draft",
-			"value": "Chick City nickname, 2003",
-			"source": "https://en.wikipedia.org/wiki/Princes_Hill",
-			"date": "2026-12-29"
-		},
-		"essentials": {
-			"status": "draft",
-			"value": "St Michael's church",
-			"source": "https://en.wikipedia.org/wiki/Princes_Hill",
-			"date": "2026-12-29"
-		}
-	}
+  "suburbId": "princes-hill",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small suburb 3 km north of the CBD, named for Prince Albert",
+    "source": "https://en.wikipedia.org/wiki/Princes_Hill",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Lygon Street cafés, restaurants",
+      "source": "https://en.wikipedia.org/wiki/Lygon_Street",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Victorian-era dwellings",
+      "source": "https://en.wikipedia.org/wiki/Princes_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams 1 and 6",
+      "source": "https://en.wikipedia.org/wiki/Lygon_Street",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Chick City nickname, 2003",
+      "source": "https://en.wikipedia.org/wiki/Princes_Hill",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "St Michael's church",
+      "source": "https://en.wikipedia.org/wiki/Princes_Hill",
+      "date": "2026-12-29"
+    }
+  }
 }

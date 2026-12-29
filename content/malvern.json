@@ -1,0 +1,44 @@
+{
+  "suburbId": "malvern",
+  "guideLine": {
+    "status": "draft",
+    "value": "Inner south-eastern suburb and Stonnington's civic centre, with Glenferrie Road shopping strip",
+    "source": "https://en.wikipedia.org/wiki/Malvern,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Glenferrie Road restaurants, boutiques",
+      "source": "https://en.wikipedia.org/wiki/Malvern,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Heritage-listed mansions, civic buildings",
+      "source": "https://en.wikipedia.org/wiki/Malvern,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Malvern, Tooronga stations; trams",
+      "source": "https://en.wikipedia.org/wiki/Malvern,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Town Hall, Stonington mansion",
+      "source": "https://en.wikipedia.org/wiki/Malvern,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Malvern Gardens fountain",
+      "source": "https://en.wikipedia.org/wiki/Malvern,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

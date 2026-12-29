@@ -1,0 +1,41 @@
+{
+  "suburbId": "bentleigh",
+  "guideLine": {
+    "status": "draft",
+    "value": "Centre Road fresh-food strip of 250-plus shops, served by two stations",
+    "source": "https://en.wikipedia.org/wiki/Bentleigh,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Centre Road delis, cafés",
+      "source": "https://en.wikipedia.org/wiki/Bentleigh,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Frankston line; buses 703/701",
+      "source": "https://en.wikipedia.org/wiki/Bentleigh,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Centre Road shopping strip",
+      "source": "https://en.wikipedia.org/wiki/Bentleigh,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Weekly market beside station",
+      "source": "https://en.wikipedia.org/wiki/Bentleigh,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

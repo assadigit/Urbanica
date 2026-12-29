@@ -1,0 +1,44 @@
+{
+  "suburbId": "murrumbeena",
+  "guideLine": {
+    "status": "draft",
+    "value": "Boyd artists' pottery suburb with heritage village strip on the Pakenham and Cranbourne lines",
+    "source": "https://en.wikipedia.org/wiki/Murrumbeena,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Village cafés, wine bar",
+      "source": "https://en.wikipedia.org/wiki/Murrumbeena,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Federation and Interwar homes",
+      "source": "https://en.wikipedia.org/wiki/Murrumbeena,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Pakenham/Cranbourne lines; buses 624/822",
+      "source": "https://en.wikipedia.org/wiki/Murrumbeena,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Boyd pottery, Murrumbeena Village",
+      "source": "https://en.wikipedia.org/wiki/Murrumbeena,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Boyd Walk, Djerring Trail",
+      "source": "https://en.wikipedia.org/wiki/Murrumbeena,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "suburbId": "laverton-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Predominantly industrial suburb of factories and recycling facilities near the rural-urban fringe",
+    "source": "https://en.wikipedia.org/wiki/Laverton_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Predominantly industrial",
+      "source": "https://en.wikipedia.org/wiki/Laverton_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 417 from Laverton",
+      "source": "https://en.wikipedia.org/wiki/Laverton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Federation Trail",
+      "source": "https://en.wikipedia.org/wiki/Laverton_North",
+      "date": "2026-12-29"
+    }
+  }
+}

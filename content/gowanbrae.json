@@ -1,0 +1,41 @@
+{
+  "suburbId": "gowanbrae",
+  "guideLine": {
+    "status": "draft",
+    "value": "New suburb in a freeway-and-creek pocket, developed from the 1990s",
+    "source": "https://en.wikipedia.org/wiki/Gowanbrae,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Houses built from 1990s",
+      "source": "https://en.wikipedia.org/wiki/Gowanbrae,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 490; no stations",
+      "source": "https://en.wikipedia.org/wiki/Gowanbrae,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Merri-bek's newest suburb",
+      "source": "https://en.wikipedia.org/wiki/Gowanbrae,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Moonee Ponds Creek Trail",
+      "source": "https://en.wikipedia.org/wiki/Gowanbrae,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

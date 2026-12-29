@@ -1,0 +1,44 @@
+{
+  "suburbId": "balwyn",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb of interwar houses with the Maranoa Botanic Gardens and an 11-screen cinema",
+    "source": "https://en.wikipedia.org/wiki/Balwyn,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Whitehorse Road shopping",
+      "source": "https://en.wikipedia.org/wiki/Balwyn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Interwar houses, large blocks",
+      "source": "https://en.wikipedia.org/wiki/Balwyn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Tram 109; buses",
+      "source": "https://en.wikipedia.org/wiki/Balwyn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Maranoa Botanic Gardens",
+      "source": "https://en.wikipedia.org/wiki/Balwyn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Anniversary Trail cycling route",
+      "source": "https://en.wikipedia.org/wiki/Balwyn,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "fawkner",
+  "guideLine": {
+    "status": "draft",
+    "value": "Bonwick Street shops, Quang Duc Temple and Fawkner Memorial Park cemetery",
+    "source": "https://en.wikipedia.org/wiki/Fawkner",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Bonwick Street cafés, shops",
+      "source": "https://en.wikipedia.org/wiki/Fawkner",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Postwar Housing Commission estate",
+      "source": "https://en.wikipedia.org/wiki/Fawkner",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Gowrie station, Upfield line",
+      "source": "https://en.wikipedia.org/wiki/Fawkner",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Fawkner Memorial Park cemetery",
+      "source": "https://en.wikipedia.org/wiki/Fawkner",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Quang Duc Temple",
+      "source": "https://en.wikipedia.org/wiki/Fawkner",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "newport",
+  "guideLine": {
+    "status": "draft",
+    "value": "Railway workshops suburb turned community-arts hub, with lake parkland and a weekend railway museum",
+    "source": "https://en.wikipedia.org/wiki/Newport,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Wine bars, folk festival",
+      "source": "https://en.wikipedia.org/wiki/Newport,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Mansions and modest apartments",
+      "source": "https://en.wikipedia.org/wiki/Newport,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Werribee, Williamstown lines; ferry",
+      "source": "https://en.wikipedia.org/wiki/Newport,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Railway workshops, The Substation",
+      "source": "https://en.wikipedia.org/wiki/Newport,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Newport Lakes, railway museum",
+      "source": "https://en.wikipedia.org/wiki/Newport,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

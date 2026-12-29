@@ -1,0 +1,44 @@
+{
+  "suburbId": "brunswick-west",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb with creek parklands and traditional village shopping strips",
+    "source": "https://en.wikipedia.org/wiki/Brunswick_West,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Grantham Street shopping strip",
+      "source": "https://en.wikipedia.org/wiki/Brunswick_West,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Primarily residential, light industry",
+      "source": "https://en.wikipedia.org/wiki/Brunswick_West,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No trains; tram 58",
+      "source": "https://en.wikipedia.org/wiki/Brunswick_West,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Moonee Ponds Creek parklands",
+      "source": "https://en.wikipedia.org/wiki/Brunswick_West,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Capital City Trail",
+      "source": "https://en.wikipedia.org/wiki/Brunswick_West,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

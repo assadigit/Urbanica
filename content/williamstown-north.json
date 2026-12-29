@@ -1,0 +1,41 @@
+{
+  "suburbId": "williamstown-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Largely industrial suburb home to the Newport Railway Museum and its steam locomotives",
+    "source": "https://en.wikipedia.org/wiki/Williamstown_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Industrial precinct",
+      "source": "https://en.wikipedia.org/wiki/Williamstown_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Near North Williamstown station",
+      "source": "https://en.wikipedia.org/wiki/Williamstown_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Newport Railway Museum",
+      "source": "https://en.wikipedia.org/wiki/Williamstown_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Largest steam locomotive collection",
+      "source": "https://en.wikipedia.org/wiki/Williamstown_North",
+      "date": "2026-12-29"
+    }
+  }
+}

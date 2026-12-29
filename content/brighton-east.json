@@ -1,0 +1,32 @@
+{
+  "suburbId": "brighton-east",
+  "guideLine": {
+    "status": "draft",
+    "value": "Inland suburb known for large parklands including Dendy Park, one of Victoria's biggest",
+    "source": "https://en.wikipedia.org/wiki/Brighton_East",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Dendy Park, Hurlingham Park",
+      "source": "https://en.wikipedia.org/wiki/Brighton_East",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

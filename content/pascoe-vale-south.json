@@ -1,0 +1,44 @@
+{
+  "suburbId": "pascoe-vale-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Wentworth House, Victoria's oldest private dwelling on its original site, and Bell Street shopping",
+    "source": "https://en.wikipedia.org/wiki/Pascoe_Vale_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Bell Street shopping area",
+      "source": "https://en.wikipedia.org/wiki/Pascoe_Vale_South",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Primarily residential suburb",
+      "source": "https://en.wikipedia.org/wiki/Pascoe_Vale_South",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Tram 58, SmartBus 903",
+      "source": "https://en.wikipedia.org/wiki/Pascoe_Vale_South",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Wentworth House, Coonans Hill",
+      "source": "https://en.wikipedia.org/wiki/Pascoe_Vale_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "No station; tram 58",
+      "source": "https://en.wikipedia.org/wiki/Pascoe_Vale_South",
+      "date": "2026-12-29"
+    }
+  }
+}

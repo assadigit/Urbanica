@@ -1,0 +1,41 @@
+{
+  "suburbId": "strathmore-heights",
+  "guideLine": {
+    "status": "draft",
+    "value": "Tiny aviation-themed suburb beside Essendon Airport, largely Boeing Reserve",
+    "source": "https://en.wikipedia.org/wiki/Strathmore_Heights,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Houses built from 1960",
+      "source": "https://en.wikipedia.org/wiki/Strathmore_Heights,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 469; no trains",
+      "source": "https://en.wikipedia.org/wiki/Strathmore_Heights,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Boeing Reserve, aviation streets",
+      "source": "https://en.wikipedia.org/wiki/Strathmore_Heights,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Boeing Reserve sculpture, playground",
+      "source": "https://en.wikipedia.org/wiki/Strathmore_Heights,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

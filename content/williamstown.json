@@ -1,0 +1,44 @@
+{
+  "suburbId": "williamstown",
+  "guideLine": {
+    "status": "draft",
+    "value": "Historic maritime suburb on Hobsons Bay with dining at Nelson Place beside Gem Pier",
+    "source": "https://en.wikipedia.org/wiki/Williamstown,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Nelson Place, Ferguson Street",
+      "source": "https://en.wikipedia.org/wiki/Williamstown,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Historic buildings, working port",
+      "source": "https://en.wikipedia.org/wiki/Williamstown,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Williamstown line; ferry",
+      "source": "https://en.wikipedia.org/wiki/Williamstown,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Gem Pier, Nelson Place",
+      "source": "https://en.wikipedia.org/wiki/Williamstown,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "HMAS Castlemaine museum, lighthouse",
+      "source": "https://en.wikipedia.org/wiki/Williamstown,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

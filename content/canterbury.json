@@ -1,0 +1,44 @@
+{
+  "suburbId": "canterbury",
+  "guideLine": {
+    "status": "draft",
+    "value": "Tree-lined suburb of historic mansions, private schools and the Maling Road shops",
+    "source": "https://en.wikipedia.org/wiki/Canterbury,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Maling Road shops",
+      "source": "https://en.wikipedia.org/wiki/Canterbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Historic mansions, tree-lined boulevards",
+      "source": "https://en.wikipedia.org/wiki/Canterbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Two stations, trams 72/109",
+      "source": "https://en.wikipedia.org/wiki/Canterbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Golden Mile, Camberwell Grammar",
+      "source": "https://en.wikipedia.org/wiki/Canterbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Oak-lined Monomeath Avenue",
+      "source": "https://en.wikipedia.org/wiki/Canterbury,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

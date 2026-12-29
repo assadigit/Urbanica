@@ -1,0 +1,38 @@
+{
+  "suburbId": "kingsville",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small triangle suburb between West Footscray and Yarraville, often considered part of either",
+    "source": "https://en.wikipedia.org/wiki/Kingsville,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 431, 223, 472",
+      "source": "https://en.wikipedia.org/wiki/Kingsville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "West Yarraville's original name",
+      "source": "https://en.wikipedia.org/wiki/Kingsville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "No railway station",
+      "source": "https://en.wikipedia.org/wiki/Kingsville,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

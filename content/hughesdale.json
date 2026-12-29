@@ -1,0 +1,44 @@
+{
+  "suburbId": "hughesdale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Poath Road village where one in six commutes by train",
+    "source": "https://en.wikipedia.org/wiki/Hughesdale,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cafés and boutique shops",
+      "source": "https://en.wikipedia.org/wiki/Hughesdale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Detached homes, station-side apartments",
+      "source": "https://en.wikipedia.org/wiki/Hughesdale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Station; buses 624/625/701/767",
+      "source": "https://en.wikipedia.org/wiki/Hughesdale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Poath Road Village",
+      "source": "https://en.wikipedia.org/wiki/Hughesdale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "British railway street names",
+      "source": "https://en.wikipedia.org/wiki/Hughesdale,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

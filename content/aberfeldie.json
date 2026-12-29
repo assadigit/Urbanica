@@ -1,0 +1,41 @@
+{
+  "suburbId": "aberfeldie",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small riverside suburb of California bungalows, parks and sports clubs",
+    "source": "https://en.wikipedia.org/wiki/Aberfeldie,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "California bungalows, postwar dwellings",
+      "source": "https://en.wikipedia.org/wiki/Aberfeldie,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 465/467/468/482/903",
+      "source": "https://en.wikipedia.org/wiki/Aberfeldie,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Griffin incinerator, river parks",
+      "source": "https://en.wikipedia.org/wiki/Aberfeldie,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Future pope's church, 1973",
+      "source": "https://en.wikipedia.org/wiki/Aberfeldie,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

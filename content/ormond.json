@@ -1,0 +1,38 @@
+{
+  "suburbId": "ormond",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb named after politician Francis Ormond, home to Kilvington Grammar School",
+    "source": "https://en.wikipedia.org/wiki/Ormond,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Frankston line; buses 625/630",
+      "source": "https://en.wikipedia.org/wiki/Ormond_railway_station",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Kilvington Grammar School",
+      "source": "https://en.wikipedia.org/wiki/Ormond,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Below-ground station since 2016",
+      "source": "https://en.wikipedia.org/wiki/Ormond_railway_station",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "glenroy",
+  "guideLine": {
+    "status": "draft",
+    "value": "Postwar suburb with retail district around Glenroy station and golf course",
+    "source": "https://en.wikipedia.org/wiki/Glenroy,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Glenroy station retail district",
+      "source": "https://en.wikipedia.org/wiki/Glenroy,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Postwar Housing Commission housing",
+      "source": "https://en.wikipedia.org/wiki/Glenroy,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Glenroy, Gowrie, Jacana stations",
+      "source": "https://en.wikipedia.org/wiki/Glenroy,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Golf club, memorial park",
+      "source": "https://en.wikipedia.org/wiki/Glenroy,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Moonee Ponds Creek Trail",
+      "source": "https://en.wikipedia.org/wiki/Glenroy,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

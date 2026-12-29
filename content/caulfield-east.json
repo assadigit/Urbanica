@@ -1,0 +1,41 @@
+{
+  "suburbId": "caulfield-east",
+  "guideLine": {
+    "status": "draft",
+    "value": "Home of Caulfield Racecourse, Caulfield station and Monash University's Caulfield campus",
+    "source": "https://en.wikipedia.org/wiki/Caulfield_East",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Caulfield Plaza shopping centre",
+      "source": "https://en.wikipedia.org/wiki/Caulfield_East",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Caulfield station, Cranbourne/Frankston/Pakenham lines",
+      "source": "https://en.wikipedia.org/wiki/Caulfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Caulfield Racecourse, Monash campus",
+      "source": "https://en.wikipedia.org/wiki/Caulfield_East",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Heritage-listed racecourse, station",
+      "source": "https://en.wikipedia.org/wiki/Caulfield_East",
+      "date": "2026-12-29"
+    }
+  }
+}

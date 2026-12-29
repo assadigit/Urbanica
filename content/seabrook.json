@@ -1,0 +1,35 @@
+{
+  "suburbId": "seabrook",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small suburb on Point Cook Road with take-away shops and buses to Laverton station",
+    "source": "https://en.wikipedia.org/wiki/Seabrook,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Take-away food stores",
+      "source": "https://en.wikipedia.org/wiki/Seabrook,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses to Laverton station",
+      "source": "https://en.wikipedia.org/wiki/Seabrook,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "suburbId": "caulfield",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb with no railway lines and a large Jewish community",
+    "source": "https://en.wikipedia.org/wiki/Caulfield,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams 64/67; buses 605/623/624",
+      "source": "https://en.wikipedia.org/wiki/Caulfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Glenhuntly tram depot",
+      "source": "https://en.wikipedia.org/wiki/Caulfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "No trains; use trams",
+      "source": "https://en.wikipedia.org/wiki/Caulfield,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}
