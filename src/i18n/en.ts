@@ -31,6 +31,8 @@ export const en = {
 	// biome-ignore lint/suspicious/noTemplateCurlyInString: not a template literal — t() replaces {rent}, the $ is the currency
 	"rent.value": "Median rent ${rent} weekly",
 	"rent.yearTo": "Year to {year}",
+	/* {index} is the suburb's rent as a ratio to metro Melbourne (= 100). */
+	"rent.index": "Rent index {index} (metro = 100)",
 	"credits.summary": "Vicmap (CC BY 4.0) · © OpenStreetMap contributors (ODbL)",
 	"content.placeholder": "Coming later",
 	"content.draftNote": "Not yet checked",

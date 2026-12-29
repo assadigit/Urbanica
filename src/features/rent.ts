@@ -60,6 +60,9 @@ export type RentView = {
 	badge?: string;
 	/** "Year to June 2026" — previews show this under the value. */
 	yearLine: string;
+	/** "Rent index 107 (metro = 100)" — the area's rent relative to metro Melbourne,
+	 * from the same report; undefined when the file carries no index. */
+	indexLine?: string;
 	/** The full page shows the source and date as it does for other tiles. */
 	source: string;
 	host: string;
@@ -81,6 +84,7 @@ export function rentView(rent: RentData | null, suburbId: string): RentView | nu
 		value: t("rent.value", { rent: entry.median }),
 		badge: RENT_STATUS === "draft" ? t("content.draftNote") : undefined,
 		yearLine: t("rent.yearTo", { year: monthYear(rent.date) }),
+		indexLine: entry.index === undefined ? undefined : t("rent.index", { index: Math.round(entry.index) }),
 		source: rent.source,
 		host: sourceHost(rent.source),
 		dateLine: formatDate(rent.date),
