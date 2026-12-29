@@ -68,14 +68,15 @@ const isIsoDateOrMonth = (value: unknown): value is string =>
 
 describe("central-city-context.geojson (CONTRACTS §4.1 — optional this round)", () => {
   /**
-   * The Hoddle Grid Plan figure and the City of Melbourne pages were
-   * unreachable, so no outline could be published this round (an accepted,
-   * documented limitation — docs/CONTEXT-SOURCES.md §4 and
-   * orchestrator/SPEC-CORRECTIONS.md). The contract then requires the
-   * fallback: the callout anchors to the strategic-centres feature with
-   * placeType "central_city" (a sourced locality anchor, never a boundary
-   * claim) and the limitation is written down. Either branch asserts in
-   * full; neither is a skip.
+   * Two acceptable states, both asserted in full; neither is a skip.
+   *  - Shipped (since 2026-12-29): an indicative extent derived from OpenStreetMap
+   *    street centrelines between the bounding streets named by Plan Melbourne
+   *    (docs/CONTEXT-SOURCES.md §4). The display name is the owner-approved short
+   *    label ("CBD"); the honesty spec §8.6 asks for lives in sourceName,
+   *    geometryStatus, schemeClause, derivationMethod and positionalUncertaintyM.
+   *  - Not shipped: the callout anchors to the strategic-centres feature with
+   *    placeType "central_city" (a sourced locality anchor, never a boundary
+   *    claim) and the limitation is written down.
    */
   const present = exists(file(DATA.centralCityContext));
   const collection = () =>
@@ -136,8 +137,14 @@ describe("central-city-context.geojson (CONTRACTS §4.1 — optional this round)
       const p = feature.properties;
       const label = String(p.contextId);
       const name = p.name as string;
+      const sourceName = String(p.sourceName);
       if (p.geometryStatus === "indicative_derived") {
-        expect(name.toLowerCase(), `${label} a derived extent says so (spec §8.6)`).toMatch(/indicative/);
+        // the label may be the owner-approved short name ("CBD"); the derived
+        // status must then be said in the provenance the legend and the
+        // credits draw on (spec §8.6 — never present an approximation as official)
+        expect(sourceName.toLowerCase(), `${label} a derived extent says so in sourceName`).toMatch(/indicative/);
+        expect(name.toLowerCase(), `${label} a derived extent is never called official in its label`).not.toMatch(/official|statutory|gazetted/);
+        expect(String(p.derivationMethod).toLowerCase(), `${label} the derivation states that it is not a statutory boundary`).toMatch(/not a statutory|not statutory/);
       } else {
         expect(name.toLowerCase(), `${label} official geometry is never called indicative`).not.toMatch(/indicative/);
         expect(name.toLowerCase(), `${label} official geometry is never called statutory or gazetted`).not.toMatch(/statutory|gazetted/);
