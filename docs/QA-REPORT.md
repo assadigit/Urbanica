@@ -1,5 +1,21 @@
 # QA Report — Geographic Integrity & Map Experience pack (Agent E)
 
+## Round 3 — release branch (2026-12-30): `integration/map-detail-release`, pull request #66
+
+The completed implementation on its own branch with `main` `0c76a5c` merged in (CBD extent, rent data, content gap-fill, media lane, research pack, rent-index tile). CI now runs the six browser projects on three parallel runners.
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | `Checked 217 files`, no errors |
+| `npm test` | `Test Files 60 passed (60)`, `Tests 815 passed \| 2 skipped (817)` |
+| `npm run build` | OK |
+| GitHub CI on #66 (lint, test, build, lane check) | success |
+| GitHub E2E on #66 — Chromium (desktop + phone) | `165 passed`, `1 skipped`, `0 failed` (8.0 min) |
+| GitHub E2E on #66 — Firefox (desktop + phone) | `115 passed`, `51 skipped`, `0 failed` (5.1 min) |
+| GitHub E2E on #66 — WebKit (desktop + phone) | `114 passed`, `1 flaky` (an earlier click-lock test in `app.e2e.ts` timed out once at 47.6 s and passed on retry), `51 skipped`, `0 failed` (18.3 min) |
+
+The skips are the six-place matrix's cross-browser smoke subset: Chromium runs all 60 screens, WebKit and Firefox run 5 each.
+
 ## Round 3 — integration and release candidate (2026-12-29): `integration/map-detail` `eb01f11`, pull request #61
 
 Orchestrator's record of Session 3 on the integrated branch, after merging `main` `4c9a672` (CBD extent, rent data, content gap-fill) into the round.
