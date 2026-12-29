@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Seven residents, alpine locality",
+      "source": "https://en.wikipedia.org/wiki/Matlock,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

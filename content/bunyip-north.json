@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "95 residents, Cardinia locality",
+      "source": "https://en.wikipedia.org/wiki/Bunyip_North",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

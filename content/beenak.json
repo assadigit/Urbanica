@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "17 residents, Yarra Ranges",
+      "source": "https://en.wikipedia.org/wiki/Beenak",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Locality of 17 residents",
+      "source": "https://en.wikipedia.org/wiki/Beenak",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -23,10 +29,16 @@
       "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Bunyip State Park neighbour",
+      "source": "https://en.wikipedia.org/wiki/Beenak",
+      "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Post office closed 1951",
+      "source": "https://en.wikipedia.org/wiki/Beenak",
+      "date": "2026-12-29"
     }
   }
 }

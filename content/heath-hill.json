@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "189 residents, two shires",
+      "source": "https://en.wikipedia.org/wiki/Heath_Hill",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -26,10 +29,16 @@
       "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Baw Baw, Cardinia shires",
+      "source": "https://en.wikipedia.org/wiki/Heath_Hill",
+      "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Post office closed 1962",
+      "source": "https://en.wikipedia.org/wiki/Heath_Hill",
+      "date": "2026-12-29"
     }
   }
 }

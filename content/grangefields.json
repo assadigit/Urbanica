@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "132 residents, gazetted 2017",
+      "source": "https://en.wikipedia.org/wiki/Grangefields",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Former Rockbank area",
+      "source": "https://en.wikipedia.org/wiki/Grangefields",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
