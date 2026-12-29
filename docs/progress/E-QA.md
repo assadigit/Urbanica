@@ -12,7 +12,7 @@ Report format: `orchestrator/AGENT-RULES.md` §6. This file belongs to this agen
 
 ### 2. Base / branch / worktree
 
-`agent/e-qa-fidelity` fast-forwarded to `origin/integration/visual-fidelity` `e79e535` (PR #45 merged), plus this fix. Worktree `worktrees/e3-qa`.
+`agent/e-qa-fidelity` fast-forwarded to `origin/integration/visual-fidelity` `e79e535` (PR #45 merged), plus this fix (`85da777`). Worktree `worktrees/e3-qa`. Follow-up PR https://github.com/assadigit/Urbanica/pull/50.
 
 ### 3. Files created / modified
 
