@@ -18,7 +18,51 @@
 
 **Observations (not failures).** (1) The bold selected label still covers the centre marker dot at the CBD anchor (14×14, fully covered) — unchanged from round 3, by design: a highlighted locality label is placed unconditionally at its anchor, and the dot keeps its 44 px tap target (labels are `pointer-events: none`), so the marker still works. Hiding the dot under a selected label is a separate lane-B call for a future round. (2) `overview-390x844.png` (405 KB raw) is under the budget; should a future capture cross it, the same re-encode applies automatically and the manifest will say so. (3) Firefox and WebKit were not run in the sandbox; CI's matrix is the evidence for the new gate.
 
-## Map-detail round — Session 1 (2026-12-30): gates and harness on the Session-0 contract commit `b46c6d3`
+## Map-detail round — Session 2 (2026-12-30): hardening, the merged-tree rerun, and the opening-budget regression
+
+**Tree:** `agent/e-qa` = integration tip `07e499b2` (A #70 → B #68 → C #69 → E #72 merged, main `7d3e56b` integrated, the fixture rebuilt with the real PTV colours) + this session's commits. Agent B's Session-2 rendering fix is **not** on this tree — the seven red detail gates below are red-with-owner (B) until it lands; the recapture, the label-overlap thresholds and the coast demonstration wait for it by design.
+
+### S2.1 The REQUEST and the hardening (green)
+
+- **Registry cap (Agent C's REQUEST, orchestrator ruling):** `src/design/icons/registry.test.tsx` caps the registry at **20** (was 16) with the justification comment naming the overlay round. C's seven layer-control glyphs take the registry to 17 keys; the cap's intent is a small bundle (+916 B gzip measured for ten icons in the icon-system round), which 17 still is. `npx vitest run src/design/icons/registry.test.tsx` → **3 passed** (it failed 17 > 16 on the integration tip).
+- **fail-closed hardening:** the once-under-load failure was `beforeAll` running on vitest's default **10 s** hook timeout at a measured 9.4 s (Session 1 raised only `afterAll`). Both hooks now carry explicit 300 s, and the temp git repo ignores `public/` and `node_modules` — the builder reads only `git rev-parse HEAD` and `git status -- scripts/data config`, so committing the 12,570-file data set into the probe repo was pure cost. `npx vitest run tests/fail-closed.test.ts` → **1 passed, 5.0 s** (was 9.4 s). What it verifies is unchanged: the fingerprint still walks every copied file under `public/data`.
+- **Street-set retirement (Agent A's REQUEST 1, PR #73):** `tests/data.test.ts`'s street-tiles describe now asserts **both** states, never skipped — while the CBD street set ships, the metadata + tile-decoding contract as before; once PR #73 retires it, the whole `public/data/streets/` tree must be gone. The `read()` moved inside the tests: a describe-scope read throws ENOENT during collection and fails every other gate in the file. Demonstrated on this machine: shipped **9 passed**; with `public/data/streets` moved away **9 passed** (retirement branch); with only `metadata.json` removed **1 failed** — "public/data/streets/ is retired with the detail set (PR #73) — no half-deleted tree may ship".
+
+### S2.2 Budgets on the merged real data (green)
+
+`npx vitest run tests/assets-budget.test.ts tests/deploy-config.test.ts` → **10 passed** on the published set: `public/data` **12,570 files** (limit 15,000) · detail **12,446 files, 40.2 MiB / 42.2 MB** (limit 70 MB) · transit **1.0 MB** (limit 3 MB) · `shopping.json` **353.8 KiB / 362 KB** (limit 500 KB) · largest file `transit/bus-lines.geojson` **835.6 KiB / 856 KB** (limit 1 MB) · zooms **14 and 15 only** · sprite 0.4–1.2 KB (limit 150 KB). `wrangler.jsonc` is untouched by the round (still assets-only, no `main`, SPA fallback — last changed in `968c75cc`); the deploy-config rows pass. The rebuilt fixture is verified: 24 tiles, train lines 30 (Metro 17 / V/Line 13), **9 distinct PTV colours**, 281 shopping stores.
+
+### S2.3 The opening-view budget REGRESSES on the release candidate (defect, lane B)
+
+`budget.e2e.ts` on chromium-phone (4× CPU, Slow 4G, gzip): main content **11214 ms > 6000 ms** — the gate fails on the integrated tip. A same-methodology probe re-run measured **7700 ms**; both exceed the bar. Controlled comparison, back-to-back on this machine with the identical profile and server: the Session-1 tree (`06d21cb`, pre-B/C) measures **5619 ms** — under the bar, matching Session 1's 5736 ms. The regression is real, not sandbox noise.
+
+The opening fetch chain explains it (resource timing, throttled phone): the `MapCanvas` import starts **464 ms later** (index chunk 132.9 → 136.2 KB wire with C's control/icons and main's round-4), the map's source fetches (water/parks/regional, 412 KB) start **~550 ms later**, the MapLibre worker spawns **~1600 ms later**, and **`/data/detail.json` is fetched eagerly at the opening view** — B's diagnosed `loadDetail()` defect, the same root as the red `:100` gate. The detail.json bytes are trivial (1.7 KB gzip); the cost is the eager detail mount on the first-paint path. **Owner: lane B** — the diagnosed fix (deferring the detail load to the detail band) should recover most of it; re-measure after B's Session-2 PR. CI will gate this independently: the budget job runs on the release PR (#66).
+
+### S2.4 The detail gates on the integrated tip: 6 passed, 7 red-with-owner (B)
+
+`E2E_SKIP_BUILD=1 E2E_PORT=4184 npx playwright test tests/e2e/detail.e2e.ts --project=chromium-desktop` → **6 passed, 7 failed, 4.6 min**. Green: fixture serving, the SPA-fallback tile shape, the analytic camera (≤ 2 px), the zoom-12 transit network view (B's train lines draw and a station label shows), the coast screen, the six-place console sweep. Red, all owned by lane B:
+
+| Gate | Failure evidence (this run) |
+|---|---|
+| `:100` opening view | `/data/detail.json` requested at the opening view — spec §7.4 lazy loading |
+| `:175` road hierarchy | freeway 0 pixels vs street 0 at zoom 15; classes `{"dark":1}` |
+| `:202` stops/park/landmark | the station dot absent at Southern Cross; classes `{"dark":1}` |
+| `:240` shopping pins | no Costco pixels near `[144.79884, -37.76946]`; classes `{"parkGreen":1}` |
+| `:278` fruit-veg/supermarket | no supermarket dot at zoom 16; classes `{"land":12}` |
+| `:302` overlay control | the park fill is not drawn before the toggle (precondition, detail-park) |
+| `:359` bus sub-toggle | bus pixels on/off identical: `{"dark":1}` both |
+
+**A harness gap was found and fixed in the same session (not a weakening):** the `:302`/`:359` gates originally failed at their row-existence assertions because Agent C's layer control is a disclosure that defaults **collapsed** on the compact panel (every window ≤ 880 px tall, which includes the 1280×800 desktop) — its checkboxes are in the DOM but `hidden`, so `getByRole` excluded them. `expandLayerControl()` now opens the disclosure through its public button ("Map layers") before the assertions, including after the reload in the persistence check. All seven rows are still required, real and labelled; both gates now fail on B's pixel evidence instead. This refines the orchestrator's diagnosis of the overlay-control and bus-sub-toggle gates: the immediate cause was the collapsed control (my harness), the underlying cause is B's rendering.
+
+### S2.5 CI follow-ups (WebKit/Firefox note)
+
+The E2E workflow's limit is 30 min (raised in `467ce07d`). Measured: my Session-1 PR's run (`52573572214`, agent/e-qa) failed in the Playwright step at **18.1 min** — the seven expected-red gates, not a timeout; main's latest full run (`52574652084`, run 160) succeeded in **22 min**; B's #68 ran 47 min before the raise (the systemic slow-runner issue B diagnosed). WebKit and Firefox remain CI-only on this host; if the six-project matrix ever overruns 30 min on the release PR, the pre-v1.3 smoke-subset split is the proposed remedy. Until B's fix merges, every PR against `integration/map-detail` carries the same seven red gates in its E2E job — expected, not new regressions.
+
+### S2.6 Pending by design (Session 3, after B's fix)
+
+The 60 release-candidate captures with the overlay control open, the label-overlap thresholds against real native labels, the coast-geometry failure demonstration, the budget re-measure, the final 6/7→13/13 gate rerun, `stations.e2e.ts` retirement when B's native station labels replace the DOM ones, and the round's `docs/SPEC-COMPLIANCE.md` re-score.
+
+
 
 **Tree:** `agent/e-qa` (this PR) against `integration/map-detail`. Every number below was measured in this session on this tree; the detail layers (lane B, PR #68 branch) and the overlay control (lane C) are NOT on it, so every gate that needs them is deliberately red with a message naming the contract layer it waits for — the failure demonstrations for those gates are today's runs.
 
