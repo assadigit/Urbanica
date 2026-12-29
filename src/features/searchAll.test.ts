@@ -8,14 +8,17 @@ import type { SuburbMeta } from "./suburbs";
    index positions — placeOf resolves them. */
 const KINDS = ["monument", "street", "station", "park", "discount_chain", "op_shop", "market", "tram_stop"];
 const kind = (name: string): number => KINDS.indexOf(name);
+/* v2 entries: a brand row is seven fields (the street reference, -1 = no
+   street within 500 m, sits before the brand). */
 const entry = (name: string, kindName: string, nearIndex: number, brand?: string): SearchIndexEntry =>
 	brand === undefined
 		? [name, kind(kindName), 144.9 + kind(kindName) / 100, -37.8 - kind(kindName) / 100, nearIndex]
-		: [name, kind(kindName), 144.9 + kind(kindName) / 100, -37.8 - kind(kindName) / 100, nearIndex, brand];
+		: [name, kind(kindName), 144.9 + kind(kindName) / 100, -37.8 - kind(kindName) / 100, nearIndex, -1, brand];
 
 const index: SearchIndex = {
 	kinds: KINDS,
 	near: ["Carlton", "Docklands", "Werribee"],
+	streets: ["Lygon Street", "Collins Street", "Swanston Street"],
 	entries: [
 		entry("Carlton Gardens", "monument", 0),
 		entry("Collins Street", "street", 1),
@@ -90,6 +93,7 @@ describe("searchAll", () => {
 		const many: SearchIndex = {
 			kinds: KINDS,
 			near: ["Carlton"],
+			streets: ["Swanston Street"],
 			entries: Array.from({ length: 40 }, (_, i) => entry(`Stop ${String(i).padStart(2, "0")}`, "tram_stop", 0)),
 		};
 		const results = searchAll(suburbs, many, "stop", 30);
