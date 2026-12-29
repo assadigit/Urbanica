@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Postwar housing; some Commission-built",
+      "source": "https://www.victorianplaces.com.au/ashburton",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

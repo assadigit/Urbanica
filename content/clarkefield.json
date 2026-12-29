@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Hotel near the station",
+      "source": "https://www.victorianplaces.com.au/clarkefield-and-monegeeta",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -20,7 +23,10 @@
       "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Bendigo line railway station",
+      "source": "https://www.victorianplaces.com.au/clarkefield-and-monegeeta",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",

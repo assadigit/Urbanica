@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Town hall arts complex",
+      "source": "https://www.victorianplaces.com.au/caulfield",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Housing mostly built 1900-1920",
+      "source": "https://www.victorianplaces.com.au/caulfield",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Shops near station, school",
+      "source": "https://www.victorianplaces.com.au/strathmore",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Brick veneer, 1920s–60s subdivision",
+      "source": "https://www.victorianplaces.com.au/strathmore",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

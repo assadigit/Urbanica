@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Lighthouse museum, open daily",
+      "source": "https://en.wikipedia.org/wiki/Cape_Schanck_Lighthouse",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Golf resorts, lighthouse reserve",
+      "source": "https://en.wikipedia.org/wiki/Cape_Schanck,_Victoria",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "placeholder"

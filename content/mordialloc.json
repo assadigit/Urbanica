@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Main Street shopping strip",
+      "source": "https://www.victorianplaces.com.au/mordialloc",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Brick veneer; half flats/units",
+      "source": "https://www.victorianplaces.com.au/mordialloc",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

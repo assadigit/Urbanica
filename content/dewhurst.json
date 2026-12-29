@@ -14,13 +14,19 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Forested locality, 151 residents",
+      "source": "https://en.wikipedia.org/wiki/Dewhurst,_Victoria",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "placeholder"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Part of Cardinia Reservoir",
+      "source": "https://en.wikipedia.org/wiki/Dewhurst,_Victoria",
+      "date": "2026-12-29"
     },
     "essentials": {
       "status": "draft",

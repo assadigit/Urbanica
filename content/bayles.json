@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "General store, garage, hall",
+      "source": "https://www.victorianplaces.com.au/bayles",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Hobby and poultry farms",
+      "source": "https://www.victorianplaces.com.au/bayles",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "placeholder"
@@ -26,7 +32,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Bayles Fauna Park",
+      "source": "https://www.victorianplaces.com.au/bayles",
+      "date": "2026-12-29"
     }
   }
 }

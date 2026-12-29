@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Neighbourhood shops; Highpoint nearby",
+      "source": "https://www.victorianplaces.com.au/maidstone",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

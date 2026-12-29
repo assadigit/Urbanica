@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Arts centre, strip shopping",
+      "source": "https://www.victorianplaces.com.au/warburton",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

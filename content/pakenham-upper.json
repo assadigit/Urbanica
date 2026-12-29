@@ -8,16 +8,25 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "General store, public hall",
+      "source": "https://www.victorianplaces.com.au/pakenham-upper",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Rural district; farms, orchards",
+      "source": "https://www.victorianplaces.com.au/pakenham-upper",
+      "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Healesville-Koo Wee Rup Road",
+      "source": "https://www.victorianplaces.com.au/pakenham-upper",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",
@@ -26,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "R.J. Chambers flora/fauna reserve",
+      "source": "https://www.victorianplaces.com.au/pakenham-upper",
+      "date": "2026-12-29"
     }
   }
 }

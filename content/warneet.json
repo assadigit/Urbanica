@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Fishing, boating, general store",
+      "source": "https://www.victorianplaces.com.au/warneet",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Small foreshore holiday township",
+      "source": "https://www.victorianplaces.com.au/warneet",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -29,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Jetty, boat ramps, fishing",
+      "source": "https://www.victorianplaces.com.au/warneet",
+      "date": "2026-12-29"
     }
   }
 }

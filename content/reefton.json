@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Camping and hiking",
+      "source": "https://en.wikipedia.org/wiki/Upper_Yarra_Reservoir",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Reservoir in forested catchment",
+      "source": "https://en.wikipedia.org/wiki/Upper_Yarra_Reservoir",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -29,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Upper Yarra Reservoir Park",
+      "source": "https://en.wikipedia.org/wiki/Upper_Yarra_Reservoir",
+      "date": "2026-12-29"
     }
   }
 }

@@ -23,7 +23,10 @@
       "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Buses 688/694/696; no station",
+      "source": "https://venturabus.com.au/live-tracking",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",

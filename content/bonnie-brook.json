@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Sikh temple, community centre",
+      "source": "https://en.wikipedia.org/wiki/Bonnie_Brook,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

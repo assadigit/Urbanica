@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Mambourin Marketplace, Coles",
+      "source": "https://www.openstreetmap.org/relation/2589027",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

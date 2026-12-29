@@ -8,16 +8,25 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Shopping done in Melton",
+      "source": "https://www.victorianplaces.com.au/kurunjang",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Early-1980s housing estates",
+      "source": "https://www.victorianplaces.com.au/kurunjang",
+      "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Bus 458; Melton station",
+      "source": "https://en.wikipedia.org/wiki/Melton_railway_station,_Melbourne",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",
@@ -26,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Little Blind Creek park",
+      "source": "https://www.victorianplaces.com.au/kurunjang",
+      "date": "2026-12-29"
     }
   }
 }

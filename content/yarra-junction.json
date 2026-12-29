@@ -23,7 +23,10 @@
       "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Lilydale-Warburton Road; no railway",
+      "source": "https://www.victorianplaces.com.au/yarra-junction",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",

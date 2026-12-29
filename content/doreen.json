@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Laurimar town centre shops",
+      "source": "https://www.victorianplaces.com.au/doreen",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

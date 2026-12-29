@@ -8,16 +8,25 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Tunstall Square shops nearby",
+      "source": "https://www.victorianplaces.com.au/donvale",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Mostly one-acre blocks",
+      "source": "https://www.victorianplaces.com.au/donvale",
+      "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Buses 309; Doncaster Road",
+      "source": "https://en.wikipedia.org/wiki/North_Richmond_railway_station",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",

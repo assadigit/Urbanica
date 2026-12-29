@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Post-1940s housing; 1924 subdivision",
+      "source": "https://en.wikipedia.org/wiki/Watsonia,_Victoria",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

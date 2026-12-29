@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Local shops",
+      "source": "https://www.victorianplaces.com.au/watsonia-and-watsonia-north",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
