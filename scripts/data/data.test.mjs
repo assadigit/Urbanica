@@ -660,7 +660,8 @@ describe("public/data/shopping.json (CONTRACTS-DETAIL §4)", () => {
     const problems = [];
     places.forEach((place, i) => {
       const id = `places[${i}] ${place?.name}`;
-      if (!place || !/^shop-[a-z_]+-.*-\d{3}\.\d{3}--\d{2}\.\d{3}$/.test(place.id)) problems.push(`${id}: id ${place?.id}`);
+      // an optional -2, -3… suffix keeps ids unique when two places share a name and a 3-decimal cell
+      if (!place || !/^shop-[a-z_]+-.*-\d{3}\.\d{3}--\d{2}\.\d{3}(-\d+)?$/.test(place.id)) problems.push(`${id}: id ${place?.id}`);
       if (!DETAIL_KINDS.shopping.includes(place?.kind)) problems.push(`${id}: kind ${place?.kind}`);
       if (!place.id.startsWith(`shop-${place.kind}-`)) problems.push(`${id}: id/kind`);
       if (typeof place?.name !== "string" || place.name.trim() === "") problems.push(`${id}: name`);
