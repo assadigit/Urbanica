@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Santa Monica Drive Reserve",
+      "source": "https://directory.brimbank.vic.gov.au/santa-monica-drive-reserve/",
+      "date": "2026-12-30"
     },
     "affordability": {
       "status": "placeholder"

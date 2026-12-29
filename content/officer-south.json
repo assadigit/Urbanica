@@ -35,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Kaduna Park Reserve playground",
+      "source": "https://www.cardinia.vic.gov.au/things-to-do/parks-and-reserves/kaduna-park-reserve",
+      "date": "2026-12-30"
     }
   }
 }

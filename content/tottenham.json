@@ -35,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Stony Creek waterway",
+      "source": "https://www.maribyrnong.vic.gov.au/Residents/Emergency-Management/Stony-Creek-recovery/Recovery-updates/Recovery-update-23072020?lang_update=638851245498300047",
+      "date": "2026-12-30"
     }
   }
 }
