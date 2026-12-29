@@ -7,7 +7,7 @@
  *   background → regional context → regional fade → active councils (land
  *   + internal edges) → locality outlines/fill → water → parks → hover/
  *   selected tints → precincts → central city → streets → metro perimeter
- *   (its soft shadow, then the teal line) → stations → selected outline.
+ *   → stations → selected outline.
  *
  * The metro perimeter sits above the fade, the regional context and the
  * streets, so it stays continuous and crisp wherever the surroundings
@@ -28,7 +28,6 @@ import {
 import { lgasLayers, lgasSource, lgasSourceId } from "../layers/lgas";
 import {
 	metroPerimeterLayer,
-	metroPerimeterShadowLayer,
 	metroSource,
 	metroSourceId,
 } from "../layers/metro";
@@ -127,9 +126,7 @@ export function buildStyle(data: MapData): StyleSpecification {
 			...(data.centralPrecincts ? precinctsLayers : []),
 			...(data.centralCity ? centralCityLayers : []),
 			...streetsLayers(streetSourceLayer(data)),
-			...(data.metroBoundary
-				? [metroPerimeterShadowLayer, metroPerimeterLayer]
-				: []),
+			...(data.metroBoundary ? [metroPerimeterLayer] : []),
 			...(data.stations ? stationsLayers : []),
 			...(data.suburbs ? [suburbsSelectedOutlineLayer] : []),
 		],
@@ -156,7 +153,6 @@ export const layerOrder = (
 	...precinctsLayers.map((layer) => layer.id),
 	...centralCityLayers.map((layer) => layer.id),
 	...streetsLayers(sourceLayer).map((layer) => layer.id),
-	metroPerimeterShadowLayer.id,
 	metroPerimeterLayer.id,
 	...stationsLayers.map((layer) => layer.id),
 	suburbsSelectedOutlineLayer.id,

@@ -73,10 +73,14 @@ export const theme = {
 	 * Agent C's legend swatches import them here so map and legend cannot
 	 * drift apart.
 	 */
-	/** metropolitan coverage perimeter (derived from the 31 LGAs) — the strongest geographic outline; crisp at every zoom */
+	/**
+	 * metropolitan coverage perimeter (derived from the 31 LGAs) — the
+	 * strongest geographic outline; crisp at every zoom. No shadow layer:
+	 * the amendment only allows one, and a blurred line under the teal line
+	 * cost ~3 s on the budget gate's software renderer (8.4–8.8 s against
+	 * 5.8 s without it)
+	 */
 	perimeter: "#1f7a8c",
-	/** the perimeter's very soft outer shadow (neutral, no glow): a wider blurred line under the teal one */
-	perimeterShadow: "rgba(29, 47, 78, 0.10)",
 	/** internal LGA boundary — quieter than the perimeter */
 	lgaOutline: "#b8c2cb",
 	/** out-of-scope regional context fill — faintly visible near the perimeter, dissolving to white with distance (fadeImage.ts) */

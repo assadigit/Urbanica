@@ -16,7 +16,7 @@
  * bottom sheet.
  */
 import type { FeatureCollection } from "geojson";
-import { useCallback, useLayoutEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useMap } from "react-map-gl/maplibre";
 import { measureLabel, rectAround } from "../../map/labelPlacement";
 import { tRequested } from "../../map/mapStrings";
@@ -79,10 +79,37 @@ export default function RegionalLocks({
 	regional: FeatureCollection;
 }) {
 	const { current: map } = useMap();
-	const markers = useMemo<LockMarker[]>(
-		() => toLockMarkers(metro, regional),
-		[metro, regional],
-	);
+	/**
+	 * The placement search costs ~130 ms of main-thread time on the real
+	 * geometry, and the regional context arrives right as the opening view
+	 * is still placing its names — so it runs when the browser is idle
+	 * instead of in the render that mounts this overlay (the budget gate on
+	 * a throttled phone measures that first second). No markers until then.
+	 */
+	const [markers, setMarkers] = useState<LockMarker[]>([]);
+	useEffect(() => {
+		if (!metro || !regional) {
+			setMarkers([]);
+			return;
+		}
+		let alive = true;
+		const compute = () => {
+			if (alive) setMarkers(toLockMarkers(metro, regional));
+		};
+		const idle = typeof window !== "undefined" && "requestIdleCallback" in window;
+		if (idle) {
+			const handle = window.requestIdleCallback(compute, { timeout: 1000 });
+			return () => {
+				alive = false;
+				window.cancelIdleCallback(handle);
+			};
+		}
+		const timer = window.setTimeout(compute, 250);
+		return () => {
+			alive = false;
+			window.clearTimeout(timer);
+		};
+	}, [metro, regional]);
 	const elements = useRef(new Map<string, HTMLDivElement>());
 	const sizes = useRef(new Map<string, { w: number; h: number }>());
 	const caption = useMemo(() => tRequested("map.lockLabel"), []);

@@ -188,7 +188,6 @@ describe("the DOM overlays mirror the GL tokens", () => {
 		["regional-land", theme.regionalLand],
 		["regional-outline", theme.regionalOutline],
 		["perimeter", theme.perimeter],
-		["perimeter-shadow", theme.perimeterShadow],
 		["council-label", theme.councilLabel],
 		["central-city", theme.centralCity],
 		["central-city-ink", theme.centralCityInk],

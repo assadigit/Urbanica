@@ -18,7 +18,6 @@
 	--u-regional-land: #eef0f3;
 	--u-regional-outline: #dde2e7;
 	--u-perimeter: #1f7a8c;
-	--u-perimeter-shadow: rgba(29, 47, 78, 0.1);
 	--u-council-label: #1d2f4e;
 	--u-central-city: #1f3a5f;
 	--u-central-city-ink: #1f3a5f;
@@ -208,8 +207,11 @@
          * lazily-loaded canvas stylesheet. The control shows the credits
          * expanded until the first map drag (maplibre's design); a capped
          * width keeps that expanded box a modest card, not a banner. */
+	/* the zoom stack is 264 px tall from its 110 px lift (three 44 px
+	 * buttons, two 8 px gaps, the reset's 6 px margin): the control sits
+	 * 8 px above it, or the reset button covers the toggle */
 	.map-shell .maplibregl-ctrl-bottom-right {
-		bottom: 214px;
+		bottom: 272px;
 	}
 
 	.map-shell .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
