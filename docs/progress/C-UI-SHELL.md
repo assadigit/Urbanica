@@ -185,7 +185,7 @@ Scope: `docs/MAP-INTERACTION-AND-LEGEND-SPEC.md` §5. Agent B's zoom and council
 ### 3. Placement (measured, CSS px)
 | | 1280×800 | 390×844 |
 |---|---|---|
-| Legend | x 912–1212, y 456–756 (300 × 300, internal scroll if taller) | trigger x 12–122, y 680–734; open x 12–322, y 444–734 |
+| Legend | x 912–1212, y 438–756 (300 × 318; the entry list scrolls inside under a fixed header) | trigger x 12–122, y 680–734; open x 12–322, y 444–734 |
 | Zoom column | x 1224–1268, y 602–756 | x 334–378, y 580–734 |
 | Attribution | x 1236–1280, y 756–800 | x 346–390, y 528–572 |
 | Left panel / sheet | x 16–360 | sheet from y 742 |
@@ -211,6 +211,7 @@ Every entry and condition of the old legend: active coverage (count only with ex
 2. **REQUEST → orchestrator (optional, CONTRACTS §5.4)**: at the opening view the desktop card covers the perimeter's south-east corner (eastern Cardinia / Western Port shore). A bottom-right reservation in the opening padding would uncover it at the cost of a slightly smaller map; not changed here.
 
 ### 7. Risks and follow-up
+- A fixed card with `overflow: auto` mis-composites in headless Chromium's **full-viewport** screenshots (a white rectangle appears above the card's column; clipped captures and the real framebuffer are correct — verified at the same instant on three builds). The card therefore does not scroll itself: the entry list scrolls inside it. Agent E's full-page captures should be taken with that in mind.
 - The map's label registry does not know the legend's rectangle, so a council name can sit under the card at some zooms (the same is true of the panel today).
 - The skyline band is kept at 36 px on desktop and dropped on phones for space.
 - The expanded attribution (before the first drag) is a wide bar on desktop and runs under the card — pre-existing.

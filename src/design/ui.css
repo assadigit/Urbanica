@@ -930,9 +930,6 @@
 	inset-block-end: 44px;
 	z-index: 10;
 	inline-size: 300px;
-	/* a legend, not a panel: the entries scroll inside the card */
-	max-block-size: min(38dvh, 300px);
-	overflow: auto;
 	padding: 10px 14px 6px;
 	border: 1px solid var(--u-divider);
 	border-radius: var(--u-radius);
@@ -954,6 +951,14 @@
 	padding-block: 6px;
 }
 
+/* a legend, not a panel: the entries scroll inside the card, under a fixed header */
+.u-legend-card .u-legend {
+	max-block-size: min(30dvh, 216px);
+	overflow: auto;
+	/* room for the scrollbar so the swatches keep their column */
+	padding-inline-end: 4px;
+}
+
 
 @media (max-width: 768px) {
 	.u-legend-card {
@@ -962,7 +967,6 @@
 		inset-block-end: calc(110px + env(safe-area-inset-bottom, 0px));
 		inline-size: fit-content;
 		max-inline-size: min(310px, calc(100vw - 80px));
-		max-block-size: min(48dvh, 380px);
 		padding: 4px 12px 4px 14px;
 	}
 
