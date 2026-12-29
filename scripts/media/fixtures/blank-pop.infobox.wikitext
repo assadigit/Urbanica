@@ -1,0 +1,11 @@
+<!-- SYNTHETIC fixture written for build-facts.test.mjs: the pop field holds a comment only, so the rendered "• Total" row (carlton.population.html) decides value and year. Not from a real article. -->
+{{Infobox Australian place
+| name = Blank
+| type = suburb
+| lga = City of Blank
+| pop = <!--leave blank to draw the latest automatically from Wikidata-->
+| pop_year =
+| area = 2.5
+| est = 1900s
+| postcode = 3000, 3004
+}}
