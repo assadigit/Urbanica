@@ -209,6 +209,9 @@
     "protomapsBuild": "20261228",
     "protomapsUrl": "https://build.protomaps.com/20261228.pmtiles"
   },
+  "search": {
+    "includeBusStops": false
+  },
   "transit": {
     "label": "metropolitan Melbourne",
     "bboxWgs84": [

@@ -76,6 +76,27 @@ describe("Home", () => {
 		}
 	});
 
+	it("does not request the search index during the first paint (search-everything round)", async () => {
+		/* public/data/search-index.json is only needed once the visitor
+		   focuses the search box; requested at mount it would share the
+		   Slow-4G pipe with the map bundle (the same budget gate as the
+		   scope files above). The box requests it on first focus. */
+		const spy = vi.spyOn(globalThis, "fetch");
+		try {
+			const { container } = render(
+				<MemoryRouter>
+					<Home />
+				</MemoryRouter>,
+			);
+			await waitFor(() => {
+				expect(container.textContent).toContain("A calm guide to metropolitan Melbourne.");
+			});
+			expect(spy.mock.calls.map((call: unknown[]) => String(call[0]))).not.toContain("/data/search-index.json");
+		} finally {
+			spy.mockRestore();
+		}
+	});
+
 	it("clears the locked selection when Escape is pressed (SPEC: Escape clears)", async () => {
 		useSelection.setState({ selectedId: "carlton" });
 		const { container } = render(

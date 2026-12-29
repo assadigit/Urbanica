@@ -2,22 +2,84 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useSelection } from "../core/store";
 import { Icon } from "../design/icons/Icon";
 import { t } from "../i18n";
-import { filterSuburbs, type SuburbMeta } from "./suburbs";
+import { brandIconUrl, flyToPlace, kindDotColor, loadSearchIndex, type SearchIndex } from "./searchIndex";
+import { searchAll } from "./searchAll";
+import type { SuburbMeta } from "./suburbs";
 
 /**
- * Suburb search and the keyboard list alternative in one combobox:
- * an empty query lists every suburb, arrow keys move, Enter picks.
+ * The search box: a combobox over everything on the map. An empty query
+ * still lists every suburb (the keyboard list alternative); a query ranks
+ * suburbs first, then the places of the search index (shops, stops,
+ * streets, landmarks, parks, water). Picking a suburb keeps today's flow;
+ * picking a place flies the map there and clears the suburb selection
+ * (the store stays suburb-only), keeping the query and the list open so
+ * the next match of the same search is one click away.
+ *
+ * The search index is requested on the input's first focus (and first
+ * change, belt and braces) — never on mount: the opening view must not
+ * pay for it (the budget gate). Until it lands, a query runs against the
+ * suburbs alone.
  */
+
+/** The type badge of a place option: one en.ts key per data-contract kind
+ * (the i18n completeness gate reads keys from the source, so each is
+ * spelled out here rather than built from the kind string; the multi-word
+ * kinds take the file's camelCase keys). */
+const KIND_LABELS: Record<string, () => string> = {
+	freeway: () => t("search.type.freeway"),
+	arterial: () => t("search.type.arterial"),
+	street: () => t("search.type.street"),
+	station: () => t("search.type.station"),
+	tram_stop: () => t("search.type.tramStop"),
+	taxi_rank: () => t("search.type.taxiRank"),
+	supermarket: () => t("search.type.supermarket"),
+	discount_chain: () => t("search.type.discountChain"),
+	market: () => t("search.type.market"),
+	op_shop: () => t("search.type.opShop"),
+	chemist: () => t("search.type.chemist"),
+	fruit_veg: () => t("search.type.fruitVeg"),
+	hospital: () => t("search.type.hospital"),
+	library: () => t("search.type.library"),
+	stadium: () => t("search.type.stadium"),
+	museum: () => t("search.type.museum"),
+	zoo: () => t("search.type.zoo"),
+	monument: () => t("search.type.monument"),
+	attraction: () => t("search.type.attraction"),
+	university: () => t("search.type.university"),
+	arts_centre: () => t("search.type.artsCentre"),
+	gallery: () => t("search.type.gallery"),
+	park: () => t("search.type.park"),
+	river: () => t("search.type.river"),
+	canal: () => t("search.type.canal"),
+	basin: () => t("search.type.basin"),
+	water: () => t("search.type.water"),
+};
+
+const kindLabel = (kind: string): string => KIND_LABELS[kind]?.() ?? kind;
+
 export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId: string }) {
 	const select = useSelection((s) => s.select);
 	const [query, setQuery] = useState("");
 	const [open, setOpen] = useState(false);
 	const [active, setActive] = useState(0);
+	const [index, setIndex] = useState<SearchIndex | null>(null);
+	/** set once the index load settles (success or failure), so the loading hint stops */
+	const [placesSettled, setPlacesSettled] = useState(false);
 	const listId = useId();
 	const rootRef = useRef<HTMLDivElement>(null);
+	/** the one load of the search index, requested on first focus or change but never at mount */
+	const requested = useRef<Promise<void> | null>(null);
+	const requestIndex = (): void => {
+		requested.current ??= loadSearchIndex().then((loaded) => {
+			setIndex(loaded);
+			setPlacesSettled(true);
+		});
+	};
 
-	const results = useMemo(() => filterSuburbs(suburbs, query), [suburbs, query]);
-	const activeIndex = Math.min(active, Math.max(results.length - 1, 0));
+	const results = useMemo(() => searchAll(suburbs, index, query), [suburbs, index, query]);
+	const hits = results.hits;
+	const activeIndex = Math.min(active, Math.max(hits.length - 1, 0));
+	const searchingPlaces = !placesSettled && query.trim() !== "";
 
 	useEffect(() => {
 		if (!open) return;
@@ -28,11 +90,21 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 		return () => window.removeEventListener("pointerdown", onPointerDown);
 	}, [open]);
 
-	const pick = (suburbId: string) => {
-		select(suburbId);
-		setQuery("");
-		setActive(0);
-		setOpen(false);
+	const pick = (optionIndex: number): void => {
+		const hit = hits[optionIndex];
+		if (hit === undefined) return;
+		if (hit.type === "suburb") {
+			select(hit.meta.suburbId);
+			setQuery("");
+			setActive(0);
+			setOpen(false);
+			return;
+		}
+		// a place: clear the suburb selection (the store stays suburb-only),
+		// fly there, and keep the query and the list open for the next match
+		select(null);
+		flyToPlace({ lng: hit.place.lng, lat: hit.place.lat });
+		setActive(optionIndex);
 	};
 
 	const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -41,20 +113,20 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 			setOpen(true);
 			setActive((current) => {
 				const next = event.key === "ArrowDown" ? current + 1 : current - 1;
-				return (next + results.length) % Math.max(results.length, 1);
+				return (next + hits.length) % Math.max(hits.length, 1);
 			});
-		} else if (event.key === "Enter" && open && results[activeIndex] !== undefined) {
+		} else if (event.key === "Enter" && open && hits[activeIndex] !== undefined) {
 			event.preventDefault();
-			pick(results[activeIndex].suburbId);
+			pick(activeIndex);
 		} else if (event.key === "Home") {
-			if (open && results.length > 0) {
+			if (open && hits.length > 0) {
 				event.preventDefault();
 				setActive(0);
 			}
 		} else if (event.key === "End") {
-			if (open && results.length > 0) {
+			if (open && hits.length > 0) {
 				event.preventDefault();
-				setActive(results.length - 1);
+				setActive(hits.length - 1);
 			}
 		} else if (event.key === "Escape") {
 			if (open) setOpen(false);
@@ -74,7 +146,7 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 				aria-haspopup="listbox"
 				aria-controls={listId}
 				aria-autocomplete="list"
-				aria-activedescendant={open && results.length > 0 ? `${listId}-opt-${activeIndex}` : undefined}
+				aria-activedescendant={open && hits.length > 0 ? `${listId}-opt-${activeIndex}` : undefined}
 				autoComplete="off"
 				placeholder={t("search.placeholder")}
 				spellCheck={false}
@@ -83,39 +155,93 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 					setQuery(event.target.value);
 					setActive(0);
 					setOpen(true);
+					requestIndex();
 				}}
-				onFocus={() => setOpen(true)}
+				onFocus={() => {
+					setOpen(true);
+					requestIndex();
+				}}
 				onBlur={() => setOpen(false)}
 				onKeyDown={onKeyDown}
 			/>
 			{open &&
-				(results.length > 0 ? (
-					/* The list scrolls, and browsers make a scrollable box a
-					   sequential focus stop — focus then drops to <body> for one
-					   Tab press (Chromium). tabIndex -1 keeps it out of the tab
-					   order; the input owns focus via aria-activedescendant. */
-					<div id={listId} role="listbox" aria-label={t("search.label")} className="u-search-popup" tabIndex={-1}>
-						{results.map((suburb, index) => (
-							// biome-ignore lint/a11y/useFocusableInteractive: ARIA combobox pattern (WAI-ARIA APG): the input owns focus and announces the active option through aria-activedescendant, so options stay out of the tab order.
-							// biome-ignore lint/a11y/useKeyWithClickEvents: the arrow keys and Enter on the search input (onKeyDown above) provide the keyboard path for picking this option.
-							<div
-								key={suburb.suburbId}
-								id={`${listId}-opt-${index}`}
-								role="option"
-								aria-selected={index === activeIndex}
-								className="u-option"
-								onMouseDown={(event) => event.preventDefault()}
-								onMouseEnter={() => setActive(index)}
-								onClick={() => pick(suburb.suburbId)}
-							>
-								<span>{suburb.name}</span>
-								{suburb.inner && <span className="u-option-badge">{t("preview.inner")}</span>}
+				(results.total > 0 ? (
+					/* Both the popup (it scrolls, holding the list and the footers
+					   below it) and the listbox get tabIndex -1: browsers make a
+					   scrollable box a sequential focus stop — focus then drops
+					   to <body> for one Tab press (Chromium). The input owns focus
+					   via aria-activedescendant. */
+					<div className="u-search-popup" tabIndex={-1}>
+						<div id={listId} role="listbox" aria-label={t("search.label")} className="u-search-list" tabIndex={-1}>
+							{hits.map((hit, index) => {
+								const icon = hit.type === "place" ? brandIconUrl(hit.place) : null;
+								return (
+									// biome-ignore lint/a11y/useFocusableInteractive: ARIA combobox pattern (WAI-ARIA APG): the input owns focus and announces the active option through aria-activedescendant, so options stay out of the tab order.
+									// biome-ignore lint/a11y/useKeyWithClickEvents: the arrow keys and Enter on the search input (onKeyDown above) provide the keyboard path for picking this option.
+									<div
+										key={hit.type === "suburb" ? hit.meta.suburbId : `${hit.place.lng},${hit.place.lat}`}
+										id={`${listId}-opt-${index}`}
+										role="option"
+										aria-selected={index === activeIndex}
+										className="u-option"
+										onMouseDown={(event) => event.preventDefault()}
+										onMouseEnter={() => setActive(index)}
+										onClick={() => pick(index)}
+									>
+										{hit.type === "suburb" ? (
+											<>
+												<span>{hit.meta.name}</span>
+												<span className="u-option-badge">
+													{hit.meta.inner ? t("preview.inner") : t("search.type.suburb")}
+												</span>
+											</>
+										) : (
+											<>
+												<span className="u-option-icon" style={{ backgroundColor: kindDotColor(hit.place.kind) }}>
+													{icon !== null && (
+														<img
+															src={icon}
+															alt=""
+															width={22}
+															height={22}
+															loading="lazy"
+															onError={(event) => {
+																(event.target as HTMLImageElement).style.display = "none";
+															}}
+															onLoad={(event) => {
+																(event.target as HTMLImageElement).classList.add("is-loaded");
+															}}
+														/>
+													)}
+												</span>
+												<span className="u-option-main">
+													<span className="u-option-name">{hit.place.name}</span>
+													{hit.place.near !== null && <span className="u-option-context">{hit.place.near}</span>}
+												</span>
+												<span className="u-option-badge">{kindLabel(hit.place.kind)}</span>
+											</>
+										)}
+									</div>
+								);
+							})}
+						</div>
+						{results.total > hits.length && (
+							<div className="u-search-more">{t("search.moreResults", { count: results.total - hits.length })}</div>
+						)}
+						{searchingPlaces && (
+							<div className="u-search-hint" aria-live="polite">
+								{t("search.loadingPlaces")}
 							</div>
-						))}
+						)}
 					</div>
 				) : (
 					<div className="u-search-popup u-no-results" role="status" tabIndex={-1}>
 						{t("search.noResults", { query: query.trim() })}
+						{searchingPlaces && (
+							<div className="u-search-hint" aria-live="polite">
+								{t("search.loadingPlaces")}
+							</div>
+						)}
 					</div>
 				))}
 		</div>

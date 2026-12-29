@@ -3,7 +3,7 @@ import type { TILES } from "../core/contracts";
 /** English UI strings (SPEC: English strings live in src/i18n). */
 export const en = {
 	"app.name": "Urbanica",
-	"a11y.skipToSearch": "Skip to suburb search",
+	"a11y.skipToSearch": "Skip to search",
 	"home.eyebrow": "Metropolitan Melbourne",
 	"home.tagline": "A calm guide to metropolitan Melbourne.",
 	"home.hint": "Search above, or tap a suburb on the map to preview it.",
@@ -11,9 +11,49 @@ export const en = {
 	   "Metropolitan Melbourne"; never "Greater Melbourne" (that is the ABS
 	   GCCSA). "Suburb" is the visitor's word and stays in guide copy. */
 	"home.count": "{count} suburbs across Metropolitan Melbourne",
-	"search.label": "Search suburbs",
-	"search.placeholder": "Search a suburb…",
-	"search.noResults": "No suburb matches “{query}”",
+	/* ---- Search everything (the search-index round): the combobox finds
+	   suburbs (client-side) and every place of public/data/search-index.json
+	   — shops, stops, streets, landmarks, parks and water. The type badges
+	   name the data contract's kinds; wording matches legend.* where the
+	   two overlap, and the keys of the multi-word kinds follow the file's
+	   camelCase convention (the completeness gate's key pattern has no
+	   underscore). ---- */
+	"search.label": "Search the map",
+	"search.placeholder": "Search the map…",
+	"search.noResults": "No match for “{query}”",
+	/* The list footer while the index is still loading (it is requested on
+	   first focus, never at mount). */
+	"search.loadingPlaces": "Finding shops, streets and landmarks…",
+	/* {count} is the matches beyond the 30 shown. */
+	"search.moreResults": "+{count} more results",
+	"search.type.suburb": "Suburb",
+	"search.type.freeway": "Freeway",
+	"search.type.arterial": "Arterial road",
+	"search.type.street": "Street",
+	"search.type.station": "Railway station",
+	"search.type.tramStop": "Tram stop",
+	"search.type.taxiRank": "Taxi rank",
+	"search.type.supermarket": "Supermarket",
+	"search.type.discountChain": "Discount store",
+	"search.type.market": "Market",
+	"search.type.opShop": "Op shop",
+	"search.type.chemist": "Chemist",
+	"search.type.fruitVeg": "Fruit and vegetable shop",
+	"search.type.hospital": "Hospital",
+	"search.type.library": "Library",
+	"search.type.stadium": "Stadium",
+	"search.type.museum": "Museum",
+	"search.type.zoo": "Zoo",
+	"search.type.monument": "Monument",
+	"search.type.attraction": "Attraction",
+	"search.type.university": "University",
+	"search.type.artsCentre": "Arts centre",
+	"search.type.gallery": "Gallery",
+	"search.type.park": "Park",
+	"search.type.river": "River",
+	"search.type.canal": "Canal",
+	"search.type.basin": "Basin",
+	"search.type.water": "Water",
 	"preview.inner": "Inner Melbourne",
 	"preview.close": "Clear the selected suburb",
 	"preview.readMore": "Read the full guide",
