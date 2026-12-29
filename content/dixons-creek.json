@@ -35,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Vineyards along Melba Highway",
+      "source": "https://www.victorianplaces.com.au/dixons-creek",
+      "date": "2026-12-30"
     }
   }
 }

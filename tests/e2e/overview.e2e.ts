@@ -80,8 +80,10 @@ test.describe("opening view — the metropolitan overview (CONTRACTS §5.3, §7)
     // central-city-context.geojson is optional this round (CONTRACTS §5.2): a
     // polygon callout when it ships, otherwise the point anchored to the
     // strategic-centres feature with placeType "central_city"
+    // the Workers SPA fallback (and scripts/e2e/serve.mjs) answers a missing file
+    // with the page and 200: shipped means a JSON answer, as the app's loader reads it
     const contextResponse = await page.request.get("/data/central-city-context.geojson");
-    if (contextResponse.status() === 200) {
+    if (contextResponse.status() === 200 && /json/.test(contextResponse.headers()["content-type"] ?? "")) {
       const context = (await contextResponse.json()) as ContextFile;
       const names = context.features.map((f) => f.properties.name);
       expect(names, "the callout text is the displayed feature's name").toContain(callout[0].text);
@@ -273,7 +275,8 @@ test.describe("interface contract (CONTRACTS §6)", () => {
     expect(text).toContain("Outside MVP coverage — regional context");
     const calloutName = (await listVisible(page, ".cbd-callout"))[0]?.text;
     expect(text, "the central-city entry names the displayed geometry").toContain(calloutName ?? "");
-    const hasOutline = (await page.request.get("/data/central-city-context.geojson")).status() === 200;
+    const outlineResponse = await page.request.get("/data/central-city-context.geojson");
+    const hasOutline = outlineResponse.status() === 200 && /json/.test(outlineResponse.headers()["content-type"] ?? ""); // a missing file is the page, not JSON
     if (hasOutline) expect(text, "and says whether it is official or indicative").toMatch(/Official source geometry|Indicative derived extent/);
     else expect(text, "the anchor entry says it is a point, not a boundary").toContain("locality anchor point, not a boundary");
     expect(text).toContain("Metropolitan Activity Centre — strategic place marker, not a boundary");

@@ -54,6 +54,7 @@ Agent B writes the file. Agent A adds it to `src/core/contracts.ts`. Agent D sho
 - `measure`: `all-dwellings`, or `2-bedroom-flat` if the report has no all-dwellings column.
 - `suburbs`: keyed by our `suburbId`. `median` is the moving annual median weekly rent in dollars. `count` is the number of rentals behind it; leave it out when the report does not give one. A suburb with too few rentals (fewer than 30, or the report's own suppression rule) is left out. A missing value is never written as zero.
 - The file must be under 100 KB and every key must be a suburb in `public/data/suburbs.geojson`.
+- Optional `index` per suburb: the rent as a ratio to metro Melbourne (metro = 100), from the same report. It is inflation-proof — between 2006 and 2026 an area's ratio moved about half a point a year while dollar rents roughly tripled — so the affordability tile shows it under the figure ("Rent index 107 (metro = 100)"). `public/data/rent-index.json` carries the full layer: each area's index now and 5/10/20 years back, the annual drift, forward estimates with their error band, and the matching table from report rows to suburbs.
 
 **How the app uses it (Agent D).** When the app shows a suburb, the affordability tile comes from `rent.json` if that suburb is in it. Otherwise it comes from `content/<suburbId>.json` as today. So the official figure replaces hand-written rent figures, including Carlton's 2021 census figure, and it fills Melbourne's empty tile if the report lists Melbourne.
 

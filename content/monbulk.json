@@ -35,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Dandenong Ranges National Park",
+      "source": "https://www.victorianplaces.com.au/monbulk",
+      "date": "2026-12-30"
     }
   }
 }

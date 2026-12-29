@@ -20,7 +20,7 @@ const sample = {
 	licence: "CC BY 4.0",
 	generated: "2026-12-29T04:00:00.000Z",
 	suburbs: {
-		carlton: { median: 520, count: 611 },
+		carlton: { median: 520, count: 611, index: 107.1 },
 		fitzroy: { median: 480 },
 	},
 };
@@ -78,6 +78,13 @@ describe("rentView — the official figure wins only where the report lists the 
 		expect(view?.dateLine).toBe("30 June 2026");
 	});
 
+	it("shows the rent index when the file carries one, and nothing when it does not", () => {
+		/* The index is the area's rent as a ratio to metro Melbourne (= 100),
+		   from the same report; it is rounded to a whole number on the tile. */
+		expect(rentView(file, "carlton")?.indexLine).toBe("Rent index 107 (metro = 100)");
+		expect(rentView(file, "fitzroy")?.indexLine).toBeUndefined();
+	});
+
 	it("carries the draft chip until RENT_STATUS is verified", () => {
 		/* The owner flips RENT_STATUS after the spot-check (PLAN 7.3);
 		   this test is the reminder to re-check the chip rendering then. */
@@ -111,6 +118,7 @@ describe("the affordability tile", () => {
 		expect(container.textContent).not.toContain("$475");
 		expect(container.textContent).toContain("Year to June 2026");
 		expect(container.textContent).toContain("Not yet checked");
+		expect(container.textContent).toContain("Rent index 107 (metro = 100)");
 	});
 
 	it("keeps the hand-written figure when the file is missing", async () => {

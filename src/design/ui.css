@@ -101,8 +101,6 @@
 	border-radius: 50%;
 	background: transparent;
 	color: var(--u-text-muted);
-	font-size: 20px;
-	line-height: 1;
 	cursor: pointer;
 }
 
@@ -421,10 +419,32 @@
 	fill: currentColor;
 }
 
+/* The grouped map key (CONTRACTS-DETAIL §6–§8). The wrapper is one grid of
+   groups; a group is a small-caps heading over its rows, the rows share
+   one class so every entry — coverage or map detail — reads alike. The
+   groups sit close together (6 px) so the key stays one block. */
 .u-legend {
 	display: grid;
-	gap: 0;
+	gap: 6px;
 	padding-block-end: 0;
+}
+
+.u-legend-group {
+	display: grid;
+	gap: 0;
+}
+
+.u-legend-heading {
+	padding-block: 6px 2px;
+	font-size: var(--u-size-tiny);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--u-text-muted);
+}
+
+.u-legend-list {
+	display: grid;
 }
 
 .u-legend-row {
@@ -445,14 +465,16 @@
 }
 
 /* Swatches: decorative (aria-hidden); the colour comes from the map theme
-   through --u-swatch / --u-swatch-2 (CONTRACTS §5.6), the shape from the
-   kind, so an entry never depends on colour alone. */
+   through --u-swatch / --u-swatch-2 (CONTRACTS §5.6, CONTRACTS-DETAIL §7),
+   the shape from the kind, so an entry never depends on colour alone. */
 .u-swatch {
 	display: block;
 	inline-size: 24px;
 	block-size: 16px;
 	margin-block-start: 2px;
 	box-sizing: border-box;
+	/* the layer's paint opacity (the transit lines); 1 for everything else */
+	opacity: var(--u-swatch-o, 1);
 }
 
 .u-swatch-perimeter {
@@ -474,7 +496,8 @@
 }
 
 .u-swatch-centre,
-.u-swatch-centre-future {
+.u-swatch-centre-future,
+.u-swatch-dot {
 	inline-size: 10px;
 	block-size: 10px;
 	margin-block-start: 5px;
@@ -489,6 +512,143 @@
 
 .u-swatch-centre-future {
 	border: 2px dashed var(--u-swatch);
+}
+
+/* Map-detail shapes (CONTRACTS-DETAIL §7, drawn as src/layers/detail and
+   src/layers/transit paint them). A line is a bar of its colour,
+   --u-swatch-w px thick (3 px by default), centred in the box like the
+   dots; --u-swatch-2, when set, paints the 1 px casing the map draws
+   under a road (grey under an arterial, darker gold under a freeway,
+   white under a street or lane). Dashed lines use the map's dash arrays
+   as multiples of the line width — [3, 2] for footpaths and V/Line trains
+   — and the railway is its colour broken by a white dash down the middle
+   ([3, 3], detail-railway-break), so patterns, not only colours, tell them
+   apart. */
+.u-swatch-line,
+.u-swatch-line-dashed,
+.u-swatch-railway {
+	position: relative;
+	margin-block-start: 3px;
+}
+
+.u-swatch-line::after,
+.u-swatch-line-dashed::after,
+.u-swatch-railway::after {
+	content: "";
+	position: absolute;
+	inset-inline: 0;
+	inset-block: 0;
+	margin-block: auto;
+	block-size: var(--u-swatch-w, 3px);
+	border-radius: 1px;
+	background: var(--u-swatch);
+}
+
+.u-swatch-line::after {
+	box-shadow: 0 0 0 1px var(--u-swatch-2, transparent);
+}
+
+.u-swatch-line-dashed::after {
+	background: repeating-linear-gradient(
+		90deg,
+		var(--u-swatch) 0 calc(var(--u-swatch-w, 3px) * 3),
+		transparent calc(var(--u-swatch-w, 3px) * 3) calc(var(--u-swatch-w, 3px) * 5)
+	);
+}
+
+.u-swatch-railway::after {
+	block-size: 4px;
+	background:
+		repeating-linear-gradient(90deg, var(--u-surface) 0 3px, transparent 3px 6px) center / 100% 1px no-repeat,
+		var(--u-swatch);
+}
+
+/* A dot: 10 px, with a 2 px halo in --u-swatch-2 when the map draws one
+   (stations, tram and bus stops, taxi ranks, landmarks, fruit and
+   vegetable shops); plain only for supermarkets. */
+.u-swatch-dot {
+	background: var(--u-swatch);
+	box-shadow: 0 0 0 2px var(--u-swatch-2, transparent);
+}
+
+/* A pin (a named shopping place), drawn as the map draws it
+   (detail-shopping-pin and its -core): a disc of the layer's colour with
+   a white rim and a white core — a marker, where a dot is a plain disc.
+   Disc 12 px and core 4 px, the map's 11–13 px and 3–4 px. */
+.u-swatch-pin {
+	position: relative;
+	inline-size: 12px;
+	block-size: 12px;
+	margin-block-start: 4px;
+	margin-inline-start: 6px;
+	border-radius: 50%;
+	background: var(--u-swatch);
+	box-shadow: 0 0 0 1.5px var(--u-surface);
+}
+
+.u-swatch-pin::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	inline-size: 4px;
+	block-size: 4px;
+	border-radius: 50%;
+	background: var(--u-surface);
+}
+
+/* The bus-route switch (CONTRACTS-DETAIL §8). The label row is the target
+   (at least 44 px tall, as wide as the row); the control itself is a
+   native checkbox restyled as a 44×26 px pill: grey when off, the accent
+   when on, the knob's position carrying the state as well as the colour.
+   Track and knob each reach 3:1 against the white card (grey 5.1:1,
+   accent 5.2:1); the focus ring is the global :focus-visible outline,
+   which follows the pill's radius. */
+.u-legend-row-switch {
+	align-items: center;
+}
+
+.u-switch-label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-block-size: 44px;
+	cursor: pointer;
+}
+
+.u-switch {
+	appearance: none;
+	flex: none;
+	position: relative;
+	inline-size: 44px;
+	block-size: 26px;
+	margin: 0;
+	border: none;
+	border-radius: 999px;
+	background: var(--u-text-muted);
+	cursor: pointer;
+	transition: background-color 160ms ease;
+}
+
+.u-switch::after {
+	content: "";
+	position: absolute;
+	inset-block: 3px;
+	inset-inline-start: 3px;
+	inline-size: 20px;
+	block-size: 20px;
+	border-radius: 50%;
+	background: var(--u-surface);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+	transition: inset-inline-start 160ms ease;
+}
+
+.u-switch:checked {
+	background: var(--u-accent);
+}
+
+.u-switch:checked::after {
+	inset-inline-start: 21px;
 }
 
 .u-scope-tools {
@@ -638,6 +798,20 @@
 	color: var(--u-text-muted);
 }
 
+/* Icon lane: the icon sits in the reserved inline-start padding, out of the
+   line box, so a caption with an icon is exactly as tall as one without. */
+.u-tile-label-icon {
+	position: relative;
+	padding-inline-start: calc(var(--u-icon-size-sm) + var(--u-icon-gap));
+}
+
+.u-tile-label-icon > .u-icon {
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block-start: 50%;
+	transform: translateY(-50%);
+}
+
 .u-tile-value {
 	font-size: var(--u-size-body);
 	font-weight: 600;
@@ -652,6 +826,13 @@
 	font-size: var(--u-size-tiny);
 	color: var(--u-text-muted);
 	line-height: 1.4;
+}
+
+/* A second line inside a tile's small print (e.g. the rent index under
+   "Year to June 2026"): always starts a new row instead of trailing the
+   first line on wide tiles. */
+.u-tile-meta-row {
+	flex-basis: 100%;
 }
 
 /* ---- compact panel: short desktop windows ----
@@ -844,14 +1025,19 @@
 }
 
 /* Collapsed-peek licence line: the map's attribution control sits behind
-   the sheet on phones, so the sources stay credited without expanding. */
+   the sheet on phones, so the sources stay credited without expanding.
+   The contract's summary (CONTRACTS-DETAIL §11) names three sources and
+   runs past one phone line; it wraps to a second line rather than
+   ellipsising the last credit away (clamped at two lines). */
 .u-sheet-credit {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
 	padding: 0 20px 10px;
 	font-size: var(--u-size-tiny);
 	color: var(--u-text-muted);
-	white-space: nowrap;
+	line-height: 1.5;
 	overflow: hidden;
-	text-overflow: ellipsis;
 }
 
 /* ---- suburb full page ---- */

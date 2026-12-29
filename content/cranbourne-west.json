@@ -35,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "The Sandhurst Centre",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne_West",
+      "date": "2026-12-30"
     }
   }
 }

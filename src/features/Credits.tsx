@@ -1,9 +1,12 @@
 import { t } from "../i18n";
 
 /**
- * Data credits (wording fixed by public/data/SOURCES.md). `compact` swaps
- * the two paragraphs for the one-line summary; the full wording stays on
- * the suburb page, in the phone sheet and in the map attribution.
+ * Data credits (wording fixed by public/data/SOURCES.md and, for the
+ * map-detail sources, orchestrator/CONTRACTS-DETAIL.md §11). `compact`
+ * swaps the full list for the one-line summary; the full wording stays on
+ * the suburb page, in the phone sheet and under a selected suburb. Both
+ * forms name OpenStreetMap contributors and the Department of Transport
+ * and Planning (the GTFS lines).
  */
 export function Credits({ titled = false, compact = false }: { titled?: boolean; compact?: boolean }) {
 	return (
@@ -18,6 +21,7 @@ export function Credits({ titled = false, compact = false }: { titled?: boolean;
 					<p>{t("credits.centreMarkers")}</p>
 					<p>{t("credits.centreAnchors")}</p>
 					<p>{t("credits.osm")}</p>
+					<p>{t("credits.gtfs")}</p>
 					<p>{t("credits.cbdExtent")}</p>
 				</>
 			)}

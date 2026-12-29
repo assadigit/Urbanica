@@ -87,10 +87,15 @@ describe("the photo in each face", () => {
 	/* melbourne's entry has no variantWidths, so these also cover the
 	   fallback widths (500 and 960 — the large variant of every tier since
 	   29 December 2026). */
-	it("thumb: a 52 px thumbnail from the small variant, with the entry's size and alt text", async () => {
+	it("panel (desktop panel): a full-width 3 / 1 banner, lazy, with both sizes in the srcSet", async () => {
 		const { container } = await show("melbourne");
-		const img = container.querySelector<HTMLImageElement>("img.u-media-thumb");
-		expect(img?.getAttribute("src")).toBe(melbourne?.variants["480"]);
+		expect(block(container)?.dataset.variant).toBe("panel");
+		const img = container.querySelector<HTMLImageElement>("img.u-media-image");
+		expect(img?.getAttribute("src")).toBe(melbourne?.variants["1280"]);
+		expect(img?.getAttribute("srcset")).toBe(
+			`${melbourne?.variants["480"]} 500w, ${melbourne?.variants["1280"]} 960w`,
+		);
+		expect(img?.getAttribute("sizes")).toBe("(max-width: 768px) 100vw, 304px");
 		expect(img?.getAttribute("alt")).toBe(melbourne?.description);
 		expect(img?.getAttribute("width")).toBe(String(melbourne?.width));
 		expect(img?.getAttribute("height")).toBe(String(melbourne?.height));
@@ -291,7 +296,7 @@ describe("the credit under every photo", () => {
 });
 
 describe("a suburb without a usable free photo", () => {
-	it("thumb: no image, the facts and the facts credit", async () => {
+	it("panel: no image, the facts and the facts credit", async () => {
 		const { container } = await show("brighton");
 		expect(container.querySelector("img")).toBeNull();
 		expect(line(container, ".u-media-facts")).toBe(
