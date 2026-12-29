@@ -1,8 +1,32 @@
-# Agent C — legend, switch and credits (Round 3 "Map detail everywhere", Session 1)
+# Agent C — legend, switch and credits (Round 3 "Map detail everywhere", Sessions 1 and 3)
 
 Report format: the lane brief (`docs/prompts/C-DETAIL.md` §8). This file belongs to Agent C only.
 
-## AGENT C — DONE
+## Session 3 — the legend against the drawn map (2026-12-29)
+
+### AGENT C — DONE
+
+- **Base.** `git merge integration/map-detail` was a fast-forward to `16453a1` (Agent A's metropolitan set, Agent B's layers, Agent E's gates). Branch `agent/c-detail`; commit on top: `ui: legend swatches follow the drawn symbols …` and this report.
+- **Swatches now follow what `src/layers/detail/index.ts` and `src/layers/transit/index.ts` paint** (colours stay the `theme.ts` tokens, which every style colour read back equal to):
+  - *Pins* are discs of the layer colour with a white rim and a white core (12 px disc, 1.5 px rim, 4 px core) — the map's `detail-shopping-pin` + `-core` (radius 5.5–6.5, white stroke 1.5, white core radius 1.6–2). The teardrop glyph is gone; `src/design/Pin.tsx` is back to its integration form.
+  - *Taxi ranks* and *fruit and vegetable shops* carry the white halo the map strokes them with (`stationDotCasing`); supermarkets stay plain. *Lanes* carry the map's white casing (`streetCasing`).
+  - *Dashed* swatches use the map's `[3, 2]` dash array as multiples of the line width (footpaths, V/Line); the railway keeps its white break line (`[3, 3]`).
+  - *Transit lines* carry the painted opacities (train 0.55, tram 0.6, bus 0.45 — new `opacity` prop → `--u-swatch-o`) at twice the zoom-12 width (3 / 2 / 1.6 px), because 1–2 px is too thin for a key.
+  - `src/features/legendDetail.test.tsx` asserts the lockstep against Agent B's `TRANSIT_LINE` and `ROAD_WIDTH` (imported in the test only; the shell still imports nothing from `src/layers`, so those modules stay in the lazily loaded map chunk).
+- **Measured through `window.__urbanicaMap`** (Playwright Chromium, published set, desktop 1280×800; counts are `queryRenderedFeatures` per layer, widths/radii the style's value at that zoom):
+  - zoom 14, Southern Cross: freeway / arterial / street / lane fills 108 / 346 / 399 / 490 features at 3.5 / 2.5 / 1 / 0.5 px (freeway casing white, edge colour from 15); railway 135 at 1.5 px with a white break; tram track 13; station dot radius 2.5, stroke 1.5 white; landmarks 8.
+  - zoom 16, Footscray: pins 15 (radius 6.5, white stroke 1.5, white core radius 2); fruit-and-vegetable dots 3 (radius 2.5, white stroke 1); supermarkets 9 (plain); tram stops 30, bus stops 33 (radius 2.5, white stroke 1); footpaths 28 at 1.2 px, dash [3, 2]. Taxi ranks: 3 at Southern Cross at zoom 16 (white stroke 1).
+  - zoom 12: Metro train 48 features at 1.5 px, opacity 0.55; V/Line 30, dash [3, 2]. The tram layer starts at 12.5, so its swatch was checked at zoom 14 (1.67 px, opacity 0.6, 83 features) and the bus swatch at zoom 16 with the switch on (1.5 px, opacity 0.45, 47 features).
+- **Shell on the published set:** desktop switch on by default, phone off; Tab from the card toggle reaches it on both with `:focus-visible` and a 2 px solid `rgb(26, 92, 255)` outline; labels 272×44 (desktop) and 312×44 (phone); phone sheet scroll width 390 = width 390 (no horizontal scrolling), groups 5 / 5 / 6 / 4 / 7 rows; phone peek 124 px with the credit on two lines (orchestrator decision: kept). The map attribution in `src/map/MapView.tsx` names "OpenStreetMap contributors (ODbL)" and "GTFS Schedule, © Department of Transport and Planning, Victoria (CC BY 4.0)".
+- **Gates (merged tree):** `npm run lint` `Checked 172 files … No fixes applied.`; `npm test` `Test Files 52 passed (52)`, `Tests 564 passed | 1 skipped (565)`; `npm run build` ok. Server on 4183 stopped.
+- **Evidence** (`docs/progress/evidence/C-DETAIL/`, 8 files, all < 400 KB, largest 339 KB): `zoom12-1280x800-transit`, `zoom14-1280x800-roads`, `zoom16-1280x800-places` (desktop captures clipped to the left 880×800 px: the key and the map beside it), `zoom12-390x844-transit`, `zoom14-390x844-roads`, `zoom16-390x844-places`, `switch-1280x800-focus-ring`, `peek-390x844-credit-line`. The Session 1 captures were replaced.
+- **REQUESTs.**
+  1. Orchestrator / Agent A: `public/data/central-city-context.geojson` and `public/data/central-precincts.geojson` are requested by the map and the shell on every load and answer 404 (six console errors per load; the files are absent from `public/data/`). Any console-error gate fails on them. The key shows the central-city *anchor* row meanwhile, as designed.
+  2. Agent B: bus lines (`minzoom` 14.5) exist only inside the transit fade (opacity 0.45 × at most 0.33 at 14.5, 0 at 15), so the switch barely changes the map; and `TRANSIT_WIDTH_ZOOMS = [12, 15]` while CONTRACTS-DETAIL §7.1 says "widths at zoom 12 → 14".
+  3. Low priority, Agent B: the attribution wording is a literal in `src/map/MapView.tsx`; reading `t("credits.summary")` would keep it from drifting from §11.
+- **Next step for this lane:** none unless REQUESTs 1–3 change a symbol; the key matches the drawn map at zooms 12, 14 and 16.
+
+## Session 1 — AGENT C — DONE
 
 ### 1. Base, branch, worktree
 - Base: contract commit `1a557fc` (`map-detail/1.0`; the branch also carries `8da1df9`, the orchestrator's prompts commit). Branch `agent/c-detail`, worktree `/home/z/projects/draft-67b4d1a9-93f4-44b0-849f-d01ac4aaa847/worktrees/c-detail`.

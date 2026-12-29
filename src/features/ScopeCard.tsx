@@ -31,7 +31,7 @@ export type SwatchKind =
 	| "railway"
 	/** a dot; `second` paints its halo */
 	| "dot"
-	/** a pin of the layer's colour (a named place) */
+	/** a pin — the map's marker for a named place: a disc of the layer's colour with a white rim and core */
 	| "pin";
 
 /**
@@ -47,6 +47,7 @@ export function Swatch({
 	color,
 	second,
 	weight,
+	opacity = 1,
 }: {
 	kind: SwatchKind;
 	color: string;
@@ -54,13 +55,15 @@ export function Swatch({
 	second?: string;
 	/** A line's thickness in px (line kinds only). */
 	weight?: number;
+	/** The layer's paint opacity (the transit lines of CONTRACTS-DETAIL §7.1), so the swatch shows the colour the map shows. */
+	opacity?: number;
 }) {
 	const style = {
 		"--u-swatch": color,
 		...(second !== undefined ? { "--u-swatch-2": second } : {}),
 		...(weight !== undefined ? { "--u-swatch-w": `${weight}px` } : {}),
+		...(opacity !== 1 ? { "--u-swatch-o": opacity } : {}),
 	} as CSSProperties;
-	if (kind === "pin") return <PinIcon className="u-swatch u-swatch-pin" size={16} style={style} />;
 	return <span className={`u-swatch u-swatch-${kind}`} style={style} aria-hidden="true" />;
 }
 
@@ -125,7 +128,7 @@ function BusRoutesRow() {
 	const setBusRoutes = useTransit((s) => s.setBusRoutes);
 	return (
 		<li className="u-legend-row u-legend-row-switch" data-entry="bus-route">
-			<Swatch kind="line" color={theme.busLine} weight={2} />
+			<Swatch kind="line" color={theme.busLine} weight={1.6} opacity={0.45} />
 			<label className="u-switch-label">
 				<input
 					type="checkbox"
@@ -274,7 +277,7 @@ export function ScopeCard({
 						<LegendRow entry="street" swatch={<Swatch kind="line" color={theme.street} second={theme.streetCasing} weight={4} />}>
 							{t("legend.street")}
 						</LegendRow>
-						<LegendRow entry="lane" swatch={<Swatch kind="line" color={theme.lane} weight={2} />}>
+						<LegendRow entry="lane" swatch={<Swatch kind="line" color={theme.lane} second={theme.streetCasing} weight={2} />}>
 							{t("legend.lane")}
 						</LegendRow>
 						<LegendRow entry="footpath" swatch={<Swatch kind="line-dashed" color={theme.footpath} weight={2} />}>
@@ -283,8 +286,14 @@ export function ScopeCard({
 					</LegendGroup>
 
 					{/* The rail of the tiles (railway, tram track) and the
-					    transit lines of the GTFS build. V/Line trains are the
-					    train-line colour, dashed (§3.2). */}
+					    transit lines of the GTFS build. The line swatches
+					    carry the opacities the map paints them with (§7.1:
+					    train 0.55, tram 0.6, bus 0.45 — the same numbers as
+					    TRANSIT_LINE in src/layers/transit/index.ts, which
+					    legendDetail.test.tsx checks) at twice the zoom-12
+					    width, so a 1–2 px line stays legible in the key.
+					    V/Line trains are the train-line colour, dashed
+					    [3, 2] like the map (§3.2). */}
 					<LegendGroup id="transit" title={t("legend.group.transit")}>
 						<LegendRow entry="railway" swatch={<Swatch kind="railway" color={theme.railway} />}>
 							{t("legend.railway")}
@@ -292,13 +301,13 @@ export function ScopeCard({
 						<LegendRow entry="tram-track" swatch={<Swatch kind="line" color={theme.tramTrack} weight={2} />}>
 							{t("legend.tramTrack")}
 						</LegendRow>
-						<LegendRow entry="train-line" swatch={<Swatch kind="line" color={theme.trainLine} weight={3} />}>
+						<LegendRow entry="train-line" swatch={<Swatch kind="line" color={theme.trainLine} weight={3} opacity={0.55} />}>
 							{t("legend.trainLine")}
 						</LegendRow>
-						<LegendRow entry="vline" swatch={<Swatch kind="line-dashed" color={theme.trainLine} weight={3} />}>
+						<LegendRow entry="vline" swatch={<Swatch kind="line-dashed" color={theme.trainLine} weight={3} opacity={0.55} />}>
 							{t("legend.vline")}
 						</LegendRow>
-						<LegendRow entry="tram-line" swatch={<Swatch kind="line" color={theme.tramLine} weight={3} />}>
+						<LegendRow entry="tram-line" swatch={<Swatch kind="line" color={theme.tramLine} weight={2} opacity={0.6} />}>
 							{t("legend.tramLine")}
 						</LegendRow>
 						<BusRoutesRow />
@@ -306,7 +315,8 @@ export function ScopeCard({
 
 					{/* Stops: stations from zoom 14 (the only named stops,
 					    from 15.5), tram and bus stops from 15, taxi ranks from
-					    16. The dots carry a white halo on the map. */}
+					    16. Every stop dot carries a white halo on the map
+					    (src/layers/detail/index.ts `halo`). */}
 					<LegendGroup id="stops" title={t("legend.group.stops")}>
 						<LegendRow entry="station" swatch={<Swatch kind="dot" color={theme.stationDot} second={halo} />}>
 							{t("legend.station")}
@@ -317,15 +327,17 @@ export function ScopeCard({
 						<LegendRow entry="bus-stop" swatch={<Swatch kind="dot" color={theme.busStopDot} second={halo} />}>
 							{t("legend.busStop")}
 						</LegendRow>
-						<LegendRow entry="taxi-rank" swatch={<Swatch kind="dot" color={theme.taxiRankDot} />}>
+						<LegendRow entry="taxi-rank" swatch={<Swatch kind="dot" color={theme.taxiRankDot} second={halo} />}>
 							{t("legend.taxiRank")}
 						</LegendRow>
 					</LegendGroup>
 
-					{/* Places: landmarks (dots, named from 15.5) and the
-					    affordable-shopping layer — pins for the named kinds,
-					    dots for fruit and vegetable shops (named) and
-					    supermarkets (never named, §6). */}
+					{/* Places: landmarks (dots with a halo, named from
+					    15.5) and the affordable-shopping layer — pins for
+					    the named kinds (a disc with a white rim and core on
+					    the map), a haloed dot for fruit and vegetable shops
+					    (named), a plain dot for supermarkets (never named,
+					    §6). */}
 					<LegendGroup id="places" title={t("legend.group.places")}>
 						<LegendRow entry="landmark" swatch={<Swatch kind="dot" color={theme.landmarkDot} second={halo} />}>
 							{t("legend.landmark")}
@@ -342,7 +354,7 @@ export function ScopeCard({
 						<LegendRow entry="chemist" swatch={<Swatch kind="pin" color={theme.chemistPin} />}>
 							{t("legend.chemist")}
 						</LegendRow>
-						<LegendRow entry="fruit-veg" swatch={<Swatch kind="dot" color={theme.fruitVegDot} />}>
+						<LegendRow entry="fruit-veg" swatch={<Swatch kind="dot" color={theme.fruitVegDot} second={halo} />}>
 							{t("legend.fruitVeg")}
 						</LegendRow>
 						<LegendRow entry="supermarket" swatch={<Swatch kind="dot" color={theme.supermarketDot} />} note={t("legend.supermarketNote")}>
