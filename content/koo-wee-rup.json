@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Hotel, shopping centre, pool",
+      "source": "https://www.victorianplaces.com.au/koo-wee-rup",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

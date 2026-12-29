@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Nearest shops: Airport West",
+      "source": "https://www.victorianplaces.com.au/gowanbrae",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

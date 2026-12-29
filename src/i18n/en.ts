@@ -42,6 +42,9 @@ export const en = {
 	   water and parks stay DEECA. */
 	"credits.vicmap": "Water and parks: Vicmap (© The State of Victoria, Department of Energy, Environment and Climate Action 2026), CC BY 4.0",
 	"credits.osm": "Streets, stations, landmarks and bays: © OpenStreetMap contributors, ODbL",
+	/* Round 3 (2026-12-29): the indicative CBD extent, verbatim from scripts/context/SOURCES-rows.md. */
+	"credits.cbdExtent":
+		"CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary",
 	/* Verbatim from scripts/data/SOURCES-rows.md (A) and
 	   scripts/context/SOURCES-rows.md (D) on the integration branch. */
 	"credits.lga":

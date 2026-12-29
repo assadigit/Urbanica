@@ -1,0 +1,44 @@
+{
+  "suburbId": "hmas-cerberus",
+  "guideLine": {
+    "status": "draft",
+    "value": "Royal Australian Navy training base and bounded locality on Western Port, adjacent to Crib Point",
+    "source": "https://en.wikipedia.org/wiki/HMAS_Cerberus_(naval_base)",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Golf course, museum, gardens",
+      "source": "https://www.victorianplaces.com.au/hmas-cerberus",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Naval training base",
+      "source": "https://en.wikipedia.org/wiki/HMAS_Cerberus_(naval_base)",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Adjoins Crib Point station",
+      "source": "https://www.victorianplaces.com.au/hmas-cerberus",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "RAN Recruit School",
+      "source": "https://en.wikipedia.org/wiki/HMAS_Cerberus_(naval_base)",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Commonwealth Heritage Parade Ground",
+      "source": "https://en.wikipedia.org/wiki/HMAS_Cerberus_(naval_base)",
+      "date": "2026-12-29"
+    }
+  }
+}

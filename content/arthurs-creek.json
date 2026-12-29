@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Mechanics hall, community centre",
+      "source": "https://en.wikipedia.org/wiki/Arthurs_Creek",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -29,7 +32,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Ryders Flat Reserve, cemetery",
+      "source": "https://en.wikipedia.org/wiki/Arthurs_Creek",
+      "date": "2026-12-29"
     }
   }
 }

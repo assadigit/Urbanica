@@ -14,10 +14,16 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Small residential area",
+      "source": "https://www.victorianplaces.com.au/lysterfield-and-lysterfield-south",
+      "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",

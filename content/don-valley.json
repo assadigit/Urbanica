@@ -1,0 +1,41 @@
+{
+  "suburbId": "don-valley",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural town 70 km east of Melbourne with Haining Farm, regenerating as honeyeater habitat",
+    "source": "https://en.wikipedia.org/wiki/Don_Valley,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Archery park",
+      "source": "https://en.wikipedia.org/wiki/Don_Valley,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Minimal development, primary school",
+      "source": "https://en.wikipedia.org/wiki/Don_Valley,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Haining Farm, heritage bridge",
+      "source": "https://en.wikipedia.org/wiki/Don_Valley,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Helmeted honeyeater habitat",
+      "source": "https://en.wikipedia.org/wiki/Don_Valley,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

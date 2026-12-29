@@ -1,0 +1,41 @@
+{
+  "suburbId": "cape-schanck",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality at the southern tip of the peninsula, where Bass Strait meets Western Port",
+    "source": "https://en.wikipedia.org/wiki/Cape_Schanck",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Lighthouse museum, open daily",
+      "source": "https://en.wikipedia.org/wiki/Cape_Schanck_Lighthouse",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Golf resorts, lighthouse reserve",
+      "source": "https://en.wikipedia.org/wiki/Cape_Schanck,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "1859 lighthouse, Pulpit Rock",
+      "source": "https://en.wikipedia.org/wiki/Cape_Schanck",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "RACV Resort golf course",
+      "source": "https://en.wikipedia.org/wiki/Cape_Schanck",
+      "date": "2026-12-29"
+    }
+  }
+}

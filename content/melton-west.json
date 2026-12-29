@@ -23,7 +23,10 @@
       "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Buses 455/457/459; Melton station",
+      "source": "https://en.wikipedia.org/wiki/Melton_railway_station,_Melbourne",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",
@@ -32,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Arnolds Creek linear parks",
+      "source": "https://www.victorianplaces.com.au/melton-west",
+      "date": "2026-12-29"
     }
   }
 }

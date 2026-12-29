@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Local shopping centre",
+      "source": "https://www.victorianplaces.com.au/aspendale-gardens",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

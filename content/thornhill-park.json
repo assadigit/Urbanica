@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Children's and Community Centre",
+      "source": "https://en.wikipedia.org/wiki/Thornhill_Park",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -20,7 +23,10 @@
       "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Bus 451; Cobblebank station",
+      "source": "https://en.wikipedia.org/wiki/List_of_bus_routes_in_Melbourne",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",
@@ -29,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Wetland boardwalks, fitness area",
+      "source": "https://en.wikipedia.org/wiki/Thornhill_Park",
+      "date": "2026-12-29"
     }
   }
 }

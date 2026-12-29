@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Military Road shops, library",
+      "source": "https://www.victorianplaces.com.au/avondale-heights",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

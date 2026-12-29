@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Glengala Road shops, hotel",
+      "source": "https://www.victorianplaces.com.au/sunshine-west",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

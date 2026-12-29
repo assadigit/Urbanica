@@ -1,0 +1,41 @@
+{
+  "suburbId": "catani",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality named after Carlo Catani, engineer of the Koo Wee Rup Swamp drainage",
+    "source": "https://en.wikipedia.org/wiki/Catani,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Hall, tennis courts, oval",
+      "source": "https://www.victorianplaces.com.au/catani",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality",
+      "source": "https://en.wikipedia.org/wiki/Catani,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Gippsland Pleasure Harness Society",
+      "source": "https://en.wikipedia.org/wiki/Catani,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Carriage driving, third Sundays",
+      "source": "https://en.wikipedia.org/wiki/Catani,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

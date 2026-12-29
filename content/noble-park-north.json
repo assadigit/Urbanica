@@ -8,19 +8,28 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Waverley Gardens shops nearby",
+      "source": "https://www.victorianplaces.com.au/noble-park",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Residential; Princes Highway industry",
+      "source": "https://www.victorianplaces.com.au/noble-park",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "placeholder"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "RACV head office",
+      "source": "https://www.victorianplaces.com.au/noble-park",
+      "date": "2026-12-29"
     },
     "essentials": {
       "status": "placeholder"

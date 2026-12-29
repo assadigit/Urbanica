@@ -4,6 +4,8 @@ Branch `agent/d-context-data` · worktree `worktrees/d-context-data` · base: co
 
 Report format: `orchestrator/AGENT-RULES.md` §6. This file belongs to this agent only.
 
+> **Orchestrator note (2026-12-29, round 3).** On the owner's request an indicative CBD extent is now published: `scripts/context/build-cbd.mjs` derives the Hoddle Grid between Spencer, Flinders, Spring and La Trobe Streets from OpenStreetMap street centrelines (1.74 km²), the callout reads "CBD", and `docs/CONTEXT-SOURCES.md` §4 was rewritten with the sources and the method. Agent D's session record below is kept as written; its "BLOCKED — file not written" state describes round 1.
+
 ## Session 1 (2026-12-28 UTC / 2026-12-29 AEDT)
 
 ### 1. AGENT D — DONE (strategic-centre points) / BLOCKED (Hoddle Grid outline)

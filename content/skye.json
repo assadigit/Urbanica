@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Shops: Carrum Downs, Langwarrin",
+      "source": "https://www.victorianplaces.com.au/skye",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

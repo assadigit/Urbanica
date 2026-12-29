@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Burwood Highway strip shops",
+      "source": "https://www.victorianplaces.com.au/tecoma",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -32,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Horatio Jones' kerosene-tin house",
+      "source": "https://www.victorianplaces.com.au/tecoma",
+      "date": "2026-12-29"
     }
   }
 }

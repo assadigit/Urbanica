@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Brimbank Central shopping centre",
+      "source": "https://www.victorianplaces.com.au/deer-park",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
