@@ -8,7 +8,8 @@
  *
  * Overlay mount order = collision registry order (src/map/overlay.ts):
  * point symbols → council names → CBD callout → centre names → locality
- * names → water → stations → parks → precincts → streets.
+ * names → water → stations → parks → precincts → streets → the sparse
+ * "Outside MVP coverage" lock markers (last: they yield to everything).
  */
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, type RefObject } from "react";
@@ -21,12 +22,10 @@ import CentreMarkers from "../layers/centres/Markers";
 import LgaLabels from "../layers/lgas/Labels";
 import ParkLabels from "../layers/parks/Labels";
 import PrecinctLabels from "../layers/precincts/Labels";
+import RegionalLocks from "../layers/regional/Markers";
 import StationLabels from "../layers/stations/Labels";
 import StreetLabels from "../layers/streets/Labels";
-import {
-	suburbsFillLayerId,
-	suburbsSourceId,
-} from "../layers/suburbs";
+import { suburbsFillLayerId, suburbsSourceId } from "../layers/suburbs";
 import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
 import type { Camera } from "./bounds";
@@ -34,7 +33,12 @@ import type { MapData } from "./data";
 import FeatureStateSync from "./FeatureStateSync";
 import FlyToSelection from "./FlyToSelection";
 import { mapLib } from "./mapLib";
-import { FlyToEvents, RefineOpening, ZoomBandSync, type OpeningView } from "./MapSync";
+import {
+	FlyToEvents,
+	RefineOpening,
+	ZoomBandSync,
+	type OpeningView,
+} from "./MapSync";
 import { buildStyle, interactiveLayerIds } from "./style";
 import { setupMapLibreWorker } from "./worker";
 import { ZoomButtons } from "./ZoomButtons";
@@ -131,7 +135,7 @@ export default function MapCanvas({
 			<ZoomBandSync />
 			<RefineOpening initial={opening} target={refinedOpening} />
 			<FlyToEvents lgas={data.lgas} strategicCentres={data.strategicCentres} />
-			<ZoomButtons />
+			<ZoomButtons metro={data.metroBoundary} suburbs={data.suburbs} />
 			{/* registry order — point symbols first so no name covers a marker */}
 			{data.strategicCentres || data.centralCity ? (
 				<CentreMarkers
@@ -151,14 +155,18 @@ export default function MapCanvas({
 			) : null}
 			{data.suburbs ? <SuburbLabels suburbs={data.suburbs} /> : null}
 			{data.water ? <WaterLabels /> : null}
-			{data.stations ? (
-				<StationLabels stations={data.stations} />
-			) : null}
+			{data.stations ? <StationLabels stations={data.stations} /> : null}
 			{data.parks ? <ParkLabels parks={data.parks} /> : null}
 			{data.centralPrecincts ? (
 				<PrecinctLabels precincts={data.centralPrecincts} />
 			) : null}
 			<StreetLabels />
+			{data.regionalContext ? (
+				<RegionalLocks
+					metro={data.metroBoundary}
+					regional={data.regionalContext}
+				/>
+			) : null}
 		</MapCanvasGL>
 	);
 }
@@ -214,7 +222,8 @@ function AttributionCollapsed() {
 
 	useEffect(() => {
 		if (!map) return;
-		map.getContainer()
+		map
+			.getContainer()
 			.querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")
 			?.classList.remove("maplibregl-compact-show");
 	}, [map]);
