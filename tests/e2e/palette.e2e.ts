@@ -15,6 +15,11 @@
  *    and at vertices of the shipped perimeter, where the line must be
  *    painted in that tone.
  *
+ * Every pixel sample waits for the canvas to have painted and for the
+ * scenery to have landed first (helpers.waitForPaintedCanvas /
+ * waitForScenery, 30 s, failing with the engine's name and the sampled
+ * colour), and the reset reads the camera through helpers.stableProjection.
+ *
  * Contrast is WCAG 2.x relative luminance (helpers.contrastRatio); AA
  * needs 4.5:1 for text of this size. "Distinct from the canvas" means the
  * measured fill sits at least 8 levels (of 255) below white in some
@@ -41,9 +46,11 @@ import {
   openOverview,
   runningOverlayAnimations,
   sampleCanvas,
-  settleCamera,
+  stableProjection,
   transitionDurations,
   waitForBand,
+  waitForPaintedCanvas,
+  waitForScenery,
   zoomToBand,
 } from "./helpers";
 
@@ -97,9 +104,11 @@ const computedColours = async (page: Page, selector: string, property = "color")
 const isGreenPx = ([r, g, b]: number[]) => g > r + 8 && g > b + 8;
 const colourHex = (entry: string) => hexOf(entry.split(",").map(Number));
 
-/** The four fills as painted at the overview. */
+/** The four fills as painted at the overview — once the canvas has painted and the scenery has landed. */
 const paintedFills = async (page: Page) => {
   const parks = await fetchData<File>(page, "/data/parks.geojson");
+  await waitForPaintedCanvas(page, { point: POINTS.land, label: "the land sample [144.75, −37.55]" });
+  await waitForScenery(page);
   const projection = await fitProjection(page);
   const parkFeature = parks.features.find((f) => f.properties.name === "ROYAL PARK");
   expect(parkFeature, "ROYAL PARK in parks.geojson").toBeDefined();
@@ -180,6 +189,7 @@ test.describe("palette amendment (VISUAL-FIDELITY-ROUND §2): label contrast aga
   test("the perimeter is painted in the legend's perimeter tone at vertices of the shipped boundary", async ({ page }) => {
     await openOverview(page, 1_500);
     const metro = await fetchData<File>(page, "/data/metro-boundary.geojson");
+    await waitForPaintedCanvas(page, { point: POINTS.land, label: "the land sample [144.75, −37.55]" });
     const projection = await fitProjection(page);
     const swatch = toHex(await page.locator(".u-swatch-perimeter").first().evaluate((element) => getComputedStyle(element).borderTopColor));
     const free = freeCanvas(page);
@@ -235,15 +245,15 @@ test.describe("the reset button (VISUAL-FIDELITY-ROUND §2 B.6): \"Metropolitan 
     const reset = page.getByRole("button", { name: RESET_NAME });
     await expect(reset, `a button named "${RESET_NAME}"`).toBeVisible();
     const metro = await fetchData<File>(page, "/data/metro-boundary.geojson");
-    const opening = await fitProjection(page);
+    // read each camera once it has stopped: the scale must agree across three
+    // fits 500 ms apart (sparse frames on a software-GL engine can fool a
+    // two-read settle — PR #48, Firefox phone read the opening 2.2 % off)
+    const opening = await stableProjection(page);
     // leave the overview with the public zoom buttons, then reset
-    await zoomToBand(page, "locality");
-    await page.waitForTimeout(300);
+    await zoomToBand(page, "locality"); // (its own settle; too few markers remain on screen to fit a projection here)
     await reset.click();
     await waitForBand(page, "overview");
-    await settleCamera(page);
-    await page.waitForTimeout(500);
-    const after = await fitProjection(page);
+    const after = await stableProjection(page);
     expect(Math.abs(after.scale - opening.scale) / opening.scale, "the reset restores the opening scale (within 1 %)").toBeLessThanOrEqual(0.01);
     // the whole derived boundary is back inside the interface-free canvas (CONTRACTS §5.4 paddings)
     const box = bboxOf(metro.features[0].geometry);

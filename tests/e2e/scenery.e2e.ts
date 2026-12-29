@@ -18,7 +18,13 @@
  *      position is linear in longitude and in the Mercator ordinate of
  *      latitude (helpers.fitProjection). Residuals must be ≤ 1 CSS px.
  *      No import from src/map/**, no map instance.
- *   3. Hide the DOM overlays (visibility only), screenshot the page,
+ *   3. Wait until the canvas has PAINTED (helpers.waitForPaintedCanvas:
+ *      the land sample is no longer pure white, polled every 250 ms for up
+ *      to 30 s) and until the scenery has landed (helpers.waitForScenery:
+ *      the bay is blue). A software-GL engine can place every DOM overlay
+ *      seconds before the first painted frame (PR #48, WebKit on CI); a
+ *      blank canvas after 30 s fails naming the engine and the colour.
+ *   4. Hide the DOM overlays (visibility only), screenshot the page,
  *      decode the PNG inside the page (an <img> drawn into a 2D canvas,
  *      no PNG dependency) and classify the pixels of each patch.
  *
@@ -85,6 +91,8 @@ import {
   openOverview,
   sampleCanvas,
   settleCamera,
+  waitForPaintedCanvas,
+  waitForScenery,
   type Patch,
   type PatchStats,
 } from "./helpers";
@@ -189,17 +197,20 @@ test.describe("scenery at the metropolitan overview (spec §9.2, §9.3; round-2 
       y2: Math.ceil(Math.max(parkCornerA.y, parkCornerB.y) + 1),
     };
 
-    // the scenery streams in after the opening (phase 3): give the bay up to 10 s to turn blue
     const read = async () =>
       sampleCanvas(page, [around("bay", bay, PATCH_RADIUS), parkWindow, around("regional", regional, PATCH_RADIUS), around("land", land, PATCH_RADIUS)]);
-    let sample = await read();
-    if (!isBlue(sample.patches[0].median)) {
-      await expect
-        .poll(async () => isBlue((await read()).patches[0].median), { timeout: 10_000, intervals: [500], message: "Port Phillip Bay turns blue once the scenery has landed" })
-        .toBe(true)
-        .catch(() => undefined); // reported below with every reading
-      sample = await read();
+    // a software-GL engine paints seconds after the overlays are placed: wait
+    // for the land tone, then for the scenery (phase 3) — the bay turning blue;
+    // each wait fails naming the engine and the sampled colour, never a skip
+    await waitForPaintedCanvas(page, { point: SAMPLES.land, label: "the land sample [144.75, −37.55]" });
+    try {
+      await waitForScenery(page);
+    } catch (error) {
+      const blank = await read();
+      testInfo.annotations.push({ type: "scenery", description: `while waiting for the scenery: ${blank.patches.map(describe).join("\n")}` });
+      throw error;
     }
+    const sample = await read();
     const byId = Object.fromEntries(sample.patches.map((patch) => [patch.id, patch]));
     const report = sample.patches.map(describe).join("\n");
     testInfo.annotations.push({
@@ -254,6 +265,8 @@ test.describe("scenery at the locality band (spec §8.4: water and parks at ever
     await flyToLocalityBand(page, "parkville"); // Royal Park lies in the Parkville locality
     await settleCamera(page);
     await page.waitForTimeout(1_500);
+    // the markers that anchor a projected probe are off screen here: wait on the window itself
+    await waitForPaintedCanvas(page, { patch: centralWindow(page), label: "the central window after flying to Parkville" });
     const sample = await sampleCanvas(page, [centralWindow(page)]);
     const report = describe(sample.patches[0]);
     testInfo.annotations.push({ type: "scenery", description: `parkville locality band — ${report}` });

@@ -19,6 +19,9 @@ import { waitForMap } from "./helpers";
  */
 const ready = (page: Page) => waitForMap(page);
 
+/** sub-pixel float drift between renders of an unmoved camera (WebKit on CI) */
+const IDLE_TOLERANCE_PX = 0.5;
+
 /** Puts the camera on a suburb (selection camera) and clears the selection again. */
 const landOn = async (page: Page, query: string, displayName: string) => {
 	const input = page.getByTestId("search-box").locator("input");
@@ -126,20 +129,27 @@ test("clicking a suburb that is already fully in view does not move the map", as
 	// opening state) before the click
 	await landOn(page, "carlton", "Carlton");
 
-	// wait for the camera to settle, then read the
-	// label's position: camera moves rewrite the transform, so an unchanged
-	// transform after the click is an unmoved map
+	// wait for the camera to be idle, then read the label's position: camera
+	// moves rewrite the transform, so an unchanged transform after the click
+	// is an unmoved map. "Idle" is three identical reads 400 ms apart: on a
+	// software-GL engine (WebKit on CI, PR #48) frames are sparse and two
+	// quick reads can agree between two frames of a flight still running
 	const carlton = page.locator(".suburb-label").filter({ hasText: /^Carlton$/ });
-	let previous = "";
-	await expect
-		.poll(async () => {
-			const t = (await carlton.evaluate((e) => e.style.transform)) ?? "";
-			const settled = t !== "" && t === previous;
-			previous = t;
-			return settled;
-		}, { timeout: 20_000 })
-		.toBe(true);
-	const before = await carlton.evaluate((e) => e.style.transform);
+	const idleTransform = async () => {
+		const reads: string[] = [];
+		await expect
+			.poll(
+				async () => {
+					const t = (await carlton.evaluate((e) => e.style.transform)) ?? "";
+					reads.push(t);
+					return t !== "" && reads.length >= 3 && reads.slice(-3).every((r) => r === t);
+				},
+				{ timeout: 30_000, intervals: [400, 400, 400], message: "Carlton's label transform is idle (three identical reads 400 ms apart)" },
+			)
+			.toBe(true);
+		return reads.at(-1) ?? "";
+	};
+	const before = await idleTransform();
 	const box = await carlton.boundingBox();
 	expect(box, "Carlton label must have a box").not.toBeNull();
 	if (box === null) return;
@@ -172,9 +182,20 @@ test("clicking a suburb that is already fully in view does not move the map", as
 	} else {
 		await page.mouse.click(x, y);
 	}
-	await page.waitForTimeout(2500);
-
 	await expect(page.locator(".suburb-label.is-selected")).toHaveCount(1);
-	const after = await carlton.evaluate((e) => e.style.transform);
-	expect(after, "Carlton was fully in view; the map must not move").toBe(before);
+	const after = await idleTransform();
+	// an unmoved map re-projects the label to the same pixel; WebKit can
+	// report the same position with a few hundredths of a pixel of float
+	// drift between renders (PR #48: 935.791992 → 935.834909 px), so the
+	// comparison tolerates 0.5 px on each axis — a real camera move
+	// displaces the label by at least a pixel
+	const parse = (transform: string) => {
+		const match = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(transform);
+		expect(match, `a translate transform, got "${transform}"`).not.toBeNull();
+		return match ? [Number(match[1]), Number(match[2])] : [Number.NaN, Number.NaN];
+	};
+	const [bx, by] = parse(before);
+	const [ax, ay] = parse(after);
+	expect(Math.abs(ax - bx), `Carlton was fully in view; the map must not move (x: ${bx.toFixed(3)} → ${ax.toFixed(3)} px, tolerance ${IDLE_TOLERANCE_PX} px)`).toBeLessThanOrEqual(IDLE_TOLERANCE_PX);
+	expect(Math.abs(ay - by), `Carlton was fully in view; the map must not move (y: ${by.toFixed(3)} → ${ay.toFixed(3)} px, tolerance ${IDLE_TOLERANCE_PX} px)`).toBeLessThanOrEqual(IDLE_TOLERANCE_PX);
 });

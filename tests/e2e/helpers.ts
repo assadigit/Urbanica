@@ -333,3 +333,99 @@ export const sampleCanvas = async (page: Page, patches: Patch[]): Promise<{ png:
 };
 
 export const hexOf = (rgb: number[]) => `#${rgb.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
+
+const browserOf = (page: Page) => page.context().browser()?.browserType().name() ?? "unknown browser";
+
+const whiteShare = (patch: PatchStats) => {
+  const total = Object.values(patch.classes).reduce((a, b) => a + b, 0);
+  return total === 0 ? 1 : patch.classes.white / total;
+};
+
+/**
+ * Waits until MapLibre has PAINTED the canvas — not merely created it.
+ * `mapReady` only proves the canvas element exists with a size; on a
+ * software-GL engine (WebKit on the CI runners) the first frames can
+ * arrive seconds after the DOM overlays are placed, and a sample taken
+ * then reads pure white (PR #48: Royal Park's window was 672 white px on
+ * WebKit desktop and phone while every label was already on screen).
+ *
+ * Polls a patch every 250 ms until fewer than half of its pixels are
+ * pure white: either a geographic point projected through the current
+ * view (the markers must be on screen for the fit) or a fixed patch.
+ * After `timeout` it FAILS, naming the engine and the sampled colour —
+ * a blank canvas is never skipped silently, so a runner on which an
+ * engine never paints the overview is seen, not hidden.
+ *
+ * @returns the last patch statistics
+ */
+export const waitForPaintedCanvas = async (
+  page: Page,
+  options: { point?: [number, number]; patch?: Patch; label: string; timeout?: number },
+): Promise<PatchStats> => {
+  const timeout = options.timeout ?? 30_000;
+  let patch: Patch;
+  if (options.point) {
+    const centre = (await fitProjection(page)).project(options.point);
+    patch = around("paint-probe", centre, 4);
+  } else if (options.patch) {
+    patch = options.patch;
+  } else {
+    throw new Error("waitForPaintedCanvas needs a point or a patch");
+  }
+  const deadline = Date.now() + timeout;
+  let last: PatchStats | null = null;
+  while (Date.now() < deadline) {
+    last = (await sampleCanvas(page, [patch])).patches[0];
+    if (whiteShare(last) < 0.5) return last;
+    await page.waitForTimeout(250);
+  }
+  throw new Error(
+    `${browserOf(page)}: the canvas is still blank at ${options.label} (patch ${patch.x1},${patch.y1}–${patch.x2},${patch.y2} CSS px) after ${timeout / 1000} s — sampled median ${last ? hexOf(last.median) : "n/a"}, ${last ? `${Math.round(whiteShare(last) * 100)} % white` : "no sample"}; the DOM overlays render but the map has not painted`,
+  );
+};
+
+/**
+ * Waits until the scenery has landed at the overview: the bay sample
+ * (Port Phillip Bay, [144.95, −38.30]) is blue. The scenery streams in
+ * after the opening hierarchy (phase 3), so a painted land tone does not
+ * imply painted water. Fails after `timeout`, naming the engine and the
+ * sampled colour.
+ */
+export const waitForScenery = async (page: Page, timeout = 30_000): Promise<PatchStats> => {
+  const centre = (await fitProjection(page)).project([144.95, -38.3]);
+  const patch = around("bay", centre, 4);
+  const deadline = Date.now() + timeout;
+  let last: PatchStats | null = null;
+  const isBlue = ([r, g, b]: number[]) => b > r + 10 && b >= g;
+  while (Date.now() < deadline) {
+    last = (await sampleCanvas(page, [patch])).patches[0];
+    if (isBlue(last.median)) return last;
+    await page.waitForTimeout(250);
+  }
+  throw new Error(
+    `${browserOf(page)}: Port Phillip Bay at [144.95, −38.30] is still not blue after ${timeout / 1000} s — sampled median ${last ? hexOf(last.median) : "n/a"} (${last ? `${Math.round(whiteShare(last) * 100)} % white` : "no sample"}); the scenery (water, parks, regional context) has not painted`,
+  );
+};
+
+/**
+ * A projection read once the camera has stopped: the fitted scale must
+ * agree across `reads` consecutive fits spaced 500 ms apart (1.5 s without
+ * movement by default). Under software GL frames are sparse, so two reads
+ * 300 ms apart can both fall between two frames of a running flight and
+ * agree by accident (PR #48: the Firefox phone reset read the opening
+ * scale 2.2 % off). Fails after `timeout` with the scales seen.
+ */
+export const stableProjection = async (page: Page, options: { reads?: number; timeout?: number } = {}): Promise<Projection> => {
+  const reads = options.reads ?? 3;
+  const deadline = Date.now() + (options.timeout ?? 30_000);
+  const scales: number[] = [];
+  let latest: Projection | null = null;
+  while (Date.now() < deadline) {
+    latest = await fitProjection(page);
+    scales.push(latest.scale);
+    const window = scales.slice(-reads);
+    if (window.length === reads && Math.max(...window) / Math.min(...window) - 1 < 1e-3) return latest;
+    await page.waitForTimeout(500);
+  }
+  throw new Error(`${browserOf(page)}: the camera did not settle within ${options.timeout ?? 30_000} ms — scales seen (px/°): ${scales.map((s) => s.toFixed(3)).join(", ")}`);
+};
