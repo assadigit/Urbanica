@@ -35,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Carwatha College, Silverton Primary",
+      "source": "https://en.wikipedia.org/wiki/Noble_Park_North,_Victoria",
+      "date": "2026-12-29"
     }
   }
 }

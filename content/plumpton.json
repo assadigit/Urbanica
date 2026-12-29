@@ -35,7 +35,10 @@
       "date": "2026-12-30"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Over 12,000 planned jobs",
+      "source": "https://en.wikipedia.org/wiki/Plumpton,_Victoria",
+      "date": "2026-12-29"
     }
   }
 }
