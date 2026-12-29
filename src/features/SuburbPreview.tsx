@@ -56,7 +56,14 @@ export function SuburbPreview({
 								icon={tile}
 								value={officialRent.value}
 								badge={officialRent.badge}
-								meta={officialRent.yearLine}
+								meta={
+									<>
+										{officialRent.yearLine}
+										{officialRent.indexLine !== undefined && (
+											<span className="u-tile-meta-row">{officialRent.indexLine}</span>
+										)}
+									</>
+								}
 							/>
 						);
 					}
