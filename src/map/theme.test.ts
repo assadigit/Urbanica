@@ -113,7 +113,9 @@ describe("the palette amendment (round 2)", () => {
 		expect(theme.centralCity).toBe("#1f3a5f");
 		expect(theme.centralCityInk).toBe("#1f3a5f");
 		expect(theme.centreDot).toBe("#1f3a5f");
-		expect(theme.lockLabel).toBe("#6b7280");
+		// #6b7280 in the amendment measured 4.23:1 on the regional fill; the
+		// caption is a hair darker so it clears 4.5:1 there as well
+		expect(theme.lockLabel).toBe("#5c6270");
 		expect(theme.accentTeal).toBe(theme.perimeter);
 		// the active land reads distinctly from the white canvas at every zoom
 		expect(contrast(theme.land, theme.canvas)).toBeGreaterThan(1.08);
@@ -149,6 +151,7 @@ describe("label contrast on every fill (WCAG 2.2 AA, spec §10)", () => {
 
 	it("the lock caption and the central-city pill reach 4.5:1 on their own grounds", () => {
 		expect(contrast(theme.lockLabel, "#ffffff")).toBeGreaterThanOrEqual(4.5);
+		expect(contrast(theme.lockLabel, theme.regionalLand)).toBeGreaterThanOrEqual(4.5);
 		expect(contrast("#ffffff", theme.centralCityInk)).toBeGreaterThanOrEqual(
 			4.5,
 		);

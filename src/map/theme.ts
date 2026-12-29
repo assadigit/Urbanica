@@ -14,8 +14,9 @@
  * councilLabel ≥ 9.70:1 at full emphasis and ≥ 5.05:1 at the transition
  * floor (zoomBands.ts COUNCIL_FADE_FLOOR); label 4.72:1 (selection tint,
  * the lowest fill); waterLabel 4.79:1; parkLabel 4.56:1; streetLabel
- * 4.85:1; centreLabel 8.23:1; lockLabel 4.83:1 on the white pill it sits
- * on. theme.test.ts recomputes every pair.
+ * 4.85:1; centreLabel 8.23:1; lockLabel 6.11:1 on the white pill it
+ * sits on (5.35:1 on the regional fill). theme.test.ts recomputes every
+ * pair.
  */
 
 export const theme = {
@@ -109,8 +110,13 @@ export const theme = {
 	precinctLabel: "#6b5728",
 	/** the CBD callout pill: navy ground with white text (11.5:1) and its leader line */
 	centralCityInk: "#1f3a5f",
-	/** "Outside MVP coverage" lock marker and text — ≥ 4.5:1 on the white pill it sits on; sparse, never inside active coverage */
-	lockLabel: "#6b7280",
+	/**
+	 * "Outside MVP coverage" lock marker and text — 6.11:1 on the white pill
+	 * it sits on and 5.35:1 on the regional fill beneath (the amendment's
+	 * #6b7280 measured 4.83 on white but 4.23 on the regional tone); sparse,
+	 * never inside active coverage
+	 */
+	lockLabel: "#5c6270",
 } as const;
 
 export const mapTypography = {

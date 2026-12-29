@@ -30,7 +30,7 @@
 	--u-water: #4a5f73;
 	--u-park-label: #40694a;
 	--u-street-label: #565c6b;
-	--u-lock-label: #6b7280;
+	--u-lock-label: #5c6270;
 	--u-panel: rgba(255, 255, 255, 0.94);
 	--u-border: #e2e6ec;
 	--u-shadow: 0 1px 4px rgba(29, 29, 31, 0.12);
@@ -488,7 +488,7 @@
 /* "Outside MVP coverage" lock markers (spec §9.2, §10): a small padlock and
    a short caption on a white pill, placed on regional councils next to the
    perimeter where the regional context is still faintly visible. Grey on
-   white (4.83:1); never inside active coverage; at most three. */
+   white (6.11:1); never inside active coverage; at most three. */
 .lock-markers {
 	position: absolute;
 	inset: 0;
