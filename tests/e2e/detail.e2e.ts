@@ -163,7 +163,7 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
     { key: "spa-fallback", name: "the SPA fallback answers 200 text/html, as Cloudflare does", status: 200 },
     { key: "404", name: "the server answers 404", status: 404 },
   ] as const) {
-    test(`(a) a missing tile inside the source bounds draws nothing and logs no error — ${answer.name}`, async ({ page }) => {
+    test(`(a) a missing tile inside the source bounds draws nothing and logs no error — ${answer.name}`, async ({ page }, testInfo) => {
       const meta = await fetchData<DetailMeta>(page, "/data/detail.json");
       const gap = await findGapTile(page, meta.bounds);
       if (answer.key === "404") {
@@ -188,10 +188,11 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
       if (answer.key === "spa-fallback") {
         expect(errors, "console errors and page errors").toEqual([]);
       } else {
-        // Chromium logs every 404 response itself, before any script sees it; that line, at the tile's URL, is the only one allowed
+        // Chromium logs every 404 response itself, before any script sees it; that line, at the tile's URL, is the only one allowed.
+        // Firefox does not log the line the same way (PR #61 CI), so only Chromium requires it; the invariant on every engine is the next assertion
         const browserLog = (entry: { kind: string; text: string; url: string }) =>
           entry.kind === "console" && /^Failed to load resource/.test(entry.text) && entry.url.endsWith(gap.path);
-        expect(errors.filter(browserLog).length, "the browser's own 404 line for the tile").toBeGreaterThan(0);
+        if (testInfo.project.name.startsWith("chromium")) expect(errors.filter(browserLog).length, "the browser's own 404 line for the tile").toBeGreaterThan(0);
         expect(errors.filter((entry) => !browserLog(entry)), "console errors other than the browser's 404 line, and page errors").toEqual([]);
       }
     });
