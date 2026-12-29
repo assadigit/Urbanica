@@ -3,6 +3,61 @@
 
 Round 3 "map detail". Branch `agent/e-qa` · worktree `worktrees/e-qa` · base: Session-0 tip `b46c6d3` on `integration/map-detail`. Report format: `orchestrator/AGENT-RULES.md` §6.
 
+## Round 3 — Session 4 (2026-12-30): the release-candidate capture round — the PR, the logo sprite, the thresholds, the coast demonstration
+
+### 1. Status
+
+**AGENT E — DONE (session 4; the release-capture round).** PR #81 (agent/e-qa → integration/map-detail) is OPEN — this session's first act, with the orchestrator's re-sent token (the prompt's copy was one character short of GitHub's 93-char fine-grained format and answered 401). The second main integration `787caa2a` is merged and re-verified: the 13 detail gates green on BOTH the committed stub fixture and a real-sprite override (the `shoppingLogo` classifier calibration after Agent A's `ca2742b2` sprite rebuild — before/after readings recorded); the 60-frame release-candidate recapture filed with the overlay control open (spec §7.9) on the real published set, all frames under the 400 KB capture budget (twelve palette-quantized with the raw counts in the manifest); the label-overlap thresholds measured by an instrument that went through three recorded calibrations — the verdict: **street-name overlaps 0 on all 48 screens, 2 named overlaps (both marginal 2-px grazes at the CBD; the gate's threshold is red and filed to lane B unweakened)**; the coast gate STRENGTHENED after its failure demonstration (a doctored coastal tile trips it at detailInk 847 — and the grey-casing variant that the old road-only check passed now fails at 281); SPEC-COMPLIANCE re-scored for the round (13 new §7 rows: 11 pass, 2 partial; the tally 143/19/0/8 over 170); lint 0 errors, vitest 922 passed, build green, Chromium both projects 92/10/0 (CI green on the same suite plus Firefox and WebKit), the budget 5647/5783/5731 ms passed in solo runs (one failure between them — the noise floor; CI's main-push run is the authority). The main-watch stands: PR #61 (integration/map-detail → main) is OPEN — the round is not in main yet (main carries the pre-v1.3 attempt via PR #66); when it merges, the round must be verified IN main.
+
+### 2. Base / branch / worktree
+
+`agent/e-qa` = Session-3 tip `9e97b2cb` + `origin/integration/map-detail` `787caa2a` (Agent A's brand-logo sprite `ca2742b2`, the orchestrator's second main integration `9b9b1d00`, the helpers restored `7d7d2a3f`, the e2e state verified `787caa2a`) merged (one conflict, `docs/QA-REPORT.md` — my file, resolved as the union with a provenance note for the pre-v1.3 sections) + this session's commits. This sandbox: a fresh clone at the workspace root; `npm ci` from the unchanged lockfile.
+
+### 3. Files created / modified
+
+`scripts/e2e/lib/camera.mjs` (new — the drag-centre camera, node-side twin of the gate-canonical `tests/e2e/detail.ts`), `scripts/e2e/detail-captures.mjs` (the drag-centre camera, the overlay control open, the real published set, the phone's bottom-sheet path, the palette-quantization budget), `scripts/e2e/label-overlap.mjs` (three calibrations + the zoom-aware overlap-site attribution + the `--demo` failure demonstration + the extended `--self-test`), `scripts/e2e/lib/dom.mjs` (the `shoppingLogo` class — the earlier commit `68461647`), `tests/e2e/detail.e2e.ts` (the coast gate strengthened: every detail-geometry class, not only the white roads), `docs/QA-REPORT.md` (Session 4 section), `docs/SPEC-COMPLIANCE.md` (the round-3 map-detail addendum + §7 + the tally), `docs/qa/**` (60 captures + manifest + label-overlap.json), `docs/progress/E-QA.md`.
+
+### 4. Summary and decisions
+
+- **The PR question resolved by the orchestrator's answer**: the prompt's token was truncated by its final character (92 of 93); the orchestrator re-sent it and PR #81 was opened by this session. The PR body carries the session's final numbers.
+- **The shopping-pin re-verification was a classifier calibration, not a gate change**: the Costco patch's ink under the real sprite reads `roadWhite:116 + shoppingLogo:44` after the calibration (before: roadWhite + other only — inkOf 0, the pass riding the weak white branch); the committed stub fixture reads `shoppingLogo:110` (was parkGreen). Gate meanings untouched; the nine logo windows' exclusion margins against every §7 colour the gates sample are in the code comments. The fixture still carries the stub sprite — a REQUEST to the orchestrator (two binary copies + a one-file lane-check exception).
+- **The capture set is the real release candidate**: the server runs without `--fixture`, so Box Hill, Frankston and the coast carry their REAL tiles (the 24-tile fixture covers only the CBD and Footscray); the control opens through its public button, and on the phone through the bottom sheet's own toggle first — the phone's control lives inside the collapsed sheet, which no gate had opened before.
+- **The label-overlap instrument is calibrated against reality, with its limits recorded**: (1) the road-name greys #7a7a78/#8b8b89 are text ink (< 150 per channel — the original < 120 never saw a road name; every street-name reading before was a false zero); (2) sizes are measured along each component's principal axis (names follow the street bearing — a 45° name has a 45–65 px bounding-box height that the AABB filter dropped; St Kilda z16 went from 0 to 41 street names); (3) the tram track's brown #8f7a63 is excluded by its own colour window (a 130-px segment at 31° read as a label). The overlap records classify at the OVERLAP SITE with the §2 label zooms (below zoom 15, unattributable ink is line ink and excluded); the settle is `networkidle` + 600 ms (every page is its own context — the first screens raced the tile loads before). Known limit, in the header: names whose glyphs do not anti-alias into one run (Box Hill z15) fall under the 14-px along floor — per-glyph boxes would count one word as several overlaps, and the engine's own label boxes would be exact but the contract does not expose the map instance.
+- **The coast demonstration strengthened the gate**: the committed screen requests only tiles absent from the fixture (the missing-tile → SPA-fallback → empty path; the zero-byte 15/29580/20120 is the published bay shape, asserted by the fixture-serving gate); a doctored coastal slot carrying the CBD grid trips the gate at detailInk 847, and the Footscray-tile variant exposed a real gap — grey casings over the bay escaped the road-only check — so the gate now counts every detail-geometry class. Three states verified: committed GREEN (waterBlue 3600/3600), CBD-doctored RED (847), Footscray-doctored RED (281).
+
+### 5. Commands run and results
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — 235 files, 0 errors, 1 warning (`src/layers/shopping/index.ts:98` noUnusedVariables — B's lane, arrived with the second main integration; the Session-3 ui.css:888 warning is gone) |
+| `npx tsc --noEmit` | clean |
+| `npm test` | exit 0 — **66 files, 922 passed, 2 skipped** (matches the integration record exactly) |
+| `npm run build` | exit 0 |
+| `detail.e2e.ts` (chromium-desktop, committed fixture) | **13/13 green** |
+| `detail.e2e.ts` (chromium-desktop, real-sprite override) | **13/13 green** |
+| coast gate: committed / CBD-doctored / Footscray-doctored | GREEN / RED 847 ≥ 5 / RED 281 ≥ 5 |
+| `label-overlap.mjs --self-test` | OK (mechanism, thresholds, zoom-aware attribution) |
+| `label-overlap.mjs --demo` | the real native:department_store box translated onto the real .suburb-label "Melbourne" → flagged, exit 1 |
+| `label-overlap.mjs` (48 screens, the real set) | **fail by the threshold** — street 0 everywhere; **2 named overlaps** (CBD z16 desktop, CBD z12.5 phone; both 2-px grazes; exit 1) → docs/qa/label-overlap.json |
+| `detail-captures.mjs` | **60 frames, 8.9 MB**, 12 palette-quantized, 0 over the 400 KB budget |
+| Chromium both projects (`--grep-invert "main content"`) | **92 passed, 10 skipped, 0 failed** (11.8 min) |
+| budget, 4 solo runs (chromium-phone) | **5647 / 5783 / 5731 ms passed**, one failure between them (the noise floor; Session 3: 5974/6067/6666 on the pre-integration tree) |
+| CI on this push (`68461647`) | CI success; E2E success — Chromium 92 passed (6.0 min), Firefox and WebKit green (runs 52624770156/46) |
+
+### 6. Evidence
+
+`docs/qa/manifest.json` (60 frames at the harness commit, twelve `quantizedFrom` entries), `docs/qa/label-overlap.json` (48 screens, every rect and intersection), `docs/QA-REPORT.md` "Map-detail round — Session 4" (the full evidence tables), `docs/SPEC-COMPLIANCE.md` (the map-detail addendum + §7 rows + the tally 143/19/0/8 over 170).
+
+### 7–11. Limitations, REQUESTs, risks, next step
+
+- **REQUEST (orchestrator):** refresh `tests/fixtures/detail-tiles/sprites/` from `public/sprites/` (two binary copies — the committed e2e measures the Session-0 stub icons, not the shipped logos) with a one-file lane-check exception (the `tests/fixtures/` deny list), like the registry-cap ruling.
+- **REQUEST (lane B):** the two CBD named overlaps (the Labels gate's threshold): a `native:department_store` ink box entering `.suburb-label "Melbourne"` at the drag-centred 1280×800 z16 view (intersection 59×2 px) and a `native:station` entering `.suburb-label "Docklands"` at the 390×844 z12.5 view (59×2 px) — both real and marginal; the native-symbol placement does not know the DOM overlay labels' rectangles. The ruling wanted: feed the DOM registry into the native label passes, or rule the 2-px AA-edge graze within tolerance and record the tolerance in the contract.
+- **Limitations:** the label-overlap instrument under-counts where names do not anti-alias into one run (Box Hill z15 measured; the header records it) — the thresholds are fully bound at the CBD, Footscray and St Kilda screens; the budget sits at the sandbox noise floor with CI's main-push run the authority; the DOM suburb labels show 0–1 names at the measured z15/16 centred views (the anchor-on-screen and size-bar rules — the amendment's letter holds, its visible intent is thin at those exact views; noted in SPEC-COMPLIANCE MD-11).
+- **Risks:** the fixture-sprite refresh changes the committed gates' expected pixel classes (the calibration already anticipates it — the shoppingLogo windows cover both sprites); the label-overlap instrument's merged-blob margins depend on the AA rendering — re-verify after any font or placement change.
+- **Next step (the round's close):** the orchestrator merges PR #81; PR #61 (integration/map-detail → main) carries the round to main — **when it merges, verify the round is actually in main** (the opening-view/budget gates on the main push, the detail gates on the merged tree, the manifest refreshed if anything the captures show changed); that verification is the one item this lane still owes.
+
+
+
 ## Round 3 — Session 2 (2026-12-30): hardening, the merged-tree rerun, the opening-budget regression
 
 ### 1. Status

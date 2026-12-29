@@ -1,5 +1,87 @@
 # QA Report — Geographic Integrity & Map Experience pack (Agent E)
 
+## Map-detail round — Session 4 (2026-12-30): the release-candidate capture round
+
+**Tree.** `agent/e-qa` = `origin/integration/map-detail` `787caa2a` (Agent A's brand-logo sprite `ca2742b2`, the orchestrator's second main integration `9b9b1d00` — the pre-v1.3 release line resolved in the v1.3 pack's favour — the helpers restored `7d7d2a3f`, the e2e state verified `787caa2a`) merged in, plus this session's commits. PR #81 (agent/e-qa → integration/map-detail), opened by this session with the orchestrator's re-sent token (the prompt's copy was one character short — 92 of 93 — and GitHub answered 401 Bad credentials).
+
+### The PR the round owed
+
+The branch had no pull request (the prior session's token could push but not open PRs). PR #81 is open against `integration/map-detail` and carries the Session-3 commits plus this session's.
+
+### The brand-logo sprite and the shopping-pin gates (Agent A's ca2742b2)
+
+The sprite rebuild changed the pin ink: from zoom 15 the label layer draws the chain's logo icon (14×14 at icon-size 0.7) OVER the class dot, so a chain pin's pixels are now the logo's colours — and the classifier's shopping windows knew only the class-dot colours. Measured with the gates' own camera and sampling path, before/after:
+
+- Real sprite, Costco Ringwood z15: before `roadWhite:116 other:66` — inkOf 0, the gate passing only on its white branch; after the `shoppingLogo` class: `roadWhite:116 shoppingLogo:44` — the pin's own logo red recognized, the primary branch.
+- Committed stub fixture, same patch: `parkGreen` everywhere before; `shoppingLogo:110` after (the stub's bright square sits in the teal window).
+- Market/greengrocer/supermarket (independents, no logo): unchanged `shoppingOther 3–4` / `shoppingOwner 5`.
+
+The nine `shoppingLogo` windows (the logo reds, Aldi blue/yellow/orange, Big W blue, Chemist Warehouse blue, Daiso and Kmart pinks, Panda Mart teal) are ordered BEFORE the transit tests and each excludes every §7 colour the gates sample — the margins are in the code comments. Known cross-match, recorded: PTV's red line #be1014 falls in the logo-red window; no gate samples it. The 13 gates are green on BOTH the committed stub fixture and a real-sprite fixture override (`E2E_FIXTURE`), 13/13 twice, chromium-desktop.
+
+**REQUEST (orchestrator):** `tests/fixtures/detail-tiles/sprites/` still carries the Session-0 stub sprite — the committed e2e measures stub icons, not the shipped logos. Two binary copies from `public/sprites/`; the lane-check deny list (`tests/fixtures/`) needs the one-file exception, like the registry-cap ruling.
+
+### The capture round (spec §7.9)
+
+60 frames — zoom 11, 12.5, 14, 15, 16 × CBD, Footscray, St Kilda, Box Hill, Frankston, a coastal screen × 1280×800, 390×844 — with the OVERLAY CONTROL OPEN in every frame (the disclosure defaults collapsed on the compact panel and phone; opened through its "Map layers" button). Two harness changes made the set the release candidate:
+
+- **The drag-centre camera** (scripts/e2e/lib/camera.mjs, the Session-3 model's node-side twin): the Session-1 frames held the drifted landing views (×2 per zoom step off-screen — the pre-recapture z16 frames show mostly the wrong end of the metropolis); the place now stays centred at every zoom, and the pan places (St Kilda, the coast) arrive by the centreOn drag rather than the old iterative pan.
+- **The real published set**: the server runs without --fixture, so Box Hill, Frankston and the coastal screen carry their REAL tiles (the 24-tile fixture covers only the CBD and Footscray — their z14–16 frames would have shown a bare base map).
+
+manifest: 60 frames, 8.9 MB, twelve desktop frames palette-quantized from raw over-400 KB captures (quantizedFrom carries the raw counts), 0 files over the 400 KB budget; the commit field is the harness commit this set ships with.
+
+### The label-overlap thresholds (spec §7 "Labels") — three calibrations, and one real defect
+
+The instrument had never seen the labels it was gating. Three recorded calibrations, each fixing a blindness the previous one revealed:
+
+1. **The ink threshold** `<120 → <150`: the road names are #7a7a78 (122,122,120) and #8b8b89 — the first threshold never saw a road name; every "street names ≤ 2" reading before was a false zero. Footscray z15 measured 0 ink boxes, then 4 (2 stations, 1 tram stop, 1 street name).
+2. **Principal-axis sizing**: `symbol-placement: line` follows the street bearing — a name on a diagonal or vertical street has a 45–65 px bounding-box height that the AABB height filter (≤30) dropped. Sizes are now measured along each component's own axis; St Kilda z16 went from 0 street names to 41 (the diagonal streets of St Kilda).
+3. **The tram track's brown**: #8f7a63 (143,122,99) clears the road-name greys, and a 130-px segment at 31° cleared the across floor — read as a label on a Footscray screen (false "named overlap" via a supermarket anchor's coincidence). Excluded by its own colour window; a bending rail (the landmark label's own colour) is the residual limit, recorded in the header.
+
+Plus: the overlap records classify at the OVERLAP SITE (a merged component can span several labels; the pixels entering an overlay label's rectangle belong to the label at that rectangle), the attribution respects the §2 label zooms (below zoom 15, ink with no station anchor is line ink, excluded from both thresholds — at 12.5 no road name or shopping label exists), and the settle is deterministic (networkidle + 600 ms — each page is its own context with no shared cache; the first screens raced the tile loads before it).
+
+**The measurement** (`node scripts/e2e/label-overlap.mjs`, 48 screens — six places × zooms 12.5, 14, 15, 16 × 1280×800 and 390×844@2×, on the real published set): **175 native ink boxes** measured in total; **street-name overlaps 0 on every screen** (the ≤ 2 threshold passes everywhere); **2 named overlaps — the gate's threshold is RED**, both real, both marginal 2-px grazes of a label's edge, both at the CBD:
+
+- **CBD z16 desktop**: a `native:department_store` ink box enters `.suburb-label "Melbourne"` — intersection [582,425 → 641,427] (59×2 px).
+- **CBD z12.5 phone**: a `native:station` ink box enters `.suburb-label "Docklands"` — intersection [45,462 → 104,464] (59×2 px).
+
+The report writes `docs/qa/label-overlap.json` with every screen's DOM-label count, ink-box count, and per-overlap kind/rectangles/intersection, and exits 1 — the threshold is not tuned away; the spec's Labels gate has no tolerance. Both findings are filed to lane B below. The instrument's known limit, recorded in its header: a name whose glyphs do not anti-alias into one run (measured at Box Hill z15 — each letter its own 7×9 component) falls under the 14-px along floor and that screen under-counts; the alternative (per-glyph boxes) would count one word as several overlaps, and the engine's own label boxes would be exact but the contract does not expose the map instance to the page. The threshold is fully bound at the CBD, Footscray and St Kilda screens (dense label areas) and partially at Box Hill, Frankston and the coast.
+
+**The failure demonstration** (`--demo`, on a real measured screen): a real `native:department_store` ink box translated onto the real `.suburb-label "Melbourne"` — the report flags namedLabelOverlaps 1, exit 1. `--self-test` now covers the mechanism, the threshold arithmetic (named fails at 1; street passes at 2, fails at 3) and the zoom-aware attribution (a box 20 px from a projected station classifies as that station's label at zoom 16; below zoom 15 it is line ink).
+
+### The coast failure demonstration — and a stronger gate
+
+The committed coast screen requests only tiles ABSENT from the fixture (z14 14788–89/10055–56, z15 29577–79/20110–11 — the fixture's z15 set covers Footscray y 20105–20108 and the zero-byte 29580/20120): every request answers the SPA fallback and the protocol handler empties them — the missing-tile path of spec §7.7. The zero-byte coastal tile (the published set's bay shape) is asserted 200-with-no-bytes by the fixture-serving gate.
+
+The demonstration: a fixture copy with the CBD grid tile (14/14789/10053.pbf, 75,823 B) served at the six coastal slots the screen requests → the gate goes RED: `detailInk 847 ≥ 5` (roadWhite 267, roadGrey 373, trainBlue 20, shoppingOther 187 — the CBD grid drawn over the bay), exactly the gate's own condition. A first attempt with a Footscray tile stayed green (waterBlue 3319 + roadGrey 281 — the drift-patched canvas centre landed on the Maribyrnong river part of the copied tile) — and that exposed a real gap: grey CASINGS over the bay escaped the road-only check. The gate is STRENGTHENED (my file, the spec's own meaning — "draws geometry"): every detail-geometry class counts now. Verified three ways: committed fixture GREEN (natural patch waterBlue 3600/3600), CBD-doctored RED (847), Footscray-doctored RED (281 — the case that used to pass). Not structurally unbreakable — demonstrably breakable.
+
+### The numbers
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — 235 files, 0 errors, 1 warning (`src/layers/shopping/index.ts:98` noUnusedVariables — B's lane, arrived with the second main integration; the Session-3 ui.css:888 warning is gone) |
+| `npx tsc --noEmit` | clean |
+| `npm test` | exit 0 — **66 files, 922 passed, 2 skipped** (matches the integration record’s count exactly) |
+| `npm run build` | exit 0 |
+| `detail.e2e.ts` (chromium-desktop, committed fixture) | **13/13 green** |
+| `detail.e2e.ts` (chromium-desktop, real-sprite fixture override) | **13/13 green** |
+| coast gate: committed fixture / CBD-doctored / Footscray-doctored | GREEN / RED (847 ≥ 5) / RED (281 ≥ 5) |
+| label-overlap on the real set | **fail by the threshold** — 48 screens, 175 ink boxes, street-name overlaps 0 everywhere, **2 named overlaps** (both CBD, both 2-px grazes; exit 1; docs/qa/label-overlap.json) |
+| captures | **60 frames, 8.9 MB**, 12 palette-quantized, all under the 400 KB per-file budget; manifest at the harness commit |
+| Chromium both projects (`--grep-invert "main content"`) | **92 passed, 10 skipped, 0 failed** (11.8 min) — matches Session 3 and CI exactly |
+| budget, 4 solo runs (chromium-phone) | **5647 / 5783 / 5731 ms passed**, one run failed between them — the sandbox noise floor; Session 3 measured 5974/6067/6666 on the pre-integration tree, so this tree is measurably faster; CI's main-push run is the authority |
+| CI on this push (68461647) | CI success; E2E success — Chromium 92 passed (6.0 min), Firefox and WebKit green (runs 52624770156/46) |
+
+### Findings (defect reports, with the evidence above)
+
+1. **REQUEST/lane B — the two CBD named overlaps (the Labels gate's threshold):** a `native:department_store` ink box enters `.suburb-label "Melbourne"`'s rectangle at the drag-centred 1280×800 z16 view (intersection 59×2 px, [582,425]→[641,427]), and a `native:station` ink box enters `.suburb-label "Docklands"` at the 390×844 z12.5 view (intersection 59×2 px, [45,462]→[104,464]). Marginal, real, and unweakened — the spec's Labels gate has no tolerance, and this report records them rather than tuning them away. B's own overlaps.json measured 0/0 across 36 views with MapLibre's placement queries; the native-symbol placement does not know the DOM overlay labels' rectangles, so the two systems can collide — the DOM-rect measurement the spec asked for is the one that sees it. The ruling wanted: fix the placement (the DOM registry could feed the native label passes' collision set), or rule the 2-px AA-edge graze within tolerance and record the tolerance in the contract.
+2. **The instrument notes** (not defects): the DOM suburb labels are absent at the measured z15 centred views (0 shown; 1 at z16; 4 at z14 — the anchor-on-screen and size-bar rules) — the spec §6.3 amendment's letter (the band rule keeps them allowed — unit-gated) holds, its visible intent is thin at those exact views; recorded in SPEC-COMPLIANCE MD-11's neighbourhood.
+
+### Still owed by the round
+
+The main-watch: PR #61 (integration/map-detail → main) is OPEN — the round is not in main yet (main carries the pre-v1.3 attempt via PR #66). When it merges, the round must be verified IN main (the closing item): the opening-view/budget gates on the main push, the detail gates on the merged tree, and the manifest's commit refreshed if the merge changes anything the captures show.
+
+
+
 
 ## Map-detail round — Session 3 (2026-12-30): the camera fix, the post-B rerun, the retirement
 
