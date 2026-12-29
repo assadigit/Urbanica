@@ -1,0 +1,33 @@
+<!-- Cremorne, Victoria: the Infobox Australian place template as the article carried it on 2026-12-29 (scripts/media/build-facts.mjs) -->
+{{Infobox Australian place
+| name      = Cremorne
+| image     = Shops on church street richmond.jpg
+| caption   = Commercial shopfronts along Church Street
+| state     = vic
+| type      = suburb
+| lga       = City of Yarra
+| alternative_location_map = Australia Victoria metropolitan Melbourne
+| coordinates = {{coord|37.830|S|144.993|E|display=inline,title}}
+| elevation = 13
+| area      = 0.7
+| city      = Melbourne
+| est       = {{Start date|df=yes|1853|12|10}}<ref>{{cite news |url=http://nla.gov.au/nla.news-article10852833 |title=CREMORNE. |newspaper=[[The Argus (Melbourne)]] |issue=19,898 |location=Victoria, Australia |date=30 April 1910 |access-date=6 June 2018 |page=7 |via=National Library of Australia}}</ref><ref>{{cite news |url=http://nla.gov.au/nla.news-article63613661 |title=VICTORIA. |newspaper=[[Illustrated Sydney News]] |volume=I |issue=6 |location=New South Wales, Australia |date=12 November 1853 |access-date=6 June 2018 |page=3 |via=National Library of Australia}} ''...The Argus gives a very lengthened descriptive account of the Cremorne Gardens, at Richmond, in reference to which we give the following short extract:-"They are not only beautiful and pleasant, but, if well conducted, must prove to the general public of this crowded city a means of healthful and rational enjoyment."The gardens will not be formally opened to the public till the first Saturday of December, on which occasion the gross amount of profits will be handed'over by Mr. Ellis, the proprietor, to the Melbourne Hospital, for the benefit of that institution...''</ref><ref>{{cite news |url=http://nla.gov.au/nla.news-article2238350 |title=CREMORNE GARDENS, MELBOURNE. |newspaper=[[The Courier (Hobart)]] |volume=XXVII |issue=2107 |location=Tasmania, Australia |date=19 November 1853 |access-date=6 June 2018 |page=2 |via=National Library of Australia}}</ref>
+| postcode  = 3121
+| pop       = 2,158
+| pop_year  = {{CensusAU|2021}}
+| pop_footnotes = <ref name="abs">{{Census 2021 AUS | id = SAL20670 | name = Cremorne (Vic.) (Suburbs and Localities) | accessdate = 18 July 2022 | quick = on}}</ref>
+| fedgov    = [[Division of Melbourne|Melbourne]]
+| stategov  = [[Electoral district of Richmond (Victoria)|Richmond]]
+| near-nw   = [[East Melbourne]]
+| near-n    = [[Richmond, Victoria|Richmond]]
+| near-ne   = [[Richmond, Victoria|Richmond]]
+| near-w    = [[Melbourne central business district|Melbourne CBD]]
+| near-e    = [[Richmond, Victoria|Richmond]]
+| near-sw   = [[South Yarra]]
+| near-s    = [[South Yarra]]
+| near-se   = [[South Yarra]]
+| dist1     = 2 
+| location1 = [[Melbourne central business district|Melbourne]]
+| local_map = yes
+| zoom      = 13
+}}

@@ -1,0 +1,74 @@
+<!-- Frankston, Victoria: the Infobox Australian place template as the article carried it on 2026-12-29 (scripts/media/build-facts.mjs) -->
+{{Infobox Australian place
+| type = Suburb 
+| name = Frankston
+|native_name=''Karrum Karrum'' ([[Boonwurrung language|Boonwurrung]])| state = vic
+|native_name_lang=| city = Melbourne
+| image = Frankston CBD and Pier.JPG
+| caption = Frankston Pier and Central Business District viewed from the base of Olivers Hill in 2015.
+| image_alt =
+| alternative_location_map = Australia Victoria metropolitan Melbourne
+| relief =
+| coordinates = {{coord|38|8|0|S|145|7|0|E|display=inline,title}}
+| pushpin_map_caption =
+| pushpin_label_position =
+| map_alt =
+| poprank =
+| density =
+| density_footnotes =
+| established = 29 May 1854
+| established_footnotes =
+| abolished =
+| gazetted =
+| postcode = 3199
+| elevation = 11
+| elevation_footnotes =
+| area = 20.8
+| area_footnotes =
+| timezone = [[Time in Australia|AEST]]
+| utc = +10
+| timezone-dst = [[Time in Australia|AEDT]]
+| utc-dst = +11
+| dist1 = 39
+| dir1 = south-east
+| location1 = [[Melbourne central business district]]
+| dist2 = 21
+| dir2 = south-west
+| location2 = [[Dandenong]]
+| dist3 = 11
+| dir3 = north-east
+| location3 = [[Mornington, Victoria|Mornington]]
+| dist4 = 21
+| dir4 = north-west
+|location5=[[Cranbourne, Victoria|Cranbourne]]| location4 = [[Hastings, Victoria|Hastings]]
+|dist5=17|dir5=south-west| lga = [[City of Frankston|Frankston City]]
+| seat =
+| region =
+| county = [[County of Mornington|Mornington]]
+| division =
+| stategov = [[Electoral district of Frankston|Frankston]]
+| fedgov = [[Division of Dunkley|Dunkley]]
+| visitation_num =
+| visitation_year =
+| visitation_footnotes =
+| managing_authorities =
+| url =
+| maxtemp =
+| maxtemp_footnotes =
+| mintemp =
+| mintemp_footnotes =
+| rainfall =
+| rainfall_footnotes =
+| near-n = [[Seaford, Victoria|Seaford]]
+| near-ne = [[Frankston North]]
+| near-e = [[Langwarrin]]
+| near-se = [[Langwarrin South]]
+| near-s = [[Frankston South]]
+| near-sw = ''Port Phillip''
+| near-w = ''[[Port Phillip]]''
+| near-nw = ''Port Phillip''
+| near = Frankston
+| footnotes =
+| local_map = yes
+| zoom      = 11
+}}
