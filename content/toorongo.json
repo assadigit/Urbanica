@@ -1,0 +1,29 @@
+{
+  "suburbId": "toorongo",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality within the Shires of Baw Baw and Yarra Ranges",
+    "source": "https://en.wikipedia.org/wiki/Toorongo",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

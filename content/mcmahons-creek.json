@@ -1,0 +1,38 @@
+{
+  "suburbId": "mcmahons-creek",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality on Warburton–Woods Point Road bordering the Yarra Ranges National Park",
+    "source": "https://en.wikipedia.org/wiki/McMahons_Creek,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Warburton–Woods Point Road",
+      "source": "https://en.wikipedia.org/wiki/McMahons_Creek,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Old Federal Mill",
+      "source": "https://en.wikipedia.org/wiki/McMahons_Creek,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Heritage-listed mill, winch sites",
+      "source": "https://en.wikipedia.org/wiki/McMahons_Creek,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

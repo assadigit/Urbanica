@@ -1,0 +1,35 @@
+{
+  "suburbId": "cora-lynn",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality 68 km south-east of Melbourne in the Shire of Cardinia",
+    "source": "https://en.wikipedia.org/wiki/Cora_Lynn,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality",
+      "source": "https://en.wikipedia.org/wiki/Cora_Lynn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Football, netball club",
+      "source": "https://en.wikipedia.org/wiki/Cora_Lynn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

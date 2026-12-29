@@ -1,0 +1,32 @@
+{
+  "suburbId": "heath-hill",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality 79 km south-east of Melbourne across the Baw Baw and Cardinia shires",
+    "source": "https://en.wikipedia.org/wiki/Heath_Hill,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality",
+      "source": "https://en.wikipedia.org/wiki/Heath_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

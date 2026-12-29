@@ -1,0 +1,41 @@
+{
+  "suburbId": "flinders",
+  "guideLine": {
+    "status": "draft",
+    "value": "Seaside town where Western Port meets Bass Strait, with heritage pier and golf club",
+    "source": "https://en.wikipedia.org/wiki/Flinders,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shopping, B&Bs, hotel-motel",
+      "source": "https://en.wikipedia.org/wiki/Flinders,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "782 bus from Frankston",
+      "source": "https://en.wikipedia.org/wiki/Flinders,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Flinders Pier, Mushroom Reef",
+      "source": "https://en.wikipedia.org/wiki/Flinders,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Weedy sea dragon diving",
+      "source": "https://en.wikipedia.org/wiki/Flinders,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

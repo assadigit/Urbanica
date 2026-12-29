@@ -1,0 +1,35 @@
+{
+  "suburbId": "powelltown",
+  "guideLine": {
+    "status": "draft",
+    "value": "Timber mill town in the Little Yarra Valley, with the Powelltown Tramway Rail Trail",
+    "source": "https://en.wikipedia.org/wiki/Powelltown",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Powelltown Tramway Rail Trail",
+      "source": "https://en.wikipedia.org/wiki/Powelltown",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Historic tramway walking trails",
+      "source": "https://en.wikipedia.org/wiki/Powelltown",
+      "date": "2026-12-29"
+    }
+  }
+}

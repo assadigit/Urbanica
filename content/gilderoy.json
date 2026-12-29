@@ -1,0 +1,32 @@
+{
+  "suburbId": "gilderoy",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality west of Powelltown on the Yarra Junction Noojee Road",
+    "source": "https://en.wikipedia.org/wiki/Gilderoy,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Yarra Junction-Noojee Road",
+      "source": "https://en.wikipedia.org/wiki/Gilderoy,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

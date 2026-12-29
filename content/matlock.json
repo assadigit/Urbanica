@@ -1,0 +1,41 @@
+{
+  "suburbId": "matlock",
+  "guideLine": {
+    "status": "draft",
+    "value": "Former gold township, once the highest in Victoria, on the Great Dividing Range",
+    "source": "https://en.wikipedia.org/wiki/Matlock,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Remnants of gold township",
+      "source": "https://en.wikipedia.org/wiki/Matlock,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "On Walhalla Road",
+      "source": "https://en.wikipedia.org/wiki/Matlock,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Matlock Hill Historical Area",
+      "source": "https://en.wikipedia.org/wiki/Matlock,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Snow shelter, cemetery remnants",
+      "source": "https://en.wikipedia.org/wiki/Matlock,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}
