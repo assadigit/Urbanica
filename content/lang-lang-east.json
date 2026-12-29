@@ -29,7 +29,10 @@
       "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Heathland plant zone",
+      "source": "https://www.cardinia.vic.gov.au/cardinia-plant-zone-guide",
+      "date": "2026-12-30"
     },
     "essentials": {
       "status": "draft",

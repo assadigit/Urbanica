@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "1950s–60s garden-suburban housing",
+      "source": "https://hdp-au-prod-app-ban-shapingbanyule-files.s3.ap-southeast-2.amazonaws.com/2117/1262/8818/Garden_Suburban_6.pdf",
+      "date": "2026-12-30"
     },
     "transport": {
       "status": "draft",

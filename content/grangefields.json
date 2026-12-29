@@ -29,10 +29,16 @@
       "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Fulham Park cottage remnants",
+      "source": "https://www.melton.vic.gov.au/files/assets/public/v/1/services/building-planning-amp-transport/strategic-planning/studies-strategies-guidelines/heritage-study/heritage-studies-and-hos/ho135-former-fulham-park-statement-of-significance.pdf",
+      "date": "2026-12-30"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Melton East PSP gazetted",
+      "source": "https://conversations.melton.vic.gov.au/draft-Melton-East-PSP",
+      "date": "2026-12-30"
     }
   }
 }

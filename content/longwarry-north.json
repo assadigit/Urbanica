@@ -1,17 +1,26 @@
 {
   "suburbId": "longwarry-north",
   "guideLine": {
-    "status": "placeholder"
+    "status": "draft",
+    "value": "Rural farms north of Longwarry along Princes Way, near its public hall",
+    "source": "https://www.bawbawshire.vic.gov.au/files/assets/public/safe-system-assessment-princes-way-and-intersection-upgrade.pdf",
+    "date": "2026-12-30"
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Tarago River reserves",
+      "source": "https://www.bawbawshire.vic.gov.au/files/sharedassets/public/v/1/environment/documents/nature-oyd.pdf",
+      "date": "2026-12-30"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Rural farming locality",
+      "source": "https://www.bawbawshire.vic.gov.au/files/assets/public/safe-system-assessment-princes-way-and-intersection-upgrade.pdf",
+      "date": "2026-12-30"
     },
     "transport": {
       "status": "draft",
@@ -20,10 +29,16 @@
       "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Thornell's Reserve woodland",
+      "source": "https://www.bawbawshire.vic.gov.au/files/sharedassets/public/v/1/environment/documents/nature-oyd.pdf",
+      "date": "2026-12-30"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Longwarry North Public Hall",
+      "source": "https://www.bawbawshire.vic.gov.au/files/assets/public/safe-system-assessment-princes-way-and-intersection-upgrade.pdf",
+      "date": "2026-12-30"
     }
   }
 }

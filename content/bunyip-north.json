@@ -29,10 +29,16 @@
       "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Near Bunyip State Park",
+      "source": "https://www.planningpanels.vic.gov.au/panels-and-committees/projects/bunyip-north-quarry-inquiry-and-advisory-committee",
+      "date": "2026-12-30"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Mount Cannibal Reserve nearby",
+      "source": "https://www.planningpanels.vic.gov.au/panels-and-committees/projects/bunyip-north-quarry-inquiry-and-advisory-committee",
+      "date": "2026-12-30"
     }
   }
 }

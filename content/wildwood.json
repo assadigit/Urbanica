@@ -35,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Martin Dillon Reserve",
+      "source": "https://www.hume.vic.gov.au/files/sharedassets/public/v/1/residents/health-waste-and-environment/2013_fauna_survey_final_report_-_biosis.pdf",
+      "date": "2026-12-30"
     }
   }
 }
