@@ -516,3 +516,39 @@ export async function sampleDetailPatches({ b64, patches }) {
   }
   return { image: [image.width, image.height], scale: [sx, sy], patches: out };
 }
+
+/**
+ * Hides EVERYTHING except the map canvas: the map's own DOM overlays AND
+ * the app shell around it (header, panel, search box, zoom buttons —
+ * outside .maplibregl-map, so setCanvasOnly does not reach them; their
+ * dark text otherwise reads as "canvas ink" in pixel measurements).
+ * Restored by the same call with `false`.
+ * @param {boolean} on
+ * @returns {number} how many elements were hidden
+ */
+export function setCanvasOnlyDeep(on) {
+  const canvas = document.querySelector(".maplibregl-canvas");
+  if (!canvas) return 0;
+  const SELECTOR = "[data-e2e-canvas-only-deep='1']";
+  if (on) {
+    const keep = new Set();
+    for (let node = canvas; node; node = node.parentElement) keep.add(node);
+    let hidden = 0;
+    for (const element of document.querySelectorAll("body *")) {
+      if (keep.has(element) || canvas.contains(element) || element.closest(SELECTOR)) continue;
+      if (element.style.visibility !== "hidden") {
+        element.setAttribute("data-e2e-canvas-only-deep", "1");
+        element.style.visibility = "hidden";
+        hidden++;
+      }
+    }
+    return hidden;
+  }
+  let restored = 0;
+  for (const element of document.querySelectorAll(SELECTOR)) {
+    element.style.visibility = "";
+    element.removeAttribute("data-e2e-canvas-only-deep");
+    restored++;
+  }
+  return restored;
+}

@@ -28,7 +28,7 @@
  * coordinates.
  */
 import { expect, type Page } from "@playwright/test";
-import { sampleDetailPatches, setCanvasOnly } from "../../scripts/e2e/lib/dom.mjs";
+import { sampleDetailPatches, setCanvasOnlyDeep } from "../../scripts/e2e/lib/dom.mjs";
 import { waitForMap } from "./helpers";
 import {
   fixtureRoads,
@@ -161,7 +161,8 @@ export type PatchSample = {
 
 /** Canvas-only patch samples: DOM overlays hidden, screenshot decoded and classified in the page. */
 export const sampleAt = async (page: Page, patches: { id: string; x: number; y: number; r: number }[]) => {
-  await page.evaluate(setCanvasOnly, true);
+  const hidden = await page.evaluate(setCanvasOnlyDeep, true);
+  expect(hidden, "the shell and map overlays are hidden for the canvas-only capture").toBeGreaterThan(0);
   try {
     await page.waitForTimeout(150);
     const png = await page.screenshot({ type: "png" });
@@ -171,7 +172,7 @@ export const sampleAt = async (page: Page, patches: { id: string; x: number; y: 
     });
     return result.patches as PatchSample[];
   } finally {
-    await page.evaluate(setCanvasOnly, false);
+    await page.evaluate(setCanvasOnlyDeep, false);
   }
 };
 
