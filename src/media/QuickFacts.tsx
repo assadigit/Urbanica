@@ -71,11 +71,14 @@ export function lineBudget(variant: MediaVariant): LocationOptions | undefined {
 export function QuickFacts({
 	facts,
 	variant,
+	budget,
 }: {
 	facts: SuburbFacts;
 	variant: MediaVariant;
+	/** Replaces the variant's own first-line budget (the compact face's one-line fallback). */
+	budget?: LocationOptions;
 }) {
-	const line = locationLine(facts, lineBudget(variant));
+	const line = locationLine(facts, budget ?? lineBudget(variant));
 	if (variant === "compact") {
 		/* Two lines at the 312 px panel width: the location string plus
 		   " · Facts: Wikipedia" wraps to two lines and never gets a third;

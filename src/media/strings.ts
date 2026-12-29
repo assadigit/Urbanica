@@ -80,6 +80,16 @@ export type LocationOptions = {
 export const NARROW_LINE_BUDGET: LocationOptions = { maxLength: 75 };
 
 /**
+ * The budget of the compact face's one-line fallback (the second step of
+ * useCompactFit, when the two-line block does not fit the panel): the 312 px
+ * column holds about 58 characters at 12 px in the sandbox's DejaVu Sans,
+ * and " · Facts: Wikipedia" takes 19 of them, so the parts get 38 — the
+ * distance alone for most suburbs ("3 km north of the city"), the
+ * population line for the CBD, whose LGA string alone is 42 characters.
+ */
+export const COMPACT_LINE_BUDGET: LocationOptions = { maxLength: 38 };
+
+/**
  * Line 1: "11 km south-east of the city · City of Bayside · Postcode 3186".
  * Parts in a fixed order: the distance (which needs both a distance above
  * zero and a direction — the CBD itself has distanceKm 0 and none, so it is
