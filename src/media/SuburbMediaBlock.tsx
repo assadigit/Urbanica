@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import "./media.css";
 import { Attached, FactsCredit, lineBudget, QuickFacts } from "./QuickFacts";
 import { PhotoPlaceholder, SuburbPhoto } from "./SuburbPhoto";
-import { hasFactsText, mt } from "./strings";
+import { COMPACT_LINE_BUDGET, hasFactsText, mt } from "./strings";
+import { useCompactFit } from "./useCompactFit";
 import type { MediaVariant } from "./useMediaLayout";
 import { useMediaLayout } from "./useMediaLayout";
 import { useMedia } from "./useMedia";
@@ -30,7 +31,11 @@ export type SuburbMediaProps = {
  *            facts, one credit line under; the block adds 94.8 px with
  *            D's grid gap for a two-line credit.
  *  - compact (short desktop windows): only the first fact line with its
- *            credit inline — 28.8 px, inside the 30 px the panel has spare.
+ *            credit inline — 28.8 px when it wraps to two lines; when that
+ *            pushes D's "Read the full guide" button out of the panel (on
+ *            main since the official rent tile's year line, 29 December
+ *            2026: 8 px of slack at a 620 px window), one line (14.4 px),
+ *            then nothing — see useCompactFit.
  *
  * Nothing shows while the files load or when the suburb has neither facts
  * nor a photo, so D's layout never shifts for a missing block. Both files
@@ -50,6 +55,9 @@ export default function SuburbMediaBlock({
 			: compact
 				? "compact"
 				: "thumb";
+	/* The compact face steps down (two lines → one line → nothing) until D's
+	   guide button is back inside the panel; measured before paint. */
+	const fit = useCompactFit(variant === "compact" && !loading, suburbId);
 	/* Facts with nothing to say (no LGA, postcodes, population or area —
 	   distanceKm 0 without a direction) count as no facts, under the same
 	   first-line budget the variant renders with. */
@@ -58,6 +66,9 @@ export default function SuburbMediaBlock({
 	if (loading) return null;
 	if (variant === "compact" && lines === null) return null;
 	if (lines === null && photo === null) return null;
+	/* Step 2 of the compact fit: nothing fits — an empty, hidden root, so
+	   the hook keeps the panel for a later resize. */
+	const hidden = variant === "compact" && fit.step === 2;
 
 	/* One credit line under every photo (the credit must stay visible):
 	   "Photo: <artist> · Wikimedia Commons · <licence>" with the Commons
@@ -101,7 +112,14 @@ export default function SuburbMediaBlock({
 	}
 
 	return (
-		<div className="u-media" data-testid="suburb-media" data-variant={variant}>
+		<div
+			className="u-media"
+			data-testid="suburb-media"
+			data-variant={variant}
+			data-fit={variant === "compact" ? fit.step : undefined}
+			ref={fit.ref}
+			hidden={hidden || undefined}
+		>
 			{variant === "thumb" && (
 				<div className="u-media-row">
 					{photo !== null && <SuburbPhoto photo={photo} variant="thumb" />}
@@ -112,9 +130,14 @@ export default function SuburbMediaBlock({
 					)}
 				</div>
 			)}
-			{/* Compact: the first fact line with its credit inline, nothing else. */}
-			{variant === "compact" && lines !== null && (
-				<QuickFacts facts={lines} variant="compact" />
+			{/* Compact: the first fact line with its credit inline, nothing else —
+			    one line when the two-line block does not fit (useCompactFit). */}
+			{variant === "compact" && lines !== null && fit.step < 2 && (
+				<QuickFacts
+					facts={lines}
+					variant="compact"
+					budget={fit.step === 1 ? COMPACT_LINE_BUDGET : undefined}
+				/>
 			)}
 			{(variant === "banner" || variant === "page") && (
 				<>

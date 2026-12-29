@@ -8,8 +8,11 @@
  *   2. a photo is visible on a suburb full page (deep link /suburbs/carlton),
  *      with its credit link;
  *   3. the compact preview panel (windows ≤ 880 px tall) still shows its
- *      "Read the full guide" button fully inside the visible panel at a 620 px
- *      window — the measured slack there is 30 px (docs/progress/F.md);
+ *      "Read the full guide" button fully inside the visible panel at 620,
+ *      640 and 880 px windows — the facts block steps down (two lines, one
+ *      line, nothing; useCompactFit) until it does, since main's official
+ *      rent tile took the slack the two-line block was sized for
+ *      (docs/progress/F.md);
  *   4. at the three sizes the lane was checked at (1440×900, 1280×640,
  *      390×844) a tier-1 suburb, a tier-2 suburb and a suburb without a photo
  *      render the quick facts, and a photo only where one exists.
@@ -75,6 +78,7 @@ const panelFit = (page) =>
 			panelScroll: panel.scrollHeight,
 			button: b ? { top: Math.round(b.top), bottom: Math.round(b.bottom) } : null,
 			variant: panel.querySelector('[data-testid="suburb-media"]')?.getAttribute("data-variant") ?? null,
+			fit: panel.querySelector('[data-testid="suburb-media"]')?.getAttribute("data-fit") ?? null,
 			facts: panel.querySelector(".u-media-facts")?.textContent ?? "",
 			credit: panel.querySelector(".u-media-credit")?.textContent ?? null,
 		};
@@ -192,12 +196,21 @@ try {
 			const page = await ctx.newPage();
 			await page.goto(`${BASE}/`, { waitUntil: "load" });
 			await selectSuburb(page, name);
-			await page.waitForSelector('[data-testid="preview-panel"] [data-testid="suburb-media"]', { timeout: 15_000 });
+			/* attached, not visible: a block that fits nowhere is hidden (useCompactFit step 2) */
+			await page.waitForSelector('[data-testid="preview-panel"] [data-testid="suburb-media"]', { timeout: 15_000, state: "attached" });
 			await page.waitForTimeout(600);
-			const fit = await panelFit(page);
+			let fit = await panelFit(page);
 			const slack = fit.button ? fit.panelBottom - fit.button.bottom : null;
-			check(fit.compact && slack !== null && slack >= 0, `${w}×${h} ${name}: compact panel keeps "Read the full guide" inside the panel (${slack} px to spare; variant ${fit.variant}; facts "${fit.facts}")`);
+			const fitName = { "0": "two lines", "1": "one line", "2": "nothing" };
+			check(fit.compact && slack !== null && slack >= 0, `${w}×${h} ${name}: compact panel keeps "Read the full guide" inside the panel (${slack} px to spare; the facts block shows ${fitName[fit.fit ?? "2"]}${fit.facts ? ` — "${fit.facts}"` : ""})`);
 			if (fit.compact) check(fit.credit === null || !fit.credit.includes("Photo:"), `${w}×${h} ${name}: compact panel shows no photo or photo credit`);
+			/* A window grown taller gets the facts back: the panel is re-measured (ResizeObserver). */
+			if (w === 1280 && h === 620) {
+				await page.setViewportSize({ width: 1280, height: 880 });
+				await page.waitForTimeout(400);
+				fit = await panelFit(page);
+				check(fit.fit !== null && fit.fit !== "2" && fit.facts !== "", `${w}×620 → 880 ${name}: the facts are shown again when the window grows (${fitName[fit.fit ?? "2"]}; "${fit.facts}")`);
+			}
 			await page.close();
 		}
 		await ctx.close();
