@@ -244,14 +244,21 @@ test.describe("zoom bands (CONTRACTS §5.3)", () => {
 });
 
 test.describe("interface contract (CONTRACTS §6)", () => {
-  test("the scope card states the coverage and context entries with the data's names, and no UGB entry", async ({ page }) => {
+  test("the map legend states the coverage and context entries with the data's names, and no UGB entry", async ({ page }) => {
     const [lgas, centres] = await Promise.all([
       fetchData<LgaFile>(page, "/data/lgas.geojson"),
       fetchData<CentresFile>(page, "/data/strategic-centres.geojson"),
     ]);
     await openOverview(page);
-    const card = await openSurface(page, "scope-card");
-    const text = (await card.textContent()) ?? "";
+    // the legend is the floating map card (MAP-INTERACTION-AND-LEGEND-SPEC §5),
+    // no longer the scope card; on phones it starts collapsed, so the trigger
+    // is opened before it is read
+    const legend = page.getByTestId("map-legend");
+    await expect(legend, "map legend").toBeVisible();
+    const toggle = legend.locator("button[aria-expanded]").first();
+    if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
+    await page.waitForTimeout(300);
+    const text = (await legend.textContent()) ?? "";
     expect(text).toContain(`Metropolitan Melbourne — ${lgas.features.length} council areas (active coverage)`);
     expect(text).toContain("Outside MVP coverage — regional context");
     const calloutName = (await listVisible(page, ".cbd-callout"))[0]?.text;
