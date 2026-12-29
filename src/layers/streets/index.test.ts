@@ -4,7 +4,6 @@ import {
 	streetLabelClasses,
 	streetLabelFilter,
 	streetLabelMinZoom,
-	streetsMinZoom,
 	textAABB,
 	toStreetCandidates,
 } from "./index";
@@ -19,7 +18,9 @@ const line = (name: string, cls: string | undefined, coords: number[][]) => ({
 
 describe("street label data", () => {
 	it("labels appear only once the streets themselves are named", () => {
-		expect(streetLabelMinZoom).toBeGreaterThan(streetsMinZoom);
+		// the GL street layers are gone (src/layers/detail draws the roads
+		// from zoom 14); the DOM overlay's own floor stays 15.5 until the
+		// native road names of Session 2 replace it
 		expect(streetLabelMinZoom).toBe(15.5);
 	});
 
