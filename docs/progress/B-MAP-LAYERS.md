@@ -218,5 +218,8 @@ Deviations from the amendment's values, with the reason: `label` and `centreLabe
 - `label` / `waterLabel` / `centreLabelFuture` / `lockLabel` differ from the amendment's table values by a hair for AA on every fill (§2); `docs/SPEC-COMPLIANCE.md` should cite #585e6a / #4a5f73 / #5c6270.
 - The budget gate is at the bar in this sandbox on both the base and this branch; the deferral of the lock placement and the dropped shadow are the two keeps.
 
-### 8. Next step once this PR merges
+### 8. Pull request
+PR #47 — https://github.com/assadigit/Urbanica/pull/47 (`agent/b-map-fidelity` → `integration/visual-fidelity`), head `67990cf` + this link.
+
+### 9. Next step once this PR merges
 None pending on this lane; after Agent C adds `map.lockAriaLabel`, `src/map/mapStrings.ts` collapses to a `t()` call.
