@@ -5,7 +5,7 @@
   "description": "Every knob of the data pipeline in scripts/data/. The build scripts contain pipeline logic only; source URLs, licences, thresholds and zooms live here. Semantic invariants that plain JSON Schema cannot express (bbox ordering, tileZooms[0] <= tileZooms[1], the 31 metro names being unique) are checked by scripts/data/data.test.mjs. The retired coverage knobs (metro.extraLgasInsideUrbanGrowthBoundary, metro.bboxWgs84, dropBelowAreaM2, sources.urbanGrowthArea) are rejected: the active coverage is the dissolve of the 31 complete LGA polygons (docs/GEOGRAPHIC-SCOPE.md).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["city", "metro", "geography", "inner", "streets", "stations", "landmarks", "water", "parks", "userAgent", "simplify", "sources"],
+  "required": ["city", "metro", "geography", "inner", "streets", "stations", "landmarks", "water", "parks", "detail", "transit", "shopping", "userAgent", "simplify", "sources"],
   "properties": {
     "$schema": { "type": "string" },
     "city": { "type": "string", "minLength": 1 },
@@ -245,6 +245,244 @@
       },
       "description": "Park fetch envelope and display thresholds; parks are clipped to the 31-LGA coverage built by build-geography.mjs."
     },
+    "detail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "metroBoundary", "protomapsBuild", "protomapsUrl", "tileZooms", "extractZooms", "cacheDir", "pmtilesCli", "pmtilesReleaseUrl", "concurrency", "clipGrid", "layers", "properties", "roadKinds", "landmarkKinds", "stopKinds", "shopKinds", "waterKinds", "landuseKinds", "nameOptionalKinds", "budgets"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "metroBoundary": { "type": "string", "minLength": 1, "description": "The dissolved 31-LGA perimeter; tiles are the Web-Mercator squares that touch it." },
+        "protomapsBuild": { "type": "string", "pattern": "^\\d{8}$", "description": "The Protomaps daily build date (YYYYMMDD) the tiles are cut from." },
+        "protomapsUrl": { "$ref": "#/$defs/httpUrl" },
+        "tileZooms": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "enum": [14, 15] }, "description": "The detail tile zooms; the contract fixes 14 and 15 (zoom 16 overzooms)." },
+        "extractZooms": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0, "maximum": 15 }, "description": "The zoom band of the pmtiles extract (z12 cut for the network view; only tileZooms are curated)." },
+        "cacheDir": { "type": "string", "minLength": 1, "description": "Where the extract and the go-pmtiles binary are cached (absolute or repo-relative)." },
+        "pmtilesCli": { "type": "string", "minLength": 1, "description": "'auto' resolves $URBANICA_PMTILES_CLI, the cache dir, /tmp/pmtiles and PATH, then falls back to the pinned release download." },
+        "pmtilesReleaseUrl": { "$ref": "#/$defs/httpUrl", "description": "The go-pmtiles release tarball downloaded when no binary is found." },
+        "concurrency": { "type": "integer", "minimum": 1, "description": "Parallel tile reads for the direct remote fallback." },
+        "clipGrid": { "type": "integer", "minimum": 2, "description": "Sample grid per tile edge for the polygon-based tile enumeration used by the remote fallback." },
+        "layers": { "$ref": "#/$defs/kindList", "description": "Exactly the four contract layers, in draw order." },
+        "properties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["roads", "pois", "water", "landuse"],
+          "properties": {
+            "roads": { "$ref": "#/$defs/kindList" },
+            "pois": { "$ref": "#/$defs/kindList" },
+            "water": { "$ref": "#/$defs/kindList" },
+            "landuse": { "$ref": "#/$defs/kindList" }
+          },
+          "description": "The properties kept per layer, in contract order (optional ones only when the feature has them)."
+        },
+        "roadKinds": { "$ref": "#/$defs/kindList", "description": "roads.kind values (the five Protomaps kinds)." },
+        "landmarkKinds": { "$ref": "#/$defs/kindList", "description": "Contract section 2 landmark kinds written to pois." },
+        "stopKinds": { "$ref": "#/$defs/kindList", "description": "station, tram_stop, bus_stop, taxi." },
+        "shopKinds": { "$ref": "#/$defs/kindList", "description": "The shop kinds written to pois, always with a name." },
+        "waterKinds": { "$ref": "#/$defs/kindList", "description": "Natural water kinds kept (swimming pools, fountains and reefs are dropped)." },
+        "landuseKinds": { "$ref": "#/$defs/kindList", "description": "The small-park land-use kinds (contract section 1)." },
+        "nameOptionalKinds": { "$ref": "#/$defs/kindList", "description": "pois kinds that may carry no name (bus_stop, taxi)." },
+        "budgets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["maxBytes", "maxLargestTileBytes", "maxFilesUnderData"],
+          "properties": {
+            "maxBytes": { "type": "integer", "minimum": 1, "description": "Bytes under public/data/detail/ (contract: 70 MB)." },
+            "maxLargestTileBytes": { "type": "integer", "minimum": 1, "description": "The largest single tile (contract: 1 MB)." },
+            "maxFilesUnderData": { "type": "integer", "minimum": 1, "description": "Files under public/data/ (contract: 15,000)." }
+          }
+        }
+      },
+      "description": "The zoom 14-15 detail tile set (orchestrator/CONTRACTS-DETAIL.md section 1): every knob of scripts/data/build-detail-tiles.mjs."
+    },
+    "transit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "metroBoundary", "cacheDir", "feeds", "routeTypes", "excludeRouteName", "simplifyM", "precision", "colours", "operators", "gtfsStopUnit", "stopCountTolerance", "minLines", "budgets"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "metroBoundary": { "type": "string", "minLength": 1, "description": "The perimeter whose bounding box clips every line; no point beyond the metropolis." },
+        "cacheDir": { "type": "string", "minLength": 1, "description": "Where the GTFS Schedule zip and the extracted tables are cached." },
+        "feeds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["train", "tram", "bus"],
+          "properties": {
+            "train": { "type": "array", "minItems": 1, "items": { "type": "integer" } },
+            "tram": { "type": "array", "minItems": 1, "items": { "type": "integer" } },
+            "bus": { "type": "array", "minItems": 1, "items": { "type": "integer" } }
+          },
+          "description": "GTFS feed folders per mode (1 V/Line train, 2 metropolitan train, 3 tram, 4 metropolitan bus)."
+        },
+        "routeTypes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["train", "tram", "bus"],
+          "properties": {
+            "train": { "type": "array", "minItems": 1, "items": { "type": "integer" } },
+            "tram": { "type": "array", "minItems": 1, "items": { "type": "integer" } },
+            "bus": { "type": "array", "minItems": 1, "items": { "type": "integer" } }
+          },
+          "description": "GTFS route_type values per mode (train: 2 V/Line + 400 metropolitan; tram: 0; bus: 3)."
+        },
+        "excludeRouteName": { "type": "string", "minLength": 1, "description": "Case-insensitive pattern; a route whose short or long name matches is dropped (rail replacement)." },
+        "simplifyM": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["train", "tram", "bus"],
+          "properties": {
+            "train": { "type": "number", "exclusiveMinimum": 0 },
+            "tram": { "type": "number", "exclusiveMinimum": 0 },
+            "bus": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "description": "Douglas-Peucker tolerance in metres per mode."
+        },
+        "precision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["train", "tram", "bus"],
+          "properties": {
+            "train": { "type": "integer", "minimum": 3, "maximum": 6 },
+            "tram": { "type": "integer", "minimum": 3, "maximum": 6 },
+            "bus": { "type": "integer", "minimum": 3, "maximum": 6 }
+          },
+          "description": "Coordinate decimals per mode; also the de-duplication grid (4 decimals is about 11 m)."
+        },
+        "colours": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tram", "bus", "trainFallback"],
+          "properties": {
+            "tram": { "$ref": "#/$defs/hexColour" },
+            "bus": { "$ref": "#/$defs/hexColour" },
+            "trainFallback": { "$ref": "#/$defs/hexColour" }
+          },
+          "description": "Tram and bus line colours (contract section 7) and the fallback when a train route carries no route_color (trains take the GTFS route_color)."
+        },
+        "operators": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["metro", "vline"],
+          "properties": {
+            "metro": { "type": "string", "minLength": 1 },
+            "vline": { "type": "string", "minLength": 1 }
+          },
+          "description": "The operator property values of train features (V/Line draws dashed)."
+        },
+        "gtfsStopUnit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["train", "tram", "bus"],
+          "properties": {
+            "train": { "type": "string", "enum": ["station", "platform"] },
+            "tram": { "type": "string", "enum": ["station", "platform"] },
+            "bus": { "type": "string", "enum": ["station", "platform"] }
+          },
+          "description": "Which GTFS stops.txt row counts as one stop per mode (train: stations, location_type 1; tram/bus: platforms)."
+        },
+        "stopCountTolerance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["train", "tram", "bus"],
+          "properties": {
+            "train": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.5 },
+            "tram": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.5 },
+            "bus": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.5 }
+          },
+          "description": "Allowed relative difference between tile stop counts and the GTFS counts recorded in transit.json. Tram is 0.2 because OpenStreetMap carries about 200 tram platforms PTV's GTFS does not list (measured 2026-12-30: 1,825 tile stops vs 1,631 GTFS platforms, +11.9%) — see REQUEST in docs/progress/A-TILES.md."
+        },
+        "minLines": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["train", "tram", "bus"],
+          "properties": {
+            "train": { "type": "integer", "minimum": 1 },
+            "tram": { "type": "integer", "minimum": 1 },
+            "bus": { "type": "integer", "minimum": 1 }
+          },
+          "description": "Feature floors per mode (contract gates: 18 train lines, 24 tram routes, 500 bus routes)."
+        },
+        "budgets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["maxBytes", "maxFileBytes", "train", "tram", "bus"],
+          "properties": {
+            "maxBytes": { "type": "integer", "minimum": 1, "description": "Bytes under public/data/transit/ (contract: 3 MB)." },
+            "maxFileBytes": { "type": "integer", "minimum": 1, "description": "The largest line file (contract: 1 MB — binding over section 3's 1.2 MB bus target)." },
+            "train": { "type": "integer", "minimum": 1, "description": "train-lines.geojson (contract: 150 KB)." },
+            "tram": { "type": "integer", "minimum": 1, "description": "tram-lines.geojson (contract: 80 KB)." },
+            "bus": { "type": "integer", "minimum": 1, "description": "bus-lines.geojson (contract: 1 MB)." }
+          }
+        }
+      },
+      "description": "The transit line files (orchestrator/CONTRACTS-DETAIL.md section 3): every knob of scripts/data/build-transit.mjs."
+    },
+    "shopping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "suburbs", "indexZoom", "excludeName", "dedupeDecimals", "pinnedReplaceRadiusTileUnits", "pinMinZoom", "chains", "categories", "pinned", "requiredPlaces", "requiredChains", "minPlaces", "maxBytes"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "suburbs": { "type": "string", "minLength": 1, "description": "suburbs.geojson, the locality lookup for the suburb field." },
+        "indexZoom": { "type": "integer", "minimum": 12, "maximum": 15, "description": "The zoom the index is scanned at (15 carries every point of interest)." },
+        "excludeName": { "type": "string", "minLength": 1, "description": "Case-insensitive pattern; a place whose name matches is never indexed (car parks, fuel, click & collect)." },
+        "dedupeDecimals": { "type": "integer", "minimum": 3, "maximum": 6, "description": "Coordinate decimals of the index de-duplication key." },
+        "pinnedReplaceRadiusTileUnits": { "type": "integer", "minimum": 1, "description": "A pinned place replaces same-name points within this radius (tile units, 4096 per tile edge)." },
+        "pinMinZoom": { "type": "integer", "minimum": 0, "maximum": 15, "description": "min_zoom written for injected pinned points." },
+        "chains": { "$ref": "#/$defs/kindList", "description": "The brand chains; the sprite packs assets/shopping-logos/<slug>.svg|png for each." },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "rules"],
+            "properties": {
+              "category": { "type": "string", "minLength": 1 },
+              "rules": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kinds", "name"],
+                  "properties": {
+                    "kinds": { "$ref": "#/$defs/kindList" },
+                    "name": { "type": "string", "minLength": 1, "description": "Case-insensitive regular expression tested against the point's name." },
+                    "chain": { "type": ["string", "null"] }
+                  }
+                }
+              }
+            },
+            "description": "First matching rule wins; rules are evaluated in order."
+          }
+        },
+        "pinned": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "category", "chain", "kind", "lng", "lat", "sourceUrl", "checkedOn"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "category": { "type": "string", "minLength": 1 },
+              "chain": { "type": ["string", "null"] },
+              "kind": { "type": "string", "minLength": 1, "description": "A contract pois kind; the pin is injected into its zoom-15 tile." },
+              "lng": { "type": "number", "minimum": 144, "maximum": 147 },
+              "lat": { "type": "number", "minimum": -39, "maximum": -37 },
+              "sourceUrl": { "$ref": "#/$defs/httpUrl", "description": "Where the coordinates were verified." },
+              "checkedOn": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+              "note": { "type": "string" }
+            }
+          },
+          "description": "Places OpenStreetMap does not carry as the right point: the pinned markets and owner-named chain safeguards (contract section 2)."
+        },
+        "requiredPlaces": { "$ref": "#/$defs/kindList", "description": "The build fails if any is missing from the index." },
+        "requiredChains": { "$ref": "#/$defs/kindList", "description": "The build fails if any chain has no place." },
+        "minPlaces": { "type": "integer", "minimum": 1, "description": "Index floor (contract: 1,800)." },
+        "maxBytes": { "type": "integer", "minimum": 1, "description": "shopping.json budget (contract: 500 KB)." }
+      },
+      "description": "The affordable-shopping index (orchestrator/CONTRACTS-DETAIL.md section 2): matching rules, chains and pinned places of scripts/data/build-detail-tiles.mjs; the chain list also drives scripts/data/build-shopping-sprite.mjs."
+    },
     "userAgent": {
       "type": "string",
       "minLength": 8,
@@ -272,7 +510,7 @@
     "sources": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["suburbs", "lga", "water", "parks", "streets", "stations", "landmarks"],
+      "required": ["suburbs", "lga", "water", "parks", "streets", "stations", "landmarks", "detail", "gtfs"],
       "properties": {
         "suburbs": { "$ref": "#/$defs/source" },
         "lga": { "$ref": "#/$defs/source" },
@@ -280,7 +518,9 @@
         "parks": { "$ref": "#/$defs/source" },
         "streets": { "$ref": "#/$defs/source" },
         "stations": { "$ref": "#/$defs/source" },
-        "landmarks": { "$ref": "#/$defs/source" }
+        "landmarks": { "$ref": "#/$defs/source" },
+        "detail": { "$ref": "#/$defs/source" },
+        "gtfs": { "$ref": "#/$defs/source" }
       }
     }
   },
@@ -291,6 +531,16 @@
       "maxItems": 4,
       "items": { "type": "number" },
       "description": "[xmin, ymin, xmax, ymax] in WGS84 degrees; ordering is checked in scripts/data/data.test.mjs."
+    },
+    "kindList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "hexColour": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
     },
     "percent": { "type": "number", "minimum": 0, "maximum": 100 },
     "dpIntervalM": {
@@ -312,7 +562,9 @@
         "catalog": { "$ref": "#/$defs/httpUrl" },
         "datasetCatalog": { "$ref": "#/$defs/httpUrl" },
         "licence": { "type": "string", "minLength": 1 },
-        "licenceUrl": { "$ref": "#/$defs/httpUrl" }
+        "licenceUrl": { "$ref": "#/$defs/httpUrl" },
+        "name": { "type": "string", "minLength": 1, "description": "The display name written into detail.json's source block when this source feeds a metadata file." },
+        "dataDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The date of the data served (YYYY-MM-DD), written into detail.json and transit.json." }
       },
       "description": "One open-data source; mirrored in public/data/SOURCES.md."
     }

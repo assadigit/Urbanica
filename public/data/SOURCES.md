@@ -1,6 +1,6 @@
 # Data sources for the files in this directory
 
-Data date: 29 December 2026 (geographic products — suburbs, LGAs, metropolitan perimeter, regional context — rebuilt on the 31-LGA coverage and strategic centres built on this date; landmarks built and stations rebuilt on this date; water, parks and street tiles last built 28 December 2026).
+Data date: 29 December 2026 (geographic products — suburbs, LGAs, metropolitan perimeter, regional context — rebuilt on the 31-LGA coverage and strategic centres built on this date; landmarks built and stations rebuilt on this date; water and parks last built 28 December 2026). Detail tiles and the shopping index built 29 December 2026 from the Protomaps daily build of 28 December 2026; transit lines built 29 December 2026 from the GTFS Schedule feed of 26 December 2026.
 Licence summaries; the licence text governs.
 
 | File | Publisher | Dataset | Licence | Download |
@@ -17,6 +17,9 @@ Licence summaries; the licence text governs.
 | landmarks.geojson | OpenStreetMap contributors | Landmarks in the CBD and Southbank (attractions, museums, galleries, markets, monuments, places of worship; up to 80 best-known places) | ODbL 1.0 | https://api.openstreetmap.org/api/0.6/map |
 | rent-index.json | Urbanica (derived from Homes Victoria data) | Rent ratio index: each of the 110 Melbourne report rows' median rent ÷ the rental-weighted metro mean × 100, for June 2026 and 5/10/20 years earlier, with 2000-2026 stability measures, each area's annual drift and forward estimates for 1/3/5 years with their error band (persistence of drift calibrated on the report's own history); `suburbs` maps every suburbId to its row and match basis. A durable relative measure — see `method` and `projection` in the file | CC BY 4.0 (derived from the Homes Victoria report) | https://www.dffh.vic.gov.au/moving-annual-median-rent-suburb-and-town-june-quarter-2026 |
 | rent.json | Homes Victoria, Victorian Government (Department of Families, Fairness and Housing) | Moving annual median rent by suburb and town, June quarter 2026 (sheet "All properties"); the report groups suburbs, so each of the 110 Melbourne rows is matched to the map's suburbIds by one table — the suburb is named in the row, shares its postcode, or is adjacent (an estimate) — recorded in the PR that ships the file; each entry also carries `index`, the row's rent as a ratio to the rental-weighted metro mean (metro = 100) | CC BY 4.0 | https://www.dffh.vic.gov.au/moving-annual-median-rent-suburb-and-town-june-quarter-2026 |
+| detail/, detail.json | OpenStreetMap contributors | Roads with sub-kinds, rail and tram tracks, water, small parks, landmarks, every railway station, tram stop and bus stop, taxi ranks and affordable-shopping points of interest across the 31 councils at zooms 14 and 15, curated from the Protomaps daily build of 28 December 2026 | ODbL 1.0 | https://build.protomaps.com/20261228.pmtiles, https://protomaps.com/docs/public-builds |
+| shopping.json | OpenStreetMap contributors; Urbanica (derived) | The affordable-shopping index: supermarkets, fruit and vegetable shops, markets (the pinned Footscray and Prahran markets carry coordinates checked against each market's own site), discount chains, op shops and discount chemists, matched by name and shop kind from the detail tiles; suburbs from Vicmap localities | ODbL 1.0 | https://build.protomaps.com/20261228.pmtiles, https://nominatim.openstreetmap.org |
+| transit/ (train-, tram- and bus-lines.geojson, transit.json) | Department of Transport and Planning, Victoria | GTFS Schedule, feed of 26 December 2026: metropolitan train lines (with the PTV line colours) and V/Line routes inside the metropolis, tram routes and metropolitan bus routes, de-duplicated per route from the official route shapes | CC BY 4.0 | https://discover.data.vic.gov.au/dataset/gtfs-schedule |
 
 Attribution requested by the licences, shown in the app footer:
 
@@ -26,6 +29,8 @@ Attribution requested by the licences, shown in the app footer:
 - "Water and parks: Vicmap (© The State of Victoria, Department of Energy, Environment and Climate Action 2026), CC BY 4.0"
 - "Median rent: Homes Victoria, Victorian Government (Moving annual median rent by suburb and town, June quarter 2026), CC BY 4.0"
 - "Streets, stations, landmarks and bays: © OpenStreetMap contributors, ODbL"
+- "Detail map (roads, rail, stops, landmarks, shops, water and parks): © OpenStreetMap contributors, ODbL, via the Protomaps daily build"
+- "Public transport lines: Department of Transport and Planning (GTFS Schedule), CC BY 4.0"
 - "CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary"
 
 Built by `scripts/data/` from these sources; knobs in `config/city.json`.
