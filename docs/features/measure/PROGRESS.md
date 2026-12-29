@@ -53,3 +53,13 @@ Open pull requests that change `src/map/MapCanvas.tsx`: **#48** `integration/vis
 Result: the visual round is still changing `MapCanvas.tsx`, so Phase 2 is **not started**. `MapCanvas.tsx` is untouched on this branch; the three changes, `tests/e2e/measure.e2e.ts`, the evidence screenshots, the pull request, the merge and the live check all wait until the gate is re-run and every count is 0 with no open pull request touching the file.
 
 Note for whoever picks this up: `origin/main` moved from `38ef9ad` to `6ff2d57` while Phase 1 was being built (a content branch merged). The spec's Phase 2 starts with `git merge origin/main`; that merge has not been done yet, so the Phase 1 gates were run against the tree at `38ef9ad`.
+
+## How to resume (for a fresh session)
+
+Everything is on this branch; nothing lives only in a sandbox. To continue:
+
+1. `git fetch --prune`, then re-run the gate above (the three `rev-list` counts plus the open-pull-request check). Proceed only when every count is 0 and no open pull request changes `src/map/MapCanvas.tsx`. The owner's decision on 29 December 2026: wait for that work to merge; do not force the merge.
+2. `git merge origin/main` (never rebase, never force-push).
+3. In `src/map/MapCanvas.tsx`, make the three changes from §5: render `<MeasureTools suburbs={data.suburbs} />` (default export from `../measure/MeasureTools`), return early from `onClick` and `onMouseMove` while `useMeasure((s) => s.activeTool)` is set, and make `HoverAtPointer` do nothing while a tool is active.
+4. Add `tests/e2e/measure.e2e.ts`, run every gate including `npm run e2e` on all six browser projects, check 1280×800 and 390×844 by hand, and save up to six screenshots under `docs/features/measure/evidence/`.
+5. Open the pull request into `main`, merge once every check passes on a branch that is up to date with `main`, confirm the deploy run, and try the three tools on https://urbanica.urbanica.workers.dev.
