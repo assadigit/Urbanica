@@ -55,3 +55,10 @@ Scans the points of interest at one zoom, matches names and shop kinds to catego
         /tmp/metro-z12-15.pmtiles <repo>/public/data/suburbs.geojson /tmp/affordable-shopping-index.json
 
 Note for the production version: the matching rules move to `config/city.json`, and Footscray Market and Prahran Market (not recorded as markets in OpenStreetMap) are pinned with checked coordinates.
+
+## `build-fixture.cjs` — assembles the round's committed fixture
+
+Turns the curated set into `tests/fixtures/detail-tiles/` (24 tiles, `detail.json`, transit cut-outs, `shopping.json`, the stub shopping sprite). See `tests/fixtures/detail-tiles/README.md` for the full provenance and rebuild commands.
+
+    NODE_PATH=/tmp/pmtiles-cli/node_modules node build-fixture.cjs \
+        --curated /tmp/spike-expanded --transit <dir-with-§3-line-files> --out tests/fixtures/detail-tiles

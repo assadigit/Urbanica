@@ -1,0 +1,2548 @@
+{
+ "generated": "2026-12-29T15:54:15.608Z",
+ "categories": [
+  "discount department store",
+  "discount pharmacy",
+  "discount supermarket",
+  "discount variety store",
+  "ethnic supermarket",
+  "fruit and vegetable shop",
+  "major supermarket",
+  "market",
+  "op shop / second-hand",
+  "other supermarket",
+  "other supermarket chain",
+  "wholesale club"
+ ],
+ "stores": [
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "About Life",
+   "kind": "supermarket",
+   "lng": 144.94027,
+   "lat": -37.84107,
+   "suburb": "PORT MELBOURNE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Albert Park Supermarket",
+   "kind": "supermarket",
+   "lng": 144.94903,
+   "lat": -37.84738,
+   "suburb": "ALBERT PARK"
+  },
+  {
+   "category": "discount supermarket",
+   "chain": "Aldi",
+   "name": "Aldi",
+   "kind": "supermarket",
+   "lng": 144.89225,
+   "lat": -37.78428,
+   "suburb": "MARIBYRNONG"
+  },
+  {
+   "category": "discount supermarket",
+   "chain": "Aldi",
+   "name": "Aldi",
+   "kind": "supermarket",
+   "lng": 144.94869,
+   "lat": -37.80797,
+   "suburb": "WEST MELBOURNE"
+  },
+  {
+   "category": "discount supermarket",
+   "chain": "Aldi",
+   "name": "Aldi",
+   "kind": "supermarket",
+   "lng": 144.95738,
+   "lat": -37.82995,
+   "suburb": "SOUTHBANK"
+  },
+  {
+   "category": "discount supermarket",
+   "chain": "Aldi",
+   "name": "Aldi",
+   "kind": "supermarket",
+   "lng": 144.96219,
+   "lat": -37.80744,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount supermarket",
+   "chain": "Aldi",
+   "name": "Aldi",
+   "kind": "supermarket",
+   "lng": 144.98365,
+   "lat": -37.7987,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "discount supermarket",
+   "chain": "Aldi",
+   "name": "Aldi",
+   "kind": "supermarket",
+   "lng": 144.98776,
+   "lat": -37.86503,
+   "suburb": "ST KILDA"
+  },
+  {
+   "category": "discount supermarket",
+   "chain": "Aldi",
+   "name": "Aldi",
+   "kind": "supermarket",
+   "lng": 144.99357,
+   "lat": -37.84586,
+   "suburb": "SOUTH YARRA"
+  },
+  {
+   "category": "discount supermarket",
+   "chain": "Aldi",
+   "name": "Aldi",
+   "kind": "supermarket",
+   "lng": 144.99566,
+   "lat": -37.80938,
+   "suburb": "ABBOTSFORD"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Alligator Brand Pasta",
+   "kind": "supermarket",
+   "lng": 144.89622,
+   "lat": -37.82135,
+   "suburb": "YARRAVILLE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Aunt Maggies",
+   "kind": "supermarket",
+   "lng": 144.98101,
+   "lat": -37.8063,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Red Cross",
+   "name": "Australian Red Cross Op Shop",
+   "kind": "charity",
+   "lng": 144.99251,
+   "lat": -37.84677,
+   "suburb": "PRAHRAN"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Backyard",
+   "kind": "greengrocer",
+   "lng": 144.90965,
+   "lat": -37.79958,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Ballbayan Groceries",
+   "kind": "supermarket",
+   "lng": 144.93557,
+   "lat": -37.7906,
+   "suburb": "KENSINGTON"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "BF Asian Food Grocery",
+   "kind": "supermarket",
+   "lng": 144.962,
+   "lat": -37.80791,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount department store",
+   "chain": "Big W",
+   "name": "Big W",
+   "kind": "department_store",
+   "lng": 144.9651,
+   "lat": -37.81121,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount department store",
+   "chain": "Big W",
+   "name": "Big W",
+   "kind": "department_store",
+   "lng": 144.99644,
+   "lat": -37.83714,
+   "suburb": "SOUTH YARRA"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Bright 'N' Fresh",
+   "kind": "greengrocer",
+   "lng": 144.99501,
+   "lat": -37.9147,
+   "suburb": "BRIGHTON"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": null,
+   "name": "Brighton Discount Chemist",
+   "kind": "pharmacy",
+   "lng": 144.99498,
+   "lat": -37.91466,
+   "suburb": "BRIGHTON"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Brotherhood of St Laurence",
+   "name": "Brotherhood of St Lawrence",
+   "kind": "charity",
+   "lng": 144.96411,
+   "lat": -37.81455,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "BWS",
+   "kind": "supermarket",
+   "lng": 144.96455,
+   "lat": -37.81683,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "Carlton Farmers Market",
+   "kind": "marketplace",
+   "lng": 144.97296,
+   "lat": -37.79078,
+   "suburb": "CARLTON NORTH"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Carlton Supermarket",
+   "kind": "supermarket",
+   "lng": 144.96925,
+   "lat": -37.79264,
+   "suburb": "CARLTON"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Casa Iberica",
+   "kind": "supermarket",
+   "lng": 144.97591,
+   "lat": -37.79793,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Cheaper Buy Miles",
+   "kind": "supermarket",
+   "lng": 144.93017,
+   "lat": -37.78839,
+   "suburb": "KENSINGTON"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Cheaper Buy Miles",
+   "kind": "supermarket",
+   "lng": 144.97911,
+   "lat": -37.79827,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.8979,
+   "lat": -37.79923,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.91456,
+   "lat": -37.77983,
+   "suburb": "ASCOT VALE"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.92798,
+   "lat": -37.78751,
+   "suburb": "FLEMINGTON"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.93883,
+   "lat": -37.81199,
+   "suburb": "DOCKLANDS"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.94916,
+   "lat": -37.8045,
+   "suburb": "NORTH MELBOURNE"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.95152,
+   "lat": -37.81511,
+   "suburb": "DOCKLANDS"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.95611,
+   "lat": -37.81648,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.95654,
+   "lat": -37.81156,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.95926,
+   "lat": -37.80491,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.96076,
+   "lat": -37.83381,
+   "suburb": "SOUTH MELBOURNE"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.96358,
+   "lat": -37.8143,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.96458,
+   "lat": -37.81211,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.96528,
+   "lat": -37.8179,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.96573,
+   "lat": -37.81319,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.96618,
+   "lat": -37.81517,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.96647,
+   "lat": -37.82789,
+   "suburb": "SOUTHBANK"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.96987,
+   "lat": -37.81199,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.9747,
+   "lat": -37.86159,
+   "suburb": "ST KILDA"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.97817,
+   "lat": -37.80124,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.98415,
+   "lat": -37.80173,
+   "suburb": "COLLINGWOOD"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.98449,
+   "lat": -37.79665,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.98935,
+   "lat": -37.87248,
+   "suburb": "ELWOOD"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.99282,
+   "lat": -37.86842,
+   "suburb": "BALACLAVA"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.99441,
+   "lat": -37.84625,
+   "suburb": "SOUTH YARRA"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.99467,
+   "lat": -37.83922,
+   "suburb": "SOUTH YARRA"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": "Chemist Warehouse",
+   "name": "Chemist Warehouse",
+   "kind": "pharmacy",
+   "lng": 144.9958,
+   "lat": -37.80939,
+   "suburb": "ABBOTSFORD"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Claremont",
+   "kind": "grocery",
+   "lng": 144.95319,
+   "lat": -37.81906,
+   "suburb": "DOCKLANDS"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Claremont Supermarket",
+   "kind": "supermarket",
+   "lng": 144.99357,
+   "lat": -37.83831,
+   "suburb": "SOUTH YARRA"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Clay Health and Organics",
+   "kind": "supermarket",
+   "lng": 144.98465,
+   "lat": -37.79783,
+   "suburb": "COLLINGWOOD"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.88106,
+   "lat": -37.81687,
+   "suburb": "YARRAVILLE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.89742,
+   "lat": -37.85763,
+   "suburb": "WILLIAMSTOWN"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.89753,
+   "lat": -37.8014,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.91481,
+   "lat": -37.78243,
+   "suburb": "FLEMINGTON"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.94173,
+   "lat": -37.83864,
+   "suburb": "PORT MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.9518,
+   "lat": -37.8148,
+   "suburb": "DOCKLANDS"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.96094,
+   "lat": -37.83193,
+   "suburb": "SOUTH MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.96322,
+   "lat": -37.81012,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.96497,
+   "lat": -37.81756,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.9806,
+   "lat": -37.86858,
+   "suburb": "ST KILDA"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.98362,
+   "lat": -37.8038,
+   "suburb": "COLLINGWOOD"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.99201,
+   "lat": -37.8679,
+   "suburb": "BALACLAVA"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.99277,
+   "lat": -37.91333,
+   "suburb": "BRIGHTON"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.99355,
+   "lat": -37.84791,
+   "suburb": "PRAHRAN"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles",
+   "kind": "supermarket",
+   "lng": 144.99479,
+   "lat": -37.82549,
+   "suburb": "CREMORNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Coles",
+   "name": "Coles Local",
+   "kind": "supermarket",
+   "lng": 144.97798,
+   "lat": -37.79783,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "wholesale club",
+   "chain": "Costco",
+   "name": "Costco",
+   "kind": "wholesale",
+   "lng": 144.79884,
+   "lat": -37.76946,
+   "suburb": "ARDEER"
+  },
+  {
+   "category": "wholesale club",
+   "chain": "Costco",
+   "name": "Costco",
+   "kind": "wholesale",
+   "lng": 144.79905,
+   "lat": -37.7697,
+   "suburb": "ARDEER"
+  },
+  {
+   "category": "wholesale club",
+   "chain": "Costco",
+   "name": "Costco",
+   "kind": "wholesale",
+   "lng": 145.01375,
+   "lat": -37.6568,
+   "suburb": "EPPING"
+  },
+  {
+   "category": "wholesale club",
+   "chain": "Costco",
+   "name": "Costco",
+   "kind": "wholesale",
+   "lng": 145.2254,
+   "lat": -37.81443,
+   "suburb": "RINGWOOD"
+  },
+  {
+   "category": "wholesale club",
+   "chain": "Costco",
+   "name": "Costco Wholesale",
+   "kind": "wholesale",
+   "lng": 145.10829,
+   "lat": -37.97643,
+   "suburb": "MOORABBIN AIRPORT"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Crown Asian Supermarket",
+   "kind": "supermarket",
+   "lng": 144.95192,
+   "lat": -37.81476,
+   "suburb": "DOCKLANDS"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Crown Asian Supermarket",
+   "kind": "supermarket",
+   "lng": 144.96087,
+   "lat": -37.80974,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "D&K",
+   "kind": "supermarket",
+   "lng": 144.90099,
+   "lat": -37.79867,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Dae Bark Mart",
+   "kind": "supermarket",
+   "lng": 144.96305,
+   "lat": -37.81858,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "DailyFresher Fruit & Vegetables",
+   "kind": "greengrocer",
+   "lng": 144.99035,
+   "lat": -37.78853,
+   "suburb": "FITZROY NORTH"
+  },
+  {
+   "category": "discount variety store",
+   "chain": "Daiso",
+   "name": "Daiso",
+   "kind": "variety_store",
+   "lng": 144.96584,
+   "lat": -37.81323,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount variety store",
+   "chain": "Daiso",
+   "name": "Daiso Flinders",
+   "kind": "houseware",
+   "lng": 144.9651,
+   "lat": -37.81794,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount variety store",
+   "chain": "Daiso",
+   "name": "Daiso Japan",
+   "kind": "variety_store",
+   "lng": 144.96594,
+   "lat": -37.8105,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Dominic's Fresh Fruit",
+   "kind": "greengrocer",
+   "lng": 144.89132,
+   "lat": -37.81682,
+   "suburb": "YARRAVILLE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "East West Marketplace",
+   "kind": "supermarket",
+   "lng": 144.93949,
+   "lat": -37.81269,
+   "suburb": "DOCKLANDS"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Ecopact Groceries",
+   "kind": "supermarket",
+   "lng": 144.89885,
+   "lat": -37.80294,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Elwood Supermarket",
+   "kind": "supermarket",
+   "lng": 144.99157,
+   "lat": -37.88089,
+   "suburb": "ELWOOD"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Excel Food Mart",
+   "kind": "supermarket",
+   "lng": 144.95641,
+   "lat": -37.80482,
+   "suburb": "NORTH MELBOURNE"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Famous Halal Quality",
+   "kind": "supermarket",
+   "lng": 144.89918,
+   "lat": -37.80063,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Fawkner Express Grovery Store",
+   "kind": "supermarket",
+   "lng": 144.97694,
+   "lat": -37.83855,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "Fitzroy IGA",
+   "kind": "supermarket",
+   "lng": 144.97949,
+   "lat": -37.79425,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "Fitzroy Market",
+   "kind": "marketplace",
+   "lng": 144.97812,
+   "lat": -37.79569,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Uniting",
+   "name": "Fitzroy Uniting Op Shop",
+   "kind": "second_hand",
+   "lng": 144.97542,
+   "lat": -37.79729,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Fitzroy's Finest Foods",
+   "kind": "greengrocer",
+   "lng": 144.98404,
+   "lat": -37.80147,
+   "suburb": "COLLINGWOOD"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Fontana Brothers",
+   "kind": "greengrocer",
+   "lng": 144.9571,
+   "lat": -37.8063,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "Foodworks",
+   "name": "Foodworks",
+   "kind": "supermarket",
+   "lng": 144.89136,
+   "lat": -37.80675,
+   "suburb": "SEDDON"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "Foodworks",
+   "name": "Foodworks",
+   "kind": "supermarket",
+   "lng": 144.92986,
+   "lat": -37.79432,
+   "suburb": "KENSINGTON"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "Foodworks",
+   "name": "Foodworks",
+   "kind": "supermarket",
+   "lng": 144.93044,
+   "lat": -37.78802,
+   "suburb": "FLEMINGTON"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "Foodworks",
+   "name": "Foodworks",
+   "kind": "supermarket",
+   "lng": 144.95399,
+   "lat": -37.84151,
+   "suburb": "ALBERT PARK"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "Foodworks",
+   "name": "Foodworks",
+   "kind": "supermarket",
+   "lng": 144.96201,
+   "lat": -37.82409,
+   "suburb": "SOUTHBANK"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "Foodworks",
+   "name": "Foodworks",
+   "kind": "supermarket",
+   "lng": 144.96938,
+   "lat": -37.83002,
+   "suburb": "SOUTHBANK"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "Foodworks",
+   "name": "Foodworks",
+   "kind": "supermarket",
+   "lng": 144.9781,
+   "lat": -37.80261,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "Foodworks",
+   "name": "Foodworks",
+   "kind": "supermarket",
+   "lng": 144.98017,
+   "lat": -37.80594,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "Foodworks",
+   "name": "Foodworks",
+   "kind": "supermarket",
+   "lng": 144.98794,
+   "lat": -37.88543,
+   "suburb": "ELWOOD"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "Foodworks",
+   "name": "Foodworks",
+   "kind": "supermarket",
+   "lng": 144.99223,
+   "lat": -37.79989,
+   "suburb": "COLLINGWOOD"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "Footscray Market",
+   "kind": "market",
+   "lng": 144.90208,
+   "lat": -37.80059,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Footscray Market Fresh Fruits & Veggies",
+   "kind": "greengrocer",
+   "lng": 144.90179,
+   "lat": -37.80106,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Fresh Market",
+   "kind": "greengrocer",
+   "lng": 144.88219,
+   "lat": -37.81722,
+   "suburb": "YARRAVILLE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Frootz on Parade",
+   "kind": "supermarket",
+   "lng": 144.98902,
+   "lat": -37.78908,
+   "suburb": "FITZROY NORTH"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Fruits On Coventry",
+   "kind": "greengrocer",
+   "lng": 144.95692,
+   "lat": -37.83263,
+   "suburb": "SOUTH MELBOURNE"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Fruto",
+   "kind": "greengrocer",
+   "lng": 144.99253,
+   "lat": -37.8458,
+   "suburb": "SOUTH YARRA"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Fuji Mart",
+   "kind": "supermarket",
+   "lng": 144.99368,
+   "lat": -37.84585,
+   "suburb": "SOUTH YARRA"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "Gasworks Farmers' Market",
+   "kind": "marketplace",
+   "lng": 144.94638,
+   "lat": -37.84273,
+   "suburb": "ALBERT PARK"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Georgie’s Harvest",
+   "kind": "greengrocer",
+   "lng": 144.95715,
+   "lat": -37.83256,
+   "suburb": "SOUTH MELBOURNE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Golden Express Supermarket",
+   "kind": "supermarket",
+   "lng": 144.94219,
+   "lat": -37.82014,
+   "suburb": "DOCKLANDS"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Gum Tree Good Food",
+   "kind": "supermarket",
+   "lng": 144.99024,
+   "lat": -37.8389,
+   "suburb": "SOUTH YARRA"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Gumtree",
+   "kind": "supermarket",
+   "lng": 144.9556,
+   "lat": -37.84135,
+   "suburb": "ALBERT PARK"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Gumtree",
+   "kind": "supermarket",
+   "lng": 144.96375,
+   "lat": -37.85075,
+   "suburb": "MIDDLE PARK"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Hanaromart",
+   "kind": "supermarket",
+   "lng": 144.96226,
+   "lat": -37.80986,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Hinoki Japanese Pantry",
+   "kind": "supermarket",
+   "lng": 144.98383,
+   "lat": -37.80057,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Hometown Asian Supermarket",
+   "kind": "supermarket",
+   "lng": 144.96076,
+   "lat": -37.80852,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Hometown Grocer",
+   "kind": "supermarket",
+   "lng": 144.96308,
+   "lat": -37.81034,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.89138,
+   "lat": -37.81663,
+   "suburb": "YARRAVILLE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.91936,
+   "lat": -37.79202,
+   "suburb": "KENSINGTON"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.93858,
+   "lat": -37.78494,
+   "suburb": "TRAVANCORE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.94152,
+   "lat": -37.79512,
+   "suburb": "NORTH MELBOURNE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.96097,
+   "lat": -37.80783,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.96116,
+   "lat": -37.81648,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.96454,
+   "lat": -37.85062,
+   "suburb": "MIDDLE PARK"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.96508,
+   "lat": -37.82247,
+   "suburb": "SOUTHBANK"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.96532,
+   "lat": -37.80005,
+   "suburb": "CARLTON"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.96652,
+   "lat": -37.82769,
+   "suburb": "SOUTHBANK"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.97115,
+   "lat": -37.80989,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.97643,
+   "lat": -37.77872,
+   "suburb": "BRUNSWICK EAST"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.98563,
+   "lat": -37.80974,
+   "suburb": "EAST MELBOURNE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.9957,
+   "lat": -37.79985,
+   "suburb": "ABBOTSFORD"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA",
+   "kind": "supermarket",
+   "lng": 144.99656,
+   "lat": -37.87659,
+   "suburb": "RIPPONLEA"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "IGA + liquor",
+   "kind": "grocery",
+   "lng": 144.95679,
+   "lat": -37.81314,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA Abbotsford",
+   "kind": "supermarket",
+   "lng": 144.99492,
+   "lat": -37.80015,
+   "suburb": "ABBOTSFORD"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA Friendly Grocer",
+   "kind": "supermarket",
+   "lng": 144.8899,
+   "lat": -37.7911,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA Local Grocer Cremorne",
+   "kind": "supermarket",
+   "lng": 144.99015,
+   "lat": -37.83002,
+   "suburb": "CREMORNE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA North Melbourne Plus Liquor",
+   "kind": "supermarket",
+   "lng": 144.94979,
+   "lat": -37.80458,
+   "suburb": "NORTH MELBOURNE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA X-press",
+   "kind": "supermarket",
+   "lng": 144.95835,
+   "lat": -37.81768,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA X-press + Liquor",
+   "kind": "supermarket",
+   "lng": 144.95702,
+   "lat": -37.8258,
+   "suburb": "SOUTHBANK"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "IGA X-press plus Liquor",
+   "kind": "supermarket",
+   "lng": 144.9661,
+   "lat": -37.80448,
+   "suburb": "CARLTON"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Il Fruttivendolo",
+   "kind": "greengrocer",
+   "lng": 144.95749,
+   "lat": -37.80641,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "J & J Fruits",
+   "kind": "greengrocer",
+   "lng": 144.99646,
+   "lat": -37.87656,
+   "suburb": "RIPPONLEA"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "KFL Supermarkets",
+   "kind": "supermarket",
+   "lng": 144.89856,
+   "lat": -37.79949,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "KFL Supermarkets",
+   "kind": "supermarket",
+   "lng": 144.93029,
+   "lat": -37.7884,
+   "suburb": "KENSINGTON"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "KimChi Korean Japanese Grocery",
+   "kind": "supermarket",
+   "lng": 144.97755,
+   "lat": -37.80271,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "discount department store",
+   "chain": "Kmart",
+   "name": "Kmart",
+   "kind": "department_store",
+   "lng": 144.89735,
+   "lat": -37.80099,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "discount department store",
+   "chain": "Kmart",
+   "name": "Kmart",
+   "kind": "department_store",
+   "lng": 144.96643,
+   "lat": -37.81279,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "KT Mart",
+   "kind": "supermarket",
+   "lng": 144.95946,
+   "lat": -37.80529,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Lee's Asian Grocery",
+   "kind": "supermarket",
+   "lng": 144.99234,
+   "lat": -37.84596,
+   "suburb": "SOUTH YARRA"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Lin's Asian Grocery",
+   "kind": "supermarket",
+   "lng": 144.96093,
+   "lat": -37.80629,
+   "suburb": "CARLTON"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Lisa Fresh Fruit & Vegetables",
+   "kind": "greengrocer",
+   "lng": 144.9021,
+   "lat": -37.80095,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "Local Grocer IGA Spotswood",
+   "kind": "supermarket",
+   "lng": 144.88569,
+   "lat": -37.82963,
+   "suburb": "SPOTSWOOD"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Mamma's Grocers",
+   "kind": "greengrocer",
+   "lng": 144.92964,
+   "lat": -37.79429,
+   "suburb": "KENSINGTON"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Mat's Hot",
+   "kind": "grocery",
+   "lng": 144.9869,
+   "lat": -37.80267,
+   "suburb": "COLLINGWOOD"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "McCoppins Food & Wine",
+   "kind": "supermarket",
+   "lng": 144.98955,
+   "lat": -37.78886,
+   "suburb": "FITZROY NORTH"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Minh Phat Asian Supermarket",
+   "kind": "supermarket",
+   "lng": 144.9964,
+   "lat": -37.8096,
+   "suburb": "ABBOTSFORD"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Mint Food Store",
+   "kind": "greengrocer",
+   "lng": 144.99583,
+   "lat": -37.9148,
+   "suburb": "BRIGHTON"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Mr. Dad Super Market",
+   "kind": "supermarket",
+   "lng": 144.96176,
+   "lat": -37.80626,
+   "suburb": "CARLTON"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Mr. Rhino Supermarket",
+   "kind": "supermarket",
+   "lng": 144.96102,
+   "lat": -37.81165,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": null,
+   "name": "My Chemist",
+   "kind": "pharmacy",
+   "lng": 144.98918,
+   "lat": -37.87208,
+   "suburb": "ELWOOD"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Naheda’s Choice",
+   "kind": "greengrocer",
+   "lng": 144.99257,
+   "lat": -37.84603,
+   "suburb": "SOUTH YARRA"
+  },
+  {
+   "category": "discount pharmacy",
+   "chain": null,
+   "name": "Newport Discount Chemist",
+   "kind": "pharmacy",
+   "lng": 144.88123,
+   "lat": -37.84243,
+   "suburb": "NEWPORT"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Organic Wholefoods",
+   "kind": "supermarket",
+   "lng": 144.93478,
+   "lat": -37.78315,
+   "suburb": "FLEMINGTON"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Organic Wholefoods",
+   "kind": "supermarket",
+   "lng": 144.98382,
+   "lat": -37.80065,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Pacific Asian Grocer",
+   "kind": "supermarket",
+   "lng": 144.96019,
+   "lat": -37.80731,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Paddlewheel",
+   "kind": "supermarket",
+   "lng": 144.99261,
+   "lat": -37.84593,
+   "suburb": "SOUTH YARRA"
+  },
+  {
+   "category": "discount department store",
+   "chain": "Panda Mart",
+   "name": "Panda Mart",
+   "kind": "doityourself",
+   "lng": 145.03248,
+   "lat": -37.74214,
+   "suburb": "PRESTON"
+  },
+  {
+   "category": "discount department store",
+   "chain": "Panda Mart",
+   "name": "Panda Mart",
+   "kind": "variety_store",
+   "lng": 145.28178,
+   "lat": -38.08422,
+   "suburb": "CRANBOURNE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Pantre",
+   "kind": "supermarket",
+   "lng": 144.96217,
+   "lat": -37.8105,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "Piedimonte's Supa IGA plus Liquor",
+   "kind": "supermarket",
+   "lng": 144.98292,
+   "lat": -37.7835,
+   "suburb": "FITZROY NORTH"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Pino's Fresh Produce",
+   "kind": "greengrocer",
+   "lng": 144.9929,
+   "lat": -37.84593,
+   "suburb": "SOUTH YARRA"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "PK Fruit",
+   "kind": "greengrocer",
+   "lng": 144.95731,
+   "lat": -37.8064,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Plump Organic Grocery",
+   "kind": "greengrocer",
+   "lng": 144.89068,
+   "lat": -37.81693,
+   "suburb": "YARRAVILLE"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Pompello",
+   "kind": "greengrocer",
+   "lng": 144.89185,
+   "lat": -37.80542,
+   "suburb": "SEDDON"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "Port Melbourne IGA",
+   "kind": "supermarket",
+   "lng": 144.93966,
+   "lat": -37.84174,
+   "suburb": "PORT MELBOURNE"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "Prahran Market",
+   "kind": "market",
+   "lng": 144.99259,
+   "lat": -37.84602,
+   "suburb": "PRAHRAN"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "Queen Victoria Market",
+   "kind": "marketplace",
+   "lng": 144.95695,
+   "lat": -37.807,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "Queen Victoria Market",
+   "kind": "marketplace",
+   "lng": 144.95895,
+   "lat": -37.80692,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Red Cross",
+   "name": "Red Cross Shop",
+   "kind": "charity",
+   "lng": 144.98435,
+   "lat": -37.79935,
+   "suburb": "COLLINGWOOD"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Red Cross",
+   "name": "Red Cross Shop",
+   "kind": "charity",
+   "lng": 144.99388,
+   "lat": -37.82532,
+   "suburb": "CREMORNE"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Red Cross",
+   "name": "Red Cross Shop",
+   "kind": "second_hand",
+   "lng": 144.99411,
+   "lat": -37.84795,
+   "suburb": "PRAHRAN"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Red Cross",
+   "name": "Red Cross Shop",
+   "kind": "charity",
+   "lng": 144.99591,
+   "lat": -37.91499,
+   "suburb": "BRIGHTON"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "Regional Farmers Markets",
+   "kind": "marketplace",
+   "lng": 144.90102,
+   "lat": -37.86476,
+   "suburb": "WILLIAMSTOWN"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Reliable Fruit",
+   "kind": "greengrocer",
+   "lng": 144.99272,
+   "lat": -37.84584,
+   "suburb": "SOUTH YARRA"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Rod’s Fruit & Vegetables",
+   "kind": "greengrocer",
+   "lng": 144.95654,
+   "lat": -37.83273,
+   "suburb": "SOUTH MELBOURNE"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "Rose Street Artist Market",
+   "kind": "marketplace",
+   "lng": 144.97722,
+   "lat": -37.79593,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": null,
+   "name": "Rotary Club of Flemington Opportunity Shop",
+   "kind": "charity",
+   "lng": 144.92564,
+   "lat": -37.7875,
+   "suburb": "FLEMINGTON"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Royal Supermarket",
+   "kind": "supermarket",
+   "lng": 144.94984,
+   "lat": -37.79456,
+   "suburb": "PARKVILLE"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": null,
+   "name": "Sacred Heart Mission Op Shop",
+   "kind": "charity",
+   "lng": 144.96214,
+   "lat": -37.836,
+   "suburb": "SOUTH MELBOURNE"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": null,
+   "name": "Sacred Heart Mission Op Shop",
+   "kind": "charity",
+   "lng": 144.97888,
+   "lat": -37.79398,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": null,
+   "name": "Sacred Heart Mission Op Shop",
+   "kind": "charity",
+   "lng": 144.98021,
+   "lat": -37.86288,
+   "suburb": "ST KILDA"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": null,
+   "name": "Sacred Heart Mission Op Shop",
+   "kind": "charity",
+   "lng": 144.98288,
+   "lat": -37.78379,
+   "suburb": "FITZROY NORTH"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": null,
+   "name": "Sacred Heart Mission Op Shop",
+   "kind": "charity",
+   "lng": 144.98986,
+   "lat": -37.84643,
+   "suburb": "PRAHRAN"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": null,
+   "name": "Sacred Heart Mission Op Shop",
+   "kind": "second_hand",
+   "lng": 144.99387,
+   "lat": -37.84949,
+   "suburb": "PRAHRAN"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Salaam Namasthe",
+   "kind": "supermarket",
+   "lng": 144.90124,
+   "lat": -37.80113,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Salvos (Salvation Army)",
+   "name": "Salvos",
+   "kind": "charity",
+   "lng": 144.94914,
+   "lat": -37.80372,
+   "suburb": "NORTH MELBOURNE"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Salvos (Salvation Army)",
+   "name": "Salvos",
+   "kind": "charity",
+   "lng": 144.97743,
+   "lat": -37.78182,
+   "suburb": "CARLTON NORTH"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Salvos (Salvation Army)",
+   "name": "Salvos",
+   "kind": "charity",
+   "lng": 144.98791,
+   "lat": -37.86792,
+   "suburb": "ST KILDA"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Senserrick",
+   "kind": "greengrocer",
+   "lng": 144.9723,
+   "lat": -37.78839,
+   "suburb": "CARLTON NORTH"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Sika Supermarket",
+   "kind": "supermarket",
+   "lng": 144.97727,
+   "lat": -37.80442,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "other supermarket chain",
+   "chain": "IGA",
+   "name": "SIMS IGA West Footscray",
+   "kind": "supermarket",
+   "lng": 144.8802,
+   "lat": -37.79813,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Sonsa Foods",
+   "kind": "supermarket",
+   "lng": 144.98381,
+   "lat": -37.80253,
+   "suburb": "COLLINGWOOD"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "South Melbourne Market",
+   "kind": "marketplace",
+   "lng": 144.95649,
+   "lat": -37.83217,
+   "suburb": "SOUTH MELBOURNE"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "South Melbourne Market Organics",
+   "kind": "greengrocer",
+   "lng": 144.95724,
+   "lat": -37.83254,
+   "suburb": "SOUTH MELBOURNE"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "South Yarra Finer Fruit",
+   "kind": "greengrocer",
+   "lng": 144.98235,
+   "lat": -37.83432,
+   "suburb": "SOUTH YARRA"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "Spotswood Slow Food Market",
+   "kind": "marketplace",
+   "lng": 144.88338,
+   "lat": -37.83064,
+   "suburb": "SPOTSWOOD"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "St Kilda Esplanade Market",
+   "kind": "marketplace",
+   "lng": 144.97426,
+   "lat": -37.86596,
+   "suburb": "ST KILDA"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "St Kilda Twilight Market",
+   "kind": "marketplace",
+   "lng": 144.97765,
+   "lat": -37.86768,
+   "suburb": "ST KILDA"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Station Fruit Market",
+   "kind": "greengrocer",
+   "lng": 144.90267,
+   "lat": -37.80051,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "Sunday Market",
+   "kind": "marketplace",
+   "lng": 144.96841,
+   "lat": -37.82062,
+   "suburb": "SOUTHBANK"
+  },
+  {
+   "category": "discount variety store",
+   "chain": null,
+   "name": "Supa Bargains",
+   "kind": "variety_store",
+   "lng": 144.99355,
+   "lat": -37.84943,
+   "suburb": "PRAHRAN"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Tan Hung Asian Grocer",
+   "kind": "supermarket",
+   "lng": 144.96144,
+   "lat": -37.81096,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Tan Hung Asian Supermarket",
+   "kind": "supermarket",
+   "lng": 144.96563,
+   "lat": -37.81782,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Tân Mỹ",
+   "kind": "supermarket",
+   "lng": 144.8998,
+   "lat": -37.79939,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Tang Asian Grocery",
+   "kind": "supermarket",
+   "lng": 144.96749,
+   "lat": -37.8121,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "discount department store",
+   "chain": "Target",
+   "name": "Target",
+   "kind": "department_store",
+   "lng": 144.91517,
+   "lat": -37.78172,
+   "suburb": "FLEMINGTON"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "TDP Marts Abbotsford",
+   "kind": "greengrocer",
+   "lng": 144.9959,
+   "lat": -37.80939,
+   "suburb": "ABBOTSFORD"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Thành Phát",
+   "kind": "supermarket",
+   "lng": 144.90239,
+   "lat": -37.79991,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "The Dome Express",
+   "kind": "supermarket",
+   "lng": 144.94834,
+   "lat": -37.81935,
+   "suburb": "DOCKLANDS"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "The Happy Apple",
+   "kind": "supermarket",
+   "lng": 144.89157,
+   "lat": -37.80599,
+   "suburb": "SEDDON"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "The Leaf Store",
+   "kind": "greengrocer",
+   "lng": 144.98804,
+   "lat": -37.88549,
+   "suburb": "ELWOOD"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "The Local Grocer North Melbourne",
+   "kind": "supermarket",
+   "lng": 144.94906,
+   "lat": -37.80314,
+   "suburb": "NORTH MELBOURNE"
+  },
+  {
+   "category": "discount variety store",
+   "chain": "The Reject Shop",
+   "name": "The Reject Shop",
+   "kind": "variety_store",
+   "lng": 144.91492,
+   "lat": -37.78221,
+   "suburb": "FLEMINGTON"
+  },
+  {
+   "category": "discount variety store",
+   "chain": "The Reject Shop",
+   "name": "The Reject Shop",
+   "kind": "variety_store",
+   "lng": 144.94109,
+   "lat": -37.83882,
+   "suburb": "PORT MELBOURNE"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Salvos (Salvation Army)",
+   "name": "The Salvation Army",
+   "kind": "charity",
+   "lng": 144.95399,
+   "lat": -37.81709,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Salvos (Salvation Army)",
+   "name": "The Salvation Army",
+   "kind": "charity",
+   "lng": 144.98465,
+   "lat": -37.79503,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Salvos (Salvation Army)",
+   "name": "The Salvation Army",
+   "kind": "charity",
+   "lng": 144.99306,
+   "lat": -37.80991,
+   "suburb": "RICHMOND"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "The Source Bulk Foods",
+   "kind": "supermarket",
+   "lng": 144.98387,
+   "lat": -37.80287,
+   "suburb": "COLLINGWOOD"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "The Source Bulk Foods",
+   "kind": "supermarket",
+   "lng": 144.992,
+   "lat": -37.8467,
+   "suburb": "PRAHRAN"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Tiem Tap Hoa Asian Grocer",
+   "kind": "supermarket",
+   "lng": 144.94157,
+   "lat": -37.79485,
+   "suburb": "NORTH MELBOURNE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "TT Mart",
+   "kind": "supermarket",
+   "lng": 144.97814,
+   "lat": -37.77889,
+   "suburb": "BRUNSWICK EAST"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Uniting",
+   "name": "UnitingCare Bargain Centre",
+   "kind": "second_hand",
+   "lng": 144.89181,
+   "lat": -37.81697,
+   "suburb": "YARRAVILLE"
+  },
+  {
+   "category": "market",
+   "chain": null,
+   "name": "University Plaza",
+   "kind": "marketplace",
+   "lng": 144.96197,
+   "lat": -37.79719,
+   "suburb": "PARKVILLE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Vegetable Connection",
+   "kind": "supermarket",
+   "lng": 144.97808,
+   "lat": -37.79966,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Vinnies (St Vincent de Paul)",
+   "name": "Vinnies",
+   "kind": "charity",
+   "lng": 144.88254,
+   "lat": -37.84315,
+   "suburb": "NEWPORT"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Vinnies (St Vincent de Paul)",
+   "name": "Vinnies",
+   "kind": "charity",
+   "lng": 144.89899,
+   "lat": -37.79952,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Vinnies (St Vincent de Paul)",
+   "name": "Vinnies",
+   "kind": "charity",
+   "lng": 144.94342,
+   "lat": -37.83767,
+   "suburb": "PORT MELBOURNE"
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": "Vinnies (St Vincent de Paul)",
+   "name": "Vinnies",
+   "kind": "charity",
+   "lng": 144.97837,
+   "lat": -37.80106,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Western Halal Meat",
+   "kind": "supermarket",
+   "lng": 144.90123,
+   "lat": -37.8012,
+   "suburb": "FOOTSCRAY"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "Wholesale Fruit & Vegetables",
+   "kind": "greengrocer",
+   "lng": 144.97747,
+   "lat": -37.79884,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "ethnic supermarket",
+   "chain": null,
+   "name": "Wing Chong Asian Supermarket",
+   "kind": "supermarket",
+   "lng": 144.99401,
+   "lat": -37.80969,
+   "suburb": "ABBOTSFORD"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.88259,
+   "lat": -37.85776,
+   "suburb": "WILLIAMSTOWN"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.88314,
+   "lat": -37.8318,
+   "suburb": "SPOTSWOOD"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.92789,
+   "lat": -37.78715,
+   "suburb": "FLEMINGTON"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.93074,
+   "lat": -37.83111,
+   "suburb": "PORT MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.93913,
+   "lat": -37.81209,
+   "suburb": "DOCKLANDS"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.94073,
+   "lat": -37.79628,
+   "suburb": "NORTH MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.94361,
+   "lat": -37.82056,
+   "suburb": "DOCKLANDS"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.9501,
+   "lat": -37.82107,
+   "suburb": "DOCKLANDS"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.95737,
+   "lat": -37.83066,
+   "suburb": "SOUTH MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.96356,
+   "lat": -37.82581,
+   "suburb": "SOUTHBANK"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.96556,
+   "lat": -37.8111,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.96836,
+   "lat": -37.79814,
+   "suburb": "CARLTON"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.97881,
+   "lat": -37.86852,
+   "suburb": "ST KILDA"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.99121,
+   "lat": -37.86817,
+   "suburb": "BALACLAVA"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.99271,
+   "lat": -37.84745,
+   "suburb": "PRAHRAN"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.99531,
+   "lat": -37.91553,
+   "suburb": "BRIGHTON"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths",
+   "kind": "supermarket",
+   "lng": 144.99558,
+   "lat": -37.80937,
+   "suburb": "ABBOTSFORD"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths Metro",
+   "kind": "supermarket",
+   "lng": 144.89171,
+   "lat": -37.81652,
+   "suburb": "YARRAVILLE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths Metro",
+   "kind": "supermarket",
+   "lng": 144.94302,
+   "lat": -37.80722,
+   "suburb": "WEST MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths Metro",
+   "kind": "supermarket",
+   "lng": 144.95331,
+   "lat": -37.81904,
+   "suburb": "DOCKLANDS"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths Metro",
+   "kind": "supermarket",
+   "lng": 144.95744,
+   "lat": -37.80311,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths Metro",
+   "kind": "supermarket",
+   "lng": 144.95878,
+   "lat": -37.81007,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths Metro",
+   "kind": "supermarket",
+   "lng": 144.95933,
+   "lat": -37.82686,
+   "suburb": "SOUTHBANK"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths Metro",
+   "kind": "supermarket",
+   "lng": 144.96123,
+   "lat": -37.80956,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths Metro",
+   "kind": "supermarket",
+   "lng": 144.96446,
+   "lat": -37.81666,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths Metro",
+   "kind": "supermarket",
+   "lng": 144.9701,
+   "lat": -37.81047,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths Metro",
+   "kind": "supermarket",
+   "lng": 144.97084,
+   "lat": -37.83233,
+   "suburb": "MELBOURNE"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths Metro",
+   "kind": "supermarket",
+   "lng": 144.97778,
+   "lat": -37.85916,
+   "suburb": "ST KILDA"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths Metro",
+   "kind": "supermarket",
+   "lng": 144.9842,
+   "lat": -37.79787,
+   "suburb": "FITZROY"
+  },
+  {
+   "category": "major supermarket",
+   "chain": "Woolworths",
+   "name": "Woolworths Metro",
+   "kind": "supermarket",
+   "lng": 144.99107,
+   "lat": -37.78889,
+   "suburb": "CLIFTON HILL"
+  },
+  {
+   "category": "fruit and vegetable shop",
+   "chain": null,
+   "name": "XD Fresh",
+   "kind": "greengrocer",
+   "lng": 144.96418,
+   "lat": -37.8024,
+   "suburb": "CARLTON"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Xin Fang Supermarket",
+   "kind": "supermarket",
+   "lng": 144.95509,
+   "lat": -37.80825,
+   "suburb": "WEST MELBOURNE"
+  },
+  {
+   "category": "other supermarket",
+   "chain": null,
+   "name": "Xpress Supermarket",
+   "kind": "supermarket",
+   "lng": 144.93835,
+   "lat": -37.81476,
+   "suburb": "DOCKLANDS"
+  }
+ ]
+}

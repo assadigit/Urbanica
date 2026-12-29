@@ -1,0 +1,27 @@
+{
+ "bounds": [
+  144.8877,
+  -37.9355,
+  144.9866,
+  -37.7881
+ ],
+ "minzoom": 14,
+ "maxzoom": 15,
+ "layers": [
+  "roads",
+  "pois",
+  "water",
+  "landuse"
+ ],
+ "tiles": 24,
+ "bytes": 657580,
+ "largestTileBytes": 76786,
+ "generated": "2026-12-29T15:54:15.608Z",
+ "source": {
+  "name": "OpenStreetMap via the Protomaps daily build",
+  "url": "https://build.protomaps.com/20261228.pmtiles",
+  "dataDate": "2026-12-28",
+  "licence": "Open Database Licence 1.0 (© OpenStreetMap contributors)"
+ },
+ "buildScript": "docs/map-detail-round/spike/build-fixture.cjs (Session 0 proof of concept; production builds: scripts/data/build-detail-tiles.mjs)"
+}
