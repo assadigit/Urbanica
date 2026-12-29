@@ -113,6 +113,7 @@ export const en = {
 	   reset button's accessible name and the lock marker's text. */
 	"map.resetView": "Metropolitan view",
 	"map.lockOutsideCoverage": "Outside MVP coverage",
+	"map.lockAriaLabel": "Outside current MVP coverage",
 } as const;
 
 export type StringKey = keyof typeof en;

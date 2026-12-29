@@ -83,6 +83,7 @@ describe("i18n key completeness", () => {
 		"map.leader": "Central city",
 		"map.resetView": "Metropolitan view",
 		"map.lockOutsideCoverage": "Outside MVP coverage",
+		"map.lockAriaLabel": "Outside current MVP coverage",
 	};
 
 	it("pins the keys Agent B consumes to their agreed text", () => {

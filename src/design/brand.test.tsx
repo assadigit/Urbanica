@@ -19,6 +19,13 @@ afterEach(() => {
 
 describe("brandTeal", () => {
 	it("is undefined while the map theme has no accentTeal token (tokens.css supplies the value)", async () => {
+		vi.doMock("../map/theme", async (importOriginal) => {
+			const actual = await importOriginal<typeof import("../map/theme")>();
+			const withoutTeal: Record<string, unknown> = { ...actual.theme };
+			delete withoutTeal.accentTeal;
+			return { theme: withoutTeal };
+		});
+		vi.resetModules();
 		const { brandTeal } = await import("./brand");
 		expect(brandTeal).toBeUndefined();
 	});
@@ -36,6 +43,13 @@ describe("brandTeal", () => {
 	});
 
 	it("does not write an inline value while the token is absent, so the token literal wins", async () => {
+		vi.doMock("../map/theme", async (importOriginal) => {
+			const actual = await importOriginal<typeof import("../map/theme")>();
+			const withoutTeal: Record<string, unknown> = { ...actual.theme };
+			delete withoutTeal.accentTeal;
+			return { theme: withoutTeal };
+		});
+		vi.resetModules();
 		const { syncBrandTeal } = await import("./brand");
 		syncBrandTeal(document.documentElement);
 		expect(document.documentElement.style.getPropertyValue("--u-map-teal")).toBe("");
