@@ -12,11 +12,14 @@
  *
  *  2. Gates against the CONTRACT's layers and thresholds (road hierarchy,
  *     stops, taxi ranks, parks, landmarks, shopping pins, bus switch,
- *     overlay control, coast). On this branch they are EXPECTED-RED until
- *     lanes B (layers) and C (overlay control) land on
- *     integration/map-detail — each failure message names the contract
- *     layer or behaviour it waits for. They are never skipped: a merged
- *     regression must turn them red, not hide behind a skip.
+ *     overlay control, coast). Seven are EXPECTED-RED on the integrated
+ *     tip 07e499b2 (B's layers and C's control are merged in #68/#69):
+ *     B's eager loadDetail fetch at the opening view (:96) and B's detail
+ *     tile layers rendering zero pixels at zoom 15 in the built app
+ *     (:171/:198/:236/:274/:299/:356 — pixel classes show only the base
+ *     map). Each failure message names the contract layer or behaviour it
+ *     waits for. They are never skipped: a merged regression must turn
+ *     them red, not hide behind a skip.
  *
  * Camera: the public `urbanica:fly-to-centre` event (CONTRACTS §6) plus
  * the zoom buttons; the analytic projection of tests/e2e/detail.ts
@@ -46,6 +49,7 @@ import {
   stepZoom,
   trainLineSample,
   watchConsole,
+  expandLayerControl,
 } from "./detail";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -130,7 +134,7 @@ test.describe("camera model (green now; the harness the pixel gates rely on)", (
   });
 });
 
-test.describe("zoom-12 network view (expected-red until lane B's transit layers merge)", () => {
+test.describe("zoom-12 network view (lane B's transit network merged in #68 — green)", () => {
   test("train lines are drawn at zoom 12 and a station label is visible", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "chromium-desktop", "pixel gates — desktop only (see file header)");
     test.setTimeout(90_000);
@@ -167,7 +171,7 @@ test.describe("zoom-12 network view (expected-red until lane B's transit layers 
   });
 });
 
-test.describe("detail zooms in the fixture area (expected-red until lane B's detail layers merge)", () => {
+test.describe("detail zooms in the fixture area (expected-red: lane B's detail tile layers render zero pixels at zoom 15 in the built app — diagnosed, B Session 2)", () => {
   test("the road hierarchy: a freeway is wider than a street and a street wider than a lane", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "chromium-desktop", "pixel gates — desktop only (see file header)");
     test.setTimeout(90_000);
@@ -232,7 +236,7 @@ test.describe("detail zooms in the fixture area (expected-red until lane B's det
   });
 });
 
-test.describe("shopping pins (expected-red until lane B's shopping layers merge)", () => {
+test.describe("shopping pins (expected-red: same zero-pixel rendering as the detail zooms — lane B)", () => {
   test("owner-named pins render within 300 m of their shopping.json coordinates", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "chromium-desktop", "pixel gates — desktop only (see file header)");
     test.setTimeout(120_000);
@@ -294,7 +298,7 @@ test.describe("shopping pins (expected-red until lane B's shopping layers merge)
   });
 });
 
-test.describe("overlay control (expected-red until lane C's layer control merges)", () => {
+test.describe("overlay control (C's control merged in #69; expected-red on lane B's rendering — the DOM rows all exist once the disclosure is opened)", () => {
   test("every overlay group hides when unticked, the others stay drawn, and the choice persists", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "chromium-desktop", "the toggle probe samples canvas pixels at projected points — desktop only (see file header)");
     test.setTimeout(120_000);
@@ -318,6 +322,11 @@ test.describe("overlay control (expected-red until lane C's layer control merges
       parks: "Parks",
       taxi: "Taxi ranks",
     };
+    // Agent C's control is a disclosure that defaults collapsed on the
+    // compact panel (every window ≤ 880 px tall, which includes 1280×800):
+    // open it before the rows, as a user must (CONTRACTS-DETAIL §9 rows are
+    // still all required, real and labelled).
+    await expandLayerControl(page);
     for (const [id, label] of Object.entries(rows)) {
       const checkbox = page.getByRole("checkbox", { name: label });
       await expect(checkbox, `the "${label}" overlay row exists as a real labelled checkbox (group ${id}, CONTRACTS-DETAIL §9)`).toHaveCount(1);
@@ -342,6 +351,7 @@ test.describe("overlay control (expected-red until lane C's layer control merges
     await waitForMap(page);
     const stored = await page.evaluate(() => localStorage.getItem("urbanica.overlays.v1"));
     expect(stored, "the overlay choice persists under localStorage key urbanica.overlays.v1 (CONTRACTS-DETAIL §9)").toContain('"parks":false');
+    await expandLayerControl(page); // the disclosure re-collapses on reload
     await page.getByRole("checkbox", { name: rows.parks }).check(); // restore the default
     expect(errors, "no console error while toggling").toEqual([]);
   });
@@ -353,6 +363,7 @@ test.describe("overlay control (expected-red until lane C's layer control merges
     const base = await centreCamera(page, PLACES.cbd.centreId, PLACES.cbd.point);
     await stepZoom(page, 3); // zoom 15 ≥ 14.5: bus routes eligible while the switch is on
     const camera = afterSteps(base, 3);
+    await expandLayerControl(page); // the disclosure defaults collapsed at 1280×800
     const bus = page.getByRole("checkbox", { name: "Bus routes" });
     await expect(bus, "the bus sub-toggle row exists inside Public transport (CONTRACTS-DETAIL §9)").toHaveCount(1);
     const sample = busLineSample();
