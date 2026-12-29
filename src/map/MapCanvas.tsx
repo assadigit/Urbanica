@@ -13,6 +13,9 @@
  * Round 4 exception, in CentreLabels only: a SELECTED locality's bold
  * label (the user's locked focus) is blocked against centre names, which
  * then move to another slot of their marker or hide under it.
+ * SearchFocus (the search-result highlight dot) mounts right after
+ * FlyToEvents, before every label pass: it renders no label and joins no
+ * collision pass — its overlay z-index keeps the dot above the labels.
  */
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, type RefObject } from "react";
@@ -31,6 +34,7 @@ import ParkLabels from "../layers/parks/Labels";
 import PrecinctLabels from "../layers/precincts/Labels";
 import RegionalLocks from "../layers/regional/Markers";
 import { suburbsFillLayerId, suburbsSourceId } from "../layers/suburbs";
+import SearchFocus from "./SearchFocus";
 import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
 import type { Camera } from "./bounds";
@@ -146,6 +150,7 @@ export default function MapCanvas({
 			<ZoomBandSync />
 			<RefineOpening initial={opening} target={refinedOpening} />
 			<FlyToEvents lgas={data.lgas} strategicCentres={data.strategicCentres} />
+			<SearchFocus />
 			<ZoomButtons metro={data.metroBoundary} suburbs={data.suburbs} />
 			{/* registry order — point symbols first so no name covers a marker */}
 			{data.strategicCentres || data.centralCity ? (

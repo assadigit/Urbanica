@@ -269,6 +269,119 @@
 	color: var(--u-text-muted);
 }
 
+/* ---- search-everything option rows (the search-index round) ----
+   A place row is [kind dot] [name over context] [type badge]: the dot
+   carries the kind's map-theme colour inline (no per-kind class), the
+   context is the near suburb, the badge the kind's label. Suburb rows
+   keep today's name + badge shape. */
+
+.u-option-icon {
+	position: relative;
+	flex: none;
+	inline-size: 22px;
+	block-size: 22px;
+	border-radius: 50%;
+}
+
+/* A shopping brand icon (public/brand-icons/<slug>.png) paints over the
+   dot once it decodes; a failed decode — no icon shipped yet, the dev
+   server's SPA fallback answers 200 text/html — leaves the dot alone. */
+.u-option-icon img {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: contain;
+	border-radius: 6px;
+}
+
+.u-option-icon img.is-loaded {
+	background: var(--u-surface);
+}
+
+.u-option-main {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	text-align: start;
+}
+
+.u-option-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.u-option-context {
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+	line-height: 1.35;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* The popup's non-interactive footers: the "+n more" line under the list
+   and the places-loading hint (the popup itself scrolls, so they share
+   the list's scroll). */
+.u-search-more,
+.u-search-hint {
+	padding: 8px 16px;
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+	line-height: 1.4;
+}
+
+/* ---- the search-result focus dot (a map overlay) ----
+   A plain div, not an svg (the icon system keeps hand-drawn svg to the
+   brand allowlist): the accent dot with a white rim and a soft pulse
+   ring. The wrapper is the Labels.tsx pattern (position absolute,
+   inset 0, pointer-events none); the dot's transform is rewritten on
+   every map move, so the pulse runs on the ::after, never the dot
+   itself. The z-index sits above every label overlay; the global
+   reduced-motion rule kills the animation. */
+.u-search-focus-overlay {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.u-search-focus {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	inline-size: 14px;
+	block-size: 14px;
+	border-radius: 50%;
+	background-color: var(--u-accent);
+	box-shadow: 0 0 0 2px #ffffff;
+	will-change: transform;
+}
+
+.u-search-focus::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	box-shadow: 0 0 0 2px var(--u-accent);
+	animation: u-search-focus-pulse 1.8s ease-out infinite;
+}
+
+@keyframes u-search-focus-pulse {
+	0% {
+		transform: scale(1);
+		opacity: 0.8;
+	}
+
+	70%,
+	100% {
+		transform: scale(2.6);
+		opacity: 0;
+	}
+}
+
 /* ---- floating left panel (desktop) ---- */
 
 .u-panel {

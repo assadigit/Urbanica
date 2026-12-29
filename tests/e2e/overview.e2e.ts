@@ -243,7 +243,7 @@ test.describe("zoom bands (CONTRACTS §5.3)", () => {
   test("Escape clears a selection made from the keyboard list (search combobox)", async ({ page }) => {
     await page.goto("/");
     await waitForMap(page);
-    const combobox = page.getByRole("combobox", { name: "Search suburbs" });
+    const combobox = page.getByRole("combobox", { name: "Search the map" });
     await combobox.focus();
     await page.keyboard.type("carlton");
     await expect(page.getByRole("listbox")).toBeVisible();

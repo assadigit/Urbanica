@@ -194,6 +194,7 @@ export const DATA = {
 	transit: "/data/transit",
 	transitMeta: "/data/transit/transit.json",
 	shopping: "/data/shopping.json",
+	searchIndex: "/data/search-index.json",
   suburbs: "/data/suburbs.geojson",
   lgas: "/data/lgas.geojson",
   metroBoundary: "/data/metro-boundary.geojson",
