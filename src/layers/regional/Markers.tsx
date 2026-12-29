@@ -176,6 +176,12 @@ export default function RegionalLocks({
 
 	useOverlayUpdate(map, update);
 
+	// the markers arrive after mount (idle-time placement), and no map move
+	// announces them: place them the moment they are computed
+	useEffect(() => {
+		update();
+	}, [update]);
+
 	return (
 		<div className="lock-markers">
 			{markers.map((marker) => (
