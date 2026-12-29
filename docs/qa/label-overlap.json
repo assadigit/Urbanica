@@ -1,6 +1,6 @@
 {
   "round": "map-detail",
-  "measuredAt": "2026-12-29T17:10:17.820Z",
+  "measuredAt": "2026-12-29T22:43:52.427Z",
   "thresholds": {
     "namedLabelOverlaps": 0,
     "streetNameOverlaps": 2
@@ -9,8 +9,9 @@
     {
       "place": "cbd",
       "zoom": 12.5,
-      "domLabels": 10,
-      "nativeInkBoxes": 0,
+      "size": "1280x800",
+      "domLabels": 55,
+      "nativeInkBoxes": 4,
       "namedLabelOverlaps": 0,
       "streetNameOverlaps": 0,
       "overlaps": []
@@ -18,8 +19,9 @@
     {
       "place": "cbd",
       "zoom": 14,
-      "domLabels": 3,
-      "nativeInkBoxes": 2,
+      "size": "1280x800",
+      "domLabels": 4,
+      "nativeInkBoxes": 12,
       "namedLabelOverlaps": 0,
       "streetNameOverlaps": 0,
       "overlaps": []
@@ -27,8 +29,9 @@
     {
       "place": "cbd",
       "zoom": 15,
-      "domLabels": 1,
-      "nativeInkBoxes": 0,
+      "size": "1280x800",
+      "domLabels": 0,
+      "nativeInkBoxes": 37,
       "namedLabelOverlaps": 0,
       "streetNameOverlaps": 0,
       "overlaps": []
@@ -36,6 +39,238 @@
     {
       "place": "cbd",
       "zoom": 16,
+      "size": "1280x800",
+      "domLabels": 1,
+      "nativeInkBoxes": 42,
+      "namedLabelOverlaps": 1,
+      "streetNameOverlaps": 0,
+      "overlaps": [
+        {
+          "kind": "native:department_store",
+          "domLabel": ".suburb-label \"Melbourne\"",
+          "intersection": {
+            "x1": 582,
+            "y1": 425,
+            "x2": 641,
+            "y2": 427
+          },
+          "ink": {
+            "x1": 546,
+            "y1": 425,
+            "x2": 755,
+            "y2": 508
+          }
+        }
+      ]
+    },
+    {
+      "place": "footscray",
+      "zoom": 12.5,
+      "size": "1280x800",
+      "domLabels": 52,
+      "nativeInkBoxes": 5,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": [
+        {
+          "kind": "line-ink",
+          "domLabel": ".suburb-label \"East Melbourne\"",
+          "intersection": {
+            "x1": 1074,
+            "y1": 496,
+            "x2": 1157,
+            "y2": 501
+          },
+          "ink": {
+            "x1": 1035,
+            "y1": 496,
+            "x2": 1157,
+            "y2": 559
+          }
+        }
+      ]
+    },
+    {
+      "place": "footscray",
+      "zoom": 14,
+      "size": "1280x800",
+      "domLabels": 5,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "footscray",
+      "zoom": 15,
+      "size": "1280x800",
+      "domLabels": 0,
+      "nativeInkBoxes": 2,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "footscray",
+      "zoom": 16,
+      "size": "1280x800",
+      "domLabels": 0,
+      "nativeInkBoxes": 1,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "st-kilda",
+      "zoom": 12.5,
+      "size": "1280x800",
+      "domLabels": 28,
+      "nativeInkBoxes": 1,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "st-kilda",
+      "zoom": 14,
+      "size": "1280x800",
+      "domLabels": 5,
+      "nativeInkBoxes": 1,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": [
+        {
+          "kind": "line-ink",
+          "domLabel": ".suburb-label \"St Kilda West\"",
+          "intersection": {
+            "x1": 546,
+            "y1": 93,
+            "x2": 621,
+            "y2": 110
+          },
+          "ink": {
+            "x1": 455,
+            "y1": 0,
+            "x2": 680,
+            "y2": 199
+          }
+        }
+      ]
+    },
+    {
+      "place": "st-kilda",
+      "zoom": 15,
+      "size": "1280x800",
+      "domLabels": 1,
+      "nativeInkBoxes": 3,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "st-kilda",
+      "zoom": 16,
+      "size": "1280x800",
+      "domLabels": 0,
+      "nativeInkBoxes": 3,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "box-hill",
+      "zoom": 12.5,
+      "size": "1280x800",
+      "domLabels": 37,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "box-hill",
+      "zoom": 14,
+      "size": "1280x800",
+      "domLabels": 1,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "box-hill",
+      "zoom": 15,
+      "size": "1280x800",
+      "domLabels": 1,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "box-hill",
+      "zoom": 16,
+      "size": "1280x800",
+      "domLabels": 1,
+      "nativeInkBoxes": 2,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "frankston",
+      "zoom": 12.5,
+      "size": "1280x800",
+      "domLabels": 8,
+      "nativeInkBoxes": 1,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "frankston",
+      "zoom": 14,
+      "size": "1280x800",
+      "domLabels": 1,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "frankston",
+      "zoom": 15,
+      "size": "1280x800",
+      "domLabels": 0,
+      "nativeInkBoxes": 1,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "frankston",
+      "zoom": 16,
+      "size": "1280x800",
+      "domLabels": 0,
+      "nativeInkBoxes": 1,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "coast",
+      "zoom": 12.5,
+      "size": "1280x800",
+      "domLabels": 12,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "coast",
+      "zoom": 14,
+      "size": "1280x800",
       "domLabels": 0,
       "nativeInkBoxes": 0,
       "namedLabelOverlaps": 0,
@@ -43,9 +278,103 @@
       "overlaps": []
     },
     {
+      "place": "coast",
+      "zoom": 15,
+      "size": "1280x800",
+      "domLabels": 0,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "coast",
+      "zoom": 16,
+      "size": "1280x800",
+      "domLabels": 0,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "cbd",
+      "zoom": 12.5,
+      "size": "390x844",
+      "domLabels": 19,
+      "nativeInkBoxes": 6,
+      "namedLabelOverlaps": 1,
+      "streetNameOverlaps": 0,
+      "overlaps": [
+        {
+          "kind": "native:station",
+          "domLabel": ".suburb-label \"Docklands\"",
+          "intersection": {
+            "x1": 45,
+            "y1": 462,
+            "x2": 104,
+            "y2": 464
+          },
+          "ink": {
+            "x1": 0,
+            "y1": 327,
+            "x2": 128,
+            "y2": 464
+          }
+        },
+        {
+          "kind": "line-ink",
+          "domLabel": ".suburb-label \"East Melbourne\"",
+          "intersection": {
+            "x1": 271,
+            "y1": 441,
+            "x2": 357,
+            "y2": 446
+          },
+          "ink": {
+            "x1": 233,
+            "y1": 441,
+            "x2": 390,
+            "y2": 521
+          }
+        }
+      ]
+    },
+    {
+      "place": "cbd",
+      "zoom": 14,
+      "size": "390x844",
+      "domLabels": 1,
+      "nativeInkBoxes": 5,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "cbd",
+      "zoom": 15,
+      "size": "390x844",
+      "domLabels": 0,
+      "nativeInkBoxes": 16,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "cbd",
+      "zoom": 16,
+      "size": "390x844",
+      "domLabels": 1,
+      "nativeInkBoxes": 17,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
       "place": "footscray",
       "zoom": 12.5,
-      "domLabels": 11,
+      "size": "390x844",
+      "domLabels": 14,
       "nativeInkBoxes": 0,
       "namedLabelOverlaps": 0,
       "streetNameOverlaps": 0,
@@ -54,17 +383,36 @@
     {
       "place": "footscray",
       "zoom": 14,
-      "domLabels": 4,
-      "nativeInkBoxes": 0,
+      "size": "390x844",
+      "domLabels": 1,
+      "nativeInkBoxes": 1,
       "namedLabelOverlaps": 0,
       "streetNameOverlaps": 0,
-      "overlaps": []
+      "overlaps": [
+        {
+          "kind": "line-ink",
+          "domLabel": ".suburb-label \"Footscray\"",
+          "intersection": {
+            "x1": 51,
+            "y1": 214,
+            "x2": 107,
+            "y2": 230
+          },
+          "ink": {
+            "x1": 0,
+            "y1": 149,
+            "x2": 156,
+            "y2": 379
+          }
+        }
+      ]
     },
     {
       "place": "footscray",
       "zoom": 15,
-      "domLabels": 1,
-      "nativeInkBoxes": 0,
+      "size": "390x844",
+      "domLabels": 0,
+      "nativeInkBoxes": 2,
       "namedLabelOverlaps": 0,
       "streetNameOverlaps": 0,
       "overlaps": []
@@ -72,12 +420,173 @@
     {
       "place": "footscray",
       "zoom": 16,
+      "size": "390x844",
+      "domLabels": 0,
+      "nativeInkBoxes": 1,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "st-kilda",
+      "zoom": 12.5,
+      "size": "390x844",
+      "domLabels": 12,
+      "nativeInkBoxes": 1,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "st-kilda",
+      "zoom": 14,
+      "size": "390x844",
       "domLabels": 1,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "st-kilda",
+      "zoom": 15,
+      "size": "390x844",
+      "domLabels": 0,
+      "nativeInkBoxes": 1,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "st-kilda",
+      "zoom": 16,
+      "size": "390x844",
+      "domLabels": 0,
+      "nativeInkBoxes": 4,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "box-hill",
+      "zoom": 12.5,
+      "size": "390x844",
+      "domLabels": 9,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "box-hill",
+      "zoom": 14,
+      "size": "390x844",
+      "domLabels": 0,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "box-hill",
+      "zoom": 15,
+      "size": "390x844",
+      "domLabels": 1,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "box-hill",
+      "zoom": 16,
+      "size": "390x844",
+      "domLabels": 0,
+      "nativeInkBoxes": 2,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "frankston",
+      "zoom": 12.5,
+      "size": "390x844",
+      "domLabels": 3,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "frankston",
+      "zoom": 14,
+      "size": "390x844",
+      "domLabels": 0,
+      "nativeInkBoxes": 1,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "frankston",
+      "zoom": 15,
+      "size": "390x844",
+      "domLabels": 0,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "frankston",
+      "zoom": 16,
+      "size": "390x844",
+      "domLabels": 0,
+      "nativeInkBoxes": 1,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "coast",
+      "zoom": 12.5,
+      "size": "390x844",
+      "domLabels": 1,
+      "nativeInkBoxes": 1,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "coast",
+      "zoom": 14,
+      "size": "390x844",
+      "domLabels": 0,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "coast",
+      "zoom": 15,
+      "size": "390x844",
+      "domLabels": 0,
+      "nativeInkBoxes": 0,
+      "namedLabelOverlaps": 0,
+      "streetNameOverlaps": 0,
+      "overlaps": []
+    },
+    {
+      "place": "coast",
+      "zoom": 16,
+      "size": "390x844",
+      "domLabels": 0,
       "nativeInkBoxes": 0,
       "namedLabelOverlaps": 0,
       "streetNameOverlaps": 0,
       "overlaps": []
     }
   ],
-  "status": "pass"
+  "status": "fail"
 }
