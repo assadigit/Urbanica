@@ -1,6 +1,6 @@
 # Data sources for the files in this directory
 
-Data date: 29 December 2026 (geographic products — suburbs, LGAs, metropolitan perimeter, regional context — rebuilt on the 31-LGA coverage and strategic centres built on this date; landmarks built and stations rebuilt on this date; water, parks and street tiles last built 28 December 2026).
+Data date: 29 December 2026 (geographic products — suburbs, LGAs, metropolitan perimeter, regional context — rebuilt on the 31-LGA coverage and strategic centres built on this date; landmarks built and stations rebuilt on this date; the detail tile set, shopping index and transit lines built on this date from the Protomaps daily build of 28 December 2026 and the GTFS feed of 14 November 2026; water and parks last built 28 December 2026).
 Licence summaries; the licence text governs.
 
 | File | Publisher | Dataset | Licence | Download |
@@ -11,9 +11,9 @@ Licence summaries; the licence text governs.
 | metadata.json, qa-report.json | Urbanica | Build provenance and geographic QA of the files above | — | built by scripts/data/build-geography.mjs |
 | water.geojson | DEECA (Vicmap), Victoria; OpenStreetMap contributors | Vicmap Hydro — Water Area, HY_WATER_AREA_POLYGON; OSM natural=bay relations for Port Phillip and Western Port | CC BY 4.0; ODbL 1.0 | https://discover.data.vic.gov.au/dataset/vicmap-hydro-rest-api, https://nominatim.openstreetmap.org |
 | parks.geojson | DEECA (Vicmap), Victoria | Vicmap Features of Interest — Polygon, FOI_POLYGON (reserve: park, gardens, city square, conservation park, zoo) | CC BY 4.0 | https://discover.data.vic.gov.au/dataset/vicmap-features-of-interest-rest-api |
-| streets/ | OpenStreetMap contributors | Ways with a highway tag in the CBD and Southbank | ODbL 1.0 | https://api.openstreetmap.org/api/0.6/map |
-| stations.geojson | OpenStreetMap contributors | Railway stations in the CBD and Southbank (railway=station nodes and ways) | ODbL 1.0 | https://api.openstreetmap.org/api/0.6/map |
-| landmarks.geojson | OpenStreetMap contributors | Landmarks in the CBD and Southbank (attractions, museums, galleries, markets, monuments, places of worship; up to 80 best-known places) | ODbL 1.0 | https://api.openstreetmap.org/api/0.6/map |
+| detail/{z}/{x}/{y}.pbf, detail.json, shopping.json | OpenStreetMap contributors | OpenStreetMap roads, rail, water, parks, public-transport stops, landmarks and affordable shopping in metropolitan Melbourne at zooms 14 and 15, extracted from the Protomaps daily build of 28 December 2026 | ODbL 1.0 | https://build.protomaps.com/20261228.pmtiles, https://protomaps.com/docs/public-builds, https://www.openstreetmap.org/copyright |
+| transit/train-lines.geojson, tram-lines.geojson, bus-lines.geojson, transit.json | Department of Transport and Planning, Victoria | GTFS Schedule (feed of 14 November 2026): metropolitan train, tram and bus lines and V/Line train lines, simplified and clipped to metropolitan Melbourne | CC BY 4.0 | https://discover.data.vic.gov.au/dataset/gtfs-schedule |
+| stations.geojson, landmarks.geojson | OpenStreetMap contributors | Railway stations and landmarks in the CBD and Southbank (kept from earlier rounds; the map now draws every metropolitan station and landmark from detail/) | ODbL 1.0 | https://api.openstreetmap.org/api/0.6/map |
 
 Attribution requested by the licences, shown in the app footer:
 
@@ -21,6 +21,7 @@ Attribution requested by the licences, shown in the app footer:
 - "Metropolitan Activity Centre markers: © The State of Victoria, Department of Transport and Planning 2026 (Vicmap Planning — activity centre zones), CC BY 4.0; centre names and status from Plan for Victoria (Victorian Government, 2025)"
 - "Melbourne central city marker: interior point of the bounded locality Melbourne, © The State of Victoria, Department of Energy, Environment and Climate Action 2026 (Vicmap Admin), CC BY 4.0 — a label anchor, not a central-city boundary"
 - "Water and parks: Vicmap (© The State of Victoria, Department of Energy, Environment and Climate Action 2026), CC BY 4.0"
-- "Streets, stations, landmarks and bays: © OpenStreetMap contributors, ODbL"
+- "Map detail, public-transport stop locations and affordable shopping: © OpenStreetMap contributors, ODbL 1.0 (Protomaps daily build of 28 December 2026)."
+- "Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning, Victoria 2026, CC BY 4.0."
 
 Built by `scripts/data/` from these sources; knobs in `config/city.json`.

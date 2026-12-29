@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T05:38:36.520Z",
+  "generated": "2026-12-29T06:02:17.999Z",
   "source": {
     "id": "gtfs-schedule",
     "publisher": "Department of Transport and Planning, Victoria",
@@ -34,17 +34,17 @@
   "files": {
     "train": {
       "path": "/data/transit/train-lines.geojson",
-      "bytes": 91247,
+      "bytes": 91263,
       "features": 31
     },
     "tram": {
       "path": "/data/transit/tram-lines.geojson",
-      "bytes": 50756,
+      "bytes": 49290,
       "features": 24
     },
     "bus": {
       "path": "/data/transit/bus-lines.geojson",
-      "bytes": 937219,
+      "bytes": 884386,
       "features": 560
     }
   }

@@ -318,8 +318,16 @@ const pinnedNames = new Set([...shoppingPlaces.values()].filter((p) => p.pinned)
 const uniquePlaces = [...shoppingPlaces.values()].filter(
   (p) => p.pinned || !pinnedNames.has(p.name) || ![...shoppingPlaces.values()].some((q) => q.pinned && q.name === p.name && Math.abs(q.lng - p.lng) < 0.0035 && Math.abs(q.lat - p.lat) < 0.003),
 );
+const shoppingIds = new Set();
+const uniqueShoppingId = (p) => {
+  const base = `shop-${p.kind}-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40)}-${p.lng.toFixed(3)}-${p.lat.toFixed(3)}`;
+  let id = base;
+  for (let n = 2; shoppingIds.has(id); n++) id = `${base}-${n}`;
+  shoppingIds.add(id);
+  return id;
+};
 const places = uniquePlaces.map((p) => ({
-  id: `shop-${p.kind}-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40)}-${p.lng.toFixed(3)}-${p.lat.toFixed(3)}`,
+  id: uniqueShoppingId(p),
   ...p,
 }));
 // a fixture run bounds the source to the tiles it wrote, so the browser never asks for tiles the fixture lacks

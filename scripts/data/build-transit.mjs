@@ -143,7 +143,8 @@ export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/
 
 /** Groups GTFS routes into lines: metropolitan trains merge by long name; everything else is one route per line. */
 export function groupLines(routes, mode) {
-  if (mode !== "train") return routes.map((r) => ({ name: r.route_long_name || r.route_short_name, routes: [r], operator: "ptv" }));
+  // CONTRACTS-DETAIL §3.2: trams and buses are named by route_short_name ("96", "200")
+  if (mode !== "train") return routes.map((r) => ({ name: r.route_short_name || r.route_long_name, routes: [r], operator: "ptv" }));
   const metro = new Map();
   const lines = [];
   for (const r of routes) {
@@ -236,9 +237,17 @@ for (const [mode, folders] of Object.entries(transit.feeds)) {
     const precision = PRECISION[mode];
     const coordinates = routeGeometry(shapeLines, tolerance, precision).map((l) => l.map(([lng, lat]) => [round(lng, precision), round(lat, precision)]));
     if (!coordinates.length) continue;
+    // ids are unique within a file: routes that share a name (a route and its
+    // variant) get a numbered suffix
+    const base = `${mode}-${slugOf(line)}`;
+    if (!summary.ids) summary.ids = new Set();
+    const used = summary.ids;
+    let id = base;
+    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+    used.add(id);
     features.push({
       type: "Feature",
-      properties: { id: `${mode}-${slugOf(line)}`, name: line.name, mode, operator: line.operator, routes: line.routes.map((r) => r.route_id) },
+      properties: { id, name: line.name, mode, operator: line.operator, routes: line.routes.map((r) => r.route_id) },
       geometry: { type: "MultiLineString", coordinates },
     });
   }
@@ -251,6 +260,7 @@ for (const [mode, folders] of Object.entries(transit.feeds)) {
   log(`${mode}: ${features.length} lines, ${stopIds.size} stops, ${(Buffer.byteLength(text) / 1024).toFixed(0)} KB`);
 }
 
+delete summary.ids; // the running set that keeps ids unique is not metadata
 const transitJson = {
   generated: new Date().toISOString(),
   source: { ...CONFIG.sources.gtfs },

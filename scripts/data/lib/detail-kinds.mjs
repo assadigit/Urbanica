@@ -53,7 +53,7 @@ export const ROAD_KIND_BY_HIGHWAY = {
   motorway: "freeway", motorway_link: "freeway", trunk: "freeway", trunk_link: "freeway",
   primary: "arterial", primary_link: "arterial", secondary: "arterial", secondary_link: "arterial",
   tertiary: "arterial", tertiary_link: "arterial",
-  residential: "street", unclassified: "street", living_street: "street", pedestrian: "street", road: "street",
+  residential: "street", unclassified: "street", living_street: "street", pedestrian: "lane", road: "street",
   service: "lane", alley: "lane",
   footway: "footpath", cycleway: "footpath", path: "footpath", sidewalk: "footpath", steps: "footpath",
   crossing: "footpath", track: "footpath", corridor: "footpath", pier: "footpath", bridleway: "footpath",
@@ -99,7 +99,6 @@ export function roadKind(properties) {
   const detail = String(properties.kind_detail ?? "");
   if (kind === "rail") return null; // rail has its own layer
   if (kind === "path" && detail === "alley") return "lane";
-  if (kind === "path" && detail === "pedestrian") return "street";
   return ROAD_KIND_BY_HIGHWAY[detail] ?? null;
 }
 

@@ -76,7 +76,7 @@ Rules the data gate enforces (`scripts/data/data.test.mjs`):
 
 - A feature with a layer, property or kind outside the tables above fails the gate. The tables live in `scripts/data/lib/detail-kinds.mjs`; this document and that file are changed together.
 - A `landmarks` feature without a non-empty `name` fails the gate. A `shopping` feature without a `name` fails the gate. Stops may be nameless (most bus stops are); a `station` always has a name.
-- `shopping.brand` is present on every `discount_chain` feature and equals the configured chain name (`config/city.json` → `shopping.chains`). `shopping.pinned` is `"true"` on the injected places of §2.7.
+- `shopping.brand` is present on a `discount_chain` feature only when a configured chain (`config.city.json` → `shopping.chains`) matched by name (§2.8), and then equals the chain name; a variety store or wholesaler that matched no chain is a `discount_chain` without `brand`. `shopping.pinned` is `"true"` on the injected places of §2.7.
 - Road kinds come from OpenStreetMap's `highway` value through `ROAD_KIND_BY_HIGHWAY`: motorway, trunk and their links are `freeway`; primary, secondary, tertiary and their links are `arterial`; residential, unclassified, living_street, pedestrian and road are `street`; service roads and alleys are `lane`; footway, cycleway, path, sidewalk, steps, crossing, track, corridor, pier and bridleway are `footpath`.
 - Rail yards are not drawn: a rail feature with a `service` value (spur, siding, crossover, yard) is dropped.
 - Water polygons keep `water`, `river`, `lake`, `pond`, `reservoir`, `basin` and `canal`; swimming pools are dropped.

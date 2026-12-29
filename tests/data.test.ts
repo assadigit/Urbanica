@@ -6,9 +6,7 @@
  * (src/core/contracts.ts `DATA`, docs/SPEC.md "Data" and "Technology":
  * files under 25 MiB, credited sources).
  */
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import Pbf from "pbf";
-import { VectorTile } from "@mapbox/vector-tile";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { DATA, rentData } from "../src/core/contracts";
 
@@ -101,55 +99,3 @@ describe("rent", () => {
 	});
 });
 
-// The CBD-only street tiles are retired by the map-detail round once the
-// metropolitan detail set is published (orchestrator/CONTRACTS-DETAIL.md §1).
-describe.skipIf(!existsSync(file(`${DATA.streets}/metadata.json`)))("street tiles", () => {
-	const metadata = read(`${DATA.streets}/metadata.json`) as {
-		layer: string;
-		bounds: number[];
-		minzoom: number;
-		maxzoom: number;
-		tiles: number;
-	};
-
-	it("metadata describes the tiles on disk", () => {
-		expect(metadata.layer).toBe("streets");
-		expect(metadata.bounds).toHaveLength(4);
-		expect(metadata.minzoom).toBeLessThanOrEqual(metadata.maxzoom);
-		let files = 0;
-		for (let z = metadata.minzoom; z <= metadata.maxzoom; z++) {
-			for (const x of readdirSync(file(`${DATA.streets}/${z}`)).filter((d) =>
-				/^\d+$/.test(d),
-			)) {
-				files += readdirSync(file(`${DATA.streets}/${z}/${x}`)).filter((f) =>
-					f.endsWith(".pbf"),
-				).length;
-			}
-		}
-		expect(files).toBe(metadata.tiles);
-	});
-
-	it("every tile decodes with the streets source layer and class property", () => {
-		for (let z = metadata.minzoom; z <= metadata.maxzoom; z++) {
-			for (const x of readdirSync(file(`${DATA.streets}/${z}`)).filter((d) =>
-				/^\d+$/.test(d),
-			)) {
-				for (const y of readdirSync(file(`${DATA.streets}/${z}/${x}`)).filter((f) =>
-					f.endsWith(".pbf"),
-				)) {
-					const tile = new VectorTile(
-						new Pbf(readFileSync(file(`${DATA.streets}/${z}/${x}/${y}`))),
-					);
-					const layer = tile.layers[metadata.layer];
-					expect(layer).toBeDefined();
-					expect(layer.length).toBeGreaterThan(0);
-					for (let i = 0; i < layer.length; i++) {
-						expect(
-							typeof layer.feature(i).properties.class,
-						).toBe("string");
-					}
-				}
-			}
-		}
-	});
-});
