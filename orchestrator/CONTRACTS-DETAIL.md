@@ -77,7 +77,7 @@ Rules the data gate enforces (`scripts/data/data.test.mjs`):
 - A feature with a layer, property or kind outside the tables above fails the gate. The tables live in `scripts/data/lib/detail-kinds.mjs`; this document and that file are changed together.
 - A `landmarks` feature without a non-empty `name` fails the gate. A `shopping` feature without a `name` fails the gate. Stops may be nameless (most bus stops are); a `station` always has a name.
 - `shopping.brand` is present on a `discount_chain` feature only when a configured chain (`config.city.json` → `shopping.chains`) matched by name (§2.8), and then equals the chain name; a variety store or wholesaler that matched no chain is a `discount_chain` without `brand`. `shopping.pinned` is `"true"` on the injected places of §2.7.
-- Road kinds come from OpenStreetMap's `highway` value through `ROAD_KIND_BY_HIGHWAY`: motorway, trunk and their links are `freeway`; primary, secondary, tertiary and their links are `arterial`; residential, unclassified, living_street, pedestrian and road are `street`; service roads and alleys are `lane`; footway, cycleway, path, sidewalk, steps, crossing, track, corridor, pier and bridleway are `footpath`.
+- Road kinds come from OpenStreetMap's `highway` value through `ROAD_KIND_BY_HIGHWAY`: motorway and its links are `freeway`; trunk, primary, secondary, tertiary and their links are `arterial` (in Australian tagging `trunk` marks major arterials such as King Street and Kings Way, not freeways); residential, unclassified, living_street, pedestrian and road are `street`; service roads and alleys are `lane`; footway, cycleway, path, sidewalk, steps, crossing, track, corridor, pier and bridleway are `footpath`.
 - Rail yards are not drawn: a rail feature with a `service` value (spur, siding, crossover, yard) is dropped.
 - Water polygons keep `water`, `river`, `lake`, `pond`, `reservoir`, `basin` and `canal`; swimming pools are dropped.
 
@@ -158,7 +158,7 @@ Thresholds are lower bounds, inclusive. Fractional zooms are allowed (`minzoom` 
 | Train lines (GTFS) | **11** | network view; V/Line dashed |
 | Tram lines (GTFS) | **12.5** | network view |
 | Bus lines (GTFS) | **14.5** | only while the switch is on (§8) |
-| — transit lines fade out | 14 → 15.5 | opacity 1 at 14, 0 at 15.5: the network view yields to the tile tracks |
+| — transit lines fade out | 13.5 → 15 | opacity 1 up to 13.5, 0 at 15: the network view yields to the tile tracks |
 | `water`, `parks`, `waterway` | 14 | tile scenery complements the Vicmap water and parks |
 | `roads` freeway, arterial, street, lane | 14 | widths: freeway > arterial > street > lane (§7.2) |
 | `roads` footpath | 15 | dashed |
@@ -172,7 +172,7 @@ Thresholds are lower bounds, inclusive. Fractional zooms are allowed (`minzoom` 
 
 Zoom 16 is overzoom: the zoom-15 tiles are scaled up, nothing else is fetched.
 
-From zoom 15.5 only the tile `rail` layer (railway, tram) and the stop dots are drawn; the GTFS lines are a network view and never draw beside the tracks they approximate (Session 3 decision: at zoom 16 the stacked train and tram lines buried the road hierarchy).
+From zoom 15 only the tile `rail` layer (railway, tram) and the stop dots are drawn; the GTFS lines are a network view and never draw beside the tracks they approximate (Session 3 decision: at zoom 16 the stacked train and tram lines buried the road hierarchy, and at zoom 14 they read as arterial roads).
 
 ### 6.1 Layer and source ids (Agent B's implementation; the gates address layers by these ids)
 
@@ -220,7 +220,7 @@ These tokens live in `src/map/theme.ts` (committed with this contract). C's lege
 | `fruitVegDot` | `#5c8f3e` | fruit and vegetable shop dot |
 | `supermarketDot` | `#585e6a` | supermarket plain dot |
 
-Line opacities: train 0.55, tram 0.6, bus 0.45, multiplied by a fade that is 1 up to zoom 14 and 0 at 15.5 (§6). Line widths at zoom 12 → 14: train 1.5 → 3, tram 1 → 2, bus 0.8 → 1.5.
+Line opacities: train 0.55, tram 0.6, bus 0.45, multiplied by a fade that is 1 up to zoom 13.5 and 0 at 15 (§6). Line widths at zoom 12 → 14: train 1.5 → 3, tram 1 → 2, bus 0.8 → 1.5.
 
 ### 7.2 Road widths (line width in px, zoom 14 → 15.5)
 

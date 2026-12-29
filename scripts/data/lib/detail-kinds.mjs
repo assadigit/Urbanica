@@ -50,7 +50,10 @@ export const DETAIL_ZOOM14_LAYERS = ["water", "parks", "waterway", "roads", "rai
  * Order matters only for readability; a value appears once.
  */
 export const ROAD_KIND_BY_HIGHWAY = {
-  motorway: "freeway", motorway_link: "freeway", trunk: "freeway", trunk_link: "freeway",
+  // Melbourne's freeways are highway=motorway; highway=trunk marks major arterials that are
+  // not freeways (King Street, Kings Way, parts of Nepean Highway)
+  motorway: "freeway", motorway_link: "freeway",
+  trunk: "arterial", trunk_link: "arterial",
   primary: "arterial", primary_link: "arterial", secondary: "arterial", secondary_link: "arterial",
   tertiary: "arterial", tertiary_link: "arterial",
   residential: "street", unclassified: "street", living_street: "street", pedestrian: "lane", road: "street",
