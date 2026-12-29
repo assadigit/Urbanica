@@ -164,8 +164,16 @@ describe("the road hierarchy at zoom 15 (§7.2 gate)", () => {
 		expect(paint("detail-footpath-line")["line-dasharray"]).toBeDefined();
 		expect(paint("transit-train-vline")["line-dasharray"]).toBeDefined();
 		expect(paint("transit-train-metro")["line-dasharray"]).toBeUndefined();
-		expect(paint("transit-train-metro")["line-opacity"]).toBe(0.55);
-		expect(paint("transit-tram-line")["line-opacity"]).toBe(0.6);
-		expect(paint("transit-bus-line")["line-opacity"]).toBe(0.45);
+		// §7: the §7.1 opacity times a fade that is 1 up to 13.5 and 0 at 15
+		const opacity = (id: string, zoom: number) => evalZoomInterp(paint(id)["line-opacity"] as never, zoom);
+		expect(opacity("transit-train-metro", 12)).toBe(0.55);
+		expect(opacity("transit-train-metro", 13.5)).toBe(0.55);
+		expect(opacity("transit-tram-line", 12)).toBe(0.6);
+		// bus lines do not fade (contract correction, 27e0b22): 0.45 throughout
+		expect(opacity("transit-bus-line", 12)).toBe(0.45);
+		expect(opacity("transit-bus-line", 14.75)).toBe(0.45);
+		expect(opacity("transit-bus-line", 16)).toBe(0.45);
+		expect(opacity("transit-train-metro", 15)).toBe(0);
+		expect(opacity("transit-tram-line", 14.25)).toBeCloseTo(0.3, 9);
 	});
 });

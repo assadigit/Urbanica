@@ -199,6 +199,7 @@ describe("lazy transit loading (CONTRACTS-DETAIL §6, §10)", () => {
 		[12.5, true, ["train", "tram"]],
 		[14.49, true, ["train", "tram"]],
 		[14.5, true, ["train", "tram", "bus"]],
+		[14.5 - 1e-9, true, ["train", "tram", "bus"]],
 		[15, false, ["train", "tram"]],
 		[12, false, ["train"]],
 	])("at zoom %s with the switch %s the modes due are %j", (zoom, busRoutes, expected) => {

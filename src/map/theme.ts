@@ -139,6 +139,10 @@ export const theme = {
 	taxiRankDot: "#8a6d1f",
 	/** landmark dot, white halo */
 	landmarkDot: "#1f3a5f",
+	/** landmark name text (overlay) — ≥ 4.5:1 on every fill */
+	landmarkLabel: "#1f3a5f",
+	/** shopping name text (overlay) — ≥ 4.5:1 on every fill */
+	shoppingLabel: "#3b4250",
 	marketPin: "#2f7d4f",
 	discountPin: "#b45309",
 	opShopPin: "#5b6b7f",
