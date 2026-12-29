@@ -445,3 +445,40 @@ The owner reactivated the token, so the session-2 work could be pushed — but t
 ### Next step for this lane
 
 The pushed tree still carries only B's session-1 layers; their session 2 (road names, station labels, taxi ranks, shopping pins, landmarks) has not landed. When it does: merge, re-run this probe matrix over the full §9 layer list (the shopping/taxi/landmark layer ids are already wired on both my rows and B's `overlayGroups.ts`), extend the theme-mirror table with their new constants as the parallel session's comment prescribes, and check the logo-tile note copy against A's real sprite. Then this lane is a confirm-away for Session 4 (E's full QA pass).
+
+## Session 2, second addendum (2026-12-30, latest) — the other parallel session: the icon-defect fixes and the complementary verification pass
+
+Two session-2 prompts ran this lane in parallel (dispatched twice). This addendum is the second one's record. It pushed **`3a4c5d9e`** — the two icon-system defects the main merge surfaced, which were the only red unit tests on the integration branch — before the first session's push unblocked; the reconciliation merge `0ad3be45` kept both halves (its credits harmonisation, my mirror test). Everything below was re-verified on the final pushed tree **`cd4edbbb`** (this addendum's commit changes only docs and one evidence file).
+
+### Part 1 — the two icon-system failures (fixed in `3a4c5d9e`; both green since)
+
+1. **guard.test.ts "no hand-drawn inline svg outside the brand allowlist".** `src/features/LayerSwatches.tsx`'s three line swatches (road, transit, bus) were inline SVG. Redrawn in **pure CSS** — absolutely-placed pill-ended bars for the lines, a `repeating-linear-gradient` for the footpath's dashed 2/1.5 pattern, a flex-centred white ring + dark core for the station — the same technique the coverage legend's swatches already use. This is the route that fits main's icon-system intent: ICON-SYSTEM-SPEC §5 keeps cartographic symbology out of the UI-icon system's scope, and the allowlist's comment frames it as "brand and illustrative marks" — map-symbol mirrors are neither, so they belong on the CSS side of the guard with every other legend swatch, not in the allowlist. The guard test was not touched. Computed-style verification on `cd4edbbb` (Chromium, real render): freeway casing `rgb(217,212,201)` (#d9d4c9) 4.5 px with the white centre line 2.39 px; street casing #e3e1dc 3 px / line 1.39 px; footpath `repeating-linear-gradient(90deg, #d8d6d2 0 3px, transparent 3px 5px)` at 1.39 px; rail #9a968f 2.19 px; tram line #00754a 1.8 px; station ring 6×6 white with the #1d1d1f core; bus #e87722 at `opacity: .55`; park `rgb(213,233,203)` (#d5e9cb, B's calibrated value); all 7 rows 44 px.
+2. **registry.test.tsx "is small" (17 keys > the 16 cap).** Solved **without** the REQUEST to Agent E: the registry is trimmed to 16 by dropping the `busRoute` key — the Bus routes sub-row reuses `transport`, the identical `IconBus` glyph the Transport tile already ships (one key, two rows; documented in `registry.ts` and at the use site). Zero bundle or semantic change (the glyph was already aboard); the cap holds; nothing is pending from E on this. If E wants headroom for future keys, raising the cap stays E's call — no C-side REQUEST outstanding.
+3. Also in `3a4c5d9e`: the small-park token synced to B's calibrated `#d5e9cb` and the **13-pair mirror test** in `tokens.test.ts` that reads `src/map/theme.ts` and asserts every shared detail/transit constant equals its CSS variable (REQUEST C-1's mechanism, closed); plus a biome-ignore for the tile-label/layer-row specificity warning the main merge introduced (the selectors can never match the same element).
+
+### The zero-pixels finding (for the orchestrator and Agent B)
+
+The Session-3 diagnosis "the detail tile layers draw zero pixels in the built app" **does not reproduce** on this tree with the rebuilt fixture (`fd54664e`), served the fixture-mapped way. At the detail band (three +1.0 zoom steps from the selection flight's ≈12.5 landing) the map area right of the panel measures, per contract colour: street casing #e3e1dc **31,276 px**, lane #e8e6e2 **18,079**, freeway casing #d9d4c9 **4,455**, footpath #d8d6d2 **2,076**, park tint #d5e9cb present with parks on / **0** with parks off, tram #00754a **9,663**, bus #e87722 **117** — and the same holds across all four place/viewport combos (CBD and Footscray at 1280×800 and 390×844; Footscray painted without any drag at this camera path). B's session-2 fix should therefore be verified against whatever environment exhibited the defect (the full published set versus the fixture, CI versus this sandbox), not against the fixture alone.
+
+### C-5 pixel-level corroboration (re-filed by the first session; proven here in composited pixels)
+
+With `transit` unticked and the stored `bus` flag on (desktop default; reachable by unticking transit after bus was on): the control shows the bus row disabled and unchecked (`data-parent-off`, stored `"bus":true` survives), the tram lines vanish (**12,016 → 0 px**) and every saturated PTV train colour → 0, but the bus routes keep drawing (**117 → 120 px**, unchanged) at the detail band. The map and the control disagree exactly as C-5 says; the one-line fixes proposed there (`hiddenLayerIds` hiding the bus group when `!transit`; `TransitLoader`'s bus branch gating on `transitOn && busOn`) remain the ask.
+
+### Nothing hidden behind a panel (both bands, measured)
+
+Desktop: panel 344 px wide at x16; the selected suburb's label lands at x730 (Melbourne) — clear of the panel at the locality band, as `FlyToSelection`'s padding intends. Phone: the peek sheet starts y742; the selected label sits at y254 — clear. At the detail band the selected label is not rendered at all (labels recede at high zoom), so nothing important hides there either. The expanded phone sheet covers y≈225–844 (~73 %) **while the user holds it open** — the documented disclosure state; collapsing restores the map. Unselected labels behind the panel/sheet are the normal overlay behaviour.
+
+### Gates on `cd4edbbb` (this sandbox, 2 CPUs, post-restart)
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — 237 files, 0 errors, 0 warnings |
+| `npm test` | 65/66 files, **908 passed, 3 skipped** — the one failed suite is `tests/fail-closed.test.ts` (E's lane) on its `beforeAll` **hook timeout only**: the hook copies the 13,537-file `public/` tree and git-commits it, needing 11–13 s against the default 10 s `hookTimeout` under this sandbox's load; it passes with `--hook-timeout 90000` (13.5 s) and passed in both C sessions' earlier full runs. No C change touches `public/`, `scripts/`, `config/` or that test — an E-lane flake under load. Suggested E fix: give the `beforeAll` an explicit timeout (its own `afterAll` already passes `120_000`) |
+| `npx tsc --noEmit` | clean |
+| `npm run build` | exit 0 |
+| `GITHUB_BASE_REF=origin/integration/map-detail node scripts/ci/lane-check.mjs` | exit 0 |
+| `node scripts/e2e/serve.mjs --port 4175 --fixture tests/fixtures/detail-tiles` + probe | the numbers above; zero JS page errors |
+
+### Evidence added this pass
+
+One file (the s2/ folder is now 10, at AGENT-RULES §4's per-folder cap): `docs/progress/evidence/C-UI-SHELL/s2/s2-1280x800-cbd-locality-transit-parks-taxi-off-cd4edbbb.png` (212 KB) — the multi-group off-state frame: transit, parks and taxi unticked at the locality band, the bus row disabled with `data-parent-off`, the CSS swatches in their dimmed state, and every PTV line colour gone from the map (pixel-verified). The other frames of this pass were captured on `3a4c5d9` and superseded by the first session's re-captured set on the same code; the measured numbers above are all from `cd4edbbb`.
