@@ -1,0 +1,44 @@
+{
+  "suburbId": "mont-albert",
+  "guideLine": {
+    "status": "draft",
+    "value": "Edwardian suburb with a Hamilton Street shopping strip and the new Union station entrance",
+    "source": "https://en.wikipedia.org/wiki/Mont_Albert,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Hamilton Street cafes, restaurants",
+      "source": "https://en.wikipedia.org/wiki/Mont_Albert,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Edwardian, Arts-and-Crafts homes",
+      "source": "https://en.wikipedia.org/wiki/Mont_Albert,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Tram 109; Union station",
+      "source": "https://en.wikipedia.org/wiki/Mont_Albert,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Heritage Trail, Hamilton Street",
+      "source": "https://en.wikipedia.org/wiki/Mont_Albert,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Station closed; use Union",
+      "source": "https://en.wikipedia.org/wiki/Mont_Albert,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

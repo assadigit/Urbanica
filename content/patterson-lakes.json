@@ -1,0 +1,44 @@
+{
+  "suburbId": "patterson-lakes",
+  "guideLine": {
+    "status": "draft",
+    "value": "Canal estate suburb on the lower Patterson River with tidal waterways and marina",
+    "source": "https://en.wikipedia.org/wiki/Patterson_Lakes",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cafés, restaurants, boating",
+      "source": "https://en.wikipedia.org/wiki/Patterson_Lakes",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New canal-side housing developments",
+      "source": "https://en.wikipedia.org/wiki/Patterson_Lakes",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Carrum station, 857/708 buses",
+      "source": "https://en.wikipedia.org/wiki/Patterson_Lakes",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Tidal canals, Quiet Lakes",
+      "source": "https://en.wikipedia.org/wiki/Patterson_Lakes",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "National Water Sports Centre",
+      "source": "https://en.wikipedia.org/wiki/Patterson_Lakes",
+      "date": "2026-12-29"
+    }
+  }
+}

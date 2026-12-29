@@ -1,0 +1,44 @@
+{
+  "suburbId": "clayton-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Industrial and residential suburb also known as Westall, site of 1966 UFO sighting",
+    "source": "https://en.wikipedia.org/wiki/Clayton_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Rosebank Avenue shops, takeaway",
+      "source": "https://en.wikipedia.org/wiki/Clayton_South",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Postwar housing, industrial facilities",
+      "source": "https://en.wikipedia.org/wiki/Clayton_South",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Westall station; 704/705/821/824 buses",
+      "source": "https://en.wikipedia.org/wiki/Clayton_South",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Westall UFO sighting, 1966",
+      "source": "https://en.wikipedia.org/wiki/Clayton_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Djerring Trail alongside railway",
+      "source": "https://en.wikipedia.org/wiki/Clayton_South",
+      "date": "2026-12-29"
+    }
+  }
+}

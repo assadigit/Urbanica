@@ -1,0 +1,41 @@
+{
+  "suburbId": "bangholme",
+  "guideLine": {
+    "status": "draft",
+    "value": "Semi-rural green-wedge locality of horse acreages and a national water-sports centre",
+    "source": "https://en.wikipedia.org/wiki/Bangholme",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Semi-rural small land holdings",
+      "source": "https://en.wikipedia.org/wiki/Bangholme",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "EastLink tollway",
+      "source": "https://en.wikipedia.org/wiki/Bangholme",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "National Water Sports Centre",
+      "source": "https://en.wikipedia.org/wiki/Bangholme",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Water-sports, golf, horse riding",
+      "source": "https://en.wikipedia.org/wiki/Bangholme",
+      "date": "2026-12-29"
+    }
+  }
+}

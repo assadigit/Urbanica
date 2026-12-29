@@ -1,0 +1,41 @@
+{
+  "suburbId": "park-orchards",
+  "guideLine": {
+    "status": "draft",
+    "value": "Green-wedge suburb on a 1920s country club estate, with 'The 100 Acres' bushland",
+    "source": "https://en.wikipedia.org/wiki/Park_Orchards",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Monthly farmers market",
+      "source": "https://en.wikipedia.org/wiki/Park_Orchards",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Country club estate housing",
+      "source": "https://en.wikipedia.org/wiki/Park_Orchards",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "'100 Acres' bushland",
+      "source": "https://en.wikipedia.org/wiki/Park_Orchards",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Horse riding, Helmast Park",
+      "source": "https://en.wikipedia.org/wiki/Park_Orchards",
+      "date": "2026-12-29"
+    }
+  }
+}

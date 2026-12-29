@@ -1,0 +1,44 @@
+{
+  "suburbId": "bayswater-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb 29 km east of Melbourne, part of a 35,000-worker industrial and commercial precinct",
+    "source": "https://en.wikipedia.org/wiki/Bayswater_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Canterbury Gardens, Woolworths",
+      "source": "https://en.wikipedia.org/wiki/Bayswater_North",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Industrial, commercial precinct",
+      "source": "https://en.wikipedia.org/wiki/Bayswater_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Belgrave line; Bayswater station",
+      "source": "https://en.wikipedia.org/wiki/Bayswater_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Industrial precinct, Bunnings",
+      "source": "https://en.wikipedia.org/wiki/Bayswater_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Often called just Bayswater",
+      "source": "https://en.wikipedia.org/wiki/Bayswater_North",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "ringwood-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hilly residential suburb 26 km east of Melbourne, with parklands and its own shopping centre",
+    "source": "https://en.wikipedia.org/wiki/Ringwood_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Suburban shopping centre",
+      "source": "https://en.wikipedia.org/wiki/Ringwood_North",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Loughnan, Warrandyte, Wonga Roads",
+      "source": "https://en.wikipedia.org/wiki/Ringwood_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Parklands and reserves",
+      "source": "https://en.wikipedia.org/wiki/Ringwood_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Hilly, Loughnan's Hill area",
+      "source": "https://en.wikipedia.org/wiki/Ringwood_North",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "huntingdale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small residential-industrial suburb with mosque, Hindu temple and a station used by Monash students",
+    "source": "https://en.wikipedia.org/wiki/Huntingdale,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Huntingdale Road shops, cafés",
+      "source": "https://en.wikipedia.org/wiki/Huntingdale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Residential and industrial areas",
+      "source": "https://en.wikipedia.org/wiki/Huntingdale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Pakenham/Cranbourne lines; buses",
+      "source": "https://en.wikipedia.org/wiki/Huntingdale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Mosque, Hindu temple",
+      "source": "https://en.wikipedia.org/wiki/Huntingdale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "601 shuttle: Monash students/staff",
+      "source": "https://en.wikipedia.org/wiki/Huntingdale,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

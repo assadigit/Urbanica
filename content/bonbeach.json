@@ -1,0 +1,41 @@
+{
+  "suburbId": "bonbeach",
+  "guideLine": {
+    "status": "draft",
+    "value": "Beachside suburb whose entire coastline is sandy beach, with highway cafés",
+    "source": "https://en.wikipedia.org/wiki/Bonbeach",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Nepean Highway cafés, restaurants",
+      "source": "https://en.wikipedia.org/wiki/Bonbeach",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Frankston line, Bonbeach station",
+      "source": "https://en.wikipedia.org/wiki/Bonbeach",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Sandy beach, lifesaving club",
+      "source": "https://en.wikipedia.org/wiki/Bonbeach",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Patterson River sculpture trail",
+      "source": "https://en.wikipedia.org/wiki/Bonbeach",
+      "date": "2026-12-29"
+    }
+  }
+}

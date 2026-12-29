@@ -1,0 +1,35 @@
+{
+  "suburbId": "lysterfield",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb, 32 km south-east, around Lysterfield Lake Park with sailing, swimming and mountain biking",
+    "source": "https://en.wikipedia.org/wiki/Lysterfield,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Lysterfield Lake Park",
+      "source": "https://en.wikipedia.org/wiki/Lysterfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Sailing, swimming, mountain biking",
+      "source": "https://en.wikipedia.org/wiki/Lysterfield,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

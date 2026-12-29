@@ -1,0 +1,44 @@
+{
+  "suburbId": "forest-hill",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb around the three-level Forest Hill Chase shopping centre",
+    "source": "https://en.wikipedia.org/wiki/Forest_Hill,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Restaurants, Hoyts, bowling",
+      "source": "https://en.wikipedia.org/wiki/Forest_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Low to medium-density housing",
+      "source": "https://en.wikipedia.org/wiki/Forest_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 735/736",
+      "source": "https://en.wikipedia.org/wiki/Burwood_East",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Forest Hill Chase, Aqualink",
+      "source": "https://en.wikipedia.org/wiki/Forest_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Neighbours' production studios",
+      "source": "https://en.wikipedia.org/wiki/Forest_Hill,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

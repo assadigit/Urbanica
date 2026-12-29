@@ -1,0 +1,35 @@
+{
+  "suburbId": "kilsyth-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small outer-eastern suburb, 32 km from the CBD, with spider-orchid bushland",
+    "source": "https://en.wikipedia.org/wiki/Kilsyth_South,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Kilsyth South Spider Orchid",
+      "source": "https://en.wikipedia.org/wiki/Kilsyth_South,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Native bushland, spider orchids",
+      "source": "https://en.wikipedia.org/wiki/Kilsyth_South,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

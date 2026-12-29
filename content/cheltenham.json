@@ -1,0 +1,44 @@
+{
+  "suburbId": "cheltenham",
+  "guideLine": {
+    "status": "draft",
+    "value": "Major retail suburb around Westfield Southland with Frankston line stations",
+    "source": "https://en.wikipedia.org/wiki/Cheltenham,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Southland, Charman Road shops",
+      "source": "https://en.wikipedia.org/wiki/Cheltenham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Postwar housing, industrial edge",
+      "source": "https://en.wikipedia.org/wiki/Cheltenham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Frankston line, two stations",
+      "source": "https://en.wikipedia.org/wiki/Cheltenham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Westfield Southland, DFO Moorabbin",
+      "source": "https://en.wikipedia.org/wiki/Cheltenham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Farmers market first Saturday",
+      "source": "https://en.wikipedia.org/wiki/Cheltenham,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

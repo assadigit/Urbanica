@@ -1,0 +1,41 @@
+{
+  "suburbId": "bulleen",
+  "guideLine": {
+    "status": "draft",
+    "value": "Yarra River suburb, 13 km north-east, home of the Heide Museum of Modern Art",
+    "source": "https://en.wikipedia.org/wiki/Bulleen",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Bulleen Plaza shops, cafes",
+      "source": "https://en.wikipedia.org/wiki/Bulleen",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses only; Eastern Freeway",
+      "source": "https://en.wikipedia.org/wiki/Bulleen",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Bolin Bolin Billabong",
+      "source": "https://en.wikipedia.org/wiki/Bulleen",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Yarra Flats Park billabongs",
+      "source": "https://en.wikipedia.org/wiki/Bulleen",
+      "date": "2026-12-29"
+    }
+  }
+}

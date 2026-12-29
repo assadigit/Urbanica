@@ -1,0 +1,41 @@
+{
+  "suburbId": "albion",
+  "guideLine": {
+    "status": "draft",
+    "value": "Harvester-era garden suburb west of Sunshine, with California bungalows and a 1922 flour mill",
+    "source": "https://en.wikipedia.org/wiki/Albion,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "California bungalows, 1940s weatherboards",
+      "source": "https://en.wikipedia.org/wiki/Albion,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Albion station; buses 215/400/422/426/456",
+      "source": "https://en.wikipedia.org/wiki/Albion,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "AC/DC Jailbreak video quarry",
+      "source": "https://en.wikipedia.org/wiki/Albion,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "John Darling flour mill",
+      "source": "https://en.wikipedia.org/wiki/Albion,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

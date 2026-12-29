@@ -1,0 +1,44 @@
+{
+  "suburbId": "derrimut",
+  "guideLine": {
+    "status": "draft",
+    "value": "New suburb named for a Wurundjeri elder, detached from Deer Park in 1998",
+    "source": "https://en.wikipedia.org/wiki/Derrimut",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Derrimut Village Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Derrimut",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New housing estates",
+      "source": "https://en.wikipedia.org/wiki/Derrimut",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; bus 400",
+      "source": "https://en.wikipedia.org/wiki/Derrimut",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Mt Derrimut golf course",
+      "source": "https://en.wikipedia.org/wiki/Derrimut",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Use Deer Park station",
+      "source": "https://en.wikipedia.org/wiki/Derrimut",
+      "date": "2026-12-29"
+    }
+  }
+}

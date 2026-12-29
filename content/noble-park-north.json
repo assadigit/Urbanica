@@ -1,0 +1,29 @@
+{
+  "suburbId": "noble-park-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb bounded by Princes Highway, EastLink and Springvale Crematorium",
+    "source": "https://en.wikipedia.org/wiki/Noble_Park_North,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

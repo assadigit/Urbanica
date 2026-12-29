@@ -1,0 +1,38 @@
+{
+  "suburbId": "moorabbin-airport",
+  "guideLine": {
+    "status": "draft",
+    "value": "General aviation airport suburb between Heatherton, Cheltenham, Dingley Village and Mentone",
+    "source": "https://en.wikipedia.org/wiki/Moorabbin_Airport",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "King Island Airlines flights",
+      "source": "https://en.wikipedia.org/wiki/Moorabbin_Airport",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Harry Hawker Airport, museum",
+      "source": "https://en.wikipedia.org/wiki/Moorabbin_Airport",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Australian National Aviation Museum",
+      "source": "https://en.wikipedia.org/wiki/Moorabbin_Airport",
+      "date": "2026-12-29"
+    }
+  }
+}

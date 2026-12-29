@@ -1,0 +1,44 @@
+{
+  "suburbId": "boronia",
+  "guideLine": {
+    "status": "draft",
+    "value": "Foothills suburb on the Belgrave line with Boronia Junction and Dorset Square shopping precincts",
+    "source": "https://en.wikipedia.org/wiki/Boronia,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Indian, Thai, Chinese restaurants",
+      "source": "https://en.wikipedia.org/wiki/Boronia,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Tree-lined suburb on foothills",
+      "source": "https://en.wikipedia.org/wiki/Boronia,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Belgrave line; Boronia station",
+      "source": "https://en.wikipedia.org/wiki/Boronia,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Boronia Junction, Dorset Square",
+      "source": "https://en.wikipedia.org/wiki/Boronia,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Miller Homestead, National Trust",
+      "source": "https://en.wikipedia.org/wiki/Boronia,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "doncaster-east",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hill suburb between Koonung and Mullum Mullum creeks, 20 km east, built on former orchards",
+    "source": "https://en.wikipedia.org/wiki/Doncaster_East,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1960s-80s houses, multi-tenant units",
+      "source": "https://en.wikipedia.org/wiki/Doncaster_East,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "EastLink tollway, opened 2008",
+      "source": "https://en.wikipedia.org/wiki/Doncaster_East,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "German settlers' pine windbreaks",
+      "source": "https://en.wikipedia.org/wiki/Doncaster_East,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Mullum Mullum Creek bushland",
+      "source": "https://en.wikipedia.org/wiki/Doncaster_East,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

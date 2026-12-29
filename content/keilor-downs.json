@@ -1,0 +1,44 @@
+{
+  "suburbId": "keilor-downs",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb with Keilor Central shopping and Green Gully soccer reserve",
+    "source": "https://en.wikipedia.org/wiki/Keilor_Downs",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Keilor Central shopping centre",
+      "source": "https://en.wikipedia.org/wiki/Keilor_Downs",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1990s suburban housing",
+      "source": "https://en.wikipedia.org/wiki/Keilor_Downs",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 419/421 to Watergardens",
+      "source": "https://en.wikipedia.org/wiki/Keilor_Downs",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Green Gully soccer stadium",
+      "source": "https://en.wikipedia.org/wiki/Keilor_Downs",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Brimbank Leisure Centre pools",
+      "source": "https://en.wikipedia.org/wiki/Keilor_Downs",
+      "date": "2026-12-29"
+    }
+  }
+}
