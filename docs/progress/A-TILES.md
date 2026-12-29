@@ -1,0 +1,80 @@
+# Agent A — Tiles (map-detail round)
+
+Session 1 + 2, 29–30 December 2026 (UTC). Worktree `worktrees/a-tiles`, branch `agent/a-tiles`, base `b46c6d3` (Session 0 tip). PR: https://github.com/assadigit/Urbanica/pull/70 against `integration/map-detail`.
+
+## AGENT A — DONE
+
+Sessions 1 and 2 are both complete in this run: the two builds, the sprite mechanism, the tests, the published data and the documentation. What remains for the lane (logo files, the CBD-tile removal) is blocked on the owner and the orchestrator, not on me — see REQUESTs.
+
+## Files
+
+Created: `scripts/data/build-detail-tiles.mjs`, `scripts/data/build-transit.mjs`, `scripts/data/build-shopping-sprite.mjs`, `docs/progress/A-TILES.md`, `public/data/detail/**` (12,446 tiles), `public/data/detail.json`, `public/data/shopping.json`, `public/data/transit/{train,tram,bus}-lines.geojson`, `public/data/transit/transit.json`, `public/sprites/shopping{,@2x}.{json,png}`.
+Modified: `config/city.json` (+ `detail`, `transit`, `shopping` blocks, `sources.detail`, `sources.gtfs`), `config/city.schema.json`, `scripts/data/data.test.mjs`, `scripts/data/build-all.mjs`, `scripts/data/README.md`, `scripts/data/SOURCES-rows.md`, `public/data/SOURCES.md`.
+Not touched (waits for the orchestrator): `public/data/streets/**`, the `streets`/`stations`/`landmarks` config blocks, `stations.geojson`, `landmarks.geojson`, `tests/fixtures/detail-tiles/**`.
+
+## Measured counts and bytes
+
+| | |
+|---|---|
+| Detail tiles | 12,446 files (z14: 2,604, z15: 9,842), 42,154,203 B (z14 16.9 MB, z15 25.2 MB), largest 75,823 B; budgets 70 MB / 1 MB / 15,000 files |
+| Feature counts | roads 349,098 (minor_road 246,313 · path 48,639 · major_road 44,773 · rail 5,712 · highway 3,661); pois 30,708; water 26,630 (stream 13,281 · water 9,280 · drain 1,363 · river 1,273 …); landuse 51,107 (park 29,973 · garden 7,914 · playground 6,372 · nature_reserve 6,807 · zoo 41) |
+| Stops at z15 | stations 279 · tram stops 1,825 · bus stops 19,913 (19,589 named + 324 unnamed) · taxi ranks 73 (21 named) — the contract §2 measured counts, matched exactly |
+| Stop deltas vs GTFS (in the box) | train 279 vs 267 = +4.5% (tolerance 0.1) · tram 1,825 vs 1,631 = +11.9% (tolerance 0.2, REQUEST 2) · bus 19,913 vs 19,576 = +1.7% (tolerance 0.1) |
+| shopping.json | 1,889 places, 362,315 B (floor 1,800, budget 500 KB); markets 42 incl. the two pinned; categories 12 |
+| Transit lines | train 31 (18 Metro, 13 V/Line) 90 KB · tram 24 47 KB · bus 540 836 KB; total 995,561 B; budgets 150/80/1,000 KB and 3 MB |
+| Train colours | every Metro line carries its GTFS `route_color` (e.g. Belgrave `#152c6b`, Frankston `#028430`, Craigieburn `#ffbe00`); V/Line all `#8f1a95`; operator values `Metro` / `V/Line` |
+| Sprite | 14 icons (chain slugs), 3,846 B of 150 KB — placeholder squares, no logo files yet |
+| Files under `public/data/` | 12,575 of 15,000 |
+| Build times | detail 11 s from the cached extract (PoC: 12,446 files in ~20 s — matched and beaten) · transit 39 s from the cached GTFS zip · sprite <1 s |
+| Data dates | Protomaps build 2026-12-28 · GTFS Schedule feed of 2026-12-26 (catalogue last-updated 26/12/2026, zips stamped 2026-12-25) |
+
+## Commands run (results)
+
+- `node scripts/data/build-detail-tiles.mjs --extract /tmp/metro-z12-15.pmtiles` → exit 0; `tiles written: 12446 of 25745 candidates; 42154203 bytes; largest 75823 bytes; 10.6s`; `shopping.json: 1889 places, 362315 bytes`
+- `node scripts/data/build-transit.mjs` → exit 0; `train: 31 lines, 267 GTFS stops in the box, 90 KB`; `tram: 24 lines, 1631 GTFS stops, 47 KB`; `bus: 540 lines, 19576 GTFS stops, 836 KB`; total 995,561 B
+- `node scripts/data/build-shopping-sprite.mjs` → exit 0; `14 icons, 3846 bytes`; `GAP: no logo file for 14 of 14 chains`
+- `npx vitest run scripts/data/data.test.mjs` → 40 passed (40)
+- `npx vitest run --hookTimeout=120000` → Test Files 55 passed (55), Tests 738 passed | 2 skipped (740)
+- `npm test` (plain) → 1 file fails: `tests/fail-closed.test.ts` `HookTimeoutError` in `beforeAll` at 10 s — E's lane, see REQUEST 1; passes in isolation and with the raised hook timeout
+- `npm run lint` → `Checked 211 files. No fixes applied.`, 0 warnings (after fixing 5 in my files)
+- `npm run build` → exit 0; `dist/data/detail/` + `dist/sprites/` + all data files shipped
+
+## Design and data decisions
+
+1. **Kinds exactly per contract §1**: pois = 26 landmark kinds + 4 stop kinds + 16 shop kinds (nothing else — the spike's broader landmark list of castles, courthouses, police stations etc. is deliberately not carried over); roads keep the five Protomaps kinds and require `kind_detail` (127 source roads without it are dropped); water keeps natural kinds (swimming pools, fountains, reefs dropped); landuse keeps exactly park/garden/playground/nature_reserve/zoo.
+2. **Unnamed bus stops and taxi ranks stay** (contract: name optional for `bus_stop` and `taxi`) — 324 unnamed bus stops and 52 unnamed taxi ranks are in the tiles.
+3. **Tile enumeration** comes from the extract itself: `pmtiles extract --region=metro-boundary.geojson` already holds exactly the tiles whose square touches the dissolved boundary, so the build iterates the extract's bbox at z14/15 and reads what exists. This reproduces the contract's 12,446 exactly. The go-pmtiles binary is resolved from `$URBANICA_PMTILES_CLI`, the cache dir, `/tmp/pmtiles` or `PATH`, downloaded from the pinned release when absent; `--extract <path>` accepts any archive (the planetiler route documented in the README).
+4. **Pins** are injected into their zoom-15 tiles (min_zoom 13) and replace same-name points within 1300 tile units (~325 m): the Ardeer Costco pair collapses to the pinned one; "Prahran Market"'s attraction point yields to the market pin (the pre-v1.3 behaviour). Footscray Market keeps its distinct "Footscray Market Fresh Fruits & Veggies" greengrocer (different name, as in the fixture).
+5. **The index** is matched from the zoom-15 pois with the spike's rules (now in `config/city.json`), clipped to the metropolitan perimeter, with the locality from suburbs.geojson; pins are ordinary entries; the build fails if a required place/chain is missing or below the floor.
+6. **Transit**: feeds 1 (V/Line, type 2) + 2 (Metro, type 400) for trains with "Replacement Bus" routes dropped by name, 3 (type 0) for trams, 4 (type 3 only) for buses; metro trains merge by long name; tram/bus take `route_short_name`; the box is the metro-boundary bbox (computed, not hardcoded); tram/bus colours are the contract §7 tokens; `transit.json` records the GTFS release, licence, line counts, in-box stop counts and file sizes.
+7. **Superseded budget test**: the old "whole data directory under 25 MiB" gate in `scripts/data/data.test.mjs` is replaced by the round's contract §6 budgets (owner-approved spec amendment §6.2: 15,000 files, 1 MB per file) — the per-file cap is now tighter than before (5 MiB → 1 MB).
+
+## Sources and evidence
+
+- Protomaps daily build 2026-12-28 (`https://build.protomaps.com/20261228.pmtiles`), ODbL 1.0, © OpenStreetMap contributors; regional extract cached at `/tmp/metro-z12-15.pmtiles` (Session 0, 108 MB).
+- GTFS Schedule, Department of Transport and Planning, CC BY 4.0; catalogue `https://discover.data.vic.gov.au/dataset/gtfs-schedule` (last updated 26/12/2026, retrieved 2026-12-30 UTC); zip (293,654,320 B) cached at `/tmp/urbanica-gtfs/gtfs.zip`; feeds used: 1, 2, 3, 4.
+- Pinned coordinates re-verified against Nominatim on 2026-12-30 UTC: Footscray Market 144.9020846, -37.8005914 (way 28615147); Prahran Market 144.9925896, -37.8460192 (way 41841390) — both within ~1 m of the pins reused verbatim from the pre-v1.3 round.
+- Build outputs verified by decode: a CBD z15 tile decodes to `roads`/`pois`/`landuse` with the contract properties (`{"kind":"major_road","kind_detail":"trunk","name":"King Street","ref":"A60","min_zoom":7}`); the Footscray Market pin is in the index at its checked coordinate.
+
+## REQUESTs
+
+1. **`tests/fail-closed.test.ts` (Agent E)** — the `beforeAll` copies and fingerprints `public/data/`; with 12,446 tiles it exceeds the 10 s hook timeout under full-suite load on 2 CPUs (`HookTimeoutError` at line 49; the file passes alone; the whole suite passes with `--hookTimeout=120000`). Proposed diff: `beforeAll(async () => { … }, 120_000)`.
+2. **Tram stop tolerance (CONTRACTS-DETAIL §7 / config)** — OSM holds 1,825 tram platforms against GTFS's 1,631 (+11.9%, measured 2026-12-30; all 1,623 GTFS-referenced platforms are within the 1,631). `transit.stopCountTolerance.tram` is 0.2 in `config/city.json` with a comment. Either bless the 0.2 or instruct trimming tile tram stops to GTFS-served platforms (I advise against trimming — the extra platforms are real, mapped stops).
+3. **Contract §3 "coordinates at five decimals" vs §6 "no file over 1 MB"** — bus at five decimals does not fit the 1 MB budget (and §3's own "bus ≤ 1.2 MB" target conflicts with §6's 1 MB). Bus precision is 4 decimals (≈11 m, also the de-duplication grid) exactly as in the pre-v1.3 build; §6 is enforced as binding. Please reconcile the contract text.
+4. **Logo files (owner)** — `assets/shopping-logos/` does not exist. The sprite ships neutral placeholder squares keyed by chain slug (never a fabricated trademark). The owner must supply `assets/shopping-logos/<chainId>.png` for: aldi, big-w, chemist-warehouse, coles, costco, daiso, foodworks, iga, kmart, panda-mart, savers, target, the-reject-shop, woolworths, then rerun `node scripts/data/build-shopping-sprite.mjs`. SVG needs a rasteriser dependency (none requested); PNG is fine. Until real logos land, B's shopping layer shows the placeholder squares.
+5. **Fixture refresh (orchestrator)** — once this PR merges, rebuild `tests/fixtures/detail-tiles/` transit cut-outs from `public/data/transit/` so train colours become the real GTFS values (the fixture README already plans this; the placeholder colours were documented for exactly this handover).
+
+## Risks and follow-ups
+
+- `npm test` (plain) fails on E's `fail-closed.test.ts` hook timeout until REQUEST 1 lands — the file passes in isolation and the suite passes with `--hookTimeout=120000`; no data or assertion is wrong.
+- The CBD tiles, the `streets`/`stations`/`landmarks` config blocks and `stations.geojson`/`landmarks.geojson` are still in place by design (brief item 6); removing them also needs the `tests/data.test.ts` street-tile suite and `src/map` reads of `DATA.streets` updated (E and B lanes) — the pre-v1.3 round hit exactly this (its A-DETAIL REQUESTs 1 and 3).
+- A quarterly refresh changes `detail.protomapsBuild` + `sources.detail` (url, title, dataDate) and `sources.gtfs` (title, dataDate); the builds are otherwise rerunnable as-is. `bus-lines.geojson` at 836 KB has headroom to 1 MB; if a GTFS refresh grows it past that, raise `transit.simplifyM.bus` before shrinking precision further.
+- Tile-edge duplication: large stations appear in two adjacent zoom-15 tiles (279 features, 255 distinct names). MapLibre renders them identically; a label could double at a tile edge (B's `text-allow-overlap`/collision handling covers it).
+
+## Next step for the lane
+
+None before merge — the PR is complete and green (lint, tests with the one E-side timeout noted, build). After the orchestrator merges A → B → C → E: (1) apply REQUEST 1 in E's lane; (2) on the orchestrator's confirmation that B's source switch is merged, remove `public/data/streets/**`, the `streets`/`stations`/`landmarks` config blocks and `stations.geojson`/`landmarks.geojson` with the tests that reference them (a small follow-up PR from this lane); (3) rebuild the fixture's transit cut-outs from the published line files (REQUEST 5).
+
+## Next-session prompt (ready to paste)
+
+Read `docs/map-detail-round/map-detail-pack/agents/AGENT-A-TILES.md`, `orchestrator/CONTRACTS-DETAIL.md` and `docs/progress/A-TILES.md`. You are Agent A (tiles), worktree `worktrees/a-tiles`, branch `agent/a-tiles`; the metropolitan set is published (PR #70: 12,446 tiles 42.15 MB, 1,889-place shopping index, 31/24/540 transit lines). Check the orchestrator's answers to REQUESTs 1–5 in `docs/progress/A-TILES.md`. If B's source switch is confirmed merged, do brief item 6: delete `public/data/streets/**`, the `streets`/`stations`/`landmarks` blocks of `config/city.json` (and their schema entries), `stations.geojson` and `landmarks.geojson`, and the tests that reference them in `scripts/data/data.test.mjs` — note that `tests/data.test.ts` (E's lane) also reads `public/data/streets/metadata.json` and needs the same treatment via a REQUEST. If the owner supplied `assets/shopping-logos/*.png`, rerun `node scripts/data/build-shopping-sprite.mjs` and commit `public/sprites/`. Then `npm run lint`, `npm test` (with the fail-closed hook timeout resolved), `npm run build`, update `docs/progress/A-TILES.md` with the measured numbers, commit small, push, and update or close the PR. If nothing of this is left, say "Agent A is finished".
