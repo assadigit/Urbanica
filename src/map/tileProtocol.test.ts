@@ -1,149 +1,137 @@
 /**
- * The urbanica-tiles protocol handler against the committed fixture
- * (CONTRACTS-DETAIL §4, §8; the gate list of spec-map-detail.md §7: "An HTML
- * or 404 answer is not turned into an empty tile" fails the round).
+ * Protocol-handler gate (spec-map-detail.md §7 "Protocol handler": "An
+ * HTML or 404 answer is not turned into an empty tile" fails the round).
+ * Every case drives the real handler with a stubbed fetch — no MapLibre
+ * instance is needed, the handler is pure (url in, buffer out).
  */
-// @ts-expect-error — no type definitions for "node:fs" in this project (theme.test.ts does the same)
+// vitest runs this file in node; @types/node is not installed (package.json
+// is orchestrator-owned), so the module's shape is declared here
+// @ts-expect-error — no type definitions for "node:fs" in this project
 import { readFileSync } from "node:fs";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { RequestParameters } from "maplibre-gl";
 import {
-	TILE_PROTOCOL,
-	createTileHandler,
+	URBANICA_TILES_TEMPLATE,
+	detailTilePath,
 	emptyTile,
-	looksLikeVectorTile,
-	registerTileProtocol,
-	tilePath,
+	loadDetailTile,
+	registerUrbanicaTilesProtocol,
 } from "./tileProtocol";
 
-const FIXTURE_TILE = "tests/fixtures/detail-tiles/detail/14/14788/10053.pbf";
+/** The request MapLibre would make for one tile of the `detail` source. */
+const tileRequest = (url: string): RequestParameters => ({ url });
 
-const tileBytes = (): ArrayBuffer => {
-	const buffer = readFileSync(FIXTURE_TILE);
-	return buffer.buffer.slice(
-		buffer.byteOffset,
-		buffer.byteOffset + buffer.byteLength,
-	) as ArrayBuffer;
-};
+/** A real fixture tile — the byte-identical answer the live site gives. */
+const FIXTURE_TILE = new URL(
+	"../../tests/fixtures/detail-tiles/detail/15/29577/20106.pbf",
+	import.meta.url,
+);
 
-describe("tilePath", () => {
-	it("maps a protocol URL onto the site-root tile path", () => {
-		expect(tilePath("urbanica-tiles://14/14788/10053")).toBe(
-			"/data/detail/14/14788/10053.pbf",
+const originalFetch = globalThis.fetch;
+
+afterEach(() => {
+	globalThis.fetch = originalFetch;
+	vi.restoreAllMocks();
+});
+
+describe("URL mapping", () => {
+	it("maps urbanica-tiles://{z}/{x}/{y} onto the detail tile path", () => {
+		expect(detailTilePath("urbanica-tiles://15/29577/20106")).toBe(
+			"/data/detail/15/29577/20106.pbf",
+		);
+		expect(detailTilePath("urbanica-tiles://14/14789/10053")).toBe(
+			"/data/detail/14/14789/10053.pbf",
 		);
 	});
-	it("accepts the .pbf-suffixed form", () => {
-		expect(tilePath("urbanica-tiles://15/29580/20120.pbf")).toBe(
-			"/data/detail/15/29580/20120.pbf",
-		);
+
+	it("leaves every other URL alone (null, never a wrong path)", () => {
+		expect(detailTilePath("urbanica-tiles://only/two")).toBeNull();
+		expect(detailTilePath("urbanica-tiles://15/29577/20106.png")).toBeNull();
+		expect(detailTilePath("https://example.com/data/detail/15/0/0.pbf")).toBeNull();
+		expect(detailTilePath("urbanica-tiles://15/29577/20106?extra=1")).toBeNull();
 	});
-	it("rejects anything that is not a detail tile URL", () => {
-		expect(tilePath("https://example.com/14/1/1.pbf")).toBeNull();
-		expect(tilePath("urbanica-tiles://other/14/1/1")).toBeNull();
-		expect(tilePath("urbanica-tiles://14/1")).toBeNull();
-		expect(tilePath("")).toBeNull();
+
+	it("the template the source uses is the pattern the handler parses", () => {
+		// the substituted template must stay a URL the handler accepts
+		expect(
+			detailTilePath(URBANICA_TILES_TEMPLATE.replace("{z}/{x}/{y}", "15/29577/20106")),
+		).toBe("/data/detail/15/29577/20106.pbf");
 	});
 });
 
-describe("looksLikeVectorTile", () => {
-	it("accepts an empty buffer and a real tile's first byte", () => {
-		expect(looksLikeVectorTile(new ArrayBuffer(0))).toBe(true);
-		expect(looksLikeVectorTile(tileBytes())).toBe(true);
-	});
-	it("rejects an HTML body and a JSON body", () => {
-		const html = new TextEncoder().encode("<!doctype html>…");
-		const json = new TextEncoder().encode('{"a":1}');
-		expect(looksLikeVectorTile(html.buffer)).toBe(false);
-		expect(looksLikeVectorTile(json.buffer)).toBe(false);
+describe("a real tile answer", () => {
+	it("returns the fetched bytes untouched", async () => {
+		const bytes = readFileSync(FIXTURE_TILE);
+		globalThis.fetch = vi.fn(async () =>
+			new Response(new Uint8Array(bytes), {
+				status: 200,
+				headers: { "content-type": "application/x-protobuf" },
+			}),
+		) as unknown as typeof fetch;
+		const result = await loadDetailTile(
+			tileRequest("urbanica-tiles://15/29577/20106"),
+		);
+		expect(result.data).toBeInstanceOf(ArrayBuffer);
+		expect(new Uint8Array(result.data as ArrayBuffer)).toEqual(
+			new Uint8Array(bytes),
+		);
 	});
 });
 
-describe("createTileHandler", () => {
-	const respond = (
-		body: ArrayBuffer | string,
-		type: string,
-		status = 200,
-	): Response =>
-		new Response(body as never, {
-			status,
-			headers: { "content-type": type },
-		});
+describe("the empty-tile cases (contract §4)", () => {
+	it.each([404, 500, 503])(
+		"a %d answer becomes an empty tile, not an error",
+		async (status) => {
+			globalThis.fetch = vi.fn(async () => new Response("gone", { status })) as unknown as typeof fetch;
+			const result = await loadDetailTile(
+				tileRequest("urbanica-tiles://15/29581/20119"),
+			);
+			expect(result.data).toEqual(emptyTile());
+			expect((result.data as ArrayBuffer).byteLength).toBe(0);
+		},
+	);
 
-	it("returns the tile bytes for a good answer, whatever the type", async () => {
-		const fetcher = vi.fn(async () =>
-			respond(tileBytes(), "application/x-protobuf"),
-		);
-		const handler = createTileHandler(fetcher as unknown as typeof fetch);
-		const answer = await handler(
-			{ url: "urbanica-tiles://14/14788/10053" },
-			new AbortController(),
-		);
-		expect(answer.data.byteLength).toBe(readFileSync(FIXTURE_TILE).length);
-	});
-
-	it("turns the SPA fallback's 200 text/html into an empty tile", async () => {
-		const html = new TextEncoder().encode("<!doctype html><html>…");
-		const fetcher = vi.fn(async () =>
-			respond(html.buffer as ArrayBuffer, "text/html"),
-		);
-		const handler = createTileHandler(fetcher as unknown as typeof fetch);
-		const answer = await handler(
-			{ url: "urbanica-tiles://15/29581/20122" },
-			new AbortController(),
-		);
-		expect(answer).toEqual(emptyTile());
-	});
-
-	it("turns a 404 into an empty tile", async () => {
-		const fetcher = vi.fn(async () =>
-			respond(new ArrayBuffer(0), "text/plain", 404),
-		);
-		const handler = createTileHandler(fetcher as unknown as typeof fetch);
-		const answer = await handler(
-			{ url: "urbanica-tiles://14/0/0" },
-			new AbortController(),
-		);
-		expect(answer).toEqual(emptyTile());
-	});
-
-	it("turns a network failure into an empty tile, an abort into a rejection", async () => {
-		const failed = vi.fn(async () => {
-			throw new Error("offline");
-		});
-		const handler = createTileHandler(failed as unknown as typeof fetch);
-		await expect(
-			handler({ url: "urbanica-tiles://14/1/1" }, new AbortController()),
-		).resolves.toEqual(emptyTile());
-
-		// a real fetch rejects with an AbortError when its signal fires;
-		// the handler must let that rejection through
-		const fetcher = vi.fn(
-			(_url: RequestInfo, init?: RequestInit) =>
-				new Promise((_resolve, reject) => {
-					init?.signal?.addEventListener("abort", () => {
-						reject(new DOMException("Aborted", "AbortError"));
-					});
+	it("a 200 text/html answer (the SPA fallback) becomes an empty tile", async () => {
+		globalThis.fetch = vi.fn(
+			async () =>
+				new Response("<!doctype html><title>Urbanica</title>", {
+					status: 200,
+					headers: { "content-type": "text/html; charset=utf-8" },
 				}),
+		) as unknown as typeof fetch;
+		const result = await loadDetailTile(
+			tileRequest("urbanica-tiles://15/29599/20130"),
 		);
-		const aborting = createTileHandler(fetcher as unknown as typeof fetch);
-		const controller = new AbortController();
-		const pending = aborting(
-			{ url: "urbanica-tiles://14/1/1" },
-			controller,
+		expect((result.data as ArrayBuffer).byteLength).toBe(0);
+	});
+
+	it("a fetch that rejects (aborted, offline) becomes an empty tile", async () => {
+		globalThis.fetch = vi.fn(async () => {
+			throw new TypeError("Failed to fetch");
+		}) as unknown as typeof fetch;
+		const result = await loadDetailTile(
+			tileRequest("urbanica-tiles://15/29577/20106"),
 		);
-		controller.abort();
-		await expect(pending).rejects.toThrow();
+		expect((result.data as ArrayBuffer).byteLength).toBe(0);
+	});
+
+	it("a URL outside the {z}/{x}/{y} shape becomes an empty tile", async () => {
+		const result = await loadDetailTile(tileRequest("urbanica-tiles://nope"));
+		expect((result.data as ArrayBuffer).byteLength).toBe(0);
 	});
 });
 
-describe("registerTileProtocol", () => {
-	it("registers the handler once per module instance", () => {
-		const add = vi.fn();
-		registerTileProtocol(add as never);
-		registerTileProtocol(add as never);
-		expect(add).toHaveBeenCalledTimes(1);
-		expect(add).toHaveBeenCalledWith(
-			TILE_PROTOCOL,
-			expect.any(Function),
-		);
+describe("registration", () => {
+	it("registers the protocol exactly once, however often it is called", () => {
+		const registered: Array<[string, unknown]> = [];
+		const register = (protocol: string, loadFn: unknown): void => {
+			registered.push([protocol, loadFn]);
+		};
+		registerUrbanicaTilesProtocol(register);
+		registerUrbanicaTilesProtocol(register);
+		registerUrbanicaTilesProtocol(register);
+		expect(registered).toHaveLength(1);
+		expect(registered[0][0]).toBe("urbanica-tiles");
+		expect(registered[0][1]).toBe(loadDetailTile);
 	});
 });

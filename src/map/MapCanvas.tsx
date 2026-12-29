@@ -12,30 +12,32 @@
  * "Outside MVP coverage" lock markers (last: they yield to everything).
  */
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useRef, type RefObject } from "react";
-import type { FeatureCollection } from "geojson";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
-import { useSelection } from "../core/store";
+import { useOverlays, useSelection } from "../core/store";
 import CbdCallout from "../layers/central-city/Callout";
 import CentreLabels from "../layers/centres/Labels";
 import CentreMarkers from "../layers/centres/Markers";
-import DetailSourcesLoader from "../layers/detail/Loader";
-import OverlaySync from "../layers/detail/OverlaySync";
 import LgaLabels from "../layers/lgas/Labels";
 import ParkLabels from "../layers/parks/Labels";
 import PrecinctLabels from "../layers/precincts/Labels";
 import RegionalLocks from "../layers/regional/Markers";
-import StationLabels from "../layers/stations/Labels";
-import StreetLabels from "../layers/streets/Labels";
 import { suburbsFillLayerId, suburbsSourceId } from "../layers/suburbs";
 import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
 import type { Camera } from "./bounds";
-import type { MapData, ShoppingData, TransitMode } from "./data";
+import {
+	emptyTransit,
+	type MapData,
+	type ShoppingData,
+	type TransitData,
+} from "./data";
 import FeatureStateSync from "./FeatureStateSync";
 import FlyToSelection from "./FlyToSelection";
 import { mapLib } from "./mapLib";
+import TransitLoader from "./TransitLoader";
+import ShoppingLoader from "./ShoppingLoader";
 import {
 	FlyToEvents,
 	RefineOpening,
@@ -65,10 +67,9 @@ export type MapCanvasProps = {
 	/** the precise metropolitan fit once the boundary arrives (null: keep the opening) */
 	refinedOpening: Camera | null;
 	credits: string;
-	/** a lazily loaded transit line file has landed (null: it failed) */
-	onTransit: (mode: TransitMode, lines: FeatureCollection | null) => void;
-	/** the lazily loaded shopping source has landed (null: it failed) */
-	onShopping: (shopping: ShoppingData | null) => void;
+	/** the shopping source, once its lazy load lands (a callback, not data:
+	 *  the style reads the shopping through MapView's rebuild of `data`) */
+	onShoppingLoaded: (shopping: ShoppingData | null) => void;
 };
 
 export default function MapCanvas({
@@ -76,16 +77,24 @@ export default function MapCanvas({
 	opening,
 	refinedOpening,
 	credits,
-	onTransit,
-	onShopping,
+	onShoppingLoaded,
 }: MapCanvasProps) {
 	const hover = useSelection((s) => s.hover);
 	const select = useSelection((s) => s.select);
+	/** the overlay flags drive the group layers' visibility (contract §9) */
+	const overlays = useOverlays((s) => s.overlays);
+	const [transit, setTransit] = useState<TransitData>(emptyTransit);
 	const mapRef = useRef<MapRef | null>(null);
 	/** last pointer position on the canvas, for the hover re-query below */
 	const lastPointer = useRef<{ x: number; y: number } | null>(null);
 
-	const style = buildStyle(data);
+	const style = buildStyle(data, { transit, overlays });
+
+	/** the lazy transit loads merge into the state behind the diffed style */
+	const onTransit = useCallback((loaded: Partial<TransitData>) => {
+		setTransit((previous) => ({ ...previous, ...loaded }));
+	}, []);
+
 
 	const setCursor = (id: string | null): void => {
 		const canvas = mapRef.current?.getCanvas();
@@ -145,9 +154,11 @@ export default function MapCanvas({
 			<RefineOpening initial={opening} target={refinedOpening} />
 			<FlyToEvents lgas={data.lgas} strategicCentres={data.strategicCentres} />
 			<ZoomButtons metro={data.metroBoundary} suburbs={data.suburbs} />
-			{/* the map-detail round: lazy sources and the overlay flags applied */}
-			<DetailSourcesLoader onTransit={onTransit} onShopping={onShopping} />
-			<OverlaySync layersEpoch={data} />
+			{/* the transit line files, fetched only when their zoom and
+			    overlay group ask for them (src/map/TransitLoader.tsx) */}
+			<TransitLoader onLoad={onTransit} />
+			{/* the shopping source: fetched only when its zoom and group ask */}
+			<ShoppingLoader onLoad={onShoppingLoaded} />
 			{/* registry order — point symbols first so no name covers a marker */}
 			{data.strategicCentres || data.centralCity ? (
 				<CentreMarkers
@@ -169,12 +180,10 @@ export default function MapCanvas({
 			) : null}
 			{data.suburbs ? <SuburbLabels suburbs={data.suburbs} /> : null}
 			{data.water ? <WaterLabels /> : null}
-			{data.stations ? <StationLabels stations={data.stations} /> : null}
 			{data.parks ? <ParkLabels parks={data.parks} /> : null}
 			{data.centralPrecincts ? (
 				<PrecinctLabels precincts={data.centralPrecincts} />
 			) : null}
-			<StreetLabels />
 			{data.regionalContext ? (
 				<RegionalLocks
 					metro={data.metroBoundary}

@@ -165,6 +165,41 @@ export const theme = {
 	 * never inside active coverage
 	 */
 	lockLabel: "#5c6270",
+	/**
+	 * Map-detail round tokens (orchestrator/CONTRACTS-DETAIL.md §7). The
+	 * values are the contract's; Agent C promotes them to CSS variables in
+	 * this round (the legend swatches and any DOM echo import them from
+	 * here — see the REQUEST in docs/progress/B-MAP-LAYERS.md). GL-only for
+	 * now: nothing in the DOM overlay reads them yet.
+	 */
+	/** freeway casing — the road line itself is white (detailRoadLine) */
+	detailFreewayCasing: "#d9d4c9",
+	/** arterial road casing */
+	detailArterialCasing: "#dedad2",
+	/** street casing */
+	detailStreetCasing: "#e3e1dc",
+	/** the centre line of every drawn road class */
+	detailRoadLine: "#ffffff",
+	/** lane or alley — casingless, a step lighter than the street casing */
+	detailLane: "#e8e6e2",
+	/** footpath */
+	detailFootpath: "#d8d6d2",
+	/** railway line */
+	detailRail: "#9a968f",
+	/** tram track — dashed, the gaps show the white street beneath */
+	detailTramTrack: "#c47a5a",
+	/** small park from the detail tiles — one step lighter than theme.park */
+	detailPark: "#d5e9cb",
+	/** tram-stop dot (PTV tram green, contract §7) */
+	detailTramStop: "#00754a",
+	/** bus-stop dot (PTV bus orange) */
+	detailBusStop: "#e87722",
+	/** tram line (PTV tram green) */
+	transitTram: "#00754a",
+	/** bus route (PTV bus orange; the layer runs it at 55 % opacity) */
+	transitBus: "#e87722",
+	/** train line casing — white, under the PTV line colours */
+	transitTrainCasing: "#ffffff",
 } as const;
 
 export const mapTypography = {

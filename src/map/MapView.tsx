@@ -10,7 +10,10 @@
  * for the metropolitan extent); once the canvas module and the suburbs have
  * landed, the overview hierarchy (councils, perimeter, CBD, centres) streams
  * in and the camera is refined to the derived boundary in place; the scenery
- * (regional context, water, parks, streets, stations) follows.
+ * (regional context, water, parks, detail-tile metadata, stations) follows.
+ * The detail tiles and the transit line files load lazily from the camera
+ * (zoom 14 for tiles; 11 / 12.5 / 14.5 for train / tram / bus lines, and
+ * only while their overlay groups are on).
  */
 import type { FeatureCollection } from "geojson";
 import {
@@ -30,7 +33,6 @@ import {
 
 const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
 import {
-	emptyTransit,
 	loadDetail,
 	loadHierarchy,
 	loadOpening,
@@ -38,8 +40,6 @@ import {
 	type HierarchyData,
 	type MapData,
 	type ShoppingData,
-	type TransitData,
-	type TransitMode,
 } from "./data";
 import { isPhone } from "./motion";
 import {
@@ -53,16 +53,19 @@ import "./MapView.css";
 /**
  * Attributions per docs/13-data-sources.md and public/data/SOURCES.md;
  * shown once real data loads. Parks are Vicmap Features of Interest
- * reserves; water is Vicmap Hydro plus OSM bays; streets AND stations are
- * OSM. The council boundaries, the derived perimeter and the regional
- * context are Vicmap Admin LGA boundaries (property-aligned). The wording
- * for the central-city and strategic-centre sources comes from Agent D via
- * the orchestrator (CONTRACTS §4.4); until it lands the line points at the
+ * reserves; water is Vicmap Hydro plus OSM bays; the detail tiles (roads,
+ * stops, small parks, water) AND stations are OSM; the train, tram and bus
+ * lines are the Department of Transport and Planning's GTFS data (CC BY
+ * 4.0, contract §3 — the map-detail round's new attribution). The council
+ * boundaries, the derived perimeter and the regional context are Vicmap
+ * Admin LGA boundaries (property-aligned). The wording for the
+ * central-city and strategic-centre sources comes from Agent D via the
+ * orchestrator (CONTRACTS §4.4); until it lands the line points at the
  * Credits panel rather than guessing a citation. The control is built once
  * at Map construction, so the line is static.
  */
 const credits = {
-	live: "Locality, council and metropolitan perimeter boundaries: Vicmap (© The State of Victoria, Department of Transport and Planning 2026), CC BY 4.0. The metropolitan perimeter is derived by dissolving the boundaries of the 31 metropolitan councils · Regional context: same source, context only · Water: Vicmap Hydro · Parks: Vicmap Features of Interest (© The State of Victoria, DEECA 2026, CC BY 4.0) · Streets, stations, landmarks and bays: © OpenStreetMap contributors (ODbL) · Metropolitan Activity Centre markers: © The State of Victoria, Department of Transport and Planning 2026 (Vicmap Planning — activity centre zones), CC BY 4.0; centre names and status from Plan for Victoria (Victorian Government, 2025) · Box Hill, Broadmeadows, Dandenong, Cobblebank and Melbourne central city markers: interior points of the gazetted localities of the same name, © The State of Victoria, Department of Energy, Environment and Climate Action 2026 (Vicmap Admin), CC BY 4.0 — locality anchors, not activity-centre or central-city boundaries · CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary",
+	live: "Locality, council and metropolitan perimeter boundaries: Vicmap (© The State of Victoria, Department of Transport and Planning 2026), CC BY 4.0. The metropolitan perimeter is derived by dissolving the boundaries of the 31 metropolitan councils · Regional context: same source, context only · Water: Vicmap Hydro · Parks: Vicmap Features of Interest (© The State of Victoria, DEECA 2026, CC BY 4.0) · Detail map (roads, railway lines, tram tracks, stops, rivers, small parks): © OpenStreetMap contributors (ODbL) · Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning (CC BY 4.0) · Streets, stations, landmarks and bays: © OpenStreetMap contributors (ODbL) · Metropolitan Activity Centre markers: © The State of Victoria, Department of Transport and Planning 2026 (Vicmap Planning — activity centre zones), CC BY 4.0; centre names and status from Plan for Victoria (Victorian Government, 2025) · Box Hill, Broadmeadows, Dandenong, Cobblebank and Melbourne central city markers: interior points of the gazetted localities of the same name, © The State of Victoria, Department of Energy, Environment and Climate Action 2026 (Vicmap Admin), CC BY 4.0 — locality anchors, not activity-centre or central-city boundaries · CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary",
 	standIn: "Preview map: stand-in sample geometry",
 } as const;
 
@@ -72,10 +75,7 @@ const creditsLine = (
 ): string =>
 	openingStandIn ||
 	(detail !== null &&
-		(detail.standIn.water ||
-			detail.standIn.parks ||
-			detail.standIn.streets ||
-			detail.standIn.stations))
+		(detail.standIn.water || detail.standIn.parks || detail.standIn.stations))
 		? credits.standIn
 		: credits.live;
 
@@ -119,19 +119,11 @@ export default function MapView() {
 	> | null>(null);
 	const [hierarchy, setHierarchy] = useState<HierarchyData | null>(null);
 	const [detail, setDetail] = useState<DetailData | null>(null);
-	/** the map-detail round's lazily loaded sources (CONTRACTS-DETAIL §9) */
-	const [transit, setTransit] = useState<TransitData>(emptyTransit);
-	const [shopping, setShopping] = useState<ShoppingData | null>(null);
+	/** the shopping source once its lazy load lands (MapCanvas owns it) */
+	const [shoppingLoaded, setShoppingLoaded] = useState<ShoppingData | null>(
+		null,
+	);
 	const mapCanvas = useMapCanvas();
-
-	/** a transit line file has landed (or failed): one mode at a time */
-	const onTransit = (mode: TransitMode, lines: FeatureCollection | null) => {
-		setTransit((current) => ({ ...current, [mode]: lines }));
-	};
-	/** the shopping source has landed (or failed) */
-	const onShopping = (loaded: ShoppingData | null) => {
-		setShopping(loaded);
-	};
 
 		// phase 1 — the overview hierarchy (small, preloaded): the map opens on it
 	useEffect(() => {
@@ -268,21 +260,17 @@ export default function MapView() {
 			regionalContext: detail?.regionalContext ?? null,
 			water: detail?.water ?? null,
 			parks: detail?.parks ?? null,
-			streets: detail?.streets ?? null,
-			streetTiles: detail?.streetTiles ?? null,
-			stations: detail?.stations ?? null,
 			detailTiles: detail?.detailTiles ?? null,
-			transit,
-			shopping,
+		shopping: shoppingLoaded,
+			stations: detail?.stations ?? null,
 			standIn: {
 				suburbs: openingData?.standIn ?? false,
 				water: detail?.standIn.water ?? false,
 				parks: detail?.standIn.parks ?? false,
-				streets: detail?.standIn.streets ?? false,
 				stations: detail?.standIn.stations ?? false,
 			},
 		};
-	}, [openingData, hierarchy, detail, transit, shopping]);
+	}, [openingData, hierarchy, detail, shoppingLoaded]);
 
 	if (!openingData || !data || !opening || !mapCanvas) {
 		return (
@@ -300,8 +288,7 @@ export default function MapView() {
 				opening={opening}
 				refinedOpening={refinedOpening}
 					credits={creditsLine(openingData?.standIn ?? false, detail)}
-				onTransit={onTransit}
-				onShopping={onShopping}
+				onShoppingLoaded={setShoppingLoaded}
 			/>
 		</div>
 	);

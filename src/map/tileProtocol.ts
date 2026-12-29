@@ -1,157 +1,114 @@
 /**
- * The `urbanica-tiles` tile protocol (orchestrator/CONTRACTS-DETAIL.md §4).
+ * The `urbanica-tiles` protocol (orchestrator/CONTRACTS-DETAIL.md §4):
+ * `urbanica-tiles://{z}/{x}/{y}` fetches `/data/detail/{z}/{x}/{y}.pbf` and
+ * returns an EMPTY tile — a zero-byte buffer — for anything that is not a
+ * 2xx answer with a non-HTML content type. Two production cases end there:
  *
- * The `detail` vector source asks for `urbanica-tiles://{z}/{x}/{y}`. MapLibre
- * has no idea what that scheme means, so a handler registered with
- * `maplibregl.addProtocol` answers it: it fetches the self-hosted tile under
- * `/data/detail/<z>/<x>/<y>.pbf` and hands back its bytes. A tile that is
- * missing — or that the SPA fallback answers with 200 `text/html` — becomes an
- * EMPTY tile, never an error: the static host answers every unknown path with
- * the app's index.html, and a body of HTML fed to the vector-tile decoder
- * throws "Unable to parse the tile" from the worker, which the map reports as
- * an error event. The gate list of spec-map-detail.md §7 makes that a failure
- * ("a missing tile never draws and never logs an error").
+ *  - a tile that does not exist is answered by the SPA fallback with
+ *    `200 text/html` (Cloudflare's `not_found_handling: "single-page-application"`,
+ *    mirrored by scripts/e2e/serve.mjs) — not a tile, and feeding it to the
+ *    vector-tile parser would log an error on every gap of the tile set;
+ *  - a genuine non-2xx answer (an asset worker hiccup) is equally not a
+ *    tile. A zero-byte buffer parses as a vector tile with no layers, so a
+ *    missing tile never draws and never logs (spec §7.7).
  *
- * How a tile request reaches a protocol registered on the MAIN thread —
- * verified in the installed maplibre-gl 6.23.1 source (the package ships
- * `src/`):
- *
- *  1. Tiles are fetched in the WORKER. `Worker` registers `loadTile`
- *     (src/source/worker.ts) and hands it to `VectorTileWorkerSource.loadTile`,
- *     which calls `getArrayBuffer(params.request, …)` — `getArrayBuffer` is
- *     `makeRequest({…, type: 'arrayBuffer'})` (src/util/ajax.ts).
- *  2. `makeRequest` sees a `://` URL that is neither http(s) nor file and asks
- *     the protocol registry of ITS OWN module instance: `getProtocol(url)` →
- *     `config.REGISTERED_PROTOCOLS[scheme]` (src/util/ajax.ts,
- *     src/source/protocol_crud.ts). The worker is a separate bundle
- *     (maplibre-gl-worker.mjs — see src/map/worker.ts), so its `config` is a
- *     different object from the main thread's and the lookup misses unless
- *     something registered the protocol inside the worker.
- *  3. On a miss, the worker forwards the whole request to the main thread:
- *     `isWorker(self) && self.worker?.actor` → `actor.sendAsync({type:
- *     MessageType.getResource, data: requestParameters, targetMapId:
- *     GLOBAL_DISPATCHER_ID})` (src/util/ajax.ts), addressed to the global
- *     dispatcher rather than to a map.
- *  4. The main thread holds one `GlobalDispatcher` for the page whose
- *     `getResource` handler is the main-thread `makeRequest`
- *     (src/util/global_dispatcher.ts), and that main-thread `makeRequest`
- *     runs step 2 again, now against the MAIN thread's
- *     `config.REGISTERED_PROTOCOLS` — the table `maplibregl.addProtocol`
- *     writes. It finds the handler, awaits `{ data }`, and the actor carries
- *     the ArrayBuffer back to the worker, where the tile is parsed (an empty
- *     buffer parses to a tile with no layers — `new VectorTile(new Pbf(new
- *     ArrayBuffer(0)))`, checked with the installed @mapbox/vector-tile).
- *
- * So the handler only has to be registered on the main thread, before the map
- * is created (src/map/mapLib.ts calls `registerTileProtocol()` once). The
- * `AddProtocolAction` contract: `(params, abortController) => Promise<{data}>`;
- * a rejection is reserved for an aborted request.
+ * The handler is registered ONCE per page in src/map/mapLib.ts, before any
+ * Map exists. MapLibre calls main-thread protocols from its worker through
+ * an actor, so the fetch runs on the main thread where relative URLs would
+ * resolve — but the URL is still made absolute against the current origin
+ * (same rule as the old street tiles, src/map/data.ts) so nothing depends
+ * on where the caller runs.
  */
 import { addProtocol } from "maplibre-gl";
+import type {
+	AddProtocolAction,
+	GetResourceResponse,
+	AddProtocolResponseData,
+	RequestParameters,
+} from "maplibre-gl";
+import { DATA } from "../core/contracts";
 
-export const TILE_PROTOCOL = "urbanica-tiles" as const;
+/** The custom scheme the `detail` source addresses its tiles with. */
+export const URBANICA_TILES_PROTOCOL = "urbanica-tiles" as const;
 
-export type TileRequest = { url: string };
-export type TileResponse = { data: ArrayBuffer };
-export type TileHandler = (
-	params: TileRequest,
-	abortController: AbortController,
-) => Promise<TileResponse>;
+/** `urbanica-tiles://{z}/{x}/{y}` — the template the detail source uses. */
+export const URBANICA_TILES_TEMPLATE = `${URBANICA_TILES_PROTOCOL}://{z}/{x}/{y}` as const;
 
-const TILE_URL =
-	/^urbanica-tiles:\/\/(\d{1,2})\/(\d{1,7})\/(\d{1,7})(?:\.pbf)?$/;
+/** Matches the substituted template: three non-negative integers. */
+const TILE_URL_PATTERN = /^urbanica-tiles:\/\/(\d+)\/(\d+)\/(\d+)$/;
 
 /**
- * The site-root path a protocol URL stands for:
- * `urbanica-tiles://14/14788/10053` → `/data/detail/14/14788/10053.pbf`.
- * Anything else (another shape) is not a tile of ours → null.
- * The path is root-relative because the handler runs on the main thread (see
- * the module header), where `fetch` resolves it against the document — dev
- * server, workers.dev and any future host alike.
+ * The site-root path a protocol URL maps to, or null when the URL is not a
+ * `{z}/{x}/{y}` tile request. Exposed for the unit tests and for the
+ * developer's own debugging; the handler is the only runtime caller.
  */
-export const tilePath = (url: string): string | null => {
-	const match = TILE_URL.exec(url);
+export const detailTilePath = (url: string): string | null => {
+	const match = TILE_URL_PATTERN.exec(url);
 	if (!match) return null;
 	const [, z, x, y] = match;
-	return `/data/detail/${z}/${x}/${y}.pbf`;
+	return `${DATA.detail}/${z}/${x}/${y}.pbf`;
 };
 
-/** The answer for a tile that does not exist: no bytes, no layers, no error. */
-export const emptyTile = (): TileResponse => ({ data: new ArrayBuffer(0) });
-
 /**
- * A Mapbox Vector Tile is a protobuf whose only top-level field is `layers`
- * (field 3, length-delimited), so a non-empty tile's first byte is always the
- * key 0x1a. Every committed fixture tile starts with it (measured with the
- * installed decoder over all 24; see tileProtocol.test.ts); an HTML body
- * starts with `<` or whitespace, and a JSON body with `{`.
- *
- * This one test carries the contract's rule: "The handler fetches
- * `/data/detail/{z}/{x}/{y}.pbf` and returns an empty tile (a zero-byte
- * buffer) for any non-2xx answer or any `text/html` content type." A body that
- * decodes as a tile passes whatever its Content-Type (a host may serve .pbf
- * as text/plain), and a body that does not is dropped even when a
- * misconfigured host labels it `application/x-protobuf` — the worker's
- * decoder would throw "Unable to parse the tile" on it, which is the one
- * thing the handler exists to prevent. So the Content-Type is not consulted:
- * the byte check is strictly stronger.
+ * Absolute URL for a site-root path (MapLibre v6 fetches from its worker,
+ * where a relative URL has nothing to resolve against — see
+ * src/map/data.ts `streetTileTemplate`, the same rule for the same reason).
  */
-export const looksLikeVectorTile = (data: ArrayBuffer): boolean => {
-	if (data.byteLength === 0) return true;
-	return new Uint8Array(data, 0, 1)[0] === 0x1a;
+const absoluteUrl = (path: string): string => {
+	if (typeof window === "undefined") return path;
+	// only the origin is prepended; the path is already site-root-absolute
+	return `${new URL(window.location.href).origin}${path}`;
 };
 
-/** The abort signal is the only failure that may reject a tile request. */
-const isAbort = (
-	error: unknown,
-	signal: AbortSignal,
-): boolean =>
-	signal.aborted ||
-	(typeof error === "object" &&
-		error !== null &&
-		(error as { name?: unknown }).name === "AbortError");
+/** The answer for a tile that must not draw: a zero-byte vector tile. */
+export const emptyTile = (): ArrayBuffer => new ArrayBuffer(0);
+
+/** True when a response's content type is the SPA fallback's HTML. */
+const isHtmlContentType = (response: Response): boolean =>
+	(response.headers.get("content-type") ?? "").toLowerCase().includes(
+		"text/html",
+	);
 
 /**
- * The handler of CONTRACTS-DETAIL §4: fetch the tile same-origin; an answer
- * that is not 200, or whose body does not decode as a tile (the SPA fallback's
- * 200 text/html among them), resolves to an empty tile. Never rejects for a
- * missing tile (only for an aborted request). `fetcher` is injected for the
- * tests; the browser always uses the global fetch.
+ * One tile load, isolated so the unit tests can drive it with a stubbed
+ * fetch. Never rejects: every failure is the empty tile (see the header).
  */
-export function createTileHandler(
-	fetcher: typeof fetch = fetch,
-): TileHandler {
-	return async (params, abortController) => {
-		const path = tilePath(params.url);
-		if (path === null) return emptyTile();
-		try {
-			const response = await fetcher(path, {
-				credentials: "same-origin",
-				signal: abortController.signal,
-			});
-			if (!response.ok) return emptyTile();
-			const data = await response.arrayBuffer();
-			if (!looksLikeVectorTile(data)) return emptyTile();
-			return { data };
-		} catch (error) {
-			if (isAbort(error, abortController.signal)) throw error;
-			return emptyTile();
+export const loadDetailTile = async (
+	params: RequestParameters,
+	abortController?: AbortController,
+): Promise<GetResourceResponse<AddProtocolResponseData>> => {
+	const path = detailTilePath(params.url);
+	if (path === null) return { data: emptyTile() };
+	try {
+		const response = await fetch(absoluteUrl(path), {
+			signal: abortController?.signal,
+		});
+		if (!response.ok || isHtmlContentType(response)) {
+			return { data: emptyTile() };
 		}
-	};
-}
+		return { data: await response.arrayBuffer() };
+	} catch {
+		// an aborted or failed request is a missing tile, not a map error
+		return { data: emptyTile() };
+	}
+};
 
-let registered = false;
+/** Installed once per page (see mapLib.ts); exposed for tests to observe. */
+let installed = false;
 
 /**
- * Registers the handler with maplibre-gl's main-thread protocol table,
- * exactly once per page (CONTRACTS-DETAIL §4: "registered once per page in
- * `src/map/mapLib.ts`"). `add` is injected for the tests; it is
- * `maplibregl.addProtocol` in the app.
+ * Registers the protocol with MapLibre. Idempotent, and injectable so the
+ * tests can observe the registration without touching the real module
+ * registry. Called at module scope of src/map/mapLib.ts, which every Map
+ * construction goes through (the same pattern as setupMapLibreWorker).
  */
-export function registerTileProtocol(
-	add: typeof addProtocol = addProtocol,
-): void {
-	if (registered) return;
-	add(TILE_PROTOCOL, createTileHandler());
-	registered = true;
-}
+export const registerUrbanicaTilesProtocol = (
+	register: (
+		protocol: string,
+		loadFn: AddProtocolAction,
+	) => void = addProtocol,
+): void => {
+	if (installed) return;
+	register(URBANICA_TILES_PROTOCOL, loadDetailTile);
+	installed = true;
+};
