@@ -7,6 +7,7 @@ import {
 	loadDetailTiles,
 	loadMapData,
 	loadOpening,
+	loadShopping,
 	loadTransitBus,
 	loadTransitTrain,
 	loadTransitTram,
@@ -77,15 +78,11 @@ describe("loadMapData", () => {
 				suburbs: true,
 				water: true,
 				parks: true,
-				stations: true,
 			});
 			expect(data.suburbs?.features.length).toBeGreaterThan(0);
-			// the detail tile set and the transit files are fail-closed:
-			// no stand-in exists for either (contract §4)
+			// the detail tile set, the transit files and the shopping index
+			// are fail-closed: no stand-in exists for any (contract §4)
 			expect(data.detailTiles).toBeNull();
-			// no stations file: an empty collection, not a crash
-			expect(data.stations).not.toBeNull();
-			expect(data.stations?.features.length).toBe(0);
 		} finally {
 			globalThis.fetch = original;
 		}
@@ -104,7 +101,6 @@ describe("loadMapData", () => {
 				suburbs: true,
 				water: true,
 				parks: true,
-				stations: true,
 			});
 			expect(data.detailTiles).toBeNull();
 		} finally {
@@ -112,18 +108,30 @@ describe("loadMapData", () => {
 		}
 	});
 
-	it("uses the detail tile set when detail.json validates (the fixture's own metadata)", async () => {
+	it("loadMapData leaves the tile metadata to the camera watcher even when detail.json is served", async () => {
+		// the metadata is LAZY since the opening-view gate (spec §7.4):
+		// loadDetailTiles fetches it from zoom 13 (src/map/DetailLoader.tsx),
+		// so a valid file on the wire must not reach loadMapData's result
 		const original = globalThis.fetch;
-		globalThis.fetch = (async (url: RequestInfo | URL) =>
-			url.toString().endsWith("/data/detail.json")
+		const requested: string[] = [];
+		globalThis.fetch = (async (url: RequestInfo | URL) => {
+			requested.push(url.toString());
+			return url.toString().endsWith("/data/detail.json")
 				? new Response(readFixture("detail.json"), {
 						status: 200,
 						headers: { "Content-Type": "application/json" },
 					})
-				: new Response("not found", { status: 404 })) as typeof fetch;
+				: new Response("not found", { status: 404 });
+		}) as typeof fetch;
 		try {
 			const data = await loadMapData();
-			expect(data.detailTiles).toEqual({
+			expect(data.detailTiles).toBeNull();
+			expect(
+				requested.some((url) => url.endsWith("/data/detail.json")),
+				"loadMapData must not fetch detail.json — the lazy loader owns it",
+			).toBe(false);
+			// …and the lazy loader itself parses the same file
+			expect(await loadDetailTiles()).toEqual({
 				bounds: [144.8877, -37.9355, 144.9866, -37.7881],
 				minzoom: 14,
 				maxzoom: 15,
@@ -361,98 +369,94 @@ describe("phased loading (opening first, detail behind)", () => {
 		}
 	});
 
-	it("loadDetail returns water, parks, detail-tile metadata and stations", async () => {
+	it("loadDetail returns the scenery only — no detail-set bytes at all", async () => {
 		const original = globalThis.fetch;
-		globalThis.fetch = fetchNotFound();
+		const requested: string[] = [];
+		globalThis.fetch = (async (url: RequestInfo | URL) => {
+			requested.push(url.toString());
+			return new Response("not found", { status: 404 });
+		}) as typeof fetch;
 		try {
 			const detail = await loadDetail();
 			expect(detail.standIn).toEqual({
 				water: true,
 				parks: true,
-				stations: true,
 			});
 			expect(detail.water.features.length).toBeGreaterThan(0);
 			expect(detail.parks.features.length).toBeGreaterThan(0);
-			expect(detail.detailTiles).toBeNull();
-			expect(detail.stations.features.length).toBe(0);
+			// the detail set is lazy (spec §7.4): the opening phases must not
+			// touch detail.json, the line files, shopping.json or the sprite
+			expect(
+				requested.filter((url) =>
+					/data\/detail|data\/transit|shopping/.test(url),
+				),
+			).toEqual([]);
 		} finally {
 			globalThis.fetch = original;
 		}
 	});
+});
 
-	it("loads B's stations file and keeps it when valid", async () => {
+describe("loadShopping (lazy from zoom 14.6, src/map/DetailLoader.tsx)", () => {
+	it("flattens the fixture's shopping index into classed points", async () => {
 		const original = globalThis.fetch;
-		const stations = {
-			type: "FeatureCollection",
-			features: [
-				{
-					type: "Feature",
-					properties: { name: "Flinders Street", class: "station" },
-					geometry: { type: "Point", coordinates: [144.96648, -37.81842] },
-				},
-				{
-					type: "Feature",
-					properties: { name: "Southern Cross", class: "station" },
-					geometry: { type: "Point", coordinates: [144.95248, -37.81842] },
-				},
-			],
-		};
 		globalThis.fetch = (async (url: RequestInfo | URL) =>
-			url.toString().endsWith("/data/stations.geojson")
-				? new Response(JSON.stringify(stations), {
+			url.toString().endsWith("/data/shopping.json")
+				? new Response(readFixture("shopping.json"), {
 						status: 200,
-						headers: { "Content-Type": "application/geo+json" },
+						headers: { "Content-Type": "application/json" },
 					})
 				: new Response("not found", { status: 404 })) as typeof fetch;
 		try {
-			const detail = await loadDetail();
-			expect(detail.standIn.stations).toBe(false);
-			expect(detail.stations?.features.length).toBe(2);
+			const shopping = await loadShopping();
+			expect(shopping).not.toBeNull();
+			expect(shopping?.features.length).toBe(281);
+			const classes = new Set(
+				shopping?.features.map((f) => f.properties?.class),
+			);
+			// the fixture holds owner-named chains (Costco), pinned and
+			// ordinary markets, greengrocers, supermarkets and op shops
+			expect(classes.has("owner")).toBe(true);
+			expect(classes.has("market")).toBe(true);
+			expect(classes.has("supermarket")).toBe(true);
+			expect(classes.has("opShop")).toBe(true);
+			// the pinned Footscray Market is owner-named (contract §2)
+			const footscray = shopping?.features.find(
+				(f) => f.properties?.name === "Footscray Market",
+			);
+			expect(footscray?.properties?.class).toBe("owner");
+			// chains carry their sprite slug, independents do not
+			const costco = shopping?.features.find(
+				(f) => f.properties?.chain === "Costco",
+			);
+			expect(costco?.properties?.logo).toBe("costco");
+			const independent = shopping?.features.find(
+				(f) => f.properties?.chain === null,
+			);
+			expect(independent?.properties?.logo).toBeUndefined();
 		} finally {
 			globalThis.fetch = original;
 		}
 	});
 
 	it.each([
-		[
-			"non-point geometry",
-			{
-				type: "FeatureCollection",
-				features: [
-					{
-						type: "Feature",
-						properties: { name: "Not a point" },
-						geometry: {
-							type: "Polygon",
-							coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]],
-						},
-					},
-				],
-			},
-		],
-		[
-			"missing name",
-			{
-				type: "FeatureCollection",
-				features: [
-					{
-						type: "Feature",
-						properties: {},
-						geometry: { type: "Point", coordinates: [1, 2] },
-					},
-				],
-			},
-		],
-	])("rejects unusable stations (%s) and keeps the stand-in empty", async (_name, bad) => {
+		["a store without a name", { name: undefined }],
+		["a store with a bad longitude", { lng: "east" }],
+	])("rejects a shopping index with %s (fail-closed)", async (_name, spoil) => {
 		const original = globalThis.fetch;
+		const good = JSON.parse(readFixture("shopping.json"));
+		const bad = {
+			...good,
+			stores: good.stores.map((store: object, index: number) =>
+				index === 0 ? { ...store, ...spoil } : store,
+			),
+		};
 		globalThis.fetch = (async (url: RequestInfo | URL) =>
-			url.toString().endsWith("/data/stations.geojson")
+			url.toString().endsWith("/data/shopping.json")
 				? new Response(JSON.stringify(bad), { status: 200 })
 				: new Response("not found", { status: 404 })) as typeof fetch;
 		try {
-			const detail = await loadDetail();
-			expect(detail.standIn.stations).toBe(true);
-			expect(detail.stations?.features.length).toBe(0);
+			expect(await loadShopping()).toBeNull();
 		} finally {
 			globalThis.fetch = original;
 		}

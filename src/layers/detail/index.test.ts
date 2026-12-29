@@ -10,11 +10,14 @@
 import { describe, expect, it } from "vitest";
 import { theme } from "../../map/theme";
 import {
+	CIVIC_LANDMARK_KINDS,
 	DETAIL_SOURCE_LAYERS,
+	HEADLINER_LANDMARK_KINDS,
 	LANE_KIND_DETAILS,
 	PARK_KINDS,
 	detailLayers,
 	detailRoadLayers,
+	detailRoadNameLayers,
 	detailSource,
 	detailSourceId,
 	detailStopLayers,
@@ -42,6 +45,13 @@ const layer = (id: string) => {
 const lineLayer = (id: string) => {
 	const l = layer(id);
 	if (l.type !== "line") throw new Error(`${id} is not a line layer`);
+	return l;
+};
+
+/** The layer as its symbol form (every label layer is one). */
+const symbolLayer = (id: string) => {
+	const l = layer(id);
+	if (l.type !== "symbol") throw new Error(`${id} is not a symbol layer`);
 	return l;
 };
 
@@ -136,6 +146,9 @@ describe("the road classification (contract §4)", () => {
 
 describe("draw order and ids (contract §4)", () => {
 	it("every layer id is the contract's, bottom-up", () => {
+		// the module's own bundle (the transit lines and the metro perimeter
+		// slot between the road names and the stops in buildStyle — see
+		// src/map/style.ts and its layer-order test)
 		expect(detailLayers.map((l) => l.id)).toEqual([
 			"detail-park",
 			"detail-water",
@@ -149,9 +162,17 @@ describe("draw order and ids (contract §4)", () => {
 			"detail-path",
 			"detail-rail",
 			"detail-tram-track",
+			"detail-road-name-major",
+			"detail-road-name-minor",
 			"detail-stop-bus",
 			"detail-stop-tram",
+			"detail-taxi",
+			"detail-taxi-label",
+			"detail-stop-tram-label",
 			"detail-stop-station",
+			"transit-station-label",
+			"detail-landmark-dot",
+			"detail-landmark-label",
 		]);
 	});
 
@@ -269,6 +290,91 @@ describe("zoom thresholds (contract §5)", () => {
 		expect(minzoom("detail-stop-bus")).toBe(16);
 	});
 
+	it("taxi ranks, tram-stop names, minor road names and civic landmarks from 15.6", () => {
+		for (const id of [
+			"detail-taxi",
+			"detail-taxi-label",
+			"detail-stop-tram-label",
+			"detail-road-name-minor",
+		])
+			expect(minzoom(id), id).toBe(15.6);
+		// the landmark layers open at the headliner threshold; the civic
+		// half waits inside the filter (a minzoom cannot be per-feature)
+		expect(minzoom("detail-landmark-dot")).toBe(14.6);
+		expect(minzoom("detail-landmark-label")).toBe(15);
+	});
+
+	it("arterial road names from 15, station labels from 12 (the network view)", () => {
+		expect(minzoom("detail-road-name-major")).toBe(15);
+		expect(minzoom("transit-station-label")).toBe(12);
+	});
+
+	it("the station label's filter holds both rules: min_zoom ≤ 13 always, every station from 15", () => {
+		const filter = JSON.stringify(symbolLayer("transit-station-label").filter);
+		expect(filter).toContain('["<=",["get","min_zoom"],13]');
+		expect(filter).toContain('[">=",["zoom"],15]');
+	});
+
+	it("road names run along the lines with the browser's font stack", () => {
+		for (const id of ["detail-road-name-major", "detail-road-name-minor"]) {
+			const found = layer(id);
+			if (found.type !== "symbol") throw new Error(`${id} not a symbol`);
+			expect(found.layout?.["symbol-placement"], id).toBe("line");
+			expect(found.layout?.["text-field"], id).toEqual(["get", "name"]);
+			expect(found.layout?.["text-font"], id).toEqual([
+				"-apple-system",
+				"BlinkMacSystemFont",
+				"Inter",
+				"sans-serif",
+			]);
+			// a white halo keeps the name readable over the road colours
+			expect(found.paint?.["text-halo-color"], id).toBe("#ffffff");
+		}
+		const major = layer("detail-road-name-major");
+		if (major.type !== "symbol") throw new Error("not a symbol");
+		expect(major.layout?.["text-size"]).toBe(11);
+		expect(major.paint?.["text-color"]).toBe(theme.detailRoadNameMajor);
+		const minor = layer("detail-road-name-minor");
+		if (minor.type !== "symbol") throw new Error("not a symbol");
+		expect(minor.layout?.["text-size"]).toBe(10);
+		expect(minor.paint?.["text-color"]).toBe(theme.detailRoadNameMinor);
+	});
+
+	it("the station label is bold: the weight marker rides the font stack", () => {
+		const station = layer("transit-station-label");
+		if (station.type !== "symbol") throw new Error("not a symbol");
+		expect(station.layout?.["text-font"]).toEqual([
+			"bold -apple-system",
+			"BlinkMacSystemFont",
+			"Inter",
+			"sans-serif",
+		]);
+		expect(station.layout?.["text-size"]).toBe(12);
+		expect(station.paint?.["text-color"]).toBe(theme.stationDot);
+	});
+
+	it("the taxi rank is the contract's yellow dot with a dark outline", () => {
+		const taxi = layer("detail-taxi");
+		if (taxi.type !== "circle") throw new Error("not a circle");
+		expect(taxi.paint?.["circle-color"]).toBe(theme.detailTaxi);
+		expect(taxi.paint?.["circle-stroke-color"]).toBe(theme.detailTaxiOutline);
+		expect(taxi.paint?.["circle-radius"]).toBe(2);
+	});
+
+	it("the landmark filter splits headliners (14.6) from civic kinds (15.6)", () => {
+		const dotFilter = JSON.stringify(
+			(layer("detail-landmark-dot") as { filter?: unknown }).filter,
+		);
+		for (const kind of HEADLINER_LANDMARK_KINDS)
+			expect(dotFilter, kind).toContain(kind);
+		for (const kind of CIVIC_LANDMARK_KINDS) expect(dotFilter, kind).toContain(kind);
+		// the civic branch carries its own zoom gate, the label its own
+		expect(dotFilter).toContain('[">=",["zoom"],15.6]');
+		// an attraction joins the headliners only with min_zoom ≤ 14
+		expect(dotFilter).toContain("attraction");
+		expect(dotFilter).toContain('["<=",["get","min_zoom"],14]');
+	});
+
 	it("the station dot keeps its white ring and grows with zoom", () => {
 		const station = layer("detail-stop-station");
 		if (station.type !== "circle") throw new Error("not a circle");
@@ -336,19 +442,32 @@ describe("the source (contract §1, §4)", () => {
 });
 
 describe("the module's layer groups", () => {
-	it("surface, roads and stops partition the layers", () => {
+	it("surface, roads, road names and stops partition the layers", () => {
 		expect(detailSurfaceLayers.map((l) => l.id)).toEqual([
 			"detail-park",
 			"detail-water",
 		]);
 		expect(detailRoadLayers).toHaveLength(10);
+		expect(detailRoadNameLayers.map((l) => l.id)).toEqual([
+			"detail-road-name-major",
+			"detail-road-name-minor",
+		]);
 		expect(detailStopLayers.map((l) => l.id)).toEqual([
 			"detail-stop-bus",
 			"detail-stop-tram",
+			"detail-taxi",
+			"detail-taxi-label",
+			"detail-stop-tram-label",
 			"detail-stop-station",
+			"transit-station-label",
+			"detail-landmark-dot",
+			"detail-landmark-label",
 		]);
 		expect(
-			detailSurfaceLayers.length + detailRoadLayers.length + detailStopLayers.length,
+			detailSurfaceLayers.length +
+				detailRoadLayers.length +
+				detailRoadNameLayers.length +
+				detailStopLayers.length,
 		).toBe(detailLayers.length);
 	});
 });

@@ -16,10 +16,10 @@
 import type { Overlays, OverlayId } from "../core/store";
 
 /**
- * Every layer of each group (contract §9). The Session 2 layers (road
- * names, labels, taxi, landmarks, shopping) are listed already so Agent
- * C's control and Agent E's gate can rely on the full map the moment the
- * layers land.
+ * Every layer of each group (contract §9). Road names, stop and landmark
+ * labels, taxi ranks and shopping belong to the groups below since
+ * Session 2 of the round (the contract's §4/§9 ids, plus the two blessed
+ * additions noted inline).
  */
 export const OVERLAY_LAYERS: Record<OverlayId, readonly string[]> = {
 	streets: [
@@ -51,7 +51,10 @@ export const OVERLAY_LAYERS: Record<OverlayId, readonly string[]> = {
 	shopping: ["detail-shopping-dot", "detail-shopping-label"],
 	landmarks: ["detail-landmark-dot", "detail-landmark-label"],
 	parks: ["detail-park"],
-	taxi: ["detail-taxi"],
+	// REQUEST (docs/progress/B-MAP-LAYERS.md): `detail-taxi-label` is the
+	// label twin of the §4 list's `detail-taxi` (a circle layer cannot
+	// carry text) — the same stand-in pattern as `transit-train-line-vline`
+	taxi: ["detail-taxi", "detail-taxi-label"],
 };
 
 /** The layer ids hidden by the current flags (empty: everything draws). */

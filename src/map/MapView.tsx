@@ -10,10 +10,11 @@
  * for the metropolitan extent); once the canvas module and the suburbs have
  * landed, the overview hierarchy (councils, perimeter, CBD, centres) streams
  * in and the camera is refined to the derived boundary in place; the scenery
- * (regional context, water, parks, detail-tile metadata, stations) follows.
- * The detail tiles and the transit line files load lazily from the camera
- * (zoom 14 for tiles; 11 / 12.5 / 14.5 for train / tram / bus lines, and
- * only while their overlay groups are on).
+ * (regional context, water, parks) follows. The detail set loads lazily from
+ * the camera (tile metadata from zoom 13, the tiles themselves from 14;
+ * 11 / 12.5 / 14.5 for train / tram / bus lines while their overlay groups
+ * are on; the shopping index and its sprite from 14.6) — the opening view
+ * downloads nothing of it (spec §7.4).
  */
 import type { FeatureCollection } from "geojson";
 import {
@@ -73,8 +74,7 @@ const creditsLine = (
 	detail: DetailData | null,
 ): string =>
 	openingStandIn ||
-	(detail !== null &&
-		(detail.standIn.water || detail.standIn.parks || detail.standIn.stations))
+	(detail !== null && (detail.standIn.water || detail.standIn.parks))
 		? credits.standIn
 		: credits.live;
 
@@ -255,13 +255,13 @@ export default function MapView() {
 			regionalContext: detail?.regionalContext ?? null,
 			water: detail?.water ?? null,
 			parks: detail?.parks ?? null,
-			detailTiles: detail?.detailTiles ?? null,
-			stations: detail?.stations ?? null,
+			// the tile-set metadata arrives from the camera (MapCanvas's
+			// DetailLoader merges it into the style), never from here
+			detailTiles: null,
 			standIn: {
 				suburbs: openingData?.standIn ?? false,
 				water: detail?.standIn.water ?? false,
 				parks: detail?.standIn.parks ?? false,
-				stations: detail?.standIn.stations ?? false,
 			},
 		};
 	}, [openingData, hierarchy, detail]);
