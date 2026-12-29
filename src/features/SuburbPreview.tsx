@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { TILES, type SuburbContent } from "../core/contracts";
+import { Icon } from "../design/icons/Icon";
 import { Tile } from "../design/Tile";
 import { t, tileLabels } from "../i18n";
 import { fieldText } from "./fields";
@@ -34,7 +35,7 @@ export function SuburbPreview({
 				{meta.inner && <span className="u-chip">{t("preview.inner")}</span>}
 				{onClose !== undefined && (
 					<button type="button" className="u-iconbtn" aria-label={t("preview.close")} onClick={onClose}>
-						×
+						<Icon name="close" size="lg" />
 					</button>
 				)}
 			</div>
@@ -50,6 +51,7 @@ export function SuburbPreview({
 							<Tile
 								key={tile}
 								label={tileLabels[tile]}
+								icon={tile}
 								value={officialRent.value}
 								badge={officialRent.badge}
 								meta={officialRent.yearLine}
@@ -61,6 +63,7 @@ export function SuburbPreview({
 						<Tile
 							key={tile}
 							label={tileLabels[tile]}
+							icon={tile}
 							value={value.text}
 							faint={value.faint}
 							badge={content.tiles[tile].status === "draft" ? t("content.draftNote") : undefined}
