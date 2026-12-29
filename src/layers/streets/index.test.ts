@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+	streetClassOrder,
 	streetClassRank,
 	streetLabelClasses,
 	streetLabelFilter,
+	streetLabelFilterAt,
+	streetLabelMaxVisible,
 	streetLabelMinZoom,
 	streetsMinZoom,
 	textAABB,
@@ -38,14 +41,49 @@ describe("street label data", () => {
 		expect(JSON.stringify(filter)).toContain('"!"');
 	});
 
-	it("ranks majors before the Little streets; a missing class ranks last", () => {
+	it("ranks majors first, then lanes and pedestrian ways, alleys last; a missing class ranks with the Little streets", () => {
 		expect(streetClassRank("primary")).toBe(0);
 		expect(streetClassRank("trunk")).toBe(1);
 		expect(streetClassRank("secondary")).toBe(2);
 		expect(streetClassRank("tertiary")).toBe(3);
 		expect(streetClassRank("unclassified")).toBe(4);
-		expect(streetClassRank("service")).toBe(4);
+		expect(streetClassRank("residential")).toBe(5);
+		expect(streetClassRank("living_street")).toBe(6);
+		expect(streetClassRank("pedestrian")).toBe(7);
+		expect(streetClassRank("service")).toBe(8);
+		expect(streetClassRank("motorway_link")).toBe(streetClassOrder.length);
 		expect(streetClassRank(undefined)).toBe(4);
+	});
+
+	it("close inspection (spec §3.2): lanes join from zoom 17 and alleys from 18; the floor filter stays majors only", () => {
+		const text = (zoom: number) => JSON.stringify(streetLabelFilterAt(zoom));
+		// the label floor: no residential, lane, pedestrian or service class
+		expect(text(15.5)).not.toContain('"residential"');
+		expect(text(15.5)).not.toContain('"service"');
+		expect(text(16.9)).not.toContain('"residential"');
+		// from 17: residential, living_street and pedestrian
+		expect(text(17)).toContain('"residential"');
+		expect(text(17)).toContain('"living_street"');
+		expect(text(17)).toContain('"pedestrian"');
+		expect(text(17)).not.toContain('"service"');
+		// from 18: service too
+		expect(text(18)).toContain('"service"');
+		expect(text(19)).toContain('"service"');
+		// never ramps or motorway links, at any zoom; unnamed ways never pass
+		for (const zoom of [15.5, 17, 18, 19, 20]) {
+			expect(text(zoom)).not.toContain('"motorway_link"');
+			expect(text(zoom)).not.toContain('"trunk_link"');
+			expect(text(zoom)).toContain('"!="');
+		}
+		expect(streetLabelFilter).toEqual(streetLabelFilterAt(15.5));
+	});
+
+	it("the label cap grows with the close-inspection classes but stays bounded", () => {
+		expect(streetLabelMaxVisible(15.5)).toBe(24);
+		expect(streetLabelMaxVisible(16.9)).toBe(24);
+		expect(streetLabelMaxVisible(17)).toBe(36);
+		expect(streetLabelMaxVisible(18)).toBe(48);
+		expect(streetLabelMaxVisible(19)).toBe(48);
 	});
 });
 

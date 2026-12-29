@@ -27,6 +27,11 @@
  * function of the camera position, so it needs no animation and is identical
  * under prefers-reduced-motion.
  *
+ * The selected council (src/map/councilSelection.ts, spec §4) is the one
+ * exception: its name is always placed — also in the locality band, where a
+ * council fly-to usually ends — at full emphasis on a white backing
+ * (`is-selected`), so the highlight reads after the camera has settled.
+ *
  * Nothing here forces all 31 names onto a phone: whatever does not fit is
  * simply not shown, and the council index (Agent C) lists the rest.
  */
@@ -62,6 +67,7 @@ import {
 	councilEmphasis,
 	councilLabelsAllowed,
 } from "../../map/zoomBands";
+import { useCouncilSelection } from "../../map/councilSelection";
 import { isPhone } from "../../map/motion";
 import { toLgaLabels } from "./index";
 
@@ -103,6 +109,7 @@ const hide = (element: HTMLDivElement): void => {
 export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 	const { current: map } = useMap();
 	const labels = useMemo(() => toLgaLabels(lgas), [lgas]);
+	const selectedLgaId = useCouncilSelection((s) => s.selectedLgaId);
 	const elements = useRef(new Map<string, HTMLDivElement>());
 	const leaders = useRef(new Map<string, SVGLineElement>());
 	/** measured text sizes (offsetWidth is 0 while display:none) */
@@ -116,7 +123,12 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 		const height = map.getCanvas().clientHeight;
 		const zoom = map.getZoom();
 		const band = zoomBand(zoom);
-		if (!councilLabelsAllowed(band)) {
+		const allowed = councilLabelsAllowed(band);
+		// whatever the last frame showed is gone once this frame starts: in the
+		// locality band only the selected name may remain, so a centre label of
+		// the same name ("Frankston") is free to show again
+		visibleCouncilNames.clear();
+		if (!allowed && !selectedLgaId) {
 			for (const element of elements.current.values()) hide(element);
 			for (const line of leaders.current.values()) line.style.display = "none";
 			return;
@@ -130,7 +142,6 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 			...labelsOf(MARKERS_OWNER),
 			...labelsOf(CBD_CALLOUT_OWNER),
 		];
-		visibleCouncilNames.clear();
 
 		// pass 1 — candidates: geometry and text sizes, no visibility writes
 		const entries: {
@@ -145,6 +156,14 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 		for (const label of labels) {
 			const element = elements.current.get(label.id);
 			if (!element || !label.anchor) continue;
+			// outside the council bands only the selected name is placed
+			const isSelected = label.id === selectedLgaId;
+			if (!allowed && !isSelected) {
+				skipped.push(element);
+				continue;
+			}
+			// the white backing changes the text box: measure it under its own key
+			element.classList.toggle("is-selected", isSelected);
 			const point = map.project(label.anchor);
 			if (
 				point.x < -MARGIN ||
@@ -155,7 +174,20 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 				skipped.push(element);
 				continue;
 			}
-			const size = measureLabel(label.id, element, textSizes.current);
+			// the white backing changes the text box: measure it under its own key.
+			// A hidden element cannot be measured (offsetWidth is 0 while
+			// display:none) and in the locality band this name was hidden before
+			// it was selected — show it for the measurement only, so the first
+			// frame after a reduced-motion jump places a real rectangle; pass 3
+			// writes the final visibility either way.
+			const wasHidden = element.style.display === "none";
+			if (isSelected && wasHidden) element.style.display = "";
+			const size = measureLabel(
+				isSelected ? `${label.id}#selected` : label.id,
+				element,
+				textSizes.current,
+			);
+			if (isSelected && wasHidden) element.style.display = "none";
 			// the seven area slots first; then rings of leader slots (the
 			// CBD callout's geometry), so a small crowded council can still
 			// be named — with a hairline back to its anchor
@@ -206,10 +238,12 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 				hide(element);
 				continue;
 			}
+			const isSelected = entry.id === selectedLgaId;
 			element.style.display = "";
 			element.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
-			element.style.opacity = opacity;
-			element.classList.toggle("is-dim", dim);
+			element.style.opacity = isSelected ? "1" : opacity;
+			element.classList.toggle("is-selected", isSelected);
+			element.classList.toggle("is-dim", dim && !isSelected);
 			visibleCouncilNames.add(entry.name);
 			// a name in a leader slot (beyond the seven area slots) gets its
 			// hairline from the anchor to the near edge of the text
@@ -228,7 +262,12 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 			// publish for every later pass (CBD callout, centre names, localities…)
 			placeLabel(LGA_LABELS_OWNER, slot.rect);
 		}
-	}, [map, labels]);
+	}, [map, labels, selectedLgaId]);
+
+	// a selection change re-places the names without a map move
+	useEffect(() => {
+		update();
+	}, [update]);
 
 	// seed text sizes before the first map update hides elements: hidden
 	// elements cannot be measured (offsetWidth is 0 while display:none), and
@@ -298,6 +337,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 					}}
 					className="lga-label"
 					data-lga-id={label.id}
+					data-selected={label.id === selectedLgaId ? "true" : undefined}
 				>
 					{label.name}
 				</div>

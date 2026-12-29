@@ -113,13 +113,11 @@ export const streetsLayers = (sourceLayer: string | null): LayerSpecification[] 
 export const streetLabelMinZoom = 15.5;
 
 /**
- * Which streets get names: the majors of the Hoddle grid (Collins,
- * Bourke, Swanston carry primary/trunk/secondary/tertiary) plus the
- * iconic Little streets (unclassified). Lanes, service roads and
- * pedestrian ways stay nameless — labelling all ~150 of them would bury
- * the grid. A street with no `class` also passes: the GeoJSON stand-in
- * carries only `{name, kind}` and its named streets are the sample's
- * majors.
+ * Which streets get names from the label floor: the majors of the Hoddle
+ * grid (Collins, Bourke, Swanston carry primary/trunk/secondary/tertiary)
+ * plus the iconic Little streets (unclassified). A street with no `class`
+ * also passes: the GeoJSON stand-in carries only `{name, kind}` and its
+ * named streets are the sample's majors.
  */
 export const streetLabelClasses = [
         "primary",
@@ -129,27 +127,100 @@ export const streetLabelClasses = [
         "unclassified",
 ] as const;
 
-/** The queryRenderedFeatures filter: named, and of a labelled class. */
-export const streetLabelFilter = [
+/**
+ * Close inspection (docs/MAP-INTERACTION-AND-LEGEND-SPEC.md §3.2): from
+ * zoom 17 the named residential streets, laneways and pedestrian ways
+ * join, and from zoom 18 the named service ways (the alleys — AC/DC Lane,
+ * Hardware Lane, Centre Place …), which are the densest class in the CBD
+ * tiles. Motorway links and ramps are never named. Each class arrives only
+ * at a zoom where there is room for it, so the overview stays calm.
+ */
+export const streetLaneLabelMinZoom = 17;
+export const streetLaneClasses = [
+        "residential",
+        "living_street",
+        "pedestrian",
+] as const;
+export const streetServiceLabelMinZoom = 18;
+export const streetServiceClasses = ["service"] as const;
+
+/** Every labelled class in priority order: majors first, alleys last. */
+export const streetClassOrder = [
+        ...streetLabelClasses,
+        ...streetLaneClasses,
+        ...streetServiceClasses,
+] as const;
+
+/**
+ * The queryRenderedFeatures filter at a zoom: named (the tiles carry an
+ * empty `name` on unnamed ways, so `has` alone is not enough) and of a
+ * class labelled at that zoom.
+ */
+export const streetLabelFilterAt = (zoom: number): unknown => [
         "all",
         ["has", "name"],
+        ["!=", ["get", "name"], ""],
         [
                 "any",
-                ["match", ["get", "class"], [...streetLabelClasses], true, false],
+                [
+                        "match",
+                        ["get", "class"],
+                        [...streetLabelClasses],
+                        true,
+                        false,
+                ],
                 ["!", ["has", "class"]],
+                ...(zoom >= streetLaneLabelMinZoom
+                        ? [
+                                  [
+                                          "match",
+                                          ["get", "class"],
+                                          [...streetLaneClasses],
+                                          true,
+                                          false,
+                                  ],
+                          ]
+                        : []),
+                ...(zoom >= streetServiceLabelMinZoom
+                        ? [
+                                  [
+                                          "match",
+                                          ["get", "class"],
+                                          [...streetServiceClasses],
+                                          true,
+                                          false,
+                                  ],
+                          ]
+                        : []),
         ],
-] as unknown;
+];
+
+/** The label-floor filter (majors only) — what the map shows from 15.5. */
+export const streetLabelFilter = streetLabelFilterAt(streetLabelMinZoom);
+
+/**
+ * How many street names may be visible at once: 24 with the majors alone,
+ * more once the close-inspection classes arrive — still bounded, so the
+ * grid never becomes a wall of labels.
+ */
+export const streetLabelMaxVisible = (zoom: number): number => {
+        if (zoom >= streetServiceLabelMinZoom) return 48;
+        if (zoom >= streetLaneLabelMinZoom) return 36;
+        return 24;
+};
 
 /**
  * Priority among classes when the pass must choose: majors first, the
- * Little streets last. A missing class ranks with the unclassified.
+ * Little streets, then lanes and pedestrian ways, the alleys last. A
+ * missing class ranks with the unclassified; an unlabelled class ranks
+ * last (it is filtered out anyway).
  */
 export const streetClassRank = (cls: unknown): number => {
         if (typeof cls !== "string") return streetLabelClasses.length - 1;
-        const index = (
-                streetLabelClasses as readonly string[]
-        ).indexOf(cls);
-        return index === -1 ? streetLabelClasses.length - 1 : index;
+        const order = streetClassOrder as readonly string[];
+        const index = order.indexOf(cls);
+        if (index === -1) return order.length;
+        return index;
 };
 
 export type StreetCandidate = {

@@ -8,15 +8,21 @@ import type { FeatureCollection } from "geojson";
 import type { LayerSpecification, SourceSpecification } from "maplibre-gl";
 import type { LgaProps } from "../../core/contracts";
 import { labelAnchor, type LngLat } from "../../map/geometry";
-import { theme } from "../../map/theme";
+import { opacity, theme } from "../../map/theme";
 
 export const lgasSourceId = "lgas" as const;
 
+/**
+ * `promoteId` makes `lgaId` the feature id, so feature-state can address a
+ * council by the contract's own identity (CONTRACTS §3.2) — the same
+ * mechanism the suburbs source uses for `suburbId`.
+ */
 export const lgasSource = (
 	data: FeatureCollection,
 ): SourceSpecification => ({
 	type: "geojson",
 	data,
+	promoteId: "lgaId",
 });
 
 /**
@@ -41,6 +47,48 @@ export const lgasLayers: LayerSpecification[] = [
 		},
 	},
 ];
+
+/**
+ * The selected council (docs/MAP-INTERACTION-AND-LEGEND-SPEC.md §4): a
+ * translucent accent wash over the polygon and a strong accent outline,
+ * both driven by feature-state `selected` (CouncilSelectionSync) and
+ * invisible on every other council. The wash sits above the scenery so it
+ * tints parks and water too; the outline sits just under the metropolitan
+ * perimeter, above the streets. Neither layer is interactive.
+ */
+const selected = ["boolean", ["feature-state", "selected"], false] as const;
+
+export const lgasSelectedFillLayer: LayerSpecification = {
+	id: "lgas-selected-fill",
+	type: "fill",
+	source: lgasSourceId,
+	paint: {
+		"fill-color": theme.accent,
+		"fill-opacity": ["case", [...selected], opacity.councilSelected, 0],
+	},
+};
+
+export const lgasSelectedOutlineLayer: LayerSpecification = {
+	id: "lgas-selected-outline",
+	type: "line",
+	source: lgasSourceId,
+	layout: { "line-join": "round", "line-cap": "round" },
+	paint: {
+		"line-color": theme.accent,
+		"line-width": [
+			"interpolate",
+			["linear"],
+			["zoom"],
+			9,
+			3,
+			12.5,
+			4,
+			14,
+			2,
+		],
+		"line-opacity": ["case", [...selected], 1, 0],
+	},
+};
 
 export type LgaLabel = {
 	id: string;

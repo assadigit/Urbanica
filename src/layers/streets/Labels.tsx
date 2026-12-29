@@ -34,7 +34,8 @@ import {
 	useOverlayUpdate,
 } from "../../map/overlay";
 import {
-	streetLabelFilter,
+	streetLabelFilterAt,
+	streetLabelMaxVisible,
 	streetLabelMinZoom,
 	streetsLineLayerId,
 	textAABB,
@@ -44,9 +45,6 @@ import {
 
 /** Candidate recomputes are throttled to this many milliseconds. */
 const RECOMPUTE_MS = 120;
-
-/** At most this many street names are visible at once. */
-const MAX_VISIBLE = 24;
 
 /** Text size of a label element; caches because offsetWidth is 0 while hidden. */
 const measure = (
@@ -78,14 +76,16 @@ export default function StreetLabels() {
 	const recompute = useCallback(() => {
 		if (!map) return;
 		lastRecompute.current = performance.now();
-		lastZoom.current = map.getZoom();
-		if (!map.getLayer(streetsLineLayerId)) {
+		const zoom = map.getZoom();
+		lastZoom.current = zoom;
+		if (!map.getLayer(streetsLineLayerId) || zoom < streetLabelMinZoom) {
 			setCandidates([]);
 			return;
 		}
+		// the classes that join at this zoom (lanes from 17, alleys from 18)
 		const features = map.queryRenderedFeatures(undefined, {
 			layers: [streetsLineLayerId],
-			filter: streetLabelFilter as never,
+			filter: streetLabelFilterAt(zoom) as never,
 		});
 		setCandidates(toStreetCandidates(features, (lngLat) => map.project(lngLat)));
 	}, [map]);
@@ -147,7 +147,7 @@ export default function StreetLabels() {
 			);
 		const show = new Map<string, { point: { x: number; y: number } }>();
 		for (const entry of order) {
-			if (show.size >= MAX_VISIBLE) break;
+			if (show.size >= streetLabelMaxVisible(zoom)) break;
 			if (placed.some((rect) => rectsOverlap(entry.box, rect))) continue;
 			placed.push(entry.box);
 			placeLabel("streets", entry.box);

@@ -24,6 +24,7 @@ import {
 } from "../../map/cameraMove";
 import { flyToCentreCamera } from "../../map/flyTo";
 import { isPhone } from "../../map/motion";
+import { useCouncilSelection } from "../../map/councilSelection";
 import { rectAround } from "../../map/labelPlacement";
 import { clearOwnLabels, placeLabel, useOverlayUpdate } from "../../map/overlay";
 import { MARKERS_OWNER } from "../lgas/Labels";
@@ -58,6 +59,9 @@ export default function CentreMarkers({
 				isPhone(),
 			);
 			if (camera) moveCamera(map, camera);
+			// a centre chosen on the map clears the selected council, like
+			// the same choice in the Key Centres list (spec §4.1)
+			useCouncilSelection.getState().clear();
 		},
 		[map, centres],
 	);

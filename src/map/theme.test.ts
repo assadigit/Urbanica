@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COUNCIL_FADE_FLOOR } from "./zoomBands";
-import { theme } from "./theme";
+import { opacity, theme } from "./theme";
 
 /**
  * The palette amendment (orchestrator/VISUAL-FIDELITY-ROUND.md §2) and its
@@ -206,5 +206,13 @@ describe("the DOM overlays mirror the GL tokens", () => {
 		["lock-label", theme.lockLabel],
 	])("--u-%s equals theme", (name, value) => {
 		expect(variable(name)).toBe(value.startsWith("rgba") ? rgba(value) : value);
+	});
+});
+
+describe("the selected council's wash (docs/MAP-INTERACTION-AND-LEGEND-SPEC.md §4.2)", () => {
+	it("is translucent inside the spec's 0.16–0.24 band and distinct from the suburb tints", () => {
+		expect(opacity.councilSelected).toBeGreaterThanOrEqual(0.16);
+		expect(opacity.councilSelected).toBeLessThanOrEqual(0.24);
+		expect(opacity.councilSelected).toBeGreaterThan(opacity.hover);
 	});
 });

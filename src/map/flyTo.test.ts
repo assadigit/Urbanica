@@ -68,6 +68,32 @@ describe("fly-to events (CONTRACTS §6)", () => {
 		target.dispatchEvent(new CustomEvent(FLY_TO_LGA_EVENT, { detail: { lgaId: "lga-f02" } }));
 		expect(moved).toHaveLength(2);
 	});
+
+	it("reports the resolved target — and nothing for an unknown id (the council highlight, spec §4.3)", () => {
+		const target = new EventTarget();
+		const resolved: string[] = [];
+		bindFlyToEvents({
+			lgas: fixtureLgas,
+			strategicCentres: fixtureStrategicCentres,
+			view: () => view,
+			phone: () => false,
+			move: () => {},
+			target,
+			onResolved: (resolvedTarget) => {
+				resolved.push(
+					resolvedTarget.type === "lga"
+						? `lga:${resolvedTarget.lgaId}`
+						: `centre:${resolvedTarget.centreId}`,
+				);
+			},
+		});
+		target.dispatchEvent(new CustomEvent(FLY_TO_LGA_EVENT, { detail: { lgaId: "lga-f02" } }));
+		target.dispatchEvent(new CustomEvent(FLY_TO_LGA_EVENT, { detail: { lgaId: "lga-999" } }));
+		target.dispatchEvent(new CustomEvent(FLY_TO_LGA_EVENT, { detail: {} }));
+		target.dispatchEvent(new CustomEvent(FLY_TO_CENTRE_EVENT, { detail: { centreId: "fixture-centre-a" } }));
+		target.dispatchEvent(new CustomEvent(FLY_TO_CENTRE_EVENT, { detail: { centreId: "missing" } }));
+		expect(resolved).toEqual(["lga:lga-f02", "centre:fixture-centre-a"]);
+	});
 });
 
 describe("the real strategic-centres file (Agent D, merged)", () => {
