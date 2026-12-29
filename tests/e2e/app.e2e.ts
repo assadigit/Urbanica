@@ -217,6 +217,7 @@ test("attributions mention the data sources", async ({ page }) => {
 	const attribution = page.locator(".maplibregl-ctrl-attrib");
 	await expect(attribution).toBeVisible();
 	// the exact wording switches between live and stand-in credits while
-	// the streets MVT join lands; either way a credit string must show
+	// data sets land or retire (the CBD street tiles retired with the
+	// detail set, PR #73); either way a credit string must show
 	await expect(attribution).toContainText(/Vicmap|stand-in/i);
 });

@@ -3,6 +3,53 @@
 
 Round 3 "map detail". Branch `agent/e-qa` · worktree `worktrees/e-qa` · base: Session-0 tip `b46c6d3` on `integration/map-detail`. Report format: `orchestrator/AGENT-RULES.md` §6.
 
+## Round 3 — Session 2 (2026-12-30): hardening, the merged-tree rerun, the opening-budget regression
+
+### 1. Status
+
+**AGENT E — DONE (session 2; Session 3 = the post-B rerun).** The registry-cap REQUEST is applied per the orchestrator's ruling; the fail-closed flake is root-caused (beforeAll ran on vitest's default 10 s hook timeout at a measured 9.4 s) and hardened (5.0 s, explicit 300 s hooks, the probe git repo no longer commits the 12,570-file data set); the budget rows are verified against A's real published set and the deploy config is untouched by the round; **the opening-view budget REGRESSES on the release candidate (11214 ms gate / 7700 ms probe vs 5619 ms on the Session-1 tree, back-to-back, same machine and profile) — defect to lane B**, same eager-loadDetail root as the red `:100` gate; the detail gates on the integrated tip run **6 passed / 7 red-with-owner (B)** with fresh pixel-class evidence, after fixing a harness gap of mine (C's layer control defaults collapsed at 1280×800 — `expandLayerControl()` now opens it, no weakening: all seven rows are still required); Agent A's PR #73 streets-retirement REQUEST is implemented with both states asserted and all three demonstrations run. B's Session-2 fix had not landed when items 1–3 completed, so per item 6 this session records the red-with-owner state; the recapture, label-overlap thresholds, coast demonstration, budget re-measure and the compliance re-score are Session 3.
+
+### 2. Base / branch / worktree
+
+`07e499b2` (integration tip: A #70 → B #68 → C #69 → E #72, main `7d3e56b` integrated, fixture rebuilt with real PTV colours) merged into `agent/e-qa` (no conflicts), plus this session's commits. Worktree `worktrees/e-qa`.
+
+### 3. Files created / modified
+
+`src/design/icons/registry.test.tsx` (cap 16→20 + justification), `tests/fail-closed.test.ts` (hook timeouts, .gitignore in the probe repo, biome-canonical format), `tests/data.test.ts` (streets both-states describe), `tests/e2e/detail.ts` (`expandLayerControl`), `tests/e2e/detail.e2e.ts` (disclosure expansion at :302/:359 incl. post-reload; re-owned describe titles and header), `tests/e2e/app.e2e.ts` (stale comment), `docs/QA-REPORT.md` (§ "Map-detail round — Session 2"), `docs/progress/E-QA.md`.
+
+### 4. Summary and decisions
+
+- **The registry ruling applied as "make the minimal change yourself"** — C's proposed diff never arrived in C's progress file on the integration branch (C's Session-1 REQUESTs are C-1..C-3, none about the cap; the orchestrator's message said C's Session 2 instead trims the registry, which my cap-20 accommodates as headroom).
+- **The fail-closed fix targets the real cause, not the symptom**: the 120 s Session-1 timeout was on afterAll only. beforeAll now has its own 300 s, and the dominant cost (git hashing the data set) is gone because the builder reads only `rev-parse HEAD` + `status -- scripts/data config`.
+- **The budget regression is measured, not assumed**: identical probe, identical throttle, back-to-back trees — 5619 ms (Session-1 tree) vs 7700 ms (tip). The resource-timing chain names the deltas (MapCanvas import +464 ms, source fetches +550 ms, worker +1600 ms, the eager /data/detail.json). The gate number (11214 ms) and the probe number (7700 ms) are both recorded; the spread is the same CPU-contention variance every round sees, but both are over the bar while the baseline is under it.
+- **The overlay-control harness gap**: C's control is a disclosure collapsed on the compact panel (≤ 880 px tall windows — 1280×800 included). The gates now open it through its public "Map layers" button. The refinement to the orchestrator's diagnosis: the DOM row-existence failures were my harness; the pixel failures underneath are B's.
+- **The streets retirement keeps verification on both trees** (the central-city-context pattern, not a skip): shipped → metadata + tile contract; retired → the whole `public/data/streets/` tree must be gone. The describe-scope `read()` (A's ENOENT-at-collection finding) moved inside the tests.
+
+### 5. Commands run and results (this tree unless named)
+
+- `npx vitest run src/design/icons/registry.test.tsx` → 1 failed (17 > 16) on the merged tip, **3 passed** after the cap.
+- `npx vitest run tests/fail-closed.test.ts` → **1 passed, 5.01 s** (Session 1: 9.4 s).
+- `npx vitest run tests/assets-budget.test.ts tests/deploy-config.test.ts` → **10 passed** (numbers in QA-REPORT S2.2).
+- `npm test` → **895 passed, 2 skipped, 1 failed** — the one failure is C's `src/design/icons/guard.test.ts` (LayerSwatches inline SVG), fixed in C's in-flight Session 2, sequenced before this PR.
+- `npm run lint` → 0 errors, 1 pre-existing warning (`src/design/ui.css:888` noDescendingSpecificity, C's lane); `npx tsc --noEmit` → clean; `npm run build` → exit 0 (MapCanvas 1,101,420 B raw vs Session-1 1,094,960).
+- `E2E_PORT=4184 npx playwright test tests/e2e/budget.e2e.ts --project=chromium-phone` → **1 failed: 11214 ms > 6000**.
+- Opening-view probe (same methodology, back-to-back): tip **7700 ms** / Session-1 tree `06d21cb` **5619 ms**.
+- `E2E_SKIP_BUILD=1 E2E_PORT=4184 npx playwright test tests/e2e/detail.e2e.ts --project=chromium-desktop` → **6 passed, 7 failed (4.6 min)** — evidence table in QA-REPORT S2.4; the two overlay gates rerun alone after the disclosure fix fail on B's pixels (`{"dark":1}`).
+- `npx vitest run tests/data.test.ts` → **9 passed**; with `public/data/streets` moved away → **9 passed**; with only `metadata.json` removed → **1 failed** ("no half-deleted tree may ship"); restored, 9 passed.
+
+### 6. Evidence
+
+`docs/QA-REPORT.md` § "Map-detail round — Session 2" (budget chain, gate table, CI runs); traces under `test-results/` (not committed); CI run IDs quoted: `52573572214` (agent/e-qa, Playwright step 18.1 min, the 7 red gates), `52574652084` (main run 160, 22 min, success).
+
+### 7–11. Limitations, REQUESTs, next step
+
+- **Limitations:** B's Session-2 fix absent — the 7 red gates, the recapture, the label-overlap thresholds and the coast demonstration are all post-B by design; WebKit/Firefox CI-only; the host's load average (~45) is the shared host's, not this cgroup's (benchmarked: full CPU speed available; the budget numbers are trustworthy).
+- **REQUESTs:** none open. (Agent A's PR #73 REQUEST 1 — the streets describe — is implemented in this PR, both-states; the orchestrator's merge order C → E → #73 works with it. For the record: the retired streets block leaves `DATA.streets` in `src/core/contracts.ts` dead — orchestrator's file, drop at leisure.)
+- **Risks:** the budget regression may not fully recover with B's lazy-loading fix (the style-mount cost of the detail layers at opening is part of the chain) — if the post-B re-measure is still > 6 s, it is a release-blocking defect with this session's numbers as the baseline.
+- **Next step (Session 3):** merge `origin/integration/map-detail` when B's Session-2 PR lands; rerun `tests/e2e/detail.e2e.ts` (the 7 must go green or become defect reports with pixel-class evidence); rerun `scripts/e2e/label-overlap.mjs` against real native labels; recapture the 60 frames with the overlay control open (`scripts/e2e/detail-captures.mjs`); re-measure the budget; retire `tests/e2e/stations.e2e.ts` exactly when B's native station labels replace the DOM ones; finish `docs/SPEC-COMPLIANCE.md` and the round's QA report.
+
+---
+
 ## Round 3 — Session 1 (2026-12-30): gates, harness, captures
 
 ### 1. Status
@@ -316,3 +363,19 @@ No geographic claims from pictures: the identity checks cite `orchestrator/BASEL
 3. `E2E_PORT=4180 npx playwright test --project=chromium-desktop --project=chromium-phone`; then `E2E_PORT=4180 npx playwright test tests/e2e/budget.e2e.ts --project=chromium-phone` three times; try `npx playwright install webkit firefox` for the six-project run.
 4. `node scripts/e2e/visual.mjs --port 4180`; expect 28 captured / 0 unavailable; check each manifest entry's hooks against CONTRACTS §7; do the UI-UX-LAWS §8 visual checklist; refresh the evidence copies.
 5. Rewrite `docs/QA-REPORT.md` §3 with the integrated numbers, file any remaining issue with path / expected vs actual / repro, commit, push, update the PR — `AGENT E — DONE` only when every gate is green or its residual failure is documented and accepted.
+
+---
+
+## Ready-to-paste prompt for Agent E Session 3 (map-detail round)
+
+> You are Agent E (QA) for Round 3 "map detail" of github.com/assadigit/Urbanica, Session 3 — the post-B-fix rerun. Read `docs/map-detail-round/map-detail-pack/agents/AGENT-E-QA.md`, `docs/progress/E-QA.md` (your progress file — Session 2 hardened the fail-closed hook, applied the registry-cap ruling, recorded the opening-budget regression and the 6-passed/7-red-with-owner detail-gate state on tip `07e499b2`, and fixed the collapsed-disclosure harness gap), `orchestrator/CONTRACTS-DETAIL.md` (§4/§9), and `docs/QA-REPORT.md` § "Map-detail round — Session 2" (the baseline numbers you re-measure against).
+>
+> Work ONLY in `/home/z/projects/draft-51f2fd8d-b21e-4613-8d0d-76bc63615246/Urbanica/worktrees/e-qa` on branch `agent/e-qa`. FIRST `git fetch origin && git merge origin/integration/map-detail` — Agent B's Session-2 PR (the rendering fix + native station labels + the deferred detail load) and Agent C's Session-2 PR (icon fixes) should be in, plus possibly PR #73 (streets retirement — your data.test.ts already handles both states). `node_modules` is a symlink to the shared lockfile-exact install; NEVER npm install. Push with stored credentials; PR via the API against `integration/map-detail` (base may have become `integration/map-detail-release` or `main` if the orchestrator moved the release PR #66 — check the open PRs and follow the orchestrator's sequencing note). Your port: 4184. Playwright Chromium works; WebKit/Firefox are CI-only.
+>
+> 1. **Rerun `tests/e2e/detail.e2e.ts`** (`E2E_SKIP_BUILD=1 E2E_PORT=4184 npx playwright test tests/e2e/detail.e2e.ts --project=chromium-desktop` after a build): the 7 red gates (:100 eager detail.json; :175/:202/:240/:278 zero detail pixels at zoom 15; :302/:359 overlay/bus after the disclosure expansion) MUST go green or become defect reports for lane B/C with the pixel-class evidence — do NOT weaken any gate. If pixel classification needs one calibration pass against B's real §7 colours (Session-1 risk note), calibrate the CLASSIFIER thresholds, never the gate's contract meaning, and record before/after readings.
+> 2. **Re-measure the opening budget** (`tests/e2e/budget.e2e.ts --project=chromium-phone`): Session 2 measured 11214 ms (gate) / 7700 ms (probe) vs 5619 ms on the pre-B tree — B's deferred detail load should recover it; if it is still > 6000 ms it is a release-blocking defect report with that baseline.
+> 3. **Label overlap**: `node scripts/e2e/label-overlap.mjs` against B's real native labels (needs a server: `node scripts/e2e/serve.mjs --port 4184 --fixture tests/fixtures/detail-tiles` in a background task). Thresholds: no landmark/station/shopping label on an overlay label; street names ≤ 2 per screen. Also produce the pending failure demonstration for the threshold (a synthetic overlapping native label must fail the report — the detector self-test covers the mechanism; show one real overlapping screen failing if B's labels produce one, else extend the self-test).
+> 4. **Recapture the 60 frames** on the release candidate with the overlay control open (`node scripts/e2e/detail-captures.mjs`): Session 1's set is the "before" record; the fixture now has real PTV colours (Metro/V-Line 17/13, 9 colours). Keep `docs/qa/manifest.json` updated with the commit.
+> 5. **Coast demonstration**: the pending deliberate-failure demo for the coast gate (detail geometry over the bay) is possible once B's layers render — e.g. serve a doctored fixture tile at the coastal slot and show the gate fails, or document why the zero-byte tile makes it structurally unbreakable.
+> 6. **Retire `tests/e2e/stations.e2e.ts` exactly when B's native station labels replace the DOM ones** (B's Session 2 does this — verify in the merged tree first: if `stations.geojson` is still fetched and DOM station labels still render, KEEP the gate and note it for A's follow-up retirement of stations/landmarks data).
+> 7. **Finish the round**: `docs/QA-REPORT.md` final section, `docs/SPEC-COMPLIANCE.md` re-score for the round's spec rows, full `npm run lint && npm test && npm run build`, the CI follow-up notes (30-min E2E limit; smoke-subset split proposal if the six-project matrix overruns), the AGENT-RULES §6 session report as your FINAL MESSAGE with the ready-to-paste prompt for a possible Session 4, or "Agent E is finished" if the lane is done.

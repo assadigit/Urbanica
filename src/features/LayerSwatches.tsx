@@ -13,42 +13,52 @@ import type { CSSProperties } from "react";
  * becomes 10 px here, a 1.5–2.5 px line 2–3 px, so each symbol is legible
  * inside a 44 px row while keeping the map's proportions (the freeway is
  * wider than the street, the owner-named dot bigger than the class dot).
+ *
+ * Drawn with CSS alone — backgrounds, radii and one repeating gradient for
+ * the footpath dash — like the coverage legend's swatches. The icon system
+ * reserves inline SVG for brand and illustrative marks
+ * (docs/ICON-SYSTEM-SPEC.md §5: these mirror the map's cartographic paint,
+ * they are not UI icons and no Tabler glyph could draw a road casing), so
+ * they stay on the same side of the guard as every other legend swatch.
  */
 
 /** The road hierarchy in one swatch: a freeway, a street and a dashed footpath. */
 export function RoadSwatch() {
 	return (
-		<svg className="u-lswatch u-lswatch-road" viewBox="0 0 28 16" aria-hidden="true" focusable="false">
+		<span className="u-lswatch u-lswatch-road" aria-hidden="true">
 			{/* freeway: casing plus centre line */}
-			<line className="is-freeway-casing" x1="1" y1="3.5" x2="27" y2="3.5" />
-			<line className="is-road-line" x1="1" y1="3.5" x2="27" y2="3.5" />
+			<span className="is-freeway">
+				<span className="is-line" />
+			</span>
 			{/* street: casing plus centre line */}
-			<line className="is-street-casing" x1="1" y1="10" x2="27" y2="10" />
-			<line className="is-road-line is-road-line-thin" x1="1" y1="10" x2="27" y2="10" />
+			<span className="is-street">
+				<span className="is-line is-line-thin" />
+			</span>
 			{/* footpath: dashed */}
-			<line className="is-footpath" x1="1" y1="14.6" x2="27" y2="14.6" />
-		</svg>
+			<span className="is-footpath" />
+		</span>
 	);
 }
 
 /** Public transport: a railway line, a tram line and a station dot. */
 export function TransitSwatch() {
 	return (
-		<svg className="u-lswatch u-lswatch-transit" viewBox="0 0 28 16" aria-hidden="true" focusable="false">
-			<line className="is-rail" x1="1" y1="4" x2="27" y2="4" />
-			<line className="is-tram" x1="1" y1="11" x2="27" y2="11" />
-			<circle className="is-station-ring" cx="6" cy="4" r="3" />
-			<circle className="is-station" cx="6" cy="4" r="2.2" />
-		</svg>
+		<span className="u-lswatch u-lswatch-transit" aria-hidden="true">
+			<span className="is-rail" />
+			<span className="is-tram" />
+			<span className="is-station">
+				<span className="is-station-core" />
+			</span>
+		</span>
 	);
 }
 
 /** A bus route: the orange line at its map opacity. */
 export function BusLineSwatch() {
 	return (
-		<svg className="u-lswatch u-lswatch-bus" viewBox="0 0 28 16" aria-hidden="true" focusable="false">
-			<line className="is-bus" x1="1" y1="8" x2="27" y2="8" />
-		</svg>
+		<span className="u-lswatch u-lswatch-bus" aria-hidden="true">
+			<span className="is-bus" />
+		</span>
 	);
 }
 

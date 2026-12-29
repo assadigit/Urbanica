@@ -143,6 +143,25 @@ export const afterSteps = (base: Composed, steps: number): Composed => ({
   },
 });
 
+/**
+ * Opens the overlay layer control's disclosure (Agent C's LayerControl is a
+ * real <button aria-expanded> that defaults collapsed on the compact panel
+ * — every window ≤ 880 px tall, which includes the 1280×800 desktop — and
+ * on phones; its checkbox rows are in the DOM but `hidden`, so getByRole
+ * excludes them). Public interface only: the button's accessible name
+ * "Map layers" (`layers.title`). Idempotent — a click only when collapsed.
+ */
+export const expandLayerControl = async (page: Page) => {
+  const toggle = page.getByRole("button", { name: "Map layers" });
+  await expect(toggle, "the overlay layer control exists (CONTRACTS-DETAIL §9)").toHaveCount(1);
+  if ((await toggle.getAttribute("aria-expanded")) === "false") {
+    await toggle.click();
+  }
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  // the rows unhide with the disclosure body
+  await expect(page.getByRole("checkbox", { name: "Streets & roads" })).toBeVisible();
+};
+
 /** Canvas client size in CSS px. */
 export const canvasSize = (page: Page) =>
   page.evaluate(() => {

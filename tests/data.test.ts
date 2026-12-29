@@ -113,21 +113,46 @@ describe("rent", () => {
 	});
 });
 
-describe("street tiles", () => {
-	const metadata = read(`${DATA.streets}/metadata.json`) as {
-		layer: string;
-		bounds: number[];
-		minzoom: number;
-		maxzoom: number;
-		tiles: number;
-	};
+describe("street tiles (retired by the detail set — both states asserted, never skipped)", () => {
+	/**
+	 * Two acceptable states, both asserted in full; neither is a skip (the
+	 * central-city-context pattern). The `read()` must stay inside the
+	 * tests: a describe-scope read throws ENOENT during collection once
+	 * the set retires, failing every other gate in this file.
+	 *  - Shipped (until PR #73 retires the set): the CBD street tiles with
+	 *    their metadata contract — every tile decodes with the streets
+	 *    source layer and a class property.
+	 *  - Retired (PR #73: `src/map` reads the published detail set since
+	 *    B's #68, so the CBD street set is dead weight): the retirement
+	 *    must be clean — the whole `public/data/streets/` tree is gone,
+	 *    not half-deleted. Street-detail coverage belongs to the detail
+	 *    gates of tests/e2e/detail.e2e.ts (CONTRACTS-DETAIL §1/§7).
+	 */
+	const streetsDir = file(`${DATA.streets}`);
+	const shipped = existsSync(`${streetsDir}/metadata.json`);
+	const metadata = () =>
+		read(`${DATA.streets}/metadata.json`) as {
+			layer: string;
+			bounds: number[];
+			minzoom: number;
+			maxzoom: number;
+			tiles: number;
+		};
 
-	it("metadata describes the tiles on disk", () => {
-		expect(metadata.layer).toBe("streets");
-		expect(metadata.bounds).toHaveLength(4);
-		expect(metadata.minzoom).toBeLessThanOrEqual(metadata.maxzoom);
+	it("metadata describes the tiles on disk (or the set is fully retired)", () => {
+		if (!shipped) {
+			expect(
+				existsSync(streetsDir),
+				"public/data/streets/ is retired with the detail set (PR #73) — no half-deleted tree may ship",
+			).toBe(false);
+			return;
+		}
+		const meta = metadata();
+		expect(meta.layer).toBe("streets");
+		expect(meta.bounds).toHaveLength(4);
+		expect(meta.minzoom).toBeLessThanOrEqual(meta.maxzoom);
 		let files = 0;
-		for (let z = metadata.minzoom; z <= metadata.maxzoom; z++) {
+		for (let z = meta.minzoom; z <= meta.maxzoom; z++) {
 			for (const x of readdirSync(file(`${DATA.streets}/${z}`)).filter((d) =>
 				/^\d+$/.test(d),
 			)) {
@@ -136,11 +161,13 @@ describe("street tiles", () => {
 				).length;
 			}
 		}
-		expect(files).toBe(metadata.tiles);
+		expect(files).toBe(meta.tiles);
 	});
 
 	it("every tile decodes with the streets source layer and class property", () => {
-		for (let z = metadata.minzoom; z <= metadata.maxzoom; z++) {
+		if (!shipped) return; // the retirement is gated above
+		const meta = metadata();
+		for (let z = meta.minzoom; z <= meta.maxzoom; z++) {
 			for (const x of readdirSync(file(`${DATA.streets}/${z}`)).filter((d) =>
 				/^\d+$/.test(d),
 			)) {
@@ -150,7 +177,7 @@ describe("street tiles", () => {
 					const tile = new VectorTile(
 						new Pbf(readFileSync(file(`${DATA.streets}/${z}/${x}/${y}`))),
 					);
-					const layer = tile.layers[metadata.layer];
+					const layer = tile.layers[meta.layer];
 					expect(layer).toBeDefined();
 					expect(layer.length).toBeGreaterThan(0);
 					for (let i = 0; i < layer.length; i++) {

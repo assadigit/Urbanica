@@ -1,6 +1,6 @@
 # Data sources for the files in this directory
 
-Data date: 29 December 2026 (geographic products — suburbs, LGAs, metropolitan perimeter, regional context — rebuilt on the 31-LGA coverage and strategic centres built on this date; landmarks built and stations rebuilt on this date; water and parks last built 28 December 2026). Detail tiles and the shopping index built 29 December 2026 from the Protomaps daily build of 28 December 2026; transit lines built 29 December 2026 from the GTFS Schedule feed of 26 December 2026.
+Data date: 29 December 2026 (geographic products — suburbs, LGAs, metropolitan perimeter, regional context — rebuilt on the 31-LGA coverage and strategic centres built on this date; landmarks built and stations rebuilt on this date; water and parks last built 28 December 2026). Detail tiles and the shopping index built 29 December 2026 from the Protomaps daily build of 28 December 2026; transit lines built 29 December 2026 from the GTFS Schedule feed of 26 December 2026. The CBD-only street tiles (streets/, zooms 13–16) were retired on 30 December 2026, replaced by the metropolitan detail tiles.
 Licence summaries; the licence text governs.
 
 | File | Publisher | Dataset | Licence | Download |
@@ -12,7 +12,6 @@ Licence summaries; the licence text governs.
 | metadata.json, qa-report.json | Urbanica | Build provenance and geographic QA of the files above | — | built by scripts/data/build-geography.mjs |
 | water.geojson | DEECA (Vicmap), Victoria; OpenStreetMap contributors | Vicmap Hydro — Water Area, HY_WATER_AREA_POLYGON; OSM natural=bay relations for Port Phillip and Western Port | CC BY 4.0; ODbL 1.0 | https://discover.data.vic.gov.au/dataset/vicmap-hydro-rest-api, https://nominatim.openstreetmap.org |
 | parks.geojson | DEECA (Vicmap), Victoria | Vicmap Features of Interest — Polygon, FOI_POLYGON (reserve: park, gardens, city square, conservation park, zoo) | CC BY 4.0 | https://discover.data.vic.gov.au/dataset/vicmap-features-of-interest-rest-api |
-| streets/ | OpenStreetMap contributors | Ways with a highway tag in the CBD and Southbank | ODbL 1.0 | https://api.openstreetmap.org/api/0.6/map |
 | stations.geojson | OpenStreetMap contributors | Railway stations in the CBD and Southbank (railway=station nodes and ways) | ODbL 1.0 | https://api.openstreetmap.org/api/0.6/map |
 | landmarks.geojson | OpenStreetMap contributors | Landmarks in the CBD and Southbank (attractions, museums, galleries, markets, monuments, places of worship; up to 80 best-known places) | ODbL 1.0 | https://api.openstreetmap.org/api/0.6/map |
 | rent-index.json | Urbanica (derived from Homes Victoria data) | Rent ratio index: each of the 110 Melbourne report rows' median rent ÷ the rental-weighted metro mean × 100, for June 2026 and 5/10/20 years earlier, with 2000-2026 stability measures, each area's annual drift and forward estimates for 1/3/5 years with their error band (persistence of drift calibrated on the report's own history); `suburbs` maps every suburbId to its row and match basis. A durable relative measure — see `method` and `projection` in the file | CC BY 4.0 (derived from the Homes Victoria report) | https://www.dffh.vic.gov.au/moving-annual-median-rent-suburb-and-town-june-quarter-2026 |
@@ -28,7 +27,7 @@ Attribution requested by the licences, shown in the app footer:
 - "Melbourne central city marker: interior point of the bounded locality Melbourne, © The State of Victoria, Department of Energy, Environment and Climate Action 2026 (Vicmap Admin), CC BY 4.0 — a label anchor, not a central-city boundary"
 - "Water and parks: Vicmap (© The State of Victoria, Department of Energy, Environment and Climate Action 2026), CC BY 4.0"
 - "Median rent: Homes Victoria, Victorian Government (Moving annual median rent by suburb and town, June quarter 2026), CC BY 4.0"
-- "Streets, stations, landmarks and bays: © OpenStreetMap contributors, ODbL"
+- "Stations, landmarks and bays: © OpenStreetMap contributors, ODbL"
 - "Detail map (roads, rail, stops, landmarks, shops, water and parks): © OpenStreetMap contributors, ODbL, via the Protomaps daily build"
 - "Public transport lines: Department of Transport and Planning (GTFS Schedule), CC BY 4.0"
 - "CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary"
