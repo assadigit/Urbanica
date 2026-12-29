@@ -742,20 +742,22 @@ describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
   const east = Math.max(coverageEast, detailEast + FRINGE);
   const north = Math.max(coverageNorth, detailNorth + FRINGE);
 
-  it("has the contract's shape: v1, a source block, kinds, near names and [name, kind, lng, lat, nearIndex, brand?] entries", () => {
-    expect(index.v).toBe(1);
+  it("has the contract's shape: v2, a source block, kinds, near and street names, and entries with an optional streetIndex and brand", () => {
+    expect(index.v).toBe(2);
     expect(index.source.id).toBe("urbanica-search-index");
     expect(index.source.derivedFrom).toEqual(["public/data/detail", "public/data/parks.geojson", "public/data/water.geojson", "public/data/suburbs.geojson"]);
     expect(typeof index.source.title).toBe("string");
     expect(typeof index.source.licence).toBe("string");
+    expect(Array.isArray(index.streets) && index.streets.every((s) => typeof s === "string" && s.trim() !== "")).toBe(true);
+    expect(new Set(index.streets).size, "street names are distinct").toBe(index.streets.length);
     const problems = [];
     entries.forEach((entry, i) => {
       const id = `entries[${i}] ${entry?.[0]}`;
-      if (!Array.isArray(entry) || (entry.length !== 5 && entry.length !== 6)) {
+      if (!Array.isArray(entry) || (entry.length !== 5 && entry.length !== 6 && entry.length !== 7)) {
         problems.push(`${id}: ${entry?.length} fields`);
         return;
       }
-      const [name, kindIndex, lng, lat, nearIndex, brand] = entry;
+      const [name, kindIndex, lng, lat, nearIndex, streetIndex, brand] = entry;
       if (typeof name !== "string" || name.trim() === "") problems.push(`${id}: name`);
       if (!Number.isInteger(kindIndex) || kindIndex < 0 || kindIndex >= kinds.length) problems.push(`${id}: kindIndex ${kindIndex}`);
       if (typeof lng !== "number" || typeof lat !== "number") problems.push(`${id}: coordinates`);
@@ -764,9 +766,14 @@ describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
         if (lng < west || lng > east || lat < south || lat > north) problems.push(`${id}: ${lng},${lat} outside the detail reach`);
       }
       if (!Number.isInteger(nearIndex) || nearIndex < -1 || nearIndex >= index.near.length) problems.push(`${id}: nearIndex ${nearIndex}`);
-      if (entry.length === 6) {
-        if (typeof brand !== "string" || brand.trim() === "") problems.push(`${id}: brand`);
-        if (!shoppingKinds.has(kinds[kindIndex])) problems.push(`${id}: brand on a ${kinds[kindIndex]}`);
+      const isStreet = streetKinds.has(kinds[kindIndex]);
+      if (isStreet && entry.length !== 5) problems.push(`${id}: street entry carries place fields`);
+      if (!isStreet) {
+        if (!Number.isInteger(streetIndex) || streetIndex < -1 || streetIndex >= index.streets.length) problems.push(`${id}: streetIndex ${streetIndex}`);
+        if (entry.length === 7) {
+          if (typeof brand !== "string" || brand.trim() === "") problems.push(`${id}: brand`);
+          if (!shoppingKinds.has(kinds[kindIndex])) problems.push(`${id}: brand on a ${kinds[kindIndex]}`);
+        }
       }
     });
     expect(problems.slice(0, 12), `${problems.length} malformed entries`).toEqual([]);
@@ -825,6 +832,8 @@ describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
     expect(countByKind.park ?? 0, "parks").toBeGreaterThanOrEqual(2_000);
     expect(countOf(waterKinds), "water (rivers, canals, basins, bays and lakes)").toBeGreaterThanOrEqual(700);
     expect(index.near.length, "near suburbs").toBeGreaterThanOrEqual(450);
+    expect(index.streets.length, "street names for place addresses").toBeGreaterThanOrEqual(3_000);
+    expect(entries.filter((entry) => entry.length > 5 && entry[5] >= 0).length, "places with a street within 500 m").toBeGreaterThanOrEqual(5_000);
   });
 
   it("pins the anchors the owner named: Collins Street in the CBD, Port Phillip Bay once, Flinders Street station, five Costcos", () => {
@@ -841,8 +850,10 @@ describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
     expect(flinders, "Flinders Street station indexed").toBeDefined();
     expect(Math.abs(flinders[2] - 144.9665), "Flinders Street station longitude").toBeLessThanOrEqual(0.001);
     expect(Math.abs(flinders[3] + 37.8184), "Flinders Street station latitude").toBeLessThanOrEqual(0.001);
+    expect(index.streets[flinders[5]], "Flinders Street station's address street").toBe("Flinders Street");
     const costcos = entries.filter(([name, kindIndex]) => kinds[kindIndex] === "discount_chain" && name.toLowerCase().startsWith("costco"));
     expect(costcos.length, "at least five Costco entries").toBeGreaterThanOrEqual(5);
     expect(new Set(costcos.map(([, , lng, lat]) => `${lng},${lat}`)).size, "the Costcos sit at distinct coordinates").toBeGreaterThanOrEqual(5);
+    expect(costcos.filter((entry) => entry.length > 5 && entry[5] >= 0).length, "Costcos with an address street").toBeGreaterThanOrEqual(3);
   });
 });
