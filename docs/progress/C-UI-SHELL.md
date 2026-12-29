@@ -163,3 +163,60 @@ No geographic claim is made from any screenshot; the skyline is an abstract illu
 ### Next step once upstream PRs merge
 
 Merge `origin/integration/visual-fidelity` into `agent/c-ui-fidelity`; confirm in Chromium that `--u-map-teal` on `:root` equals `theme.accentTeal`; re-run lint, test, build and the two Chromium projects; re-capture the `r2/` set on the merged tree (the map behind the shell will have changed).
+
+## Session 3 (2026-12-29) — Tabler icon system (docs/ICON-SYSTEM-SPEC.md)
+
+### AGENT C — BLOCKED on one REQUEST (dependency); implementation complete and validated, not mergeable until the package is approved
+
+**Gate.** PR #48 (`integration/visual-fidelity → main`) merged at 03:15 UTC as `e798472` during this session; before that the session was read-only (spec §6.1). No other PR touches the C paths (PR #51, the media lane, is `src/media/**`, `scripts/media/**`, `public/photos/**`).
+
+### 1. Base, branch, worktree
+
+Base `e798472` (`main`, merge of PR #48). Branch `agent/c-icon-system`, worktree `worktrees/c-icon-system`, created from `origin/main`. Lane check: every path below is inside `src/design/**`, `src/features/**`, `docs/progress/C-UI-SHELL.md`, `docs/progress/evidence/C-UI-SHELL/`.
+
+### 2. Files created / modified
+
+Created: `src/design/icons/registry.ts`, `Icon.tsx`, `icons.css`; tests `src/design/icons/Icon.test.tsx`, `registry.test.tsx`, `guard.test.ts`, `icons.css.test.ts`, `src/design/Tile.test.tsx`; evidence `docs/progress/evidence/C-UI-SHELL/icons/*.png` (10).
+Modified: `src/design/Chevron.tsx` (same API, Tabler glyph), `src/design/Tile.tsx` (optional `icon` prop), `src/design/ui.css` (icon lane on `.u-tile-label-icon`; two dead lines removed from `.u-iconbtn`), `src/features/SearchBox.tsx`, `SuburbPreview.tsx`, `SuburbPage.tsx` (glyph swaps; `icon={tile}`), this file. Not touched: `tokens.css`, `ScopeCard`, `Home`, `PreviewPanel`, `BottomSheet`, `CouncilIndex`, `KeyCentres`, `Methodology`, `Credits`, every brand mark (`LogoMark`, `Pin`, `Skyline`, `brand.ts`), `src/map/**`, `src/layers/**`, `tests/**`, manifests.
+
+### 3. Design decisions
+
+- **One API:** `<Icon name size tone title className />`. `name` is a TypeScript union derived from the registry (10 names); `size` is a token (`xs` 14, `sm` 16, `md` 18 default, `lg` 20, `xl` 24, `2xl` 32 px); `tone` is `inherit` (default) / `muted` / `normal` / `accent`, each an alias of an existing token; `stroke`, `color` and pixel sizes are deliberately not props (the compiler rejects them). Decorative by default: `aria-hidden="true"`, `focusable="false"`, no `<title>`, no tab stop; `title` switches it to `role="img"` + `aria-label` for a standalone meaningful icon.
+- **Tokens** (`icons.css`, imported by `Icon.tsx`): `--u-icon-size-*`, `--u-icon-stroke: 2`, `--u-icon-gap: 6px`. The spec's 1.8 is in Tabler's 24-unit grid and drew 1.20 px at 16 px — washed out beside the current 1.6–1.8 px glyphs (contact sheet, evidence file 10). 2 is the spec's own fallback (§2, §8).
+- **Registry** (the only module importing `@tabler/icons-react`, static named imports): `lifestyle` → `IconCoffee`, `affordability` → `IconCurrencyDollar`, `areaType` → `IconHome`, `transport` → `IconBus` (Tabler has no tram glyph), `knownFor` → `IconStar`, `essentials` → `IconChecklist`, `search` → `IconSearch`, `close` → `IconX`, `back` → `IconArrowLeft`, `chevronDown` → `IconChevronDown`. Keys of the six tiles are the tile ids, so `Tile` takes `icon={tile}` and the compiler checks every tile has a glyph. Guard tests: the package is imported only by the registry, no `icons` namespace / `icons-list` / `dynamic-imports`, no filled variant, no inline `<svg>` in `src/design|features|app` outside `LogoMark`, `Pin`, `Skyline`.
+- **Tile captions keep their height.** The 16 px icon sits in a reserved inline-start lane, out of the 14 px line box (`.u-tile-label-icon`). Measured in Chromium: tile heights are identical before and after on every surface (1280×800 panel 89.9/107.4 px; 1280×1000 panel 116/137.6 px; 390×844 sheet 116/137.6 px; suburb pages 134/155.6 and 155.6/177.2 px).
+- **Kept custom on purpose:** logo mark, brand dot, skyline, sheet grabber; every legend swatch, lock marker, centre marker and MapLibre control (cartographic). `Pin.tsx` (filled, decorative, asserted by `scopeCard.test.tsx`) stays for now.
+- **Deliberately not added:** an external-link icon on the suburb page's source links and a clear button in the search field — new affordances, not migrations; waiting for the orchestrator's word.
+
+### 4. Commands run (worktree = base `e798472` + this change; install = the lockfile plus the requested package installed with `--no-save`, because the dependency is not approved yet — CI will be red until it lands)
+
+- `npm run lint` — 167 files, 0 errors (base: 159 files, clean).
+- `npm test` — **52 files, 502 passed, 1 skipped** (base: 47 files, 466 passed, 1 skipped; +36 tests in 5 files).
+- `npm run build` — ok. Main chunk `index-*.js` 421,398 B / 126,673 B gzip (base 418,430 / 125,666: **+2,968 B raw, +1,007 B gzip**); `index-*.css` +919 B raw, +180 B gzip; `MapCanvas-*.js` unchanged; `grep -o 'svg-0' dist/assets/index-*.js | wc -l` → 10 (= registry size); no chunk named after Tabler.
+- `npx playwright test --project=chromium-desktop --project=chromium-phone` — **74 passed, 3 skipped, 1 failed**; the failure is the budget gate below.
+- Budget gate (`tests/e2e/budget.e2e.ts`, phone, bar 6000 ms), run alone and interleaved on this loaded 2-CPU sandbox: base 5822 ms (pass) / 6389 ms (fail); this change 6078 / 6107 ms (both over). The base tree's own two runs differ by 567 ms, about 100× the ≈6 ms of wire time +1.2 KB gzip can add, so no regression is attributable — but the gate is at its bar on this machine and must be re-run on a quiet machine and in CI once the dependency lands.
+- Not run: WebKit and Firefox projects (CI only).
+
+### 5. Evidence (`docs/progress/evidence/C-UI-SHELL/icons/`, Playwright Chromium, DPR 1, tree = `e798472` + this change, served from `scripts/e2e/serve.mjs`)
+
+01 before / 02 after — floating panel 1280×800 · 03 after, panel 1280×1000: "AFFORDABILITY" overflows its tile with the icon (see §9, ruling 1) · 04 variant with the caption shown as "Rent": fits (a throwaway build; `en.ts` is unchanged in this branch) · 05 phone sheet 390×844 · 06 suburb page 390×844 · 07 search magnifier · 08 preview close · 09 back link · 10 glyph and stroke contact sheet (every tile candidate × 16/18 px × stroke 1.8/2/2.4).
+
+### 6. Icons migrated and excluded
+
+Migrated: disclosure chevron (one component, five call sites unchanged), search magnifier, preview close `×`, back-link glyph, and the six tile captions. Excluded: brand marks and the sheet grabber (custom), legend swatches, lock and centre markers, leader lines and the MapLibre attribution control (cartographic, Agent B), zoom `+`/`−` and the reset frame icon (`src/map/ZoomButtons.tsx`, Agent B — REQUEST 3).
+
+### 7. REQUESTs
+
+- **REQUEST 1 — orchestrator, dependency (the only blocker):** add the exact dependency `@tabler/icons-react` **3.63.0** (licence MIT; published 2026-12-28; `dist.shasum` `c2c9651f37d70a18b57bb39f3d81d19d0722b89b`; `dist.integrity` `sha512-GhdnTa2BjcCWEXCXmoREVQcr3PSpNeH9AqL80ov5CmwFKyGrVs2GSHJh0nisZzcBJgy1Wa0OzrIoJnChpexoWw==`; peer `react >= 16`, satisfied by react 19.3.1; `sideEffects: false`; brings the transitive `@tabler/icons@3.63.0`, ≈13 MB unpacked, never imported at runtime). Command: `npm install --save-exact @tabler/icons-react@3.63.0`. Reason: official tree-shakeable React SVG components for the owner-approved Tabler family (`docs/ICON-SYSTEM-SPEC.md` §1, §6.3). Measured effect: +1,007 B gzip to the main chunk for 10 icons. The spec's observed 3.62.0 is superseded; say if it is preferred.
+- **REQUEST 2 — orchestrator, "Affordability" caption ruling:** "AFFORDABILITY" is ≈106 px wide and the tile's content box is 112 px in the full desktop panel (≈120–125 px in the compact one), so a 16 px icon before it overflows at viewport heights above 880 px and sits 9 px from the edge at 1280×800 (evidence 03). Options: (A, recommended) display the caption as "Rent" — the tile shows the Homes Victoria median rent — or "Housing"; one string in `src/i18n/en.ts`, no test depends on it, tile id and SPEC wording unchanged; (B) stack the icon above the caption (tiles ≈19 px taller, against spec §4); (C) no icons in the desktop floating panel (against the spec's acceptance criterion). This branch keeps "Affordability" until the ruling.
+- **REQUEST 3 — Agent B:** `src/map/ZoomButtons.tsx` draws `+` (line 90), `−` (line 99) and the `FitIcon` frame (lines 25-44) by hand. Once this lands, render them with `<Icon name="zoomIn" size="xl" />`, `<Icon name="zoomOut" size="xl" />`, `<Icon name="resetView" size="lg" />`; I will register `zoomIn: IconPlus`, `zoomOut: IconMinus`, `resetView: IconFocus2` (all verified in 3.63.0) on request. Names "Zoom in", "Zoom out", "Metropolitan view" and the 44 px targets stay. Note the `FitIcon` SVG is `aria-hidden` and also carries a `<title>` that duplicates the button's `aria-label`.
+- **REQUEST 4 — Agent E (`tests/**`):** add `tests/e2e/icons.e2e.ts` on the six projects: each `.u-tile-label` holds one `svg[aria-hidden="true"]` and its text stays on one line inside the tile; tile heights equal a baseline recorded on `main`; the close button resolves exactly once by name; `svg[tabindex]` count 0; no `svg` without `aria-hidden` or `role` inside the preview panel or sheet body; the close button and back link in the ≥44 px check; an icon-contrast check (≥3:1) for icon-only controls — `uiContrast` in `scripts/e2e/lib/dom.mjs` skips elements with empty text (lines 198-199).
+- **REQUEST 5 — orchestrator, conventions:** (a) this report is appended to `C-UI-SHELL.md` because the lane check allows no other progress path; confirm, or add `docs/progress/C-ICON-SYSTEM.md` and `docs/progress/evidence/C-ICON-SYSTEM/` to the manifest and `pack.c` in `scripts/ci/lane-check.mjs`. (b) Confirm the PR target (`main`) and whether the icon system lands before, after or beside the legend relocation (`docs/MAP-INTERACTION-AND-LEGEND-SPEC.md`; the two overlap only in `ui.css`, different sections). (c) Say whether the external-link icon on the suburb page's source links is wanted.
+
+### 8. Risks and follow-up
+
+Budget gate at its bar on loaded machines (§4). Platform fonts may widen "AFFORDABILITY" by a few pixels, which is why ruling 2 matters even for the compact panel. Chrome may draw its own × in the council filter (`type="search"`), out of scope here. The `Pin.tsx` in the "31 council areas" pill could move to `IconMapPin` later, once the legend relocation has settled.
+
+### 9. Next step once the dependency is on `main`
+
+Fast-forward this branch to `main`, re-run lint, test, build and the Chromium projects, re-run the budget gate on a quiet machine, apply ruling 2 if it is option A, capture the evidence into the assigned path against the real branch, mark the PR ready. Do not merge or deploy.
