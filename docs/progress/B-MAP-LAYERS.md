@@ -156,7 +156,7 @@ Branch from `origin/integration/geographic-integrity` `2157c37` (PR #37 merged).
 
 ## Session 4 (2026-12-29) — visual-fidelity round 2 on `agent/b-map-fidelity` — AGENT B — DONE (two REQUESTs open)
 
-Branch `agent/b-map-fidelity` from `0c6a432` (round-2 brief on `main` `ed4de8e`); `origin/integration/visual-fidelity` (`e46e0e5`, Agent C's PR #44) merged in — no rebase, no force-push. Code commits `b3db4ef` … `a8abd0b`; evidence files carry `a8abd0b`.
+Branch `agent/b-map-fidelity` from `0c6a432` (round-2 brief on `main` `ed4de8e`); `origin/integration/visual-fidelity` (`e46e0e5`, Agent C's PR #44) merged in — no rebase, no force-push. Code commits `b3db4ef` … `a0d57a0`; evidence files carry `a8abd0b` (the lock caption then darkened from #6b7280 to #5c6270 in `a0d57a0` — a few levels on two small pills; the captures were not repeated for that).
 
 ### 1. The regression (fixed first)
 - **Cause:** `src/map/style.ts` `sources()` never registered `water` / `parks` while `buildStyle()` added their layers; MapLibre rejected the diffed style (`layers[8]: source "water" not found`, `layers[9]`, `layers[10]: source "parks" not found`) and the whole update aborted. Verified on the before build (`ed4de8e`): the live style held only background, regional-fade, LGAs, suburbs, streets and the perimeter; Port Phillip Bay sampled `#ffffff`, Royal Park `#f4f6f8` (land), the regional context `#ffffff`.
