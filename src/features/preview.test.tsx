@@ -169,10 +169,12 @@ describe("PreviewPanel", () => {
 		await waitFor(() => {
 			expect(container.querySelector(".u-panel")?.classList.contains("u-panel-compact")).toBe(false);
 		});
-		/* full credits: water/parks, A's LGA line, D's two lines, OSM */
-		expect(container.querySelectorAll(".u-credits p")).toHaveLength(5);
+		/* full credits: water/parks, A's LGA line, D's two lines, OSM, and —
+		   since the map-detail round (CONTRACTS-DETAIL §11) — the GTFS line */
+		expect(container.querySelectorAll(".u-credits p")).toHaveLength(6);
 		expect(container.textContent).toContain("derived by dissolving the boundaries of the 31 metropolitan councils");
 		expect(container.textContent).toContain("Plan for Victoria (Victorian Government, 2025)");
+		expect(container.textContent).toContain("Department of Transport and Planning, Victoria (CC BY 4.0)");
 	});
 });
 

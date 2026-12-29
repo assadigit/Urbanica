@@ -31,7 +31,12 @@ export const en = {
 	// biome-ignore lint/suspicious/noTemplateCurlyInString: not a template literal — t() replaces {rent}, the $ is the currency
 	"rent.value": "Median rent ${rent} weekly",
 	"rent.yearTo": "Year to {year}",
-	"credits.summary": "Vicmap (CC BY 4.0) · © OpenStreetMap contributors (ODbL)",
+	/* Map detail everywhere (orchestrator/CONTRACTS-DETAIL.md §11): the
+	   wording is fixed by the contract. The summary is the compact
+	   attribution line (the map's attribution control, the phone sheet's
+	   collapsed peek and the compact panel); the full list names every
+	   source. */
+	"credits.summary": "Vicmap (CC BY 4.0) · © OpenStreetMap contributors (ODbL) · GTFS: Department of Transport and Planning (CC BY 4.0)",
 	"content.placeholder": "Coming later",
 	"content.draftNote": "Not yet checked",
 	"content.sourceLabel": "Source",
@@ -41,7 +46,8 @@ export const en = {
 	/* Locality boundaries moved to the LGA line below (Agent A's row);
 	   water and parks stay DEECA. */
 	"credits.vicmap": "Water and parks: Vicmap (© The State of Victoria, Department of Energy, Environment and Climate Action 2026), CC BY 4.0",
-	"credits.osm": "Streets, stations, landmarks and bays: © OpenStreetMap contributors, ODbL",
+	"credits.osm": "Map detail, public-transport stop locations and affordable shopping: © OpenStreetMap contributors, ODbL",
+	"credits.gtfs": "Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning, Victoria (CC BY 4.0)",
 	/* Verbatim from scripts/data/SOURCES-rows.md (A) and
 	   scripts/context/SOURCES-rows.md (D) on the integration branch. */
 	"credits.lga":
@@ -75,6 +81,41 @@ export const en = {
 	   rendered only while the council index holds exactly the 31
 	   metropolitan LGAs, so the count is always the data's. */
 	"scope.pillCount": "{count} council areas",
+
+	/* ---- Grouped map key (orchestrator/CONTRACTS-DETAIL.md §6–§8): one row
+	   per symbol the map draws from zoom 14, grouped under a heading. The
+	   first group holds the coverage and centre rows above; the others
+	   name the map-detail layers by their kind. "Bus routes" is both the
+	   bus-line row and the label of the switch that shows them (§8). ---- */
+	"legend.group.coverage": "Coverage and centres",
+	"legend.group.roads": "Roads",
+	"legend.group.transit": "Public transport",
+	"legend.group.stops": "Stops",
+	"legend.group.places": "Places",
+	"legend.freeway": "Freeway",
+	"legend.arterial": "Arterial road",
+	"legend.street": "Street",
+	"legend.lane": "Lane or alley",
+	"legend.footpath": "Footpath",
+	"legend.railway": "Railway line",
+	"legend.tramTrack": "Tram track",
+	"legend.trainLine": "Train line",
+	"legend.vline": "V/Line train",
+	"legend.tramLine": "Tram line",
+	"legend.busRoutes": "Bus routes",
+	"legend.station": "Railway station",
+	"legend.tramStop": "Tram stop",
+	"legend.busStop": "Bus stop",
+	"legend.taxiRank": "Taxi rank",
+	"legend.landmark": "Landmark",
+	"legend.market": "Market",
+	"legend.discountStore": "Discount store",
+	"legend.opShop": "Op shop",
+	"legend.chemist": "Chemist",
+	"legend.fruitVeg": "Fruit and vegetable shop",
+	"legend.supermarket": "Supermarket",
+	/* CONTRACTS-DETAIL §6: supermarkets are plain dots, never named. */
+	"legend.supermarketNote": "Shown without a name",
 
 	/* ---- Council index (CONTRACTS §6): read from lgas.geojson ---- */
 	"councils.titleCount": "Councils ({count})",
