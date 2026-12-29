@@ -43,7 +43,10 @@ Operational note (measured, worth remembering): building after `npm install` ins
 | `b6662a1` | Contract commit: `orchestrator/CONTRACTS-DETAIL.md` (pack copy + the V/Line dashed rule from decision item 4); `detailTilesMeta`, `transitMeta`, `shoppingIndex` Zod schemas and the `DATA` paths (tiles, transit, shopping, sprite) in `src/core/contracts.ts`; the `overlays` flags (`streets, transit, bus, shopping, landmarks, parks, taxi`, localStorage `urbanica.overlays.v1`, bus off on phones ≤768 px) in `src/core/store.ts` + tests; `pmtiles@4.5.0` devDependency (BSD-3, build-time only; lockfile +11 lines, nothing else moved); `scripts/ci/lane-check.mjs` extended |
 | `ca28008` | Fixture `tests/fixtures/detail-tiles/`: 24 curated tiles (CBD z14 ×5 + z15 ×12, Footscray z15 ×6, one zero-byte bay tile `15/29580/20120`), `detail.json`, transit cut-outs (30 train / 24 tram / 75 bus, real GTFS geometry), `shopping.json` (281 stores incl. every Costco and Panda Mart branch and the pinned markets), stub shopping sprite (14 placeholder icons, 1× and 2×). Rebuild: `docs/map-detail-round/spike/build-fixture.cjs`; provenance and placeholders in `tests/fixtures/detail-tiles/README.md` |
 | `e881a1d` | merge of `main` (`0c76a5c`: rent index on the affordability tile) |
-| (this commit) | `orchestrator/BASELINE-DETAIL.md`, `docs/PROGRESS.md` |
+| `aae1389` | `orchestrator/BASELINE-DETAIL.md`, `docs/PROGRESS.md` |
+| `91adb6b` | lane-check fix: the deny list actually denies (fixture paths are now rejected for Agent E) — caught by the Session 0 smoke test |
+
+Session 0 tip: **`91adb6b`** (the worktrees and lane branches start here; pull-request base: `integration/map-detail`). Pull-request creation was verified against the GitHub API (a probe between identical branches returned the expected 422 "no commits", which proves the credentials reach PR creation); the `gh` CLI is not installed in this environment — lanes use the API.
 
 Measured fixture facts: 657,580 bytes of tiles (largest 76,786), 954,281 bytes total — larger than the contract's "about 400 KB" estimate because the CBD tiles are the densest in the metropolis; no budget applies to the fixture. Train `colour` values in the transit cut-outs are documented placeholders (`#0b5cab` Metro, `#8d4b9e` V/Line) until lane A writes the real GTFS `route_color` values.
 
