@@ -158,6 +158,7 @@ Thresholds are lower bounds, inclusive. Fractional zooms are allowed (`minzoom` 
 | Train lines (GTFS) | **11** | network view; V/Line dashed |
 | Tram lines (GTFS) | **12.5** | network view |
 | Bus lines (GTFS) | **14.5** | only while the switch is on (§8) |
+| — transit lines fade out | 14 → 15.5 | opacity 1 at 14, 0 at 15.5: the network view yields to the tile tracks |
 | `water`, `parks`, `waterway` | 14 | tile scenery complements the Vicmap water and parks |
 | `roads` freeway, arterial, street, lane | 14 | widths: freeway > arterial > street > lane (§7.2) |
 | `roads` footpath | 15 | dashed |
@@ -171,7 +172,20 @@ Thresholds are lower bounds, inclusive. Fractional zooms are allowed (`minzoom` 
 
 Zoom 16 is overzoom: the zoom-15 tiles are scaled up, nothing else is fetched.
 
-### 6.1 Test hook
+From zoom 15.5 only the tile `rail` layer (railway, tram) and the stop dots are drawn; the GTFS lines are a network view and never draw beside the tracks they approximate (Session 3 decision: at zoom 16 the stacked train and tram lines buried the road hierarchy).
+
+### 6.1 Layer and source ids (Agent B's implementation; the gates address layers by these ids)
+
+| Source | id | Layers |
+|---|---|---|
+| detail tiles | `detail` | `detail-freeway-casing` / `-fill`, `detail-arterial-casing` / `-fill`, `detail-street-casing` / `-fill`, `detail-lane-casing` / `-fill`, `detail-footpath-line`, `detail-railway-line`, `detail-railway-break`, `detail-tram-line`, `detail-water-fill`, `detail-waterway-line`, `detail-parks-fill`, `detail-station-dot`, `detail-tram-stop-dot`, `detail-bus-stop-dot`, `detail-taxi-rank-dot`, `detail-landmark-dot`, `detail-shopping-pin`, `detail-shopping-pin-core`, `detail-fruit-veg-dot`, `detail-supermarket-dot` |
+| train lines | `transit-train` | `transit-train-metro`, `transit-train-vline` (dashed) |
+| tram lines | `transit-tram` | `transit-tram-line` |
+| bus lines | `transit-bus` | `transit-bus-line` (only while the switch is on) |
+
+Overlay label classes: `.station-label`, `.landmark-label`, `.shopping-label`, `.street-label` (a label is shown when its `style.display` is not `none`).
+
+### 6.2 Test hook
 
 `MapView` assigns the MapLibre instance to `window.__urbanicaMap` once the map has loaded (Agent B; declared in `src/map/globals.d.ts` as `interface Window { __urbanicaMap?: maplibregl.Map }`). The browser gates use it for `queryRenderedFeatures`, the current zoom and paint properties; nothing in the app reads it. The hook's id and the switch's `data-testid="bus-routes-switch"` are contract.
 
@@ -206,7 +220,7 @@ These tokens live in `src/map/theme.ts` (committed with this contract). C's lege
 | `fruitVegDot` | `#5c8f3e` | fruit and vegetable shop dot |
 | `supermarketDot` | `#585e6a` | supermarket plain dot |
 
-Line opacities: train 0.55, tram 0.6, bus 0.45. Line widths at zoom 12 → 15: train 1.5 → 3, tram 1 → 2, bus 0.8 → 1.5.
+Line opacities: train 0.55, tram 0.6, bus 0.45, multiplied by a fade that is 1 up to zoom 14 and 0 at 15.5 (§6). Line widths at zoom 12 → 14: train 1.5 → 3, tram 1 → 2, bus 0.8 → 1.5.
 
 ### 7.2 Road widths (line width in px, zoom 14 → 15.5)
 
