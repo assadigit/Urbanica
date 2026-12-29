@@ -4,10 +4,14 @@
  * browser gates measure what users get:
  *   - gzip when the client accepts it (Cloudflare always compresses JSON/JS;
  *     vite preview does not, which made early timings ~3x too slow)
- *   - SPA fallback: unknown paths without a file extension return
- *     index.html with 200 (the Workers `not_found_handling:
- *     "single-page-application"` behaviour)
- *   - .pbf street tiles served as raw bytes (any content type works for
+ *   - SPA fallback for EVERY missing path, extensions included: the Workers
+ *     `not_found_handling: "single-page-application"` answers a missing tile
+ *     or data file with index.html and 200 (verified live 29 December 2026:
+ *     https://urbanica.urbanica.workers.dev/data/streets/99/0/0.pbf →
+ *     200 text/html). A 404 here would make Chromium log "Failed to load
+ *     resource" for every gap in the tile set — a console error production
+ *     never emits, so the gates would measure the wrong thing.
+ *   - .pbf tiles served as raw bytes (any content type works for
  *     MapLibre's arraybuffer loader)
  *
  * Usage: node scripts/e2e/serve.mjs [--dir dist] [--port 4173]
@@ -49,7 +53,7 @@ const compressible = new Set([".html", ".js", ".css", ".json", ".geojson", ".svg
 
 const server = createServer((request, response) => {
 	const url = new URL(request.url ?? "/", "http://localhost");
-	let pathname = decodeURIComponent(url.pathname);
+	const pathname = decodeURIComponent(url.pathname);
 	let file = path.join(root, pathname);
 
 	const sendIndex = () => {
@@ -57,28 +61,14 @@ const server = createServer((request, response) => {
 		createReadStream(path.join(root, "index.html")).pipe(response);
 	};
 
-	if (
-		!pathname.startsWith("/assets/") &&
-		!path.extname(pathname) &&
-		!existsSync(file)
-	) {
-		sendIndex(); // SPA fallback for /suburbs/carlton and friends
-		return;
-	}
 	if (existsSync(file) && statSync(file).isFile()) {
+		// served below
+	} else if (existsSync(path.join(file, "index.html"))) {
 		// keep the trailing-slash directory form working
+		file = path.join(file, "index.html");
 	} else {
-		// assets and data files must really exist; missing ones are 404s
-		// (never a fallback — silent HTML would hide broken data links)
-		const indexPath = path.join(file, "index.html");
-		if (existsSync(indexPath)) {
-			pathname = `${pathname}/index.html`;
-			file = indexPath;
-		} else {
-			response.writeHead(404, { "content-type": "text/plain" });
-			response.end("not found");
-			return;
-		}
+		sendIndex(); // the Workers SPA fallback: every missing path is the page
+		return;
 	}
 
 	const ext = path.extname(file);

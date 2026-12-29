@@ -1,17 +1,19 @@
 /**
- * Map-detail gates on the built app (orchestrator/CONTRACTS-DETAIL.md §6
- * and §12) for the map-detail round. They read the map through the
- * contract's test hook `window.__urbanicaMap` (§6.1), the request log and
+ * Map-detail gates on the built app (orchestrator/CONTRACTS-DETAIL.md §6,
+ * §6.1, §12) for the map-detail round. They read the map through the
+ * contract's test hook `window.__urbanicaMap` (§6.2), the request log and
  * the console collector in ./helpers — never through src/map imports —
- * and discover layers by what they draw (a `source-layer`, a kind, a
- * line file), never by Agent B's layer ids.
+ * and address layers by the contract's ids (§6.1) or by what they draw.
  *
  * What is measured, per gate:
  *  - "renders" is MapLibre's own answer: `queryRenderedFeatures` returns a
- *    feature only when its line, dot, pin or label glyphs meet the query,
- *    and it honours each layer's zoom range; the tests jump to a zoom and
- *    ask what is on screen. (d) also samples the painted canvas at a pixel
- *    MapLibre says a train line covers.
+ *    feature only when its line, dot or pin meets the query, and it honours
+ *    each layer's zoom range; the tests jump to a zoom and ask what is on
+ *    screen. (d) also samples the painted canvas at a pixel MapLibre says a
+ *    train line covers.
+ *  - Names are DOM overlays (§6.1: `.station-label`, `.shopping-label`, …;
+ *    shown when `style.display` is not "none"), placed by Agent B's passes
+ *    after the camera settles, so the tests poll for them.
  *  - (c) evaluates the road layers' `line-width` as MapLibre itself did at
  *    zoom 15 (every style layer recalculates on each zoom update) through
  *    the hook — not painted pixels across roads, which the CBD grid makes
@@ -19,10 +21,6 @@
  *  - lazy loading (§10) is read from the request log: which line files the
  *    page fetched at which zoom, and which detail tiles it asked for.
  *  - "no error" is the console collector's list, which filters nothing.
- *
- * Session 1 (the fixture, before Agents B and C land): every test that
- * needs the hook or the switch is marked `test.fixme` with the reason;
- * the opening-view test is live. Session 2 removes the fixme markers.
  */
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
@@ -36,8 +34,8 @@ import {
   fetchData,
   findRenderedPixel,
   isPhone,
+  labelTexts,
   layersOfSource,
-  layersOfSourceLayer,
   lineWidthsOf,
   mapHookPresent,
   metresPerPixel,
@@ -62,30 +60,27 @@ import {
   waitForRendered,
 } from "./helpers";
 
-/** Each jump waits for MapLibre's idle, and the lazy line files load after it. */
+/** Each jump waits for MapLibre's idle; the lazy line files and the label passes settle after it. */
 test.setTimeout(120_000);
-
-const FIXME = "needs Agent B's layers / Agent A's published set";
 
 /** Contract §13 fixture facts; the published set carries the same places. */
 const CBD: [number, number] = [144.952, -37.814];
 const SOUTHERN_CROSS: [number, number] = [144.9525, -37.8184];
-/** Footscray station: tile 15/29573/20105 carries the tram stops, bus stops, fruit shops and supermarkets of §13. */
+/** Footscray station: the tile 15/29573/20105 area carries the tram stops, bus stops, fruit shops and supermarkets of §13. */
 const FOOTSCRAY: [number, number] = [144.9024, -37.8014];
-/** Over Port Phillip Bay, outside the fixture's bounds: the detail set carries nothing there. */
+/** The West Gate Freeway at zoom 15 (tile 15/29568/20108): freeways, arterials, streets and lanes all paint on one screen. */
+const WEST_GATE: [number, number] = [144.85, -37.83];
+/** Over Port Phillip Bay: inside the published bounds, where only the tile water layer may paint. */
 const BAY: [number, number] = [144.98, -38.05];
 
 type DetailMeta = { bounds: [number, number, number, number]; minzoom: number; maxzoom: number; fixture: boolean };
 
-/** The page Cloudflare's single-page-application fallback serves for any missing path. */
-const SPA_HTML = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Urbanica</title></head><body><div id="root"></div></body></html>';
-
 /**
  * A zoom-14 tile the served set does not carry although it lies inside the
  * source bounds — a gap the camera may ask for. Candidates in order: the
- * tile east of the CBD tile (a fixture gap), a tile over the bay, then the
- * four corners of the bounds (outside the metropolitan build). A gap is a
- * 404 or an HTML answer; the test server answers 404, Cloudflare the page.
+ * tile east of the CBD tile (the fixture's gap), tiles over the bay, then
+ * the four corners of the bounds (outside the metropolitan build). A gap is
+ * a 404 or an HTML answer; the test server answers as Cloudflare does.
  */
 const findGapTile = async (page: Page, bounds: [number, number, number, number]) => {
   const inset = 1e-4;
@@ -95,8 +90,9 @@ const findGapTile = async (page: Page, bounds: [number, number, number, number])
     [bounds[0] + inset, bounds[1] + inset],
     [bounds[2] - inset, bounds[1] + inset],
   ];
+  const points: [number, number][] = [[144.9646, -37.8141], BAY, [145.05, -38.25], [144.6, -38.2], ...corners];
   const carried: string[] = [];
-  for (const point of [[144.9646, -37.8141] as [number, number], BAY, ...corners]) {
+  for (const point of points) {
     const tile = tileOf(point, 14);
     if (!tileIntersects(tile, bounds)) continue;
     const path = `/data/detail/${tile.z}/${tile.x}/${tile.y}.pbf`;
@@ -122,20 +118,9 @@ const openDetailMap = async (page: Page) => {
   await skipWithoutMapHook(page);
 };
 
-/**
- * Station names on screen, however Agent B labels them: a rendered
- * `stops`/`station` symbol (through the hook) or the existing DOM
- * `.station-label`.
- */
-const stationNamesOnScreen = async (page: Page, detailSource: string) => {
-  const names = new Set<string>();
-  const symbols = (await layersOfSourceLayer(page, "stops")).symbol;
-  for (const feature of await rendered(page, { source: detailSource, sourceLayer: "stops", kind: "station", layers: symbols })) {
-    if (typeof feature.properties.name === "string" && feature.properties.name !== "") names.add(feature.properties.name);
-  }
-  const dom = await page.evaluate(() => [...document.querySelectorAll(".station-label")].filter((e) => e.style.display !== "none").map((e) => (e.textContent ?? "").trim()));
-  for (const name of dom) names.add(name);
-  return [...names];
+/** Waits until a shown label of `selector` carries `text` (the label passes run after the camera settles). */
+const waitForLabel = async (page: Page, selector: string, text: string) => {
+  await expect.poll(() => labelTexts(page, selector), { message: `${selector} "${text}" is shown` }).toContain(text);
 };
 
 test.describe("map detail — the opening view (CONTRACTS-DETAIL §10)", () => {
@@ -151,7 +136,6 @@ test.describe("map detail — the opening view (CONTRACTS-DETAIL §10)", () => {
   });
 
   test("(b+) the opening view loads detail.json once, in phase 3, and nothing else of the detail set", async ({ page }) => {
-    test.fixme(true, FIXME);
     await openOverview(page);
     expect(requests(page).filter((entry) => entry.path === "/data/detail.json")).toHaveLength(1);
     expect(
@@ -176,16 +160,15 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
   });
 
   for (const answer of [
-    { key: "spa-fallback", name: "the SPA fallback answers 200 text/html (Cloudflare)", status: 200 },
-    { key: "404", name: "the server answers 404 (scripts/e2e/serve.mjs)", status: 404 },
+    { key: "spa-fallback", name: "the SPA fallback answers 200 text/html, as Cloudflare does", status: 200 },
+    { key: "404", name: "the server answers 404", status: 404 },
   ] as const) {
     test(`(a) a missing tile inside the source bounds draws nothing and logs no error — ${answer.name}`, async ({ page }) => {
-      test.fixme(true, FIXME);
       const meta = await fetchData<DetailMeta>(page, "/data/detail.json");
       const gap = await findGapTile(page, meta.bounds);
-      if (answer.key === "spa-fallback") {
-        // production: the single-page-application fallback answers the missing tile with the page
-        await page.route(`**${gap.path}`, (route) => route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: SPA_HTML }));
+      if (answer.key === "404") {
+        // the one shape the test server no longer gives: a plain 404 (§9 requires the same silence)
+        await page.route(`**${gap.path}`, (route) => route.fulfill({ status: 404, contentType: "text/plain", body: "not found" }));
       }
       await openDetailMap(page);
       const [lng, lat] = tileCentre(gap.tile);
@@ -196,10 +179,10 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
       expect(asked[0].status, "the answer the browser got").toBe(answer.status);
 
       const ids = await detailSourceIds(page);
-      expect(ids.detail, "the detail source (urbanica-tiles://detail/) is in the style").not.toBeNull();
+      expect(ids.detail, "the detail source (urbanica-tiles://detail/) is in the style").toBe("detail");
       const box = await tileScreenBox(page, gap.tile);
       expect(box[2] - box[0], `the gap tile ${gap.path} is on screen (${box.map((v) => Math.round(v)).join(", ")})`).toBeGreaterThan(8);
-      expect(await rendered(page, { source: ids.detail ?? undefined, box }), `features painted inside the missing tile ${gap.path}`).toEqual([]);
+      expect(await rendered(page, { source: ids.detail, box }), `features painted inside the missing tile ${gap.path}`).toEqual([]);
 
       const errors = consoleErrors(page);
       if (answer.key === "spa-fallback") {
@@ -215,16 +198,17 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
   }
 
   test("(c) at zoom 15 a freeway is wider than a street and a street wider than a lane — the layers' line-width as MapLibre evaluates it at zoom 15", async ({ page }) => {
-    test.fixme(true, FIXME);
     await openDetailMap(page);
-    const landed = await setView(page, { lng: CBD[0], lat: CBD[1], zoom: 15 });
+    const landed = await setView(page, { lng: WEST_GATE[0], lat: WEST_GATE[1], zoom: 15 });
     expect(landed.zoom).toBeCloseTo(15, 6);
+    // the tiles of the new view arrive after idle first fires: wait for every road kind to paint
+    for (const kind of ["freeway", "arterial", "street", "lane"]) await waitForRendered(page, { sourceLayer: "roads", kind });
 
     const widths: Record<string, { layer: string; width: number }[]> = {};
     for (const kind of ["freeway", "arterial", "street", "lane"]) {
       // the line layers that painted this kind on screen — casings and fills, or one data-driven layer
       const layerIds = [...new Set((await rendered(page, { sourceLayer: "roads", kind })).filter((f) => f.layerType === "line").map((f) => f.layer))];
-      expect(layerIds.length, `${kind} roads paint at zoom 15 in the CBD`).toBeGreaterThan(0);
+      expect(layerIds.length, `${kind} roads paint at zoom 15 on the West Gate Freeway screen`).toBeGreaterThan(0);
       const evaluated = await lineWidthsOf(page, layerIds, kind);
       widths[kind] = evaluated.map((entry) => ({ layer: entry.layer, width: entry.width ?? Number.NaN }));
       expect(widths[kind].every((entry) => Number.isFinite(entry.width)), `${kind}: every line layer's line-width evaluates — ${JSON.stringify(evaluated)}`).toBe(true);
@@ -241,11 +225,11 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
   });
 
   test("(d) a train line renders at zoom 12 and no detail tile is requested at zoom 12", async ({ page }) => {
-    test.fixme(true, FIXME);
     await openDetailMap(page);
     await setView(page, { lng: CBD[0], lat: CBD[1], zoom: 12 });
+    // the line file is fetched lazily once the camera is there: wait for its source before reading the style
+    await expect.poll(() => detailSourceIds(page).then((ids) => ids.train), { message: "the train-lines source (lazy at zoom ≥ 11)" }).toBe("transit-train");
     const ids = await detailSourceIds(page);
-    expect(ids.train, "the train-lines source (lazy at zoom ≥ 11)").not.toBeNull();
     const trainLayers = await layersOfSource(page, ids.train ?? "");
     expect(trainLayers.line.length, "line layers draw the train file").toBeGreaterThan(0);
     await waitForRendered(page, { source: ids.train ?? "" });
@@ -265,17 +249,16 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
     expect(consoleErrors(page)).toEqual([]);
   });
 
-  test("(e) tram lines appear at zoom 12.5 — and not at 12.4", async ({ page }) => {
-    test.fixme(true, FIXME);
+  test("(e) tram lines appear from zoom 12.5 (checked at 12.51) — and not at 12.4", async ({ page }) => {
     await openDetailMap(page);
     await setView(page, { lng: CBD[0], lat: CBD[1], zoom: 12.4 });
     expect(transitRequestsFor(page, "tram"), "tram lines stay unfetched at zoom 12.4").toEqual([]);
     const before = await detailSourceIds(page);
     if (before.tram) expect(await rendered(page, { source: before.tram }), "no tram line below zoom 12.5").toEqual([]);
 
-    await setView(page, { lng: CBD[0], lat: CBD[1], zoom: 12.5 });
+    await setView(page, { lng: CBD[0], lat: CBD[1], zoom: 12.51 }); // just above the threshold: a camera landing a hair under it does not draw a minzoom layer
+    await expect.poll(() => detailSourceIds(page).then((ids) => ids.tram), { message: "the tram-lines source (lazy at zoom ≥ 12.5)" }).toBe("transit-tram");
     const ids = await detailSourceIds(page);
-    expect(ids.tram, "the tram-lines source (lazy at zoom ≥ 12.5)").not.toBeNull();
     await waitForRendered(page, { source: ids.tram ?? "" });
     expect(transitRequestsFor(page, "tram").length, "tram lines fetched once").toBe(1);
     expect(transitRequestsFor(page, "bus"), "bus lines stay unfetched below zoom 14.5").toEqual([]);
@@ -283,34 +266,32 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
   });
 
   test("(f) a station label at zoom 15.5 near Southern Cross; tram-stop and bus-stop dots at zoom 15 in Footscray", async ({ page }) => {
-    test.fixme(true, FIXME);
     await openDetailMap(page);
-    const source = (await detailSourceIds(page)).detail;
-    expect(source, "the detail source is in the style").not.toBeNull();
+    const source = (await detailSourceIds(page)).detail ?? "";
 
-    await setView(page, { lng: SOUTHERN_CROSS[0], lat: SOUTHERN_CROSS[1], zoom: 15.4 });
-    expect(await stationNamesOnScreen(page, source ?? ""), "no station name below zoom 15.5").not.toContain("Southern Cross");
+    await setView(page, { lng: SOUTHERN_CROSS[0], lat: SOUTHERN_CROSS[1], zoom: 14 });
+    await waitForRendered(page, { source, sourceLayer: "stops", kind: "station" }, 1); // the dot from zoom 14
+    expect(await labelTexts(page, ".station-label"), "no station name below zoom 15.5").not.toContain("Southern Cross");
     await setView(page, { lng: SOUTHERN_CROSS[0], lat: SOUTHERN_CROSS[1], zoom: 15.5 });
-    await expect.poll(() => stationNamesOnScreen(page, source ?? ""), { message: "Southern Cross is named at zoom 15.5" }).toContain("Southern Cross");
+    await waitForLabel(page, ".station-label", "Southern Cross");
 
     await setView(page, { lng: FOOTSCRAY[0], lat: FOOTSCRAY[1], zoom: 14.9 });
-    expect(await rendered(page, { source: source ?? "", sourceLayer: "stops", kind: "tram_stop" }), "no tram-stop dot below zoom 15").toEqual([]);
-    expect(await rendered(page, { source: source ?? "", sourceLayer: "stops", kind: "bus_stop" }), "no bus-stop dot below zoom 15").toEqual([]);
+    expect(await rendered(page, { source, sourceLayer: "stops", kind: "tram_stop" }), "no tram-stop dot below zoom 15").toEqual([]);
+    expect(await rendered(page, { source, sourceLayer: "stops", kind: "bus_stop" }), "no bus-stop dot below zoom 15").toEqual([]);
 
     await setView(page, { lng: FOOTSCRAY[0], lat: FOOTSCRAY[1], zoom: 15 });
-    const trams = await waitForRendered(page, { source: source ?? "", sourceLayer: "stops", kind: "tram_stop" });
-    const buses = await waitForRendered(page, { source: source ?? "", sourceLayer: "stops", kind: "bus_stop" });
+    const trams = await waitForRendered(page, { source, sourceLayer: "stops", kind: "tram_stop" });
+    const buses = await waitForRendered(page, { source, sourceLayer: "stops", kind: "bus_stop" });
     expect(trams.every((f) => f.layerType === "circle"), `tram stops are dots: ${JSON.stringify(trams)}`).toBe(true);
     expect(buses.every((f) => f.layerType === "circle"), `bus stops are dots: ${JSON.stringify(buses)}`).toBe(true);
-    // dots, no labels (§6): no symbol layer renders a tram or bus stop
-    const symbols = (await layersOfSourceLayer(page, "stops")).symbol;
-    const labelled = await rendered(page, { source: source ?? "", sourceLayer: "stops", layers: symbols });
-    expect(labelled.filter((f) => f.properties.kind !== "station"), "labelled tram or bus stops").toEqual([]);
+    // dots, no labels (§6): the only stop names shown are station names
+    const stations = new Set((await rendered(page, { source, sourceLayer: "stops", kind: "station" })).map((f) => String(f.properties.name)));
+    const shown = await labelTexts(page, ".station-label");
+    expect(shown.filter((name) => !stations.has(name)), "station labels name rendered stations only").toEqual([]);
     expect(consoleErrors(page)).toEqual([]);
   });
 
-  test("(g) bus routes absent with the switch off and present with it on at zoom 14.5", async ({ page }) => {
-    test.fixme(true, FIXME);
+  test("(g) bus routes absent with the switch off and present with it on from zoom 14.5 (checked at 14.51)", async ({ page }) => {
     await openDetailMap(page);
     // §8: on when the viewport is at least 768 px wide, off on phones, evaluated once at start
     const initial = await busSwitch(page);
@@ -321,7 +302,7 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
     await setView(page, { lng: CBD[0], lat: CBD[1], zoom: 14.4 });
     expect(transitRequestsFor(page, "bus"), "bus lines stay unfetched below zoom 14.5").toEqual([]);
 
-    await setView(page, { lng: CBD[0], lat: CBD[1], zoom: 14.5 });
+    await setView(page, { lng: CBD[0], lat: CBD[1], zoom: 14.51 }); // just above the threshold (see (e))
     if (initial.checked) {
       await expect.poll(busSource, { message: "the bus-lines source loads at zoom 14.5 with the switch on" }).not.toBeNull();
       await waitForRendered(page, { source: (await busSource()) ?? "" });
@@ -331,7 +312,9 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
     }
 
     await toggleBusRoutes(page, false);
-    expect(await rendered(page, { source: (await busSource()) ?? "" }), "no bus route with the switch off").toEqual([]);
+    const off = await busSource();
+    expect(off, "the bus source leaves the style with the switch off (§10: lazy)").toBeNull();
+    if (off) expect(await rendered(page, { source: off }), "no bus route with the switch off").toEqual([]);
     await toggleBusRoutes(page, true);
     await expect.poll(busSource, { message: "the bus-lines source loads once the switch is on" }).not.toBeNull();
     await waitForRendered(page, { source: (await busSource()) ?? "" });
@@ -343,58 +326,55 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
     shopping: { pinned: { name: string; kind: string; lng: number; lat: number }[] };
   };
   for (const pinned of city.shopping.pinned) {
-    test(`(h) a ${pinned.kind} pin within 300 m of ${pinned.name}`, async ({ page }) => {
-      test.fixme(true, FIXME);
+    test(`(h) a ${pinned.kind} pin within 300 m of ${pinned.name}, named`, async ({ page }) => {
       await openDetailMap(page);
-      const source = (await detailSourceIds(page)).detail;
-      expect(source, "the detail source is in the style").not.toBeNull();
-      const symbols = (await layersOfSourceLayer(page, "shopping")).symbol;
-      expect(symbols.length, "shopping pins are symbols").toBeGreaterThan(0);
+      const source = (await detailSourceIds(page)).detail ?? "";
       await setView(page, { lng: pinned.lng, lat: pinned.lat, zoom: 15.5 });
       // the box leaves room for a pin's own box, so every hit's point lies within 300 m
       const box = await boxAround(page, [pinned.lng, pinned.lat], 300 - 10 * metresPerPixel(pinned.lat, 15.5), 15.5);
-      const pins = await waitForRendered(page, { source: source ?? "", sourceLayer: "shopping", kind: pinned.kind, layers: symbols, box });
-      const named = pins.filter((f) => String(f.properties.pinned) === "true" && (f.properties.name === pinned.name || f.properties.brand === pinned.name));
-      expect(named.length, `a pinned ${pinned.kind} named "${pinned.name}" within 300 m of ${pinned.lng}, ${pinned.lat}; pins seen: ${JSON.stringify(pins)}`).toBe(1);
+      const pins = await waitForRendered(page, { source, sourceLayer: "shopping", kind: pinned.kind, box });
+      // one feature draws through two circle layers (the pin and its core): count features, not layers
+      const named = [...new Set(pins.filter((f) => String(f.properties.pinned) === "true" && (f.properties.name === pinned.name || f.properties.brand === pinned.name)).map((f) => `${f.properties.name}`))];
+      expect(named, `a pinned ${pinned.kind} named "${pinned.name}" within 300 m of ${pinned.lng}, ${pinned.lat}; pins seen: ${JSON.stringify(pins)}`).toEqual([pinned.name]);
+      expect(pins.every((f) => f.layerType === "circle"), "pins are circles").toBe(true);
+      await waitForLabel(page, ".shopping-label", pinned.name); // names from 15.5 (§6)
       expect(consoleErrors(page)).toEqual([]);
     });
   }
 
   test("(i) a fruit and vegetable shop named dot and a supermarket plain dot at zoom 16 in Footscray; a taxi rank at zoom 16 near Southern Cross", async ({ page }) => {
-    test.fixme(true, FIXME);
     await openDetailMap(page);
-    const source = (await detailSourceIds(page)).detail;
-    expect(source, "the detail source is in the style").not.toBeNull();
-    const symbols = (await layersOfSourceLayer(page, "shopping")).symbol;
-    expect(symbols.length, "shopping labels are symbols").toBeGreaterThan(0);
+    const source = (await detailSourceIds(page)).detail ?? "";
 
     await setView(page, { lng: FOOTSCRAY[0], lat: FOOTSCRAY[1], zoom: 16 });
-    const fruit = await waitForRendered(page, { source: source ?? "", sourceLayer: "shopping", kind: "fruit_veg", layers: symbols });
-    expect(fruit.every((f) => typeof f.properties.name === "string" && f.properties.name !== ""), `fruit and vegetable shops are named: ${JSON.stringify(fruit)}`).toBe(true);
-    const supermarkets = await waitForRendered(page, { source: source ?? "", sourceLayer: "shopping", kind: "supermarket" });
+    const fruit = await waitForRendered(page, { source, sourceLayer: "shopping", kind: "fruit_veg" });
+    expect(fruit.every((f) => f.layerType === "circle"), `fruit and vegetable shops are dots: ${JSON.stringify(fruit)}`).toBe(true);
+    const fruitNames = fruit.map((f) => String(f.properties.name));
+    await expect
+      .poll(async () => (await labelTexts(page, ".shopping-label")).filter((name) => fruitNames.includes(name)).length, { message: "a fruit and vegetable shop is named at zoom 16" })
+      .toBeGreaterThan(0);
+    const supermarkets = await waitForRendered(page, { source, sourceLayer: "shopping", kind: "supermarket" });
     expect(supermarkets.every((f) => f.layerType === "circle"), `supermarkets are plain dots: ${JSON.stringify(supermarkets)}`).toBe(true);
-    expect(await rendered(page, { source: source ?? "", sourceLayer: "shopping", kind: "supermarket", layers: symbols }), "supermarkets are never named").toEqual([]);
+    const shown = await labelTexts(page, ".shopping-label");
+    expect(supermarkets.filter((f) => shown.includes(String(f.properties.name))), "supermarkets are never named").toEqual([]);
 
     await setView(page, { lng: SOUTHERN_CROSS[0], lat: SOUTHERN_CROSS[1], zoom: 15.9 });
-    expect(await rendered(page, { source: source ?? "", sourceLayer: "stops", kind: "taxi_rank" }), "no taxi rank below zoom 16").toEqual([]);
+    expect(await rendered(page, { source, sourceLayer: "stops", kind: "taxi_rank" }), "no taxi rank below zoom 16").toEqual([]);
     await setView(page, { lng: SOUTHERN_CROSS[0], lat: SOUTHERN_CROSS[1], zoom: 16 });
-    await waitForRendered(page, { source: source ?? "", sourceLayer: "stops", kind: "taxi_rank" });
+    await waitForRendered(page, { source, sourceLayer: "stops", kind: "taxi_rank" });
     // zoom 16 is overzoom (§6): the zoom-15 tiles are scaled up, nothing else is fetched
     expect(tileRequests(page).filter((entry) => entry.z >= 16), "no zoom-16 tile request").toEqual([]);
     expect(consoleErrors(page)).toEqual([]);
   });
 
   test("(j) a screen over the bay logs no error and draws no geometry", async ({ page }) => {
-    test.fixme(true, FIXME);
     await openDetailMap(page);
     await setView(page, { lng: BAY[0], lat: BAY[1], zoom: 15 });
-    const source = (await detailSourceIds(page)).detail;
-    expect(source, "the detail source is in the style").not.toBeNull();
-    const painted = await rendered(page, { source: source ?? "" });
+    const source = (await detailSourceIds(page)).detail ?? "";
+    const painted = await rendered(page, { source });
     // the bay is water: the tile water layer may paint it; nothing else may
     expect(painted.filter((f) => f.sourceLayer !== "water"), `detail features painted over the bay: ${JSON.stringify(painted)}`).toEqual([]);
     console.log(`[detail] bay screen: ${painted.length} water feature(s) painted, ${tileRequests(page).length} detail tile(s) requested`);
-    expect(tileRequests(page), "no detail tile requested over the bay (outside the fixture's bounds)").toEqual([]);
     // the canvas painted (the bay is water), so "nothing" is not a blank frame
     const centre = await project(page, BAY);
     const { patches } = await sampleCanvas(page, [around("bay", centre, 4)]);

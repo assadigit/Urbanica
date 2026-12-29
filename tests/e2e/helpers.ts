@@ -19,6 +19,7 @@ import {
   detailSources,
   focusIsVisible,
   hasMapHook,
+  labelOverlaps,
   layersForSource,
   layersForSourceLayer,
   layerRanges,
@@ -39,6 +40,7 @@ import {
   uiContrast,
   visibleCount,
   visibleElements,
+  visibleLabels,
   zoomBand,
 } from "../../scripts/e2e/lib/dom.mjs";
 
@@ -706,25 +708,61 @@ export const busSwitch = async (page: Page): Promise<BusSwitchState> => (await p
 /**
  * Turns the bus-route switch to `on` (or flips it when `on` is omitted)
  * through its contract test id and waits until the page reports the new
- * state. On a phone the switch sits in the legend inside the bottom
- * sheet, so the sheet is expanded first when the switch is not reachable.
- * Fails with the contract reference when the switch is not rendered.
+ * state. The switch is rendered twice — in the desktop panel and in the
+ * phone sheet — so the helper acts on the visible copy only; it sits in
+ * the legend's scope card, a disclosure that may be closed (and, on a
+ * phone, inside the collapsed sheet), which the helper opens first when
+ * the switch is not reachable. Fails with the contract reference when the
+ * switch is not rendered.
  */
 export const toggleBusRoutes = async (page: Page, on?: boolean): Promise<BusSwitchState> => {
   const control = page.getByTestId("bus-routes-switch");
   if ((await control.count()) === 0) throw new Error(BUS_SWITCH_MISSING);
-  let before = await busSwitch(page);
-  if (!before.visible) {
-    await expandSheet(page);
-    await control.first().scrollIntoViewIfNeeded().catch(() => undefined);
-    before = await busSwitch(page);
-  }
+  const visibleControl = () => control.filter({ visible: true }).first();
+  if (!(await visibleControl().isVisible().catch(() => false))) await openSurface(page, "scope-card");
+  await expect(visibleControl(), "the bus-route switch is reachable (CONTRACTS-DETAIL §8: a checkbox in the legend)").toBeVisible();
+  const before = await busSwitch(page);
   const target = on ?? !before.checked;
-  if (before.checked !== target) {
-    const reachable = control.filter({ visible: true }).first();
-    await expect(reachable, "the bus-route switch is reachable (CONTRACTS-DETAIL §8: a checkbox in the legend)").toBeVisible();
-    await reachable.click();
-  }
+  if (before.checked !== target) await visibleControl().click();
   await expect.poll(() => busSwitch(page).then((state) => state.checked), { message: `bus-routes-switch ${target ? "on" : "off"}` }).toBe(target);
   return busSwitch(page);
 };
+
+/* ---- overlay labels (CONTRACTS-DETAIL §6.1, §12 "Labels") ---- */
+
+/** Every overlay label class the collision registry knows (src/map/overlay.ts and the passes that use it). */
+export const OVERLAY_LABELS = [
+  ".lga-label",
+  ".suburb-label",
+  ".centre-label",
+  ".precinct-label",
+  ".cbd-callout",
+  ".park-label",
+  ".water-label",
+  ".station-label",
+  ".landmark-label",
+  ".shopping-label",
+  ".street-label",
+] as const;
+
+/** The detail set's named labels: the ones that must never overlap another overlay label. */
+export const DETAIL_LABELS = [".landmark-label", ".station-label", ".shopping-label"] as const;
+
+export type LabelBox = { text: string; x1: number; y1: number; x2: number; y2: number };
+export type LabelOverlap = { a: { cls: string; text: string }; b: { cls: string; text: string }; area: number };
+
+/** The labels of a selector that are shown now (display not "none", with a box). */
+export const labels = async (page: Page, selector: string): Promise<LabelBox[]> => (await page.evaluate(visibleLabels, selector)) as LabelBox[];
+
+/** Their texts. */
+export const labelTexts = async (page: Page, selector: string) => (await labels(page, selector)).map((label) => label.text);
+
+/** Every overlap between two different visible overlay labels, each pair once. */
+export const overlaps = async (page: Page, selectors: readonly string[] = OVERLAY_LABELS): Promise<LabelOverlap[]> =>
+  (await page.evaluate(labelOverlaps, [...selectors])) as LabelOverlap[];
+
+/** Overlaps in which at least one side is a detail name (landmark, station, shopping). */
+export const detailLabelOverlaps = (all: LabelOverlap[]) => all.filter((pair) => [pair.a.cls, pair.b.cls].some((cls) => DETAIL_LABELS.includes(`.${cls}` as never)));
+
+/** Overlaps in which one side is a street name and the other any other overlay label. */
+export const streetLabelOverlaps = (all: LabelOverlap[]) => all.filter((pair) => (pair.a.cls === "street-label") !== (pair.b.cls === "street-label"));

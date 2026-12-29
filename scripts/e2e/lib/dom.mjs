@@ -482,21 +482,29 @@ export async function mapViewInPage(view) {
 }
 
 /**
- * The style's sources of the detail round, found by their data: the vector
- * source whose tile template is the `urbanica-tiles://detail/` protocol
- * (§9) and the GeoJSON sources fed by the three transit line files (§3).
+ * The style's sources of the detail round: the vector source whose tile
+ * template is the `urbanica-tiles://detail/` protocol (§9) and the three
+ * transit sources by their contract ids (§6.1: `transit-train`,
+ * `transit-tram`, `transit-bus` — Agent B feeds them the fetched lines,
+ * not a URL, so the ids are what identifies them).
  * @returns {{detail: string|null, train: string|null, tram: string|null, bus: string|null}|null}
  */
 export function detailSources() {
   const map = window.__urbanicaMap;
   if (!map) return null;
   const out = { detail: null, train: null, tram: null, bus: null };
-  for (const [id, source] of Object.entries(map.getStyle().sources)) {
+  const sources = map.getStyle().sources;
+  for (const [id, source] of Object.entries(sources)) {
     const tiles = Array.isArray(source.tiles) ? source.tiles : [];
     if (tiles.some((tile) => String(tile).startsWith("urbanica-tiles://detail/"))) out.detail = id;
-    const data = typeof source.data === "string" ? source.data : "";
-    for (const mode of ["train", "tram", "bus"]) {
-      if (data.endsWith(`/data/transit/${mode}-lines.geojson`)) out[mode] = id;
+  }
+  for (const mode of ["train", "tram", "bus"]) {
+    const id = `transit-${mode}`;
+    if (id in sources) out[mode] = id;
+    else {
+      // a source fed by the line file's URL (the fixture-era shape) still counts
+      const byData = Object.entries(sources).find(([, source]) => typeof source.data === "string" && source.data.endsWith(`/data/transit/${mode}-lines.geojson`));
+      if (byData) out[mode] = byData[0];
     }
   }
   return out;
@@ -659,9 +667,60 @@ export function tileBox(tile) {
 }
 
 /**
+ * The visible overlay labels of a selector as plain data: text and the
+ * viewport box. A label is shown when its `style.display` is not "none"
+ * (CONTRACTS-DETAIL §6.1) and it has a box.
+ * @param {string} selector
+ * @returns {{text: string, x1: number, y1: number, x2: number, y2: number}[]}
+ */
+export function visibleLabels(selector) {
+  const out = [];
+  for (const element of document.querySelectorAll(selector)) {
+    if (element.style.display === "none") continue;
+    const rect = element.getBoundingClientRect();
+    if (!(rect.width > 0 && rect.height > 0)) continue;
+    out.push({ text: (element.textContent ?? "").trim(), x1: rect.x, y1: rect.y, x2: rect.x + rect.width, y2: rect.y + rect.height });
+  }
+  return out;
+}
+
+/**
+ * Label overlaps on screen (CONTRACTS-DETAIL §12 "Labels"): every visible
+ * label of `selectors` against every OTHER visible label of `selectors`,
+ * rectangles overlapping strictly (touching edges do not count). Returns
+ * each overlap once, with both texts, the classes and the shared area.
+ * @param {string[]} selectors the registry's overlay label classes
+ * @returns {{a: {cls: string, text: string}, b: {cls: string, text: string}, area: number}[]}
+ */
+export function labelOverlaps(selectors) {
+  const shown = [];
+  for (const selector of selectors) {
+    for (const element of document.querySelectorAll(selector)) {
+      if (element.style.display === "none") continue;
+      const rect = element.getBoundingClientRect();
+      if (!(rect.width > 0 && rect.height > 0)) continue;
+      shown.push({ cls: selector.slice(1), text: (element.textContent ?? "").trim(), element, x1: rect.x, y1: rect.y, x2: rect.x + rect.width, y2: rect.y + rect.height });
+    }
+  }
+  const out = [];
+  for (let i = 0; i < shown.length; i++) {
+    for (let j = i + 1; j < shown.length; j++) {
+      const a = shown[i];
+      const b = shown[j];
+      if (a.element === b.element) continue;
+      const w = Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1);
+      const h = Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1);
+      if (w > 0 && h > 0) out.push({ a: { cls: a.cls, text: a.text }, b: { cls: b.cls, text: b.text }, area: w * h });
+    }
+  }
+  return out;
+}
+
+/**
  * The bus-route switch (CONTRACTS-DETAIL §8): whether it is rendered,
  * whether a visitor can reach it now (displayed, with a box) and whether
- * it is checked.
+ * it is checked. The switch is rendered twice (desktop panel, phone
+ * sheet); the visible copy is the one read.
  * @returns {{present: boolean, visible: boolean, checked: boolean|null, label: string}|null}
  */
 export function busSwitchState() {
