@@ -165,14 +165,14 @@ The repository has concurrent workstreams and strict ownership. This work must n
 
 ### 6.1 Wait for the current UI work
 
-The current UI-shell agent owns `src/design/**`, `src/features/**`, `src/i18n/**` and `src/app/**`. **Do not edit these paths while its current PR/session is active.**
+The current integrated release is still in flight: at specification time, PR **#48** (`integration/visual-fidelity → main`) is open. It includes the current UI-shell work (including the earlier UI-shell PR #44) and other agents' changes. **Do not edit UI-owned paths until PR #48, or its superseding integration/release PR, has merged into `main`.** If the release PR is closed without merge or replaced, reassess the active integration branch/PR and obtain the orchestrator's explicit go-ahead before writing.
 
 At session start:
 1. Read `docs/SPEC.md`, `docs/PLAN.md`, `orchestrator/AGENT-RULES.md`, `orchestrator/OWNERSHIP-MANIFEST.md`, `orchestrator/BASELINE.md`, the current UI agent's progress report and this spec.
 2. Inspect current Git status, active branches/PRs, current integration/main head, and worktree ownership.
-3. Identify the live UI-shell PR and confirm whether it has merged.
-4. If the UI-shell work is still active or its PR is not merged, do **read-only discovery only**: inventory existing icons and usages, prepare a proposed mapping and tests plan, then stop. Do not edit shared files, create a competing worktree on the same paths, cherry-pick, or ask the UI agent to change its scope. Return a continuation prompt for after that PR merges.
-5. Once it has merged, create a fresh isolated worktree/branch from the latest approved integration base. Never reuse another agent's worktree or branch.
+3. Identify the current integration/release PR and verify that it has merged into `main`. At specification time this is PR #48; re-check live GitHub state rather than assuming it is still open or still the relevant PR.
+4. If the integration/release PR is still open, or any UI agent still has an active session/PR touching the owned paths, do **read-only discovery only**: inventory existing icons and usages, prepare a proposed mapping and tests plan, then stop. Do not edit shared files, create a competing worktree on the same paths, cherry-pick, or ask another agent to change its scope. Return a continuation prompt for after the release merge and UI ownership is clear.
+5. Once the release has merged and UI ownership is clear, create a fresh isolated worktree/branch from the latest `main` (or the explicitly designated current integration base if the orchestrator says so). Never reuse another agent's worktree or branch.
 
 ### 6.2 Ownership
 
