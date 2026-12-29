@@ -56,7 +56,7 @@ Not applicable (interface lane). The credited sources are the contract's: DTP GT
 
 ### 8. Commits and PR
 
-Commit `adabf0e` (implementation + tests) and this report's commit on `agent/c-ui-shell`; pull request against `integration/map-detail` — number in §11 of the round log / the PR body.
+Commits `adabf0e` (implementation + tests) and `766273a` (this report) on `agent/c-ui-shell`; **PR #69** against `integration/map-detail`: https://github.com/assadigit/Urbanica/pull/69
 
 ### 9. REQUESTs
 
