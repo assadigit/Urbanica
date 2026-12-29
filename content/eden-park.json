@@ -35,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Northern Lodge training centre",
+      "source": "https://en.wikipedia.org/wiki/Eden_Park,_Victoria",
+      "date": "2026-12-29"
     }
   }
 }

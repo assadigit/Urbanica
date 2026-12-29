@@ -1,0 +1,575 @@
+{
+ "desktop-z14-cbd": {
+  "viewport": {
+   "width": 1280,
+   "height": 800
+  },
+  "opening": {
+   "zoom": 8.336828247282787,
+   "dataRequests": [
+    "/data/suburbs.geojson",
+    "/data/lgas.geojson",
+    "/data/metro-boundary.geojson",
+    "/data/central-city-context.geojson",
+    "/data/strategic-centres.geojson",
+    "/data/central-precincts.geojson",
+    "/data/regional-context-lgas.geojson",
+    "/data/water.geojson",
+    "/data/parks.geojson",
+    "/data/detail.json",
+    "/data/central-city-context.geojson",
+    "/data/metadata.json"
+   ]
+  },
+  "viewRequests": [
+   "/data/transit/train-lines.geojson",
+   "/data/transit/tram-lines.geojson",
+   "/data/detail/14/14789/10053.pbf",
+   "/data/detail/14/14789/10054.pbf",
+   "/data/detail/14/14788/10053.pbf",
+   "/data/detail/14/14790/10053.pbf",
+   "/data/detail/14/14789/10052.pbf",
+   "/data/detail/14/14788/10054.pbf",
+   "/data/detail/14/14790/10054.pbf",
+   "/data/detail/14/14788/10052.pbf",
+   "/data/detail/14/14790/10052.pbf"
+  ],
+  "errors": [
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "warning: [.WebGL-0x3a1c0031bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x3a1c0031bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x3a1c0031bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x3a1c0031bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "zoom": 14,
+  "counts": {
+   "detail-water-fill": 4,
+   "detail-parks-fill": 42,
+   "detail-waterway-line": 0,
+   "detail-freeway-fill": 18,
+   "detail-arterial-fill": 56,
+   "detail-street-fill": 127,
+   "detail-lane-fill": 50,
+   "detail-footpath-line": 0,
+   "detail-railway-line": 41,
+   "detail-railway-break": 41,
+   "detail-tram-line": 13,
+   "detail-station-dot": 1,
+   "detail-tram-stop-dot": 0,
+   "detail-bus-stop-dot": 0,
+   "detail-taxi-rank-dot": 0,
+   "detail-landmark-dot": 3,
+   "detail-shopping-pin": 0,
+   "detail-fruit-veg-dot": 0,
+   "detail-supermarket-dot": 0,
+   "transit-train-metro": 54,
+   "transit-train-vline": 30,
+   "transit-tram-line": 83,
+   "transit-bus-line": "absent"
+  },
+  "labels": {
+   "stations": [
+    ""
+   ],
+   "landmarks": [
+    ""
+   ],
+   "shopping": [
+    ""
+   ],
+   "streets": 0
+  },
+  "pointLabelOverlaps": [],
+  "streetLabelOverlaps": [],
+  "supermarketDots": 0
+ },
+ "desktop-z15-footscray": {
+  "viewport": {
+   "width": 1280,
+   "height": 800
+  },
+  "opening": {
+   "zoom": 8.336828247282787,
+   "dataRequests": [
+    "/data/suburbs.geojson",
+    "/data/lgas.geojson",
+    "/data/metro-boundary.geojson",
+    "/data/central-city-context.geojson",
+    "/data/strategic-centres.geojson",
+    "/data/central-precincts.geojson",
+    "/data/regional-context-lgas.geojson",
+    "/data/water.geojson",
+    "/data/parks.geojson",
+    "/data/detail.json",
+    "/data/central-city-context.geojson",
+    "/data/metadata.json"
+   ]
+  },
+  "viewRequests": [
+   "/data/transit/train-lines.geojson",
+   "/data/transit/tram-lines.geojson",
+   "/data/transit/bus-lines.geojson",
+   "/data/detail/15/29573/20105.pbf",
+   "/data/detail/15/29572/20105.pbf",
+   "/data/detail/15/29573/20104.pbf",
+   "/data/detail/15/29573/20106.pbf",
+   "/data/detail/15/29574/20105.pbf",
+   "/data/detail/15/29572/20104.pbf",
+   "/data/detail/15/29572/20106.pbf",
+   "/data/detail/15/29574/20104.pbf",
+   "/data/detail/15/29574/20106.pbf"
+  ],
+  "errors": [
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "zoom": 15,
+  "counts": {
+   "detail-water-fill": 3,
+   "detail-parks-fill": 27,
+   "detail-waterway-line": 0,
+   "detail-freeway-fill": 0,
+   "detail-arterial-fill": 38,
+   "detail-street-fill": 68,
+   "detail-lane-fill": 21,
+   "detail-footpath-line": 27,
+   "detail-railway-line": 14,
+   "detail-railway-break": 14,
+   "detail-tram-line": 3,
+   "detail-station-dot": 1,
+   "detail-tram-stop-dot": 5,
+   "detail-bus-stop-dot": 32,
+   "detail-taxi-rank-dot": 0,
+   "detail-landmark-dot": 3,
+   "detail-shopping-pin": 10,
+   "detail-fruit-veg-dot": 0,
+   "detail-supermarket-dot": 0,
+   "transit-train-metro": 13,
+   "transit-train-vline": 27,
+   "transit-tram-line": 4,
+   "transit-bus-line": 42
+  },
+  "labels": {
+   "stations": [
+    ""
+   ],
+   "landmarks": [
+    ""
+   ],
+   "shopping": [
+    ""
+   ],
+   "streets": 0
+  },
+  "pointLabelOverlaps": [],
+  "streetLabelOverlaps": [],
+  "supermarketDots": 0
+ },
+ "desktop-z16-southern-cross": {
+  "viewport": {
+   "width": 1280,
+   "height": 800
+  },
+  "opening": {
+   "zoom": 8.336828247282787,
+   "dataRequests": [
+    "/data/suburbs.geojson",
+    "/data/lgas.geojson",
+    "/data/metro-boundary.geojson",
+    "/data/central-city-context.geojson",
+    "/data/strategic-centres.geojson",
+    "/data/central-precincts.geojson",
+    "/data/regional-context-lgas.geojson",
+    "/data/water.geojson",
+    "/data/parks.geojson",
+    "/data/detail.json",
+    "/data/central-city-context.geojson",
+    "/data/metadata.json"
+   ]
+  },
+  "viewRequests": [
+   "/data/transit/train-lines.geojson",
+   "/data/transit/tram-lines.geojson",
+   "/data/transit/bus-lines.geojson",
+   "/data/detail/15/29577/20107.pbf",
+   "/data/detail/15/29578/20107.pbf"
+  ],
+  "errors": [
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "zoom": 16,
+  "counts": {
+   "detail-water-fill": 2,
+   "detail-parks-fill": 17,
+   "detail-waterway-line": 0,
+   "detail-freeway-fill": 5,
+   "detail-arterial-fill": 13,
+   "detail-street-fill": 18,
+   "detail-lane-fill": 7,
+   "detail-footpath-line": 19,
+   "detail-railway-line": 23,
+   "detail-railway-break": 23,
+   "detail-tram-line": 7,
+   "detail-station-dot": 1,
+   "detail-tram-stop-dot": 13,
+   "detail-bus-stop-dot": 32,
+   "detail-taxi-rank-dot": 3,
+   "detail-landmark-dot": 4,
+   "detail-shopping-pin": 2,
+   "detail-fruit-veg-dot": 0,
+   "detail-supermarket-dot": 3,
+   "transit-train-metro": 57,
+   "transit-train-vline": 30,
+   "transit-tram-line": 56,
+   "transit-bus-line": 14
+  },
+  "labels": {
+   "stations": [
+    ""
+   ],
+   "landmarks": [
+    ""
+   ],
+   "shopping": [
+    ""
+   ],
+   "streets": 0
+  },
+  "pointLabelOverlaps": [],
+  "streetLabelOverlaps": [],
+  "supermarketDots": 3
+ },
+ "desktop-z12-train-lines": {
+  "viewport": {
+   "width": 1280,
+   "height": 800
+  },
+  "opening": {
+   "zoom": 8.336828247282787,
+   "dataRequests": [
+    "/data/suburbs.geojson",
+    "/data/lgas.geojson",
+    "/data/metro-boundary.geojson",
+    "/data/central-city-context.geojson",
+    "/data/strategic-centres.geojson",
+    "/data/central-precincts.geojson",
+    "/data/regional-context-lgas.geojson",
+    "/data/water.geojson",
+    "/data/parks.geojson",
+    "/data/detail.json",
+    "/data/central-city-context.geojson",
+    "/data/metadata.json"
+   ]
+  },
+  "viewRequests": [
+   "/data/transit/train-lines.geojson"
+  ],
+  "errors": [
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "zoom": 12,
+  "counts": {
+   "detail-water-fill": 0,
+   "detail-parks-fill": 0,
+   "detail-waterway-line": 0,
+   "detail-freeway-fill": 0,
+   "detail-arterial-fill": 0,
+   "detail-street-fill": 0,
+   "detail-lane-fill": 0,
+   "detail-footpath-line": 0,
+   "detail-railway-line": 0,
+   "detail-railway-break": 0,
+   "detail-tram-line": 0,
+   "detail-station-dot": 0,
+   "detail-tram-stop-dot": 0,
+   "detail-bus-stop-dot": 0,
+   "detail-taxi-rank-dot": 0,
+   "detail-landmark-dot": 0,
+   "detail-shopping-pin": 0,
+   "detail-fruit-veg-dot": 0,
+   "detail-supermarket-dot": 0,
+   "transit-train-metro": 51,
+   "transit-train-vline": 43,
+   "transit-tram-line": "absent",
+   "transit-bus-line": "absent"
+  },
+  "labels": {
+   "stations": [
+    ""
+   ],
+   "landmarks": [
+    ""
+   ],
+   "shopping": [
+    ""
+   ],
+   "streets": 0
+  },
+  "pointLabelOverlaps": [],
+  "streetLabelOverlaps": [],
+  "supermarketDots": 0
+ },
+ "phone-z14-cbd": {
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "opening": {
+   "zoom": 7.2014763943879005,
+   "dataRequests": [
+    "/data/suburbs.geojson",
+    "/data/lgas.geojson",
+    "/data/metro-boundary.geojson",
+    "/data/central-city-context.geojson",
+    "/data/strategic-centres.geojson",
+    "/data/central-precincts.geojson",
+    "/data/regional-context-lgas.geojson",
+    "/data/water.geojson",
+    "/data/parks.geojson",
+    "/data/detail.json",
+    "/data/central-city-context.geojson",
+    "/data/metadata.json"
+   ]
+  },
+  "viewRequests": [
+   "/data/transit/train-lines.geojson",
+   "/data/transit/tram-lines.geojson",
+   "/data/detail/14/14789/10053.pbf",
+   "/data/detail/14/14789/10054.pbf",
+   "/data/detail/14/14789/10052.pbf"
+  ],
+  "errors": [
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "zoom": 14,
+  "counts": {
+   "detail-water-fill": 0,
+   "detail-parks-fill": 0,
+   "detail-waterway-line": 0,
+   "detail-freeway-fill": 0,
+   "detail-arterial-fill": 0,
+   "detail-street-fill": 0,
+   "detail-lane-fill": 0,
+   "detail-footpath-line": 0,
+   "detail-railway-line": 0,
+   "detail-railway-break": 0,
+   "detail-tram-line": 0,
+   "detail-station-dot": 0,
+   "detail-tram-stop-dot": 0,
+   "detail-bus-stop-dot": 0,
+   "detail-taxi-rank-dot": 0,
+   "detail-landmark-dot": 0,
+   "detail-shopping-pin": 0,
+   "detail-fruit-veg-dot": 0,
+   "detail-supermarket-dot": 0,
+   "transit-train-metro": 20,
+   "transit-train-vline": 2,
+   "transit-tram-line": 46,
+   "transit-bus-line": "absent"
+  },
+  "labels": {
+   "stations": [
+    ""
+   ],
+   "landmarks": [
+    ""
+   ],
+   "shopping": [
+    ""
+   ],
+   "streets": 0
+  },
+  "pointLabelOverlaps": [],
+  "streetLabelOverlaps": [],
+  "supermarketDots": 0
+ },
+ "phone-z15-footscray": {
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "opening": {
+   "zoom": 7.2014763943879005,
+   "dataRequests": [
+    "/data/suburbs.geojson",
+    "/data/lgas.geojson",
+    "/data/metro-boundary.geojson",
+    "/data/central-city-context.geojson",
+    "/data/strategic-centres.geojson",
+    "/data/central-precincts.geojson",
+    "/data/regional-context-lgas.geojson",
+    "/data/water.geojson",
+    "/data/parks.geojson",
+    "/data/detail.json",
+    "/data/central-city-context.geojson",
+    "/data/metadata.json"
+   ]
+  },
+  "viewRequests": [
+   "/data/transit/train-lines.geojson",
+   "/data/transit/tram-lines.geojson",
+   "/data/detail/15/29573/20105.pbf",
+   "/data/detail/15/29572/20105.pbf",
+   "/data/detail/15/29573/20104.pbf",
+   "/data/detail/15/29573/20106.pbf",
+   "/data/detail/15/29572/20104.pbf",
+   "/data/detail/15/29572/20106.pbf"
+  ],
+  "errors": [
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "zoom": 15,
+  "counts": {
+   "detail-water-fill": 0,
+   "detail-parks-fill": 14,
+   "detail-waterway-line": 0,
+   "detail-freeway-fill": 0,
+   "detail-arterial-fill": 32,
+   "detail-street-fill": 57,
+   "detail-lane-fill": 19,
+   "detail-footpath-line": 17,
+   "detail-railway-line": 11,
+   "detail-railway-break": 11,
+   "detail-tram-line": 3,
+   "detail-station-dot": 1,
+   "detail-tram-stop-dot": 5,
+   "detail-bus-stop-dot": 30,
+   "detail-taxi-rank-dot": 0,
+   "detail-landmark-dot": 2,
+   "detail-shopping-pin": 10,
+   "detail-fruit-veg-dot": 0,
+   "detail-supermarket-dot": 0,
+   "transit-train-metro": 10,
+   "transit-train-vline": 18,
+   "transit-tram-line": 4,
+   "transit-bus-line": "absent"
+  },
+  "labels": {
+   "stations": [
+    ""
+   ],
+   "landmarks": [
+    ""
+   ],
+   "shopping": [
+    ""
+   ],
+   "streets": 0
+  },
+  "pointLabelOverlaps": [],
+  "streetLabelOverlaps": [],
+  "supermarketDots": 0
+ },
+ "phone-z16-southern-cross": {
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "opening": {
+   "zoom": 7.2014763943879005,
+   "dataRequests": [
+    "/data/suburbs.geojson",
+    "/data/lgas.geojson",
+    "/data/metro-boundary.geojson",
+    "/data/central-city-context.geojson",
+    "/data/strategic-centres.geojson",
+    "/data/central-precincts.geojson",
+    "/data/regional-context-lgas.geojson",
+    "/data/water.geojson",
+    "/data/parks.geojson",
+    "/data/detail.json",
+    "/data/central-city-context.geojson",
+    "/data/metadata.json"
+   ]
+  },
+  "viewRequests": [
+   "/data/transit/train-lines.geojson",
+   "/data/transit/tram-lines.geojson",
+   "/data/detail/15/29577/20107.pbf",
+   "/data/detail/15/29578/20107.pbf"
+  ],
+  "errors": [
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "zoom": 16,
+  "counts": {
+   "detail-water-fill": 0,
+   "detail-parks-fill": 3,
+   "detail-waterway-line": 0,
+   "detail-freeway-fill": 5,
+   "detail-arterial-fill": 8,
+   "detail-street-fill": 11,
+   "detail-lane-fill": 2,
+   "detail-footpath-line": 10,
+   "detail-railway-line": 22,
+   "detail-railway-break": 22,
+   "detail-tram-line": 6,
+   "detail-station-dot": 1,
+   "detail-tram-stop-dot": 9,
+   "detail-bus-stop-dot": 31,
+   "detail-taxi-rank-dot": 3,
+   "detail-landmark-dot": 1,
+   "detail-shopping-pin": 1,
+   "detail-fruit-veg-dot": 0,
+   "detail-supermarket-dot": 1,
+   "transit-train-metro": 39,
+   "transit-train-vline": 17,
+   "transit-tram-line": 26,
+   "transit-bus-line": "absent"
+  },
+  "labels": {
+   "stations": [
+    ""
+   ],
+   "landmarks": [
+    ""
+   ],
+   "shopping": [
+    ""
+   ],
+   "streets": 0
+  },
+  "pointLabelOverlaps": [],
+  "streetLabelOverlaps": [],
+  "supermarketDots": 1
+ }
+}

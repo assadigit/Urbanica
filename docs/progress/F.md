@@ -30,6 +30,12 @@ Quick facts and a freely licensed photo for every Melbourne suburb (the "Google-
 - **Interface (F3)** — `src/media/`: `SuburbMedia` (a lazy wrapper; the implementation is `SuburbMediaBlock.tsx`), `QuickFacts`, `SuburbPhoto`, `useMedia` (loads `/media/facts.json` and `/media/photos.json` through the shared `fetchDataJson`, Zod-checked, cached, never at page open), `useMediaLayout`, `strings.ts`, `media.css`. Four faces: **page** (facts, 2.2:1 photo or a calm band, credit), **banner** (phone sheet), **thumb** (desktop panel ≥ 881 px tall: 52 px thumbnail beside the facts, one credit line), **compact** (620–880 px tall: the location line with the credit inline, no photo — see below). 122 unit tests.
 - **Wiring (PR 2)** — two one-line insertions in each of Agent D's files: `SuburbPreview.tsx` (import + `<SuburbMedia suburbId={meta.suburbId} compact={compact} />` after the name; used by both the panel and the sheet) and `SuburbPage.tsx` (import + `<SuburbMedia suburbId={suburbId} page />` after the h1).
 
+### Session 3, close-out (30 December 2026)
+
+- `scripts/media/calibrate.mjs` is now in the lane — the WebP quality calibration used to set the q 20 floor (it lived only in the session sandbox until now). Re-run it before changing PHOTO_TARGETS / PHOTO_FLOORS.
+- The lane's branches are deleted after their merges (#51, #52, #67); nothing of the lane is open. The six REQUESTs to A and D (strings into `src/i18n`, footer credit lines, `sharp`, the lane-check map, media gates under `tests/`, the two core checks into `tests/e2e/`) are still open and unchanged.
+- Note for Agent A (outside this lane, seen while closing the session): the E2E workflow's concurrency group cancels in-flight runs between push events — main's E2E run on `caba419` and on `432e887` were both cancelled by other branches' E2E runs starting, the same shape as the PR-side bug fixed in session 6 (the `github.event.pull_request.number` context path is empty for push events). The same trees passed green as PR checks, and `main 7d3e56b` has since run the full matrix green, so nothing was lost — but the group looks per-PR only.
+
 ## Measured: the panel constraints the layout was built around (session 1)
 
 Headless Chromium on Linux (DejaVu Sans, wider than SF — a conservative font). The compact numbers changed on main the next day (the rent tile's year line): the current ones are under Done (session 2).

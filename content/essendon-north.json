@@ -35,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Adjacent to Essendon Airport",
+      "source": "https://en.wikipedia.org/wiki/Essendon_North",
+      "date": "2026-12-29"
     }
   }
 }

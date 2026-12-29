@@ -19,6 +19,16 @@
 
 12. Real sourced content approved for the CBD and Carlton. Parallel build plan added (docs/parallel).
 
+## Map detail everywhere (29 December 2026)
+1. From zoom 14 the whole metropolis shows roads of every kind, rail, stops, taxi ranks, rivers, small parks and landmarks as self-hosted OpenStreetMap tiles; the CBD-only street tiles are retired.
+2. Affordable shopping is shown with names: markets, fruit and vegetable shops, the configured discount chains (Costco, Panda Mart, Kmart and `config/city.json` → `shopping.chains`), op shops and chemists. Coles and Woolworths (all supermarkets) appear as plain dots.
+3. Footscray Market and Prahran Market are pinned: OpenStreetMap does not carry them as markets. Costco is pinned for the same reason. Coordinates and their sources are in `config/city.json`.
+4. Bus routes sit behind a legend switch: on for desktop, off for phones.
+5. V/Line train lines are drawn dashed; SkyBus is omitted.
+6. Labels use the system font stack; there is no glyph server.
+7. The maximum zoom stays 16.
+8. Tiles are served as plain files (the free plan's static assets do not answer byte-range requests, so PMTiles archives cannot be served); a protocol handler turns the SPA fallback's HTML for a missing tile into an empty tile.
+
 ## Technology
 1. Alpine.js considered, then React for AI-friendliness.
 2. Astro considered for SEO, then dropped with that priority.

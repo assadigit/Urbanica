@@ -58,6 +58,7 @@ export const en = {
 	   the round's contract adds, so the panel names the round's whole
 	   scope. B should mirror this line when those layers land. */
 	"credits.transit": "Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning (CC BY 4.0)",
+	"credits.gtfs": "Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning, Victoria (CC BY 4.0)",
 	"credits.osm": "Detail map (roads, railway lines, tram tracks, stops, rivers, small parks, landmarks and shops): © OpenStreetMap contributors, Open Database Licence (ODbL)",
 	/* Round 3 (2026-12-29): the indicative CBD extent, verbatim from scripts/context/SOURCES-rows.md. */
 	"credits.cbdExtent":

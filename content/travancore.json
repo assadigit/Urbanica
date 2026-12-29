@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Residential towers, heritage listings",
+      "source": "https://en.wikipedia.org/wiki/Travancore,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
