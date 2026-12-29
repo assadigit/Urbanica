@@ -14,13 +14,22 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Flat fertile farmland",
+      "source": "https://www.victorianplaces.com.au/pakenham-south-and-rythdale",
+      "date": "2026-12-30"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "War memorial and hall",
+      "source": "https://www.victorianplaces.com.au/pakenham-south-and-rythdale",
+      "date": "2026-12-30"
     },
     "essentials": {
       "status": "placeholder"

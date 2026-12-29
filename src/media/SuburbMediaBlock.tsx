@@ -27,9 +27,12 @@ export type SuburbMediaProps = {
  * Faces — measured constraints, see docs/progress/F.md:
  *  - page    (780 px column): the two fact lines, a 2.2 / 1 photo, credit.
  *  - banner  (phone sheet, ≤ 768 px): the same, lazy photo, no placeholder.
- *  - thumb   (desktop panel ≥ 881 px tall): a 52 px thumbnail beside the
- *            facts, one credit line under; the block adds 94.8 px with
- *            D's grid gap for a two-line credit.
+ *  - panel   (desktop panel ≥ 881 px tall): a full-width 3 / 1 photo
+ *            under the suburb name (the shape the owner drew on
+ *            30 December 2026; the 52 px thumbnail was "very small"),
+ *            the two fact lines under it, then the credit line — the
+ *            panel scrolls below the tiles in the shortest windows
+ *            (measured in docs/progress/F.md).
  *  - compact (short desktop windows): only the first fact line with its
  *            credit inline — 28.8 px when it wraps to two lines; when that
  *            pushes D's "Read the full guide" button out of the panel (on
@@ -54,7 +57,7 @@ export default function SuburbMediaBlock({
 			? "banner"
 			: compact
 				? "compact"
-				: "thumb";
+				: "panel";
 	/* The compact face steps down (two lines → one line → nothing) until D's
 	   guide button is back inside the panel; measured before paint. */
 	const fit = useCompactFit(variant === "compact" && !loading, suburbId);
@@ -120,15 +123,12 @@ export default function SuburbMediaBlock({
 			ref={fit.ref}
 			hidden={hidden || undefined}
 		>
-			{variant === "thumb" && (
-				<div className="u-media-row">
-					{photo !== null && <SuburbPhoto photo={photo} variant="thumb" />}
-					{lines !== null && (
-						<div className="u-media-col">
-							<QuickFacts facts={lines} variant="thumb" />
-						</div>
-					)}
-				</div>
+			{/* Panel: the photo banner first (the shape the owner drew), then the facts. */}
+			{variant === "panel" && photo !== null && (
+				<SuburbPhoto photo={photo} variant="panel" />
+			)}
+			{variant === "panel" && lines !== null && (
+				<QuickFacts facts={lines} variant="panel" />
 			)}
 			{/* Compact: the first fact line with its credit inline, nothing else —
 			    one line when the two-line block does not fit (useCompactFit). */}

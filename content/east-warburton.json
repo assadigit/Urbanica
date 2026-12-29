@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Warburton Redwoods forest",
+      "source": "https://en.wikipedia.org/wiki/East_Warburton",
+      "date": "2026-12-30"
     },
     "affordability": {
       "status": "placeholder"
@@ -17,7 +20,10 @@
       "status": "placeholder"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Bus 683 to Warburton",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
     },
     "knownFor": {
       "status": "draft",

@@ -223,3 +223,23 @@ PR #47 — https://github.com/assadigit/Urbanica/pull/47 (`agent/b-map-fidelity`
 
 ### 9. Next step once this PR merges
 None pending on this lane; after Agent C adds `map.lockAriaLabel`, `src/map/mapStrings.ts` collapses to a `t()` call.
+
+## Round 4 (2026-12-30) — the selected-label yield — ORCHESTRATOR (owner direction, lane-B scope)
+
+Branch `orchestrator/centre-label-yield` from `main` `8593d7e`, commit `1865213`. The round-3 QA observation 1: with the suburb **Melbourne** selected at the locality band, the bold selected label sat on the "Melbourne central city" centre label — the locality pass places a highlighted label unconditionally at its anchor, and the registry keeps locality names below centre names (CONTRACTS §5.3). The owner directed the fix: **the centre label yields to, or hides under, the selected locality label** — a selected locality is the user's locked focus, and a static context name moves aside.
+
+- `CentreLabels` now blocks the selected locality's bold label rectangle against its own point slots, **computed fresh** — the locality anchor's projection plus the bold element's measured size (`selectedLabelRect`, `src/map/labelPlacement.ts`, pure and unit-tested) — never the one-frame-old registry: the centre pass runs before the locality pass in every frame, so a registry rect would be one frame stale exactly while the yield matters (a selection flight), and absent entirely when a selection lands without a camera move (`FlyToSelection` never moves when the suburb is already fully in view). A direct `update()` on selection change re-runs this pass on that path, the same pattern as the fonts.ready pass.
+- Yields only in the bands where locality labels render (`localityLabelsAllowed` — never in the overview, where even a selected locality label is hidden) and only while the bold label is measurable on screen: hidden elements measure zero, so a centre name never yields to a label the visitor cannot see.
+- The registry pass order is unchanged (CONTRACTS §5.3 stands; this is an exception inside one pass, like the callout's round-2 precedence, and the exception is documented in `src/map/overlay.ts`).
+
+**Evidence** (`docs/progress/evidence/B-MAP-LAYERS/`, the measured boxes in the `.json` beside each shot; the QA-REPORT §9 overlap definition, > 1 px on both axes):
+
+| State | Bold "Melbourne" box | "Melbourne central city" | Overlap |
+|---|---|---|---|
+| before (`8593d7e`), 1280×800 locality band | (730, 243) 70.9×18.2 | (780, 242), right of its dot | **21×15 px** |
+| after (`1865213`), 1280×800 locality band | (730, 243) 70.9×18.2 | (712, 223) — the slot **above** its marker | none |
+| after (`1865213`), 390×844 locality band | (105, 254) | (86, 235) — above its marker | none |
+
+The centre marker dot remains under the bold label (14×14, fully covered) — unchanged from round 3 and by design: a highlighted locality label is placed unconditionally at its anchor, and the dot keeps its 44 px tap target (labels are `pointer-events: none`), so the marker still works. Hiding the dot under a selected label is a separate lane-B call, recorded in the QA report's round-4 observations.
+
+**Gates on this branch:** `npm run lint` 0 errors 0 warnings · `npm test` 711 passed, 2 skipped (3 new `selectedLabelRect` unit tests) · `npm run build` exit 0 · Chromium `overview.e2e.ts` desktop + phone 30 passed (new: the Melbourne-selected collision gate) · the full visual harness numbers are in the QA report's round 4.

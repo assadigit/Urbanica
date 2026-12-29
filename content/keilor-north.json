@@ -17,10 +17,16 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Mostly open space",
+      "source": "https://www.victorianplaces.com.au/keilor",
+      "date": "2026-12-30"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Bus 483 Sunbury–Moonee Ponds",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
     },
     "knownFor": {
       "status": "draft",

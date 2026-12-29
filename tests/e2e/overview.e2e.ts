@@ -181,6 +181,23 @@ test.describe("collision avoidance (spec §8.1, §8.3: no label overlap)", () =>
     expect(result.items).toBeGreaterThan(0);
     expect(result.pairs, "overlapping locality labels in inner Melbourne").toEqual([]);
   });
+
+  test("a selected locality's bold label never overlaps a centre label (round 4: the centre name yields to the selection)", async ({ page }, testInfo) => {
+    await openOverview(page);
+    // Melbourne's locality anchor and the central-city marker sit at almost the
+    // same point — the state that produced the round-3 collision
+    await flyToLocalityBand(page, "melbourne");
+    await page.waitForTimeout(600);
+    await expect(
+      page.locator(".suburb-label.is-selected").filter({ hasText: /^Melbourne$/ }),
+      "the suburb Melbourne is selected and its bold label shows",
+    ).toBeVisible();
+    const result = await overlaps(page, ['.suburb-label.is-selected', '.centre-label[data-centre-id]']);
+    testInfo.annotations.push({ type: "overlap", description: `${result.items} selected label + centre labels, ${result.pairs.length} overlapping pairs` });
+    // the bold label is the user's locked focus: a centre name moves to
+    // another slot of its marker or hides under it (never the reverse)
+    expect(result.pairs, "the selected locality label overlaps a centre label").toEqual([]);
+  });
 });
 
 test.describe("zoom bands (CONTRACTS §5.3)", () => {
