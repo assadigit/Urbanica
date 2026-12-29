@@ -41,7 +41,7 @@ No new geographic claim: sample points were verified by point-in-polygon against
 
 ### 8. Commits and PR
 
-Commits: see the PR. PR: `gh pr create --base integration/visual-fidelity --head agent/e-qa-fidelity` (number in the session report).
+Commits `03a68db` (gates), `a7ca6a2` (docs) and this report's commit. PR https://github.com/assadigit/Urbanica/pull/45 (`agent/e-qa-fidelity` → `integration/visual-fidelity`).
 
 ### 9. REQUESTs and findings for the orchestrator
 
