@@ -153,3 +153,73 @@ Branch from `origin/integration/geographic-integrity` `2157c37` (PR #37 merged).
 - **Gates:** `npx tsc --noEmit` clean · `npm run lint` 0 errors / 4 baseline warnings · `npx vitest run` 41 files, 370 passed, 1 skipped · `npm run build` ok · Chromium e2e on port 4186 (throwaway config, not committed): **6 passed** (deep-link page, attribution, station name ×2 viewports), **12 failed** — every failure waits for locality labels at the opening (`app.e2e.ts` 42/55/174, `flyto.e2e.ts` 56/86/101 — the deep-link and search fly-to behaviours themselves pass my direct checks) or uses the budget gate's old "≥ 20 `.suburb-label`" definition — **2 skipped**.
 - **Evidence (11 PNG, all < 400 KB):** the two "before" files above and 9 "after" files `*-after-c9e4388-*.png` (desktop overview, transition, locality, inner-city detail, Warburton, Flinders; phone overview, transition, locality).
 - **REQUESTs:** Agent E — the rewritten gates should frame the deep link and search checks without locality labels at the opening; the budget gate needs the overview-hierarchy definition. Orchestrator — CONTRACTS §6 "zoom ≈ 13" → "≈ 12".
+
+## Session 4 (2026-12-29) — visual-fidelity round 2 on `agent/b-map-fidelity` — AGENT B — DONE (two REQUESTs open)
+
+Branch `agent/b-map-fidelity` from `0c6a432` (round-2 brief on `main` `ed4de8e`); `origin/integration/visual-fidelity` (`e46e0e5`, Agent C's PR #44) merged in — no rebase, no force-push. Code commits `b3db4ef` … `a0d57a0`; evidence files carry `a8abd0b` (the lock caption then darkened from #6b7280 to #5c6270 in `a0d57a0` — a few levels on two small pills; the captures were not repeated for that).
+
+### 1. The regression (fixed first)
+- **Cause:** `src/map/style.ts` `sources()` never registered `water` / `parks` while `buildStyle()` added their layers; MapLibre rejected the diffed style (`layers[8]: source "water" not found`, `layers[9]`, `layers[10]: source "parks" not found`) and the whole update aborted. Verified on the before build (`ed4de8e`): the live style held only background, regional-fade, LGAs, suburbs, streets and the perimeter; Port Phillip Bay sampled `#ffffff`, Royal Park `#f4f6f8` (land), the regional context `#ffffff`.
+- **Fix (`b3db4ef`):** register both sources with their layers; the water fill filter now admits `MultiPolygon` too — Port Phillip Bay ships as a MultiPolygon and the old `geometry-type == Polygon` filter would have dropped it even with the source registered.
+- **Proof:** unit — `src/map/style.test.ts` "every layer references a registered source": every layer of the full style has a source, for every dataset alone and for all 512 combinations of the scenery datasets (5 of these tests fail on the unfixed code). Browser — pixel samples after settle at the overview (`r2-pixel-samples.json`; screenshot pixels decoded in the page): Port Phillip Bay [144.95, −38.30] **#cfe2f5** (was #ffffff) at 1280×800, 1024×768 and 390×844; Royal Park: the brief's ≈ [144.955, −37.781] falls in a hole of the park polygon and, at 1280×800, under the central-city target marker — the park's west part samples **#cfe6c4** at 1024×768 and **#cfe6c4** at 1280×800 in the transition band (before: #f4f6f8); the regional context just north of the perimeter [144.72, −37.40] (inside Macedon Ranges Shire per the shipped file — Mitchell lies east of 144.87 there) **#f0f2f5**, a faint grey-blue between the regional fill #eef0f3 and white (was #ffffff); a Mitchell-interior point 4.8 km outside the perimeter **#eef0f3**. The three style errors are gone from the console (remaining 404s: the optional central-city-context / central-precincts files and rent.json, fail-closed by design).
+
+### 2. Palette amendment (CONTRACTS §5.6 as amended; names unchanged)
+`canvas #ffffff` · `land #f5f4ec` · `water #cfe2f5` / `waterLine #a9c9e8` · `park #cfe6c4` · `regionalLand #eef0f3` / `regionalOutline #dde2e7` · `perimeter #1f7a8c` · `councilLabel #1d2f4e` (semibold) · `centralCity` / `centralCityInk` / `centreDot #1f3a5f` (target marker ring + dot, navy pill with white text, navy dots in a white halo) · `lockLabel #5c6270` (the amendment's #6b7280 measured 4.23:1 on the regional fill; 6.11:1 on white, 5.35:1 on the regional fill) · new `accentTeal #1f7a8c` (for Agent C's `--u-map-teal`) and `accentText #1a4fd6` (hovered locality name). CSS variables of the overlays are mirrored in `MapView.css` and guarded by `src/map/theme.test.ts` (26 variables, fails on drift).
+
+**Contrast recomputed on every fill (WCAG 2.x; fills: canvas, land, water, park, regional, plus the hover / selection / central-city / precinct tints) — `src/map/theme.test.ts` recomputes every pair:**
+| Label | Worst fill | Ratio |
+|---|---|---|
+| council names, full emphasis | selection tint | 9.70 (12.13 on land) |
+| council names at the transition floor (opacity 0.75, was 0.68) | selection tint | 5.05 (land 5.76, water 5.12, park 5.13) |
+| locality `label` | selection tint | 4.72 (water 4.92, land 5.90) |
+| future-centre name | selection tint | 4.72 |
+| water caption | selection tint | 4.79 (water 4.99) |
+| park name | selection tint | 4.56 (park 4.72) |
+| street name | selection tint | 4.85 |
+| centre name | selection tint | 8.23 |
+| precinct name | selection tint | 5.04 |
+| station name (`text`) | selection tint | 12.20 |
+| hovered locality (`accentText`) | selection tint | 4.86 |
+| lock caption | regional fill | 5.35 (6.11 on its white pill) |
+| callout pill, white on navy | — | 11.48 |
+| perimeter (graphical, 3:1) | selection tint | 3.61 (land 4.51) |
+
+Deviations from the amendment's values, with the reason: `label` and `centreLabelFuture` #5c6270 → **#585e6a** and `waterLabel` #4f6478 → **#4a5f73** — the table values measured 4.43 / 4.44:1 on the selection tint (a neighbouring name overhanging a selected locality), below AA; `lockLabel` #6b7280 → **#5c6270** — 4.23:1 on the regional fill beneath the pill (Agent E's palette gate measures that fill too); the darker tones are imperceptibly different and clear every fill. `COUNCIL_FADE_FLOOR` 0.68 → 0.75 because the navy name at 0.68 measured 4.20:1 on the selection tint.
+
+### 3. The other deliverables
+- **Perimeter:** crisp teal above everything. A very soft shadow was built and then dropped: a blurred line layer under the perimeter cost ~3 s on the budget gate's software renderer (main content 8.4–8.8 s against 5.8 s without it).
+- **Central city:** target marker (ring + dot) on the geometry and a navy pill with white text beside it, leader to the target. With leader lines the inner cluster grew dense enough that the callout, placed after the council names, was pushed ~100 px (four rings) from the target; it now takes the registry pass right after the point symbols and before the council names, which route around it (REQUEST 1).
+- **Council names:** leader slots beyond the seven area slots (two rings on a phone, three on desktop) with a hairline leader to the anchor. Opening view: **1280×800 names 31 of 31** (was 27; floor 20, stretch ≥ 29), 1024×768 names 24 (was 18), 390×844 names 18 (was 13; floor 10); 0 locality names at the overview on all three.
+- **Lock markers (`src/layers/regional/locks.ts`, `Markers.tsx`):** placement rule derived from the shipped geometry — a regional council qualifies when a boundary vertex lies within ~1 km of the perimeter; its anchor is an interior point ~5 km outside the perimeter nearest the middle of the shared border, never closer than ~3 km (so never inside active coverage); the brief's councils (Mitchell, Macedon Ranges, Greater Geelong) rank first, then the longest shared border; at most three. On the real data: Mitchell [145.04035, −37.39538] 4.8 km, Macedon Ranges [144.76041, −37.44778] 4.9 km, Greater Geelong [144.44270, −37.98833] 4.9 km outside the perimeter. Shown: 2 at 1280×800 and 1024×768 (Greater Geelong's anchor sits under the desktop panel, so it is hidden there), 1 at 390×844. `role="img"`, `aria-label="Outside current MVP coverage"`, text "Outside MVP coverage" on a white pill; last pass of the collision registry; the ~130 ms placement runs from `requestIdleCallback` so it never competes with the opening view.
+- **Zoom controls:** round white 44 px buttons with a soft shadow (+, −) and a third, the **"Metropolitan view"** reset (`aria-label`, `data-testid="metropolitan-view"`) that fits the derived boundary again — `jumpTo` under `prefers-reduced-motion`, no store change. On phones the attribution control moves to 272 px so the taller stack does not cover its toggle.
+- **i18n:** `map.resetView` and `map.lockOutsideCoverage` (Agent C, PR #44) are consumed through `t()` after the merge; the lock marker's accessible name still falls back to its literal through `src/map/mapStrings.ts` (REQUEST 2).
+
+### 4. Commands run (this sandbox: 2 CPUs, Chromium 1260 headless / SwiftShader)
+| Command | Result |
+|---|---|
+| `npm run lint` | 157 files, 0 errors, 0 warnings |
+| `npm test` | **46 files passed, 1 failed** — 464 tests passed, 2 failed, 1 skipped. The two failures are Agent C's `src/design/brand.test.tsx` "is undefined while the map theme has no accentTeal token" and "does not write an inline value while the token is absent": they assert the token is absent, and this branch publishes `theme.accentTeal` as the coordinator asked (REQUEST 3) |
+| `npm run build` | ok (`tsc --noEmit` clean; `MapCanvas-*.js` 1 089 KB / 290 KB gz) |
+| `E2E_PORT=4186 npx playwright test --project=chromium-desktop --project=chromium-phone` (final tree) | **53 passed, 2 failed, 3 skipped** (the skips are the other engines' projects). Both failures are `a11y.e2e.ts` "map labels and the callout reach 4.5:1" (desktop and phone): the gate measures the callout's white text against the map's land/white surface (1.0:1) and cannot see the navy pill it sits on — **superseded by the palette amendment** (white on navy 11.5:1); Agent E's new `palette.e2e.ts` gate, which measures the actual grounds, passes on this build. Not a regression. Budget gate on the phone: 5669 ms on the final run (five runs on this branch 5669–6292 ms; three runs on the base `ed4de8e` in the same sandbox 5559–6278 ms — the sandbox itself spans the 6 s bar; CI is the authority) |
+| Agent E's new gates from `origin/agent/e-qa-fidelity` (`scenery.e2e.ts`, `palette.e2e.ts`, the updated `overview.e2e.ts` incl. the no-overlap gate), run locally against this build with E's files checked out temporarily (never committed) | **all pass on both Chromium projects**: bay blue / Royal Park green / regional not white / land distinct from white / no third-party requests / park at the locality band; council and locality contrast on land, water, park and regional fills; perimeter tone at boundary vertices; lock markers ≤ 3, named, outside coverage; reset button "Metropolitan view"; reduced motion; no council label, callout, centre label or marker dot overlaps another at the overview (the R3 defect does not reproduce on this build) |
+
+### 5. Evidence (`docs/progress/evidence/B-MAP-LAYERS/`, 10 files, each < 400 KB; the earlier sessions' captures stay in git history at `011a26b`)
+`r2-before-overview-{1280x800,1024x768,390x844}-ed4de8e.png` · `r2-after-overview-{…}-a8abd0b.png` · `r2-before-after-states-{1280x800,1024x768,390x844}.png` (transition / locality / inner-city, before beside after, reduced to fit the file budget — full-size state captures of the integrated tree are Agent E's `docs/qa/`) · `r2-pixel-samples.json` (every sample above and below, with camera, counts and the live style's layer list before and after).
+
+### 6. REQUESTs
+1. **REQUEST → orchestrator (CONTRACTS §5.3 pass order):** change "council labels, CBD callout, centre labels (each yielding to the ones before)" to "point symbols, the central-city callout (the second half of the central-city marker, placed beside its target), council labels, centre labels …" — what `src/map/overlay.ts` and `MapCanvas.tsx` now do; without it the pill is pushed rings away from its target by council names.
+2. **REQUEST → Agent C (`src/i18n/en.ts`):** `"map.lockAriaLabel": "Outside current MVP coverage"` — the lock marker's accessible name (spec §10 wording); until it lands the literal stand-in in `src/map/mapStrings.ts` is used.
+3. **REQUEST → Agent C (`src/design/brand.test.tsx`):** the two "token absent" cases need a mocked theme without `accentTeal` now that `src/map/theme.ts` publishes it (`#1f7a8c`), as the coordinator asked; the bridge itself (`brand.ts`) needs no change.
+4. **REQUEST → Agent E (`tests/e2e/helpers.ts` `mercatorLat`):** the inverse is `(atan(sinh(y)) * 2 − π/2)`, which returns `2·lat − 90°`; it should be `(atan(sinh(y)) * 180) / π`. The lock-marker gate un-projects the Mitchell marker [145.040, −37.395] to [145.040, −164.791] and reports "sits on a regional LGA" as failing; with the correct inverse the point is inside Mitchell Shire, 4.8 km outside the perimeter. No other gate calls `unproject`.
+5. **Note → Agent E:** `a11y.e2e.ts` "map labels and the callout reach 4.5:1" should measure `.cbd-callout` against its own background (`getComputedStyle(el).backgroundColor`) or leave it to `palette.e2e.ts`.
+
+### 7. Risks and follow-up
+- Water paints above the fade everywhere (contract order), so thin regional rivers show faintly across the dissolving context; the bays are the point of that order and the rivers are quiet, but a split layer (regional water under the fade) would be cleaner if the owner wants it.
+- `label` / `waterLabel` / `centreLabelFuture` / `lockLabel` differ from the amendment's table values by a hair for AA on every fill (§2); `docs/SPEC-COMPLIANCE.md` should cite #585e6a / #4a5f73 / #5c6270.
+- The budget gate is at the bar in this sandbox on both the base and this branch; the deferral of the lock placement and the dropped shadow are the two keeps.
+
+### 8. Pull request
+PR #47 — https://github.com/assadigit/Urbanica/pull/47 (`agent/b-map-fidelity` → `integration/visual-fidelity`), head `67990cf` + this link.
+
+### 9. Next step once this PR merges
+None pending on this lane; after Agent C adds `map.lockAriaLabel`, `src/map/mapStrings.ts` collapses to a `t()` call.

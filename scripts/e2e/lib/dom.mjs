@@ -268,3 +268,169 @@ export function shellColor(name) {
   const value = getComputedStyle(shell).getPropertyValue(name).trim();
   return value === "" ? null : value;
 }
+
+/**
+ * Screen anchors of the visible strategic-centre markers (the contract
+ * hook .centre-marker[data-centre-id], CONTRACTS §5.2). The app centres
+ * each marker on its projected point with
+ * `translate(-50%, -50%) translate(Xpx, Ypx)`, so the centre of the
+ * marker's box IS the projected [lng, lat] of the feature with that id.
+ * The explicit translate is returned too: when it disagrees with the box
+ * centre the anchor is no longer the box centre and the caller must stop
+ * (a constant offset would otherwise shift every projected sample
+ * silently). Overlays other than the markers are never used.
+ *
+ * @returns {{id: string, x: number, y: number, tx: number|null, ty: number|null}[]}
+ */
+export function markerAnchors() {
+  const shown = (element) => {
+    const style = getComputedStyle(element);
+    if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) return false;
+    const rect = element.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  };
+  const out = [];
+  for (const marker of document.querySelectorAll(".centre-marker[data-centre-id]")) {
+    if (!shown(marker)) continue;
+    const rect = marker.getBoundingClientRect();
+    const match = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(marker.style.transform ?? "");
+    out.push({
+      id: marker.getAttribute("data-centre-id") ?? "",
+      x: rect.x + rect.width / 2,
+      y: rect.y + rect.height / 2,
+      tx: match ? Number(match[1]) : null,
+      ty: match ? Number(match[2]) : null,
+    });
+  }
+  return out;
+}
+
+/**
+ * Shows or hides every DOM overlay inside MapLibre's container except the
+ * canvas: the labels, markers and callouts the app renders above the
+ * canvas, and MapLibre's own controls. With them hidden a page
+ * screenshot shows what MapLibre PAINTED — the object of the scenery
+ * gates — instead of a label that happens to sit over a sample point.
+ * Purely visual (visibility), restored by the same call with `false`.
+ * @param {boolean} on
+ * @returns {number} how many overlay roots are hidden
+ */
+export function setCanvasOnly(on) {
+  const id = "e2e-canvas-only";
+  let style = document.getElementById(id);
+  if (on && !style) {
+    style = document.createElement("style");
+    style.id = id;
+    style.textContent =
+      ".maplibregl-map > :not(.maplibregl-canvas-container) { visibility: hidden !important; }";
+    document.head.appendChild(style);
+  } else if (!on && style) {
+    style.remove();
+  }
+  return on ? document.querySelectorAll(".maplibregl-map > :not(.maplibregl-canvas-container)").length : 0;
+}
+
+/**
+ * Decodes a PNG screenshot INSIDE the page (an <img> drawn into an
+ * offscreen 2D canvas — no PNG decoder dependency) and summarises
+ * rectangular pixel patches of it.
+ *
+ * Patch boxes are given in CSS pixels (the viewport coordinates the
+ * projection produces); the screenshot's own scale (device pixels per
+ * CSS pixel, 2 on the emulated phone) converts them. Every patch
+ * reports its size in device pixels, the per-channel median colour, how
+ * many pixels fall into each colour class and the most frequent exact
+ * colours.
+ *
+ * Classes (per device pixel, RGB): `white` (every channel ≥ 252),
+ * `dark` (every channel < 120: text, dots, lines), `blue` (b > r + 10
+ * and b ≥ g: a water fill), `green` (g > r + 8 and g > b + 8: a park
+ * fill), `other` (land, regional, outlines, anti-aliased edges). The
+ * blue/green rules hold for both the previous palette (water #dce7f2,
+ * park #d5e8cf) and the round-2 amendment (water #cfe2f5, park
+ * #cfe6c4) and reject the land (#f4f6f8, #f5f4ec) and regional
+ * (#eef0f3) tones.
+ *
+ * @param {{b64: string, patches: {id: string, x1: number, y1: number, x2: number, y2: number}[]}} input
+ * @returns {Promise<{image: [number, number], scale: [number, number], patches: object[]}>}
+ */
+export async function samplePatches({ b64, patches }) {
+  const image = new Image();
+  await new Promise((resolve, reject) => {
+    image.onload = resolve;
+    image.onerror = () => reject(new Error("the screenshot could not be decoded"));
+    image.src = `data:image/png;base64,${b64}`;
+  });
+  const canvas = document.createElement("canvas");
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  context.drawImage(image, 0, 0);
+  const sx = image.width / window.innerWidth;
+  const sy = image.height / window.innerHeight;
+  const pixelClass = (r, g, b) => {
+    if (r >= 252 && g >= 252 && b >= 252) return "white";
+    if (Math.max(r, g, b) < 120) return "dark";
+    if (b > r + 10 && b >= g) return "blue";
+    if (g > r + 8 && g > b + 8) return "green";
+    return "other";
+  };
+  const out = [];
+  for (const patch of patches) {
+    const x1 = Math.max(0, Math.round(patch.x1 * sx));
+    const y1 = Math.max(0, Math.round(patch.y1 * sy));
+    const x2 = Math.min(image.width, Math.round(patch.x2 * sx));
+    const y2 = Math.min(image.height, Math.round(patch.y2 * sy));
+    const width = Math.max(1, x2 - x1);
+    const height = Math.max(1, y2 - y1);
+    const data = context.getImageData(x1, y1, width, height).data;
+    const channels = [[], [], []];
+    const classes = { white: 0, dark: 0, blue: 0, green: 0, other: 0 };
+    const histogram = new Map();
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i];
+      const g = data[i + 1];
+      const b = data[i + 2];
+      channels[0].push(r);
+      channels[1].push(g);
+      channels[2].push(b);
+      classes[pixelClass(r, g, b)] += 1;
+      const key = `${r},${g},${b}`;
+      histogram.set(key, (histogram.get(key) ?? 0) + 1);
+    }
+    const median = channels.map((values) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)]);
+    out.push({
+      id: patch.id,
+      box: [x1, y1, width, height],
+      median,
+      classes,
+      top: [...histogram.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4)
+        .map(([colour, count]) => ({ colour, count })),
+    });
+  }
+  return { image: [image.width, image.height], scale: [sx, sy], patches: out };
+}
+
+/**
+ * The transition durations (ms) that currently apply to the selected
+ * elements, animation-duration included: what a reduced-motion visitor
+ * would still see.
+ * @param {string} selector
+ * @returns {number[]} durations in ms, one per visible element
+ */
+export function transitionDurations(selector) {
+  const out = [];
+  for (const element of document.querySelectorAll(selector)) {
+    const style = getComputedStyle(element);
+    if (style.display === "none") continue;
+    const toMs = (value) => {
+      if (value.endsWith("ms")) return Number.parseFloat(value);
+      if (value.endsWith("s")) return Number.parseFloat(value) * 1000;
+      return 0;
+    };
+    out.push(Math.max(toMs(style.transitionDuration.split(",")[0]), toMs(style.animationDuration.split(",")[0])));
+  }
+  return out;
+}

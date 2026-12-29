@@ -185,7 +185,7 @@ Labels, callouts and markers are DOM overlays (no glyph server), `aria-hidden="t
 | `locality` | 10.5 ≤ z < 13 | Locality names primary; council names hidden or faint. |
 | `detail` | z ≥ 13 | Existing street, station and park detail; precinct labels inside central Melbourne. |
 
-Collision priority in the registry (`src/map/overlay.ts`, pass order): overview — council labels, CBD callout, centre labels (each yielding to the ones before). Locality labels always yield to these and never render in the overview band. Fades honour `prefers-reduced-motion`.
+Collision priority in the registry (`src/map/overlay.ts`, pass order, visual-fidelity round): point symbols (centre markers), the central-city callout, council labels, centre labels (each yielding to the ones before) — so leader-lined council names can never push the callout off its target. Locality labels always yield to these and never render in the overview band. Fades honour `prefers-reduced-motion`.
 
 ### 5.4 Opening view
 

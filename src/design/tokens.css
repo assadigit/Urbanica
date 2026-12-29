@@ -15,6 +15,17 @@
 	--u-accent: #1a5cff;
 	--u-accent-ink: #0b46d1; /* accent darkened for small text on white */
 	--u-accent-soft: #e9f0ff; /* pale blue fill for a selected suburb */
+
+	/* Brand teal (visual-fidelity round, palette §2 `accentTeal`): the logo
+	   mark, the brand dot, the "31 council areas" pill and the decorative
+	   skyline. The map theme owns the value (Agent B, src/map/theme.ts);
+	   that token is not on every branch this shell builds against, so the
+	   literal here is the fallback and src/design/brand.ts publishes
+	   theme.accentTeal over it as soon as it exists. Same value as the
+	   metropolitan perimeter, so shell and map read as one brand. */
+	--u-map-teal: #1f7a8c;
+	--u-teal-soft: #e7f1f3; /* pale teal fill (the pill) */
+	--u-teal-ink: #14505c; /* teal darkened for small text on --u-teal-soft (7.8:1) and on white */
 	--u-bg: #f5f5f7; /* soft-white: search field, chips, hover rows, page ground */
 	--u-surface: #ffffff; /* white: cards, tiles, controls */
 	--u-panel: #ffffff; /* floating panel, sheet, header — opaque */
