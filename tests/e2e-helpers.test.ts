@@ -139,12 +139,14 @@ const STYLE = {
   layers: [
     { id: "freeway-casing", type: "line", source: "detail", "source-layer": "roads" },
     { id: "freeway-fill", type: "line", source: "detail", "source-layer": "roads", minzoom: 14, maxzoom: 16 },
-    { id: "train-line", type: "line", source: "train-lines", layout: { visibility: "visible" } },
+    { id: "train-line", type: "line", source: "transit-train", layout: { visibility: "visible" } },
     { id: "stop-label", type: "symbol", source: "detail", "source-layer": "stops", minzoom: 15.5 },
   ],
   sources: {
     detail: { type: "vector", tiles: ["urbanica-tiles://detail/{z}/{x}/{y}.pbf"] },
-    "train-lines": { type: "geojson", data: "/data/transit/train-lines.geojson" },
+    // Agent B's shape: the fetched lines themselves, identified by the contract id (§6.1)
+    "transit-train": { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+    // the fixture-era shape: a URL
     "bus-lines": { type: "geojson", data: "/data/transit/bus-lines.geojson" },
   },
 };
@@ -198,10 +200,10 @@ describe("reading the style through the hook", () => {
   it("finds the detail and transit sources by their data", () => {
     expect(detailSources()).toBeNull();
     hook();
-    expect(detailSources()).toEqual({ detail: "detail", train: "train-lines", tram: null, bus: "bus-lines" });
+    expect(detailSources()).toEqual({ detail: "detail", train: "transit-train", tram: null, bus: "bus-lines" });
     expect(layersForSourceLayer("roads")).toEqual({ line: ["freeway-casing", "freeway-fill"], fill: [], circle: [], symbol: [], other: [] });
     expect(layersForSourceLayer("stops").symbol).toEqual(["stop-label"]);
-    expect(layersForSource("train-lines").line).toEqual(["train-line"]);
+    expect(layersForSource("transit-train").line).toEqual(["train-line"]);
     expect(layerRanges(["freeway-fill", "stop-label", "train-line"])).toEqual([
       { id: "freeway-fill", minzoom: 14, maxzoom: 16, visibility: "visible" },
       { id: "train-line", minzoom: null, maxzoom: null, visibility: "visible" },
@@ -214,7 +216,7 @@ describe("reading the style through the hook", () => {
     const features = [
       { layer: { id: "freeway-fill" }, source: "detail", sourceLayer: "roads", properties: { kind: "freeway", name: "CityLink" } },
       { layer: { id: "freeway-casing" }, source: "detail", sourceLayer: "roads", properties: { kind: "street" } },
-      { layer: { id: "train-line" }, source: "train-lines", properties: { mode: "train" } },
+      { layer: { id: "train-line" }, source: "transit-train", properties: { mode: "train" } },
     ];
     // like MapLibre, the fake honours the layers option and returns every layer's hits otherwise
     const query = vi.fn((_geometry: unknown, options: { layers?: string[] }) =>
@@ -224,7 +226,7 @@ describe("reading the style through the hook", () => {
     expect(renderedFeatures({ source: "detail", sourceLayer: "roads", kind: "freeway" })).toEqual([
       { layer: "freeway-fill", layerType: "line", source: "detail", sourceLayer: "roads", properties: { kind: "freeway", name: "CityLink" } },
     ]);
-    expect(renderedFeatures({ source: "train-lines" })).toHaveLength(1);
+    expect(renderedFeatures({ source: "transit-train" })).toHaveLength(1);
     expect(renderedFeatures({ layers: ["train-line"] })).toHaveLength(1);
     expect(query).toHaveBeenLastCalledWith(undefined, { layers: ["train-line"] });
     renderedFeatures({ box: [10, 20, 30, 40] });

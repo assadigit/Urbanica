@@ -62,3 +62,18 @@ Read docs/SPEC.md, orchestrator/CONTRACTS-DETAIL.md and docs/progress/E-DETAIL.m
  Test Files  49 passed (49)
       Tests  487 passed | 1 skipped (488)
    Duration  35.63s (environment 41%, tests 34%, import 23%, transform 2%, worker 1%)
+
+
+## Session 2 — 29 December 2026 (the published set)
+
+**AGENT E — DONE** (Chromium); Firefox and WebKit are blocked on this host and are CI items.
+
+- Merged `integration/map-detail` twice (to `7839af6`: Agent A's metropolitan set, Agent B's layers and session 3, Agent C's legend). Commits on `agent/e-detail`: `8858d52` (gates live) and the final commit with the captures, the reports and the `overview.e2e.ts` fix. No push, no PR, no server left running.
+- Files this session: `scripts/e2e/serve.mjs` (SPA fallback for every missing path), `scripts/e2e/lib/dom.mjs` (label readers, overlap measurement, source ids by §6.1), `tests/e2e/helpers.ts` (switch scoped to the visible surface; label helpers), `tests/e2e/detail.e2e.ts` (fixmes removed; DOM-label assertions; 12.51/14.51 thresholds), `tests/e2e/stations.e2e.ts`, `tests/e2e/detail-places.e2e.ts` (new), `tests/e2e/overview.e2e.ts` (JSON content type for the optional context file), `tests/e2e-helpers.test.ts`, `docs/qa/detail-*.png` (60) + `docs/qa/manifest.json`, `docs/QA-REPORT.md` (Round 3 section), this file.
+- Results: lint clean; `npm test` 52 files / 571 passed / 1 skipped; build ok; Chromium whole suite 166 passed / 0 failed (desktop + phone); label gate 0 landmark-station-shopping overlaps and 0 street overlaps on all 36 gated screens (60 screens measured, none with any overlap); budget 6289 ms standalone (over 6 s) and 5624 / 5605 ms in-suite (under). Details and the matrix: `docs/QA-REPORT.md` §R3-S2.
+- REQUEST (orchestrator): run the e2e matrix on CI for Firefox and WebKit — this host cannot launch WebKit (eight missing system libraries) and its Firefox never paints the map canvas (`map canvas painted — Timeout 30000ms`, 15/15 detail gates). REQUEST (Agent A / orchestrator): re-measure the phone budget on a CI runner; 6289 ms was measured once on this sandbox.
+- Decision: desktop captures over the 400 KB budget are stored at 0.75 scale (PNG, `storedScale` in the manifest) rather than changed in format.
+- Next step: on CI, `E2E_PORT=4184 npx playwright test` on all six projects; paste the Firefox and WebKit columns and the budget number into `docs/QA-REPORT.md` §R3-S2.4/§R3-S2.6.
+
+### Prompt for a follow-up session
+Read docs/SPEC.md, orchestrator/CONTRACTS-DETAIL.md and docs/progress/E-DETAIL.md. You are Agent E (QA) for the map-detail round, worktree `worktrees/e-detail`, branch `agent/e-detail`, port 4184. Merge `origin/integration/map-detail`, run the whole e2e suite on all six Playwright projects on a host with WebKit's libraries and a Firefox that paints WebGL, record the matrix and the phone budget number in docs/QA-REPORT.md §R3-S2, and close the open items there. Do not push, do not open a PR, do not run npm install.
