@@ -58,7 +58,9 @@ export default defineConfig({
 		trace: "retain-on-failure",
 	},
 	webServer: {
-		command: `npm run build && node scripts/e2e/serve.mjs --port ${PORT}${fixtureArg}`,
+		// E2E_SKIP_BUILD=1 serves the existing dist/ without rebuilding —
+		// for repeated local runs on constrained machines (CI always builds)
+		command: `${process.env.E2E_SKIP_BUILD ? "" : "npm run build && "}node scripts/e2e/serve.mjs --port ${PORT}${fixtureArg}`,
 		url: baseURL,
 		reuseExistingServer: false,
 		timeout: 120_000,

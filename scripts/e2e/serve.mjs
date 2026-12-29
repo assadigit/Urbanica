@@ -121,9 +121,14 @@ const server = createServer((request, response) => {
     if (existsSync(file) && statSync(file).isFile()) {
       serve(request, response, file);
     } else {
-      // absent from the fixture = the missing-tile / missing-file path
-      response.writeHead(404, { "content-type": "text/plain" });
-      response.end("not found");
+      // absent from the fixture = the missing-tile path. Cloudflare's
+      // `single-page-application` fallback answers 200 text/html here (as
+      // measured on the live deploy for /data/detail.json), and the
+      // urbanica-tiles protocol handler must turn that into an empty tile
+      // (CONTRACTS-DETAIL §4). The stub serves the same shape so the e2e
+      // gates exercise the production path, not a local 404 shortcut.
+      response.writeHead(200, { "content-type": types[".html"], "cache-control": "no-store" });
+      createReadStream(path.join(root, "index.html")).pipe(response);
     }
     return;
   }
