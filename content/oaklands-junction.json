@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Beyond urban growth boundary",
+      "source": "https://en.wikipedia.org/wiki/Oaklands_Junction",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -32,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Oaklands Park housing estate",
+      "source": "https://en.wikipedia.org/wiki/Oaklands_Junction",
+      "date": "2026-12-29"
     }
   }
 }

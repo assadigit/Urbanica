@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "No residents recorded 2021",
+      "source": "https://en.wikipedia.org/wiki/Quandong,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Locality, City of Wyndham",
+      "source": "https://en.wikipedia.org/wiki/Quandong,_Victoria",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -23,10 +29,16 @@
       "date": "2026-12-29"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Edible bush fruit namesake",
+      "source": "https://en.wikipedia.org/wiki/Quandong,_Victoria",
+      "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Zero population, 2021 census",
+      "source": "https://en.wikipedia.org/wiki/Quandong,_Victoria",
+      "date": "2026-12-29"
     }
   }
 }

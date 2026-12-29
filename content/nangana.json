@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "54 residents, no centre",
+      "source": "https://en.wikipedia.org/wiki/Nangana,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -28,10 +31,16 @@
       "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Shares postcode with Cockatoo",
+      "source": "https://en.wikipedia.org/wiki/Nangana,_Victoria",
+      "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "No official town centre",
+      "source": "https://en.wikipedia.org/wiki/Nangana,_Victoria",
+      "date": "2026-12-29"
     }
   }
 }
