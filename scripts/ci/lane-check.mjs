@@ -66,6 +66,7 @@ const pack = {
     "playwright.config.ts",
     "scripts/e2e/",
     "docs/QA-REPORT.md",
+    "docs/SPEC-COMPLIANCE.md",
     "docs/qa/",
     "docs/progress/E-QA.md",
     "docs/progress/evidence/E-QA/",

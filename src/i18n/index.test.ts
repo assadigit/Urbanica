@@ -74,11 +74,15 @@ describe("i18n key completeness", () => {
 
 	/* Keys Agent B's map reads (CONTRACTS §6); they live here so every
 	   English string has one home, so they are exempt from the usage check
-	   and pinned by exact text instead. */
+	   and pinned by exact text instead. The last two are the visual-fidelity
+	   round's: the reset button's name and the lock marker's text
+	   (orchestrator/VISUAL-FIDELITY-ROUND.md §3, Agent B). */
 	const bOwned = {
 		"map.centreFlyTo": "Fly to {name}",
 		"map.centreFuture": "Future metropolitan activity centre",
 		"map.leader": "Central city",
+		"map.resetView": "Metropolitan view",
+		"map.lockOutsideCoverage": "Outside MVP coverage",
 	};
 
 	it("pins the keys Agent B consumes to their agreed text", () => {
@@ -112,5 +116,6 @@ describe("i18n key completeness", () => {
 		expect(placeholders("methodology.generated")).toEqual(["date"]);
 		expect(placeholders("methodology.localityCount")).toEqual(["count"]);
 		expect(placeholders("scope.centralCityAnchor")).toEqual(["name"]);
+		expect(placeholders("scope.pillCount")).toEqual(["count"]);
 	});
 });
