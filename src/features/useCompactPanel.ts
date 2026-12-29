@@ -32,3 +32,28 @@ export function useCompactPanel(): boolean {
 
 	return compact;
 }
+
+/* The phone breakpoint (max-width: 768px) is the project's bottom-sheet
+   convention, documented above and used by src/core/store.ts for the bus
+   overlay's first-visit default. */
+const PHONE_QUERY = "(max-width: 768px)";
+
+/** True on phone-width viewports, where the bottom sheet replaces the panel. */
+export function usePhoneLayout(): boolean {
+	const [phone, setPhone] = useState(() =>
+		typeof window === "undefined" || window.matchMedia === undefined
+			? false
+			: window.matchMedia(PHONE_QUERY).matches,
+	);
+
+	useEffect(() => {
+		if (window.matchMedia === undefined) return;
+		const mql = window.matchMedia(PHONE_QUERY);
+		const onChange = () => setPhone(mql.matches);
+		onChange();
+		mql.addEventListener("change", onChange);
+		return () => mql.removeEventListener("change", onChange);
+	}, []);
+
+	return phone;
+}

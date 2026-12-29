@@ -6,6 +6,7 @@ import { t } from "../i18n";
 import { theme } from "../map/theme";
 import { CouncilIndex } from "./CouncilIndex";
 import { KeyCentres } from "./KeyCentres";
+import { LayerControl } from "./LayerControl";
 import { Methodology } from "./Methodology";
 import { centralCityAnchor, hasExistingCentre, hasFutureCentre, type ScopeData } from "./scope";
 
@@ -98,6 +99,11 @@ export function ScopeCard({
 						</span>
 					)}
 				</div>
+				{/* The overlay layer control (map-detail round, CONTRACTS-DETAIL
+				    §9): one tick-untick row per detail layer group, above the
+				    coverage key — the detail layers are what a visitor can
+				    switch, the coverage below stays a static key. */}
+				<LayerControl />
 				{/* role="list" is deliberate: the global `ul { list-style: none }`
 				    makes Safari/VoiceOver drop list semantics without it. */}
 				<ul
