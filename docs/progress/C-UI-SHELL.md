@@ -380,7 +380,7 @@ Interface lane — no new external sources. The credited ones are the contract's
 
 ### 8. Commits and PR
 
-`49a56d08` (merge `integration/map-detail` `4d057257`), `f2dec6e2` (park green + credits), `694fd6b8` (this report + the first evidence set), then after the unblock: `0ad3be45` (merge with the parallel session's `3a4c5d9e` — the park conflict resolved to their mirror-test version, my pin dropped as redundant) and the re-verification commit. A **new pull request against `integration/map-detail`** carries the session-2 work (PR #69, session 1, was already merged as `2896c770`); its number is in the PR list on the branch, not guessed here.
+`49a56d08` (merge `integration/map-detail` `4d057257`), `f2dec6e2` (park green + credits), `694fd6b8` (this report + the first evidence set), then after the unblock: `0ad3be45` (merge with the parallel session's `3a4c5d9e` — the park conflict resolved to their mirror-test version, my pin dropped as redundant) and the re-verification commit. **PR #74** against `integration/map-detail` carries the session-2 work: https://github.com/assadigit/Urbanica/pull/74 (PR #69, session 1, was merged as `2896c770` before this push).
 
 ### 9. REQUESTs
 
