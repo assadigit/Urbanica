@@ -1,0 +1,41 @@
+{
+  "suburbId": "wattle-glen",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small township between suburban Diamond Creek and rural Hurstbridge, on the railway",
+    "source": "https://en.wikipedia.org/wiki/Wattle_Glen",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "General store meet-up",
+      "source": "https://en.wikipedia.org/wiki/Wattle_Glen",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "General store, few facilities",
+      "source": "https://en.wikipedia.org/wiki/Wattle_Glen",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Railway station",
+      "source": "https://en.wikipedia.org/wiki/Wattle_Glen",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Few local facilities",
+      "source": "https://en.wikipedia.org/wiki/Wattle_Glen",
+      "date": "2026-12-29"
+    }
+  }
+}

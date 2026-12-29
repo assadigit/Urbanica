@@ -1,0 +1,38 @@
+{
+  "suburbId": "ascot-vale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Showgrounds suburb between Maribyrnong River and Moonee Ponds Creek",
+    "source": "https://en.wikipedia.org/wiki/Ascot_Vale,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Craigieburn line; trams 57/59/82",
+      "source": "https://en.wikipedia.org/wiki/Ascot_Vale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Melbourne Showgrounds, Royal Show",
+      "source": "https://en.wikipedia.org/wiki/Ascot_Vale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Annual Royal Melbourne Show",
+      "source": "https://en.wikipedia.org/wiki/Ascot_Vale,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

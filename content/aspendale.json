@@ -1,0 +1,44 @@
+{
+  "suburbId": "aspendale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Beachside suburb named for racehorse Aspen, with Frankston line station",
+    "source": "https://en.wikipedia.org/wiki/Aspendale,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Station, Laura street shops",
+      "source": "https://en.wikipedia.org/wiki/Aspendale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Detached brick houses, units",
+      "source": "https://en.wikipedia.org/wiki/Aspendale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Frankston line, Aspendale station",
+      "source": "https://en.wikipedia.org/wiki/Aspendale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Aspendale Beach, lifesaving club",
+      "source": "https://en.wikipedia.org/wiki/Aspendale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Migratory birds, nearby wetlands",
+      "source": "https://en.wikipedia.org/wiki/Aspendale,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

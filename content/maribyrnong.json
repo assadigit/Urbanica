@@ -1,0 +1,38 @@
+{
+  "suburbId": "maribyrnong",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb around Highpoint, one of Australia's largest shopping centres, beside the Maribyrnong River",
+    "source": "https://en.wikipedia.org/wiki/Maribyrnong,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams 57, 82; buses",
+      "source": "https://en.wikipedia.org/wiki/Maribyrnong,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Highpoint, Jack's Magazine",
+      "source": "https://en.wikipedia.org/wiki/Maribyrnong,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Pipemakers Park, river trail",
+      "source": "https://en.wikipedia.org/wiki/Maribyrnong,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

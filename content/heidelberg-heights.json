@@ -1,0 +1,38 @@
+{
+  "suburbId": "heidelberg-heights",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb east of Heidelberg West with local shops and neighbourhood reserves",
+    "source": "https://www.victorianplaces.com.au/heidelberg-west-and-heidelberg-heights",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Local shops",
+      "source": "https://www.victorianplaces.com.au/heidelberg-west-and-heidelberg-heights",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Heidelberg Repatriation Hospital",
+      "source": "https://www.victorianplaces.com.au/heidelberg-west-and-heidelberg-heights",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Libraries at Ivanhoe, Rosanna",
+      "source": "https://en.wikipedia.org/wiki/Heidelberg_Heights",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "braybrook",
+  "guideLine": {
+    "status": "draft",
+    "value": "Former industrial suburb west of Footscray, redeveloped with housing and shopping centres",
+    "source": "https://en.wikipedia.org/wiki/Braybrook,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Ballarat Road fast-food strip",
+      "source": "https://en.wikipedia.org/wiki/Braybrook,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Townhouses on former factories",
+      "source": "https://en.wikipedia.org/wiki/Braybrook,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; Tottenham, Sunshine stations",
+      "source": "https://en.wikipedia.org/wiki/Braybrook,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Central West Plaza",
+      "source": "https://en.wikipedia.org/wiki/Braybrook,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Vampire fighter plane display",
+      "source": "https://en.wikipedia.org/wiki/Braybrook,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

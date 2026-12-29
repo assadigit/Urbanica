@@ -1,0 +1,44 @@
+{
+  "suburbId": "knoxfield",
+  "guideLine": {
+    "status": "draft",
+    "value": "Post-1950s suburb of tract housing estates between Ferntree Gully and Scoresby",
+    "source": "https://en.wikipedia.org/wiki/Knoxfield,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Ferntree Gully Road shops",
+      "source": "https://en.wikipedia.org/wiki/Knoxfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Tract housing, cul-de-sacs, units",
+      "source": "https://en.wikipedia.org/wiki/Knoxfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 753 to Bayswater",
+      "source": "https://en.wikipedia.org/wiki/Bayswater,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Athletics track, Gilbert Reserve",
+      "source": "https://en.wikipedia.org/wiki/Knoxfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Knox Skate, BMX park",
+      "source": "https://en.wikipedia.org/wiki/Knoxfield,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

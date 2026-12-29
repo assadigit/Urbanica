@@ -1,0 +1,29 @@
+{
+  "suburbId": "grangefields",
+  "guideLine": {
+    "status": "draft",
+    "value": "New gazetted-2017 suburb, formerly part of Rockbank",
+    "source": "https://en.wikipedia.org/wiki/Grangefields",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

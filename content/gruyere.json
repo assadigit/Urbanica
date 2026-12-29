@@ -1,0 +1,38 @@
+{
+  "suburbId": "gruyere",
+  "guideLine": {
+    "status": "draft",
+    "value": "Farming and orchard town 43 km north-east of Melbourne, named for cheese, with several wineries",
+    "source": "https://en.wikipedia.org/wiki/Gruyere,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Wineries",
+      "source": "https://en.wikipedia.org/wiki/Gruyere,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Farms, community hall, school",
+      "source": "https://en.wikipedia.org/wiki/Gruyere,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Wineries, dairying, fruit orchards",
+      "source": "https://en.wikipedia.org/wiki/Gruyere,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

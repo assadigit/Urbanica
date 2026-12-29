@@ -1,0 +1,35 @@
+{
+  "suburbId": "bentleigh-east",
+  "guideLine": {
+    "status": "draft",
+    "value": "Square-shaped suburb bisected by Centre Road, home to GESAC aquatic centre",
+    "source": "https://en.wikipedia.org/wiki/Bentleigh_East",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "GESAC aquatic centre",
+      "source": "https://en.wikipedia.org/wiki/Bentleigh_East",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Bailey Reserve skate park",
+      "source": "https://en.wikipedia.org/wiki/Bentleigh_East",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "suburbId": "tecoma",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small foothills suburb between Upwey and Belgrave, adjoining Sherbrooke Forest",
+    "source": "https://en.wikipedia.org/wiki/Tecoma,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Small foothills residential suburb",
+      "source": "https://en.wikipedia.org/wiki/Tecoma,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Tecoma railway station",
+      "source": "https://en.wikipedia.org/wiki/Tecoma,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Sherbrooke Forest, anti-McDonald's campaign",
+      "source": "https://en.wikipedia.org/wiki/Tecoma,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

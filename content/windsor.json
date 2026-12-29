@@ -1,41 +1,44 @@
 {
-	"suburbId": "windsor",
-	"guideLine": {
-		"status": "draft",
-		"value": "Once Prahran South: pubs, bars, boutiques and the National Institute of Circus Arts",
-		"source": "https://en.wikipedia.org/wiki/Windsor,_Victoria",
-		"date": "2026-12-29"
-	},
-	"tiles": {
-		"lifestyle": {
-			"status": "draft",
-			"value": "Pubs, bars, boutiques",
-			"source": "https://en.wikipedia.org/wiki/Windsor,_Victoria",
-			"date": "2026-12-29"
-		},
-		"affordability": {
-			"status": "placeholder"
-		},
-		"areaType": {
-			"status": "placeholder"
-		},
-		"transport": {
-			"status": "draft",
-			"value": "Sandringham line; four trams",
-			"source": "https://en.wikipedia.org/wiki/Windsor,_Victoria",
-			"date": "2026-12-29"
-		},
-		"knownFor": {
-			"status": "draft",
-			"value": "Circus arts institute, Aspro",
-			"source": "https://en.wikipedia.org/wiki/Windsor,_Victoria",
-			"date": "2026-12-29"
-		},
-		"essentials": {
-			"status": "draft",
-			"value": "Windsor Castle, Alehouse pubs",
-			"source": "https://en.wikipedia.org/wiki/Windsor,_Victoria",
-			"date": "2026-12-29"
-		}
-	}
+  "suburbId": "windsor",
+  "guideLine": {
+    "status": "draft",
+    "value": "Once Prahran South: pubs, bars, boutiques and the National Institute of Circus Arts",
+    "source": "https://en.wikipedia.org/wiki/Windsor,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Pubs, bars, boutiques",
+      "source": "https://en.wikipedia.org/wiki/Windsor,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Terraces, apartments, public tower",
+      "source": "https://en.wikipedia.org/wiki/Windsor,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Sandringham line; four trams",
+      "source": "https://en.wikipedia.org/wiki/Windsor,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Circus arts institute, Aspro",
+      "source": "https://en.wikipedia.org/wiki/Windsor,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Windsor Castle, Alehouse pubs",
+      "source": "https://en.wikipedia.org/wiki/Windsor,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
 }

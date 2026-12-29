@@ -1,0 +1,44 @@
+{
+  "suburbId": "woori-yallock",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town 56 km east of Melbourne on the Warburton Trail walk and cycle track",
+    "source": "https://en.wikipedia.org/wiki/Woori_Yallock",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shopping area",
+      "source": "https://en.wikipedia.org/wiki/Woori_Yallock",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "School, oval, shopping area",
+      "source": "https://en.wikipedia.org/wiki/Woori_Yallock",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Warburton Trail cycle track",
+      "source": "https://en.wikipedia.org/wiki/Woori_Yallock",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Warburton Trail, Woori Tigers",
+      "source": "https://en.wikipedia.org/wiki/Woori_Yallock",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Warburton Trail",
+      "source": "https://en.wikipedia.org/wiki/Woori_Yallock",
+      "date": "2026-12-29"
+    }
+  }
+}

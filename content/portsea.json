@@ -1,0 +1,41 @@
+{
+  "suburbId": "portsea",
+  "guideLine": {
+    "status": "draft",
+    "value": "Westernmost peninsula township beside Point Nepean, known for pier diving and surf beach",
+    "source": "https://en.wikipedia.org/wiki/Portsea,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Golf club, Portsea Polo",
+      "source": "https://en.wikipedia.org/wiki/Portsea,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Holiday-home seaside township",
+      "source": "https://en.wikipedia.org/wiki/Portsea,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Portsea Pier, Point Nepean",
+      "source": "https://en.wikipedia.org/wiki/Portsea,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Dive charters from pier",
+      "source": "https://en.wikipedia.org/wiki/Portsea,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

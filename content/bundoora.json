@@ -1,0 +1,44 @@
+{
+  "suburbId": "bundoora",
+  "guideLine": {
+    "status": "draft",
+    "value": "University suburb 15 km north-east, home to La Trobe University and Bundoora Park",
+    "source": "https://en.wikipedia.org/wiki/Bundoora",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "University Hill factory outlets",
+      "source": "https://en.wikipedia.org/wiki/Bundoora",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "University campus, business park",
+      "source": "https://en.wikipedia.org/wiki/Bundoora",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams 86, buses",
+      "source": "https://en.wikipedia.org/wiki/Melbourne_tram_route_86",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "La Trobe University, Matildas",
+      "source": "https://en.wikipedia.org/wiki/Bundoora",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Bundoora Park, Mount Cooper",
+      "source": "https://en.wikipedia.org/wiki/Bundoora",
+      "date": "2026-12-29"
+    }
+  }
+}

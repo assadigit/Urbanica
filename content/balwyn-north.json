@@ -1,0 +1,44 @@
+{
+  "suburbId": "balwyn-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Postwar suburb of family houses with Greythorn and Village shopping strips",
+    "source": "https://en.wikipedia.org/wiki/Balwyn_North,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "The Village, Greythorn shops",
+      "source": "https://en.wikipedia.org/wiki/Balwyn_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Postwar family houses",
+      "source": "https://en.wikipedia.org/wiki/Balwyn_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Tram 48 terminus, buses",
+      "source": "https://en.wikipedia.org/wiki/Balwyn_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Greythorn, Bellevue, Balwyn High",
+      "source": "https://en.wikipedia.org/wiki/Balwyn_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Koonung Creek Trail",
+      "source": "https://en.wikipedia.org/wiki/Balwyn_North,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

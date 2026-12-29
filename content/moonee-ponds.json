@@ -1,0 +1,41 @@
+{
+  "suburbId": "moonee-ponds",
+  "guideLine": {
+    "status": "draft",
+    "value": "District shopping and racing centre around Puckle Street",
+    "source": "https://en.wikipedia.org/wiki/Moonee_Ponds,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Puckle Street shops, cafes",
+      "source": "https://en.wikipedia.org/wiki/Moonee_Ponds,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Train station, trams 59/82",
+      "source": "https://en.wikipedia.org/wiki/Moonee_Ponds_Junction",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Moonee Valley Racecourse, Clocktower",
+      "source": "https://en.wikipedia.org/wiki/Moonee_Ponds,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Burke and Wills, 1860",
+      "source": "https://en.wikipedia.org/wiki/Moonee_Ponds,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

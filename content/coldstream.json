@@ -1,0 +1,44 @@
+{
+  "suburbId": "coldstream",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town 36 km north-east of Melbourne with Chandon winery and Dame Nellie Melba's Coombe Cottage",
+    "source": "https://en.wikipedia.org/wiki/Coldstream,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Chandon winery, brewery",
+      "source": "https://en.wikipedia.org/wiki/Coldstream,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Farms, small township",
+      "source": "https://en.wikipedia.org/wiki/Coldstream,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Passenger rail closed 1983",
+      "source": "https://en.wikipedia.org/wiki/Coldstream,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Chateau Yering, Coombe Cottage",
+      "source": "https://en.wikipedia.org/wiki/Coldstream,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Melba's Coombe Cottage",
+      "source": "https://en.wikipedia.org/wiki/Coldstream,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

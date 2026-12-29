@@ -1,0 +1,44 @@
+{
+  "suburbId": "highett",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb 2 km east of Port Phillip with strip shops by its station",
+    "source": "https://en.wikipedia.org/wiki/Highett,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Railway strip shopping",
+      "source": "https://en.wikipedia.org/wiki/Highett,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1950s houses, new apartments",
+      "source": "https://en.wikipedia.org/wiki/Highett,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Highett railway station",
+      "source": "https://en.wikipedia.org/wiki/Highett,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Turner Road sporting precinct",
+      "source": "https://en.wikipedia.org/wiki/Highett,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Waves Leisure Centre pool",
+      "source": "https://en.wikipedia.org/wiki/Highett,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

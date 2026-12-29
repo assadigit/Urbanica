@@ -1,0 +1,44 @@
+{
+  "suburbId": "noble-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "Multicultural suburb on the Pakenham/Cranbourne line with Douglas Street shopping strips",
+    "source": "https://en.wikipedia.org/wiki/Noble_Park,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Douglas Street cafés, restaurants",
+      "source": "https://en.wikipedia.org/wiki/Noble_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "High density of apartments",
+      "source": "https://en.wikipedia.org/wiki/Noble_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Pakenham/Cranbourne line; buses",
+      "source": "https://en.wikipedia.org/wiki/Noble_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Noble Park Aquatic Centre",
+      "source": "https://en.wikipedia.org/wiki/Noble_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Melbourne's largest water slide",
+      "source": "https://en.wikipedia.org/wiki/Noble_Park,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

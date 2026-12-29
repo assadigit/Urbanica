@@ -1,0 +1,41 @@
+{
+  "suburbId": "clyde",
+  "guideLine": {
+    "status": "draft",
+    "value": "Growth suburb around an old township, 48 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Clyde,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shopping on Clyde, Coles",
+      "source": "https://en.wikipedia.org/wiki/Clyde,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; no railway station",
+      "source": "https://en.wikipedia.org/wiki/Clyde,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Casey Fields complex nearby",
+      "source": "https://en.wikipedia.org/wiki/Clyde,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Original township, general store",
+      "source": "https://en.wikipedia.org/wiki/Clyde,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

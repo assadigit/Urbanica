@@ -1,0 +1,41 @@
+{
+  "suburbId": "gembrook",
+  "guideLine": {
+    "status": "draft",
+    "value": "Puffing Billy terminus town on the Dandenong Ranges edge, 65 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Gembrook",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Wineries",
+      "source": "https://en.wikipedia.org/wiki/Gembrook",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Puffing Billy; buses 695/840",
+      "source": "https://en.wikipedia.org/wiki/Gembrook",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Puffing Billy heritage railway",
+      "source": "https://en.wikipedia.org/wiki/Gembrook",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Kurth Kiln Regional Park",
+      "source": "https://en.wikipedia.org/wiki/Gembrook",
+      "date": "2026-12-29"
+    }
+  }
+}

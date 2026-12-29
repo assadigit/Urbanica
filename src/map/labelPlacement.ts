@@ -123,12 +123,18 @@ export function areaSlots(
 	}));
 }
 
-/** Rings of increasing distance for a leader-line callout, nearest first. */
+/**
+ * Rings of increasing distance for a leader-line callout, nearest first.
+ * `rings` bounds how far a name may travel from its anchor: the phone
+ * keeps to the near rings so names stay over their councils on a narrow
+ * screen; the desktop may reach further for the crowded inner cluster.
+ */
 export function calloutSlots(
 	anchor: Point,
 	w: number,
 	h: number,
 	gap: number,
+	rings = 3,
 ): Slot[] {
 	const slots: Slot[] = [];
 	const diagonals: [number, number][] = [
@@ -141,7 +147,7 @@ export function calloutSlots(
 		[1, -1],
 		[-1, -1],
 	];
-	for (const ring of [1, 2, 3]) {
+	for (let ring = 1; ring <= rings; ring++) {
 		for (const [dx, dy] of diagonals) {
 			const reach = ring === 1 ? 0 : (ring - 1) * 18;
 			const cx = anchor.x + dx * (gap + w / 2 + reach);

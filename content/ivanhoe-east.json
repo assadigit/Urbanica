@@ -1,0 +1,41 @@
+{
+  "suburbId": "ivanhoe-east",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small residential suburb centred on a Lower Heidelberg Road retail strip",
+    "source": "https://en.wikipedia.org/wiki/Ivanhoe_East",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Lower Heidelberg Road shops",
+      "source": "https://en.wikipedia.org/wiki/Ivanhoe_East",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Houses on large blocks",
+      "source": "https://en.wikipedia.org/wiki/Ivanhoe_East",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Ravenswood Italianate mansion",
+      "source": "https://en.wikipedia.org/wiki/Ivanhoe_East",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Library in neighbouring Ivanhoe",
+      "source": "https://en.wikipedia.org/wiki/Ivanhoe_East",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "hastings",
+  "guideLine": {
+    "status": "draft",
+    "value": "Gateway town on Western Port with marinas, pelican feeding and Stony Point line trains",
+    "source": "https://en.wikipedia.org/wiki/Hastings,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Waterfront cafe, boating, fishing",
+      "source": "https://en.wikipedia.org/wiki/Hastings,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Port and industrial town",
+      "source": "https://en.wikipedia.org/wiki/Hastings,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Stony Point line station",
+      "source": "https://en.wikipedia.org/wiki/Hastings,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Western Port marinas, pelicans",
+      "source": "https://en.wikipedia.org/wiki/Hastings,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Jacks Beach mangrove boardwalk",
+      "source": "https://en.wikipedia.org/wiki/Hastings,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

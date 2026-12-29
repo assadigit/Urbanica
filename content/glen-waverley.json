@@ -1,0 +1,44 @@
+{
+  "suburbId": "glen-waverley",
+  "guideLine": {
+    "status": "draft",
+    "value": "Transport hub and commercial district with Asian-influenced Kingsway dining and The Glen shopping centre",
+    "source": "https://en.wikipedia.org/wiki/Glen_Waverley",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Kingsway dining, The Glen",
+      "source": "https://en.wikipedia.org/wiki/Glen_Waverley",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1950s–70s houses, new apartments",
+      "source": "https://en.wikipedia.org/wiki/Glen_Waverley",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Glen Waverley line, buses",
+      "source": "https://en.wikipedia.org/wiki/Glen_Waverley",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "The Glen, Kingsway precinct",
+      "source": "https://en.wikipedia.org/wiki/Glen_Waverley",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Kingsway cinemas, eateries",
+      "source": "https://en.wikipedia.org/wiki/Glen_Waverley",
+      "date": "2026-12-29"
+    }
+  }
+}

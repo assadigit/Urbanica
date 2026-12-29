@@ -1,0 +1,38 @@
+{
+  "suburbId": "devon-meadows",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small town 50 km south-east of Melbourne, near the Five Ways intersection",
+    "source": "https://en.wikipedia.org/wiki/Devon_Meadows",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "General store, tennis club",
+      "source": "https://en.wikipedia.org/wiki/Devon_Meadows",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 795, 796 weekdays",
+      "source": "https://en.wikipedia.org/wiki/Devon_Meadows",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Devon Meadows Panthers football",
+      "source": "https://en.wikipedia.org/wiki/Devon_Meadows",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

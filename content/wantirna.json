@@ -1,0 +1,41 @@
+{
+  "suburbId": "wantirna",
+  "guideLine": {
+    "status": "draft",
+    "value": "Eastern Knox suburb, 24 km from the CBD, with Koomba Park bushland beside Dandenong Creek",
+    "source": "https://en.wikipedia.org/wiki/Wantirna",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Westfield Knox shopping centre",
+      "source": "https://en.wikipedia.org/wiki/Wantirna",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "EastLink; Burwood Highway interchange",
+      "source": "https://en.wikipedia.org/wiki/Wantirna",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Koomba Park, Jazz Museum",
+      "source": "https://en.wikipedia.org/wiki/Wantirna",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Australian Jazz Museum",
+      "source": "https://en.wikipedia.org/wiki/Wantirna",
+      "date": "2026-12-29"
+    }
+  }
+}

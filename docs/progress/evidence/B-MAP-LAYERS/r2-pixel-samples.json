@@ -1,0 +1,2942 @@
+{
+ "round": "visual fidelity round 2 (orchestrator/VISUAL-FIDELITY-ROUND.md)",
+ "method": "Playwright Chromium 1260 headless (SwiftShader), deviceScaleFactor 1, built app served by scripts/e2e/serve.mjs on 127.0.0.1:4186. States reached through public interfaces only (zoom buttons, search). The camera is read from the MapLibre instance for evidence; lng/lat are projected with the web-mercator formula and the screenshot pixel is decoded in the page (5x5 mode = the most frequent colour around the point). 'overlay' lists DOM overlay elements under the point (the scope card, a centre marker).",
+ "before": {
+  "commit": "ed4de8e (main)",
+  "viewports": {
+   "1280x800": {
+    "states": {
+     "overview": {
+      "camera": {
+       "zoom": 8.3368,
+       "lng": 145.0096,
+       "lat": -37.9202
+      },
+      "counts": {
+       "band": "overview",
+       "lgaLabels": 27,
+       "suburbLabels": 0,
+       "callout": 1,
+       "centresExisting": 10,
+       "lockMarkers": 0,
+       "resetButton": false
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "rgb": [
+         31,
+         31,
+         33
+        ],
+        "hex": "#1f1f21",
+        "mode5x5": [
+         35,
+         35,
+         37
+        ],
+        "overlay": [
+         "centre-marker",
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "rgb": [
+         31,
+         31,
+         33
+        ],
+        "hex": "#1f1f21",
+        "mode5x5": [
+         35,
+         35,
+         37
+        ],
+        "overlay": [
+         "centre-marker",
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.95,
+         -37.51
+        ],
+        "rgb": [
+         64,
+         139,
+         155
+        ],
+        "hex": "#408b9b",
+        "mode5x5": [
+         244,
+         246,
+         248
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "transition": {
+      "camera": {
+       "zoom": 10.3368,
+       "lng": 145.0092,
+       "lat": -37.9205
+      },
+      "counts": {
+       "band": "transition",
+       "lgaLabels": 17,
+       "suburbLabels": 49,
+       "callout": 1,
+       "centresExisting": 7,
+       "lockMarkers": 0,
+       "resetButton": false
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "rgb": [
+         244,
+         246,
+         248
+        ],
+        "hex": "#f4f6f8",
+        "mode5x5": [
+         244,
+         246,
+         248
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "rgb": [
+         244,
+         246,
+         248
+        ],
+        "hex": "#f4f6f8",
+        "mode5x5": [
+         244,
+         246,
+         248
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.95,
+         -37.51
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "locality": {
+      "camera": {},
+      "counts": {
+       "band": "locality",
+       "lgaLabels": 0,
+       "suburbLabels": 55,
+       "callout": 0,
+       "centresExisting": 0,
+       "lockMarkers": 0,
+       "resetButton": false
+      },
+      "samples": []
+     },
+     "inner-city": {
+      "camera": {},
+      "counts": {
+       "band": "detail",
+       "lgaLabels": 0,
+       "suburbLabels": 1,
+       "callout": 0,
+       "centresExisting": 0,
+       "lockMarkers": 0,
+       "resetButton": false
+      },
+      "samples": []
+     }
+    },
+    "styleLayers": [
+     "background \u2190 -",
+     "regional-fade \u2190 regional-fade",
+     "lgas-fill \u2190 lgas",
+     "lgas-outline \u2190 lgas",
+     "suburbs-fill \u2190 suburbs",
+     "suburbs-outline \u2190 suburbs",
+     "suburbs-hover \u2190 suburbs",
+     "suburbs-selected \u2190 suburbs",
+     "streets-casing \u2190 streets",
+     "streets-line \u2190 streets",
+     "metro-perimeter \u2190 metro-boundary",
+     "suburbs-selected-outline \u2190 suburbs"
+    ],
+    "consoleErrors": [
+     "error: Error: layers[8]: source \"water\" not found\n    at Dv (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:185104)\n    at Ev (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:184920)\n    at S7.setState (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:970:15250)\n    at oP._updateDiff (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154150)\n    at oP._diffStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154100)\n    at oP.setStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:152384)\n    at e._updateStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:221996)\n    at e.setProps (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:219429)\n    at http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:224944\n    at d1 (http://127.0.0.1:4186/assets/index-CL328e7K.js:9:93820)",
+     "error: Error: layers[9]: source \"water\" not found\n    at Dv (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:185104)\n    at Ev (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:184920)\n    at S7.setState (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:970:15250)\n    at oP._updateDiff (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154150)\n    at oP._diffStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154100)\n    at oP.setStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:152384)\n    at e._updateStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:221996)\n    at e.setProps (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:219429)\n    at http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:224944\n    at d1 (http://127.0.0.1:4186/assets/index-CL328e7K.js:9:93820)",
+     "error: Error: layers[10]: source \"parks\" not found\n    at Dv (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:185104)\n    at Ev (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:184920)\n    at S7.setState (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:970:15250)\n    at oP._updateDiff (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154150)\n    at oP._diffStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154100)\n    at oP.setStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:152384)\n    at e._updateStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:221996)\n    at e.setProps (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:219429)\n    at http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:224944\n    at d1 (http://127.0.0.1:4186/assets/index-CL328e7K.js:9:93820)"
+    ]
+   },
+   "1024x768": {
+    "states": {
+     "overview": {
+      "camera": {
+       "zoom": 7.7838,
+       "lng": 144.8655,
+       "lat": -37.9049
+      },
+      "counts": {
+       "band": "overview",
+       "lgaLabels": 18,
+       "suburbLabels": 0,
+       "callout": 1,
+       "centresExisting": 10,
+       "lockMarkers": 0,
+       "resetButton": false
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "rgb": [
+         244,
+         246,
+         248
+        ],
+        "hex": "#f4f6f8",
+        "mode5x5": [
+         244,
+         246,
+         248
+        ],
+        "overlay": [
+         "centre-marker",
+         "centre-marker",
+         "DIV"
+        ]
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "rgb": [
+         244,
+         246,
+         248
+        ],
+        "hex": "#f4f6f8",
+        "mode5x5": [
+         244,
+         246,
+         248
+        ],
+        "overlay": [
+         "centre-marker",
+         "centre-marker",
+         "DIV"
+        ]
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.95,
+         -37.51
+        ],
+        "rgb": [
+         82,
+         149,
+         164
+        ],
+        "hex": "#5295a4",
+        "mode5x5": [
+         244,
+         246,
+         248
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "transition": {
+      "camera": {
+       "zoom": 9.7838,
+       "lng": 144.8651,
+       "lat": -37.9051
+      },
+      "counts": {
+       "band": "transition",
+       "lgaLabels": 22,
+       "suburbLabels": 26,
+       "callout": 1,
+       "centresExisting": 9,
+       "lockMarkers": 0,
+       "resetButton": false
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "rgb": [
+         244,
+         246,
+         248
+        ],
+        "hex": "#f4f6f8",
+        "mode5x5": [
+         244,
+         246,
+         248
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "rgb": [
+         244,
+         246,
+         248
+        ],
+        "hex": "#f4f6f8",
+        "mode5x5": [
+         244,
+         246,
+         248
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.95,
+         -37.51
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "locality": {
+      "camera": {
+       "zoom": 10.7838,
+       "lng": 144.8654,
+       "lat": -37.905
+      },
+      "counts": {
+       "band": "locality",
+       "lgaLabels": 0,
+       "suburbLabels": 49,
+       "callout": 1,
+       "centresExisting": 3,
+       "lockMarkers": 0,
+       "resetButton": false
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.95,
+         -37.51
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "inner-city": {
+      "camera": {},
+      "counts": {
+       "band": "detail",
+       "lgaLabels": 0,
+       "suburbLabels": 1,
+       "callout": 0,
+       "centresExisting": 0,
+       "lockMarkers": 0,
+       "resetButton": false
+      },
+      "samples": []
+     }
+    },
+    "styleLayers": [
+     "background \u2190 -",
+     "regional-fade \u2190 regional-fade",
+     "lgas-fill \u2190 lgas",
+     "lgas-outline \u2190 lgas",
+     "suburbs-fill \u2190 suburbs",
+     "suburbs-outline \u2190 suburbs",
+     "suburbs-hover \u2190 suburbs",
+     "suburbs-selected \u2190 suburbs",
+     "streets-casing \u2190 streets",
+     "streets-line \u2190 streets",
+     "metro-perimeter \u2190 metro-boundary",
+     "suburbs-selected-outline \u2190 suburbs"
+    ],
+    "consoleErrors": [
+     "error: Error: layers[8]: source \"water\" not found\n    at Dv (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:185104)\n    at Ev (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:184920)\n    at S7.setState (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:970:15250)\n    at oP._updateDiff (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154150)\n    at oP._diffStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154100)\n    at oP.setStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:152384)\n    at e._updateStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:221996)\n    at e.setProps (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:219429)\n    at http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:224944\n    at d1 (http://127.0.0.1:4186/assets/index-CL328e7K.js:9:93820)",
+     "error: Error: layers[9]: source \"water\" not found\n    at Dv (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:185104)\n    at Ev (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:184920)\n    at S7.setState (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:970:15250)\n    at oP._updateDiff (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154150)\n    at oP._diffStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154100)\n    at oP.setStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:152384)\n    at e._updateStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:221996)\n    at e.setProps (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:219429)\n    at http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:224944\n    at d1 (http://127.0.0.1:4186/assets/index-CL328e7K.js:9:93820)",
+     "error: Error: layers[10]: source \"parks\" not found\n    at Dv (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:185104)\n    at Ev (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:184920)\n    at S7.setState (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:970:15250)\n    at oP._updateDiff (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154150)\n    at oP._diffStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154100)\n    at oP.setStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:152384)\n    at e._updateStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:221996)\n    at e.setProps (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:219429)\n    at http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:224944\n    at d1 (http://127.0.0.1:4186/assets/index-CL328e7K.js:9:93820)"
+    ]
+   },
+   "390x844": {
+    "states": {
+     "overview": {
+      "camera": {
+       "zoom": 7.2015,
+       "lng": 145.3179,
+       "lat": -37.972
+      },
+      "counts": {
+       "band": "overview",
+       "lgaLabels": 13,
+       "suburbLabels": 0,
+       "callout": 1,
+       "centresExisting": 10,
+       "lockMarkers": 0,
+       "resetButton": false
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "rgb": [
+         253,
+         254,
+         255
+        ],
+        "hex": "#fdfeff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "centre-marker",
+         "centre-marker",
+         "DIV"
+        ]
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "rgb": [
+         221,
+         225,
+         231
+        ],
+        "hex": "#dde1e7",
+        "mode5x5": [
+         217,
+         221,
+         228
+        ],
+        "overlay": [
+         "centre-marker",
+         "centre-marker",
+         "DIV"
+        ]
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "rgb": [
+         221,
+         225,
+         231
+        ],
+        "hex": "#dde1e7",
+        "mode5x5": [
+         217,
+         221,
+         228
+        ],
+        "overlay": [
+         "centre-marker",
+         "centre-marker",
+         "DIV"
+        ]
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.95,
+         -37.51
+        ],
+        "rgb": [
+         51,
+         132,
+         149
+        ],
+        "hex": "#338495",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "transition": {
+      "camera": {
+       "zoom": 10.2015,
+       "lng": 145.3186,
+       "lat": -37.9716
+      },
+      "counts": {
+       "band": "transition",
+       "lgaLabels": 3,
+       "suburbLabels": 27,
+       "callout": 0,
+       "centresExisting": 3,
+       "lockMarkers": 0,
+       "resetButton": false
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.95,
+         -37.51
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "locality": {
+      "camera": {},
+      "counts": {
+       "band": "locality",
+       "lgaLabels": 0,
+       "suburbLabels": 13,
+       "callout": 0,
+       "centresExisting": 1,
+       "lockMarkers": 0,
+       "resetButton": false
+      },
+      "samples": []
+     },
+     "inner-city": {
+      "camera": {},
+      "counts": {
+       "band": "detail",
+       "lgaLabels": 0,
+       "suburbLabels": 1,
+       "callout": 1,
+       "centresExisting": 1,
+       "lockMarkers": 0,
+       "resetButton": false
+      },
+      "samples": []
+     }
+    },
+    "styleLayers": [
+     "background \u2190 -",
+     "regional-fade \u2190 regional-fade",
+     "lgas-fill \u2190 lgas",
+     "lgas-outline \u2190 lgas",
+     "suburbs-fill \u2190 suburbs",
+     "suburbs-outline \u2190 suburbs",
+     "suburbs-hover \u2190 suburbs",
+     "suburbs-selected \u2190 suburbs",
+     "streets-casing \u2190 streets",
+     "streets-line \u2190 streets",
+     "metro-perimeter \u2190 metro-boundary",
+     "suburbs-selected-outline \u2190 suburbs"
+    ],
+    "consoleErrors": [
+     "error: Error: layers[8]: source \"water\" not found\n    at Dv (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:185104)\n    at Ev (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:184920)\n    at S7.setState (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:970:15250)\n    at oP._updateDiff (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154150)\n    at oP._diffStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154100)\n    at oP.setStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:152384)\n    at e._updateStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:221996)\n    at e.setProps (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:219429)\n    at http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:224944\n    at d1 (http://127.0.0.1:4186/assets/index-CL328e7K.js:9:93820)",
+     "error: Error: layers[9]: source \"water\" not found\n    at Dv (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:185104)\n    at Ev (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:184920)\n    at S7.setState (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:970:15250)\n    at oP._updateDiff (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154150)\n    at oP._diffStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154100)\n    at oP.setStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:152384)\n    at e._updateStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:221996)\n    at e.setProps (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:219429)\n    at http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:224944\n    at d1 (http://127.0.0.1:4186/assets/index-CL328e7K.js:9:93820)",
+     "error: Error: layers[10]: source \"parks\" not found\n    at Dv (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:185104)\n    at Ev (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:2:184920)\n    at S7.setState (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:970:15250)\n    at oP._updateDiff (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154150)\n    at oP._diffStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:154100)\n    at oP.setStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:152384)\n    at e._updateStyle (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:221996)\n    at e.setProps (http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:219429)\n    at http://127.0.0.1:4186/assets/MapCanvas-CBuOGZmz.js:974:224944\n    at d1 (http://127.0.0.1:4186/assets/index-CL328e7K.js:9:93820)"
+    ]
+   }
+  }
+ },
+ "after": {
+  "commit": "a8abd0b (agent/b-map-fidelity)",
+  "viewports": {
+   "1280x800": {
+    "states": {
+     "overview": {
+      "camera": {
+       "zoom": 8.3368,
+       "lng": 145.0095,
+       "lat": -37.9203
+      },
+      "counts": {
+       "band": "overview",
+       "lgaLabels": 31,
+       "suburbLabels": 0,
+       "callout": 1,
+       "centresExisting": 10,
+       "lockMarkers": 2,
+       "resetButton": true
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "rgb": [
+         207,
+         226,
+         245
+        ],
+        "hex": "#cfe2f5",
+        "mode5x5": [
+         207,
+         226,
+         245
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "rgb": [
+         202,
+         221,
+         240
+        ],
+        "hex": "#caddf0",
+        "mode5x5": [
+         185,
+         204,
+         224
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "rgb": [
+         207,
+         226,
+         245
+        ],
+        "hex": "#cfe2f5",
+        "mode5x5": [
+         207,
+         226,
+         245
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "rgb": [
+         29,
+         47,
+         78
+        ],
+        "hex": "#1d2f4e",
+        "mode5x5": [
+         29,
+         47,
+         78
+        ],
+        "overlay": [
+         "centre-marker",
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-west",
+        "label": "Royal Park (west part, clear of the CBD marker)",
+        "coordinate": [
+         144.9505,
+         -37.7825
+        ],
+        "rgb": [
+         218,
+         234,
+         208
+        ],
+        "hex": "#daead0",
+        "mode5x5": [
+         29,
+         47,
+         78
+        ],
+        "overlay": [
+         "centre-marker",
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "rgb": [
+         29,
+         47,
+         78
+        ],
+        "hex": "#1d2f4e",
+        "mode5x5": [
+         29,
+         47,
+         78
+        ],
+        "overlay": [
+         "centre-marker",
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "rgb": [
+         240,
+         242,
+         245
+        ],
+        "hex": "#f0f2f5",
+        "mode5x5": [
+         240,
+         242,
+         245
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.99,
+         -37.465
+        ],
+        "rgb": [
+         238,
+         240,
+         243
+        ],
+        "hex": "#eef0f3",
+        "mode5x5": [
+         238,
+         240,
+         243
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "transition": {
+      "camera": {
+       "zoom": 10.3368,
+       "lng": 145.0095,
+       "lat": -37.9203
+      },
+      "counts": {
+       "band": "transition",
+       "lgaLabels": 17,
+       "suburbLabels": 49,
+       "callout": 1,
+       "centresExisting": 7,
+       "lockMarkers": 0,
+       "resetButton": true
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "rgb": [
+         207,
+         226,
+         245
+        ],
+        "hex": "#cfe2f5",
+        "mode5x5": [
+         207,
+         226,
+         245
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "rgb": [
+         207,
+         230,
+         196
+        ],
+        "hex": "#cfe6c4",
+        "mode5x5": [
+         207,
+         230,
+         196
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-west",
+        "label": "Royal Park (west part, clear of the CBD marker)",
+        "coordinate": [
+         144.9505,
+         -37.7825
+        ],
+        "rgb": [
+         207,
+         230,
+         196
+        ],
+        "hex": "#cfe6c4",
+        "mode5x5": [
+         207,
+         230,
+         196
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "rgb": [
+         207,
+         230,
+         196
+        ],
+        "hex": "#cfe6c4",
+        "mode5x5": [
+         207,
+         230,
+         196
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.99,
+         -37.465
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "locality": {
+      "camera": {
+       "zoom": 11.3368,
+       "lng": 145.0095,
+       "lat": -37.9203
+      },
+      "counts": {
+       "band": "locality",
+       "lgaLabels": 0,
+       "suburbLabels": 55,
+       "callout": 0,
+       "centresExisting": 0,
+       "lockMarkers": 0,
+       "resetButton": true
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "hex": "#ffffff",
+        "mode5x5": [
+         255,
+         255,
+         255
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-west",
+        "label": "Royal Park (west part, clear of the CBD marker)",
+        "coordinate": [
+         144.9505,
+         -37.7825
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.99,
+         -37.465
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "inner-city": {
+      "camera": {
+       "zoom": 14.6606,
+       "lng": 144.9619,
+       "lat": -37.7993
+      },
+      "counts": {
+       "band": "detail",
+       "lgaLabels": 0,
+       "suburbLabels": 1,
+       "callout": 0,
+       "centresExisting": 0,
+       "lockMarkers": 0,
+       "resetButton": true
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-west",
+        "label": "Royal Park (west part, clear of the CBD marker)",
+        "coordinate": [
+         144.9505,
+         -37.7825
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.99,
+         -37.465
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     }
+    },
+    "styleLayers": [
+     "background \u2190 -",
+     "regional-context-fill \u2190 regional-context",
+     "regional-context-outline \u2190 regional-context",
+     "regional-fade \u2190 regional-fade",
+     "lgas-fill \u2190 lgas",
+     "lgas-outline \u2190 lgas",
+     "suburbs-fill \u2190 suburbs",
+     "suburbs-outline \u2190 suburbs",
+     "water-fill \u2190 water",
+     "water-line \u2190 water",
+     "parks-fill \u2190 parks",
+     "suburbs-hover \u2190 suburbs",
+     "suburbs-selected \u2190 suburbs",
+     "streets-casing \u2190 streets",
+     "streets-line \u2190 streets",
+     "metro-perimeter \u2190 metro-boundary",
+     "stations-dot \u2190 stations",
+     "suburbs-selected-outline \u2190 suburbs"
+    ],
+    "consoleErrors": [
+     "http 404: http://127.0.0.1:4186/data/central-city-context.geojson",
+     "http 404: http://127.0.0.1:4186/data/central-precincts.geojson",
+     "http 404: http://127.0.0.1:4186/data/central-city-context.geojson",
+     "http 404: http://127.0.0.1:4186/data/rent.json"
+    ]
+   },
+   "1024x768": {
+    "states": {
+     "overview": {
+      "camera": {
+       "zoom": 7.7838,
+       "lng": 144.8652,
+       "lat": -37.9051
+      },
+      "counts": {
+       "band": "overview",
+       "lgaLabels": 24,
+       "suburbLabels": 0,
+       "callout": 1,
+       "centresExisting": 10,
+       "lockMarkers": 2,
+       "resetButton": true
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "rgb": [
+         207,
+         226,
+         245
+        ],
+        "hex": "#cfe2f5",
+        "mode5x5": [
+         207,
+         226,
+         245
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "rgb": [
+         31,
+         58,
+         95
+        ],
+        "hex": "#1f3a5f",
+        "mode5x5": [
+         247,
+         248,
+         249
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "rgb": [
+         207,
+         226,
+         245
+        ],
+        "hex": "#cfe2f5",
+        "mode5x5": [
+         207,
+         226,
+         245
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "rgb": [
+         207,
+         230,
+         196
+        ],
+        "hex": "#cfe6c4",
+        "mode5x5": [
+         207,
+         230,
+         196
+        ],
+        "overlay": [
+         "centre-marker",
+         "centre-marker",
+         "DIV"
+        ]
+       },
+       {
+        "id": "park-royal-west",
+        "label": "Royal Park (west part, clear of the CBD marker)",
+        "coordinate": [
+         144.9505,
+         -37.7825
+        ],
+        "rgb": [
+         207,
+         230,
+         196
+        ],
+        "hex": "#cfe6c4",
+        "mode5x5": [
+         207,
+         230,
+         196
+        ],
+        "overlay": [
+         "centre-marker",
+         "centre-marker",
+         "DIV"
+        ]
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "rgb": [
+         207,
+         230,
+         196
+        ],
+        "hex": "#cfe6c4",
+        "mode5x5": [
+         207,
+         230,
+         196
+        ],
+        "overlay": [
+         "centre-marker",
+         "centre-marker",
+         "DIV"
+        ]
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "rgb": [
+         240,
+         242,
+         245
+        ],
+        "hex": "#f0f2f5",
+        "mode5x5": [
+         240,
+         242,
+         245
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.99,
+         -37.465
+        ],
+        "rgb": [
+         238,
+         240,
+         243
+        ],
+        "hex": "#eef0f3",
+        "mode5x5": [
+         238,
+         240,
+         243
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "transition": {
+      "camera": {
+       "zoom": 9.7838,
+       "lng": 144.8652,
+       "lat": -37.9051
+      },
+      "counts": {
+       "band": "transition",
+       "lgaLabels": 25,
+       "suburbLabels": 25,
+       "callout": 1,
+       "centresExisting": 9,
+       "lockMarkers": 0,
+       "resetButton": true
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "rgb": [
+         207,
+         226,
+         245
+        ],
+        "hex": "#cfe2f5",
+        "mode5x5": [
+         207,
+         226,
+         245
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "rgb": [
+         207,
+         230,
+         196
+        ],
+        "hex": "#cfe6c4",
+        "mode5x5": [
+         207,
+         230,
+         196
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-west",
+        "label": "Royal Park (west part, clear of the CBD marker)",
+        "coordinate": [
+         144.9505,
+         -37.7825
+        ],
+        "rgb": [
+         207,
+         230,
+         196
+        ],
+        "hex": "#cfe6c4",
+        "mode5x5": [
+         207,
+         230,
+         196
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "rgb": [
+         207,
+         230,
+         196
+        ],
+        "hex": "#cfe6c4",
+        "mode5x5": [
+         207,
+         230,
+         196
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.99,
+         -37.465
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "locality": {
+      "camera": {
+       "zoom": 10.7838,
+       "lng": 144.8652,
+       "lat": -37.9051
+      },
+      "counts": {
+       "band": "locality",
+       "lgaLabels": 0,
+       "suburbLabels": 49,
+       "callout": 1,
+       "centresExisting": 3,
+       "lockMarkers": 0,
+       "resetButton": true
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "rgb": [
+         207,
+         226,
+         245
+        ],
+        "hex": "#cfe2f5",
+        "mode5x5": [
+         207,
+         226,
+         245
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-west",
+        "label": "Royal Park (west part, clear of the CBD marker)",
+        "coordinate": [
+         144.9505,
+         -37.7825
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.99,
+         -37.465
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "inner-city": {
+      "camera": {
+       "zoom": 14.5959,
+       "lng": 144.9617,
+       "lat": -37.7993
+      },
+      "counts": {
+       "band": "detail",
+       "lgaLabels": 0,
+       "suburbLabels": 1,
+       "callout": 0,
+       "centresExisting": 0,
+       "lockMarkers": 0,
+       "resetButton": true
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-west",
+        "label": "Royal Park (west part, clear of the CBD marker)",
+        "coordinate": [
+         144.9505,
+         -37.7825
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.99,
+         -37.465
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     }
+    },
+    "styleLayers": [
+     "background \u2190 -",
+     "regional-context-fill \u2190 regional-context",
+     "regional-context-outline \u2190 regional-context",
+     "regional-fade \u2190 regional-fade",
+     "lgas-fill \u2190 lgas",
+     "lgas-outline \u2190 lgas",
+     "suburbs-fill \u2190 suburbs",
+     "suburbs-outline \u2190 suburbs",
+     "water-fill \u2190 water",
+     "water-line \u2190 water",
+     "parks-fill \u2190 parks",
+     "suburbs-hover \u2190 suburbs",
+     "suburbs-selected \u2190 suburbs",
+     "streets-casing \u2190 streets",
+     "streets-line \u2190 streets",
+     "metro-perimeter \u2190 metro-boundary",
+     "stations-dot \u2190 stations",
+     "suburbs-selected-outline \u2190 suburbs"
+    ],
+    "consoleErrors": [
+     "http 404: http://127.0.0.1:4186/data/central-city-context.geojson",
+     "http 404: http://127.0.0.1:4186/data/central-precincts.geojson",
+     "http 404: http://127.0.0.1:4186/data/central-city-context.geojson",
+     "http 404: http://127.0.0.1:4186/data/rent.json"
+    ]
+   },
+   "390x844": {
+    "states": {
+     "overview": {
+      "camera": {
+       "zoom": 7.2015,
+       "lng": 145.3183,
+       "lat": -37.9717
+      },
+      "counts": {
+       "band": "overview",
+       "lgaLabels": 18,
+       "suburbLabels": 0,
+       "callout": 1,
+       "centresExisting": 10,
+       "lockMarkers": 1,
+       "resetButton": true
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "rgb": [
+         211,
+         227,
+         243
+        ],
+        "hex": "#d3e3f3",
+        "mode5x5": [
+         209,
+         227,
+         244
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "rgb": [
+         31,
+         58,
+         95
+        ],
+        "hex": "#1f3a5f",
+        "mode5x5": [
+         31,
+         58,
+         95
+        ],
+        "overlay": [
+         "centre-marker",
+         "centre-marker",
+         "DIV"
+        ]
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "rgb": [
+         207,
+         226,
+         245
+        ],
+        "hex": "#cfe2f5",
+        "mode5x5": [
+         207,
+         226,
+         245
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "rgb": [
+         224,
+         239,
+         216
+        ],
+        "hex": "#e0efd8",
+        "mode5x5": [
+         250,
+         253,
+         249
+        ],
+        "overlay": [
+         "centre-marker",
+         "centre-marker",
+         "DIV"
+        ]
+       },
+       {
+        "id": "park-royal-west",
+        "label": "Royal Park (west part, clear of the CBD marker)",
+        "coordinate": [
+         144.9505,
+         -37.7825
+        ],
+        "rgb": [
+         250,
+         253,
+         249
+        ],
+        "hex": "#fafdf9",
+        "mode5x5": [
+         250,
+         253,
+         249
+        ],
+        "overlay": [
+         "centre-marker",
+         "centre-marker",
+         "DIV"
+        ]
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "rgb": [
+         250,
+         253,
+         249
+        ],
+        "hex": "#fafdf9",
+        "mode5x5": [
+         31,
+         58,
+         95
+        ],
+        "overlay": [
+         "centre-marker",
+         "centre-marker",
+         "DIV"
+        ]
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "rgb": [
+         254,
+         254,
+         254
+        ],
+        "hex": "#fefefe",
+        "mode5x5": [
+         254,
+         254,
+         254
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.99,
+         -37.465
+        ],
+        "rgb": [
+         186,
+         210,
+         217
+        ],
+        "hex": "#bad2d9",
+        "mode5x5": [
+         238,
+         240,
+         243
+        ],
+        "overlay": [
+         "DIV",
+         "map-shell"
+        ]
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "transition": {
+      "camera": {
+       "zoom": 10.2015,
+       "lng": 145.3183,
+       "lat": -37.9717
+      },
+      "counts": {
+       "band": "transition",
+       "lgaLabels": 4,
+       "suburbLabels": 27,
+       "callout": 0,
+       "centresExisting": 3,
+       "lockMarkers": 0,
+       "resetButton": true
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-west",
+        "label": "Royal Park (west part, clear of the CBD marker)",
+        "coordinate": [
+         144.9505,
+         -37.7825
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.99,
+         -37.465
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "locality": {
+      "camera": {
+       "zoom": 11.2015,
+       "lng": 145.3183,
+       "lat": -37.9717
+      },
+      "counts": {
+       "band": "locality",
+       "lgaLabels": 0,
+       "suburbLabels": 13,
+       "callout": 0,
+       "centresExisting": 1,
+       "lockMarkers": 0,
+       "resetButton": true
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-west",
+        "label": "Royal Park (west part, clear of the CBD marker)",
+        "coordinate": [
+         144.9505,
+         -37.7825
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.99,
+         -37.465
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     },
+     "inner-city": {
+      "camera": {
+       "zoom": 13.9573,
+       "lng": 144.9671,
+       "lat": -37.8003
+      },
+      "counts": {
+       "band": "detail",
+       "lgaLabels": 0,
+       "suburbLabels": 1,
+       "callout": 1,
+       "centresExisting": 1,
+       "lockMarkers": 0,
+       "resetButton": true
+      },
+      "samples": [
+       {
+        "id": "water-bay",
+        "label": "Port Phillip Bay (brief)",
+        "coordinate": [
+         144.95,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-hobsons",
+        "label": "Hobsons Bay (near the city)",
+        "coordinate": [
+         144.92,
+         -37.87
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "water-western-port",
+        "label": "Western Port Bay",
+        "coordinate": [
+         145.35,
+         -38.3
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-brief",
+        "label": "Royal Park (brief coordinate)",
+        "coordinate": [
+         144.955,
+         -37.781
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-west",
+        "label": "Royal Park (west part, clear of the CBD marker)",
+        "coordinate": [
+         144.9505,
+         -37.7825
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "park-royal-interior",
+        "label": "Royal Park (nearest interior point)",
+        "coordinate": [
+         144.955,
+         -37.7815
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-brief",
+        "label": "regional context just north of the perimeter (brief coordinate)",
+        "coordinate": [
+         144.72,
+         -37.4
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "regional-mitchell",
+        "label": "Mitchell Shire near the perimeter",
+        "coordinate": [
+         144.99,
+         -37.465
+        ],
+        "offscreen": true
+       },
+       {
+        "id": "canvas-far",
+        "label": "far canvas (control: pure white expected)",
+        "coordinate": [
+         143.3,
+         -39.6
+        ],
+        "offscreen": true
+       }
+      ]
+     }
+    },
+    "styleLayers": [
+     "background \u2190 -",
+     "regional-context-fill \u2190 regional-context",
+     "regional-context-outline \u2190 regional-context",
+     "regional-fade \u2190 regional-fade",
+     "lgas-fill \u2190 lgas",
+     "lgas-outline \u2190 lgas",
+     "suburbs-fill \u2190 suburbs",
+     "suburbs-outline \u2190 suburbs",
+     "water-fill \u2190 water",
+     "water-line \u2190 water",
+     "parks-fill \u2190 parks",
+     "suburbs-hover \u2190 suburbs",
+     "suburbs-selected \u2190 suburbs",
+     "streets-casing \u2190 streets",
+     "streets-line \u2190 streets",
+     "metro-perimeter \u2190 metro-boundary",
+     "stations-dot \u2190 stations",
+     "suburbs-selected-outline \u2190 suburbs"
+    ],
+    "consoleErrors": [
+     "http 404: http://127.0.0.1:4186/data/central-city-context.geojson",
+     "http 404: http://127.0.0.1:4186/data/central-precincts.geojson",
+     "http 404: http://127.0.0.1:4186/data/central-city-context.geojson",
+     "http 404: http://127.0.0.1:4186/data/rent.json"
+    ]
+   }
+  }
+ },
+ "note": "On the before build the console carried 'Error: layers[8]: source \"water\" not found', 'layers[9] \u2026' and 'layers[10]: source \"parks\" not found' at every viewport and the live style held no water, parks, regional-context or stations layers; after the fix the style holds all of them and those errors are gone (the remaining 404s are the optional central-city-context / central-precincts files and rent.json, fail-closed by design)."
+}

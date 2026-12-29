@@ -1,0 +1,41 @@
+{
+  "suburbId": "greensborough",
+  "guideLine": {
+    "status": "draft",
+    "value": "Major north-eastern suburb and regional shopping hub on the Plenty River",
+    "source": "https://en.wikipedia.org/wiki/Greensborough,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Main Street, Greensborough Plaza",
+      "source": "https://en.wikipedia.org/wiki/Greensborough,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Hurstbridge line, bus hub",
+      "source": "https://en.wikipedia.org/wiki/Greensborough,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Greensborough Plaza, WaterMarc",
+      "source": "https://en.wikipedia.org/wiki/Greensborough,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Plenty River Trail",
+      "source": "https://en.wikipedia.org/wiki/Greensborough,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

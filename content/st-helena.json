@@ -1,0 +1,41 @@
+{
+  "suburbId": "st-helena",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb named after a settler's Saint Helena cottage, developed in the 1980s",
+    "source": "https://en.wikipedia.org/wiki/St_Helena,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "St Helena Marketplace",
+      "source": "https://en.wikipedia.org/wiki/St_Helena,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1980s residential development",
+      "source": "https://en.wikipedia.org/wiki/St_Helena,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "St Katherine's Church, 1842",
+      "source": "https://en.wikipedia.org/wiki/St_Helena,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Anthony Beale Reserve",
+      "source": "https://en.wikipedia.org/wiki/St_Helena,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

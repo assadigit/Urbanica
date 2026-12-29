@@ -1,0 +1,44 @@
+{
+  "suburbId": "nunawading",
+  "guideLine": {
+    "status": "draft",
+    "value": "Bulk-goods retail suburb where Whitehorse Road's MegaMile meets Springvale Road",
+    "source": "https://en.wikipedia.org/wiki/Nunawading,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "MegaMile bulk-goods retail",
+      "source": "https://en.wikipedia.org/wiki/Nunawading,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Post-war suburban housing",
+      "source": "https://en.wikipedia.org/wiki/Nunawading,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Nunawading station; Eastern Freeway",
+      "source": "https://en.wikipedia.org/wiki/Nunawading,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "MegaMile, Neighbours filming",
+      "source": "https://en.wikipedia.org/wiki/Nunawading,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Nunawading Swimming Club",
+      "source": "https://en.wikipedia.org/wiki/Nunawading,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

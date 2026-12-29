@@ -1,0 +1,41 @@
+{
+  "suburbId": "armadale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Inner south-eastern Stonnington suburb centred on the High Street shopping strip",
+    "source": "https://en.wikipedia.org/wiki/Armadale,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Glenferrie Road shops, restaurants",
+      "source": "https://en.wikipedia.org/wiki/Armadale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Armadale and Toorak stations",
+      "source": "https://en.wikipedia.org/wiki/Armadale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "High Street shopping strip",
+      "source": "https://en.wikipedia.org/wiki/Armadale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Toorak Park, Armadale Reserve",
+      "source": "https://en.wikipedia.org/wiki/Armadale,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

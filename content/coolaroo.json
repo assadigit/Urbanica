@@ -1,0 +1,44 @@
+{
+  "suburbId": "coolaroo",
+  "guideLine": {
+    "status": "draft",
+    "value": "Housing Commission suburb on the Craigieburn line; setting of the film The Castle",
+    "source": "https://en.wikipedia.org/wiki/Coolaroo",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shops in neighbouring suburbs",
+      "source": "https://en.wikipedia.org/wiki/Coolaroo",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing Commission estate",
+      "source": "https://en.wikipedia.org/wiki/Coolaroo",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Craigieburn line station; buses",
+      "source": "https://en.wikipedia.org/wiki/Coolaroo",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "The Castle film setting",
+      "source": "https://en.wikipedia.org/wiki/Coolaroo",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "SmartBus 901 to airport",
+      "source": "https://en.wikipedia.org/wiki/Coolaroo",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "heathmont",
+  "guideLine": {
+    "status": "draft",
+    "value": "Former apple-orchard suburb 26 km east of Melbourne on the Belgrave line, beside Dandenong Creek",
+    "source": "https://en.wikipedia.org/wiki/Heathmont",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Heathmont Shopping Centre cafés",
+      "source": "https://en.wikipedia.org/wiki/Heathmont",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Belgrave line; bus 679",
+      "source": "https://en.wikipedia.org/wiki/Heathmont",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Apple orchards, Dandenong Creek",
+      "source": "https://en.wikipedia.org/wiki/Heathmont",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Dandenong Creek bike trail",
+      "source": "https://en.wikipedia.org/wiki/Heathmont",
+      "date": "2026-12-29"
+    }
+  }
+}

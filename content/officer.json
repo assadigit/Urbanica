@@ -1,0 +1,44 @@
+{
+  "suburbId": "officer",
+  "guideLine": {
+    "status": "draft",
+    "value": "Cardinia's council seat, a growing suburb 48 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Officer,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Arena Shopping Centre restaurants",
+      "source": "https://en.wikipedia.org/wiki/Officer,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New housing estates",
+      "source": "https://en.wikipedia.org/wiki/Officer,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Officer station; Pakenham line",
+      "source": "https://en.wikipedia.org/wiki/Officer,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Cardinia Shire council seat",
+      "source": "https://en.wikipedia.org/wiki/Officer,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Dragon Park playground",
+      "source": "https://en.wikipedia.org/wiki/Officer,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

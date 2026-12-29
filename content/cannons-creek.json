@@ -1,0 +1,29 @@
+{
+  "suburbId": "cannons-creek",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small town near the top of Western Port Bay, 54 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Cannons_Creek,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

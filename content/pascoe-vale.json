@@ -1,0 +1,44 @@
+{
+  "suburbId": "pascoe-vale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Parks and gardens suburb with cafés around Pascoe Vale station",
+    "source": "https://en.wikipedia.org/wiki/Pascoe_Vale",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Gaffney Street cafés, bakeries",
+      "source": "https://en.wikipedia.org/wiki/Pascoe_Vale",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Inter-war, post-war houses",
+      "source": "https://en.wikipedia.org/wiki/Pascoe_Vale",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Craigieburn line, tram 58",
+      "source": "https://en.wikipedia.org/wiki/Pascoe_Vale",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Cole Reserve, Gavin Park",
+      "source": "https://en.wikipedia.org/wiki/Pascoe_Vale",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Pascoe Vale Swimming Pool",
+      "source": "https://en.wikipedia.org/wiki/Pascoe_Vale",
+      "date": "2026-12-29"
+    }
+  }
+}

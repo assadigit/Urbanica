@@ -1,0 +1,44 @@
+{
+  "suburbId": "jacana",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small Housing Commission suburb between the Craigieburn line and Moonee Ponds Creek",
+    "source": "https://en.wikipedia.org/wiki/Jacana,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Broadmeadows Sporting Club",
+      "source": "https://en.wikipedia.org/wiki/Jacana,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Brick Housing Commission houses",
+      "source": "https://en.wikipedia.org/wiki/Jacana,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Craigieburn line; buses",
+      "source": "https://en.wikipedia.org/wiki/Jacana,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "1956 Olympian street names",
+      "source": "https://en.wikipedia.org/wiki/Jacana,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Moonee Ponds Creek Trail",
+      "source": "https://en.wikipedia.org/wiki/Jacana,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

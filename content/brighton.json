@@ -1,0 +1,44 @@
+{
+  "suburbId": "brighton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Beachside suburb with 82 bathing boxes on Dendy Street Beach, on the Sandringham line",
+    "source": "https://en.wikipedia.org/wiki/Brighton,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Church Street precinct, cinemas",
+      "source": "https://en.wikipedia.org/wiki/Brighton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Victorian-era homes and churches",
+      "source": "https://en.wikipedia.org/wiki/Brighton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Sandringham line, four stations",
+      "source": "https://en.wikipedia.org/wiki/Brighton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Brighton bathing boxes",
+      "source": "https://en.wikipedia.org/wiki/Brighton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Municipal Baths, Bay Trail",
+      "source": "https://en.wikipedia.org/wiki/Brighton,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

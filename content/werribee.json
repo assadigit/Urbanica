@@ -1,0 +1,44 @@
+{
+  "suburbId": "werribee",
+  "guideLine": {
+    "status": "draft",
+    "value": "Wyndham's administrative centre on the Werribee River, halfway between Melbourne and Geelong",
+    "source": "https://en.wikipedia.org/wiki/Werribee",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Watton Street; Werribee Racecourse",
+      "source": "https://en.wikipedia.org/wiki/Werribee",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Commuter town; high-rise centre",
+      "source": "https://en.wikipedia.org/wiki/Werribee",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Werribee line terminus; buses",
+      "source": "https://en.wikipedia.org/wiki/Werribee",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Werribee Park, Rose Garden",
+      "source": "https://en.wikipedia.org/wiki/Werribee",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Werribee Open Range Zoo",
+      "source": "https://en.wikipedia.org/wiki/Werribee",
+      "date": "2026-12-29"
+    }
+  }
+}

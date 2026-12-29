@@ -1,0 +1,44 @@
+{
+  "suburbId": "thomastown",
+  "guideLine": {
+    "status": "draft",
+    "value": "Older industrial-residential suburb sharing its area with historic German settlement Westgarthtown",
+    "source": "https://en.wikipedia.org/wiki/Thomastown,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "High Street shopping strip",
+      "source": "https://en.wikipedia.org/wiki/Thomastown,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Post-war housing near factories",
+      "source": "https://en.wikipedia.org/wiki/Thomastown,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Mernda line; Hume Freeway",
+      "source": "https://en.wikipedia.org/wiki/Thomastown,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Westgarthtown, Thomastown Mosque",
+      "source": "https://en.wikipedia.org/wiki/Thomastown,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "TRAC aquatic centre",
+      "source": "https://en.wikipedia.org/wiki/Thomastown,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

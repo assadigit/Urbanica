@@ -1,0 +1,44 @@
+{
+  "suburbId": "mitcham",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburban centre with a pioneer-cottage museum where the world's first feature film was shot",
+    "source": "https://en.wikipedia.org/wiki/Mitcham,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Whitehorse Road cafes, supermarket",
+      "source": "https://en.wikipedia.org/wiki/Mitcham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Post-war suburban housing",
+      "source": "https://en.wikipedia.org/wiki/Mitcham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Belgrave/Lilydale lines; Mitcham/Heatherdale stations",
+      "source": "https://en.wikipedia.org/wiki/Mitcham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Schwerkolt Cottage, Antonio Park",
+      "source": "https://en.wikipedia.org/wiki/Mitcham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Kelly Gang filmed here",
+      "source": "https://en.wikipedia.org/wiki/Mitcham,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

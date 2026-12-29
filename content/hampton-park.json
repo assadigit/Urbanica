@@ -1,0 +1,35 @@
+{
+  "suburbId": "hampton-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb 36 km south-east of Melbourne with a Hallam Road town centre",
+    "source": "https://en.wikipedia.org/wiki/Hampton_Park,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Woolworths centre, Aldi precinct",
+      "source": "https://en.wikipedia.org/wiki/Hampton_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; Hallam, Lynbrook stations",
+      "source": "https://en.wikipedia.org/wiki/Hampton_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

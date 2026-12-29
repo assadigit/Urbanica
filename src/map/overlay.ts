@@ -78,14 +78,22 @@ export const rectsOverlap = (a: LabelRect, b: LabelRect): boolean =>
  *
  * Priority is the pass order (the registry order in MapCanvas): point
  * markers (centre dots and the CBD anchor — labels never cover a symbol),
- * council names (the SPEC's primary overview labels, never yielding to
- * another label), the CBD callout, centre names, locality names (hidden in
- * the overview band, always yielding to the four above), then water
- * captions, station names, park names, precinct names and street names —
- * each thinning itself around whatever is already placed. The order is
- * stable because useOverlayUpdate registers one handler per component for
- * its whole lifetime (see below).
+ * the central-city callout (round 2: it is the second half of the central-
+ * city marker — target plus pill — and must sit beside its target, so it
+ * now precedes the council names; REQUEST to amend CONTRACTS §5.3), council
+ * names (the SPEC's primary overview labels, yielding to nothing else),
+ * centre names, locality names (hidden in the overview band, always
+ * yielding to the passes above), then water captions, station names, park
+ * names, precinct names and street names — each thinning itself around
+ * whatever is already placed. The order is stable because useOverlayUpdate
+ * registers one handler per component for its whole lifetime (see below).
  */
+/**
+ * Registry owners of the central-city callout, shared by the callout and
+ * the council-name pass without an import cycle between their components.
+ */
+export const CBD_CALLOUT_OWNER = "cbd";
+
 type PlacedLabel = { owner: string; rect: LabelRect };
 
 const placedLabels: PlacedLabel[] = [];

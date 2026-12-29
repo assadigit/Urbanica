@@ -1,0 +1,41 @@
+{
+  "suburbId": "south-kingsville",
+  "guideLine": {
+    "status": "draft",
+    "value": "Smallest suburb in Melbourne's west, with Vernon Street shopping strip",
+    "source": "https://en.wikipedia.org/wiki/South_Kingsville,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Vernon Street cafés, restaurants",
+      "source": "https://en.wikipedia.org/wiki/South_Kingsville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 432; Spotswood station",
+      "source": "https://en.wikipedia.org/wiki/South_Kingsville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "First community medical co-op",
+      "source": "https://en.wikipedia.org/wiki/South_Kingsville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Edwards Reserve, community centre",
+      "source": "https://en.wikipedia.org/wiki/South_Kingsville,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "sassafras",
+  "guideLine": {
+    "status": "draft",
+    "value": "Ridge-top tourist village of Devonshire tea outlets, cafes and boutique stores",
+    "source": "https://en.wikipedia.org/wiki/Sassafras,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Devonshire teas, cafes, shops",
+      "source": "https://en.wikipedia.org/wiki/Sassafras,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Ridge-top tourist village",
+      "source": "https://en.wikipedia.org/wiki/Sassafras,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Devonshire tea village",
+      "source": "https://en.wikipedia.org/wiki/Sassafras,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Dandenong Ranges Tourist Track",
+      "source": "https://en.wikipedia.org/wiki/Sassafras,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

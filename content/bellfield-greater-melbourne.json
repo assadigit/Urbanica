@@ -1,0 +1,38 @@
+{
+  "suburbId": "bellfield-greater-melbourne",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small primarily residential suburb bounded by Darebin Creek, Bell Street and Banksia Street",
+    "source": "https://en.wikipedia.org/wiki/Bellfield,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Primarily residential",
+      "source": "https://en.wikipedia.org/wiki/Bellfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Bellfield Cricket Club, 1934",
+      "source": "https://en.wikipedia.org/wiki/Bellfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Ford Park, Liberty Park",
+      "source": "https://en.wikipedia.org/wiki/Bellfield,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

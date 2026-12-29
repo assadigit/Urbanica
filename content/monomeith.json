@@ -1,0 +1,32 @@
+{
+  "suburbId": "monomeith",
+  "guideLine": {
+    "status": "draft",
+    "value": "Tiny locality 67 km south-east of Melbourne with a wartime airfield site",
+    "source": "https://en.wikipedia.org/wiki/Monomeith",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Monomeith homestead",
+      "source": "https://en.wikipedia.org/wiki/Monomeith",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

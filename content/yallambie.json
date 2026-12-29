@@ -1,0 +1,38 @@
+{
+  "suburbId": "yallambie",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb between Greensborough Road and the Plenty River, dominated by Simpson Army Barracks",
+    "source": "https://en.wikipedia.org/wiki/Yallambie",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing, former military land",
+      "source": "https://en.wikipedia.org/wiki/Yallambie",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Simpson Army Barracks",
+      "source": "https://en.wikipedia.org/wiki/Yallambie",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Plenty River, Yallambie Park",
+      "source": "https://en.wikipedia.org/wiki/Yallambie",
+      "date": "2026-12-29"
+    }
+  }
+}

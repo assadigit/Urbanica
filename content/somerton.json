@@ -1,0 +1,38 @@
+{
+  "suburbId": "somerton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Industrial suburb of distribution centres and rail yards, home to six residents",
+    "source": "https://en.wikipedia.org/wiki/Somerton,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Industrial parks, distribution centres",
+      "source": "https://en.wikipedia.org/wiki/Somerton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; buses",
+      "source": "https://en.wikipedia.org/wiki/Somerton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Melbourne–Sydney rail crossing loop",
+      "source": "https://en.wikipedia.org/wiki/Somerton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

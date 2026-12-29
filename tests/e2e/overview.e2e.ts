@@ -17,10 +17,10 @@ import {
   flyToLocalityBand,
   isPhone,
   listVisible,
+  openSurface,
   OVERVIEW_FLOORS,
   searchSuburb,
   snapshot,
-  surface,
   waitForBand,
   waitForMap,
   zoomToBand,
@@ -142,6 +142,45 @@ test.describe("opening view — the metropolitan overview (CONTRACTS §5.3, §7)
   });
 });
 
+test.describe("collision avoidance (spec §8.1, §8.3: no label overlap)", () => {
+  /** pairs of visible overlay boxes that intersect by more than `tolerance` px on both axes */
+  const overlaps = async (page: import("@playwright/test").Page, selectors: string[], tolerance = 1) => {
+    const items = (
+      await Promise.all(selectors.map(async (selector) => (await listVisible(page, selector, ["data-testid"])).map((item) => ({ selector, ...item }))))
+    ).flat();
+    const pairs: string[] = [];
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const a = items[i].box;
+        const b = items[j].box;
+        const overlapX = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+        const overlapY = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+        if (overlapX > tolerance && overlapY > tolerance) pairs.push(`${items[i].selector}"${items[i].text.slice(0, 20)}" × ${items[j].selector}"${items[j].text.slice(0, 20)}" (${overlapX.toFixed(0)}×${overlapY.toFixed(0)} px)`);
+      }
+    }
+    return { items: items.length, pairs };
+  };
+
+  test("at the overview no council label, callout, centre label or marker dot overlaps another", async ({ page }, testInfo) => {
+    await openOverview(page, 1_000);
+    // the marker's visible symbol (its dot child), not the 44 px tap target around it
+    const result = await overlaps(page, ['.lga-label[data-lga-id]', ".cbd-callout", ".centre-label[data-centre-id]", ".centre-marker-dot"]);
+    testInfo.annotations.push({ type: "overlap", description: `${result.items} visible overlays, ${result.pairs.length} overlapping pairs` });
+    expect(result.items, "overlays to compare").toBeGreaterThan(0);
+    expect(result.pairs, "overlapping overlay boxes at the overview").toEqual([]);
+  });
+
+  test("in the locality band no two locality labels overlap", async ({ page }, testInfo) => {
+    await openOverview(page);
+    await flyToLocalityBand(page, "carlton");
+    await page.waitForTimeout(500);
+    const result = await overlaps(page, [".suburb-label"]);
+    testInfo.annotations.push({ type: "overlap", description: `${result.items} locality labels, ${result.pairs.length} overlapping pairs` });
+    expect(result.items).toBeGreaterThan(0);
+    expect(result.pairs, "overlapping locality labels in inner Melbourne").toEqual([]);
+  });
+});
+
 test.describe("zoom bands (CONTRACTS §5.3)", () => {
   test("zooming in crosses the transition band, where council labels are still present and fading", async ({ page }) => {
     await openOverview(page);
@@ -205,31 +244,6 @@ test.describe("zoom bands (CONTRACTS §5.3)", () => {
 });
 
 test.describe("interface contract (CONTRACTS §6)", () => {
-  /**
-   * Opens a disclosure surface by its test id (the shell's public hook):
-   * on phones it lives inside the bottom sheet, so the sheet is expanded
-   * first; then the surface's own toggle is opened.
-   */
-  const openSurface = async (page: import("@playwright/test").Page, testId: string) => {
-    let panel = surface(page, testId);
-    if (!(await panel.isVisible().catch(() => false))) {
-      const sheet = page.getByTestId("bottom-sheet");
-      if (await sheet.isVisible().catch(() => false)) {
-        const toggle = sheet.locator("button[aria-expanded]").first();
-        if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
-        await page.waitForTimeout(500);
-      }
-    }
-    panel = surface(page, testId);
-    await expect(panel, `${testId} surface is rendered`).toBeVisible();
-    const toggle = panel.locator("button[aria-expanded]").first();
-    if ((await toggle.count()) > 0 && (await toggle.getAttribute("aria-expanded")) === "false") {
-      await toggle.click();
-      await page.waitForTimeout(300);
-    }
-    return panel;
-  };
-
   test("the scope card states the coverage and context entries with the data's names, and no UGB entry", async ({ page }) => {
     const [lgas, centres] = await Promise.all([
       fetchData<LgaFile>(page, "/data/lgas.geojson"),

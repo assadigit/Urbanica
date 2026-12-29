@@ -1,0 +1,44 @@
+{
+  "suburbId": "seddon",
+  "guideLine": {
+    "status": "draft",
+    "value": "Village suburb of Victorian workers' cottages between Footscray and Yarraville",
+    "source": "https://en.wikipedia.org/wiki/Seddon,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Village cafés, Makers Market",
+      "source": "https://en.wikipedia.org/wiki/Seddon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Workers' cottages, Edwardian terraces",
+      "source": "https://en.wikipedia.org/wiki/Seddon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Seddon, Middle Footscray stations",
+      "source": "https://en.wikipedia.org/wiki/Seddon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Seddon Village, Seddon Festival",
+      "source": "https://en.wikipedia.org/wiki/Seddon,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Seddon Makers Market",
+      "source": "https://en.wikipedia.org/wiki/Seddon,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

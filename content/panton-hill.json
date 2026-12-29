@@ -1,0 +1,41 @@
+{
+  "suburbId": "panton-hill",
+  "guideLine": {
+    "status": "draft",
+    "value": "Gold-rush town with a hotel, general store, wineries and Caledonia Goldfields history",
+    "source": "https://en.wikipedia.org/wiki/Panton_Hill",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Hotel, Panton Hill Winery",
+      "source": "https://en.wikipedia.org/wiki/Panton_Hill",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural township, wineries",
+      "source": "https://en.wikipedia.org/wiki/Panton_Hill",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Caledonia Goldfields",
+      "source": "https://en.wikipedia.org/wiki/Panton_Hill",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Firefighters memorial park",
+      "source": "https://en.wikipedia.org/wiki/Panton_Hill",
+      "date": "2026-12-29"
+    }
+  }
+}

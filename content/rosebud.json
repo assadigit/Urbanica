@@ -1,0 +1,41 @@
+{
+  "suburbId": "rosebud",
+  "guideLine": {
+    "status": "draft",
+    "value": "Family bay-beach resort with sandy beaches, foreshore camping and Nepean Highway shopping strip",
+    "source": "https://en.wikipedia.org/wiki/Rosebud,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Weekend craft, vintage markets",
+      "source": "https://en.wikipedia.org/wiki/Rosebud,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Seaside resort town",
+      "source": "https://en.wikipedia.org/wiki/Rosebud,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Foreshore camping, pier",
+      "source": "https://en.wikipedia.org/wiki/Rosebud,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Book foreshore camping early",
+      "source": "https://en.wikipedia.org/wiki/Rosebud,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

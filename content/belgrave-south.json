@@ -1,0 +1,38 @@
+{
+  "suburbId": "belgrave-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Foothills suburb known for the Baluk Willam Nature Conservation Reserve and its orchids",
+    "source": "https://en.wikipedia.org/wiki/Belgrave_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Residential foothills suburb",
+      "source": "https://en.wikipedia.org/wiki/Belgrave_South",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Baluk Willam reserve, orchids",
+      "source": "https://en.wikipedia.org/wiki/Belgrave_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Orchid-spotting at Baluk Willam",
+      "source": "https://en.wikipedia.org/wiki/Belgrave_South",
+      "date": "2026-12-29"
+    }
+  }
+}

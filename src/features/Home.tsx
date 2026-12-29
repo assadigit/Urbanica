@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
+import { syncBrandTeal } from "../design/brand";
+import { LogoMark } from "../design/LogoMark";
 import "../design/tokens.css";
 import "../design/ui.css";
 import { useSelection } from "../core/store";
@@ -32,6 +34,12 @@ export default function Home() {
 		};
 	}, []);
 
+	/* Brand teal: the map theme's accentTeal over the tokens.css literal,
+	   once that token exists (design/brand.ts). */
+	useEffect(() => {
+		syncBrandTeal(document.documentElement);
+	}, []);
+
 	/* SPEC: Escape clears. */
 	useEffect(() => {
 		const onKeyDown = (event: KeyboardEvent) => {
@@ -59,6 +67,7 @@ export default function Home() {
 					{t("a11y.skipToSearch")}
 				</a>
 				<Link className="u-logo" to="/">
+					<LogoMark />
 					{t("app.name")}
 				</Link>
 				<SearchBox suburbs={suburbs} inputId="u-search" />

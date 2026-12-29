@@ -1,0 +1,41 @@
+{
+  "suburbId": "langwarrin",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb around a former military reserve, with the McClelland Sculpture Park",
+    "source": "https://en.wikipedia.org/wiki/Langwarrin",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "The Gateway, Langwarrin Plaza",
+      "source": "https://en.wikipedia.org/wiki/Langwarrin",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Stony Point line; highways",
+      "source": "https://en.wikipedia.org/wiki/Langwarrin",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Flora and Fauna Reserve",
+      "source": "https://en.wikipedia.org/wiki/Langwarrin",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "McClelland Gallery, Sculpture Park",
+      "source": "https://en.wikipedia.org/wiki/Langwarrin",
+      "date": "2026-12-29"
+    }
+  }
+}

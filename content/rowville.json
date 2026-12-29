@@ -1,0 +1,44 @@
+{
+  "suburbId": "rowville",
+  "guideLine": {
+    "status": "draft",
+    "value": "One of Melbourne's largest south-eastern suburbs, primarily residential with light industrial estates",
+    "source": "https://en.wikipedia.org/wiki/Rowville",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Stud Park Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Rowville",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing estates, light industrial",
+      "source": "https://en.wikipedia.org/wiki/Rowville",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses serve Stud Park",
+      "source": "https://en.wikipedia.org/wiki/Rowville",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Tirhatuan Wetlands, Heany Park",
+      "source": "https://en.wikipedia.org/wiki/Rowville",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Kingston Links golf course",
+      "source": "https://en.wikipedia.org/wiki/Rowville",
+      "date": "2026-12-29"
+    }
+  }
+}

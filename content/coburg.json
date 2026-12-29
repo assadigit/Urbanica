@@ -1,0 +1,44 @@
+{
+  "suburbId": "coburg",
+  "guideLine": {
+    "status": "draft",
+    "value": "Sydney Road kebab shops, Pentridge prison estate and Coburg Lake Reserve",
+    "source": "https://en.wikipedia.org/wiki/Coburg,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Sydney Road kebabs, cafés",
+      "source": "https://en.wikipedia.org/wiki/Coburg,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Pentridge apartments, heritage bluestone",
+      "source": "https://en.wikipedia.org/wiki/Coburg,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Two stations, trams 19",
+      "source": "https://en.wikipedia.org/wiki/Coburg,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Pentridge, Kebaburg nickname",
+      "source": "https://en.wikipedia.org/wiki/Coburg,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Coburg Lake Reserve",
+      "source": "https://en.wikipedia.org/wiki/Coburg,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

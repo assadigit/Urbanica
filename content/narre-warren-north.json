@@ -1,0 +1,35 @@
+{
+  "suburbId": "narre-warren-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "The original site of Narre Warren township before the railway shifted the town south",
+    "source": "https://en.wikipedia.org/wiki/Narre_Warren_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; bus 841",
+      "source": "https://en.wikipedia.org/wiki/Narre_Warren_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Jack Thomas Reserve",
+      "source": "https://en.wikipedia.org/wiki/Narre_Warren_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

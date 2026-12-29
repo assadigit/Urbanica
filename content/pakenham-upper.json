@@ -1,0 +1,32 @@
+{
+  "suburbId": "pakenham-upper",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality north of Pakenham, once known as Gembrook South",
+    "source": "https://en.wikipedia.org/wiki/Pakenham_Upper",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Pakenham Upper Riding Club",
+      "source": "https://en.wikipedia.org/wiki/Pakenham_Upper",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

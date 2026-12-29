@@ -1,0 +1,44 @@
+{
+  "suburbId": "bulla",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small township on Deep Creek with volunteer-run Alister Clark rose garden and miniature railway",
+    "source": "https://en.wikipedia.org/wiki/Bulla,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Calabria Club, monthly market",
+      "source": "https://en.wikipedia.org/wiki/Bulla,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Historic township",
+      "source": "https://en.wikipedia.org/wiki/Bulla,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 479, Sunbury station",
+      "source": "https://en.wikipedia.org/wiki/Bulla,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Alister Clark rose garden",
+      "source": "https://en.wikipedia.org/wiki/Bulla,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Miniature railway, third-Sunday market",
+      "source": "https://en.wikipedia.org/wiki/Bulla,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

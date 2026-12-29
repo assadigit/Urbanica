@@ -1,0 +1,44 @@
+{
+  "suburbId": "berwick",
+  "guideLine": {
+    "status": "draft",
+    "value": "Historic former town 40 km south-east of Melbourne, now a university and hospital suburb",
+    "source": "https://en.wikipedia.org/wiki/Berwick,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "High Street village shopping",
+      "source": "https://en.wikipedia.org/wiki/Berwick,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Historic buildings, modern housing",
+      "source": "https://en.wikipedia.org/wiki/Berwick,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Berwick station, Pakenham line",
+      "source": "https://en.wikipedia.org/wiki/Berwick,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Wilson Botanic Park",
+      "source": "https://en.wikipedia.org/wiki/Berwick,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Car-dependent; restricted bus network",
+      "source": "https://en.wikipedia.org/wiki/Berwick,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

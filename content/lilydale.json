@@ -1,0 +1,44 @@
+{
+  "suburbId": "lilydale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Outer eastern suburb, Lilydale line terminus, burial site of Dame Nellie Melba",
+    "source": "https://en.wikipedia.org/wiki/Lilydale,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Hotel, two shopping centres",
+      "source": "https://en.wikipedia.org/wiki/Lilydale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Residential and industrial area",
+      "source": "https://en.wikipedia.org/wiki/Lilydale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Lilydale line terminus, buses",
+      "source": "https://en.wikipedia.org/wiki/Lilydale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Lillydale Lake, Melba's grave",
+      "source": "https://en.wikipedia.org/wiki/Lilydale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Warburton Rail Trail start",
+      "source": "https://en.wikipedia.org/wiki/Lilydale,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

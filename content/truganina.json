@@ -1,0 +1,41 @@
+{
+  "suburbId": "truganina",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rapidly growing suburb with major distribution centres, named after Truganini",
+    "source": "https://en.wikipedia.org/wiki/Truganina",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Low-density housing, industrial precincts",
+      "source": "https://en.wikipedia.org/wiki/Truganina",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; Williams Landing station",
+      "source": "https://en.wikipedia.org/wiki/Truganina",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Kmart distribution centre",
+      "source": "https://en.wikipedia.org/wiki/Truganina",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Car needed; station planned",
+      "source": "https://en.wikipedia.org/wiki/Truganina",
+      "date": "2026-12-29"
+    }
+  }
+}

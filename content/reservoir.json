@@ -1,0 +1,44 @@
+{
+  "suburbId": "reservoir",
+  "guideLine": {
+    "status": "draft",
+    "value": "Established northern suburb around Edwardes Lake Park with Edwardes Street and Broadway strips",
+    "source": "https://en.wikipedia.org/wiki/Reservoir,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Edwardes Street, Broadway strips",
+      "source": "https://en.wikipedia.org/wiki/Reservoir,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Brick and weatherboard homes",
+      "source": "https://en.wikipedia.org/wiki/Reservoir,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Four Mernda stations; trams",
+      "source": "https://en.wikipedia.org/wiki/Reservoir,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Edwardes Lake, Preston Reservoir",
+      "source": "https://en.wikipedia.org/wiki/Reservoir,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Reservoir Leisure Centre, iceHQ",
+      "source": "https://en.wikipedia.org/wiki/Reservoir,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}
