@@ -124,6 +124,10 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 		const zoom = map.getZoom();
 		const band = zoomBand(zoom);
 		const allowed = councilLabelsAllowed(band);
+		// whatever the last frame showed is gone once this frame starts: in the
+		// locality band only the selected name may remain, so a centre label of
+		// the same name ("Frankston") is free to show again
+		visibleCouncilNames.clear();
 		if (!allowed && !selectedLgaId) {
 			for (const element of elements.current.values()) hide(element);
 			for (const line of leaders.current.values()) line.style.display = "none";
@@ -138,7 +142,6 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 			...labelsOf(MARKERS_OWNER),
 			...labelsOf(CBD_CALLOUT_OWNER),
 		];
-		visibleCouncilNames.clear();
 
 		// pass 1 — candidates: geometry and text sizes, no visibility writes
 		const entries: {
@@ -171,11 +174,20 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 				skipped.push(element);
 				continue;
 			}
+			// the white backing changes the text box: measure it under its own key.
+			// A hidden element cannot be measured (offsetWidth is 0 while
+			// display:none) and in the locality band this name was hidden before
+			// it was selected — show it for the measurement only, so the first
+			// frame after a reduced-motion jump places a real rectangle; pass 3
+			// writes the final visibility either way.
+			const wasHidden = element.style.display === "none";
+			if (isSelected && wasHidden) element.style.display = "";
 			const size = measureLabel(
 				isSelected ? `${label.id}#selected` : label.id,
 				element,
 				textSizes.current,
 			);
+			if (isSelected && wasHidden) element.style.display = "none";
 			// the seven area slots first; then rings of leader slots (the
 			// CBD callout's geometry), so a small crowded council can still
 			// be named — with a hairline back to its anchor

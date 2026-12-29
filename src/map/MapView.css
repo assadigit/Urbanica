@@ -247,8 +247,9 @@
 }
 
 /* At the zoom floor (−) or the ceiling (+): still legible, plainly inert
-   (no hover, no pointer — the limit is the message). */
-.zoom-button:disabled {
+   (no hover, no pointer — the limit is the message). aria-disabled rather
+   than disabled so the button keeps keyboard focus at the limit. */
+.zoom-button[aria-disabled="true"] {
 	opacity: 0.45;
 	cursor: default;
 	box-shadow: none;

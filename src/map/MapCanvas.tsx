@@ -33,6 +33,7 @@ import type { MapData } from "./data";
 import CouncilSelectionSync from "./CouncilSelectionSync";
 import FeatureStateSync from "./FeatureStateSync";
 import FlyToSelection from "./FlyToSelection";
+import { useCouncilSelection } from "./councilSelection";
 import { mapLib } from "./mapLib";
 import {
 	FlyToEvents,
@@ -106,8 +107,13 @@ export default function MapCanvas({
 	const onClick = (event: MapLayerMouseEvent) => {
 		const id = suburbIdOf(event);
 		// clicking a suburb locks it; clicking bare map (water, background) clears
-		if (id) select(id);
-		else {
+		if (id) {
+			select(id);
+			// a suburb is another explicit geographic choice: clear the council
+			// highlight here, not only from the selection effect — picking the
+			// suburb that is already selected changes no store state (spec §4.1)
+			useCouncilSelection.getState().clear();
+		} else {
 			select(null);
 			hover(null);
 		}

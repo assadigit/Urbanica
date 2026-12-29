@@ -12,9 +12,12 @@
  * clear the selected council (docs/MAP-INTERACTION-AND-LEGEND-SPEC.md §4.1:
  * the reset is an explicit choice of the whole metropolitan area).
  *
- * − is disabled at the zoom floor and + at the ceiling (spec §3.1), so the
+ * − is inert at the zoom floor and + at the ceiling (spec §3.1), so the
  * buttons say plainly when the map cannot go further; wheel, touch and
- * keyboard stop at the same limits because MapLibre enforces them.
+ * keyboard stop at the same limits because MapLibre enforces them. The
+ * limit is expressed with `aria-disabled`, not `disabled`: a disabled
+ * button cannot hold focus, so a keyboard user holding Enter on + would be
+ * dropped to the top of the tab order the moment the ceiling is reached.
  */
 import type { FeatureCollection } from "geojson";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -88,6 +91,11 @@ export function ZoomButtons({
 	const step = useCallback(
 		(direction: 1 | -1) => {
 			if (!map) return;
+			// the live limits, not the rendered state: a press that raced the
+			// last zoom event must still stop at the floor / ceiling
+			const zoom = map.getZoom();
+			if (direction === 1 && zoom >= map.getMaxZoom() - 1e-3) return;
+			if (direction === -1 && zoom <= map.getMinZoom() + 1e-3) return;
 			const options = { duration: prefersReducedMotion() ? 0 : 300 };
 			if (direction === 1) map.zoomIn(options);
 			else map.zoomOut(options);
@@ -118,7 +126,7 @@ export function ZoomButtons({
 				className="zoom-button"
 				aria-label={t("map.zoomIn")}
 				title={t("map.zoomIn")}
-				disabled={atLimit.ceiling}
+				aria-disabled={atLimit.ceiling || undefined}
 				onClick={() => step(1)}
 			>
 				<span aria-hidden="true">+</span>
@@ -128,7 +136,7 @@ export function ZoomButtons({
 				className="zoom-button"
 				aria-label={t("map.zoomOut")}
 				title={t("map.zoomOut")}
-				disabled={atLimit.floor}
+				aria-disabled={atLimit.floor || undefined}
 				data-at-floor={atLimit.floor || undefined}
 				onClick={() => step(-1)}
 			>
