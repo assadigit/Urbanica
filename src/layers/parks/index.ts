@@ -48,7 +48,13 @@ export const parkLabelMinSize = { width: 120, height: 80 } as const;
 
 /** Equatorial metres per pixel at zoom 0, the Web Mercator constant. */
 const METRES_PER_PIXEL_Z0 = 156543.03392;
-/** The map's zoom ceiling (MapCanvas maxZoom); labels cannot appear later. */
+/**
+ * The latest zoom at which a park label may appear. Deliberately below the
+ * camera ceiling (19, src/map/bounds.ts): parks that would only be large
+ * enough to label at z17–19 stay unlabelled, so close inspection shows the
+ * street names without a crowd of tiny-garden labels (the calm-labels law,
+ * docs/UI-UX-LAWS.md §3).
+ */
 export const PARK_LABEL_MAX_ZOOM = 16;
 /** Equatorial metres per degree of longitude (WGS84). */
 const METRES_PER_DEGREE_LNG = 111319.49;

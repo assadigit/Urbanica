@@ -28,13 +28,15 @@ import StreetLabels from "../layers/streets/Labels";
 import { suburbsFillLayerId, suburbsSourceId } from "../layers/suburbs";
 import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
-import type { Camera } from "./bounds";
+import { MAX_ZOOM, MIN_ZOOM, type Camera } from "./bounds";
 import type { MapData } from "./data";
+import CouncilSelectionSync from "./CouncilSelectionSync";
 import FeatureStateSync from "./FeatureStateSync";
 import FlyToSelection from "./FlyToSelection";
 import { mapLib } from "./mapLib";
 import {
 	FlyToEvents,
+	MinZoomSync,
 	RefineOpening,
 	ZoomBandSync,
 	type OpeningView,
@@ -117,8 +119,8 @@ export default function MapCanvas({
 			mapLib={mapLib}
 			mapStyle={style}
 			initialViewState={opening}
-			minZoom={7}
-			maxZoom={16}
+			minZoom={MIN_ZOOM}
+			maxZoom={MAX_ZOOM}
 			interactiveLayerIds={[...interactiveLayerIds]}
 			attributionControl={{
 				compact: true,
@@ -129,11 +131,13 @@ export default function MapCanvas({
 			onClick={onClick}
 		>
 			<FeatureStateSync />
+			<CouncilSelectionSync />
 			{data.suburbs ? <FlyToSelection suburbs={data.suburbs} /> : null}
 			<HoverAtPointer lastPointer={lastPointer} />
 			<AttributionCollapsed />
 			<ZoomBandSync />
 			<RefineOpening initial={opening} target={refinedOpening} />
+			<MinZoomSync metro={data.metroBoundary} suburbs={data.suburbs} />
 			<FlyToEvents lgas={data.lgas} strategicCentres={data.strategicCentres} />
 			<ZoomButtons metro={data.metroBoundary} suburbs={data.suburbs} />
 			{/* registry order — point symbols first so no name covers a marker */}

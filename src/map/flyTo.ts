@@ -114,8 +114,11 @@ export function flyToCamera(
 
 /**
  * Subscribes to both events on `target` (window) and calls `move` with the
- * resolved camera; unknown ids and malformed details are ignored. Returns
- * the unsubscribe function.
+ * resolved camera; unknown ids and malformed details are ignored. When a
+ * camera resolved, `onResolved` hears which target it was — this is what
+ * makes a council pick highlight that council (spec §4; the id has already
+ * been resolved against the loaded data, so an unknown id never reaches it).
+ * Returns the unsubscribe function.
  */
 export function bindFlyToEvents({
 	lgas,
@@ -124,6 +127,7 @@ export function bindFlyToEvents({
 	phone,
 	move,
 	target,
+	onResolved,
 }: {
 	lgas: FeatureCollection | null;
 	strategicCentres: FeatureCollection | null;
@@ -131,6 +135,8 @@ export function bindFlyToEvents({
 	phone: () => boolean;
 	move: (camera: Camera) => void;
 	target: Pick<EventTarget, "addEventListener" | "removeEventListener">;
+	/** called after `move` with the target that resolved (never for an unknown id) */
+	onResolved?: (target: FlyToTarget) => void;
 }): () => void {
 	const onFlyTo = (event: Event): void => {
 		const target_ = flyToTarget(event);
@@ -141,7 +147,10 @@ export function bindFlyToEvents({
 			view(),
 			phone(),
 		);
-		if (camera) move(camera);
+		if (camera) {
+			move(camera);
+			onResolved?.(target_);
+		}
 	};
 	target.addEventListener(FLY_TO_LGA_EVENT, onFlyTo);
 	target.addEventListener(FLY_TO_CENTRE_EVENT, onFlyTo);

@@ -5,9 +5,10 @@
  * map tiles"). Drawing order, bottom-up (orchestrator/CONTRACTS.md §5.1):
  *
  *   background → regional context → regional fade → active councils (land
- *   + internal edges) → locality outlines/fill → water → parks → hover/
- *   selected tints → precincts → central city → streets → metro perimeter
- *   → stations → selected outline.
+ *   + internal edges) → locality outlines/fill → water → parks → the
+ *   selected council's wash → hover/selected tints → precincts → central
+ *   city → streets → the selected council's outline → metro perimeter →
+ *   stations → selected outline.
  *
  * The metro perimeter sits above the fade, the regional context and the
  * streets, so it stays continuous and crisp wherever the surroundings
@@ -25,7 +26,13 @@ import {
 	centralCitySource,
 	centralCitySourceId,
 } from "../layers/central-city";
-import { lgasLayers, lgasSource, lgasSourceId } from "../layers/lgas";
+import {
+	lgasLayers,
+	lgasSelectedFillLayer,
+	lgasSelectedOutlineLayer,
+	lgasSource,
+	lgasSourceId,
+} from "../layers/lgas";
 import {
 	metroPerimeterLayer,
 	metroSource,
@@ -122,10 +129,15 @@ export function buildStyle(data: MapData): StyleSpecification {
 			...(data.suburbs ? suburbsBaseLayers : []),
 			...(data.water ? waterLayers : []),
 			...(data.parks ? parksLayers : []),
+			// the selected council's wash tints the scenery too, and yields
+			// to the suburb hover/selection tints above it
+			...(data.lgas ? [lgasSelectedFillLayer] : []),
 			...(data.suburbs ? suburbsHighlightLayers : []),
 			...(data.centralPrecincts ? precinctsLayers : []),
 			...(data.centralCity ? centralCityLayers : []),
 			...streetsLayers(streetSourceLayer(data)),
+			// the selected council's outline reads above the streets, under the perimeter
+			...(data.lgas ? [lgasSelectedOutlineLayer] : []),
 			...(data.metroBoundary ? [metroPerimeterLayer] : []),
 			...(data.stations ? stationsLayers : []),
 			...(data.suburbs ? [suburbsSelectedOutlineLayer] : []),
@@ -149,10 +161,12 @@ export const layerOrder = (
 	...suburbsBaseLayers.map((layer) => layer.id),
 	...waterLayers.map((layer) => layer.id),
 	...parksLayers.map((layer) => layer.id),
+	lgasSelectedFillLayer.id,
 	...suburbsHighlightLayers.map((layer) => layer.id),
 	...precinctsLayers.map((layer) => layer.id),
 	...centralCityLayers.map((layer) => layer.id),
 	...streetsLayers(sourceLayer).map((layer) => layer.id),
+	lgasSelectedOutlineLayer.id,
 	metroPerimeterLayer.id,
 	...stationsLayers.map((layer) => layer.id),
 	suburbsSelectedOutlineLayer.id,

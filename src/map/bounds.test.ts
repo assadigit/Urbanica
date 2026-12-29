@@ -1,11 +1,18 @@
+import metroRaw from "../../public/data/metro-boundary.geojson?raw";
+import suburbsRaw from "../../public/data/suburbs.geojson?raw";
 import { describe, expect, it } from "vitest";
 import {
 	boundsOf,
+	MAX_ZOOM,
+	metroMinZoom,
 	metroOpeningCamera,
+	MIN_ZOOM,
 	OPENING_MAX_ZOOM,
 	openingBounds,
 	openingCamera,
 	sameCamera,
+	type Camera,
+	ZOOM_OUT_SLACK,
 } from "./bounds";
 import { sampleSuburbs } from "./sample";
 
@@ -190,5 +197,60 @@ describe("metropolitan opening camera (CONTRACTS §5.4)", () => {
 		const a = { center: [145, -37.8] as [number, number], zoom: 8.4 };
 		expect(sameCamera(a, { center: [145.001, -37.8] as [number, number], zoom: 8.41 })).toBe(true);
 		expect(sameCamera(a, { center: [145.1, -37.8] as [number, number], zoom: 8.41 })).toBe(false);
+	});
+});
+
+describe("zoom limits (docs/MAP-INTERACTION-AND-LEGEND-SPEC.md §3)", () => {
+	/** the shipped extent: the derived boundary and the 489 localities */
+	const METRO = JSON.parse(metroRaw) as Parameters<typeof metroOpeningCamera>[0];
+	const SUBURBS = JSON.parse(suburbsRaw) as Parameters<typeof metroOpeningCamera>[1];
+
+	it("the ceiling allows close inspection and the floor keeps the global safety minimum", () => {
+		expect(MAX_ZOOM).toBe(19);
+		expect(MIN_ZOOM).toBe(7);
+		expect(ZOOM_OUT_SLACK).toBe(0.5);
+	});
+
+	it("the floor sits half a level below the metropolitan fit on a desktop viewport", () => {
+		const camera = metroOpeningCamera(METRO, SUBURBS, { width: 1280, height: 800 }, false);
+		expect(camera).not.toBeNull();
+		const floor = metroMinZoom((camera as Camera).zoom);
+		expect(floor).toBeCloseTo((camera as Camera).zoom - 0.5, 3);
+		// the floor never reaches the fit itself
+		expect(floor).toBeLessThan((camera as Camera).zoom);
+	});
+
+	it("the phone fit lands just above the safety floor, so a phone keeps the full extent", () => {
+		const camera = metroOpeningCamera(METRO, SUBURBS, { width: 390, height: 844 }, true);
+		expect(camera).not.toBeNull();
+		const fit = (camera as Camera).zoom;
+		const floor = metroMinZoom(fit);
+		expect(floor).toBe(MIN_ZOOM);
+		expect(floor).toBeLessThanOrEqual(fit);
+	});
+
+	it("an unusually small viewport clamps to the safety floor; a huge one keeps the slack", () => {
+		expect(metroMinZoom(6.2)).toBe(MIN_ZOOM);
+		expect(metroMinZoom(7.0001)).toBe(MIN_ZOOM);
+		expect(metroMinZoom(8.948)).toBeCloseTo(8.448, 3);
+		expect(metroMinZoom(12)).toBe(11.5);
+	});
+
+	it("the floor stays under the ceiling and ignores a non-finite fit", () => {
+		expect(metroMinZoom(30)).toBe(MAX_ZOOM - 1);
+		expect(metroMinZoom(Number.NaN)).toBe(MIN_ZOOM);
+		expect(metroMinZoom(Number.POSITIVE_INFINITY)).toBe(MIN_ZOOM);
+	});
+
+	it("a resize that changes the fit changes the floor with it", () => {
+		const desktop = metroMinZoom(
+			(metroOpeningCamera(METRO, SUBURBS, { width: 1280, height: 800 }, false) as Camera)
+				.zoom,
+		);
+		const wide = metroMinZoom(
+			(metroOpeningCamera(METRO, SUBURBS, { width: 1920, height: 1080 }, false) as Camera)
+				.zoom,
+		);
+		expect(wide).toBeGreaterThan(desktop);
 	});
 });

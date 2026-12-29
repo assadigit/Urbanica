@@ -25,11 +25,39 @@ export type Padding = {
 /** A camera: centre plus zoom (react-map-gl wants longitude/latitude; callers convert). */
 export type Camera = { center: [number, number]; zoom: number };
 
-/** The map's zoom floor (MapCanvas minZoom): the phone overview needs it. */
+/**
+ * The map's global zoom floor (MapCanvas minZoom): the phone overview needs
+ * it, and it is the conservative floor while the data loads. Once the
+ * metropolitan fit is known, MinZoomSync raises the floor to `metroMinZoom`
+ * (docs/MAP-INTERACTION-AND-LEGEND-SPEC.md §3.1).
+ */
 export const MIN_ZOOM = 7;
 /**
+ * The map's zoom ceiling (MapCanvas maxZoom): close inspection of the
+ * street grid. The street tiles end at z16 and are overzoomed beyond that;
+ * the camera must not promise detail the tiles lack, so 19 rather than 20.
+ */
+export const MAX_ZOOM = 19;
+/**
+ * How far below the metropolitan overview fit the visitor may zoom out
+ * (spec §3.1: "a small, deliberate amount"): half a zoom level, so the
+ * perimeter never shrinks to a speck in an empty canvas.
+ */
+export const ZOOM_OUT_SLACK = 0.5;
+
+/**
+ * The dynamic zoom floor for a given metropolitan fit zoom: the fit minus
+ * the slack, never below the global safety floor MIN_ZOOM and always at
+ * least one level under the ceiling. Pure, so the floor can be unit-tested
+ * for every viewport; MinZoomSync applies it to the live map.
+ */
+export function metroMinZoom(fitZoom: number): number {
+	if (!Number.isFinite(fitZoom)) return MIN_ZOOM;
+	return Math.min(Math.max(fitZoom - ZOOM_OUT_SLACK, MIN_ZOOM), MAX_ZOOM - 1);
+}
+/**
  * The overview never opens tighter than this. The real fit lands around
- * z8.4 desktop / z7.6 phone; the cap only binds for a tiny (stand-in)
+ * z8.3 desktop / z7.2 phone; the cap only binds for a tiny (stand-in)
  * extent, which must not be magnified to street level.
  */
 export const OPENING_MAX_ZOOM = 9.5;

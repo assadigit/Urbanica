@@ -19,8 +19,9 @@ import {
 } from "./sample";
 import { regionalFadeSource } from "../layers/regional";
 import { waterFillGeometryTypes } from "../layers/water";
+import type { GeoJSONSourceSpecification } from "maplibre-gl";
 import { buildStyle, interactiveLayerIds, layerOrder } from "./style";
-import { theme } from "./theme";
+import { opacity, theme } from "./theme";
 
 /** A synthetic station point (CONTRACTS §8: the note marks it as not geographic data). */
 const fixtureStations: FeatureCollection = {
@@ -385,5 +386,67 @@ describe("every layer references a registered source (regression: PR #37)", () =
 		expect(filter[2]).toContain("Polygon");
 		expect(filter[3]).toBe(true);
 		expect(filter[4]).toBe(false);
+	});
+});
+
+describe("selected council highlight (docs/MAP-INTERACTION-AND-LEGEND-SPEC.md §4)", () => {
+	it("promotes lgaId to the feature id so feature-state can address a council", () => {
+		expect(
+			(buildStyle(full).sources.lgas as GeoJSONSourceSpecification).promoteId,
+		).toBe("lgaId");
+	});
+
+	it("places the wash above the scenery and the outline above the streets, under the perimeter", () => {
+		const ids = buildStyle(full).layers.map((layer) => layer.id);
+		const wash = ids.indexOf("lgas-selected-fill");
+		const outline = ids.indexOf("lgas-selected-outline");
+		expect(wash).toBeGreaterThan(ids.indexOf("parks-fill"));
+		expect(wash).toBeLessThan(ids.indexOf("suburbs-hover"));
+		expect(outline).toBeGreaterThan(ids.indexOf("streets-line"));
+		expect(outline).toBeLessThan(ids.indexOf("metro-perimeter"));
+		// both belong to the councils source and are never interactive
+		for (const id of ["lgas-selected-fill", "lgas-selected-outline"]) {
+			const layer = buildStyle(full).layers.find((candidate) => candidate.id === id);
+			expect((layer as { source?: string }).source).toBe("lgas");
+			expect(interactiveLayerIds).not.toContain(id);
+		}
+	});
+
+	it("is invisible unless the feature state says selected, with the spec's wash and stroke", () => {
+		const layers = buildStyle(full).layers;
+		const wash = layers.find((layer) => layer.id === "lgas-selected-fill");
+		const outline = layers.find((layer) => layer.id === "lgas-selected-outline");
+		const washPaint = wash?.paint as Record<string, unknown>;
+		const outlinePaint = outline?.paint as Record<string, unknown>;
+		expect(washPaint["fill-color"]).toBe(theme.accent);
+		expect(JSON.stringify(washPaint["fill-opacity"])).toContain('"feature-state","selected"');
+		// the wash opacity when selected is inside the spec's 0.16–0.24 band
+		const washOpacity = (washPaint["fill-opacity"] as unknown[])[2];
+		expect(washOpacity).toBeGreaterThanOrEqual(0.16);
+		expect(washOpacity).toBeLessThanOrEqual(0.24);
+		expect(washOpacity).toBe(opacity.councilSelected);
+		expect(outlinePaint["line-color"]).toBe(theme.accent);
+		// the stroke is 3–4 px across the council fly-to band (zoom 9–12.5)
+		const width = outlinePaint["line-width"] as (string | unknown[] | number)[];
+		const flat = width.slice(3) as number[];
+		const stops = Array.from({ length: flat.length / 2 }, (_, i) => [
+			flat[2 * i],
+			flat[2 * i + 1],
+		] as [number, number]);
+		for (const [zoom, pixels] of stops) {
+			if (zoom >= 9 && zoom <= 12.5) {
+				expect(pixels).toBeGreaterThanOrEqual(3);
+				expect(pixels).toBeLessThanOrEqual(4);
+			}
+		}
+		expect(JSON.stringify(outlinePaint["line-opacity"])).toContain('"feature-state","selected"');
+	});
+
+	it("omits the highlight layers together with the councils", () => {
+		const style = buildStyle({ ...full, lgas: null });
+		const ids = style.layers.map((layer) => layer.id);
+		expect(ids).not.toContain("lgas-fill");
+		expect(ids).not.toContain("lgas-selected-fill");
+		expect(ids).not.toContain("lgas-selected-outline");
 	});
 });

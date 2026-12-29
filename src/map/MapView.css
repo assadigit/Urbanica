@@ -246,6 +246,15 @@
 		0 6px 16px rgba(29, 47, 78, 0.12);
 }
 
+/* At the zoom floor (−) or the ceiling (+): still legible, plainly inert
+   (no hover, no pointer — the limit is the message). */
+.zoom-button:disabled {
+	opacity: 0.45;
+	cursor: default;
+	box-shadow: none;
+	pointer-events: none;
+}
+
 .zoom-button:focus-visible {
 	outline: 2px solid var(--u-accent);
 	outline-offset: 2px;
@@ -297,6 +306,20 @@
 
 .lga-label.is-dim {
 	letter-spacing: 0.005em;
+}
+
+/* The selected council's name (docs/MAP-INTERACTION-AND-LEGEND-SPEC.md §4.2):
+   heavier, on a quiet white backing, so it reads at a glance over the accent
+   wash and the scenery once the council fly-to has settled. Colours stay
+   the existing variables (navy on white). */
+.lga-label.is-selected {
+	font-weight: 700;
+	padding: 2px 7px;
+	border-radius: 999px;
+	background-color: rgba(255, 255, 255, 0.92);
+	color: var(--u-council-label);
+	text-shadow: none;
+	box-shadow: 0 0 0 1px rgba(26, 92, 255, 0.35), 0 1px 3px rgba(29, 29, 31, 0.12);
 }
 
 @media (max-width: 768px) {

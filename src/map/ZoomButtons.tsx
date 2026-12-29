@@ -8,14 +8,21 @@
  *
  * The reset fits the derived metropolitan boundary into the padded
  * viewport again — the same camera the map opens on (CONTRACTS §5.4) — and
- * never touches the selection store (Escape clears a selection).
+ * never touches the selection store (Escape clears a selection). It does
+ * clear the selected council (docs/MAP-INTERACTION-AND-LEGEND-SPEC.md §4.1:
+ * the reset is an explicit choice of the whole metropolitan area).
+ *
+ * − is disabled at the zoom floor and + at the ceiling (spec §3.1), so the
+ * buttons say plainly when the map cannot go further; wheel, touch and
+ * keyboard stop at the same limits because MapLibre enforces them.
  */
 import type { FeatureCollection } from "geojson";
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useMap } from "react-map-gl/maplibre";
 import { t } from "../i18n";
 import { metroOpeningCamera } from "./bounds";
 import { moveCamera } from "./cameraMove";
+import { useCouncilSelection } from "./councilSelection";
 import { metropolitanViewLabel } from "./mapStrings";
 import { isPhone, prefersReducedMotion } from "./motion";
 
@@ -53,6 +60,30 @@ export function ZoomButtons({
 	suburbs: FeatureCollection | null;
 }) {
 	const { current: map } = useMap();
+	/** whether the camera sits at the zoom floor / the ceiling */
+	const [atLimit, setAtLimit] = useState({ floor: false, ceiling: false });
+
+	useEffect(() => {
+		if (!map) return;
+		const apply = () => {
+			const zoom = map.getZoom();
+			const floor = zoom <= map.getMinZoom() + 1e-3;
+			const ceiling = zoom >= map.getMaxZoom() - 1e-3;
+			setAtLimit((current) =>
+				current.floor === floor && current.ceiling === ceiling
+					? current
+					: { floor, ceiling },
+			);
+		};
+		map.on("zoom", apply);
+		// the floor itself moves on resize (MinZoomSync)
+		map.on("resize", apply);
+		apply();
+		return () => {
+			map.off("zoom", apply);
+			map.off("resize", apply);
+		};
+	}, [map]);
 
 	const step = useCallback(
 		(direction: 1 | -1) => {
@@ -74,6 +105,8 @@ export function ZoomButtons({
 			isPhone(),
 		);
 		if (camera) moveCamera(map, camera);
+		// the metropolitan view leaves no council highlighted
+		useCouncilSelection.getState().clear();
 	}, [map, metro, suburbs]);
 
 	const resetLabel = useMemo(() => metropolitanViewLabel(), []);
@@ -85,6 +118,7 @@ export function ZoomButtons({
 				className="zoom-button"
 				aria-label={t("map.zoomIn")}
 				title={t("map.zoomIn")}
+				disabled={atLimit.ceiling}
 				onClick={() => step(1)}
 			>
 				<span aria-hidden="true">+</span>
@@ -94,6 +128,8 @@ export function ZoomButtons({
 				className="zoom-button"
 				aria-label={t("map.zoomOut")}
 				title={t("map.zoomOut")}
+				disabled={atLimit.floor}
+				data-at-floor={atLimit.floor || undefined}
 				onClick={() => step(-1)}
 			>
 				<span aria-hidden="true">&minus;</span>

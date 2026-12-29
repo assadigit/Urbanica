@@ -223,3 +223,75 @@ PR #47 — https://github.com/assadigit/Urbanica/pull/47 (`agent/b-map-fidelity`
 
 ### 9. Next step once this PR merges
 None pending on this lane; after Agent C adds `map.lockAriaLabel`, `src/map/mapStrings.ts` collapses to a `t()` call.
+
+## Session 5 (2026-12-29) — map interaction corrective round on `agent/b-map-corrective` — AGENT B — DONE (two REQUESTs open)
+
+Scope: `docs/MAP-INTERACTION-AND-LEGEND-SPEC.md` §3 (zoom) and §4 (selected council) plus the street-label part of §3.2. Agent C's legend relocation is a separate branch (`agent/c-ui-legend`).
+
+### 1. Base, branch, worktree
+- Base: `origin/main` @ `e798472` (the merge of PR #48, checked first: #48 merged 03:15 UTC, no open PR, every lane branch at or behind the integration head, Agents B and C both reporting DONE in their latest sessions). The spec's no-race protocol §6 is satisfied.
+- Branch `agent/b-map-corrective`, lane-checked against `integration/map-interaction-legend` (created from `e798472` for this round; the orchestrator may retarget).
+
+### 2. Files changed (all in Agent B's paths)
+- `src/map/bounds.ts` — `MAX_ZOOM = 19`, `ZOOM_OUT_SLACK = 0.5`, the pure `metroMinZoom(fitZoom)`; `MIN_ZOOM` stays 7 as the global safety floor.
+- `src/map/MapSync.tsx` — new `MinZoomSync` (applies the floor on mount, on `resize` and when the boundary arrives); `FlyToEvents` reports the resolved target.
+- `src/map/MapCanvas.tsx` — `minZoom={MIN_ZOOM}` / `maxZoom={MAX_ZOOM}`, renders `<MinZoomSync>` and `<CouncilSelectionSync>`.
+- `src/map/ZoomButtons.tsx` — − disabled at the floor, + at the ceiling (zoom/resize listeners); the reset clears the selected council.
+- `src/map/councilSelection.ts` (new) — map-local zustand store plus the pure `nextSelectedLga` transition.
+- `src/map/CouncilSelectionSync.tsx` (new) — mirrors the store into feature-state on the councils source, re-applies on `styledata`, clears on a suburb selection.
+- `src/map/flyTo.ts` — `bindFlyToEvents` gains `onResolved` (called only for a target that resolved).
+- `src/layers/lgas/index.ts` — `promoteId: "lgaId"`; new `lgas-selected-fill` and `lgas-selected-outline` layers.
+- `src/map/style.ts` — the two layers in the order (wash above the scenery, outline above the streets, under the perimeter); `layerOrder` updated.
+- `src/map/theme.ts` — `opacity.councilSelected = 0.2`.
+- `src/layers/lgas/Labels.tsx` — the selected council's name is always placed (also in the locality band) with `is-selected` / `data-selected`.
+- `src/layers/centres/Markers.tsx` — a centre marker click clears the council highlight.
+- `src/layers/streets/index.ts`, `Labels.tsx` — zoom-dependent label classes and cap (§3.2).
+- `src/map/MapView.css` — `.lga-label.is-selected`, `.zoom-button:disabled`.
+- `src/layers/parks/index.ts` — comment only (the park label ceiling deliberately stays 16).
+- Tests: `bounds.test.ts`, `councilSelection.test.ts` (new), `CouncilSelectionSync.test.tsx` (new), `flyTo.test.ts`, `style.test.ts`, `theme.test.ts`, `streets/index.test.ts`.
+- Evidence: `docs/progress/evidence/B-MAP-LAYERS/r3/` (10 PNG, Chromium 1.66.1, DPR 1, each < 400 KB).
+
+### 3. Zoom limits and the dynamic floor
+- **Minimum zoom:** `floor = clamp(fitZoom − 0.5, 7, 18)` where `fitZoom` is `metroOpeningCamera(...).zoom` — the same function the opening and the "Metropolitan view" reset use, with the same padding per viewport. `MinZoomSync` recomputes it on mount, on MapLibre's `resize` event and whenever the metro boundary replaces the suburb fallback; it never listens to `move` (setMinZoom fires move events). It calls `map.getMap().setMinZoom()` only when the value changes. During loading the map keeps `minZoom={7}` (MapCanvas is created only after the suburbs resolve, and the child applies the real floor in the same commit).
+- **Measured (perimeter width in a screenshot, Chromium):** desktop 1280×800 fit z≈8.34 → floor z≈7.84: one − press shrinks the perimeter 804 → 568 px = **0.50 levels**; wheel and keyboard zoom-out then change nothing (568 px); reset restores 804 px. Phone 390×844 fit z≈7.20 → the safety floor 7.0: 366 → 318 px = **0.20 levels** (the phone keeps the full extent; the spec's "never clamp the phone below the zoom needed to show the full metropolitan extent").
+- **Decision recorded:** the safety floor stays at 7 (the spec's "existing global safety floor"). A phone therefore gets 0.2 levels of slack rather than 0.5; lowering the floor to 6 would give the full 0.5 and is a one-line change if the owner wants it.
+- **Maximum zoom 19** (not 20: the tiles end at z16 and overzoom three levels is as far as crisp geometry goes). `+` and double-click reach it; `+` is disabled there. Wheel, touch and keyboard stop at the same limits because MapLibre enforces them, not the buttons.
+- Resize: the floor follows the new fit; if it rises above the current zoom MapLibre clamps the camera up by exactly that much and no more (no other jump). `SELECTION_MAX_ZOOM = 15`, `LGA_FLY_MAX_ZOOM = 12.5` and `CENTRE_FLY_ZOOM = 12` are unchanged on purpose.
+
+### 4. Street detail at high zoom
+- **Actual coverage:** `public/data/streets/metadata.json` — bounds `[144.9405, -37.8358, 144.9758, -37.8015]` (CBD and Southbank, about 3.2 × 3.8 km), minzoom 13, maxzoom 16, 102 tiles, source-layer `streets`, properties `name` and `class`. Nothing else has street lines; no claim is made beyond this box.
+- Label classes: the majors (primary, trunk, secondary, tertiary, unclassified) from 15.5 as before; **residential, living_street and pedestrian from z17; service from z18**; motorway links and ramps never. Unnamed ways are filtered out in the query (`name != ""`). The cap grows 24 → 36 → 48 with the same thresholds.
+- Tested at the ceiling (z19) at Centre Place / Degraves Street, decoded from the tile (Centre Place is `pedestrian`, Flinders Way and Lingham Lane `service`, Flinders Lane `unclassified`): labels visible — desktop **Centre Place, Flinders Way, Degraves Street, Flinders Lane, Elizabeth Street**; phone **Centre Place, Degraves Street**. Lines are crisp (vector overzoom); see `r3/1280x800-03-ceiling-cbd.png`.
+- The Melbourne locality's bounding box reaches well south of the river, so the Melbourne selection camera lands near South Wharf; the lanes were reached by double-click zooming at their projected position.
+
+### 5. Selected council
+- Store `src/map/councilSelection.ts`; a council pick resolves through the existing `urbanica:fly-to-lga` event (the id is resolved against the loaded data before anything moves — an unknown id highlights nothing).
+- Paint: `lgas-selected-fill` (accent `#1a5cff` at 0.20 — inside the spec's 0.16–0.24) above the scenery, and `lgas-selected-outline` (accent, 3 px at z9 → 4 px at z12.5, tapering to 2 px from z14 so street detail stays visible) above the streets and under the perimeter. Every other council keeps its appearance. Neither layer is interactive; `interactiveLayerIds` is still `suburbs-fill` only.
+- Name: the selected council's label is placed at every zoom (council names otherwise hide from z10.5, where 26 of 31 council fly-tos end), weight 700 on a white backing (`r3/1280x800-04-dandenong-selected.png`, `r3/390x844-04-dandenong-selected.png`).
+- Clearing rule (tested): another council transfers the highlight; a key centre (list or map marker), a suburb selection, and "Metropolitan view" clear it; pan and zoom keep it.
+- Feature-state is re-applied on `styledata` (the phased style rebuilds can reset it), mirroring `FeatureStateSync`.
+
+### 6. Gates (run on this branch)
+| Gate | Result |
+|---|---|
+| `npm run lint` | clean (163 files) |
+| `npm test` | 52 files, **618 passed**, 1 skipped (224 in `src/map` + `src/layers`, 23 new) |
+| `npm run build` | ok (`tsc --noEmit` clean) |
+| `node scripts/ci/lane-check.mjs` (base `integration/map-interaction-legend`) | exit 0 |
+| `E2E_PORT=4183 npx playwright test --project=chromium-desktop --project=chromium-phone --grep-invert "main content"` | **74 passed, 2 skipped (by design), 0 failed** (7.8 min) |
+| Browser verification script (34 checks at 1280×800 and 390×844) | **34 / 34**: floor, ceiling, wheel/keyboard/button, reset, lanes, Dandenong → Casey → reset / centre / suburb, no page errors |
+| WebKit / Firefox | not run locally (not installed in this sandbox); CI runs them on the PR |
+
+### 7. REQUESTs
+1. **REQUEST → Agent E (`tests/e2e/`)**: Playwright gates for spec §7 — the floor (wheel, keyboard and − cannot cross it; − disabled there), the ceiling (+ disabled at 19), the reset, a readable CBD/Southbank capture at z19, and the council highlight (pick `lga-326` through `[data-testid="council-index"] button[data-lga-id="lga-326"]`; pixel contrast inside vs a neighbouring council; transfer to a second council; clearing by reset, key centre, centre marker and suburb). My verification script lives outside the repository; it can be adapted.
+2. **REQUEST → orchestrator (`orchestrator/CONTRACTS.md`)**: add the `lgas-selected-fill` / `lgas-selected-outline` rows to §5.1, the `.lga-label[data-selected="true"]` hook to §5.2, the exception that the selected council's name stays visible in the locality band to §5.3, the clearing rule, and the zoom floor/ceiling (`MIN_ZOOM` 7, `MAX_ZOOM` 19, slack 0.5) in the camera section.
+3. **REQUEST → Agent A (data), only if the owner expects lanes outside the CBD/Southbank box:** all-metro street coverage needs a source, bounds, licence, pipeline and storage of its own; this round did not touch `scripts/data/**` or `public/data/**`.
+
+### 8. Risks and follow-up
+- A street label can run under the zoom column at the ceiling (labels avoid the header, not the controls) — pre-existing; a registry rect for the controls would fix it.
+- On a phone the slack is 0.2 levels (safety floor 7); see §3.
+- Park labels are unchanged (ceiling 16) on purpose: raising it would label tiny gardens at z17–19.
+- Stale phase-order comments in `MapView.tsx` / `data.ts` (noted by the audit) were left alone to keep this diff focused.
+
+### 9. Next step
+Merge this PR, then Agent C's (`agent/c-ui-legend`), then Agent E's gates and the integrated QA (legend vs zoom-column overlap is already measured on both branches: none).

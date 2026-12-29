@@ -127,4 +127,6 @@ export const mapTypography = {
 export const opacity = {
 	hover: 0.07,
 	selectedFill: 0.16,
+	/** the selected council's accent wash (spec §4.2: 0.16–0.24; visible over parks, water and land, never opaque) */
+	councilSelected: 0.2,
 } as const;
