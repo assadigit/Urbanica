@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "George Cross soccer club",
+      "source": "https://en.wikipedia.org/wiki/Fraser_Rise",
+      "date": "2026-12-30"
     },
     "affordability": {
       "status": "placeholder"

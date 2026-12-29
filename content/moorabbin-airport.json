@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Royal Victorian Aero Club",
+      "source": "https://en.wikipedia.org/wiki/Moorabbin_Airport",
+      "date": "2026-12-30"
     },
     "affordability": {
       "status": "placeholder"

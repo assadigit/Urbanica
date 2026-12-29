@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Market gardens, new housing",
+      "source": "https://www.victorianplaces.com.au/clyde-and-clyde-north",
+      "date": "2026-12-30"
     },
     "transport": {
       "status": "draft",

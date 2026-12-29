@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Parkland and walking trails",
+      "source": "https://www.victorianplaces.com.au/mickleham",
+      "date": "2026-12-30"
     },
     "affordability": {
       "status": "placeholder"

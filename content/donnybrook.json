@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Mineral spring, picnic facilities",
+      "source": "https://www.victorianplaces.com.au/donnybrook-and-kalkallo",
+      "date": "2026-12-30"
     },
     "affordability": {
       "status": "placeholder"
@@ -21,9 +24,9 @@
     },
     "transport": {
       "status": "draft",
-      "value": "Donnybrook station; V/Line; buses",
-      "source": "https://en.wikipedia.org/wiki/Donnybrook,_Victoria",
-      "date": "2026-12-29"
+      "value": "Donnybrook station; buses 501/524/525",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
     },
     "knownFor": {
       "status": "draft",

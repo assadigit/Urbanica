@@ -43,14 +43,15 @@ export function Attached({ children }: { children: ReactNode }) {
 }
 
 /**
- * The first fact line's length budget per variant: the narrow ones (thumb
- * and compact, where the line has two short lines to fit) keep every part
- * only while the line stays within it; the banner and the page show every
- * part. SuburbMediaBlock tests "has the suburb anything to show" with the
- * same budget, so the credit never appears without a fact.
+ * The first fact line's length budget per variant: the narrow ones (the
+ * 304 px panel and compact, where the line has two short lines to fit)
+ * keep every part only while the line stays within it; the banner and the
+ * page show every part. SuburbMediaBlock tests "has the suburb anything
+ * to show" with the same budget, so the credit never appears without a
+ * fact.
  */
 export function lineBudget(variant: MediaVariant): LocationOptions | undefined {
-	return variant === "thumb" || variant === "compact"
+	return variant === "panel" || variant === "compact"
 		? NARROW_LINE_BUDGET
 		: undefined;
 }

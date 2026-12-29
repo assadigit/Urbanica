@@ -198,3 +198,25 @@ export const measureLabel = (
 	}
 	return cache.get(id) ?? { w: 0, h: 0 };
 };
+
+/**
+ * The selected locality's bold label rectangle — what a centre label yields
+ * to (round 4, the owner's lane-B direction). The registry order makes
+ * locality names yield to centre names, but a *selected* locality is the
+ * user's locked focus: the pass order alone lets the static centre label
+ * sit beside its marker while the bold name lands on top of it (the
+ * Melbourne central city collision). The rect is computed from the anchor
+ * projection and the bold element's measured size — never taken from the
+ * one-frame-old registry — so it is exact at the final camera. Null when
+ * the label cannot be on screen: no anchor, no measurable element
+ * (hidden or absent), or zero size.
+ */
+export const selectedLabelRect = (
+	/** the selected locality's label anchor, projected to screen */
+	anchor: Point | null,
+	/** the bold `.suburb-label.is-selected` element (its offset size is the text box) */
+	label: { offsetWidth: number; offsetHeight: number } | null,
+): LabelRect | null =>
+	anchor && label && label.offsetWidth > 0 && label.offsetHeight > 0
+		? rectAround(anchor.x, anchor.y, label.offsetWidth, label.offsetHeight)
+		: null;

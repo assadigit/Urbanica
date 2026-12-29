@@ -8,7 +8,12 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Basterfield Park Lake",
+      "source": "https://www.victorianplaces.com.au/hampton",
+      "date": "2026-12-30",
+      "evidence": "Basterfield Park Lake, Hampton East, 2011 (photo caption).",
+      "from": "review:hampton"
     },
     "affordability": {
       "status": "placeholder"

@@ -23,10 +23,16 @@
       "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Berwick-Montuna Golf Club",
+      "source": "https://en.wikipedia.org/wiki/Guys_Hill",
+      "date": "2026-12-30"
     },
     "essentials": {
       "status": "placeholder"

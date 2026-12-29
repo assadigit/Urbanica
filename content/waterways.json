@@ -8,7 +8,12 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Waterways Lake, non-motorised boating",
+      "source": "https://en.wikipedia.org/wiki/Waterways,_Victoria",
+      "date": "2026-12-30",
+      "evidence": "Waterways Lake — east of Bowen Parkway, north of the Island and south of Waterside Drive, the only waterbody of Waterways that allows non-motorized boating.",
+      "from": "review:Waterways_Victoria"
     },
     "affordability": {
       "status": "placeholder"
