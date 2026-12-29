@@ -17,16 +17,28 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Village shops, public hall",
+      "source": "https://www.victorianplaces.com.au/red-hill-and-red-hill-south",
+      "date": "2026-12-30"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Red Hill community market",
+      "source": "https://www.victorianplaces.com.au/red-hill-and-red-hill-south",
+      "date": "2026-12-30"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Annual show, recreation reserve",
+      "source": "https://www.victorianplaces.com.au/red-hill-and-red-hill-south",
+      "date": "2026-12-30"
     }
   }
 }

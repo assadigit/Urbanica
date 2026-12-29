@@ -14,7 +14,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Almost entirely industrial suburb",
+      "source": "https://en.wikipedia.org/wiki/Tottenham,_Victoria",
+      "date": "2026-12-30"
     },
     "transport": {
       "status": "draft",

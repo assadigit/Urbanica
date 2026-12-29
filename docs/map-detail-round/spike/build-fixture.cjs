@@ -27,6 +27,9 @@ const argv = Object.fromEntries(
 );
 const CURATED = argv.curated ?? "/tmp/spike-expanded";
 const TRANSIT = argv.transit ?? "/tmp/v12-transit";
+/** the shopping index: Agent A's published public/data/shopping.json once it
+ * exists (the Session 3 integration switched to it); the spike index before */
+const SHOPPING = argv.shopping ?? "public/data/shopping.json";
 const OUT = argv.out ?? "tests/fixtures/detail-tiles";
 const PROTOMAPS_DATE = argv["protomaps-date"] ?? "20261228";
 const GENERATED = new Date().toISOString();
@@ -39,8 +42,9 @@ const FOOTSCRAY_ANCHOR = { lng: 144.90208, lat: -37.80059 }; // Footscray Market
 /** Tile counts per group; with the coastal tile they total 24 (CONTRACTS-DETAIL §8). */
 const TARGETS = { cbd14: 5, cbd15: 12, footscray15: 6, coastal: 1 };
 
-/** Train colours are placeholders until Agent A's build writes the real GTFS
- * `route_color` values; two values keep the Metro/V/Line dash distinction testable. */
+/** Train colour placeholders, used only when the source line file carries no
+ * `colour` (Agent A's build writes the real GTFS `route_color`; the pre-v1.3
+ * files had none). Two values keep the Metro/V/Line dash distinction testable. */
 const TRAIN_COLOUR_PLACEHOLDER = { metro: "#0b5cab", vline: "#8d4b9e" };
 const TRAM_COLOUR = "#00754a"; // CONTRACTS-DETAIL §7
 const BUS_COLOUR = "#e87722"; // CONTRACTS-DETAIL §7
@@ -225,13 +229,13 @@ const main = () => {
     const features = fc.features.filter((f) => geomHits(f.geometry)).map((f) => {
       const p = f.properties ?? {};
       if (mode === "train") {
-        const vline = String(p.operator ?? "").toLowerCase().includes("vline");
+        const vline = /v\/?line/i.test(String(p.operator ?? ""));
         return {
           type: "Feature",
           properties: {
             id: p.id,
             name: p.name,
-            colour: vline ? TRAIN_COLOUR_PLACEHOLDER.vline : TRAIN_COLOUR_PLACEHOLDER.metro,
+            colour: p.colour ?? (vline ? TRAIN_COLOUR_PLACEHOLDER.vline : TRAIN_COLOUR_PLACEHOLDER.metro),
             operator: vline ? "V/Line" : "Metro",
           },
           geometry: f.geometry,
@@ -239,7 +243,7 @@ const main = () => {
       }
       return {
         type: "Feature",
-        properties: { id: p.id, name: p.name, colour: mode === "tram" ? TRAM_COLOUR : BUS_COLOUR },
+        properties: { id: p.id, name: p.name, colour: p.colour ?? (mode === "tram" ? TRAM_COLOUR : BUS_COLOUR) },
         geometry: f.geometry,
       };
     });
@@ -248,11 +252,11 @@ const main = () => {
     fs.writeFileSync(path.join(OUT, "transit", `${file}.geojson`), `${JSON.stringify({ type: "FeatureCollection", features })}\n`);
   }
 
-  // ---- shopping.json (spike index cut + owner-named chains + pinned markets) ----
-  const spike = JSON.parse(fs.readFileSync("docs/map-detail-round/spike/affordable-shopping-index.json", "utf8"));
+  // ---- shopping.json (published index cut + owner-named chains + pinned markets) ----
+  const index = JSON.parse(fs.readFileSync(SHOPPING, "utf8"));
   const storeKey = (s) => `${s.name}|${s.lng}|${s.lat}`;
   const chosen = new Map();
-  for (const s of spike.stores)
+  for (const s of index.stores)
     if (OWNER_NAMED_CHAINS.has(s.chain) || (inCut([s.lng, s.lat]) && s.name)) chosen.set(storeKey(s), { ...s, chain: s.chain ?? null });
   for (const p of PINNED) chosen.set(storeKey(p), p);
   const stores = [...chosen.values()].sort((a, b) => a.name.localeCompare(b.name) || a.lng - b.lng);

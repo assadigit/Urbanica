@@ -1,5 +1,62 @@
 # QA Report — Geographic Integrity & Map Experience pack (Agent E)
 
+## Round 4 (2026-12-30): the selected-label yield and the visual budget — orchestrator branch `orchestrator/centre-label-yield` on `main` `8593d7e` + `1865213`
+
+**Change.** Round-3 observation 1 is fixed: with a locality selected, its bold label is the user's locked focus, and the "Melbourne central city" centre label now takes another slot of its marker (at the real camera: the slot above) or hides when none is free — never the reverse. The yield is computed fresh in `CentreLabels` from the locality anchor's projection and the bold element's measured size (`selectedLabelRect`, `src/map/labelPlacement.ts`), never from the one-frame-old registry; the pass also re-runs directly on a selection that lands without a camera move. Unit tests and an e2e gate (`tests/e2e/overview.e2e.ts`, Melbourne selected at the locality band) pin it. Round-3 observation 2 is fixed the same round: `scripts/e2e/visual.mjs` now re-encodes an over-budget shot as a ≤256-colour palette PNG (sharp, a declared devDependency; the manifest records `quantizedFrom`), and `transition-390x844.png` ships at **181,082 bytes** against the 409,600-byte budget — the orchestrator's call on E's REQUEST: keep both the 400 KB rule (AGENT-RULES §4) and the 2× phone captures, and compress the one offender at the source (visually lossless for this map's flat fills; the white fade dithers cleanly; the in-page pixel sampling reads the raw capture before any re-encode, so the scenery classes are unchanged).
+
+**Gates on this branch (all run here, nothing carried over).**
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | 0 errors, 0 warnings |
+| `npm test` | 55 files, **711 passed**, 2 skipped (3 new `selectedLabelRect` unit tests) |
+| `npm run build` | exit 0 |
+| Chromium e2e `overview.e2e.ts`, desktop + phone | 30 passed (new: the Melbourne-selected collision gate) |
+| `node scripts/e2e/visual.mjs --port 4180` | **28 captured, 0 unavailable, 0 errors**; 31 files (28 states + 3 canvas-only overviews), 7.82 MB; `transition-390x844.png` 416,279 → **181,082 bytes** (`quantizedFrom` recorded); **0 budget failures** |
+
+**Resolved round-3 observations.** (1) The label collision — before/after evidence in `docs/progress/evidence/B-MAP-LAYERS/` (`r4-before/after-melbourne-selected-*`, the measured boxes beside each shot): the 21×15 px overlap is gone at 1280×800 and 390×844; the centre name sits above its marker; the full record is in `docs/progress/B-MAP-LAYERS.md` round 4. (2) `transition-390x844.png` 416,626 → 181,082 bytes after the palette re-encode; the set is 7.82 MB against the 10 MB limit.
+
+**Observations (not failures).** (1) The bold selected label still covers the centre marker dot at the CBD anchor (14×14, fully covered) — unchanged from round 3, by design: a highlighted locality label is placed unconditionally at its anchor, and the dot keeps its 44 px tap target (labels are `pointer-events: none`), so the marker still works. Hiding the dot under a selected label is a separate lane-B call for a future round. (2) `overview-390x844.png` (405 KB raw) is under the budget; should a future capture cross it, the same re-encode applies automatically and the manifest will say so. (3) Firefox and WebKit were not run in the sandbox; CI's matrix is the evidence for the new gate.
+
+## Map-detail round — Session 1 (2026-12-30): gates and harness on the Session-0 contract commit `b46c6d3`
+
+**Tree:** `agent/e-qa` (this PR) against `integration/map-detail`. Every number below was measured in this session on this tree; the detail layers (lane B, PR #68 branch) and the overlay control (lane C) are NOT on it, so every gate that needs them is deliberately red with a message naming the contract layer it waits for — the failure demonstrations for those gates are today's runs.
+
+### Environment
+
+Playwright 1.66.1 · Chromium 161.0.8219.4 (headless shell v1260, installed this session — the sandbox recycle had left only build 1200) · server `scripts/e2e/serve.mjs --port … --fixture tests/fixtures/detail-tiles` · **WebKit and Firefox not run locally** (WebKit lacks system libraries; Firefox never paints the WebGL canvas on this host — same as every previous round; CI's matrix is their evidence).
+
+### R1. Asset budget and deploy config (vitest, green now and binding later)
+
+`tests/assets-budget.test.ts` — one `it` per budget row of CONTRACTS-DETAIL §6 (files < 15,000; detail < 70 MB; transit < 3 MB; shopping.json < 500 KB; sprite < 150 KB; no file > 1 MB; zooms 14/15 only). On the contract commit `public/data` holds 118 files / 3.7 MB: **10/10 pass** (`npx vitest run tests/assets-budget.test.ts tests/deploy-config.test.ts` → 10 passed). Correct in both states: every row measures what exists — a missing directory measures nothing, lane A's 12,446-tile set gets the same assertions.
+
+**Failure demonstration (real run):** a deliberately broken tree at `/tmp/budget-broken/public` (15,015 files; detail 78,100,001 B; a 4,000,000 B transit file; a 600,000 B shopping.json; a 160,000 B sprite; a 7,700,000 B tile; a zoom-13 directory) — `URBANICA_PUBLIC=/tmp/budget-broken/public npx vitest run tests/assets-budget.test.ts` → **7 failed**, each row naming its measured number (e.g. "public/data holds 15015 files (budget 15,000…)", "zoom directories are [13, 14, 15]").
+
+`tests/deploy-config.test.ts` gains the assets-only row (no `main` Worker script). **Failure demonstration:** `URBANICA_WRANGLER=/tmp/wrangler-broken.jsonc` (a config with `"main": "src/worker.ts"`) → the row fails with "wrangler.jsonc must not define main".
+
+### R2. e2e gates (`tests/e2e/detail.e2e.ts`, 13 tests, chromium-desktop)
+
+**Green now (must stay green through the merges):** the fixture is served byte-identically at `/data` (24 tiles, the 200/zero-byte empty tile, transit cut-outs, shopping.json, stub sprite); a tile outside the fixture answers **200 text/html** — the SPA-fallback shape Cloudflare really returns (measured on the live deploy for `/data/detail.json`) and the shape the `urbanica-tiles` handler must empty (Agent B's note, PR #68) — the opening view loads **no** detail tile, line file, shopping index or sprite (lazy loading bound); the analytic camera model matches the fitted marker projection within 2 px (measured 0.4–1.9 px across runs); the coastal screen over the zero-byte bay tile draws no road pixels and logs no console error; and the six test places (CBD, Footscray, St Kilda, Box Hill, Frankston, coast) log no console error through the detail band. One baseline console fact is documented in `watchConsole`: the browser logs "Failed to load resource: 404" for the **optional** `central-precincts.geojson` (absent by contract, handled fail-closed) — filtered, everything else fails the gate.
+
+**Expected-red until the Session 3 merges (7 tests, today's runs are their failure demonstrations):** train line + station label at zoom 12 (`transit-train-line`, `transit-station-label`); road-hierarchy widths at zoom 15 (freeway > street > lane); station dot / tram-stop dot / taxi rank / small park / bus-stop dot at zoom 15–16; Costco and Footscray Market pins at their `shopping.json` coordinates; greengrocer + supermarket dot at zoom 16; the seven overlay rows (checkboxes by accessible name, CONTRACTS-DETAIL §9) with Parks-untick hiding the park fill and `urbanica.overlays.v1` persistence; the bus sub-toggle on/off pixel delta. Each failure message names the contract section and prints the measured pixel classes.
+
+**Lighthouse check (opening view, spec §7.4):** `budget.e2e.ts` on chromium-phone (4× CPU, Slow 4G, gzip server): main content **5736 ms < 6000 ms** — the opening view is unchanged by the round so far; rerun on the release candidate after the merges.
+
+### R3. Measurement: label overlap, captures
+
+`scripts/e2e/label-overlap.mjs` measures DOM overlay label boxes against native-label ink boxes (dark text clusters on a canvas-only screenshot — the map's DOM overlays AND the app shell are hidden; each overlapping ink box is classified by its distance to the nearest station/landmark/shopping anchor from the fixture). Self-test run and green (a synthetic overlapping pair is flagged, a disjoint one is not). On this tree: CBD and Footscray at zoom 12.5/14/15/16 → **0 named-label overlaps, 0 street-name overlaps** (0–2 ink boxes per screen — no native labels exist yet; the measurement binds when lane B's labels land). Report: `docs/qa/label-overlap.json`.
+
+`scripts/e2e/detail-captures.mjs` produced **60 captures** (six places × zoom 11, 12.5, 14, 15, 16 × 1280×800 and 390×844), 8.5 MB, listed in `docs/qa/manifest.json` with the commit. They show the base map — the round's "before" record; spec §7.9's "overlay control open" frames are recaptured on the release candidate (lane C's control is not merged yet).
+
+### R4. Harness notes for the round
+
+- The camera drives only public interfaces: the `urbanica:fly-to-centre` event lands MapLibre zoom 12.0000 (the fitted marker projection reports 13.0000 because `fitProjection` assumes 256-px worlds; MapLibre uses 512 — every zoom in the new helpers is a MapLibre zoom), the zoom buttons step exactly ±1, and a half-wheel notch (deltaY −225, wheelZoomRate 1/450) reaches 12.5.
+- The 390×844 phone cannot fit the marker projection after a fly-to (too few centre markers on screen), so the pixel gates run on chromium-desktop; the phone is covered by the captures and the DOM-level overlay gates.
+- `serve.mjs --fixture` maps the committed fixture over `/data` and `/sprites` with no fall-through to `dist` (after lane A merges, a fall-through would silently serve the real set and hide the missing-tile path).
+- Agent A's REQUEST (PR #70) is applied: `tests/fail-closed.test.ts`'s `beforeAll` (which copies `public/`) now allows 120 s — verified green (`1 passed`).
+
+---
+
 ## Round 3 (2026-12-29): the CBD extent and its callout — orchestrator branch `orchestrator/cbd-label` on `main` `e798472`
 
 **Change.** `public/data/central-city-context.geojson` ships one `indicative_derived` Polygon — the Hoddle Grid between Spencer, Flinders, Spring and La Trobe Streets, derived from OpenStreetMap street centrelines (`scripts/context/build-cbd.mjs`; `docs/CONTEXT-SOURCES.md` §4). The callout now reads **"CBD"** and anchors to the polygon's area centroid. No application code changed; the gates run on the polygon branch they already contained.

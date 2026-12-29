@@ -18,7 +18,11 @@ jobs:
   e2e:
     name: Playwright — Chromium, WebKit, Firefox at desktop and phone sizes
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # 30 minutes (map-detail round, 2026-12-30): the six-project matrix reached
+    # 192/228 tests with zero failures on agent/b-map-layers before the previous
+    # 20-minute limit killed the job (run 52569169571). The pre-v1.3 round hit
+    # the same wall and used 30 minutes; that change never reached main.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

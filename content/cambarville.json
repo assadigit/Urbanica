@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Cumberland Memorial Scenic Reserve",
+      "source": "https://en.wikipedia.org/wiki/Cambarville",
+      "date": "2026-12-30"
     },
     "affordability": {
       "status": "placeholder"

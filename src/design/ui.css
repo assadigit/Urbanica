@@ -101,8 +101,6 @@
 	border-radius: 50%;
 	background: transparent;
 	color: var(--u-text-muted);
-	font-size: 20px;
-	line-height: 1;
 	cursor: pointer;
 }
 
@@ -616,69 +614,113 @@
 }
 
 /* ---- layer-control swatches (LayerSwatches.tsx; CONTRACTS-DETAIL §7) ----
-   Colours come only from the detail tokens in tokens.css. */
+   Colours come only from the detail tokens in tokens.css. Drawn with CSS
+   alone like the coverage legend's swatches: the icon system's guard keeps
+   inline SVG for brand and illustrative marks (docs/ICON-SYSTEM-SPEC.md
+   §5 — these mirror the map's cartographic paint, not UI icons). */
 
 .u-lswatch {
+	position: relative;
 	inline-size: 28px;
 	block-size: 16px;
 	display: block;
 }
 
-.u-lswatch line,
-.u-lswatch circle {
-	stroke-linecap: round;
+/* Every full-width bar: absolutely placed at its map-proportioned height,
+   pill-ended like the map's round line caps. */
+.u-lswatch .is-freeway,
+.u-lswatch .is-street,
+.u-lswatch .is-footpath,
+.u-lswatch .is-rail,
+.u-lswatch .is-tram,
+.u-lswatch .is-bus {
+	position: absolute;
+	inset-inline: 0;
+	display: block;
+	border-radius: 99px;
 }
 
-.u-lswatch-road .is-freeway-casing {
-	stroke: var(--u-detail-freeway-casing);
-	stroke-width: 4.5;
+.u-lswatch-road .is-freeway {
+	inset-block-start: 1.25px;
+	block-size: 4.5px;
+	background: var(--u-detail-freeway-casing);
 }
 
-.u-lswatch-road .is-road-line {
-	stroke: var(--u-detail-road-line);
-	stroke-width: 2.4;
+.u-lswatch-road .is-street {
+	inset-block-start: 8.5px;
+	block-size: 3px;
+	background: var(--u-detail-street-casing);
 }
 
-.u-lswatch-road .is-road-line-thin {
-	stroke-width: 1.4;
+/* the white centre line the map draws inside each casing */
+.u-lswatch-road .is-line {
+	position: absolute;
+	inset-block: 0;
+	margin-block: auto;
+	inline-size: 100%;
+	border-radius: 99px;
+	background: var(--u-detail-road-line);
 }
 
-.u-lswatch-road .is-street-casing {
-	stroke: var(--u-detail-street-casing);
-	stroke-width: 3;
+.u-lswatch-road .is-freeway .is-line {
+	block-size: 2.4px;
 }
 
+.u-lswatch-road .is-street .is-line {
+	block-size: 1.4px;
+}
+
+/* the footpath's dashed 2/1.5 pattern at swatch scale */
 .u-lswatch-road .is-footpath {
-	stroke: var(--u-detail-footpath);
-	stroke-width: 1.4;
-	stroke-dasharray: 3 2;
+	inset-block-start: 13.9px;
+	block-size: 1.4px;
+	border-radius: 0.7px;
+	background-image: repeating-linear-gradient(
+		90deg,
+		var(--u-detail-footpath) 0 3px,
+		transparent 3px 5px
+	);
 }
 
 .u-lswatch-transit .is-rail {
-	stroke: var(--u-detail-rail);
-	stroke-width: 2.2;
+	inset-block-start: 2.9px;
+	block-size: 2.2px;
+	background: var(--u-detail-rail);
 }
 
 .u-lswatch-transit .is-tram {
-	stroke: var(--u-detail-tram-line);
-	stroke-width: 1.8;
+	inset-block-start: 10.1px;
+	block-size: 1.8px;
+	background: var(--u-detail-tram-line);
 }
 
-.u-lswatch-transit .is-station-ring {
-	fill: var(--u-surface);
-	stroke: none;
-}
-
+/* the station: a white-ringed dark dot sitting on the railway */
 .u-lswatch-transit .is-station {
-	fill: var(--u-detail-station);
-	stroke: none;
+	position: absolute;
+	inset-block-start: 1px;
+	inset-inline-start: 3px;
+	inline-size: 6px;
+	block-size: 6px;
+	border-radius: 50%;
+	background: var(--u-surface);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.u-lswatch-transit .is-station-core {
+	inline-size: 4.4px;
+	block-size: 4.4px;
+	border-radius: 50%;
+	background: var(--u-detail-station);
 }
 
 /* the bus route at its map opacity (55 %) */
 .u-lswatch-bus .is-bus {
-	stroke: var(--u-detail-bus-line);
-	stroke-width: 2.4;
-	stroke-opacity: 0.55;
+	inset-block-start: 6.8px;
+	block-size: 2.4px;
+	background: var(--u-detail-bus-line);
+	opacity: 0.55;
 }
 
 .u-lswatch-dot {
@@ -878,6 +920,21 @@
 	text-transform: uppercase;
 	letter-spacing: 0.06em;
 	color: var(--u-text-muted);
+}
+
+/* Icon lane: the icon sits in the reserved inline-start padding, out of the
+   line box, so a caption with an icon is exactly as tall as one without. */
+.u-tile-label-icon {
+	position: relative;
+	padding-inline-start: calc(var(--u-icon-size-sm) + var(--u-icon-gap));
+}
+
+/* biome-ignore lint/style/noDescendingSpecificity: a tile-label icon is never inside a layer-control row, so this and the rows' off-state rule can never match the same element */
+.u-tile-label-icon > .u-icon {
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block-start: 50%;
+	transform: translateY(-50%);
 }
 
 .u-tile-value {

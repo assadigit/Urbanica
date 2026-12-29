@@ -8,6 +8,8 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { VectorTile } from "@mapbox/vector-tile";
+import Pbf from "pbf";
 import { parseOsmXml } from "./lib/shared.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
@@ -197,7 +199,11 @@ describe("inner set and content semantics (suburbs, parks)", () => {
   });
 });
 
-describe("asset sizes (SPEC: files under 25 MiB)", () => {
+describe("asset sizes (map-detail round: CONTRACTS-DETAIL section 6 budgets)", () => {
+  // The round's owner-approved spec amendment (docs/SPEC.md section 6, item 2)
+  // replaces the old 25 MiB directory cap with the contract budgets: at most
+  // 15,000 files under public/data/ and no file over 1 MB, with per-layer
+  // byte budgets checked in their own suites below.
   const walk = (dir) =>
     readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
       const full = path.join(dir, entry.name);
@@ -205,12 +211,256 @@ describe("asset sizes (SPEC: files under 25 MiB)", () => {
     });
   const files = walk(DATA);
 
-  it("keeps every file under 5 MiB and the whole data directory under 25 MiB", () => {
+  it("keeps every file under 1 MB and the file count under 15,000", () => {
     for (const file of files) {
-      expect(statSync(file).size, `${file} under 5 MiB`).toBeLessThan(5 * 1024 * 1024);
+      expect(statSync(file).size, `${file} under 1 MB`).toBeLessThan(1024 * 1024);
     }
-    const total = files.reduce((sum, file) => sum + statSync(file).size, 0);
-    expect(total, "public/data total under 25 MiB").toBeLessThan(25 * 1024 * 1024);
+    expect(files.length, "files under public/data").toBeLessThanOrEqual(config.detail.budgets.maxFilesUnderData);
+  });
+});
+
+describe("public/data/detail (zoom 14-15 tile set, CONTRACTS-DETAIL section 1)", () => {
+  const meta = readJson("public/data/detail.json");
+  const detail = config.detail;
+  const walkPbf = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const full = path.join(dir, entry.name);
+      return entry.isDirectory() ? walkPbf(full) : full.endsWith(".pbf") ? [full] : [];
+    });
+  const tiles = walkPbf(path.join(DATA, "detail"));
+
+  it("holds zooms 14 and 15 only, and metadata matches the files on disk", () => {
+    expect(meta.minzoom).toBe(14);
+    expect(meta.maxzoom).toBe(15);
+    expect(meta.layers).toEqual(detail.layers);
+    expect(meta.buildScript).toBe("scripts/data/build-detail-tiles.mjs");
+    const zooms = new Set(tiles.map((file) => path.basename(path.dirname(path.dirname(file)))));
+    expect([...zooms].every((z) => detail.tileZooms.includes(Number(z))), "only contract zooms on disk").toBe(true);
+    let bytes = 0;
+    let largest = 0;
+    for (const file of tiles) {
+      bytes += statSync(file).size;
+      largest = Math.max(largest, statSync(file).size);
+    }
+    expect(tiles.length).toBe(meta.tiles);
+    expect(bytes).toBe(meta.bytes);
+    expect(largest).toBe(meta.largestTileBytes);
+  });
+
+  it("bounds are the metropolitan boundary's bbox and the source block names OpenStreetMap", () => {
+    const metro = readJson(detail.metroBoundary);
+    const b = [Infinity, Infinity, -Infinity, -Infinity];
+    const walkCoords = (coords) => {
+      for (const c of coords) {
+        if (typeof c[0] === "number") {
+          if (c[0] < b[0]) b[0] = c[0];
+          if (c[1] < b[1]) b[1] = c[1];
+          if (c[0] > b[2]) b[2] = c[0];
+          if (c[1] > b[3]) b[3] = c[1];
+        } else walkCoords(c);
+      }
+    };
+    walkCoords(metro.features[0].geometry.coordinates);
+    expect(meta.bounds.map((v) => Number(v.toFixed(5)))).toEqual(b.map((v) => Number(v.toFixed(5))));
+    expect(meta.source).toMatchObject({
+      url: config.sources.detail.url,
+      dataDate: config.sources.detail.dataDate,
+    });
+    expect(meta.source.licence).toMatch(/OpenStreetMap contributors/);
+    expect(meta.source.name).toMatch(/Protomaps/);
+  });
+
+  it("decodes every tile to the contract layers, kinds and properties", { timeout: 120000 }, () => {
+    // gate: "A layer, property or kind outside the contract" fails. Every
+    // published tile is decoded — the build wrote 12,446 of them in ~11 s.
+    const ROAD_KINDS = new Set(detail.roadKinds);
+    const POI_KINDS = new Set([...detail.landmarkKinds, ...detail.stopKinds, ...detail.shopKinds]);
+    const NAME_OPTIONAL = new Set(detail.nameOptionalKinds);
+    const WATER_KINDS = new Set(detail.waterKinds);
+    const LANDUSE_KINDS = new Set(detail.landuseKinds);
+    const PROP_KEYS = detail.properties;
+    for (const file of tiles) {
+      const tile = new VectorTile(new Pbf(readFileSync(file)));
+      for (const name of Object.keys(tile.layers)) {
+        expect(detail.layers, `${file}: layer ${name}`).toContain(name);
+        const layer = tile.layers[name];
+        expect(layer.version, `${file}: ${name} is MVT version 2`).toBe(2);
+        const allowed = new Set(PROP_KEYS[name]);
+        for (let i = 0; i < layer.length; i++) {
+          const p = layer.feature(i).properties;
+          for (const key of Object.keys(p)) expect(allowed.has(key), `${file} ${name}: property ${key}`).toBe(true);
+          if (name === "roads") {
+            expect(ROAD_KINDS.has(p.kind), `${file}: roads.kind ${p.kind}`).toBe(true);
+            expect(typeof p.kind_detail, `${file}: roads kind_detail present`).toBe("string");
+          } else if (name === "pois") {
+            expect(POI_KINDS.has(p.kind), `${file}: pois.kind ${p.kind}`).toBe(true);
+            expect(typeof p.min_zoom, `${file}: pois min_zoom present`).toBe("number");
+            if (!NAME_OPTIONAL.has(p.kind)) expect(typeof p.name, `${file}: pois ${p.kind} has a name`).toBe("string");
+          } else if (name === "water") {
+            expect(WATER_KINDS.has(p.kind), `${file}: water.kind ${p.kind}`).toBe(true);
+          } else {
+            expect(LANDUSE_KINDS.has(p.kind), `${file}: landuse.kind ${p.kind}`).toBe(true);
+          }
+        }
+      }
+    }
+  });
+
+  it("stop counts at the index zoom sit within the configured tolerance of the GTFS counts", () => {
+    // gate: "stop counts more than 10 % away from GTFS" (tram carries 0.2 —
+    // OpenStreetMap holds about 200 tram platforms PTV's GTFS does not list;
+    // measured +11.9 % on 2026-12-30; REQUEST in docs/progress/A-TILES.md).
+    const transitMeta = readJson("public/data/transit/transit.json");
+    const byMode = { train: "station", tram: "tram_stop", bus: "bus_stop" };
+    for (const [mode, kind] of Object.entries(byMode)) {
+      const tilesCount = meta.stopCounts[kind];
+      const gtfs = transitMeta.stopCounts[mode];
+      const delta = Math.abs(tilesCount - gtfs) / gtfs;
+      expect(delta, `${mode}: ${tilesCount} tile stops vs ${gtfs} GTFS stops`).toBeLessThanOrEqual(config.transit.stopCountTolerance[mode]);
+    }
+  });
+
+  it("keeps the detail budgets", () => {
+    expect(meta.bytes).toBeLessThanOrEqual(detail.budgets.maxBytes);
+    expect(meta.largestTileBytes).toBeLessThanOrEqual(detail.budgets.maxLargestTileBytes);
+  });
+});
+
+describe("public/data/transit (line files, CONTRACTS-DETAIL section 3)", () => {
+  const meta = readJson("public/data/transit/transit.json");
+  const transit = config.transit;
+
+  const readCollection = (mode) => readJson(`public/data/transit/${mode}-lines.geojson`);
+
+  it("meets the line floors: 18 train lines, 24 tram routes, 500 bus routes", () => {
+    for (const mode of ["train", "tram", "bus"]) {
+      const features = readCollection(mode).features;
+      expect(features.length, `${mode} features`).toBeGreaterThanOrEqual(transit.minLines[mode]);
+      expect(meta.counts[mode]).toBe(features.length);
+    }
+    const train = readCollection("train").features;
+    expect(train.filter((f) => f.properties.operator === transit.operators.metro).length, "metropolitan train lines").toBeGreaterThanOrEqual(18);
+    expect(train.filter((f) => f.properties.operator === transit.operators.vline).length, "V/Line routes").toBeGreaterThanOrEqual(1);
+  });
+
+  it("carries exactly the contract properties, #rrggbb colours and unique ids", () => {
+    const replacement = new RegExp(transit.excludeRouteName, "i");
+    for (const mode of ["train", "tram", "bus"]) {
+      const ids = new Set();
+      for (const feature of readCollection(mode).features) {
+        const p = feature.properties;
+        const expected = mode === "train" ? ["colour", "id", "name", "operator"] : ["colour", "id", "name"];
+        expect(Object.keys(p).sort(), `${mode} ${p.id} properties`).toEqual(expected);
+        expect(p.colour, `${mode} ${p.id} colour`).toMatch(/^#[0-9a-f]{6}$/);
+        expect(p.name.length, `${mode} ${p.id} name`).toBeGreaterThan(0);
+        expect(ids.has(p.id), `${mode} id ${p.id} unique`).toBe(false);
+        ids.add(p.id);
+        expect(replacement.test(p.name), `${mode} ${p.id} is not a rail-replacement route`).toBe(false);
+        if (mode === "train") expect([transit.operators.metro, transit.operators.vline], `${p.id} operator`).toContain(p.operator);
+      }
+    }
+  });
+
+  it("keeps every point inside the metropolitan box", () => {
+    const [xmin, ymin, xmax, ymax] = meta.bounds;
+    for (const mode of ["train", "tram", "bus"]) {
+      for (const feature of readCollection(mode).features) {
+        expect(feature.geometry.type).toBe("MultiLineString");
+        for (const line of feature.geometry.coordinates)
+          for (const [lng, lat] of line) {
+            expect(lng, `${feature.properties.id} lng in box`).toBeGreaterThanOrEqual(xmin);
+            expect(lng, `${feature.properties.id} lng in box`).toBeLessThanOrEqual(xmax);
+            expect(lat, `${feature.properties.id} lat in box`).toBeGreaterThanOrEqual(ymin);
+            expect(lat, `${feature.properties.id} lat in box`).toBeLessThanOrEqual(ymax);
+          }
+      }
+    }
+  });
+
+  it("records the GTFS release under its licence and keeps the budgets", () => {
+    expect(meta.gtfsRelease).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(meta.licence).toMatch(/Creative Commons Attribution 4\.0/);
+    expect(meta.stopCounts).toBeDefined();
+    const total = Object.values(meta.files).reduce((sum, f) => sum + f.bytes, 0);
+    expect(total).toBeLessThanOrEqual(transit.budgets.maxBytes);
+    for (const [mode, file] of Object.entries(meta.files)) {
+      expect(file.bytes, `${mode}-lines.geojson within its budget`).toBeLessThanOrEqual(transit.budgets[mode]);
+      expect(file.bytes, `${mode}-lines.geojson under the largest-file budget`).toBeLessThanOrEqual(transit.budgets.maxFileBytes);
+      expect(statSync(path.join(DATA, "transit", `${mode}-lines.geojson`)).size).toBe(file.bytes);
+    }
+  });
+});
+
+describe("public/data/shopping.json (affordable-shopping index, CONTRACTS-DETAIL section 2)", () => {
+  const index = readJson("public/data/shopping.json");
+  const shopping = config.shopping;
+
+  it("holds at least 1,800 places, every one inside the metropolitan box", () => {
+    expect(index.stores.length).toBeGreaterThanOrEqual(shopping.minPlaces);
+    const [xmin, ymin, xmax, ymax] = readJson("public/data/detail.json").bounds;
+    for (const store of index.stores) {
+      expect(store.lng, `${store.name} lng in box`).toBeGreaterThanOrEqual(xmin);
+      expect(store.lng, `${store.name} lng in box`).toBeLessThanOrEqual(xmax);
+      expect(store.lat, `${store.name} lat in box`).toBeGreaterThanOrEqual(ymin);
+      expect(store.lat, `${store.name} lat in box`).toBeLessThanOrEqual(ymax);
+    }
+  });
+
+  it("carries the contract store shape with a locality and a configured category", () => {
+    const categories = new Set(shopping.categories.map((c) => c.category));
+    const kinds = new Set(shopping.categories.flatMap((c) => c.rules.flatMap((r) => r.kinds)).concat(shopping.pinned.map((p) => p.kind)));
+    for (const store of index.stores) {
+      expect(Object.keys(store).sort()).toEqual(["category", "chain", "kind", "lat", "lng", "name", "suburb"]);
+      expect(categories.has(store.category), `${store.name}: category ${store.category}`).toBe(true);
+      expect(kinds.has(store.kind), `${store.name}: kind ${store.kind}`).toBe(true);
+      expect(typeof store.name, `${store.name}: name`).toBe("string");
+      expect(typeof store.suburb, `${store.name}: suburb`).toBe("string");
+      expect(store.suburb.length, `${store.name}: suburb not empty`).toBeGreaterThan(0);
+    }
+    expect(index.categories).toEqual([...new Set(index.stores.map((s) => s.category))].sort());
+  });
+
+  it("pins the owner-named places and chains at their checked coordinates", () => {
+    // the pinned markets and the owner-named chains are ordinary entries;
+    // a pin must sit within ~100 m of its checked coordinate
+    const near = (a, b) => Math.abs(a.lng - b.lng) < 0.001 && Math.abs(a.lat - b.lat) < 0.001;
+    for (const pin of shopping.pinned) {
+      const hits = index.stores.filter((s) => s.name === pin.name);
+      expect(hits.length, `${pin.name} present`).toBeGreaterThanOrEqual(1);
+      expect(hits.some((s) => near(s, pin)), `${pin.name} at its checked coordinate`).toBe(true);
+    }
+    for (const place of shopping.requiredPlaces) {
+      expect(index.stores.some((s) => s.name === place), `${place} present`).toBe(true);
+    }
+    for (const chain of shopping.requiredChains) {
+      expect(index.stores.some((s) => s.chain === chain), `${chain} branch present`).toBe(true);
+    }
+  });
+
+  it("is a small file", () => {
+    expect(statSync(path.join(DATA, "shopping.json")).size).toBeLessThanOrEqual(shopping.maxBytes);
+  });
+});
+
+describe("public/sprites/shopping (brand-logo sprite, CONTRACTS-DETAIL section 9)", () => {
+  const slugs = config.shopping.chains.map((chain) => chain.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
+
+  it("packs one icon per configured chain at both pixel ratios, within the budget", () => {
+    const sizes = [
+      ["shopping", 20, 1],
+      ["shopping@2x", 40, 2],
+    ];
+    let total = 0;
+    for (const [base, size, ratio] of sizes) {
+      const layout = readJson(`public/sprites/${base}.json`);
+      expect(Object.keys(layout).sort()).toEqual([...slugs].sort());
+      for (const slug of slugs) {
+        expect(layout[slug]).toMatchObject({ width: size, height: size, pixelRatio: ratio });
+      }
+      total += statSync(path.join(ROOT, "public", "sprites", `${base}.json`)).size;
+      total += statSync(path.join(ROOT, "public", "sprites", `${base}.png`)).size;
+    }
+    expect(total, "sprite files within 150 KB").toBeLessThanOrEqual(150 * 1024);
   });
 });
 

@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Chelsea Heights hotel",
+      "source": "https://www.victorianplaces.com.au/chelsea-heights",
+      "date": "2026-12-30"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Residential suburb, business parks",
+      "source": "https://www.victorianplaces.com.au/chelsea-heights",
+      "date": "2026-12-30"
     },
     "transport": {
       "status": "draft",

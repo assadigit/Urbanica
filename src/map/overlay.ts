@@ -85,7 +85,12 @@ export const rectsOverlap = (a: LabelRect, b: LabelRect): boolean =>
  * centre names, locality names (hidden in the overview band, always
  * yielding to the passes above), then water captions, station names, park
  * names, precinct names and street names — each thinning itself around
- * whatever is already placed. The order is stable because useOverlayUpdate
+ * whatever is already placed. Round 4 exception (the owner's lane-B
+ * direction): the centre names also yield to a SELECTED locality's bold
+ * label, computed fresh in CentreLabels (src/map/labelPlacement.ts
+ * `selectedLabelRect`) because the locality pass runs later in every
+ * frame — the registry's locality rects would be one frame old exactly
+ * when the yield matters. The order is stable because useOverlayUpdate
  * registers one handler per component for its whole lifetime (see below).
  */
 /**

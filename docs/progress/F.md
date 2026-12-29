@@ -1,6 +1,13 @@
 # Agent F — media lane
 
-Quick facts and a freely licensed photo for every Melbourne suburb (the "Google-Maps-style" block): `11 km south-east of the city · City of Bayside · Postcode 3186` / `23,252 people (2021 census) · 8.2 km²`, a photo with its credit, shown in the desktop preview panel, the phone bottom sheet and the suburb full page. Sessions 1 and 2, 29 December 2026.
+Quick facts and a freely licensed photo for every Melbourne suburb (the "Google-Maps-style" block): `11 km south-east of the city · City of Bayside · Postcode 3186` / `23,252 people (2021 census) · 8.2 km²`, a photo with its credit, shown in the desktop preview panel, the phone bottom sheet and the suburb full page. Sessions 1 and 2, 29 December 2026; session 3, 30 December 2026.
+
+## Done (session 3)
+
+- **The desktop panel's photo is now the shape the owner drew** (a screenshot with a rectangle under the suburb name, full panel width, about 3 / 1): the panel face renders a full-width **3 / 1 banner** (`<id>-500.webp` on 1× screens, the 960 px file on 2×, `sizes` 304 px) directly under the name, then the two fact lines, then the credit. The 52 px thumbnail of sessions 1–2 was "very small" (the owner); the variant is renamed `thumb` → `panel` (the contract keys of `photos.json` are untouched). The phone sheet (2.2 / 1) and the page are unchanged; the compact face still shows the facts line only.
+- **Measured trade-off, recorded plainly**: the banner block is 191 px tall (photo 101 + facts 40 + credit 15 + gaps) where the thumbnail block was 95. On main (0c76a5c) the panel's own content had 46–68 px to spare at a 881 px window; with the banner the last tile row sits below the fold at 881–900 px and the panel scrolls (it always scrolled — the credits were below the fold before). At 1080 px everything fits (42–63 px to spare). This is the direct cost of the big picture; if the owner would rather keep the tiles above the fold, the banner can be shortened (4 / 1 = 76 px) — say so and it is a one-line change.
+- **The compact gate had to change because main's own panel now overflows it.** D's rent tile carries a year line since #59 and a rent index line since #63; with no media block at all, "Read the full guide" now sits 32 px outside the 620 px compact window for Carlton (12 px at 640) — no media block can change that, so the old gate ("the button is inside") is unsatisfiable. `node scripts/media/check.mjs` now measures main's bare panel (the two media files blocked, the block never mounts) and gates on "the button is inside, or no lower than the bare layout already places it" — the compact face provably adds zero height when it steps down to nothing (slack identical with and without the block at 620 / 640 / 880). The facts still return when the window grows (620 → 880).
+- The lane check also asserts the panel photo's shape (full inner width, 3 / 1 ± 0.1) and logs the guide button's position at 1440×900.
 
 ## Done (session 2)
 

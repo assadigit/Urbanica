@@ -1,8 +1,9 @@
-// Build every public/data file: geography -> water -> parks -> street tiles -> stations -> landmarks.
-// Run: node scripts/data/build-all.mjs [--only geography|water|parks|streets|stations|landmarks]
+// Build every public/data file: geography -> water -> parks -> street tiles -> stations -> landmarks
+// -> detail tiles + shopping index -> transit lines -> shopping sprite.
+// Run: node scripts/data/build-all.mjs [--only geography|water|parks|streets|stations|landmarks|detail|transit|sprite]
 // ("suburbs" is accepted as an alias of "geography": the step builds suburbs.geojson and the
 // LGA, perimeter, regional-context, metadata and QA products the later steps clip against.)
-// Knobs: config/city.json (sources, thresholds, simplification, tile zooms).
+// Knobs: config/city.json (sources, thresholds, simplification, tile zooms, kind lists, budgets).
 const ALIASES = { suburbs: "geography" };
 const step = process.argv.includes("--only") ? (ALIASES[process.argv[process.argv.indexOf("--only") + 1]] ?? process.argv[process.argv.indexOf("--only") + 1]) : null;
 const steps = {
@@ -12,6 +13,9 @@ const steps = {
   streets: "build-streets.mjs",
   stations: "build-stations.mjs",
   landmarks: "build-landmarks.mjs",
+  detail: "build-detail-tiles.mjs",
+  transit: "build-transit.mjs",
+  sprite: "build-shopping-sprite.mjs",
 };
 for (const [name, file] of Object.entries(steps)) {
   if (step && step !== name) continue;

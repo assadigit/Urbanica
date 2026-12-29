@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Manor Lakes Boulevard shops",
+      "source": "https://www.victorianplaces.com.au/wyndham-vale",
+      "date": "2026-12-30"
     },
     "affordability": {
       "status": "placeholder"

@@ -9,9 +9,21 @@ import { describe, expect, it } from "vitest";
  * control's swatches cannot silently drift from the committed contract. A
  * deliberate value change (Agent B's calibration) updates this table with
  * the contract amendment — never by deleting a row.
+ *
+ * The second describe block closes the loop the other way: every detail
+ * colour Agent B's GL paint reads from src/map/theme.ts must equal the CSS
+ * variable the swatches read, so the legend and the map cannot drift apart
+ * (REQUEST C-1, docs/progress/C-UI-SHELL.md). The table lists the pairs
+ * that exist on both sides; Agent B's Session-2 constants (taxi, shopping,
+ * landmark, road names) extend it when they land — a new detail* constant
+ * in theme.ts gets its row here in the same change as its token.
  */
 
 const css = readFileSync(new URL("./tokens.css", import.meta.url), "utf8") as string;
+const themeSource = readFileSync(
+	new URL("../map/theme.ts", import.meta.url),
+	"utf8",
+) as string;
 
 const CONTRACT_COLOURS: readonly [token: string, value: string][] = [
 	["--u-detail-freeway-casing", "#d9d4c9"],
@@ -34,15 +46,49 @@ const CONTRACT_COLOURS: readonly [token: string, value: string][] = [
 	["--u-detail-landmark-label", "#3f4247"],
 	["--u-detail-road-name-major", "#7a7a78"],
 	["--u-detail-road-name-minor", "#8b8b89"],
+	/* Agent B's calibrated small-park green (theme.detailPark), replacing
+	   the contract's "one step lighter than the Vicmap park green" starting
+	   point (#d9edcf) after the fixture screenshots */
+	["--u-detail-park-small", "#d5e9cb"],
 ] as const;
 
 describe("detail colour tokens (CONTRACTS-DETAIL §7)", () => {
 	it.each(CONTRACT_COLOURS)("%s is %s", (token, value) => {
 		expect(css).toContain(`${token}: ${value};`);
 	});
+});
 
-	it("pins the small-park green to Agent B's calibrated value (read from the drawn detail-park fill, 30 December 2026)", () => {
-		// pinned, not patterned: the legend swatch must not drift from the map
-		expect(css).toContain("--u-detail-park-small: #d5e9cb;");
+describe("the legend swatches mirror Agent B's GL paint (theme.ts)", () => {
+	const token = (name: string): string => {
+		const match = new RegExp(`${name}:\\s*(#[0-9a-f]{6});`).exec(css);
+		if (!match) throw new Error(`${name} is not defined in tokens.css`);
+		return match[1];
+	};
+	const paint = (name: string): string => {
+		const match = new RegExp(`${name}:\\s*"(#[0-9a-f]{6})"`).exec(themeSource);
+		if (!match) throw new Error(`${name} is not defined in src/map/theme.ts`);
+		return match[1];
+	};
+
+	/** theme.ts constant → tokens.css variable (names differ where the
+	 * contract's token vocabulary and B's paint vocabulary diverge). */
+	const MIRROR: readonly [constant: string, cssVariable: string][] = [
+		["detailFreewayCasing", "--u-detail-freeway-casing"],
+		["detailArterialCasing", "--u-detail-arterial-casing"],
+		["detailStreetCasing", "--u-detail-street-casing"],
+		["detailRoadLine", "--u-detail-road-line"],
+		["detailLane", "--u-detail-lane"],
+		["detailFootpath", "--u-detail-footpath"],
+		["detailRail", "--u-detail-rail"],
+		["detailTramTrack", "--u-detail-tram-track"],
+		["detailPark", "--u-detail-park-small"],
+		["detailTramStop", "--u-detail-tram-stop"],
+		["detailBusStop", "--u-detail-bus-stop"],
+		["transitTram", "--u-detail-tram-line"],
+		["transitBus", "--u-detail-bus-line"],
+	] as const;
+
+	it.each(MIRROR)("%s paints what the legend swatch shows", (constant, cssVariable) => {
+		expect(paint(constant)).toBe(token(cssVariable));
 	});
 });

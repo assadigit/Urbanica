@@ -1,873 +1,390 @@
 {
-  "schema": "urbanica/qa-visual/1",
-  "generatedAt": "2026-12-29T04:47:37.729Z",
-  "commit": "e7984729acc675e8653325104b7c4e3175e2f2e5",
-  "branch": "orchestrator/cbd-label",
-  "baseURL": "http://127.0.0.1:4197",
-  "environment": {
-    "node": "v24.24.0",
-    "playwright": "1.66.1",
-    "chromium": "143.0.7499.4"
-  },
-  "limits": {
-    "maxFileBytes": 409600,
-    "maxTotalBytes": 10485760
-  },
-  "viewports": [
+  "round": "map-detail",
+  "capturedWith": "scripts/e2e/detail-captures.mjs",
+  "server": "scripts/e2e/serve.mjs --fixture tests/fixtures/detail-tiles (the committed 24-tile fixture)",
+  "places": [
+    "cbd",
+    "footscray",
+    "st-kilda",
+    "box-hill",
+    "frankston",
+    "coast"
+  ],
+  "zooms": [
+    11,
+    12.5,
+    14,
+    15,
+    16
+  ],
+  "sizes": [
+    "1280x800",
+    "390x844"
+  ],
+  "note": "Captured before the Session 3 merges: the detail layers (lane B) and the overlay control (lane C) are not on this branch, so the frames show the base map — the round's 'before' record. Recapture on the release candidate with the overlay control open (spec §7.9); the harness is this script.",
+  "captures": [
     {
-      "label": "desktop",
-      "width": 1280,
-      "height": 800
+      "file": "cbd-z11-1280x800.png",
+      "place": "cbd",
+      "zoom": 11,
+      "size": "1280x800"
     },
     {
-      "label": "narrow-desktop",
-      "width": 1024,
-      "height": 768
+      "file": "cbd-z12.5-1280x800.png",
+      "place": "cbd",
+      "zoom": 12.5,
+      "size": "1280x800"
     },
     {
-      "label": "phone",
-      "width": 390,
-      "height": 844,
-      "mobile": true
+      "file": "cbd-z14-1280x800.png",
+      "place": "cbd",
+      "zoom": 14,
+      "size": "1280x800"
+    },
+    {
+      "file": "cbd-z15-1280x800.png",
+      "place": "cbd",
+      "zoom": 15,
+      "size": "1280x800"
+    },
+    {
+      "file": "cbd-z16-1280x800.png",
+      "place": "cbd",
+      "zoom": 16,
+      "size": "1280x800"
+    },
+    {
+      "file": "footscray-z11-1280x800.png",
+      "place": "footscray",
+      "zoom": 11,
+      "size": "1280x800"
+    },
+    {
+      "file": "footscray-z12.5-1280x800.png",
+      "place": "footscray",
+      "zoom": 12.5,
+      "size": "1280x800"
+    },
+    {
+      "file": "footscray-z14-1280x800.png",
+      "place": "footscray",
+      "zoom": 14,
+      "size": "1280x800"
+    },
+    {
+      "file": "footscray-z15-1280x800.png",
+      "place": "footscray",
+      "zoom": 15,
+      "size": "1280x800"
+    },
+    {
+      "file": "footscray-z16-1280x800.png",
+      "place": "footscray",
+      "zoom": 16,
+      "size": "1280x800"
+    },
+    {
+      "file": "st-kilda-z11-1280x800.png",
+      "place": "st-kilda",
+      "zoom": 11,
+      "size": "1280x800"
+    },
+    {
+      "file": "st-kilda-z12.5-1280x800.png",
+      "place": "st-kilda",
+      "zoom": 12.5,
+      "size": "1280x800"
+    },
+    {
+      "file": "st-kilda-z14-1280x800.png",
+      "place": "st-kilda",
+      "zoom": 14,
+      "size": "1280x800"
+    },
+    {
+      "file": "st-kilda-z15-1280x800.png",
+      "place": "st-kilda",
+      "zoom": 15,
+      "size": "1280x800"
+    },
+    {
+      "file": "st-kilda-z16-1280x800.png",
+      "place": "st-kilda",
+      "zoom": 16,
+      "size": "1280x800"
+    },
+    {
+      "file": "box-hill-z11-1280x800.png",
+      "place": "box-hill",
+      "zoom": 11,
+      "size": "1280x800"
+    },
+    {
+      "file": "box-hill-z12.5-1280x800.png",
+      "place": "box-hill",
+      "zoom": 12.5,
+      "size": "1280x800"
+    },
+    {
+      "file": "box-hill-z14-1280x800.png",
+      "place": "box-hill",
+      "zoom": 14,
+      "size": "1280x800"
+    },
+    {
+      "file": "box-hill-z15-1280x800.png",
+      "place": "box-hill",
+      "zoom": 15,
+      "size": "1280x800"
+    },
+    {
+      "file": "box-hill-z16-1280x800.png",
+      "place": "box-hill",
+      "zoom": 16,
+      "size": "1280x800"
+    },
+    {
+      "file": "frankston-z11-1280x800.png",
+      "place": "frankston",
+      "zoom": 11,
+      "size": "1280x800"
+    },
+    {
+      "file": "frankston-z12.5-1280x800.png",
+      "place": "frankston",
+      "zoom": 12.5,
+      "size": "1280x800"
+    },
+    {
+      "file": "frankston-z14-1280x800.png",
+      "place": "frankston",
+      "zoom": 14,
+      "size": "1280x800"
+    },
+    {
+      "file": "frankston-z15-1280x800.png",
+      "place": "frankston",
+      "zoom": 15,
+      "size": "1280x800"
+    },
+    {
+      "file": "frankston-z16-1280x800.png",
+      "place": "frankston",
+      "zoom": 16,
+      "size": "1280x800"
+    },
+    {
+      "file": "coast-z11-1280x800.png",
+      "place": "coast",
+      "zoom": 11,
+      "size": "1280x800"
+    },
+    {
+      "file": "coast-z12.5-1280x800.png",
+      "place": "coast",
+      "zoom": 12.5,
+      "size": "1280x800"
+    },
+    {
+      "file": "coast-z14-1280x800.png",
+      "place": "coast",
+      "zoom": 14,
+      "size": "1280x800"
+    },
+    {
+      "file": "coast-z15-1280x800.png",
+      "place": "coast",
+      "zoom": 15,
+      "size": "1280x800"
+    },
+    {
+      "file": "coast-z16-1280x800.png",
+      "place": "coast",
+      "zoom": 16,
+      "size": "1280x800"
+    },
+    {
+      "file": "cbd-z11-390x844.png",
+      "place": "cbd",
+      "zoom": 11,
+      "size": "390x844"
+    },
+    {
+      "file": "cbd-z12.5-390x844.png",
+      "place": "cbd",
+      "zoom": 12.5,
+      "size": "390x844"
+    },
+    {
+      "file": "cbd-z14-390x844.png",
+      "place": "cbd",
+      "zoom": 14,
+      "size": "390x844"
+    },
+    {
+      "file": "cbd-z15-390x844.png",
+      "place": "cbd",
+      "zoom": 15,
+      "size": "390x844"
+    },
+    {
+      "file": "cbd-z16-390x844.png",
+      "place": "cbd",
+      "zoom": 16,
+      "size": "390x844"
+    },
+    {
+      "file": "footscray-z11-390x844.png",
+      "place": "footscray",
+      "zoom": 11,
+      "size": "390x844"
+    },
+    {
+      "file": "footscray-z12.5-390x844.png",
+      "place": "footscray",
+      "zoom": 12.5,
+      "size": "390x844"
+    },
+    {
+      "file": "footscray-z14-390x844.png",
+      "place": "footscray",
+      "zoom": 14,
+      "size": "390x844"
+    },
+    {
+      "file": "footscray-z15-390x844.png",
+      "place": "footscray",
+      "zoom": 15,
+      "size": "390x844"
+    },
+    {
+      "file": "footscray-z16-390x844.png",
+      "place": "footscray",
+      "zoom": 16,
+      "size": "390x844"
+    },
+    {
+      "file": "st-kilda-z11-390x844.png",
+      "place": "st-kilda",
+      "zoom": 11,
+      "size": "390x844"
+    },
+    {
+      "file": "st-kilda-z12.5-390x844.png",
+      "place": "st-kilda",
+      "zoom": 12.5,
+      "size": "390x844"
+    },
+    {
+      "file": "st-kilda-z14-390x844.png",
+      "place": "st-kilda",
+      "zoom": 14,
+      "size": "390x844"
+    },
+    {
+      "file": "st-kilda-z15-390x844.png",
+      "place": "st-kilda",
+      "zoom": 15,
+      "size": "390x844"
+    },
+    {
+      "file": "st-kilda-z16-390x844.png",
+      "place": "st-kilda",
+      "zoom": 16,
+      "size": "390x844"
+    },
+    {
+      "file": "box-hill-z11-390x844.png",
+      "place": "box-hill",
+      "zoom": 11,
+      "size": "390x844"
+    },
+    {
+      "file": "box-hill-z12.5-390x844.png",
+      "place": "box-hill",
+      "zoom": 12.5,
+      "size": "390x844"
+    },
+    {
+      "file": "box-hill-z14-390x844.png",
+      "place": "box-hill",
+      "zoom": 14,
+      "size": "390x844"
+    },
+    {
+      "file": "box-hill-z15-390x844.png",
+      "place": "box-hill",
+      "zoom": 15,
+      "size": "390x844"
+    },
+    {
+      "file": "box-hill-z16-390x844.png",
+      "place": "box-hill",
+      "zoom": 16,
+      "size": "390x844"
+    },
+    {
+      "file": "frankston-z11-390x844.png",
+      "place": "frankston",
+      "zoom": 11,
+      "size": "390x844"
+    },
+    {
+      "file": "frankston-z12.5-390x844.png",
+      "place": "frankston",
+      "zoom": 12.5,
+      "size": "390x844"
+    },
+    {
+      "file": "frankston-z14-390x844.png",
+      "place": "frankston",
+      "zoom": 14,
+      "size": "390x844"
+    },
+    {
+      "file": "frankston-z15-390x844.png",
+      "place": "frankston",
+      "zoom": 15,
+      "size": "390x844"
+    },
+    {
+      "file": "frankston-z16-390x844.png",
+      "place": "frankston",
+      "zoom": 16,
+      "size": "390x844"
+    },
+    {
+      "file": "coast-z11-390x844.png",
+      "place": "coast",
+      "zoom": 11,
+      "size": "390x844"
+    },
+    {
+      "file": "coast-z12.5-390x844.png",
+      "place": "coast",
+      "zoom": 12.5,
+      "size": "390x844"
+    },
+    {
+      "file": "coast-z14-390x844.png",
+      "place": "coast",
+      "zoom": 14,
+      "size": "390x844"
+    },
+    {
+      "file": "coast-z15-390x844.png",
+      "place": "coast",
+      "zoom": 15,
+      "size": "390x844"
+    },
+    {
+      "file": "coast-z16-390x844.png",
+      "place": "coast",
+      "zoom": 16,
+      "size": "390x844"
     }
   ],
-  "shots": [
-    {
-      "state": "overview",
-      "viewport": "desktop",
-      "width": 1280,
-      "height": 800,
-      "reducedMotion": false,
-      "file": "overview-1280x800.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 401113,
-      "hooks": {
-        "band": "overview",
-        "lgaLabels": 29,
-        "dimLgaLabels": 0,
-        "suburbLabels": 0,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 10,
-        "centresFuture": 1,
-        "centreLabels": 6,
-        "precinctLabels": 0
-      },
-      "scenery": {
-        "status": "captured",
-        "canvasOnlyFile": "overview-canvas-1280x800.png",
-        "canvasOnlyBytes": 334222,
-        "zoom": 9.33682816145374,
-        "markers": 11,
-        "maxResidualPx": 0.000023664702894166112,
-        "patches": {
-          "bay": {
-            "median": "#cfe2f5",
-            "blue": 1,
-            "green": 0,
-            "white": 0,
-            "belowWhite": 48
-          },
-          "park-window": {
-            "median": "#d2e6e3",
-            "blue": 0.071,
-            "green": 0.494,
-            "white": 0,
-            "belowWhite": 45
-          },
-          "regional": {
-            "median": "#f0f2f5",
-            "blue": 0,
-            "green": 0,
-            "white": 0,
-            "belowWhite": 15
-          },
-          "land": {
-            "median": "#f5f4ec",
-            "blue": 0.086,
-            "green": 0.037,
-            "white": 0,
-            "belowWhite": 19
-          }
-        }
-      }
-    },
-    {
-      "state": "transition",
-      "viewport": "desktop",
-      "width": 1280,
-      "height": 800,
-      "reducedMotion": false,
-      "file": "transition-1280x800.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 383392,
-      "hooks": {
-        "band": "transition",
-        "lgaLabels": 17,
-        "dimLgaLabels": 17,
-        "suburbLabels": 49,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 7,
-        "centresFuture": 0,
-        "centreLabels": 6,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "locality-inner",
-      "viewport": "desktop",
-      "width": 1280,
-      "height": 800,
-      "reducedMotion": false,
-      "file": "locality-inner-1280x800.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 213796,
-      "hooks": {
-        "band": "locality",
-        "lgaLabels": 0,
-        "dimLgaLabels": 0,
-        "suburbLabels": 25,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 2,
-        "centresFuture": 0,
-        "centreLabels": 2,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "locality-fringe",
-      "viewport": "desktop",
-      "width": 1280,
-      "height": 800,
-      "reducedMotion": false,
-      "file": "locality-fringe-1280x800.png",
-      "status": "captured",
-      "note": {
-        "locality": "Warburton"
-      },
-      "pageErrors": [],
-      "bytes": 138148,
-      "hooks": {
-        "band": "locality",
-        "lgaLabels": 0,
-        "dimLgaLabels": 0,
-        "suburbLabels": 13,
-        "callout": null,
-        "centresExisting": 0,
-        "centresFuture": 0,
-        "centreLabels": 0,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "selected",
-      "viewport": "desktop",
-      "width": 1280,
-      "height": 800,
-      "reducedMotion": false,
-      "file": "selected-1280x800.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 299939,
-      "hooks": {
-        "band": "detail",
-        "lgaLabels": 0,
-        "dimLgaLabels": 0,
-        "suburbLabels": 1,
-        "callout": null,
-        "centresExisting": 0,
-        "centresFuture": 0,
-        "centreLabels": 0,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "legend-open",
-      "viewport": "desktop",
-      "width": 1280,
-      "height": 800,
-      "reducedMotion": false,
-      "file": "legend-open-1280x800.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 401113,
-      "hooks": {
-        "band": "overview",
-        "lgaLabels": 29,
-        "dimLgaLabels": 0,
-        "suburbLabels": 0,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 10,
-        "centresFuture": 1,
-        "centreLabels": 6,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "council-index",
-      "viewport": "desktop",
-      "width": 1280,
-      "height": 800,
-      "reducedMotion": false,
-      "file": "council-index-1280x800.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 399240,
-      "hooks": {
-        "band": "overview",
-        "lgaLabels": 29,
-        "dimLgaLabels": 0,
-        "suburbLabels": 0,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 10,
-        "centresFuture": 1,
-        "centreLabels": 6,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "key-centres",
-      "viewport": "desktop",
-      "width": 1280,
-      "height": 800,
-      "reducedMotion": false,
-      "file": "key-centres-1280x800.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 399991,
-      "hooks": {
-        "band": "overview",
-        "lgaLabels": 29,
-        "dimLgaLabels": 0,
-        "suburbLabels": 0,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 10,
-        "centresFuture": 1,
-        "centreLabels": 6,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "overview",
-      "viewport": "desktop",
-      "width": 1280,
-      "height": 800,
-      "reducedMotion": true,
-      "file": "overview-reduced-motion-1280x800.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 401113,
-      "hooks": {
-        "band": "overview",
-        "lgaLabels": 29,
-        "dimLgaLabels": 0,
-        "suburbLabels": 0,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 10,
-        "centresFuture": 1,
-        "centreLabels": 6,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "locality-inner",
-      "viewport": "desktop",
-      "width": 1280,
-      "height": 800,
-      "reducedMotion": true,
-      "file": "locality-inner-reduced-motion-1280x800.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 214651,
-      "hooks": {
-        "band": "locality",
-        "lgaLabels": 0,
-        "dimLgaLabels": 0,
-        "suburbLabels": 26,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 2,
-        "centresFuture": 0,
-        "centreLabels": 2,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "overview",
-      "viewport": "narrow-desktop",
-      "width": 1024,
-      "height": 768,
-      "reducedMotion": false,
-      "file": "overview-1024x768.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 296571,
-      "hooks": {
-        "band": "overview",
-        "lgaLabels": 25,
-        "dimLgaLabels": 0,
-        "suburbLabels": 0,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 10,
-        "centresFuture": 1,
-        "centreLabels": 2,
-        "precinctLabels": 0
-      },
-      "scenery": {
-        "status": "captured",
-        "canvasOnlyFile": "overview-canvas-1024x768.png",
-        "canvasOnlyBytes": 240635,
-        "zoom": 8.783808536750518,
-        "markers": 11,
-        "maxResidualPx": 0.00003572680725483224,
-        "patches": {
-          "bay": {
-            "median": "#cfe2f5",
-            "blue": 1,
-            "green": 0,
-            "white": 0,
-            "belowWhite": 48
-          },
-          "park-window": {
-            "median": "#d1e6d6",
-            "blue": 0.167,
-            "green": 0.511,
-            "white": 0,
-            "belowWhite": 46
-          },
-          "regional": {
-            "median": "#f0f2f5",
-            "blue": 0.037,
-            "green": 0,
-            "white": 0,
-            "belowWhite": 15
-          },
-          "land": {
-            "median": "#f5f4ec",
-            "blue": 0.062,
-            "green": 0.099,
-            "white": 0,
-            "belowWhite": 19
-          }
-        }
-      }
-    },
-    {
-      "state": "transition",
-      "viewport": "narrow-desktop",
-      "width": 1024,
-      "height": 768,
-      "reducedMotion": false,
-      "file": "transition-1024x768.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 316272,
-      "hooks": {
-        "band": "transition",
-        "lgaLabels": 25,
-        "dimLgaLabels": 25,
-        "suburbLabels": 27,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 9,
-        "centresFuture": 1,
-        "centreLabels": 6,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "locality-inner",
-      "viewport": "narrow-desktop",
-      "width": 1024,
-      "height": 768,
-      "reducedMotion": false,
-      "file": "locality-inner-1024x768.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 180282,
-      "hooks": {
-        "band": "locality",
-        "lgaLabels": 0,
-        "dimLgaLabels": 0,
-        "suburbLabels": 22,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 2,
-        "centresFuture": 0,
-        "centreLabels": 2,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "locality-fringe",
-      "viewport": "narrow-desktop",
-      "width": 1024,
-      "height": 768,
-      "reducedMotion": false,
-      "file": "locality-fringe-1024x768.png",
-      "status": "captured",
-      "note": {
-        "locality": "Warburton"
-      },
-      "pageErrors": [],
-      "bytes": 116000,
-      "hooks": {
-        "band": "locality",
-        "lgaLabels": 0,
-        "dimLgaLabels": 0,
-        "suburbLabels": 10,
-        "callout": null,
-        "centresExisting": 0,
-        "centresFuture": 0,
-        "centreLabels": 0,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "selected",
-      "viewport": "narrow-desktop",
-      "width": 1024,
-      "height": 768,
-      "reducedMotion": false,
-      "file": "selected-1024x768.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 245866,
-      "hooks": {
-        "band": "detail",
-        "lgaLabels": 0,
-        "dimLgaLabels": 0,
-        "suburbLabels": 1,
-        "callout": null,
-        "centresExisting": 0,
-        "centresFuture": 0,
-        "centreLabels": 0,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "legend-open",
-      "viewport": "narrow-desktop",
-      "width": 1024,
-      "height": 768,
-      "reducedMotion": false,
-      "file": "legend-open-1024x768.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 296571,
-      "hooks": {
-        "band": "overview",
-        "lgaLabels": 25,
-        "dimLgaLabels": 0,
-        "suburbLabels": 0,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 10,
-        "centresFuture": 1,
-        "centreLabels": 2,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "council-index",
-      "viewport": "narrow-desktop",
-      "width": 1024,
-      "height": 768,
-      "reducedMotion": false,
-      "file": "council-index-1024x768.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 294442,
-      "hooks": {
-        "band": "overview",
-        "lgaLabels": 25,
-        "dimLgaLabels": 0,
-        "suburbLabels": 0,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 10,
-        "centresFuture": 1,
-        "centreLabels": 2,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "key-centres",
-      "viewport": "narrow-desktop",
-      "width": 1024,
-      "height": 768,
-      "reducedMotion": false,
-      "file": "key-centres-1024x768.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 294467,
-      "hooks": {
-        "band": "overview",
-        "lgaLabels": 25,
-        "dimLgaLabels": 0,
-        "suburbLabels": 0,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 10,
-        "centresFuture": 1,
-        "centreLabels": 2,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "overview",
-      "viewport": "phone",
-      "width": 390,
-      "height": 844,
-      "reducedMotion": false,
-      "file": "overview-390x844.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 405044,
-      "hooks": {
-        "band": "overview",
-        "lgaLabels": 20,
-        "dimLgaLabels": 0,
-        "suburbLabels": 0,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 10,
-        "centresFuture": 1,
-        "centreLabels": 2,
-        "precinctLabels": 0
-      },
-      "scenery": {
-        "status": "captured",
-        "canvasOnlyFile": "overview-canvas-390x844.png",
-        "canvasOnlyBytes": 284167,
-        "zoom": 8.201476439422045,
-        "markers": 11,
-        "maxResidualPx": 0.000013479015251505189,
-        "patches": {
-          "bay": {
-            "median": "#cfe2f5",
-            "blue": 1,
-            "green": 0,
-            "white": 0,
-            "belowWhite": 48
-          },
-          "park-window": {
-            "median": "#d8e6e3",
-            "blue": 0.302,
-            "green": 0.37,
-            "white": 0,
-            "belowWhite": 39
-          },
-          "regional": {
-            "median": "#f0f2f5",
-            "blue": 0.034,
-            "green": 0,
-            "white": 0,
-            "belowWhite": 15
-          },
-          "land": {
-            "median": "#f5f4ec",
-            "blue": 0.108,
-            "green": 0.034,
-            "white": 0,
-            "belowWhite": 19
-          }
-        }
-      }
-    },
-    {
-      "state": "transition",
-      "viewport": "phone",
-      "width": 390,
-      "height": 844,
-      "reducedMotion": false,
-      "file": "transition-390x844.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 416626,
-      "hooks": {
-        "band": "transition",
-        "lgaLabels": 4,
-        "dimLgaLabels": 4,
-        "suburbLabels": 27,
-        "callout": null,
-        "centresExisting": 3,
-        "centresFuture": 0,
-        "centreLabels": 3,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "locality-inner",
-      "viewport": "phone",
-      "width": 390,
-      "height": 844,
-      "reducedMotion": false,
-      "file": "locality-inner-390x844.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 170883,
-      "hooks": {
-        "band": "locality",
-        "lgaLabels": 0,
-        "dimLgaLabels": 0,
-        "suburbLabels": 5,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 1,
-        "centresFuture": 0,
-        "centreLabels": 1,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "locality-fringe",
-      "viewport": "phone",
-      "width": 390,
-      "height": 844,
-      "reducedMotion": false,
-      "file": "locality-fringe-390x844.png",
-      "status": "captured",
-      "note": {
-        "locality": "Warburton"
-      },
-      "pageErrors": [],
-      "bytes": 135152,
-      "hooks": {
-        "band": "locality",
-        "lgaLabels": 0,
-        "dimLgaLabels": 0,
-        "suburbLabels": 6,
-        "callout": null,
-        "centresExisting": 0,
-        "centresFuture": 0,
-        "centreLabels": 0,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "selected",
-      "viewport": "phone",
-      "width": 390,
-      "height": 844,
-      "reducedMotion": false,
-      "file": "selected-390x844.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 108859,
-      "hooks": {
-        "band": "detail",
-        "lgaLabels": 0,
-        "dimLgaLabels": 0,
-        "suburbLabels": 1,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 1,
-        "centresFuture": 0,
-        "centreLabels": 1,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "legend-open",
-      "viewport": "phone",
-      "width": 390,
-      "height": 844,
-      "reducedMotion": false,
-      "file": "legend-open-390x844.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 143782,
-      "hooks": {
-        "band": "overview",
-        "lgaLabels": 20,
-        "dimLgaLabels": 0,
-        "suburbLabels": 0,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 10,
-        "centresFuture": 1,
-        "centreLabels": 2,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "council-index",
-      "viewport": "phone",
-      "width": 390,
-      "height": 844,
-      "reducedMotion": false,
-      "file": "council-index-390x844.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 140509,
-      "hooks": {
-        "band": "overview",
-        "lgaLabels": 20,
-        "dimLgaLabels": 0,
-        "suburbLabels": 0,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 10,
-        "centresFuture": 1,
-        "centreLabels": 2,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "key-centres",
-      "viewport": "phone",
-      "width": 390,
-      "height": 844,
-      "reducedMotion": false,
-      "file": "key-centres-390x844.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 145309,
-      "hooks": {
-        "band": "overview",
-        "lgaLabels": 20,
-        "dimLgaLabels": 0,
-        "suburbLabels": 0,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 10,
-        "centresFuture": 1,
-        "centreLabels": 2,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "overview",
-      "viewport": "phone",
-      "width": 390,
-      "height": 844,
-      "reducedMotion": true,
-      "file": "overview-reduced-motion-390x844.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 405044,
-      "hooks": {
-        "band": "overview",
-        "lgaLabels": 20,
-        "dimLgaLabels": 0,
-        "suburbLabels": 0,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 10,
-        "centresFuture": 1,
-        "centreLabels": 2,
-        "precinctLabels": 0
-      }
-    },
-    {
-      "state": "locality-inner",
-      "viewport": "phone",
-      "width": 390,
-      "height": 844,
-      "reducedMotion": true,
-      "file": "locality-inner-reduced-motion-390x844.png",
-      "status": "captured",
-      "note": {},
-      "pageErrors": [],
-      "bytes": 170883,
-      "hooks": {
-        "band": "locality",
-        "lgaLabels": 0,
-        "dimLgaLabels": 0,
-        "suburbLabels": 5,
-        "callout": {
-          "text": "CBD",
-          "status": "indicative_derived"
-        },
-        "centresExisting": 1,
-        "centresFuture": 0,
-        "centreLabels": 1,
-        "precinctLabels": 0
-      }
-    }
-  ],
-  "totals": {
-    "files": 31,
-    "bytes": 8394082,
-    "captured": 28,
-    "unavailable": 0,
-    "errors": 0
-  }
+  "capturedAt": "2026-12-29T17:06:57.379Z",
+  "commit": "b26a9bef31b2ecdf94733cb284fff459da291d1e",
+  "totalBytes": 8948759
 }
