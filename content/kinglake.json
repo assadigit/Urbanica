@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Hotel and shops",
+      "source": "https://www.victorianplaces.com.au/kinglake-district",
+      "date": "2026-12-30"
     },
     "affordability": {
       "status": "placeholder"

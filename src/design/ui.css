@@ -101,8 +101,6 @@
 	border-radius: 50%;
 	background: transparent;
 	color: var(--u-text-muted);
-	font-size: 20px;
-	line-height: 1;
 	cursor: pointer;
 }
 
@@ -878,6 +876,20 @@
 	text-transform: uppercase;
 	letter-spacing: 0.06em;
 	color: var(--u-text-muted);
+}
+
+/* Icon lane: the icon sits in the reserved inline-start padding, out of the
+   line box, so a caption with an icon is exactly as tall as one without. */
+.u-tile-label-icon {
+	position: relative;
+	padding-inline-start: calc(var(--u-icon-size-sm) + var(--u-icon-gap));
+}
+
+.u-tile-label-icon > .u-icon {
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block-start: 50%;
+	transform: translateY(-50%);
 }
 
 .u-tile-value {

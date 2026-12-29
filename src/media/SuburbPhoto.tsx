@@ -2,15 +2,17 @@ import type { SuburbPhoto as SuburbPhotoEntry } from "./schema";
 import { mt } from "./strings";
 
 /** The variants that show a photo (the compact one has room for none). */
-export type PhotoVariant = "thumb" | "banner" | "page";
+export type PhotoVariant = "panel" | "banner" | "page";
 
 /**
- * The suburb's freely licensed photo in three sizes: a 52 px rounded
- * thumbnail for the desktop panel, a 2.2 / 1 banner for the phone sheet
- * (lazy) and the same box for the full page (eager — it is the page's main
- * image). `width`/`height` from the file reserve the box before load; the
- * alt text is the file's description; the srcSet offers the two shipped
- * sizes. Credit lives in the line under it (SuburbMedia).
+ * The suburb's freely licensed photo as a banner: a 3 / 1 crop for the
+ * desktop panel (the shape the owner drew on 30 December 2026 — the 52 px
+ * thumbnail of the first two sessions was "very small"), a 2.2 / 1 banner
+ * for the phone sheet (lazy) and the same box for the full page (eager —
+ * it is the page's main image). `width`/`height` from the file reserve the
+ * box before load; the alt text is the file's description; the srcSet
+ * offers the two shipped sizes. Credit lives in the line under it
+ * (SuburbMedia).
  */
 export function SuburbPhoto({
 	photo,
@@ -19,19 +21,6 @@ export function SuburbPhoto({
 	photo: SuburbPhotoEntry;
 	variant: PhotoVariant;
 }) {
-	if (variant === "thumb") {
-		return (
-			<img
-				className="u-media-thumb"
-				src={photo.variants["480"]}
-				alt={photo.description}
-				width={photo.width}
-				height={photo.height}
-				decoding="async"
-				loading="lazy"
-			/>
-		);
-	}
 	const page = variant === "page";
 	/* The contract keys are historical: Wikimedia renders only certain
 	   widths (480 px URLs return HTTP 400), so build-photos.mjs keeps the
@@ -53,7 +42,9 @@ export function SuburbPhoto({
 			sizes={
 				page
 					? "(max-width: 900px) 100vw, 740px"
-					: "(max-width: 768px) 100vw, 350px"
+					: variant === "panel"
+						? "(max-width: 768px) 100vw, 304px"
+						: "(max-width: 768px) 100vw, 350px"
 			}
 			alt={photo.description}
 			width={photo.width}

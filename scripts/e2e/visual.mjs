@@ -18,7 +18,9 @@
  * what a visitor gets. A surface that the build does not render yet (a
  * lane not merged) is recorded as "unavailable" in the manifest instead
  * of being faked. Every PNG must stay under 400 KB and the set under
- * 10 MB (orchestrator/AGENT-RULES.md §4).
+ * 10 MB (orchestrator/AGENT-RULES.md §4). An over-budget shot is re-encoded
+ * as a ≤256-colour palette PNG (see fitFileBudget below); the manifest
+ * records both the raw and final byte counts (`quantizedFrom`).
  */
 import { spawn, execSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -71,6 +73,42 @@ const git = (command) => {
 		return null;
 	}
 };
+
+/**
+ * The optional sharp re-encoder (a declared devDependency; also present via
+ * wrangler). Loaded lazily so a tree without it still runs the harness and
+ * reports the over-budget file honestly instead of crashing at import.
+ */
+const createSharp = () => {
+	try {
+		return require("sharp");
+	} catch {
+		return null;
+	}
+};
+
+/**
+ * Keeps a captured shot inside the per-file budget. An over-budget PNG is
+ * re-encoded as a ≤256-colour palette PNG (pngquant-style, sharp): visually
+ * lossless for this map's flat fills, outlines and labels — the only
+ * smooth ramp is the white fade, which dithers cleanly — and far smaller
+ * (the known case, the 2× phone transition shot: 416 KB raw → ~181 KB).
+ * In-budget shots are left byte-exact as captured. The orchestrator's
+ * call on the round-3 REQUEST: keep the 400 KB rule and the 2× phone
+ * captures, compress the one offender at the source. Returns the final
+ * byte count and the raw count when a re-encode happened.
+ */
+async function fitFileBudget(file) {
+	const raw = statSync(file).size;
+	if (raw <= MAX_FILE_BYTES) return { bytes: raw, quantizedFrom: null };
+	const reencode = createSharp();
+	if (!reencode) return { bytes: raw, quantizedFrom: null };
+	const buffer = await reencode(file)
+		.png({ palette: true, colors: 256 })
+		.toBuffer();
+	writeFileSync(file, buffer);
+	return { bytes: statSync(file).size, quantizedFrom: raw };
+}
 
 /** poll until fn returns a truthy value or the timeout passes */
 async function until(fn, timeout, step = 200) {
@@ -195,11 +233,15 @@ async function sceneryReadings(page, id) {
 		const canvasFile = path.join(OUT, id);
 		const png = await page.screenshot({ path: canvasFile, type: "png" });
 		const sampled = await page.evaluate(samplePatches, { b64: png.toString("base64"), patches });
+		// the budget re-encode happens after the in-page sampling, which
+		// read the raw capture, so the pixel classes are unchanged
+		const fitCanvas = await fitFileBudget(canvasFile);
 		const sum = (classes) => Object.values(classes).reduce((x, y) => x + y, 0);
 		return {
 			status: "captured",
 			canvasOnlyFile: id,
-			canvasOnlyBytes: statSync(canvasFile).size,
+			canvasOnlyBytes: fitCanvas.bytes,
+			canvasOnlyQuantizedFrom: fitCanvas.quantizedFrom,
 			zoom: Math.log2((fx.slope * 360) / 256),
 			markers: anchors.length,
 			maxResidualPx: Math.max(fx.residual, fy.residual),
@@ -386,8 +428,10 @@ async function main() {
 					if (result.status === "captured") {
 						const file = path.join(OUT, shot.file);
 						await page.screenshot({ path: file, type: "png" });
-						const bytes = statSync(file).size;
+						const fit = await fitFileBudget(file);
+						const bytes = fit.bytes;
 						shot.bytes = bytes;
+						if (fit.quantizedFrom !== null) shot.quantizedFrom = fit.quantizedFrom;
 						shot.hooks = await page.evaluate(overlaySnapshot);
 						if (bytes > MAX_FILE_BYTES) failures.push(`${shot.file} is ${bytes} bytes (limit ${MAX_FILE_BYTES})`);
 						// the scenery readings (water / park / regional / land) go with the
