@@ -495,6 +495,248 @@
 	display: grid;
 }
 
+/* ---- overlay layer control (map-detail round, CONTRACTS-DETAIL §9) ----
+   One tick-untick row per detail layer group. Every row is a real labelled
+   checkbox wrapped in its label, so the whole 44 px row is the target; the
+   checkbox is native (accent-coloured), keyboard-operable and carries its
+   own aria-checked. The row's symbol fades when the group is off — a CSS
+   transition the global reduced-motion rule in tokens.css disables. */
+
+.u-layer-control {
+	border-block-end: 1px solid var(--u-divider);
+	padding-block-end: 4px;
+}
+
+.u-layers {
+	display: grid;
+	padding-block-end: 2px;
+}
+
+.u-layer-row {
+	display: grid;
+}
+
+.u-layer-toggle {
+	display: flex;
+	align-items: center;
+	column-gap: 10px;
+	inline-size: 100%;
+	min-block-size: 44px;
+	cursor: pointer;
+}
+
+.u-layer-toggle .u-icon,
+.u-layer-symbol,
+.u-layer-name {
+	transition: color 160ms ease-out, opacity 160ms ease-out;
+}
+
+.u-layer-checkbox {
+	flex: none;
+	inline-size: 18px;
+	block-size: 18px;
+	margin: 0;
+	accent-color: var(--u-accent);
+	cursor: pointer;
+}
+
+.u-layer-name {
+	font-size: var(--u-size-small);
+	line-height: 1.4;
+	color: var(--u-text);
+}
+
+.u-layer-toggle:hover .u-layer-name {
+	color: var(--u-accent-ink);
+}
+
+/* The group's symbol, aligned as a trailing column so the swatches line up
+   under each other regardless of label length. */
+.u-layer-symbol {
+	flex: none;
+	margin-inline-start: auto;
+	display: inline-flex;
+	align-items: center;
+}
+
+/* Off: the group's layers are hidden, so its symbol and icon step back (the
+   label keeps full contrast — it is what tells the visitor what to bring
+   back). The sub-toggle's parent-off state mutes the whole row: the control
+   is disabled there, not chosen off. */
+.u-layer-row[data-off="true"] .u-layer-symbol,
+.u-layer-row[data-off="true"] .u-layer-toggle .u-icon,
+.u-layer-row[data-parent-off="true"] .u-layer-symbol,
+.u-layer-row[data-parent-off="true"] .u-layer-toggle .u-icon {
+	opacity: 0.4;
+}
+
+.u-layer-row[data-parent-off="true"] .u-layer-name {
+	color: var(--u-text-muted);
+}
+
+.u-layer-row[data-parent-off="true"] .u-layer-toggle {
+	cursor: default;
+}
+
+/* The bus sub-toggle, indented under its parent group's name. */
+.u-layer-sub {
+	padding-inline-start: 48px;
+}
+
+/* The affordable-shopping symbols: small explanatory rows, not controls,
+   so they sit tight (the 44 px target rule is for the toggle rows). */
+.u-layer-kinds {
+	display: grid;
+	gap: 3px;
+	padding-inline-start: 48px;
+	padding-block-end: 6px;
+}
+
+.u-layer-kind {
+	display: flex;
+	align-items: center;
+	column-gap: 8px;
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+	line-height: 1.4;
+}
+
+/* every kind's swatch shares one 18 px column so the entries align */
+.u-layer-kind-swatch {
+	flex: none;
+	inline-size: 18px;
+	display: inline-flex;
+	justify-content: center;
+}
+
+.u-layer-kind-note {
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+	line-height: 1.4;
+}
+
+/* ---- layer-control swatches (LayerSwatches.tsx; CONTRACTS-DETAIL §7) ----
+   Colours come only from the detail tokens in tokens.css. */
+
+.u-lswatch {
+	inline-size: 28px;
+	block-size: 16px;
+	display: block;
+}
+
+.u-lswatch line,
+.u-lswatch circle {
+	stroke-linecap: round;
+}
+
+.u-lswatch-road .is-freeway-casing {
+	stroke: var(--u-detail-freeway-casing);
+	stroke-width: 4.5;
+}
+
+.u-lswatch-road .is-road-line {
+	stroke: var(--u-detail-road-line);
+	stroke-width: 2.4;
+}
+
+.u-lswatch-road .is-road-line-thin {
+	stroke-width: 1.4;
+}
+
+.u-lswatch-road .is-street-casing {
+	stroke: var(--u-detail-street-casing);
+	stroke-width: 3;
+}
+
+.u-lswatch-road .is-footpath {
+	stroke: var(--u-detail-footpath);
+	stroke-width: 1.4;
+	stroke-dasharray: 3 2;
+}
+
+.u-lswatch-transit .is-rail {
+	stroke: var(--u-detail-rail);
+	stroke-width: 2.2;
+}
+
+.u-lswatch-transit .is-tram {
+	stroke: var(--u-detail-tram-line);
+	stroke-width: 1.8;
+}
+
+.u-lswatch-transit .is-station-ring {
+	fill: var(--u-surface);
+	stroke: none;
+}
+
+.u-lswatch-transit .is-station {
+	fill: var(--u-detail-station);
+	stroke: none;
+}
+
+/* the bus route at its map opacity (55 %) */
+.u-lswatch-bus .is-bus {
+	stroke: var(--u-detail-bus-line);
+	stroke-width: 2.4;
+	stroke-opacity: 0.55;
+}
+
+.u-lswatch-dot {
+	flex: none;
+	inline-size: var(--u-dot-size, 10px);
+	block-size: var(--u-dot-size, 10px);
+	border-radius: 50%;
+	background: var(--u-detail-shopping-other);
+}
+
+.u-lswatch-dot.is-owner {
+	background: var(--u-detail-shopping-owner);
+	box-shadow: 0 0 0 2px var(--u-surface);
+}
+
+.u-lswatch-dot.is-other {
+	background: var(--u-detail-shopping-other);
+}
+
+.u-lswatch-dot.is-landmark {
+	background: var(--u-detail-landmark);
+}
+
+/* the taxi rank's yellow dot with its dark outline */
+.u-lswatch-dot.is-taxi {
+	background: var(--u-detail-taxi);
+	border: 1.5px solid var(--u-text);
+}
+
+/* the brand-logo tile: the stand-in for the chain logos the map sprite
+   carries (the row's text says what it stands for) */
+.u-lswatch-logo {
+	flex: none;
+	inline-size: 16px;
+	block-size: 16px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 1.5px solid var(--u-detail-shopping-owner);
+	border-radius: 4px;
+	background: var(--u-surface);
+}
+
+.u-lswatch-logo-mark {
+	inline-size: 6px;
+	block-size: 6px;
+	border-radius: 2px;
+	background: var(--u-detail-shopping-owner);
+}
+
+.u-lswatch-park {
+	flex: none;
+	inline-size: 24px;
+	block-size: 14px;
+	border-radius: 4px;
+	background: var(--u-detail-park-small);
+}
+
 .u-disclosure {
 	border-block-start: 1px solid var(--u-divider);
 }

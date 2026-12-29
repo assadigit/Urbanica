@@ -37,6 +37,9 @@ export function Methodology({
 				<p>{covered ? t("methodology.perimeter") : t("methodology.perimeterUncounted")}</p>
 				<p>{localities !== null ? t("methodology.localityCount", { count: localities }) : t("methodology.localities")}</p>
 				<p>{t("methodology.context")}</p>
+				{/* Map-detail round (spec §1, §8): the street, transit, park and
+				    shop detail's sources and refresh cadence. */}
+				<p>{t("methodology.detail")}</p>
 				{generatedAt !== null && <p>{t("methodology.generated", { date: generatedAt })}</p>}
 			</div>
 		</div>

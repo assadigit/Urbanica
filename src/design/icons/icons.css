@@ -1,0 +1,61 @@
+/* ---- icon system (docs/ICON-SYSTEM-SPEC.md §2, §8) ----
+   Imported by Icon.tsx, so no global entrypoint edit is needed. Sizes, stroke
+   and gap are tokens; colour is never set here except as an alias of an
+   existing token from tokens.css. */
+
+:root {
+	--u-icon-size-xs: 14px;
+	--u-icon-size-sm: 16px;
+	--u-icon-size-md: 18px;
+	--u-icon-size-lg: 20px;
+	--u-icon-size-xl: 24px;
+	--u-icon-size-2xl: 32px;
+	/* Tabler stroke width in its 24-unit grid: 2 draws 1.33 px at 16 px and 1.5 px
+	   at 18 px (the spec's 1.8 drew 20–35 % lighter than the glyphs it replaced). */
+	--u-icon-stroke: 2;
+	/* Space between an icon and the text it accompanies. */
+	--u-icon-gap: 6px;
+}
+
+.u-icon {
+	flex: none;
+	inline-size: var(--u-icon-size, var(--u-icon-size-md));
+	block-size: var(--u-icon-size, var(--u-icon-size-md));
+	stroke-width: var(--u-icon-stroke);
+}
+
+.u-icon-xs {
+	--u-icon-size: var(--u-icon-size-xs);
+}
+
+.u-icon-sm {
+	--u-icon-size: var(--u-icon-size-sm);
+}
+
+.u-icon-md {
+	--u-icon-size: var(--u-icon-size-md);
+}
+
+.u-icon-lg {
+	--u-icon-size: var(--u-icon-size-lg);
+}
+
+.u-icon-xl {
+	--u-icon-size: var(--u-icon-size-xl);
+}
+
+.u-icon-2xl {
+	--u-icon-size: var(--u-icon-size-2xl);
+}
+
+.u-icon-muted {
+	color: var(--u-text-muted);
+}
+
+.u-icon-normal {
+	color: var(--u-text);
+}
+
+.u-icon-accent {
+	color: var(--u-accent);
+}
