@@ -220,3 +220,17 @@ Budget gate at its bar on loaded machines (§4). Platform fonts may widen "AFFOR
 ### 9. Next step once the dependency is on `main`
 
 Fast-forward this branch to `main`, re-run lint, test, build and the Chromium projects, re-run the budget gate on a quiet machine, apply ruling 2 if it is option A, capture the evidence into the assigned path against the real branch, mark the PR ready. Do not merge or deploy.
+
+### Session 3 addendum (later the same day) — dependency landed; branch merged and re-verified
+
+The owner approved REQUEST 1 and instructed the dependency commit. `npm install --save-exact @tabler/icons-react@3.63.0` was run in a scratch copy of `main`; the commit **`8593d7e`** ("deps: pin @tabler/icons-react 3.63.0 for the icon system (owner-approved)") adds exactly `package.json` (+1 dependency line) and `package-lock.json` (+27 lines: `@tabler/icons-react` 3.63.0, integrity `sha512-GhdnTa2Bjc…`, MIT, and the transitive `@tabler/icons` 3.63.0) and was pushed to `main`. Gates on that tree before committing: lint 203 files clean, 708 tests passed / 2 skipped, build ok.
+
+The branch merged `origin/main` (`c86830a`; brings the media lane, PRs #51/#52 — no conflict; `SuburbPage.tsx` and `SuburbPreview.tsx` auto-merged, both the `Icon` and `SuburbMedia` imports/usages present). Re-run on the merged tree:
+
+- `npm run lint` — 211 files, 0 errors · `npm test` — **744 passed, 2 skipped** (main 708 + this branch's 36) · `npm run build` — ok.
+- Bundle vs `main@8593d7e`: main chunk 440,715 → 443,747 B raw, 131,242 → **132,155 B gzip (+913 B)**; CSS +180 B gzip; `MapCanvas` unchanged; `svg-0` count 10; no Tabler-named chunk.
+- Re-captured on the merged tree (Chromium, DPR 1): tile heights identical to `main` on every surface (1280×800 89.9/107.4/112.7 · 1280×1000 116/137.6/138.8 · 390×844 116/137.6/138.8 px). The 112.7 px tile and the wrapped "Lifestyle" caption exist on `main` before this branch (media lane) — not caused by the icons. The only this-branch delta remains the "Affordability" caption overflow at 1280×1000 (REQUEST 2, still open).
+- Playwright Chromium desktop+phone: **74 passed, 3 skipped, 1 failed** — the budget gate in-suite (6134 ms). Run alone, interleaved with `main`: main 6366 / 6085 ms (both over), this branch **5985 / 5955 ms (both under)** — the gate sits at its bar on `main` itself on this loaded 2-CPU sandbox; the icons (≈5 ms of wire) are not the cause. CI on the PR is the authoritative run.
+- Not run locally: WebKit and Firefox (CI only).
+
+PR #53 marked ready for review. Still open: REQUEST 2 (caption ruling — recommended "Rent"), REQUEST 3 (Agent B, zoom controls), REQUEST 4 (Agent E, icons e2e), REQUEST 5 (conventions/sequencing).
