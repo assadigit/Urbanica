@@ -2,9 +2,14 @@
  * Strategic-centre names as a DOM overlay (spec §8.6B): a secondary-weight
  * label beside each marker, trying right / left / below / above the dot.
  * Yields to the point symbols, the council names and the CBD callout
- * (registry order); existing centres are placed before future ones, whose
- * labels are styled distinctly through `data-status`. Whatever does not fit
- * is not shown — the key-centres list (Agent C) carries the rest on phones.
+ * (registry order), and — since round 4 — to the SELECTED locality's bold
+ * label: the user's locked focus outranks a static context name, so the
+ * centre label moves to another slot of its marker or hides under it
+ * (the owner's lane-B direction after the round-3 Melbourne collision,
+ * where the bold "Melbourne" sat on "Melbourne central city"). Existing
+ * centres are placed before future ones, whose labels are styled
+ * distinctly through `data-status`. Whatever does not fit is not shown —
+ * the key-centres list (Agent C) carries the rest on phones.
  */
 
 import type { FeatureCollection } from "geojson";
@@ -16,11 +21,15 @@ import {
 	useRef,
 } from "react";
 import { useMap } from "react-map-gl/maplibre";
+import type { SuburbProps } from "../../core/contracts";
+import { useSelection } from "../../core/store";
+import { labelAnchor } from "../../map/geometry";
 import {
 	measureLabel,
 	placeGreedy,
 	pointSlots,
 	rectInsideViewport,
+	selectedLabelRect,
 	type Candidate,
 } from "../../map/labelPlacement";
 import {
@@ -29,6 +38,7 @@ import {
 	placeLabel,
 	useOverlayUpdate,
 } from "../../map/overlay";
+import { localityLabelsAllowed, zoomBand } from "../../map/zoomBands";
 import { centrePriority, toCentrePoints } from "./index";
 import { CBD_CALLOUT_OWNER } from "../central-city/Callout";
 import {
@@ -43,13 +53,45 @@ export const CENTRE_LABELS_OWNER = "centre-labels";
 const GAP = 11;
 const MARGIN = 60;
 
+/** The selected locality's bold label may sit this far off-canvas and still show (the locality pass's own margin). */
+const SELECTED_MARGIN = 60;
+
 export default function CentreLabels({
 	centres,
+	suburbs,
 }: {
 	centres: FeatureCollection;
+	/** the localities, for the selected label's anchor; null when the file failed to load */
+	suburbs: FeatureCollection | null;
 }) {
 	const { current: map } = useMap();
+	const selectedId = useSelection((s) => s.selectedId);
 	const points = useMemo(() => toCentrePoints(centres), [centres]);
+	/**
+	 * The selected locality's label anchor (the same interior-point anchor
+	 * the locality pass places its names on), so this pass can yield to the
+	 * bold label exactly. Computed here rather than read from the registry:
+	 * the centre pass runs before the locality pass in every frame, so a
+	 * registry rect would be one frame old exactly while the yield matters
+	 * (a selection flight), and it would not exist at all when a selection
+	 * changes without a camera move (the suburb is already in view).
+	 */
+	const selectedAnchor = useMemo(() => {
+		if (!suburbs || !selectedId) return null;
+		const feature = suburbs.features.find(
+			(feature) =>
+				((feature.properties ?? null) as SuburbProps | null)?.suburbId ===
+				selectedId,
+		);
+		return feature
+			? labelAnchor(
+					feature as {
+						type: string;
+						geometry: { type: string; coordinates?: unknown };
+					},
+				)
+			: null;
+	}, [suburbs, selectedId]);
 	const elements = useRef(new Map<string, HTMLDivElement>());
 	const textSizes = useRef(new Map<string, { w: number; h: number }>());
 
@@ -63,6 +105,28 @@ export default function CentreLabels({
 			...labelsOf(LGA_LABELS_OWNER),
 			...labelsOf(CBD_CALLOUT_OWNER),
 		];
+		// The selected locality's bold label yields to nothing, so this pass
+		// yields to it: no locality label renders in the overview band (not
+		// even a selected one), and the label is shown only while its anchor
+		// is within the locality pass's own off-canvas margin. The bold
+		// element itself carries the measured size (selected text is bold,
+		// and hidden elements measure zero — no yield against a label that
+		// is not on screen).
+		if (selectedAnchor && localityLabelsAllowed(zoomBand(map.getZoom()))) {
+			const anchor = map.project(selectedAnchor);
+			const onScreen =
+				anchor.x > -SELECTED_MARGIN &&
+				anchor.y > -SELECTED_MARGIN &&
+				anchor.x < width + SELECTED_MARGIN &&
+				anchor.y < height + SELECTED_MARGIN;
+			const yields = selectedLabelRect(
+				onScreen ? anchor : null,
+				map
+					.getContainer()
+					.querySelector<HTMLElement>(".suburb-label.is-selected"),
+			);
+			if (yields) blocked.push(yields);
+		}
 		const candidates: { id: string; element: HTMLDivElement; candidate: Candidate<string> }[] = [];
 		const skipped: HTMLDivElement[] = [];
 		for (const point of points) {
@@ -113,7 +177,7 @@ export default function CentreLabels({
 			element.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
 			placeLabel(CENTRE_LABELS_OWNER, slot.rect);
 		}
-	}, [map, points]);
+	}, [map, points, selectedAnchor]);
 
 	useLayoutEffect(() => {
 		for (const point of points) {
@@ -125,6 +189,17 @@ export default function CentreLabels({
 	}, [points]);
 
 	useOverlayUpdate(map, update);
+
+	// A selection can land without a camera move (the suburb is already
+	// fully in view — FlyToSelection never moves then), and this pass must
+	// re-run on that path too: the centre label has to move aside the moment
+	// the bold label appears. Like the fonts.ready pass below, a direct
+	// update() reads the last frame's registry for everything except the
+	// selected label's own rect, which this pass computes fresh — and the
+	// next camera move settles it either way.
+	useEffect(() => {
+		update();
+	}, [update]);
 
 	useEffect(() => {
 		let alive = true;

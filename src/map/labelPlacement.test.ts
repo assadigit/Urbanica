@@ -7,6 +7,7 @@ import {
 	pointSlots,
 	rectAround,
 	rectInsideViewport,
+	selectedLabelRect,
 } from "./labelPlacement";
 
 describe("placeGreedy", () => {
@@ -77,3 +78,38 @@ describe("slots", () => {
 		expect(rectInsideViewport(rectAround(795, 100, 50, 10), 800, 600)).toBe(false);
 	});
 });
+
+describe("selectedLabelRect — the selected locality's bold label (round 4)", () => {
+	it("centres the bold text box on the projected anchor, at the measured bold size", () => {
+		const rect = selectedLabelRect({ x: 500, y: 250 }, { offsetWidth: 70.5, offsetHeight: 18 });
+		expect(rect).toEqual({ x1: 500 - 35.25, y1: 250 - 9, x2: 500 + 35.25, y2: 250 + 9 });
+	});
+
+	it("is null when the label cannot be on screen: no anchor, no element, or hidden (zero size)", () => {
+		expect(selectedLabelRect(null, { offsetWidth: 70, offsetHeight: 18 })).toBeNull();
+		expect(selectedLabelRect({ x: 500, y: 250 }, null)).toBeNull();
+		// offsetWidth is 0 while display:none — a hidden label never blocks
+		expect(selectedLabelRect({ x: 500, y: 250 }, { offsetWidth: 0, offsetHeight: 0 })).toBeNull();
+	});
+
+	it("a centre label whose slot would sit on the bold label takes another slot instead", () => {
+		// the bold "Melbourne" at the selected anchor…
+		const bold = selectedLabelRect({ x: 400, y: 300 }, { offsetWidth: 71, offsetHeight: 18 });
+		if (bold === null) throw new Error("selectedLabelRect returned null");
+		// …and the "Melbourne central city" label beside a marker at the same
+		// place: its right slot (rank 0) and left slot (rank 1) both sit on
+		// the bold text, the below slot is the first free one. (At the real
+		// camera the below slot also meets the CBD pill, so the label settles
+		// above its marker — the greedy pass's job is only to find a free slot.)
+		const slots = pointSlots({ x: 403, y: 300 }, 114, 16, 11);
+		expect(rectsOverlapStrict(slots[0].rect, bold), "right slot collides").toBe(true);
+		expect(rectsOverlapStrict(slots[1].rect, bold), "left slot collides").toBe(true);
+		const free = slots.find((slot) => !rectsOverlapStrict(slot.rect, bold));
+		expect(free?.rank).toBe(2);
+	});
+});
+
+const rectsOverlapStrict = (
+	a: { x1: number; y1: number; x2: number; y2: number },
+	b: { x1: number; y1: number; x2: number; y2: number },
+) => a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
