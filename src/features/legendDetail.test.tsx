@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { ROAD_WIDTH } from "../layers/detail/index";
+import { TRANSIT_LINE } from "../layers/transit/index";
 import { theme } from "../map/theme";
 import { ScopeCard } from "./ScopeCard";
 import type { ScopeData } from "./scope";
@@ -30,7 +32,7 @@ const SYMBOLS = {
 		["freeway", "freeway", "freewayCasing"],
 		["arterial", "arterial", "arterialCasing"],
 		["street", "street", "streetCasing"],
-		["lane", "lane"],
+		["lane", "lane", "streetCasing"],
 		["footpath", "footpath"],
 	],
 	transit: [
@@ -45,7 +47,7 @@ const SYMBOLS = {
 		["station", "stationDot", "stationDotCasing"],
 		["tram-stop", "tramStopDot", "stationDotCasing"],
 		["bus-stop", "busStopDot", "stationDotCasing"],
-		["taxi-rank", "taxiRankDot"],
+		["taxi-rank", "taxiRankDot", "stationDotCasing"],
 	],
 	places: [
 		["landmark", "landmarkDot", "stationDotCasing"],
@@ -53,7 +55,7 @@ const SYMBOLS = {
 		["discount-chain", "discountPin"],
 		["op-shop", "opShopPin"],
 		["chemist", "chemistPin"],
-		["fruit-veg", "fruitVegDot"],
+		["fruit-veg", "fruitVegDot", "stationDotCasing"],
 		["supermarket", "supermarketDot"],
 	],
 } as const satisfies Record<string, readonly (readonly [entry: string, token: ThemeToken, second?: ThemeToken])[]>;
@@ -197,10 +199,10 @@ describe("grouped map key — every contract symbol with its §7 colour", () => 
 				expect(swatch?.getAttribute("aria-hidden")).toBe("true");
 			}
 		}
-		/* pins are the shell's location-pin path in the layer's colour */
+		/* pins are drawn as the map draws them: a disc with a rim and a core
+		   (CSS pseudo-elements, so only the class is checkable here) */
 		for (const entry of ["market", "discount-chain", "op-shop", "chemist"]) {
-			const pin = container.querySelector(`[data-entry="${entry}"] svg.u-swatch-pin path`);
-			expect(pin?.getAttribute("fill-rule"), entry).toBe("evenodd");
+			expect(container.querySelector(`[data-entry="${entry}"] span.u-swatch-pin`), entry).toBeTruthy();
 		}
 	});
 
@@ -208,5 +210,53 @@ describe("grouped map key — every contract symbol with its §7 colour", () => 
 		const { container, getByText } = card();
 		expect(getByText("Shown without a name")).toBeTruthy();
 		expect(row(container, "places", "supermarket")?.querySelector(".u-legend-sub")?.textContent).toBe("Shown without a name");
+	});
+});
+
+describe("grouped map key — swatch weights and opacities follow the layer definitions", () => {
+	/* The map's numbers come from Agent B's layer modules (the same
+	   objects the style is built from), so a change there fails here
+	   until the swatches follow. The shell itself imports only the theme
+	   tokens — never the layer modules, which belong to the lazily
+	   loaded map chunk. */
+	const swatch = (container: HTMLElement, entry: string) => container.querySelector<HTMLElement>(`[data-entry="${entry}"] .u-swatch`);
+	const num = (el: HTMLElement | null, prop: string) => {
+		const value = el?.style.getPropertyValue(prop).trim() ?? "";
+		return value === "" ? undefined : Number.parseFloat(value);
+	};
+
+	it("gives the transit lines the opacity and the width order of TRANSIT_LINE", () => {
+		const { container } = card();
+		for (const [entry, mode] of [["train-line", "train"], ["vline", "train"], ["tram-line", "tram"], ["bus-route", "bus"]] as const) {
+			expect(num(swatch(container, entry), "--u-swatch-o"), entry).toBe(TRANSIT_LINE[mode].opacity);
+			/* twice the zoom-12 width: the lines are 1–2 px where they show, too thin for a key */
+			expect(num(swatch(container, entry), "--u-swatch-w"), entry).toBe(TRANSIT_LINE[mode].width[0] * 2);
+		}
+		expect(num(swatch(container, "train-line"), "--u-swatch-w")).toBeGreaterThan(num(swatch(container, "tram-line"), "--u-swatch-w") ?? 0);
+		expect(num(swatch(container, "tram-line"), "--u-swatch-w")).toBeGreaterThan(num(swatch(container, "bus-route"), "--u-swatch-w") ?? 0);
+		/* V/Line is the train line dashed, in the same colour and opacity */
+		expect(swatch(container, "vline")?.className).toContain("u-swatch-line-dashed");
+		expect(num(swatch(container, "vline"), "--u-swatch-o")).toBe(num(swatch(container, "train-line"), "--u-swatch-o"));
+	});
+
+	it("keeps the road hierarchy of ROAD_WIDTH in the swatch weights", () => {
+		const { container } = card();
+		const weight = (entry: string) => num(swatch(container, entry), "--u-swatch-w") ?? 0;
+		expect(weight("freeway")).toBeGreaterThan(weight("arterial"));
+		expect(weight("arterial")).toBeGreaterThan(weight("street"));
+		expect(weight("street")).toBeGreaterThan(weight("lane"));
+		/* the fill widths at zoom 15 (§7.2) are in the same order */
+		const at = (kind: keyof typeof ROAD_WIDTH) => {
+			const [w14, w15] = ROAD_WIDTH[kind].fill;
+			return w14 + ((w15 - w14) * (15 - 14)) / (15.5 - 14);
+		};
+		expect(at("freeway")).toBeGreaterThan(at("arterial"));
+		expect(at("arterial")).toBeGreaterThan(at("street"));
+		expect(at("street")).toBeGreaterThan(at("lane"));
+		/* lanes carry the map's white casing; nothing else in the key gets an opacity */
+		expect(custom(swatch(container, "lane"), "--u-swatch-2")).toBe(theme.streetCasing);
+		for (const entry of ["freeway", "arterial", "street", "lane", "footpath", "railway", "tram-track"]) {
+			expect(num(swatch(container, entry), "--u-swatch-o"), entry).toBeUndefined();
+		}
 	});
 });

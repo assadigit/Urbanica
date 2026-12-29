@@ -475,6 +475,8 @@
 	block-size: 16px;
 	margin-block-start: 2px;
 	box-sizing: border-box;
+	/* the layer's paint opacity (the transit lines); 1 for everything else */
+	opacity: var(--u-swatch-o, 1);
 }
 
 .u-swatch-perimeter {
@@ -514,13 +516,16 @@
 	border: 2px dashed var(--u-swatch);
 }
 
-/* Map-detail shapes (CONTRACTS-DETAIL §7). A line is a bar of its colour,
+/* Map-detail shapes (CONTRACTS-DETAIL §7, drawn as src/layers/detail and
+   src/layers/transit paint them). A line is a bar of its colour,
    --u-swatch-w px thick (3 px by default), centred in the box like the
    dots; --u-swatch-2, when set, paints the 1 px casing the map draws
-   under a road (grey under an arterial, darker gold under a freeway).
-   Dashed lines (footpaths, V/Line trains) and the railway (its colour
-   broken by a white dash down the middle) are told apart by their
-   pattern, not only by colour. */
+   under a road (grey under an arterial, darker gold under a freeway,
+   white under a street or lane). Dashed lines use the map's dash arrays
+   as multiples of the line width — [3, 2] for footpaths and V/Line trains
+   — and the railway is its colour broken by a white dash down the middle
+   ([3, 3], detail-railway-break), so patterns, not only colours, tell them
+   apart. */
 .u-swatch-line,
 .u-swatch-line-dashed,
 .u-swatch-railway {
@@ -546,7 +551,11 @@
 }
 
 .u-swatch-line-dashed::after {
-	background: repeating-linear-gradient(90deg, var(--u-swatch) 0 4px, transparent 4px 7px);
+	background: repeating-linear-gradient(
+		90deg,
+		var(--u-swatch) 0 calc(var(--u-swatch-w, 3px) * 3),
+		transparent calc(var(--u-swatch-w, 3px) * 3) calc(var(--u-swatch-w, 3px) * 5)
+	);
 }
 
 .u-swatch-railway::after {
@@ -557,20 +566,37 @@
 }
 
 /* A dot: 10 px, with a 2 px halo in --u-swatch-2 when the map draws one
-   (stations, tram and bus stops, landmarks); plain otherwise (taxi ranks,
-   fruit and vegetable shops, supermarkets). */
+   (stations, tram and bus stops, taxi ranks, landmarks, fruit and
+   vegetable shops); plain only for supermarkets. */
 .u-swatch-dot {
 	background: var(--u-swatch);
 	box-shadow: 0 0 0 2px var(--u-swatch-2, transparent);
 }
 
-/* A pin (a named shopping place): the shell's location-pin path filled
-   with the layer's colour; the hole shows the card's white. */
+/* A pin (a named shopping place), drawn as the map draws it
+   (detail-shopping-pin and its -core): a disc of the layer's colour with
+   a white rim and a white core — a marker, where a dot is a plain disc.
+   Disc 12 px and core 4 px, the map's 11–13 px and 3–4 px. */
 .u-swatch-pin {
-	inline-size: 16px;
-	block-size: 16px;
-	margin-inline-start: 4px;
-	fill: var(--u-swatch);
+	position: relative;
+	inline-size: 12px;
+	block-size: 12px;
+	margin-block-start: 4px;
+	margin-inline-start: 6px;
+	border-radius: 50%;
+	background: var(--u-swatch);
+	box-shadow: 0 0 0 1.5px var(--u-surface);
+}
+
+.u-swatch-pin::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	inline-size: 4px;
+	block-size: 4px;
+	border-radius: 50%;
+	background: var(--u-surface);
 }
 
 /* The bus-route switch (CONTRACTS-DETAIL §8). The label row is the target
