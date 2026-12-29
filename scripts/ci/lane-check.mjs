@@ -121,6 +121,9 @@ const detailPack = {
       "docs/qa/",
       "docs/progress/E-QA.md",
       "docs/progress/evidence/E-QA/",
+      // the icon-registry size cap is a test (E's craft) over C's icon system;
+      // assigned to E by the orchestrator's ruling of 2026-12-30 (E's PR #76)
+      "src/design/icons/registry.test.tsx",
     ],
     deny: ["tests/fixtures/"],
   },
