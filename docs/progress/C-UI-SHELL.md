@@ -332,7 +332,7 @@ Merge `integration/map-detail` into `agent/c-ui-shell`, rebuild, and redo the pa
 
 ### 1. Status
 
-**AGENT C — DONE** for the session-2 scope: the panel, sheet, search and header checks over Agent B's real detail layers at zoom 12.5 and 15 at 1280×800 and 390×844 over the CBD and Footscray (fixture-served), the swatch-against-map colour verification (one drift found and fixed in my files: the small-park green now follows B's calibrated `#d5e9cb`), the credits harmonisation B asked for (their REQUEST 3), the overlay-toggle matrix re-run against B's baked visibility (one contract-semantics gap found, filed as REQUEST C-5 to B), and the nothing-hidden-behind-a-panel measurements. **Blocked on push**: the fine-grained token in this session's prompt is rejected by GitHub ("Bad credentials" on the API, "Invalid username or token" on `git push`); the sandbox's stored credential authenticates as assadigit but is denied write (403). Commits `49a56d08` (merge), `f2dec6e2` (fixes) and this report are ready in the worktree; nothing could be pushed or PR-updated. The session report was also posted to PR #69 as a comment so the orchestrator sees it without the push.
+**AGENT C — DONE** for the session-2 scope: the panel, sheet, search and header checks over Agent B's real detail layers at zoom 12.5 and 15 at 1280×800 and 390×844 over the CBD and Footscray (fixture-served), the swatch-against-map colour verification (one drift found and fixed in my files: the small-park green now follows B's calibrated `#d5e9cb`), the credits harmonisation B asked for (their REQUEST 3), the overlay-toggle matrix re-run against B's baked visibility (one contract-semantics gap found, filed as REQUEST C-5 to B), and the nothing-hidden-behind-a-panel measurements. **Initially blocked on push** (the prompt's token was dead; reported), then unblocked when the owner reactivated it — see the addendum (§12) for the reconciliation with the parallel session and the re-verification on the merged tree; the pushed branch supersedes the scratch-merge basis of §§4–5.
 
 ### 2. Base / branch / worktree
 
@@ -369,10 +369,10 @@ Scratch (never committed): `/tmp/s2-probe.mjs`, `/tmp/s2-gapfill.mjs`, `/tmp/s2-
 | `npm test` | scratch merge (mine + B's) | 61 files, 835 passed, 1 failed — the same stale test only; after the scratch-only stub: all green |
 | `npm run build` + fixture mount + `node scripts/e2e/serve.mjs --port 4180` + Playwright probe/gap-fill/footscray scripts | scratch merge | the measurements of §4; screenshots in §6 |
 
-### 6. Evidence (docs/progress/evidence/C-UI-SHELL/, commit `f2dec6e2`)
+### 6. Evidence (docs/progress/evidence/C-UI-SHELL/s2/, commit `0ad3be45` — re-captured on the pushed tree, see §12)
 
-9 files, Chromium headless, DPR 1, each < 400 KB, taken on the scratch merge of my `f2dec6e2` with B's `893e17f`, fixture-mounted:
-`s2-1280x800-cbd-z125-layers-open-f2dec6e2.png` (321 KB, zoom measured 12.500), `s2-1280x800-cbd-z15-layers-open-f2dec6e2.png` (243 KB, 15.000), `s2-1280x800-cbd-z15-parks-off-f2dec6e2.png` (253 KB, streets back on, parks unticked), `s2-1280x800-footscray-z15-f2dec6e2.png` (259 KB, 15.000 after the disclosed drag), `s2-390x844-cbd-locality-layers-open-f2dec6e2.png` (63 KB, zoom measured 12.676 — closest reachable ≥ 12.5), `s2-390x844-cbd-z15-layers-open-f2dec6e2.png` (103 KB, 15.000), `s2-390x844-cbd-z15-parks-off-f2dec6e2.png` (104 KB), `s2-390x844-footscray-z15-f2dec6e2.png` (221 KB, 15.000), `s2-390x844-cbd-z15-sheet-layers-expanded-f2dec6e2.png` (103 KB, sheet + control open, 224 px of map above).
+9 files, Chromium headless, DPR 1, each < 400 KB, taken on the final merged tree (`0ad3be45`: the parallel session's session-3 branch + this session's fixes), served with `serve.mjs --fixture tests/fixtures/detail-tiles` (E's fixture-mapped mode):
+`s2-1280x800-cbd-z125-layers-open-0ad3be45.png` (324 KB, zoom measured 12.500), `s2-1280x800-cbd-z15-layers-open-0ad3be45.png` (250 KB, 15.000), `s2-1280x800-cbd-z15-parks-off-0ad3be45.png` (259 KB, streets back on, parks unticked — 0 park pixels), `s2-1280x800-footscray-z15-0ad3be45.png` (259 KB, 15.000 after the disclosed drag), `s2-390x844-cbd-locality-layers-open-0ad3be45.png` (62 KB, zoom measured 12.676 — closest reachable ≥ 12.5), `s2-390x844-cbd-z15-layers-open-0ad3be45.png` (104 KB, 15.000), `s2-390x844-cbd-z15-parks-off-0ad3be45.png` (106 KB, 0 park pixels), `s2-390x844-footscray-z15-0ad3be45.png` (220 KB, 15.000), `s2-390x844-cbd-z15-sheet-layers-expanded-0ad3be45.png` (104 KB, sheet + control open, 224 px of map above). The z12.5 frames now carry the rebuilt fixture's real PTV line colours (Hurstbridge blue #15286b, red #be1014, light blue, pink sampled among the saturated pixels) — the earlier placeholder `#0b5cab`/`#8d4b9e` pair is gone.
 
 ### 7. Sources
 
@@ -380,7 +380,7 @@ Interface lane — no new external sources. The credited ones are the contract's
 
 ### 8. Commits and PR
 
-`49a56d08` (merge `integration/map-detail` `4d057257`), `f2dec6e2` (park green + credits), plus this report and the evidence PNGs (committed next). **PR #69 stays open; the push is blocked** — see §1. Session 1's commits (`adabf0e`, `766273a`, `6edc879`) are already on it.
+`49a56d08` (merge `integration/map-detail` `4d057257`), `f2dec6e2` (park green + credits), `694fd6b8` (this report + the first evidence set), then after the unblock: `0ad3be45` (merge with the parallel session's `3a4c5d9e` — the park conflict resolved to their mirror-test version, my pin dropped as redundant) and the re-verification commit. A **new pull request against `integration/map-detail`** carries the session-2 work (PR #69, session 1, was already merged as `2896c770`); its number is in the PR list on the branch, not guessed here.
 
 ### 9. REQUESTs
 
@@ -408,3 +408,40 @@ Interface lane — no new external sources. The credited ones are the contract's
 ### Ready-to-paste prompt for the next session
 
 > You are Agent C (interface) for Round 3 "map detail" of github.com/assadigit/Urbanica. Read `docs/map-detail-round/map-detail-pack/agents/AGENT-C-UI-SHELL.md` and `docs/progress/C-UI-SHELL.md` (your progress file — session 1 built the overlay layer control, credits and colour tokens; session 2 verified them over Agent B's session-1 layers on a scratch merge, fixed the park green to B's `#d5e9cb`, harmonised the credits with B's wording, and filed REQUESTs C-4/C-5/C-6 — but could NOT push: the prompt token was dead; commits `49a56d08`, `f2dec6e2` and the session-2 report/evidence commit are waiting in the worktree). Work in `worktrees/c-ui-shell` on branch `agent/c-ui-shell`; never rebase, never force-push; merge `origin/integration/map-detail` only. Step 0: verify you can push (try `git push` on a throwaway ref; if it fails, report BLOCKED at once — do not repeat the work). Then: (1) push the waiting commits so PR #69 carries session 2, and post the REQUESTs C-4/C-5/C-6 as a PR comment; (2) if B's session-2 layers have merged, merge integration, rebuild, and re-run the session-2 probe matrix (scratch scripts in /tmp are gone — rewrite from the progress file's §4: public-UI driving, fiber camera reads, fixture mount) over the full §9 layer list at exact z12.5 (Yarra council flight) and z15 (Melbourne central city flight + three +1.0 steps) at 1280×800 and 390×844; verify the swatches against every newly drawn layer and file REQUESTs for anything outside your paths; (3) if A's sprite has merged, check the logo-tile note copy; (4) update docs/progress/C-UI-SHELL.md (≤10 new evidence files, <400 KB each), commit, push, and comment on PR #69. End with the AGENT-RULES §6 session report as your final message (AGENT C — DONE or AGENT C — BLOCKED), and print the next session's ready-to-paste prompt.
+
+## Session 2 addendum (2026-12-30, later) — unblocked, reconciled with the parallel session, re-verified on the pushed tree
+
+The owner reactivated the token, so the session-2 work could be pushed — but the world had moved while the push was blocked: **PR #69 was merged** (`2896c770`), B's #68 and A's #70 merged, E's #72 merged (Session 3: `07e499b2`), the fixture was rebuilt from A's published set (real PTV line colours, `fd54664e`), and a **parallel C session** had pushed `3a4c5d9e` to my branch (pure-CSS line swatches, the registry back at its cap, and the small-park green synced to B's `#d5e9cb` with a 13-pair mirror test that reads `src/map/theme.ts` — REQUEST C-1 closed properly).
+
+### Reconciliation (`0ad3be45`, merge of `3a4c5d9e` into my session-2 branch)
+
+- **Park token:** the parallel session and I converged on the same value from opposite directions (they synced to `theme.detailPark`, I had measured the drawn fill) — the merge kept their comment and their mirror test; my single pin assertion dropped as redundant. No behaviour change; `tokens.test.ts` on the pushed tree is theirs.
+- **Credits (kept, mine):** the parallel session did not touch the credits, so my harmonisation is still the delta: `credits.transit` = B's `MapView.tsx` wording verbatim; `credits.osm` = B's coverage list + the round's landmarks/shops; `credits.summary` follows. B's `MapView.tsx` on the integration tip still carries both the new segments **and** the stale "Streets, stations, landmarks and bays" segment — REQUEST C-6 below.
+- **Evidence:** my first set was captured on the scratch merge with the old SVG swatches; all 9 frames were **re-captured on the pushed tree** into `evidence/C-UI-SHELL/s2/` (the per-folder 10-file convention, like `r2/` and `icons/`), pixel-verified again, and the old set removed.
+
+### Re-verification on the pushed tree (`0ad3be45`, gates + browser)
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — 237 files, 0 errors, 0 warnings |
+| `npm test` | exit 0 — **66 files, 909 passed, 2 skipped** (session-1 baseline on this round was 756; the integration path added the rest) |
+| `npm run build` | exit 0 |
+| `GITHUB_BASE_REF=origin/integration/map-detail node scripts/ci/lane-check.mjs` | exit 0 |
+| `node scripts/e2e/serve.mjs --port 4180 --fixture tests/fixtures/detail-tiles` + the session-2 probe (both viewports) | every session-2 finding reproduced — and two improved: |
+
+1. **The C-5 repro is now on the integrated tree, not a scratch merge**: with `transit` unticked and `bus` stored on, `transit-bus-line` and `detail-stop-bus` stay `visible` and the 1 MB `bus-lines.geojson` is fetched (measured: 1 fetch, desktop, twice). On the phone (bus default off) zero bus bytes are fetched — the defect only bites the stored-on path. **REQUEST C-5 stands, now against the integration branch.**
+2. **Console noise fell to 3 per run** (was 25–50): E's `--fixture` serve mode answers missing tiles the Cloudflare way (SPA-shaped 200), so my "zero JS/page errors, 404s only" finding is now "zero JS/page errors, 3 tile 404s from outside-fixture camera positions" — the gates' no-console-error condition is meaningful again.
+3. Exact zooms re-measured: **12.500 / 15.000 desktop, 15.000 phone, 12.676 phone** (closest reachable ≥ 12.5), all through public controls; tram lines load and draw at the threshold; persistence and the 44 px row matrix unchanged; surfaces unchanged (header 1280×68; panel 344×714 at 16,76; sheet 390×620 from y=224 with 224 px of map above).
+
+### REQUEST status after Session 3
+
+- **C-1 (token mirror): CLOSED** — the parallel session's 13-pair mirror test in `tokens.test.ts` (added `3a4c5d9e`) reads `src/map/theme.ts` directly; legend and GL paint cannot drift.
+- **C-2 (overlay mechanism): CLOSED** — the orchestrator blessed B's baked-visibility style in the §9 reword (`4d057257`); my control and B's `overlayGroups.ts` are wired as contracted.
+- **C-3 (map attribution): CLOSED** — B's `MapView.tsx` credits the DTP GTFS (their #68); my panel lines now match it.
+- **C-4 (B's broken build): CLOSED** — B retired the stale street-tile URL test in `5c9bb2af` ("map: retire the street-tile URL test with the streets source").
+- **C-5 (bus sub-toggle semantics): STILL OPEN** — re-filed on the new PR with the integrated-tree repro (hiddenLayerIds + TransitLoader one-liners unchanged in `origin/integration/map-detail`).
+- **C-6 (attribution mirror): STILL OPEN** — the stale "Streets, stations, landmarks and bays" segment is still in B's `MapView.tsx` `credits.live`; drop it and, when B's session-2 layers land, extend the detail-map coverage list to "…, landmarks and shops".
+
+### Next step for this lane
+
+The pushed tree still carries only B's session-1 layers; their session 2 (road names, station labels, taxi ranks, shopping pins, landmarks) has not landed. When it does: merge, re-run this probe matrix over the full §9 layer list (the shopping/taxi/landmark layer ids are already wired on both my rows and B's `overlayGroups.ts`), extend the theme-mirror table with their new constants as the parallel session's comment prescribes, and check the logo-tile note copy against A's real sprite. Then this lane is a confirm-away for Session 4 (E's full QA pass).
