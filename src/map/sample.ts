@@ -5,7 +5,7 @@
  * verify the map layers; they are NOT survey data. MapView tries the real
  * paths first (src/core/contracts.ts DATA) and only falls back to these.
  */
-import type { Feature, FeatureCollection, LineString, Polygon } from "geojson";
+import type { Feature, FeatureCollection, Polygon } from "geojson";
 
 const suburb = (
 	suburbId: string,
@@ -332,81 +332,5 @@ export const sampleParks: FeatureCollection = {
 				],
 			},
 		},
-	],
-};
-
-/** Hoddle-grid streets plus a taste of Southbank (OSM stand-ins). */
-const street = (
-	name: string,
-	line: number[][],
-): Feature<LineString, { name: string; kind: string }> => ({
-	type: "Feature",
-	properties: { name, kind: "street" },
-	geometry: { type: "LineString", coordinates: line },
-});
-
-export const sampleStreets: FeatureCollection = {
-	type: "FeatureCollection",
-	features: [
-		street("Flinders Street", [
-			[144.9556, -37.8183],
-			[144.9724, -37.818],
-		]),
-		street("Collins Street", [
-			[144.9556, -37.8159],
-			[144.9724, -37.8157],
-		]),
-		street("Bourke Street", [
-			[144.9556, -37.8131],
-			[144.9724, -37.813],
-		]),
-		street("Lonsdale Street", [
-			[144.9556, -37.8105],
-			[144.9724, -37.8103],
-		]),
-		street("La Trobe Street", [
-			[144.9556, -37.8078],
-			[144.9724, -37.8076],
-		]),
-		street("Spencer Street", [
-			[144.9556, -37.8186],
-			[144.9556, -37.8073],
-		]),
-		street("King Street", [
-			[144.958, -37.8185],
-			[144.958, -37.8074],
-		]),
-		street("William Street", [
-			[144.9604, -37.8184],
-			[144.9604, -37.8074],
-		]),
-		street("Queen Street", [
-			[144.9628, -37.8183],
-			[144.9628, -37.8074],
-		]),
-		street("Elizabeth Street", [
-			[144.9652, -37.8182],
-			[144.9652, -37.8074],
-		]),
-		street("Swanston Street", [
-			[144.9676, -37.8181],
-			[144.9676, -37.8074],
-		]),
-		street("Russell Street", [
-			[144.97, -37.818],
-			[144.97, -37.8075],
-		]),
-		street("Spring Street", [
-			[144.9724, -37.8179],
-			[144.9724, -37.8076],
-		]),
-		street("Southbank Boulevard", [
-			[144.962, -37.822],
-			[144.968, -37.826],
-		]),
-		street("Queensbridge Street", [
-			[144.958, -37.823],
-			[144.966, -37.829],
-		]),
 	],
 };

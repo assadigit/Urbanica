@@ -133,6 +133,8 @@ describe("label contrast on every fill (WCAG 2.2 AA, spec §10)", () => {
 		["streetLabel", theme.streetLabel],
 		["precinctLabel", theme.precinctLabel],
 		["stationLabel (theme.text)", theme.text],
+		["landmarkLabel", theme.landmarkLabel],
+		["shoppingLabel", theme.shoppingLabel],
 		["accentText (hovered locality)", theme.accentText],
 	];
 
@@ -203,6 +205,8 @@ describe("the DOM overlays mirror the GL tokens", () => {
 		["water", theme.waterLabel],
 		["park-label", theme.parkLabel],
 		["street-label", theme.streetLabel],
+		["landmark-label", theme.landmarkLabel],
+		["shopping-label", theme.shoppingLabel],
 		["lock-label", theme.lockLabel],
 	])("--u-%s equals theme", (name, value) => {
 		expect(variable(name)).toBe(value.startsWith("rgba") ? rgba(value) : value);

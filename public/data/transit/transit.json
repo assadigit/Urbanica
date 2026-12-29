@@ -1,0 +1,51 @@
+{
+  "generated": "2026-12-29T06:02:17.999Z",
+  "source": {
+    "id": "gtfs-schedule",
+    "publisher": "Department of Transport and Planning, Victoria",
+    "title": "GTFS Schedule: metropolitan train, tram and bus lines and V/Line train lines (feed of 14 November 2026)",
+    "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+    "catalog": "https://discover.data.vic.gov.au/dataset/gtfs-schedule",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "feedDate": "14 November 2026",
+  "bounds": [
+    144.53,
+    -38.35,
+    145.55,
+    -37.3
+  ],
+  "simplifyM": {
+    "train": 25,
+    "tram": 15,
+    "bus": 35
+  },
+  "lines": {
+    "train": 31,
+    "tram": 24,
+    "bus": 560
+  },
+  "stops": {
+    "train": 320,
+    "tram": 1431,
+    "bus": 22589
+  },
+  "files": {
+    "train": {
+      "path": "/data/transit/train-lines.geojson",
+      "bytes": 91263,
+      "features": 31
+    },
+    "tram": {
+      "path": "/data/transit/tram-lines.geojson",
+      "bytes": 49290,
+      "features": 24
+    },
+    "bus": {
+      "path": "/data/transit/bus-lines.geojson",
+      "bytes": 884386,
+      "features": 560
+    }
+  }
+}

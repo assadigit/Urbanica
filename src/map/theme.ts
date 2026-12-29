@@ -111,6 +111,47 @@ export const theme = {
 	/** the CBD callout pill: navy ground with white text (11.5:1) and its leader line */
 	centralCityInk: "#1f3a5f",
 	/**
+	 * Map detail everywhere (orchestrator/CONTRACTS-DETAIL.md §7): the road
+	 * hierarchy, rail, transit lines, stops, landmarks and affordable
+	 * shopping. Names are the contract; Agent C's legend swatches import
+	 * them here so map and legend cannot drift apart.
+	 */
+	/** freeway fill, with a white casing; the edge from zoom 15 */
+	freeway: "#e3b04b",
+	freewayCasing: "#c9952f",
+	/** arterial fill (white) over a grey casing */
+	arterial: "#ffffff",
+	arterialCasing: "#a9b2bf",
+	/** lanes and alleys */
+	lane: "#d5dbe4",
+	/** footpaths, dashed */
+	footpath: "#b8c1cc",
+	/** railway, broken by white dashes */
+	railway: "#6f7683",
+	/** tram track */
+	tramTrack: "#8f7a63",
+	/** Metro train lines; V/Line lines in the same colour, dashed */
+	trainLine: "#1f3a5f",
+	tramLine: "#a35a2a",
+	busLine: "#6f8aa8",
+	tramStopDot: "#a35a2a",
+	busStopDot: "#6f8aa8",
+	taxiRankDot: "#8a6d1f",
+	/** landmark dot, white halo */
+	landmarkDot: "#1f3a5f",
+	/** landmark name text (overlay) — ≥ 4.5:1 on every fill */
+	landmarkLabel: "#1f3a5f",
+	/** shopping name text (overlay) — ≥ 4.5:1 on every fill */
+	shoppingLabel: "#3b4250",
+	marketPin: "#2f7d4f",
+	discountPin: "#b45309",
+	opShopPin: "#5b6b7f",
+	chemistPin: "#0e7490",
+	/** fruit and vegetable shops: named dots */
+	fruitVegDot: "#5c8f3e",
+	/** supermarkets: plain dots, never named */
+	supermarketDot: "#585e6a",
+	/**
 	 * "Outside MVP coverage" lock marker and text — 6.11:1 on the white pill
 	 * it sits on and 5.35:1 on the regional fill beneath (the amendment's
 	 * #6b7280 measured 4.83 on white but 4.23 on the regional tone); sparse,

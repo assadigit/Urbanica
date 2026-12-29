@@ -1,5 +1,96 @@
 # QA Report — Geographic Integrity & Map Experience pack (Agent E)
 
+## Round 3 — release branch (2026-12-30): `integration/map-detail-release`, pull request #66
+
+The completed implementation on its own branch with `main` `0c76a5c` merged in (CBD extent, rent data, content gap-fill, media lane, research pack, rent-index tile). CI now runs the six browser projects on three parallel runners.
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | `Checked 217 files`, no errors |
+| `npm test` | `Test Files 60 passed (60)`, `Tests 815 passed \| 2 skipped (817)` |
+| `npm run build` | OK |
+| GitHub CI on #66 (lint, test, build, lane check) | success |
+| GitHub E2E on #66 — Chromium (desktop + phone) | `165 passed`, `1 skipped`, `0 failed` (8.0 min) |
+| GitHub E2E on #66 — Firefox (desktop + phone) | `115 passed`, `51 skipped`, `0 failed` (5.1 min) |
+| GitHub E2E on #66 — WebKit (desktop + phone) | `114 passed`, `1 flaky` (an earlier click-lock test in `app.e2e.ts` timed out once at 47.6 s and passed on retry), `51 skipped`, `0 failed` (18.3 min) |
+
+The skips are the six-place matrix's cross-browser smoke subset: Chromium runs all 60 screens, WebKit and Firefox run 5 each.
+
+## Round 3 — integration and release candidate (2026-12-29): `integration/map-detail` `eb01f11`, pull request #61
+
+Orchestrator's record of Session 3 on the integrated branch, after merging `main` `4c9a672` (CBD extent, rent data, content gap-fill) into the round.
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | `Checked 174 files`, no errors |
+| `npm test` | `Test Files 52 passed (52)`, `Tests 571 passed \| 1 skipped (572)` |
+| `npm run build` | OK |
+| Chromium suite, local sandbox (chromium-desktop + chromium-phone) | `166 passed`, `0 failed` (14.8 min) |
+| Budget (`budget.e2e.ts`, chromium-phone, 6 s bar), local sandbox | **5679 ms** and **5615 ms** (two runs; the sandbox is slower than a GitHub runner — the main push measures again) |
+| GitHub CI on #61 (lint, test, build, lane check) | success (`CI` run 52488345374) |
+| GitHub E2E on #61 — Chromium, WebKit, Firefox × desktop, phone | **395 passed, 0 failed, 103 skipped** (23.8 min; run 52488345263). The skips are the six-place matrix's cross-browser smoke subset: Chromium runs all 60 screens, WebKit and Firefox run 5 each |
+
+Decisions taken at integration (CONTRACTS-DETAIL updated): train and tram lines fade out between zoom 13.5 and 15 and bus lines do not; `highway=trunk` roads are arterials (Melbourne's freeways are motorways); `highway=pedestrian` ways are lanes and stay nameless; landmark and shopping label colours are theme tokens; the label passes recompute when the detail source loads (a camera jump's `moveend` precedes the tiles).
+
+Open after merge: the main-content budget on the `main` push (CI measures it); a quarterly refresh of both builds.
+
+## Round 3 — map detail everywhere, session 2 (2026-12-29): the published set on `integration/map-detail` `7839af6`
+
+Measured in this session on the tree at `7839af6` plus the gate commits on `agent/e-detail`; nothing below is claimed that was not run. Chromium 143 (Playwright 1.66.1), Node v24.24.0, 2 CPUs.
+
+### R3-S2.1 Gates on the published set (8,223 tiles, `detail.json.fixture: false`, 2,458 shopping places)
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | `Checked 173 files in 197ms`, no errors (one `useConst` warning fixed) |
+| `npm test` | `Test Files 52 passed (52)`, `Tests 571 passed \| 1 skipped (572)` — the pre-existing conditional skip; the asset-budget gate and the 15 helper units are green; `fail-closed` and `fixtures` were not stale |
+| `npm run build` | `✓ built in 2.81s` |
+| `detail.e2e.ts` (a)–(j), (b+) on chromium-desktop and chromium-phone | all pass: (a) both answer shapes, (b), (b+), (c) widths, (d) train at 12 and no tile, (e) tram from 12.5 (12.51) not at 12.4, (f) Southern Cross named at 15.5, Footscray dots at 15, (g) bus from 14.5 (14.51) by switch, (h) four pinned places within 300 m and named, (i) fruit shop named / supermarket plain / taxi rank at 16, (j) bay |
+| `stations.e2e.ts` | pass on both sizes ("Southern Cross" shown at zoom 15.5; the 390 px viewport shows that one name) |
+| `detail-places.e2e.ts` — six places × zooms 11, 12.5, 14, 15, 16 × two sizes | 60 screens, no console error and no page error on any |
+| Whole e2e suite, chromium-desktop + chromium-phone | `166 passed`, `2 skipped`, `0 failed` (14.3 min) — includes a11y, app, budget, flyto, overview, palette, scenery |
+| Budget (`budget.e2e.ts --project=chromium-phone`, Lighthouse mid-range profile, 6 s bar) | **6289 ms** standalone (over), **5624 ms** and **5605 ms** inside the suite runs (under): 2 of 3 under the bar; the spread is the ±10 % runner noise docs/SPEC.md describes, but the standalone number is over and should be re-measured on the CI runner |
+
+### R3-S2.2 Label-overlap gate (CONTRACTS-DETAIL §12 "Labels")
+
+Independent measurement through the contract hook: every visible `.landmark-label`, `.station-label`, `.shopping-label` against every other visible overlay label (`.lga-label`, `.suburb-label`, `.centre-label`, `.precinct-label`, `.cbd-callout`, `.park-label`, `.water-label`, `.station-label`, `.landmark-label`, `.shopping-label`, `.street-label`), rectangles overlapping strictly, after the shown label set stopped changing.
+
+| | Screens | Landmark/station/shopping overlaps | Street-name overlaps (limit 2 per screen) |
+|---|---|---|---|
+| Desktop 1280×800, zooms 14/15/16, six places | 18 | **0** | **0** (max 0 per screen) |
+| Phone 390×844, zooms 14/15/16, six places | 18 | **0** | **0** (max 0 per screen) |
+
+Agent B's own measurement (`docs/progress/evidence/B-DETAIL/overlaps.json`: 36 views, 0 and 0) agrees. Label counts per screen are in `docs/qa/manifest.json` (`note.labels`), e.g. CBD zoom 16 desktop: 1 station, 8 landmark, 5 shopping, 15 street labels.
+
+### R3-S2.3 Captures
+
+`docs/qa/detail-<place>-z<zoom>-<desktop|phone>.png`, 60 files (cbd, footscray, st-kilda, box-hill, frankston, coastal × 11, 12.5, 14, 15, 16 × desktop, phone), 70–405 KB each, 13.8 MB in total, with 60 manifest entries (`state: detail-<place>`, zoom, place, label counts, overlap counts, `storedScale`). A full-size 1280×800 PNG of the detail set weighs 410–612 KB, so the 14 desktop captures over the 400 KB budget are stored at scale 0.75 through Chromium's own PNG encoder (`storedScale: 0.75` in the manifest); every phone capture is full size.
+
+### R3-S2.4 Cross-browser matrix
+
+| Project | Result |
+|---|---|
+| chromium-desktop (1280×800) | whole suite: pass (with the phone project: 166 passed, 0 failed) |
+| chromium-phone (390×844) | whole suite: pass |
+| firefox-desktop (1280×800) | `detail.e2e.ts`: `15 failed`, every one `map canvas painted — Timeout 30000ms exceeded` — Firefox 162.0.1 launches but never paints the MapLibre canvas on this host (the WebGL blocklist the config's `firefoxUserPrefs` works around on CI runners). Environmental: the earlier whole-suite attempt failed the pre-existing a11y and app suites the same way. **Not a gate result** — run on CI |
+| firefox-phone | not run for the same reason (every test would burn its 30 s timeout) |
+| webkit-desktop, webkit-phone | blocked: `npx playwright install webkit` downloads the build but the host lacks `libgtk-4.so.1`, `libgraphene-1.0.so.0`, `libgstgl-1.0.so.0`, `libgstcodecparsers-1.0.so.0`, `libmanette-0.2.so.0`, `libenchant-2.so.2`, `libsecret-1.0.so.0`, `libGLESv2.so.2` (root to install). **Not a gate result** — run on CI |
+
+### R3-S2.5 Test-side changes made to pass on the published set (no gate weakened)
+
+- `scripts/e2e/serve.mjs` answers every missing path with `200 index.html`, as the Workers SPA fallback does (verified live by the coordinator: `/data/streets/99/0/0.pbf` → 200 text/html). Before, every missing tile produced a Chromium "Failed to load resource: 404" console line that production never emits. Confirmed by reading the error lists: (a)'s SPA-fallback variant and all 60 place screens assert an empty collector and pass; the routed-404 variant still checks §9's silence.
+- `toggleBusRoutes` acts on the visible copy of the switch (desktop panel / phone sheet) and opens the legend's scope card when it is closed.
+- Names are DOM overlays (§6.1): (f), (h), (i) assert a rendered circle layer plus a shown `.station-label` / `.shopping-label`; (h) counts one feature although `detail-shopping-pin` and `-core` both draw it.
+- (c) runs on the West Gate Freeway screen (the CBD tile carries no `freeway` feature in the published set) and waits for every road kind to paint; (d) and (e) wait for the lazily loaded transit source; (e) and (g) check the thresholds at 12.51 and 14.51 because a camera landing a hair under a threshold does not draw a `minzoom` layer.
+- `overview.e2e.ts` (pre-existing): it took `status() === 200` for "the optional `central-city-context.geojson` is shipped"; under the SPA fallback a missing file is the page with 200, so the two tests now require a JSON content type — the same rule the app's fail-closed loader applies. The assertions themselves are unchanged.
+
+### R3-S2.6 Open items
+
+1. **Budget variance**: 6289 ms standalone against the 6 s bar (5624 and 5605 ms in the suite). Re-measure on the CI runner; if it holds, the main-content path (phase 3 now fetches `detail.json`) needs a look.
+2. **Firefox and WebKit** could not be exercised on this host (above). The gates are engine-neutral (DOM reads and the hook); the CI matrix is the arbiter.
+3. **Capture size**: desktop captures over 400 KB are stored at 0.75 scale; if full-size desktop PNGs are wanted, the budget or the format has to change.
+4. (j) allows the tile `water` layer over the bay and excludes everything else; on the published set the bay screen painted water only.
+
 ## Round 4 (2026-12-30): the selected-label yield and the visual budget — orchestrator branch `orchestrator/centre-label-yield` on `main` `8593d7e` + `1865213`
 
 **Change.** Round-3 observation 1 is fixed: with a locality selected, its bold label is the user's locked focus, and the "Melbourne central city" centre label now takes another slot of its marker (at the real camera: the slot above) or hides when none is free — never the reverse. The yield is computed fresh in `CentreLabels` from the locality anchor's projection and the bold element's measured size (`selectedLabelRect`, `src/map/labelPlacement.ts`), never from the one-frame-old registry; the pass also re-runs directly on a selection that lands without a camera move. Unit tests and an e2e gate (`tests/e2e/overview.e2e.ts`, Melbourne selected at the locality band) pin it. Round-3 observation 2 is fixed the same round: `scripts/e2e/visual.mjs` now re-encodes an over-budget shot as a ≤256-colour palette PNG (sharp, a declared devDependency; the manifest records `quantizedFrom`), and `transition-390x844.png` ships at **181,082 bytes** against the 409,600-byte budget — the orchestrator's call on E's REQUEST: keep both the 400 KB rule (AGENT-RULES §4) and the 2× phone captures, and compress the one offender at the source (visually lossless for this map's flat fills; the white fade dithers cleanly; the in-page pixel sampling reads the raw capture before any re-encode, so the scenery classes are unchanged).
