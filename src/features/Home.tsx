@@ -7,6 +7,7 @@ import "../design/ui.css";
 import { useSelection } from "../core/store";
 import { t } from "../i18n";
 import { BottomSheet } from "./BottomSheet";
+import { MapLegend } from "./MapLegend";
 import { PreviewPanel } from "./PreviewPanel";
 import { SearchBox } from "./SearchBox";
 import { useScopeData } from "./scope";
@@ -17,6 +18,8 @@ import { loadSuburbIndex, type SuburbMeta } from "./suburbs";
  * preview panel on desktop, bottom sheet on phone, Escape clears. The
  * scope data behind the legend, the council index and the key-centres
  * list loads once per page, off the opening's critical path (scope.ts).
+ * The map legend itself floats at the map's bottom-right (MapLegend) and
+ * is rendered here once — never inside the panel or the sheet.
  */
 export default function Home() {
 	const [suburbs, setSuburbs] = useState<SuburbMeta[]>([]);
@@ -74,6 +77,7 @@ export default function Home() {
 			</header>
 			<PreviewPanel suburbs={suburbs} scope={scope} />
 			<BottomSheet suburbs={suburbs} scope={scope} expanded={sheetExpanded} onToggle={setSheetExpanded} />
+			<MapLegend scope={scope} />
 		</div>
 	);
 }

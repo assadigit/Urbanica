@@ -3,7 +3,7 @@ import { Chevron } from "../design/Chevron";
 import { t } from "../i18n";
 import { theme } from "../map/theme";
 import { flyToCentre, type KeyCentre } from "./scope";
-import { Swatch } from "./ScopeCard";
+import { Swatch } from "../design/Swatch";
 
 /**
  * The key-centres list (orchestrator/CONTRACTS.md §6): the accessible

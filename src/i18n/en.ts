@@ -57,7 +57,9 @@ export const en = {
 	   never counts. The central-city entry's name comes from the data
 	   (e.g. "Hoddle Grid (CBD core)") and its status from geometryStatus.
 	   There is deliberately no Urban Growth Boundary entry. */
-	"scope.title": "Map key & coverage",
+	/* The left-panel scope card holds the three lists since the map key moved
+	   to the floating legend (docs/MAP-INTERACTION-AND-LEGEND-SPEC.md §5.2). */
+	"scope.title": "Councils, centres & methodology",
 	"scope.legendLabel": "Map key",
 	"scope.active": "Metropolitan Melbourne — {count} council areas (active coverage)",
 	"scope.activeUncounted": "Metropolitan Melbourne (active coverage)",
