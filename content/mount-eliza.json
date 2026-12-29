@@ -1,0 +1,44 @@
+{
+  "suburbId": "mount-eliza",
+  "guideLine": {
+    "status": "draft",
+    "value": "Bayside suburb of Griffin-designed Ranelagh Estate, beaches and a village shopping centre",
+    "source": "https://en.wikipedia.org/wiki/Mount_Eliza,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Village cafes, restaurants",
+      "source": "https://en.wikipedia.org/wiki/Mount_Eliza,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Seaside suburb, holiday-home origins",
+      "source": "https://en.wikipedia.org/wiki/Mount_Eliza,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Nepean Highway; buses",
+      "source": "https://en.wikipedia.org/wiki/Mount_Eliza,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Ranelagh Estate, Canadian Bay",
+      "source": "https://en.wikipedia.org/wiki/Mount_Eliza,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Mount Eliza Village shops",
+      "source": "https://en.wikipedia.org/wiki/Mount_Eliza,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

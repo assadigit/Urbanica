@@ -1,0 +1,35 @@
+{
+  "suburbId": "junction-village",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small suburb 45 km south-east of Melbourne with a shop row and sports oval",
+    "source": "https://en.wikipedia.org/wiki/Junction_Village",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Small row of shops",
+      "source": "https://en.wikipedia.org/wiki/Junction_Village",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 796 to Cranbourne",
+      "source": "https://en.wikipedia.org/wiki/Junction_Village",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

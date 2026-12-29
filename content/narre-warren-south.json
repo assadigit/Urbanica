@@ -1,0 +1,41 @@
+{
+  "suburbId": "narre-warren-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb of new estates built from the mid-1990s, 39 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Narre_Warren_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Casey Central, Amberly Park",
+      "source": "https://en.wikipedia.org/wiki/Narre_Warren_South",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Large new housing estates",
+      "source": "https://en.wikipedia.org/wiki/Narre_Warren_South",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Berwick Springs estate",
+      "source": "https://en.wikipedia.org/wiki/Narre_Warren_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Casey Central: three supermarkets",
+      "source": "https://en.wikipedia.org/wiki/Narre_Warren_South",
+      "date": "2026-12-29"
+    }
+  }
+}

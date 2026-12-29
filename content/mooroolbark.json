@@ -1,0 +1,41 @@
+{
+  "suburbId": "mooroolbark",
+  "guideLine": {
+    "status": "draft",
+    "value": "Lilydale line suburb with heritage-listed Bickleigh Vale garden village and the 'Five Ways' roundabouts",
+    "source": "https://en.wikipedia.org/wiki/Mooroolbark,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cafés, tavern, wine bar",
+      "source": "https://en.wikipedia.org/wiki/Mooroolbark,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Lilydale line station, buses",
+      "source": "https://en.wikipedia.org/wiki/Mooroolbark,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Bickleigh Vale; Five Ways",
+      "source": "https://en.wikipedia.org/wiki/Mooroolbark,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Most buses skip Sundays",
+      "source": "https://en.wikipedia.org/wiki/Mooroolbark,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

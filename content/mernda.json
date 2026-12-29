@@ -1,0 +1,44 @@
+{
+  "suburbId": "mernda",
+  "guideLine": {
+    "status": "draft",
+    "value": "Mernda line terminus suburb of new estates around a historic Plenty River township",
+    "source": "https://en.wikipedia.org/wiki/Mernda",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Carome cafe, shopping centres",
+      "source": "https://en.wikipedia.org/wiki/Mernda",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New housing estates",
+      "source": "https://en.wikipedia.org/wiki/Mernda",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Mernda line terminus; buses",
+      "source": "https://en.wikipedia.org/wiki/Mernda",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Carome homestead; Bridge Inn",
+      "source": "https://en.wikipedia.org/wiki/Mernda",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Westfield Plenty Valley nearby",
+      "source": "https://en.wikipedia.org/wiki/Mernda",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "seville",
+  "guideLine": {
+    "status": "draft",
+    "value": "Yarra Valley wine town on the Warburton Highway, known for its October Shedfest winery festival",
+    "source": "https://en.wikipedia.org/wiki/Seville,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Wineries, Shedfest",
+      "source": "https://en.wikipedia.org/wiki/Seville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Township, wineries, water park",
+      "source": "https://en.wikipedia.org/wiki/Seville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 683; Warburton Trail",
+      "source": "https://en.wikipedia.org/wiki/Seville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Shedfest, Water Play Park",
+      "source": "https://en.wikipedia.org/wiki/Seville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Shedfest, second October weekend",
+      "source": "https://en.wikipedia.org/wiki/Seville,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

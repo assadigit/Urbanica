@@ -1,0 +1,38 @@
+{
+  "suburbId": "beaconsfield-upper",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hills town 45 km south-east of Melbourne, hit by the 1983 Ash Wednesday fires",
+    "source": "https://en.wikipedia.org/wiki/Beaconsfield_Upper",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Beaconhills Country Club golf",
+      "source": "https://en.wikipedia.org/wiki/Beaconsfield_Upper",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Ash Wednesday fires, 1983",
+      "source": "https://en.wikipedia.org/wiki/Beaconsfield_Upper",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Community centre; recreation reserve",
+      "source": "https://en.wikipedia.org/wiki/Beaconsfield_Upper",
+      "date": "2026-12-29"
+    }
+  }
+}

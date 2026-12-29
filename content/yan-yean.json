@@ -1,0 +1,44 @@
+{
+  "suburbId": "yan-yean",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural locality holding Melbourne's first reservoir, with picnic park grounds",
+    "source": "https://en.wikipedia.org/wiki/Yan_Yean",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Fruit and berry farm",
+      "source": "https://en.wikipedia.org/wiki/Yan_Yean",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural, farm properties",
+      "source": "https://en.wikipedia.org/wiki/Yan_Yean",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Yan Yean Road access",
+      "source": "https://en.wikipedia.org/wiki/Yan_Yean",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Yan Yean Reservoir",
+      "source": "https://en.wikipedia.org/wiki/Yan_Yean",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Reservoir park picnics, barbecues",
+      "source": "https://en.wikipedia.org/wiki/Yan_Yean",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "kalorama",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hilltop suburb with the Five Ways lookout over Silvan Reservoir and the Rhododendron Gardens",
+    "source": "https://en.wikipedia.org/wiki/Kalorama,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Tea-rooms, cafes, gallery",
+      "source": "https://en.wikipedia.org/wiki/Kalorama,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Hilltop suburb, forest surrounds",
+      "source": "https://en.wikipedia.org/wiki/Kalorama,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Five Ways lookout",
+      "source": "https://en.wikipedia.org/wiki/Kalorama,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "William Ricketts Sanctuary nearby",
+      "source": "https://en.wikipedia.org/wiki/Kalorama,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

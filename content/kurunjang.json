@@ -1,0 +1,32 @@
+{
+  "suburbId": "kurunjang",
+  "guideLine": {
+    "status": "draft",
+    "value": "Melton-area suburb of sports reserves named from Woiwurrung 'red ground'",
+    "source": "https://en.wikipedia.org/wiki/Kurunjang",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Equestrian centre; soccer club",
+      "source": "https://en.wikipedia.org/wiki/Kurunjang",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

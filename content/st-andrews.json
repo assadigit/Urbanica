@@ -1,0 +1,41 @@
+{
+  "suburbId": "st-andrews",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hills town and former goldfield, well known for its Saturday alternative market",
+    "source": "https://en.wikipedia.org/wiki/St_Andrews,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Hotel, bakery, general store",
+      "source": "https://en.wikipedia.org/wiki/St_Andrews,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Hotel, bakery, community centre",
+      "source": "https://en.wikipedia.org/wiki/St_Andrews,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "St Andrews Market Saturdays",
+      "source": "https://en.wikipedia.org/wiki/St_Andrews,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Market closed fire-ban days",
+      "source": "https://en.wikipedia.org/wiki/St_Andrews,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "whittlesea",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural town beyond the urban growth boundary, terminus of the former Whittlesea railway",
+    "source": "https://en.wikipedia.org/wiki/Whittlesea,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Pubs, Whittlesea Show",
+      "source": "https://en.wikipedia.org/wiki/Whittlesea,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Small rural town",
+      "source": "https://en.wikipedia.org/wiki/Whittlesea,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No railway since 1959",
+      "source": "https://en.wikipedia.org/wiki/Whittlesea,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Funfields; Toorourrong Reservoir",
+      "source": "https://en.wikipedia.org/wiki/Whittlesea,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Visitor Information Centre, Courthouse",
+      "source": "https://en.wikipedia.org/wiki/Whittlesea,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

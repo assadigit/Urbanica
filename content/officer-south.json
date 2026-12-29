@@ -1,0 +1,32 @@
+{
+  "suburbId": "officer-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb south of Officer with the developing Kaduna Park Estate",
+    "source": "https://en.wikipedia.org/wiki/Officer_South,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Kaduna Park housing estate",
+      "source": "https://en.wikipedia.org/wiki/Officer_South,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

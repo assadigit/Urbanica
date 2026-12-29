@@ -1,0 +1,38 @@
+{
+  "suburbId": "kallista",
+  "guideLine": {
+    "status": "draft",
+    "value": "Forest-edge village beside Sherbrooke Forest, known for lyrebirds and Grants Picnic Ground",
+    "source": "https://en.wikipedia.org/wiki/Kallista",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Forest, housing, agriculture mix",
+      "source": "https://en.wikipedia.org/wiki/Kallista",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Grants Picnic Ground, lyrebirds",
+      "source": "https://en.wikipedia.org/wiki/Kallista",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Lyrebirds best early morning",
+      "source": "https://en.wikipedia.org/wiki/Kallista",
+      "date": "2026-12-29"
+    }
+  }
+}

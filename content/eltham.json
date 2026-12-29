@@ -1,0 +1,44 @@
+{
+  "suburbId": "eltham",
+  "guideLine": {
+    "status": "draft",
+    "value": "Artists' suburb on the Hurstbridge line, home to Montsalvat's 1930s medieval-style buildings",
+    "source": "https://en.wikipedia.org/wiki/Eltham,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Hotel; Sunday farmers' market",
+      "source": "https://en.wikipedia.org/wiki/Eltham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Shopping strip, green-wedge surrounds",
+      "source": "https://en.wikipedia.org/wiki/Eltham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Hurstbridge line, bus interchange",
+      "source": "https://en.wikipedia.org/wiki/Eltham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Montsalvat artists community",
+      "source": "https://en.wikipedia.org/wiki/Eltham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Diamond Valley miniature railway",
+      "source": "https://en.wikipedia.org/wiki/Eltham,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

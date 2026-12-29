@@ -1,0 +1,41 @@
+{
+  "suburbId": "wandin-east",
+  "guideLine": {
+    "status": "draft",
+    "value": "Orchard town on fertile red soil, home to CherryHill Orchards and a cherry blossom festival",
+    "source": "https://en.wikipedia.org/wiki/Wandin_East",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "U-pick berries, cherry festival",
+      "source": "https://en.wikipedia.org/wiki/Wandin_East",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Fruit orchards, town hall",
+      "source": "https://en.wikipedia.org/wiki/Wandin_East",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Cherry blossom festival, CherryHill",
+      "source": "https://en.wikipedia.org/wiki/Wandin_East",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Wandin-Silvan Field Days",
+      "source": "https://en.wikipedia.org/wiki/Wandin_East",
+      "date": "2026-12-29"
+    }
+  }
+}

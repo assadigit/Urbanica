@@ -1,0 +1,44 @@
+{
+  "suburbId": "mill-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb named for an 1840s Plenty River flour mill, on racehorse-breeding land",
+    "source": "https://en.wikipedia.org/wiki/Mill_Park,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Plaza restaurants, shopping centres",
+      "source": "https://en.wikipedia.org/wiki/Mill_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1980s residential suburb",
+      "source": "https://en.wikipedia.org/wiki/Mill_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Mernda line; cycling trails",
+      "source": "https://en.wikipedia.org/wiki/Mill_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Racehorse-named streets; Stables centre",
+      "source": "https://en.wikipedia.org/wiki/Mill_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Wetlands, Darebin Creek Trail",
+      "source": "https://en.wikipedia.org/wiki/Mill_Park,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

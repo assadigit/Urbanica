@@ -1,0 +1,44 @@
+{
+  "suburbId": "craigieburn",
+  "guideLine": {
+    "status": "draft",
+    "value": "Satellite suburb on Melbourne's northern fringe; terminus of the Craigieburn line",
+    "source": "https://en.wikipedia.org/wiki/Craigieburn,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Craigieburn Central; cinemas, cafés",
+      "source": "https://en.wikipedia.org/wiki/Craigieburn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New residential estates",
+      "source": "https://en.wikipedia.org/wiki/Craigieburn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Craigieburn line terminus; buses",
+      "source": "https://en.wikipedia.org/wiki/Craigieburn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Mount Ridley, Craigieburn Central",
+      "source": "https://en.wikipedia.org/wiki/Craigieburn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Award-winning Craigieburn Library",
+      "source": "https://en.wikipedia.org/wiki/Craigieburn,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

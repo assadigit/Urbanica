@@ -1,0 +1,44 @@
+{
+  "suburbId": "healesville",
+  "guideLine": {
+    "status": "draft",
+    "value": "Yarra Valley tourist town around Healesville Sanctuary wildlife park, wineries and Yarra Valley Railway",
+    "source": "https://en.wikipedia.org/wiki/Healesville",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cafés, restaurants, wineries",
+      "source": "https://en.wikipedia.org/wiki/Healesville",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Heritage buildings, tourist town",
+      "source": "https://en.wikipedia.org/wiki/Healesville",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Yarra Valley Railway trains",
+      "source": "https://en.wikipedia.org/wiki/Healesville",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Healesville Sanctuary wildlife",
+      "source": "https://en.wikipedia.org/wiki/Healesville",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Healesville Sanctuary",
+      "source": "https://en.wikipedia.org/wiki/Healesville",
+      "date": "2026-12-29"
+    }
+  }
+}

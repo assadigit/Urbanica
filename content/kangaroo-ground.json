@@ -1,0 +1,41 @@
+{
+  "suburbId": "kangaroo-ground",
+  "guideLine": {
+    "status": "draft",
+    "value": "Historic farming district and early rival to Eltham, centred on Garden Hill war memorial",
+    "source": "https://en.wikipedia.org/wiki/Kangaroo_Ground",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Fondata 1872 restaurant",
+      "source": "https://en.wikipedia.org/wiki/Kangaroo_Ground",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Farms, mudbrick buildings",
+      "source": "https://en.wikipedia.org/wiki/Kangaroo_Ground",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "War Memorial Park",
+      "source": "https://en.wikipedia.org/wiki/Kangaroo_Ground",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Winery post office",
+      "source": "https://en.wikipedia.org/wiki/Kangaroo_Ground",
+      "date": "2026-12-29"
+    }
+  }
+}

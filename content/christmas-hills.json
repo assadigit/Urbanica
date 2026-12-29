@@ -1,0 +1,41 @@
+{
+  "suburbId": "christmas-hills",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hilly gold-rush locality with One Tree Hill Reserve and Sugarloaf Reservoir Park",
+    "source": "https://en.wikipedia.org/wiki/Christmas_Hills,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Saddle Dam picnics",
+      "source": "https://en.wikipedia.org/wiki/Christmas_Hills,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Cluster of homes, hall",
+      "source": "https://en.wikipedia.org/wiki/Christmas_Hills,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Rob Roy hill racing",
+      "source": "https://en.wikipedia.org/wiki/Christmas_Hills,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Reservoir walks need permission",
+      "source": "https://en.wikipedia.org/wiki/Christmas_Hills,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

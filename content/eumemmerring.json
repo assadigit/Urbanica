@@ -1,0 +1,41 @@
+{
+  "suburbId": "eumemmerring",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small hillside suburb 32 km south-east of Melbourne between Hallam and Dandenong",
+    "source": "https://en.wikipedia.org/wiki/Eumemmerring",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Milk bar, fish-and-chip shop",
+      "source": "https://en.wikipedia.org/wiki/Eumemmerring",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses to Hallam, Dandenong",
+      "source": "https://en.wikipedia.org/wiki/Eumemmerring",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Doveton Soccer Club ground",
+      "source": "https://en.wikipedia.org/wiki/Eumemmerring",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Nearest pool in Doveton",
+      "source": "https://en.wikipedia.org/wiki/Eumemmerring",
+      "date": "2026-12-29"
+    }
+  }
+}

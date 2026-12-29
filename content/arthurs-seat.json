@@ -1,0 +1,44 @@
+{
+  "suburbId": "arthurs-seat",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hilltop tourist locality with Arthurs Seat Eagle chairlift, state park and summit lookouts",
+    "source": "https://en.wikipedia.org/wiki/Arthurs_Seat,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Summit restaurants, car museum",
+      "source": "https://en.wikipedia.org/wiki/Arthurs_Seat,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Holiday homes in bushland",
+      "source": "https://en.wikipedia.org/wiki/Arthurs_Seat,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Tourist road from Dromana",
+      "source": "https://en.wikipedia.org/wiki/Arthurs_Seat,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Eagle chairlift, Seawinds gardens",
+      "source": "https://en.wikipedia.org/wiki/Arthurs_Seat,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Lookouts over Port Phillip",
+      "source": "https://en.wikipedia.org/wiki/Arthurs_Seat,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

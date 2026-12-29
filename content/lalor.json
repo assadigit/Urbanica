@@ -1,0 +1,44 @@
+{
+  "suburbId": "lalor",
+  "guideLine": {
+    "status": "draft",
+    "value": "Post-war garden suburb built by a home-building co-operative, named for Eureka leader Peter Lalor",
+    "source": "https://en.wikipedia.org/wiki/Lalor,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shopping strips, annual festivals",
+      "source": "https://en.wikipedia.org/wiki/Lalor,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Post-war garden suburb",
+      "source": "https://en.wikipedia.org/wiki/Lalor,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Mernda line; buses",
+      "source": "https://en.wikipedia.org/wiki/Lalor,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Peter Lalor co-operative origins",
+      "source": "https://en.wikipedia.org/wiki/Lalor,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Whittlesea Community Festival, March",
+      "source": "https://en.wikipedia.org/wiki/Lalor,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "yarrambat",
+  "guideLine": {
+    "status": "draft",
+    "value": "Semi-rural town on one-hectare blocks, with golf, archery and model aircraft clubs",
+    "source": "https://en.wikipedia.org/wiki/Yarrambat",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Golf, archery, fly fishing",
+      "source": "https://en.wikipedia.org/wiki/Yarrambat",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Homes on one-hectare blocks",
+      "source": "https://en.wikipedia.org/wiki/Yarrambat",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Heritage and railway museums",
+      "source": "https://en.wikipedia.org/wiki/Yarrambat",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Yarrambat Park",
+      "source": "https://en.wikipedia.org/wiki/Yarrambat",
+      "date": "2026-12-29"
+    }
+  }
+}

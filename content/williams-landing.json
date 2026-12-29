@@ -1,0 +1,44 @@
+{
+  "suburbId": "williams-landing",
+  "guideLine": {
+    "status": "draft",
+    "value": "Station-centred master-planned suburb and employment hub on the former RAAF Laverton airfield",
+    "source": "https://en.wikipedia.org/wiki/Williams_Landing",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shopping centre dining area",
+      "source": "https://en.wikipedia.org/wiki/Williams_Landing",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Master-planned housing estate",
+      "source": "https://en.wikipedia.org/wiki/Williams_Landing",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Werribee line; bus hub",
+      "source": "https://en.wikipedia.org/wiki/Williams_Landing",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Transit-oriented development, Target HQ",
+      "source": "https://en.wikipedia.org/wiki/Williams_Landing",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Cycle to the station",
+      "source": "https://en.wikipedia.org/wiki/Williams_Landing",
+      "date": "2026-12-29"
+    }
+  }
+}

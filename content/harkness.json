@@ -1,0 +1,38 @@
+{
+  "suburbId": "harkness",
+  "guideLine": {
+    "status": "draft",
+    "value": "New suburb with Arnolds Creek paths and lakefront Navan Park",
+    "source": "https://en.wikipedia.org/wiki/Harkness,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "BBQs at Navan Park",
+      "source": "https://en.wikipedia.org/wiki/Harkness,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Navan Park and lake",
+      "source": "https://en.wikipedia.org/wiki/Harkness,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Off-leash dog park",
+      "source": "https://en.wikipedia.org/wiki/Harkness,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

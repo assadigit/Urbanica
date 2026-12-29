@@ -1,0 +1,41 @@
+{
+  "suburbId": "mccrae",
+  "guideLine": {
+    "status": "draft",
+    "value": "Bayside suburb named for the McCrae family, with heritage lighthouse and homestead",
+    "source": "https://en.wikipedia.org/wiki/McCrae,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Yacht club, plaza shopping",
+      "source": "https://en.wikipedia.org/wiki/McCrae,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Bayside residential suburb",
+      "source": "https://en.wikipedia.org/wiki/McCrae,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Lighthouse, McCrae Homestead",
+      "source": "https://en.wikipedia.org/wiki/McCrae,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "National Trust McCrae Homestead",
+      "source": "https://en.wikipedia.org/wiki/McCrae,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

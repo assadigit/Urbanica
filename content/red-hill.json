@@ -1,0 +1,44 @@
+{
+  "suburbId": "red-hill",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hinterland wine and produce town with a monthly community market from September to May",
+    "source": "https://en.wikipedia.org/wiki/Red_Hill,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Wineries, farm door produce",
+      "source": "https://en.wikipedia.org/wiki/Red_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Hinterland town",
+      "source": "https://en.wikipedia.org/wiki/Red_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Hour's drive from Melbourne",
+      "source": "https://en.wikipedia.org/wiki/Red_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Wineries, monthly market",
+      "source": "https://en.wikipedia.org/wiki/Red_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Community market, September-May",
+      "source": "https://en.wikipedia.org/wiki/Red_Hill,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

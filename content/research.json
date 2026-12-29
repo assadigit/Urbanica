@@ -1,0 +1,41 @@
+{
+  "suburbId": "research",
+  "guideLine": {
+    "status": "draft",
+    "value": "Former orchard suburb once called Swiper's Gully, one of Australia's highest bushfire-risk areas",
+    "source": "https://en.wikipedia.org/wiki/Research,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Eltham Little Theatre",
+      "source": "https://en.wikipedia.org/wiki/Research,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Houses on 1-35-acre blocks",
+      "source": "https://en.wikipedia.org/wiki/Research,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Eltham College, Swiper's Gully",
+      "source": "https://en.wikipedia.org/wiki/Research,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "High bushfire risk area",
+      "source": "https://en.wikipedia.org/wiki/Research,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

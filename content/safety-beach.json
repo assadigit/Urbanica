@@ -1,0 +1,41 @@
+{
+  "suburbId": "safety-beach",
+  "guideLine": {
+    "status": "draft",
+    "value": "Seaside suburb below Mount Martha and Arthurs Seat, with calm swimming bay, Martha Cove harbour",
+    "source": "https://en.wikipedia.org/wiki/Safety_Beach",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Sailing club, golf courses",
+      "source": "https://en.wikipedia.org/wiki/Safety_Beach",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Seaside residential suburb",
+      "source": "https://en.wikipedia.org/wiki/Safety_Beach",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Martha Cove, sailing club",
+      "source": "https://en.wikipedia.org/wiki/Safety_Beach",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Calm, sandy swimming beach",
+      "source": "https://en.wikipedia.org/wiki/Safety_Beach",
+      "date": "2026-12-29"
+    }
+  }
+}

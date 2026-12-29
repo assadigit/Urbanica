@@ -1,0 +1,41 @@
+{
+  "suburbId": "ferny-creek",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hilltop suburb surrounded by national park, where the Thousand Steps tops out",
+    "source": "https://en.wikipedia.org/wiki/Ferny_Creek",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "B&Bs, general store",
+      "source": "https://en.wikipedia.org/wiki/Ferny_Creek",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Large blocks, rural character",
+      "source": "https://en.wikipedia.org/wiki/Ferny_Creek",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Thousand Steps track",
+      "source": "https://en.wikipedia.org/wiki/Ferny_Creek",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Occasional winter snow",
+      "source": "https://en.wikipedia.org/wiki/Ferny_Creek",
+      "date": "2026-12-29"
+    }
+  }
+}

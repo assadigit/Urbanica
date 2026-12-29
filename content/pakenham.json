@@ -1,0 +1,44 @@
+{
+  "suburbId": "pakenham",
+  "guideLine": {
+    "status": "draft",
+    "value": "Cardinia's most populous suburb at the suburban rail terminus, 53 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Pakenham,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Pakenham Central Marketplace",
+      "source": "https://en.wikipedia.org/wiki/Pakenham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Growth suburb with estates",
+      "source": "https://en.wikipedia.org/wiki/Pakenham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Pakenham line terminus; V/Line",
+      "source": "https://en.wikipedia.org/wiki/Pakenham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Racecourse; Pakenham Cup",
+      "source": "https://en.wikipedia.org/wiki/Pakenham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Cardinia LiFE aquatic centre",
+      "source": "https://en.wikipedia.org/wiki/Pakenham,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

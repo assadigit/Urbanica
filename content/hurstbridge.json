@@ -1,0 +1,44 @@
+{
+  "suburbId": "hurstbridge",
+  "guideLine": {
+    "status": "draft",
+    "value": "Railway town with artisan shops, wineries and the 1918 Monash Bridge",
+    "source": "https://en.wikipedia.org/wiki/Hurstbridge,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Farmers' and artists' markets",
+      "source": "https://en.wikipedia.org/wiki/Hurstbridge,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Detached houses, small businesses",
+      "source": "https://en.wikipedia.org/wiki/Hurstbridge,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trains to Melbourne CBD",
+      "source": "https://en.wikipedia.org/wiki/Hurstbridge,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Hurstbridge Wattle Festival",
+      "source": "https://en.wikipedia.org/wiki/Hurstbridge,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Trail to Melbourne CBD",
+      "source": "https://en.wikipedia.org/wiki/Hurstbridge,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

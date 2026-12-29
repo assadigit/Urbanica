@@ -1,0 +1,41 @@
+{
+  "suburbId": "bonnie-brook",
+  "guideLine": {
+    "status": "draft",
+    "value": "New gazetted-2017 suburb, formerly part of Plumpton, still developing",
+    "source": "https://en.wikipedia.org/wiki/Bonnie_Brook",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Developing estate suburb",
+      "source": "https://en.wikipedia.org/wiki/Bonnie_Brook",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 464; Rockbank station",
+      "source": "https://en.wikipedia.org/wiki/Bonnie_Brook",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Bonnie Doone homestead site",
+      "source": "https://en.wikipedia.org/wiki/Bonnie_Brook",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Car-dependent; no station",
+      "source": "https://en.wikipedia.org/wiki/Bonnie_Brook",
+      "date": "2026-12-29"
+    }
+  }
+}

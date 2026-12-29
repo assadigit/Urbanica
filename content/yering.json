@@ -1,0 +1,41 @@
+{
+  "suburbId": "yering",
+  "guideLine": {
+    "status": "draft",
+    "value": "Historic wine district, home to one of Victoria's first wineries, with Chateau Yering hotel",
+    "source": "https://en.wikipedia.org/wiki/Yering",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Mansion restaurant, cheese dairy",
+      "source": "https://en.wikipedia.org/wiki/Yering",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Historic mansion, wineries, farmland",
+      "source": "https://en.wikipedia.org/wiki/Yering",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Chateau Yering, Yering Station",
+      "source": "https://en.wikipedia.org/wiki/Yering",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Yering Station Sculpture Awards",
+      "source": "https://en.wikipedia.org/wiki/Yering",
+      "date": "2026-12-29"
+    }
+  }
+}

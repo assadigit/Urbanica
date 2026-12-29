@@ -1,0 +1,44 @@
+{
+  "suburbId": "north-warrandyte",
+  "guideLine": {
+    "status": "draft",
+    "value": "Bushland suburb on the Yarra's northern bank, interlocked with Warrandyte across the river",
+    "source": "https://en.wikipedia.org/wiki/North_Warrandyte",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Swimming, canoeing, picnics",
+      "source": "https://en.wikipedia.org/wiki/North_Warrandyte",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Bush blocks, winding roads",
+      "source": "https://en.wikipedia.org/wiki/North_Warrandyte",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 578/579; no trains",
+      "source": "https://en.wikipedia.org/wiki/North_Warrandyte",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Warrandyte State Park",
+      "source": "https://en.wikipedia.org/wiki/North_Warrandyte",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Many streets unmade",
+      "source": "https://en.wikipedia.org/wiki/North_Warrandyte",
+      "date": "2026-12-29"
+    }
+  }
+}
