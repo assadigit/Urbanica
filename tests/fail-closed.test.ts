@@ -120,7 +120,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await new Promise<void>((resolve) => stub?.close(() => resolve()));
   if (work) rmSync(work, { recursive: true, force: true });
-});
+}, 120_000);
 
 it("a critical LGA gate failure exits non-zero and leaves public/data byte-identical", async () => {
   const builderPath = path.join(work, BUILDER);

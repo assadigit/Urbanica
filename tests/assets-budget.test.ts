@@ -1,0 +1,146 @@
+/**
+ * Asset budget gate (orchestrator/CONTRACTS-DETAIL.md §6, spec-map-detail.md
+ * §7 "Asset budget"). The budgets bind public/data/ — the free Cloudflare
+ * plan allows 20,000 files per version and the round keeps a safety margin:
+ *
+ *   | files under public/data/                | < 15,000          |
+ *   | bytes under public/data/detail/         | < 70 MB           |
+ *   | bytes under public/data/transit/        | < 3 MB            |
+ *   | public/data/shopping.json               | < 500 KB          |
+ *   | public/sprites/shopping.* (with @2x)    | < 150 KB          |
+ *   | largest single file under public/data/  | ≤ 1 MB            |
+ *   | zooms under public/data/detail/         | 14 and 15 only    |
+ *
+ * "Correct in both states" (round baseline): on the contract commit
+ * public/data holds ~150 files and no detail set — every row is trivially
+ * green because it measures what exists. When lane A publishes the real
+ * 12,446-tile set the same assertions bind it. A budget row never skips
+ * because a directory is missing; it only ever measures less.
+ *
+ * Units are binary (KB = 1024 B, MB = 1024² B), matching the platform's
+ * own "25 MiB per file" convention.
+ *
+ * Failure demonstration: URBANICA_PUBLIC=<dir> redirects every read to a
+ * stand-in tree (used by the QA report to show each row going red on a
+ * deliberately broken copy — never on the repository itself).
+ */
+import { existsSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+/** The public/ tree to measure: the repository's own, or a stand-in for the failure demonstration. */
+const PUBLIC_ROOT = path.resolve(ROOT, process.env.URBANICA_PUBLIC ?? "public");
+const DATA_DIR = path.join(PUBLIC_ROOT, "data");
+const DETAIL_DIR = path.join(DATA_DIR, "detail");
+const TRANSIT_DIR = path.join(DATA_DIR, "transit");
+const SPRITES_DIR = path.join(PUBLIC_ROOT, "sprites");
+
+const KB = 1024;
+const MB = 1024 * 1024;
+
+type Walk = { files: number; bytes: number; largest: { file: string; bytes: number } | null };
+
+/** Recursive inventory of a directory (missing directory: nothing to measure). */
+const walk = (dir: string): Walk => {
+  const out: Walk = { files: 0, bytes: 0, largest: null };
+  if (!existsSync(dir)) return out;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      const nested = walk(full);
+      out.files += nested.files;
+      out.bytes += nested.bytes;
+      if (nested.largest && (!out.largest || nested.largest.bytes > out.largest.bytes)) out.largest = nested.largest;
+    } else if (entry.isFile()) {
+      const bytes = statSync(full).size;
+      out.files += 1;
+      out.bytes += bytes;
+      if (!out.largest || bytes > out.largest.bytes) out.largest = { file: path.relative(PUBLIC_ROOT, full), bytes };
+    }
+  }
+  return out;
+};
+
+/** The zoom directory names directly under public/data/detail/ (["14","15"] when healthy). */
+const detailZooms = (dir: string): string[] =>
+  existsSync(dir)
+    ? readdirSync(dir, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => entry.name)
+        .sort()
+    : [];
+
+/** The sprite files the round's build writes (shopping.{json,png} and @2x). */
+const spriteFiles = (dir: string): { file: string; bytes: number }[] => {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((name) => /^shopping(\.json|\.png|@2x\.json|@2x\.png)$/.test(name))
+    .map((name) => ({ file: name, bytes: statSync(path.join(dir, name)).size }));
+};
+
+describe("asset budget (CONTRACTS-DETAIL §6)", () => {
+  it("holds fewer than 15,000 files under public/data/", () => {
+    const data = walk(DATA_DIR);
+    expect(
+      data.files,
+      `public/data holds ${data.files} files (budget 15,000; the free plan allows 20,000 per version)`,
+    ).toBeLessThan(15_000);
+  });
+
+  it("keeps public/data/detail/ under 70 MB", () => {
+    const detail = walk(DETAIL_DIR);
+    expect(
+      detail.bytes,
+      `public/data/detail holds ${detail.files} files, ${detail.bytes} bytes (budget 70 MB = ${70 * MB} bytes)`,
+    ).toBeLessThan(70 * MB);
+  });
+
+  it("keeps public/data/transit/ under 3 MB", () => {
+    const transit = walk(TRANSIT_DIR);
+    expect(
+      transit.bytes,
+      `public/data/transit holds ${transit.files} files, ${transit.bytes} bytes (budget 3 MB = ${3 * MB} bytes)`,
+    ).toBeLessThan(3 * MB);
+  });
+
+  it("keeps public/data/shopping.json under 500 KB", () => {
+    const file = path.join(DATA_DIR, "shopping.json");
+    if (!existsSync(file)) return; // not published yet: nothing to measure
+    const bytes = statSync(file).size;
+    expect(bytes, `public/data/shopping.json is ${bytes} bytes (budget 500 KB = ${500 * KB} bytes)`).toBeLessThan(
+      500 * KB,
+    );
+  });
+
+  it("keeps the shopping sprite (shopping.* and @2x) under 150 KB", () => {
+    const files = spriteFiles(SPRITES_DIR);
+    if (files.length === 0) return; // not published yet: nothing to measure
+    const bytes = files.reduce((sum, file) => sum + file.bytes, 0);
+    expect(
+      bytes,
+      `public/sprites/shopping sprite files (${files.map((f) => `${f.file} ${f.bytes} B`).join(", ")}) total ${bytes} bytes (budget 150 KB = ${150 * KB} bytes)`,
+    ).toBeLessThan(150 * KB);
+  });
+
+  it("keeps every file under public/data/ at or under 1 MB", () => {
+    const data = walk(DATA_DIR);
+    expect(
+      data.largest,
+      "public/data must contain at least one file to measure (the map data products)",
+    ).not.toBeNull();
+    expect(
+      data.largest?.bytes,
+      `the largest file under public/data is ${data.largest?.file} at ${data.largest?.bytes} bytes (budget 1 MB = ${MB} bytes)`,
+    ).toBeLessThanOrEqual(MB);
+  });
+
+  it("holds only zooms 14 and 15 under public/data/detail/", () => {
+    const zooms = detailZooms(DETAIL_DIR);
+    expect(
+      zooms,
+      `public/data/detail zoom directories are [${zooms.join(", ")}] — the contract allows exactly 14 and 15 (zoom 16 overzooms the z15 tiles)`,
+    ).toEqual(zooms.filter((zoom) => zoom === "14" || zoom === "15"));
+  });
+});

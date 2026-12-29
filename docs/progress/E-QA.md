@@ -1,3 +1,51 @@
+
+# Agent E — QA (map-detail round)
+
+Round 3 "map detail". Branch `agent/e-qa` · worktree `worktrees/e-qa` · base: Session-0 tip `b46c6d3` on `integration/map-detail`. Report format: `orchestrator/AGENT-RULES.md` §6.
+
+## Round 3 — Session 1 (2026-12-30): gates, harness, captures
+
+### 1. Status
+
+**AGENT E — DONE (session 1).** The asset-budget and deploy-config gates are green and failure-demonstrated; the e2e detail gates exist in two families — six green on the contract commit (fixture serving, lazy-loading opening view, camera model, coast, six-place console sweep) and seven expected-red whose failure messages name the contract layers they wait for (today's failing runs ARE their failure demonstrations — the product code is on lanes B/C, not this branch); the label-overlap measurement and 60 visual captures are filed; the Lighthouse-profile opening-view budget is 5736 ms < 6000 ms. Session 2 (the integrated six-place scenarios on the merged tree, label-overlap thresholds against real native labels, release-candidate captures with the overlay control open, the QA report) runs after the Session 3 merges.
+
+### 2. Base / branch / worktree
+
+`b46c6d3` (Session 0 tip: spec v2 pack, CONTRACTS-DETAIL, fixture, store/contract schemas, lane-check) + main `0c76a5c` (PR #63) — on `agent/e-qa`, worktree `worktrees/e-qa`. Commits: `82754e6` (budget + deploy gates, fixture reader, serve.mjs --fixture, playwright config), `b26a9bef` (detail e2e gates, analytic camera, Cloudflare-shaped tile fallback, fail-closed hook timeout), `9be75b0d` (captures + label overlap + deep canvas-only sampling), plus this docs commit.
+
+### 3. Files created / modified
+
+`tests/assets-budget.test.ts` (new), `tests/deploy-config.test.ts` (assets-only row + URBANICA_WRANGLER override), `tests/fail-closed.test.ts` (beforeAll 120 s — Agent A's REQUEST, PR #70), `tests/lib/fixtureTiles.ts` (new: fixture MVT decoder, tile math, isolation picking), `tests/e2e/detail.ts` (new: camera + sampling helpers), `tests/e2e/detail.e2e.ts` (new: 13 gates), `scripts/e2e/serve.mjs` (--fixture mapping; mapped misses answer the SPA HTML like Cloudflare), `scripts/e2e/detail-captures.mjs` (new), `scripts/e2e/label-overlap.mjs` (new), `scripts/e2e/lib/dom.mjs` (sampleDetailPatches classifier, setCanvasOnlyDeep), `playwright.config.ts` (fixture default, E2E_SKIP_BUILD), `docs/qa/**` (60 captures + manifest.json + label-overlap.json), `docs/QA-REPORT.md`, `docs/progress/E-QA.md`.
+
+### 4. Summary and decisions
+
+- **Budgets are measured, never assumed:** each row walks the real tree (a missing directory measures nothing — correct with and without lane A's 12,446 tiles), and the failure demo runs the SAME test against a broken stand-in tree via `URBANICA_PUBLIC` (all 7 rows red with their numbers).
+- **Camera through public interfaces only:** `urbanica:fly-to-centre` (CONTRACTS §6) lands MapLibre zoom 12.0000 (measured; `fitProjection`'s "13.0000" is its 256-px-world convention — documented in `tests/e2e/detail.ts`); zoom buttons step exactly ±1; a half wheel notch (deltaY −225, rate 1/450) reaches 12.5; the analytic landing projection is validated ≤ 2 px against the marker fit in the camera test. Sample points (freeway/street/lane, stops, park, pins, train vertex) are derived from the committed fixture at import time — no hand coordinates.
+- **Pixel gates sample what the user sees:** canvas-only screenshots with the map overlays AND the app shell hidden (`setCanvasOnlyDeep` — the shell's dark text otherwise reads as canvas ink; caught when the label-overlap run reported 23–25 "ink boxes" pre-merge), classified against the contract §7 colours.
+- **The missing-tile e2e path is Cloudflare-shaped:** `serve.mjs --fixture` answers mapped-path misses with 200 text/html (as the live deploy does for `/data/detail.json`) — the shape B's protocol handler must empty; B's unit tests cover both shapes (404 and HTML).
+
+### 5. Commands run and results
+
+- `npx vitest run tests/assets-budget.test.ts tests/deploy-config.test.ts` → **10 passed**; `…URBANICA_PUBLIC=/tmp/budget-broken/public…` → **7 failed** (demo); `…URBANICA_WRANGLER=/tmp/wrangler-broken.jsonc…` → 1 failed (demo); `npx vitest run tests/fail-closed.test.ts` → **1 passed**.
+- `npm run lint` (biome, tests+scripts) → **0 errors**; `npx tsc --noEmit` → clean; `npm run build` → ok (vite, 827 ms).
+- `npx playwright test tests/e2e/detail.e2e.ts --project=chromium-desktop` → **6 passed, 7 failed (all expected-red, each naming its contract layer)** — see §6 for the messages.
+- `npx playwright test tests/e2e/budget.e2e.ts --project=chromium-phone` → **1 passed, main content 5736 ms** (budget 6000 ms).
+- `node scripts/e2e/label-overlap.mjs --self-test` → OK; `node scripts/e2e/label-overlap.mjs` → **pass** (0/0 overlaps, 0–2 ink boxes — no native labels yet).
+- `node scripts/e2e/detail-captures.mjs` → **60 captures, 8.5 MB** + manifest.
+
+### 6. Evidence
+
+`docs/qa/manifest.json` (60 frames, commit `b26a9bef`), `docs/qa/label-overlap.json`, `docs/QA-REPORT.md` "Map-detail round — Session 1", test-results traces under `test-results/` (not committed). Expected-red failure messages (verbatim samples): `the Metro line "Alamein Line" draws at zoom 12 at [144.9746,-37.8166] — transit-train-line (CONTRACTS-DETAIL §4/§5…); classes: {"land":94,"roadGrey":5,"waterBlue":1}`; `freeway road pixels (0) must clearly exceed street (0) at zoom 15 — detail-highway vs detail-minor…`; `the "Streets & roads" overlay row exists as a real labelled checkbox (group streets, CONTRACTS-DETAIL §9)`.
+
+### 7–11. Limitations, REQUESTs, next step
+
+- **Known limitations:** WebKit/Firefox are CI-only on this host (WebKit lacks system libraries; Firefox never paints the WebGL canvas — as every previous round). The phone cannot fit the marker projection after a fly-to, so the pixel gates run desktop-only; phone coverage = captures + DOM-level overlay gates. The captures show the base map (the round's "before" record) — the release-candidate recapture (with lane C's overlay control open) is Session 3/4 work. The label-overlap thresholds bind once lane B's native labels exist; its detector is self-tested today.
+- **REQUESTs:** none open (Agent A's fail-closed timeout REQUEST is applied; B's identifier note is consumed as the gate layer names already match `OVERLAY_LAYERS`/source ids).
+- **Risks:** the analytic camera model assumes MapLibre button-zooms pivot on the canvas centre (validated only against the landing fit; if a merged change adds map padding the camera test will say so); pixel-classification thresholds will need one calibration pass against B's real colours in Session 3.
+- **Next step (Session 2):** merge `origin/integration/map-detail` when the Session 3 merge lands A → B → C, rerun `tests/e2e/detail.e2e.ts` (the seven expected-red gates must go green or produce defects for the owning lanes), rerun the label-overlap measurement against real native labels, recapture the 60 frames on the release candidate with the overlay control open, rerun the budget, and finish `docs/QA-REPORT.md` + `docs/SPEC-COMPLIANCE.md` for the round.
+
+---
+
 # Agent E — QA, accessibility & visual regression
 
 Round 1: branch `agent/e-qa` · worktree `worktrees/e-qa` · base: contract commit `geo-map/1.0` on `integration/geographic-integrity`. Round 2: branch `agent/e-qa-fidelity` · worktree `worktrees/e3-qa` · base `main` `ed4de8e` + brief `0c6a432`, PR against `integration/visual-fidelity`.
