@@ -71,6 +71,10 @@ export const en = {
 	   central-city strategic centre is a locality anchor point, so the
 	   legend must not claim a Hoddle Grid or CBD outline. */
 	"scope.centralCityAnchor": "{name} — locality anchor point, not a boundary",
+	/* The pill at the top of the scope card (visual-fidelity round). It is
+	   rendered only while the council index holds exactly the 31
+	   metropolitan LGAs, so the count is always the data's. */
+	"scope.pillCount": "{count} council areas",
 
 	/* ---- Council index (CONTRACTS §6): read from lgas.geojson ---- */
 	"councils.titleCount": "Councils ({count})",
@@ -105,6 +109,10 @@ export const en = {
 	"map.centreFlyTo": "Fly to {name}",
 	"map.centreFuture": "Future metropolitan activity centre",
 	"map.leader": "Central city",
+	/* Visual-fidelity round (VISUAL-FIDELITY-ROUND.md §3, Agent B): the
+	   reset button's accessible name and the lock marker's text. */
+	"map.resetView": "Metropolitan view",
+	"map.lockOutsideCoverage": "Outside MVP coverage",
 } as const;
 
 export type StringKey = keyof typeof en;

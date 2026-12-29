@@ -1,5 +1,7 @@
 import { useId, useState, type CSSProperties } from "react";
 import { Chevron } from "../design/Chevron";
+import { PinIcon } from "../design/Pin";
+import { Skyline } from "../design/Skyline";
 import { t } from "../i18n";
 import { theme } from "../map/theme";
 import { CouncilIndex } from "./CouncilIndex";
@@ -35,6 +37,11 @@ export function Swatch({
  * list and the methodology. Entries whose data is absent are omitted —
  * the card never describes a layer the map is not drawing:
  *
+ * - the top of the open card is a decorative skyline strip (aria-hidden,
+ *   no text) and a "{count} council areas" pill with a location pin. The
+ *   pill is rendered only while the council index holds exactly the 31
+ *   metropolitan LGAs (scope.covered); with any other count the card
+ *   keeps the legend's neutral copy and counts nothing (spec §9.5).
  * - "31 council areas" is said only when the council index holds exactly
  *   the 31 metropolitan LGAs (scope.covered); otherwise neutral copy.
  * - the central-city entry is named from the data ("Hoddle Grid (CBD
@@ -78,6 +85,19 @@ export function ScopeCard({
 				<Chevron className="u-chevron" />
 			</button>
 			<div id={bodyId} className="u-scope-body" hidden={!open}>
+				{/* The decorative strip and the count pill share one band inside
+				    the collapsible body, so the title row (the toggle) never moves
+				    when the card opens or closes, and the pair costs the panel one
+				    row instead of two. */}
+				<div className="u-skyband">
+					<Skyline />
+					{scope.covered && (
+						<span className="u-pill" data-testid="scope-pill">
+							<PinIcon />
+							{t("scope.pillCount", { count: scope.councils.length })}
+						</span>
+					)}
+				</div>
 				{/* role="list" is deliberate: the global `ul { list-style: none }`
 				    makes Safari/VoiceOver drop list semantics without it. */}
 				<ul
