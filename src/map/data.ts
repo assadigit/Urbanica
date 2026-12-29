@@ -25,9 +25,14 @@
  * malformed file simply omits its layers — no stand-in exists and the app
  * never renders fabricated councils, perimeters, CBD outlines or centres.
  */
-import type { FeatureCollection } from "geojson";
-import { DATA } from "../core/contracts";
+import type { Feature, FeatureCollection, Point } from "geojson";
+import { DATA, detailTilesMeta, shoppingIndex } from "../core/contracts";
 import { fetchDataJson as fetchJson } from "../core/loader";
+import { DETAIL_TILE_TEMPLATE } from "../layers/detail";
+import {
+	toShoppingFeatures,
+	type ShoppingFeatureProps,
+} from "../layers/shopping";
 import {
 	sampleParks,
 	sampleStreets,
@@ -88,6 +93,12 @@ export type MapData = HierarchyData & {
 	streetTiles: StreetTiles | null;
 	/** CBD+Southbank railway stations (B's stations.geojson); null until loaded */
 	stations: FeatureCollection | null;
+	/** the map-detail tile set (detail.json); null until it arrives intact */
+	detailTiles: DetailTiles | null;
+	/** the transit line files, loaded lazily per mode (null until each lands) */
+	transit: TransitData;
+	/** the shopping source (index + sprite), loaded lazily; null until due */
+	shopping: ShoppingData | null;
 	/** true when the real file for a dataset is absent or unusable */
 	standIn: {
 		suburbs: boolean;
@@ -97,6 +108,13 @@ export type MapData = HierarchyData & {
 		stations: boolean;
 	};
 };
+
+/** The empty transit state the map opens with. */
+export const emptyTransit = (): TransitData => ({
+	train: null,
+	tram: null,
+	bus: null,
+});
 
 /** Phase 1: just the suburbs, for the opening camera and first outlines. */
 export type OpeningData = {
@@ -113,6 +131,8 @@ export type DetailData = {
 	streets: FeatureCollection | null;
 	streetTiles: StreetTiles | null;
 	stations: FeatureCollection;
+	/** the map-detail tile set (detail.json); null until it arrives intact */
+	detailTiles: DetailTiles | null;
 	standIn: {
 		water: boolean;
 		parks: boolean;
@@ -120,6 +140,193 @@ export type DetailData = {
 		stations: boolean;
 	};
 };
+
+/* ---- the map-detail round (CONTRACTS-DETAIL) ---------------------------- */
+
+/**
+ * The detail tile set as the style needs it, read from `public/data/detail.json`
+ * (CONTRACTS-DETAIL §1, the `detailTilesMeta` schema in src/core/contracts.ts).
+ * Null until the file arrives and parses: the whole detail layer stack is
+ * fail-closed, exactly like the geographic datasets.
+ */
+export type DetailTiles = {
+	/** the tiles URL of the urbanica-tiles protocol (§4) */
+	template: string;
+	/** the bounds of the set, so no tile is asked for outside it (§4) */
+	bounds: [number, number, number, number];
+	minzoom: number;
+	maxzoom: number;
+	/** the tile layers the set carries (`roads`, `pois`, …) */
+	layers: string[];
+};
+
+export type TransitMode = "train" | "tram" | "bus";
+
+/**
+ * The transit line files, one dataset per mode, each loaded lazily by
+ * src/layers/detail/Loader.tsx the first time the camera needs it (§9: the
+ * transit files load only while the transit overlay is on, the bus file
+ * only while the bus sub-toggle is on).
+ */
+export type TransitData = {
+	train: FeatureCollection | null;
+	tram: FeatureCollection | null;
+	bus: FeatureCollection | null;
+};
+
+/** The lazy-loaded shopping source: the index's points and the sprite URL. */
+export type ShoppingData = {
+	features: Feature<Point, ShoppingFeatureProps>[];
+	/** the sprite base URL when the shopping sprite probed good, else null */
+	spriteUrl: string | null;
+};
+
+/** Every transit mode's file path (CONTRACTS-DETAIL §3). */
+const TRANSIT_URL: Record<TransitMode, string> = {
+	train: DATA.transitTrain,
+	tram: DATA.transitTram,
+	bus: DATA.transitBus,
+};
+
+/** A transit line feature per contract §3: id, name, colour (+ operator on trains). */
+const usableTransitFeature = (
+	mode: TransitMode,
+	feature: Feature,
+): boolean => {
+	const p = feature.properties ?? {};
+	if (typeof p.name !== "string" || p.name === "") return false;
+	if (typeof p.colour !== "string" || p.colour === "") return false;
+	if (typeof p.id !== "string" && typeof p.id !== "number") return false;
+	if (mode === "train" && p.operator !== "Metro" && p.operator !== "V/Line")
+		return false;
+	return true;
+};
+
+/**
+ * One mode's line file, fail-closed: null for a missing file, a non-JSON
+ * answer or a malformed shape. Never substitutes anything.
+ */
+export async function loadTransitMode(
+	mode: TransitMode,
+): Promise<FeatureCollection | null> {
+	const json = await fetchJson(TRANSIT_URL[mode]);
+	if (!isCollection(json)) return null;
+	return json.features.every((f) => usableTransitFeature(mode, f as Feature))
+		? json
+		: null;
+}
+
+/** A sprite JSON the style can declare: every icon entry fully numeric. */
+const usableSprite = (value: unknown): value is Record<string, unknown> => {
+	if (typeof value !== "object" || value === null || Array.isArray(value))
+		return false;
+	return Object.values(value).every(
+		(entry) =>
+			typeof entry === "object" &&
+			entry !== null &&
+			["x", "y", "width", "height"].every(
+				(k) =>
+					typeof (entry as Record<string, unknown>)[k] === "number",
+			),
+	);
+};
+
+/**
+ * The shopping sprite, probed once: its icon keys (the chain slugs) when the
+ * sprite JSON exists and parses, else null — a null probe keeps the style
+ * sprite-less so MapLibre never logs a sprite 404 (the stub sprite ships
+ * with the fixture; Agent A's build publishes the real one).
+ */
+export async function loadShoppingSprite(): Promise<{
+	icons: ReadonlySet<string>;
+	url: string | null;
+} | null> {
+	const json = await fetchJson(`${DATA.shoppingSprite}.json`);
+	if (!usableSprite(json)) return null;
+	// absolute so the style's sprite never depends on how the style object
+	// reached MapLibre (the URL is built where a window exists; the node
+	// tests keep the root-relative path and never declare the sprite)
+	const url =
+		typeof window === "undefined"
+			? `${DATA.shoppingSprite}`
+			: `${new URL(window.location.href).origin}${DATA.shoppingSprite}`;
+	return { icons: new Set(Object.keys(json)), url };
+}
+
+/**
+ * The detail tile set's metadata (detail.json), fail-closed: null for a
+ * missing file, the SPA fallback's HTML answer or a malformed shape. The
+ * detail source costs nothing below zoom 14 (MapLibre requests no tile
+ * below the source's minzoom), so phase 3 may add it unconditionally.
+ */
+export async function loadDetailTiles(): Promise<DetailTiles | null> {
+	const json = await fetchJson(DATA.detailJson);
+	const parsed = detailTilesMeta.safeParse(json);
+	if (!parsed.success) return null;
+	return {
+		template: DETAIL_TILE_TEMPLATE,
+		bounds: [...parsed.data.bounds] as [number, number, number, number],
+		minzoom: parsed.data.minzoom,
+		maxzoom: parsed.data.maxzoom,
+		layers: [...parsed.data.layers],
+	};
+}
+
+/**
+ * The shopping index as the `shopping` source's features, with each store's
+ * §2 class and the sprite key of its chain when the sprite holds the logo.
+ * Fail-closed: null for a missing file or a malformed shape. The sprite is
+ * probed first (loadShoppingSprite) so the features and the style are built
+ * against the icons that actually exist.
+ */
+export const loadShopping = async (
+	sprite: { icons: ReadonlySet<string>; url: string | null } | null,
+): Promise<ShoppingData | null> => {
+	const json = await fetchJson(DATA.shopping);
+	const parsed = shoppingIndex.safeParse(json);
+	if (!parsed.success) return null;
+	return {
+		features: toShoppingFeatures(parsed.data, sprite?.icons ?? new Set()),
+		spriteUrl: sprite?.url ?? null,
+	};
+};
+
+/**
+ * How far below its draw threshold a transit mode (or shopping) starts
+ * loading, so the lines are in place when the layer first draws.
+ */
+export const LAZY_LOAD_TOLERANCE = 0.5;
+
+/**
+ * The transit modes whose files are due: the camera is within the tolerance
+ * of the mode's draw zoom and the mode's overlay group is on (§9: transit
+ * for train and tram, bus for the bus sub-toggle as well). `requested`
+ * holds the modes already asked for (each file is fetched once per page).
+ */
+export const transitDue = (
+	zoom: number,
+	overlays: { transit: boolean; bus: boolean },
+	requested: ReadonlySet<TransitMode>,
+): TransitMode[] => {
+	const due: TransitMode[] = [];
+	const at = (threshold: number): boolean =>
+		zoom >= threshold - LAZY_LOAD_TOLERANCE;
+	if (overlays.transit && at(11.0) && !requested.has("train")) due.push("train");
+	if (overlays.transit && at(12.5) && !requested.has("tram")) due.push("tram");
+	if (overlays.transit && overlays.bus && at(14.5) && !requested.has("bus"))
+		due.push("bus");
+	return due;
+};
+
+/** Whether the shopping index is due (the shopping overlay is on). */
+export const shoppingDue = (
+	zoom: number,
+	overlays: { shopping: boolean },
+	requested: boolean,
+): boolean =>
+	overlays.shopping &&
+	!requested &&
+	zoom >= 14.6 - LAZY_LOAD_TOLERANCE;
 
 /** The hierarchy datasets before they arrive (every slot null). */
 export const emptyHierarchy = (): HierarchyData => ({
@@ -448,22 +655,25 @@ export async function loadHierarchy(): Promise<HierarchyData> {
  * datasets. The regional context (the fade's canvas) has no stand-in.
  */
 export async function loadDetail(): Promise<DetailData> {
-	const [regionalContext, water, parks, streets, stations] = await Promise.all([
-		loadValidated(DATA.regionalContextLgas, usableLgaCollection),
-		loadOr(async () => {
-			const json = await fetchJson(DATA.water);
-			return isCollection(json) ? json : null;
-		}, sampleWater),
-		loadOr(async () => {
-			const json = await fetchJson(DATA.parks);
-			return isCollection(json) ? json : null;
-		}, sampleParks),
-		loadStreets(),
-		loadOr(async () => {
-			const json = await fetchJson(DATA.stations);
-			return usableStations(json) ? json : null;
-		}, emptyCollection()),
-	]);
+	const [regionalContext, water, parks, streets, stations, detailTiles] =
+		await Promise.all([
+			loadValidated(DATA.regionalContextLgas, usableLgaCollection),
+			loadOr(async () => {
+				const json = await fetchJson(DATA.water);
+				return isCollection(json) ? json : null;
+			}, sampleWater),
+			loadOr(async () => {
+				const json = await fetchJson(DATA.parks);
+				return isCollection(json) ? json : null;
+			}, sampleParks),
+			loadStreets(),
+			loadOr(async () => {
+				const json = await fetchJson(DATA.stations);
+				return usableStations(json) ? json : null;
+			}, emptyCollection()),
+			// the detail tile set: the source costs nothing below zoom 14
+			loadDetailTiles(),
+		]);
 
 	return {
 		regionalContext,
@@ -472,6 +682,7 @@ export async function loadDetail(): Promise<DetailData> {
 		streets: streets.streets,
 		streetTiles: streets.streetTiles,
 		stations: stations.data,
+		detailTiles,
 		standIn: {
 			water: water.standIn,
 			parks: parks.standIn,
@@ -536,6 +747,9 @@ export async function loadMapData(): Promise<MapData> {
 		streets: detail.streets,
 		streetTiles: detail.streetTiles,
 		stations: detail.stations,
+		detailTiles: detail.detailTiles,
+		transit: emptyTransit(),
+		shopping: null,
 		standIn: {
 			suburbs: opening.standIn,
 			...detail.standIn,

@@ -9,7 +9,14 @@ import {
 	fixtureRegionalContext,
 	fixtureStrategicCentres,
 } from "./fixtures";
-import { emptyHierarchy, type MapData, type StreetTiles } from "./data";
+import {
+	emptyHierarchy,
+	emptyTransit,
+	type DetailTiles,
+	type MapData,
+	type ShoppingData,
+	type StreetTiles,
+} from "./data";
 import { FIXTURE_NOTE } from "./fixtures";
 import {
 	sampleParks,
@@ -48,6 +55,9 @@ const full: MapData = {
 	streets: sampleStreets,
 	streetTiles: null,
 	stations: fixtureStations,
+	detailTiles: null,
+	transit: emptyTransit(),
+	shopping: null,
 	standIn: {
 		suburbs: true,
 		water: true,
@@ -130,6 +140,9 @@ describe("fail-closed layers", () => {
 		streets: null,
 		streetTiles: null,
 		stations: null,
+		detailTiles: null,
+		transit: emptyTransit(),
+		shopping: null,
 		standIn: {
 			suburbs: false,
 			water: false,
@@ -321,6 +334,9 @@ describe("every layer references a registered source (regression: PR #37)", () =
 				streets: null,
 				streetTiles: null,
 				stations: null,
+				detailTiles: null,
+				transit: emptyTransit(),
+				shopping: null,
 				standIn: {
 					suburbs: false,
 					water: false,
@@ -385,5 +401,150 @@ describe("every layer references a registered source (regression: PR #37)", () =
 		expect(filter[2]).toContain("Polygon");
 		expect(filter[3]).toBe(true);
 		expect(filter[4]).toBe(false);
+	});
+});
+
+/* ---- the map-detail round (CONTRACTS-DETAIL §4) ------------------------- */
+
+const detailTiles: DetailTiles = {
+	template: "urbanica-tiles://{z}/{x}/{y}",
+	bounds: [144.8877, -37.9355, 144.9866, -37.7881],
+	minzoom: 14,
+	maxzoom: 15,
+	layers: ["roads", "pois", "water", "landuse"],
+};
+
+const lines = (name: string): FeatureCollection => ({
+	type: "FeatureCollection",
+	features: [
+		{
+			type: "Feature",
+			properties: { id: name, name, colour: "#0b5cab", operator: "Metro" },
+			geometry: {
+				type: "MultiLineString",
+				coordinates: [[[144.95, -37.81], [144.96, -37.82]]],
+			},
+		},
+	],
+});
+
+const shoppingData: ShoppingData = {
+	features: [
+		{
+			type: "Feature",
+			properties: { name: "Fixture Market", shopClass: "market" },
+			geometry: { type: "Point", coordinates: [144.95, -37.81] },
+		},
+	],
+	spriteUrl: "https://example.invalid/sprites/shopping",
+};
+const detailFull: MapData = {
+	...full,
+	detailTiles,
+	transit: {
+		train: lines("train"),
+		tram: lines("tram"),
+		bus: lines("bus"),
+	},
+	shopping: shoppingData,
+};
+
+describe("the map-detail layers slot into the contract's positions", () => {
+	it("parks and water below the Vicmap scenery, above the land fills", () => {
+		const order = ids(detailFull);
+		const at = (id: string) => order.indexOf(id);
+		expect(at("suburbs-outline")).toBeLessThan(at("detail-park"));
+		expect(at("suburbs-outline")).toBeLessThan(at("detail-water"));
+		expect(at("detail-park")).toBeLessThan(at("water-fill"));
+		expect(at("detail-water")).toBeLessThan(at("parks-fill"));
+	});
+	it("roads where the street layers are, transit above them, below the perimeter", () => {
+		const order = ids(detailFull);
+		const at = (id: string) => order.indexOf(id);
+		expect(at("streets-line")).toBeLessThan(at("detail-highway-casing"));
+		expect(at("detail-tram-track")).toBeLessThan(at("transit-bus-line"));
+		expect(at("transit-bus-line")).toBeLessThan(at("transit-tram-line"));
+		expect(at("transit-tram-line")).toBeLessThan(at("transit-train-casing"));
+		expect(at("transit-train-line")).toBeLessThan(at("transit-train-vline"));
+		expect(at("transit-train-vline")).toBeLessThan(at("metro-perimeter"));
+	});
+	it("names, stops, landmarks and shopping above the perimeter, below the selection", () => {
+		const order = ids(detailFull);
+		const at = (id: string) => order.indexOf(id);
+		expect(at("metro-perimeter")).toBeLessThan(at("detail-road-name-major"));
+		expect(at("detail-road-name-minor")).toBeLessThan(at("detail-stop-bus"));
+		expect(at("detail-stop-station")).toBeLessThan(
+			at("transit-station-label"),
+		);
+		expect(at("detail-landmark-label")).toBeLessThan(at("detail-shopping-dot"));
+		expect(at("detail-shopping-label")).toBeLessThan(at("stations-dot"));
+		expect(order.at(-1)).toBe("suburbs-selected-outline");
+	});
+	it("match the order model with the same datasets", () => {
+		expect(ids(detailFull)).toEqual(
+			layerOrder(null, {
+				detailTiles,
+				transit: detailFull.transit,
+				shopping: detailFull.shopping,
+			}),
+		);
+	});
+});
+
+describe("the map-detail sources and sprite (§4, §9)", () => {
+	it("registers detail, the transit modes that loaded, and shopping", () => {
+		const sources = Object.keys(buildStyle(detailFull).sources ?? {}).sort();
+		expect(sources).toContain("detail");
+		expect(sources).toContain("transit-train");
+		expect(sources).toContain("transit-tram");
+		expect(sources).toContain("transit-bus");
+		expect(sources).toContain("shopping");
+		expect(buildStyle(detailFull).sources?.detail).toMatchObject({
+			type: "vector",
+			tiles: ["urbanica-tiles://{z}/{x}/{y}"],
+			minzoom: 14,
+			maxzoom: 15,
+			bounds: [144.8877, -37.9355, 144.9866, -37.7881],
+		});
+	});
+	it("a mode that has not loaded carries no source and no layer", () => {
+		const pending = {
+			...detailFull,
+			transit: { train: lines("train"), tram: null, bus: null },
+		};
+		const sources = Object.keys(buildStyle(pending).sources ?? {});
+		expect(sources).toContain("transit-train");
+		expect(sources).not.toContain("transit-tram");
+		expect(sources).not.toContain("transit-bus");
+		expect(ids(pending)).not.toContain("trans-tram-line");
+	});
+	it("every layer references a registered source (regression: PR #37)", () => {
+		const style = buildStyle(detailFull);
+		const sources = new Set(Object.keys(style.sources ?? {}));
+		const sourceOf = (layer: LayerSpecification): string | undefined =>
+			"source" in layer ? layer.source : undefined;
+		const orphans = style.layers
+			.filter(
+				(layer) =>
+					layer.type !== "background" &&
+					!sources.has(sourceOf(layer) ?? ""),
+			)
+			.map((layer) => layer.id);
+		expect(orphans).toEqual([]);
+	});
+	it("declares the sprite only when it probed good, and never glyphs", () => {
+		const style = buildStyle(detailFull);
+		expect(style.sprite).toEqual([
+			{ id: "default", url: "https://example.invalid/sprites/shopping" },
+		]);
+		expect(style.glyphs).toBeUndefined();
+		const withoutSprite = buildStyle({
+			...detailFull,
+			shopping: { features: shoppingData.features, spriteUrl: null },
+		});
+		expect(withoutSprite.sprite).toBeUndefined();
+		expect(withoutSprite.layers.map((l) => l.id)).not.toContain(
+			"detail-shopping-logo",
+		);
 	});
 });

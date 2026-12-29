@@ -14,6 +14,12 @@
  */
 import * as maplibre from "maplibre-gl";
 import { Map as MapLibreMap } from "maplibre-gl";
+import { registerTileProtocol } from "./tileProtocol";
+
+// before any Map instance exists: the urbanica-tiles protocol must sit in
+// maplibre-gl's main-thread table when the detail source first asks for a
+// tile (CONTRACTS-DETAIL §4; see tileProtocol.ts for why the main thread).
+registerTileProtocol();
 
 type CameraView = {
 	center: { lng: number; lat: number };

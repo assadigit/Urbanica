@@ -111,6 +111,54 @@ export const theme = {
 	/** the CBD callout pill: navy ground with white text (11.5:1) and its leader line */
 	centralCityInk: "#1f3a5f",
 	/**
+	 * Map-detail round (orchestrator/CONTRACTS-DETAIL.md §7). Names are the
+	 * contract; B calibrates the values against screenshots at 1280×800 and
+	 * 390×844 and reports the finals in docs/progress/B-MAP-LAYERS.md, and
+	 * Agent C mirrors them as CSS variables for the legend swatches so map
+	 * and legend cannot drift apart.
+	 */
+	detail: {
+		/** small-park fill — the Vicmap park green one step lighter */
+		parkSmall: "#dcefd3",
+		/** freeway casing; the line is white (the street colour) */
+		freewayCasing: "#d9d4c9",
+		/** arterial road casing; the line is white */
+		arterialCasing: "#dedad2",
+		/** street casing; the line is white */
+		streetCasing: "#e3e1dc",
+		/** lane or alley, drawn without a casing */
+		lane: "#e8e6e2",
+		/** footpath, dashed */
+		footpath: "#d8d6d2",
+		/** railway line */
+		railway: "#9a968f",
+		/** tram track, drawn with a white dash */
+		tramTrack: "#c47a5a",
+		/** tram route line (network view) */
+		tramLine: "#00754a",
+		/** bus route line (network view) */
+		busLine: "#e87722",
+		/** tram-stop dot and label */
+		tramStopDot: "#00754a",
+		tramStopLabel: "#0d4a33",
+		/** bus-stop dot */
+		busStopDot: "#e87722",
+		/** taxi-rank dot (with a dark outline) */
+		taxiDot: "#f2b705",
+		taxiDotOutline: "#6b5410",
+		taxiLabel: "#7a5d0b",
+		/** shopping dots: owner-named places, other shops */
+		shoppingDot: "#7a3ea1",
+		shoppingDotOther: "#b58ac9",
+		shoppingLabel: "#5a3d70",
+		/** landmark dot / label */
+		landmarkDot: "#5b6b7a",
+		landmarkLabel: "#3f4247",
+		/** road-name labels */
+		roadNameMajor: "#7a7a78",
+		roadNameMinor: "#8b8b89",
+	} as const,
+	/**
 	 * "Outside MVP coverage" lock marker and text — 6.11:1 on the white pill
 	 * it sits on and 5.35:1 on the regional fill beneath (the amendment's
 	 * #6b7280 measured 4.83 on white but 4.23 on the regional tone); sparse,

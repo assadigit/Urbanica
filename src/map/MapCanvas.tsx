@@ -13,12 +13,15 @@
  */
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, type RefObject } from "react";
+import type { FeatureCollection } from "geojson";
 import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
 import { useSelection } from "../core/store";
 import CbdCallout from "../layers/central-city/Callout";
 import CentreLabels from "../layers/centres/Labels";
 import CentreMarkers from "../layers/centres/Markers";
+import DetailSourcesLoader from "../layers/detail/Loader";
+import OverlaySync from "../layers/detail/OverlaySync";
 import LgaLabels from "../layers/lgas/Labels";
 import ParkLabels from "../layers/parks/Labels";
 import PrecinctLabels from "../layers/precincts/Labels";
@@ -29,7 +32,7 @@ import { suburbsFillLayerId, suburbsSourceId } from "../layers/suburbs";
 import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
 import type { Camera } from "./bounds";
-import type { MapData } from "./data";
+import type { MapData, ShoppingData, TransitMode } from "./data";
 import FeatureStateSync from "./FeatureStateSync";
 import FlyToSelection from "./FlyToSelection";
 import { mapLib } from "./mapLib";
@@ -62,6 +65,10 @@ export type MapCanvasProps = {
 	/** the precise metropolitan fit once the boundary arrives (null: keep the opening) */
 	refinedOpening: Camera | null;
 	credits: string;
+	/** a lazily loaded transit line file has landed (null: it failed) */
+	onTransit: (mode: TransitMode, lines: FeatureCollection | null) => void;
+	/** the lazily loaded shopping source has landed (null: it failed) */
+	onShopping: (shopping: ShoppingData | null) => void;
 };
 
 export default function MapCanvas({
@@ -69,6 +76,8 @@ export default function MapCanvas({
 	opening,
 	refinedOpening,
 	credits,
+	onTransit,
+	onShopping,
 }: MapCanvasProps) {
 	const hover = useSelection((s) => s.hover);
 	const select = useSelection((s) => s.select);
@@ -136,6 +145,9 @@ export default function MapCanvas({
 			<RefineOpening initial={opening} target={refinedOpening} />
 			<FlyToEvents lgas={data.lgas} strategicCentres={data.strategicCentres} />
 			<ZoomButtons metro={data.metroBoundary} suburbs={data.suburbs} />
+			{/* the map-detail round: lazy sources and the overlay flags applied */}
+			<DetailSourcesLoader onTransit={onTransit} onShopping={onShopping} />
+			<OverlaySync layersEpoch={data} />
 			{/* registry order — point symbols first so no name covers a marker */}
 			{data.strategicCentres || data.centralCity ? (
 				<CentreMarkers

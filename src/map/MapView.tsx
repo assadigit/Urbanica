@@ -30,12 +30,16 @@ import {
 
 const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
 import {
+	emptyTransit,
 	loadDetail,
 	loadHierarchy,
 	loadOpening,
 	type DetailData,
 	type HierarchyData,
 	type MapData,
+	type ShoppingData,
+	type TransitData,
+	type TransitMode,
 } from "./data";
 import { isPhone } from "./motion";
 import {
@@ -115,7 +119,19 @@ export default function MapView() {
 	> | null>(null);
 	const [hierarchy, setHierarchy] = useState<HierarchyData | null>(null);
 	const [detail, setDetail] = useState<DetailData | null>(null);
+	/** the map-detail round's lazily loaded sources (CONTRACTS-DETAIL §9) */
+	const [transit, setTransit] = useState<TransitData>(emptyTransit);
+	const [shopping, setShopping] = useState<ShoppingData | null>(null);
 	const mapCanvas = useMapCanvas();
+
+	/** a transit line file has landed (or failed): one mode at a time */
+	const onTransit = (mode: TransitMode, lines: FeatureCollection | null) => {
+		setTransit((current) => ({ ...current, [mode]: lines }));
+	};
+	/** the shopping source has landed (or failed) */
+	const onShopping = (loaded: ShoppingData | null) => {
+		setShopping(loaded);
+	};
 
 		// phase 1 — the overview hierarchy (small, preloaded): the map opens on it
 	useEffect(() => {
@@ -255,6 +271,9 @@ export default function MapView() {
 			streets: detail?.streets ?? null,
 			streetTiles: detail?.streetTiles ?? null,
 			stations: detail?.stations ?? null,
+			detailTiles: detail?.detailTiles ?? null,
+			transit,
+			shopping,
 			standIn: {
 				suburbs: openingData?.standIn ?? false,
 				water: detail?.standIn.water ?? false,
@@ -263,7 +282,7 @@ export default function MapView() {
 				stations: detail?.standIn.stations ?? false,
 			},
 		};
-	}, [openingData, hierarchy, detail]);
+	}, [openingData, hierarchy, detail, transit, shopping]);
 
 	if (!openingData || !data || !opening || !mapCanvas) {
 		return (
@@ -281,6 +300,8 @@ export default function MapView() {
 				opening={opening}
 				refinedOpening={refinedOpening}
 					credits={creditsLine(openingData?.standIn ?? false, detail)}
+				onTransit={onTransit}
+				onShopping={onShopping}
 			/>
 		</div>
 	);
