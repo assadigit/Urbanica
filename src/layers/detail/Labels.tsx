@@ -47,7 +47,7 @@ function useRecompute(map: ReturnType<typeof useMap>["current"], recompute: () =
 }
 
 /** A point-label pass over the given rendered layers. */
-export function PointLabels({ owner, layers, rank, className, max = MAX_POINTS }: { owner: string; layers: string[]; rank: (p: Record<string, unknown>) => number; className: string; max?: number }) {
+export function PointLabels({ owner, layers, rank, className, max = MAX_POINTS, minSeparationM = 0 }: { owner: string; layers: string[]; rank: (p: Record<string, unknown>) => number; className: string; max?: number; minSeparationM?: number }) {
 	const { current: map } = useMap();
 	const [points, setPoints] = useState<NamePoint[]>([]);
 	const elements = useRef(new Map<string, HTMLDivElement>());
@@ -61,8 +61,8 @@ export function PointLabels({ owner, layers, rank, className, max = MAX_POINTS }
 		last.current = performance.now();
 		const present = layers.filter((id) => map.getLayer(id));
 		const features = present.length ? map.queryRenderedFeatures(undefined, { layers: present, filter: ["has", "name"] as never }) : [];
-		setPoints(toNamePoints(features as never[], rank));
-	}, [map, layers, rank]);
+		setPoints(toNamePoints(features as never[], rank, minSeparationM));
+	}, [map, layers, rank, minSeparationM]);
 
 	const update = useCallback(() => {
 		if (!map) return;

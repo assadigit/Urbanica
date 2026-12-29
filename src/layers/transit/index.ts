@@ -14,7 +14,9 @@
  * `operator = vline` draws dashed. `line-dasharray` cannot be driven by a
  * feature property (MapLibre style spec: "arrays cannot be read from or
  * derived from feature properties"), so V/Line is a second train layer with
- * a filter and a dash array. Widths are zoom 12 → 15, opacities constant.
+ * a filter and a dash array. Widths are zoom 12 → 14; each opacity is the
+ * §7.1 value times a fade that is 1 up to zoom 13.5 and 0 at 15 (§6), so the
+ * GTFS lines never draw beside the tile tracks they approximate.
  */
 import type { FeatureCollection } from "geojson";
 import type {
@@ -37,7 +39,15 @@ export const TRANSIT_LINE = {
 	bus: { color: theme.busLine, width: [0.8, 1.5], opacity: 0.45 },
 } as const;
 /** The zooms of the §7.1 width table. */
-export const TRANSIT_WIDTH_ZOOMS = [12, 15] as const;
+export const TRANSIT_WIDTH_ZOOMS = [12, 14] as const;
+/**
+ * The fade of §6/§7: the network view yields to the tile tracks it
+ * approximates. Train and tram opacity is multiplied by a fade that is 1 up
+ * to zoom 13.5 and 0 at 15 (zoomInterp is flat below its first stop, so
+ * "1 up to 13.5" needs no extra term). Bus lines do not fade — no tile
+ * layer shows bus routes — and keep their 0.45 opacity from zoom 14.5 up.
+ */
+export const TRANSIT_FADE_ZOOMS = [13.5, 15] as const;
 /** The V/Line dash (lengths are multiples of the line width). */
 export const VLINE_DASH: [number, number] = [3, 2];
 
@@ -67,6 +77,7 @@ const line = (
 	dash: [number, number] | null,
 ): LineLayerSpecification => {
 	const spec = TRANSIT_LINE[mode];
+	const fades = mode !== "bus";
 	return {
 		id,
 		type: "line",
@@ -76,7 +87,9 @@ const line = (
 		layout: { "line-cap": "round", "line-join": "round" },
 		paint: {
 			"line-color": spec.color,
-			"line-opacity": spec.opacity,
+			"line-opacity": fades
+				? zoomInterp(TRANSIT_FADE_ZOOMS[0], spec.opacity, TRANSIT_FADE_ZOOMS[1], 0)
+				: spec.opacity,
 			"line-width": zoomInterp(TRANSIT_WIDTH_ZOOMS[0], spec.width[0], TRANSIT_WIDTH_ZOOMS[1], spec.width[1]),
 			...(dash === null ? {} : { "line-dasharray": dash }),
 		},

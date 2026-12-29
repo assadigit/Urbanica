@@ -82,14 +82,40 @@ export const textAABB = (center: { x: number; y: number }, width: number, height
 
 /** A named point feature read back from a rendered layer. */
 export type NamePoint = { key: string; name: string; lng: number; lat: number; priority: number };
+
+/** Great-circle distance in metres at Melbourne's scale (equirectangular; exact enough at 60 m). */
+export const metresBetween = (a: [number, number], b: [number, number]): number => {
+	const cos = Math.cos((a[1] * Math.PI) / 180);
+	const dx = (b[0] - a[0]) * 111320 * cos;
+	const dy = (b[1] - a[1]) * 110540;
+	return Math.hypot(dx, dy);
+};
+
+/**
+ * Stations are duplicated across tile edges (about 23 metropolitan-wide):
+ * a point within `minSeparationM` of one already kept is dropped, so a name
+ * that tiles carry twice gets one label. The first point kept wins (features
+ * come in priority order from the caller's sort).
+ */
+export const dropNearDuplicates = <T extends { lng: number; lat: number }>(points: T[], minSeparationM: number): T[] => {
+	if (minSeparationM <= 0) return points;
+	const kept: T[] = [];
+	for (const point of points) {
+		if (kept.some((k) => metresBetween([k.lng, k.lat], [point.lng, point.lat]) < minSeparationM)) continue;
+		kept.push(point);
+	}
+	return kept;
+};
+
 export const toNamePoints = (
 	features: { geometry?: { type: string; coordinates?: unknown }; properties?: Record<string, unknown> }[],
 	rank: (properties: Record<string, unknown>) => number,
+	minSeparationM = 0,
 ): NamePoint[] =>
-	features.flatMap((feature, index) => {
+	dropNearDuplicates(features.flatMap((feature, index) => {
 		const name = feature.properties?.name;
 		if (typeof name !== "string" || name === "" || feature.geometry?.type !== "Point") return [];
 		const [lng, lat] = feature.geometry.coordinates as number[];
 		if (typeof lng !== "number" || typeof lat !== "number") return [];
 		return [{ key: `${feature.properties?.kind ?? feature.properties?.class ?? "p"}-${index}-${name}`, name, lng, lat, priority: rank(feature.properties ?? {}) }];
-	});
+	}), minSeparationM);

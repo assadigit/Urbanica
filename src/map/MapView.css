@@ -30,6 +30,8 @@
 	--u-water: #4a5f73;
 	--u-park-label: #40694a;
 	--u-street-label: #565c6b;
+	--u-landmark-label: #1f3a5f;
+	--u-shopping-label: #3b4250;
 	--u-lock-label: #5c6270;
 	--u-panel: rgba(255, 255, 255, 0.94);
 	--u-border: #e2e6ec;
@@ -154,11 +156,11 @@
 }
 
 .landmark-label {
-	color: #1f3a5f;
+	color: var(--u-landmark-label);
 }
 
 .shopping-label {
-	color: #3b4250;
+	color: var(--u-shopping-label);
 }
 
 /* Street names sit on the street lines, rotated to their bearing:

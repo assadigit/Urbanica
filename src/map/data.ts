@@ -86,9 +86,12 @@ export function transitDue(
 	requested: ReadonlySet<TransitMode>,
 ): TransitMode[] {
 	const due: TransitMode[] = [];
+	// a camera asked to land on a threshold can arrive a hair below it
+	// (14.4999999 for 14.5); the bounds are inclusive, so allow that
+	const ZOOM_EPSILON = 1e-6;
 	for (const mode of TRANSIT_MODES) {
 		if (requested.has(mode)) continue;
-		if (zoom < TRANSIT_MIN_ZOOM[mode]) continue;
+		if (zoom + ZOOM_EPSILON < TRANSIT_MIN_ZOOM[mode]) continue;
 		if (mode === "bus" && !busRoutes) continue;
 		due.push(mode);
 	}
