@@ -147,8 +147,8 @@ const changed = execSync(`git diff --name-only ${base}...HEAD`)
 const bad = changed.filter(
   (file) =>
     file !== progressFile &&
-    !denied.some((prefix) => file.startsWith(prefix)) &&
-    !allowed.some((prefix) => file.startsWith(prefix)),
+    (denied.some((prefix) => file.startsWith(prefix)) ||
+      !allowed.some((prefix) => file.startsWith(prefix))),
 );
 if (bad.length) {
   const manifest = detailLane
