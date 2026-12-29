@@ -5,7 +5,7 @@
 // serving invariants the product gates cannot see (a skipped street tile
 // never shows up in a decode test, but it would break the deployed site).
 // Runs with `npm test` (vitest; no network, no build).
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { VectorTile } from "@mapbox/vector-tile";
@@ -91,11 +91,18 @@ describe("config/city.json against config/city.schema.json", () => {
   });
 
   it("the schema validator actually rejects bad configs", () => {
+    // the retired CBD street-tile block can never come back (brief item 6:
+    // public/data/streets/** is deleted; the detail tile set replaces it)
+    const withStreets = structuredClone(config);
+    withStreets.streets = { label: "CBD and Southbank", bboxWgs84: [144.9405, -37.8358, 144.9758, -37.8015], osmGrid: { cols: 3, rows: 4 }, osmApi: "https://api.openstreetmap.org/api/0.6/map", tileZooms: [13, 16], sourceLayer: "streets", highwayValues: ["residential"] };
+    expect(validate(schema, withStreets).some((e) => e.includes('unexpected property "streets"'))).toBe(true);
+    const withStreetsSource = structuredClone(config);
+    withStreetsSource.sources.streets = config.sources.stations;
+    expect(validate(schema, withStreetsSource).some((e) => e.includes('unexpected property "streets"'))).toBe(true);
+    const withStreetsPercent = structuredClone(config);
+    withStreetsPercent.simplify.streetsPercent = 100;
+    expect(validate(schema, withStreetsPercent).some((e) => e.includes('unexpected property "streetsPercent"'))).toBe(true);
     // remove a required knob
-    const noStreets = structuredClone(config);
-    delete noStreets.streets;
-    expect(validate(schema, noStreets).some((e) => e.includes('missing required property "streets"'))).toBe(true);
-    // remove another required knob
     const noStations = structuredClone(config);
     delete noStations.stations;
     expect(validate(schema, noStations).some((e) => e.includes('missing required property "stations"'))).toBe(true);
@@ -143,12 +150,12 @@ describe("config/city.json against config/city.schema.json", () => {
   });
 
   it("bboxes are ordered and zooms ascend (beyond what JSON Schema can express)", () => {
-    for (const [label, bbox] of [["water", config.water.bboxWgs84], ["parks", config.parks.bboxWgs84], ["streets", config.streets.bboxWgs84], ["stations", config.stations.bboxWgs84], ["landmarks", config.landmarks.bboxWgs84]]) {
+    for (const [label, bbox] of [["water", config.water.bboxWgs84], ["parks", config.parks.bboxWgs84], ["stations", config.stations.bboxWgs84], ["landmarks", config.landmarks.bboxWgs84]]) {
       const [xmin, ymin, xmax, ymax] = bbox;
       expect(xmin, `${label} bbox xmin < xmax`).toBeLessThan(xmax);
       expect(ymin, `${label} bbox ymin < ymax`).toBeLessThan(ymax);
     }
-    const [zmin, zmax] = config.streets.tileZooms;
+    const [zmin, zmax] = config.detail.tileZooms;
     expect(zmin).toBeLessThanOrEqual(zmax);
   });
 
@@ -478,7 +485,7 @@ describe("public/data/stations.geojson (CBD and Southbank stations)", () => {
     }
   });
 
-  it("sits inside the streets box (the CBD and Southbank detail area)", () => {
+  it("sits inside the CBD and Southbank box (the detail area the stations cover)", () => {
     for (const feature of stations.features) {
       const [lon, lat] = feature.geometry.coordinates;
       expect(lon, `${feature.properties.name} lon in box`).toBeGreaterThanOrEqual(xmin);
@@ -573,8 +580,8 @@ describe("public/data/landmarks.geojson (CBD and Southbank landmarks)", () => {
     }
   });
 
-  it("sits inside the same box as the street tiles (the CBD and Southbank detail area)", () => {
-    expect(config.landmarks.bboxWgs84).toEqual(config.streets.bboxWgs84);
+  it("sits inside the same box as the stations (the CBD and Southbank detail area)", () => {
+    expect(config.landmarks.bboxWgs84).toEqual(config.stations.bboxWgs84);
     for (const feature of landmarks.features) {
       const [lon, lat] = feature.geometry.coordinates;
       expect(lon, `${feature.properties.name} lon in box`).toBeGreaterThanOrEqual(xmin);
@@ -629,57 +636,5 @@ describe("public/data/landmarks.geojson (CBD and Southbank landmarks)", () => {
   it("is a tiny file", () => {
     const bytes = statSync(path.join(DATA, "landmarks.geojson")).size;
     expect(bytes).toBeLessThan(100 * 1024);
-  });
-});
-
-describe("public/data/streets tiles (serving)", () => {
-  const meta = readJson("public/data/streets/metadata.json");
-  const lonToX = (lon, z) => ((lon + 180) / 360) * 2 ** z;
-  const latToY = (lat, z) => {
-    const r = (lat * Math.PI) / 180;
-    return ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * 2 ** z;
-  };
-
-  it("metadata matches the config", () => {
-    expect(meta.layer).toBe(config.streets.sourceLayer);
-    expect(meta.bounds).toEqual(config.streets.bboxWgs84);
-    expect([meta.minzoom, meta.maxzoom]).toEqual(config.streets.tileZooms);
-  });
-
-  it("serves every tile within bounds × zooms (no SPA-fallback HTML for a real tile)", () => {
-    // tests/data.test.ts decodes the tiles that exist and counts them against
-    // metadata; it cannot see a tile the builder skipped. A client asks for
-    // every tile in bounds × zooms, and on the deployed site a missing .pbf
-    // gets the SPA fallback's 200 HTML, which MapLibre cannot parse.
-    const [xmin, ymin, xmax, ymax] = meta.bounds;
-    let checked = 0;
-    for (let z = meta.minzoom; z <= meta.maxzoom; z++) {
-      const x0 = Math.floor(lonToX(xmin, z));
-      const x1 = Math.ceil(lonToX(xmax, z)) - 1;
-      const y0 = Math.floor(latToY(ymax, z));
-      const y1 = Math.ceil(latToY(ymin, z)) - 1;
-      for (let x = x0; x <= x1; x++) {
-        for (let y = y0; y <= y1; y++) {
-          const file = path.join(DATA, "streets", String(z), String(x), `${y}.pbf`);
-          expect(existsSync(file), `${z}/${x}/${y}.pbf must exist`).toBe(true);
-          const raw = readFileSync(file);
-          expect(raw.length, `${z}/${x}/${y}.pbf must not be empty`).toBeGreaterThan(0);
-          checked++;
-        }
-      }
-    }
-    expect(checked).toBeGreaterThan(0);
-  });
-
-  it("metadata byte count matches the tiles on disk", () => {
-    let bytes = 0;
-    for (let z = meta.minzoom; z <= meta.maxzoom; z++) {
-      for (const x of readdirSync(path.join(DATA, "streets", String(z)))) {
-        for (const y of readdirSync(path.join(DATA, "streets", String(z), x))) {
-          if (y.endsWith(".pbf")) bytes += statSync(path.join(DATA, "streets", String(z), x, y)).size;
-        }
-      }
-    }
-    expect(meta.bytes).toBe(bytes);
   });
 });

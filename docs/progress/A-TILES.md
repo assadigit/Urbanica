@@ -78,3 +78,61 @@ None before merge — the PR is complete and green (lint, tests with the one E-s
 ## Next-session prompt (ready to paste)
 
 Read `docs/map-detail-round/map-detail-pack/agents/AGENT-A-TILES.md`, `orchestrator/CONTRACTS-DETAIL.md` and `docs/progress/A-TILES.md`. You are Agent A (tiles), worktree `worktrees/a-tiles`, branch `agent/a-tiles`; the metropolitan set is published (PR #70: 12,446 tiles 42.15 MB, 1,889-place shopping index, 31/24/540 transit lines). Check the orchestrator's answers to REQUESTs 1–5 in `docs/progress/A-TILES.md`. If B's source switch is confirmed merged, do brief item 6: delete `public/data/streets/**`, the `streets`/`stations`/`landmarks` blocks of `config/city.json` (and their schema entries), `stations.geojson` and `landmarks.geojson`, and the tests that reference them in `scripts/data/data.test.mjs` — note that `tests/data.test.ts` (E's lane) also reads `public/data/streets/metadata.json` and needs the same treatment via a REQUEST. If the owner supplied `assets/shopping-logos/*.png`, rerun `node scripts/data/build-shopping-sprite.mjs` and commit `public/sprites/`. Then `npm run lint`, `npm test` (with the fail-closed hook timeout resolved), `npm run build`, update `docs/progress/A-TILES.md` with the measured numbers, commit small, push, and update or close the PR. If nothing of this is left, say "Agent A is finished".
+
+---
+
+## Session 3 — retire the CBD street tiles (30 December 2026, UTC)
+
+**AGENT A — DONE** (brief item 6, streets half). Base `d709e900` (the integration tip after the A→B→C→E Session-1/2 merges); branch `agent/a-tiles` fast-forwarded from the merged `76d364e5` (PR #70 is merged; this session opens a new PR from the same branch). New PR: see the session report.
+
+Agent B's source switch is merged (PR #68): `src/map` no longer reads `/data/streets/*` — the street detail comes from the published `public/data/detail/` set. That is brief item 6's condition for the street tiles, so this session deleted them. **`stations.geojson` and `landmarks.geojson` stay**: B's merged `src/map/data.ts:503` still fetches `stations.geojson` for the DOM station names ("until the native labels land", B's next session) and E's `stations.e2e.ts` gates those labels, so the manifest's shared-file condition ("removed when Agent B's native station labels are merged; B must not depend on them after that") is not yet met. The dead `DATA.streets` constant in `src/core/contracts.ts` (orchestrator's file, read by nothing) stays untouched.
+
+### Files
+
+Deleted: `public/data/streets/**` (102 `.pbf` tiles + `metadata.json`, 1.1 MB), `scripts/data/build-streets.mjs`.
+Modified: `config/city.json` (−36 lines: the `streets` block, `sources.streets`, `simplify.streetsPercent`), `config/city.schema.json` (same three retired — a config that carries any of them is now rejected), `scripts/data/build-all.mjs` (streets step), `scripts/data/data.test.mjs` (the three "can never come back" negative tests; the streets serving describe deleted; the stations/landmarks box labels reworded), `scripts/data/README.md` (run list, outputs table, a "retired" section replacing the consumption notes, stale test bullets), `public/data/SOURCES.md` (streets row gone; attribution line now "Stations, landmarks and bays"; a retirement note with the date).
+Untouched: `stations.geojson`, `landmarks.geojson`, their config blocks, `build-stations.mjs`, `build-landmarks.mjs` — deliberate, see above.
+
+### Commands run (verbatim results)
+
+- `npx vitest run scripts/data/data.test.mjs` — **37 passed (37)**, 9.2 s.
+- `npm test` — Test Files **1 failed | 60 passed (61)**, Tests **845 passed | 2 skipped (847)**. The failing file is `tests/data.test.ts` (Agent E's, REQUEST 1 below): `Error: ENOENT: no such file or directory, open 'public/data/streets/metadata.json'` at line 117 — the `read()` at the describe callback's top level runs during collection, so the whole file fails until its street-tiles describe is deleted. Every other gate is green, including E's own new detail/e2e suites.
+- `npm run lint` — `Checked 231 files. No fixes applied.`, **0 warnings** (the one warning my deletion caused — an unused `existsSync` import — was fixed).
+- `npm run build` — exit 0 (`✓ built in 3.91s`).
+- `GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs` — exit 0 (all changed paths within the lane's allow list).
+
+### Counts and bytes
+
+`public/data/` now holds **12,467 files** (12,446 detail tiles + 17 other data files + 4 transit files), 46.45 MB — down 103 files, 1.1 MB. Budgets: 15,000 files / 70 MB detail / 3 MB transit all hold (detail set unchanged: 42,154,203 B, largest 75,823 B).
+
+### REQUESTs
+
+1. **`tests/data.test.ts` (Agent E's file) — delete the "street tiles" describe, lines 116–165.** The top-level `const metadata = read(`${DATA.streets}/metadata.json`)` (line 117) runs during collection, so with the tiles retired the whole file fails for every lane. Proposed diff: delete lines 116–165 (the `describe("street tiles", …)` block). Until it lands, `npm test` fails on that one file after this PR merges — please apply it with the merge (the pre-v1.3 round's REQUEST 1 was this same shape and was applied at merge time), or land it in E's next PR before this one.
+2. **Deferred by design: `stations.geojson` + `landmarks.geojson` (+ their config blocks, builders and tests).** They go when B's next session stops loading `stations.geojson` (native station labels replacing the DOM names — B's own next-session plan) and E's `stations.e2e.ts` retires with it. This lane will take that removal as a follow-up once B's switch lands; the manifest's shared-file entry is the contract.
+3. **Still open from the previous session:** the owner's `assets/shopping-logos/*.png` (REQUEST 4 — the sprite ships placeholder squares until then) and the orchestrator's fixture transit cut-out rebuild with the real GTFS train colours (REQUEST 5 — `tests/fixtures/detail-tiles/transit/train-lines.geojson` still carries the `#0b5cab`/`#8d4b9e` placeholders). The dead `DATA.streets` path constant in `src/core/contracts.ts` may be dropped at the orchestrator's leisure.
+4. **Data note for the record:** none of the published detail/transit/shopping files changed in this session — the retirement deletes only retired artifacts, so no rebuild was needed and the published set's measured numbers stand (12,446 tiles, 42.15 MB; 1,889 places; 31/24/540 lines; Protomaps 20261228, GTFS 2026-12-26).
+
+### Next step for the lane
+
+After this PR merges (with REQUEST 1 applied): wait for B's native-station-label session; then the small follow-up PR deleting `stations.geojson`/`landmarks.geojson`, their config blocks, `build-stations.mjs`/`build-landmarks.mjs`, the station/landmark test sections, and the SOURCE rows — with REQUESTs to E (`stations.e2e.ts`, the stations/landmarks gates in `tests/data.test.ts`) and the `DATA.stations`/`DATA.landmarks` constants flagged to the orchestrator. If the owner supplies logo files before then, rerun `node scripts/data/build-shopping-sprite.mjs` and commit `public/sprites/`.
+
+### Ready-to-paste prompt for the next session
+
+> You are Agent A (tiles) for Round 3 "map detail" of github.com/assadigit/Urbanica.
+> Read AGENTS.md (if present), spec-map-detail.md, agents/AGENT-A-TILES.md, orchestrator/AGENT-RULES.md, orchestrator/CONTRACTS-DETAIL.md and your progress file docs/progress/A-TILES.md (Sessions 1–3 are recorded there, with the measured numbers, the open REQUESTs and this plan). Check you can clone, run, push and open pull requests; if not, say so and stop. Never claim work you did not run.
+>
+> Three other agents work at the same time. Their branches and commits are expected: leave them alone. Use your own worktree and branch agent/a-tiles (fast-forward only; PR #70 and the retirement PR are merged from it — open a new PR, never reopen a merged one). Change only what the ownership manifest lists for Agent A. No force-push. Never weaken a test. Work autonomously; ask only when blocked, in simple English with your suggestion.
+>
+> Your work: merge origin/integration/map-detail into agent/a-tiles. The CBD street tiles are retired (Session 3); stations.geojson and landmarks.geojson remain until B stops loading stations (their progress file says when). If B's native station labels are merged and confirmed by the orchestrator, do the follow-up removal: stations.geojson, landmarks.geojson, the stations/landmarks blocks of config/city.json and the schema, build-stations.mjs, build-landmarks.mjs, the station/landmark test sections in scripts/data/data.test.mjs, the SOURCE rows — with a REQUEST for E's stations.e2e.ts and tests/data.test.ts gates and a note to the orchestrator about the DATA.stations/DATA.landmarks constants. If the owner supplied assets/shopping-logos/*.png, rerun node scripts/data/build-shopping-sprite.mjs and commit public/sprites/. Run npm run lint, npm test, npm run build and node scripts/ci/lane-check.mjs (with GITHUB_BASE_REF=integration/map-detail) and paste the real results in your report.
+>
+> Ending a session: open a pull request against integration/map-detail, update docs/progress/A-TILES.md (done, next, blockers, counts and bytes) and print a ready-to-paste prompt for your next session (it must tell the next session to read agents/AGENT-A-TILES.md and your progress file). If nothing is left, say "Agent A is finished".
+
+### Session 3 postscript (same day, after the push)
+
+The push and PR are done, then the orchestrator moved the integration branch (Session-3 note `07e499b2`, fixture rebuild `fd54664e`, brand-logo workbook `a6f31a2b`), so the branch merged `a6f31a2b` in (commit `fdd1b100`, clean) and re-ran the gates.
+
+- **PR #73 opened**: https://github.com/assadigit/Urbanica/pull/73 — `agent/a-tiles` → `integration/map-detail`, 111 files (+98/−333): 103 street-tile deletions, the builder, and 7 modified files.
+- **REQUEST 5 of the previous session is answered upstream**: the orchestrator rebuilt `tests/fixtures/detail-tiles/` from this lane's published set (real PTV train colours, production tiles, the published shopping index). The Session 3 REQUEST list above was written against this branch's fixture state and is superseded on integration.
+- **CI on the PR**: lint ✓, `npm test` ✗ — exactly REQUEST 1's ENOENT in `tests/data.test.ts` (build and lane-check skipped after it; both exit 0 locally). **E2E on the PR**: 248 passed in the matrix with 24 failures, **every one of them in `tests/e2e/detail.e2e.ts`** — the orchestrator's own diagnosed set ("the opening view eagerly fetches `detail.json`; the detail tile layers render zero pixels at zoom 15 in the fixture area; the overlay-control and bus-sub-toggle gates fail on the same root", owned by B/C/E per `docs/PROGRESS.md`). `stations.e2e.ts` passes. This lane's deletion introduces no e2e regression.
+- **Gates after the merge** (`a6f31a2b` + this lane): data tests **37 passed**; `npm test` — 66 files, **63 passed, 3 failed**: `tests/data.test.ts` (REQUEST 1) plus the two icon-system guards `src/design/icons/{guard,registry}.test.tsx` that main's round added and the orchestrator's note assigns to lane C ("flag C's swatch implementation"); **882 tests passed, 2 failed (both C's), 2 skipped**. Lint: 0 warnings from this lane (one warning in `src/design/ui.css`, lane C's, arrived with the merge). Build exit 0. Lane-check exit 0 against the PR base.
+- The orchestrator's Session-3 note confirms this session's sequencing: "then B's native labels unblock A's CBD-tile removal" — the streets half this PR retires needed only B's source switch (merged); the stations/landmarks half waits for B, as the PR records.

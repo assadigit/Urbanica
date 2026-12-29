@@ -5,7 +5,7 @@
   "description": "Every knob of the data pipeline in scripts/data/. The build scripts contain pipeline logic only; source URLs, licences, thresholds and zooms live here. Semantic invariants that plain JSON Schema cannot express (bbox ordering, tileZooms[0] <= tileZooms[1], the 31 metro names being unique) are checked by scripts/data/data.test.mjs. The retired coverage knobs (metro.extraLgasInsideUrbanGrowthBoundary, metro.bboxWgs84, dropBelowAreaM2, sources.urbanGrowthArea) are rejected: the active coverage is the dissolve of the 31 complete LGA polygons (docs/GEOGRAPHIC-SCOPE.md).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["city", "metro", "geography", "inner", "streets", "stations", "landmarks", "water", "parks", "detail", "transit", "shopping", "userAgent", "simplify", "sources"],
+  "required": ["city", "metro", "geography", "inner", "stations", "landmarks", "water", "parks", "detail", "transit", "shopping", "userAgent", "simplify", "sources"],
   "properties": {
     "$schema": { "type": "string" },
     "city": { "type": "string", "minLength": 1 },
@@ -64,40 +64,6 @@
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
           "description": "Suburbs inside the opening view even though their LGA is not inner (upper case locality names)."
-        }
-      }
-    },
-    "streets": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["label", "bboxWgs84", "osmGrid", "osmApi", "tileZooms", "sourceLayer", "highwayValues"],
-      "properties": {
-        "label": { "type": "string", "minLength": 1 },
-        "bboxWgs84": { "$ref": "#/$defs/bboxWgs84" },
-        "osmGrid": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["cols", "rows"],
-          "properties": {
-            "cols": { "type": "integer", "minimum": 1 },
-            "rows": { "type": "integer", "minimum": 1 }
-          },
-          "description": "The OSM /map fetch grid over the bbox; keep each cell well under the 50k-node API limit."
-        },
-        "osmApi": { "$ref": "#/$defs/httpUrl" },
-        "tileZooms": {
-          "type": "array",
-          "minItems": 2,
-          "maxItems": 2,
-          "items": { "type": "integer", "minimum": 0, "maximum": 22 },
-          "description": "[minZoom, maxZoom]; minZoom <= maxZoom is checked in scripts/data/data.test.mjs."
-        },
-        "sourceLayer": { "type": "string", "pattern": "^[A-Za-z0-9_]+$" },
-        "highwayValues": {
-          "type": "array",
-          "minItems": 1,
-          "items": { "type": "string", "minLength": 1 },
-          "description": "OSM highway tag values kept as streets."
         }
       }
     },
@@ -491,7 +457,7 @@
     "simplify": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["suburbsIntervalM", "lgasIntervalM", "metroIntervalM", "regionalIntervalM", "waterPercent", "parksPercent", "streetsPercent", "precision"],
+      "required": ["suburbsIntervalM", "lgasIntervalM", "metroIntervalM", "regionalIntervalM", "waterPercent", "parksPercent", "precision"],
       "properties": {
         "suburbsIntervalM": { "$ref": "#/$defs/dpIntervalM" },
         "lgasIntervalM": { "$ref": "#/$defs/dpIntervalM" },
@@ -499,7 +465,6 @@
         "regionalIntervalM": { "$ref": "#/$defs/dpIntervalM" },
         "waterPercent": { "$ref": "#/$defs/percent" },
         "parksPercent": { "$ref": "#/$defs/percent" },
-        "streetsPercent": { "$ref": "#/$defs/percent" },
         "precision": {
           "type": "number",
           "exclusiveMinimum": 0,
@@ -510,13 +475,12 @@
     "sources": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["suburbs", "lga", "water", "parks", "streets", "stations", "landmarks", "detail", "gtfs"],
+      "required": ["suburbs", "lga", "water", "parks", "stations", "landmarks", "detail", "gtfs"],
       "properties": {
         "suburbs": { "$ref": "#/$defs/source" },
         "lga": { "$ref": "#/$defs/source" },
         "water": { "$ref": "#/$defs/source" },
         "parks": { "$ref": "#/$defs/source" },
-        "streets": { "$ref": "#/$defs/source" },
         "stations": { "$ref": "#/$defs/source" },
         "landmarks": { "$ref": "#/$defs/source" },
         "detail": { "$ref": "#/$defs/source" },

@@ -19,7 +19,6 @@ npm install                      # mapshaper, geojson-vt, vt-pbf (all in devDepe
 node scripts/data/build-geography.mjs  # geographic products first: parks clips to this coverage
 node scripts/data/build-water.mjs
 node scripts/data/build-parks.mjs
-node scripts/data/build-streets.mjs     # OSM grid fetch; ~40 s; be gentle, it sleeps
 node scripts/data/build-stations.mjs   # same OSM grid, railway stations only
 node scripts/data/build-landmarks.mjs  # same OSM grid, landmark points only
 node scripts/data/build-detail-tiles.mjs  # detail tiles + shopping index; ~11 s from the cached extract
@@ -44,8 +43,6 @@ go to `/tmp`, nothing large lands in the repo.
 | `public/data/qa-report.json` | every gate with its numbers, per-source completeness proofs, logged slivers and partial localities, the independent dissolve comparison, fringe results | 23 KB |
 | `public/data/water.geojson` | 932 polygons: bays, rivers, lakes | 817 KB |
 | `public/data/parks.geojson` | 2450 park polygons | 787 KB |
-| `public/data/streets/{z}/{x}/{y}.pbf` | 102 MVT tiles, zooms 13–16, layer `streets` | 1.1 MB total, max tile 113 KB |
-| `public/data/streets/metadata.json` | bounds, zooms, tile count, bytes, date | — |
 | `public/data/stations.geojson` | 9 railway stations (Point, properties `{name, class}`): the five CBD classics plus the Metro Tunnel stations (State Library, Town Hall, Anzac, North Melbourne) | 1.4 KB |
 | `public/data/landmarks.geojson` | 80 landmark points (Point, properties `{name, class, wikidata?}`): the best-known attractions, museums, galleries, markets, monuments and places of worship in the box | 13 KB raw / 2.2 KB gzipped |
 | `public/data/detail/{z}/{x}/{y}.pbf` | 12,446 MVT version 2 tiles at zooms 14 and 15, layers `roads` (with `kind_detail`), `pois` (26 landmark kinds, `station`/`tram_stop`/`bus_stop`/`taxi`, 16 shop kinds), `water`, `landuse` — every tile whose square touches the 31-council perimeter | 42.2 MB total, largest 75,823 B |
@@ -140,7 +137,7 @@ areas. They are context only; none has any area inside the coverage.
 - **Streets**: Overpass mirrors were busy/refusing; the pipeline uses the OSM
   main API `/map` endpoint in a 3×4 grid (each cell well under the 50k-node
   limit), 1.2 s sleep between cells.
-- **Stations**: same OSM fetch as streets (same grid, same licence). Only
+- **Stations**: the same OSM `/map` grid fetch over the CBD and Southbank box the retired streets build used. Only
   `railway=station` features are kept: nodes become points directly, station
   ways (the CBD stations are mapped as building footprints) become polygon
   centroids. `public_transport=station` without a railway tag is excluded —
@@ -154,7 +151,7 @@ areas. They are context only; none has any area inside the coverage.
   Node and way parsing now lives in `parseOsmXml` in `lib/shared.mjs`, with a
   unit test pinning the failing shape; the rebuilt file moves that one point
   and is byte-identical for the other eight.
-- **Landmarks**: same OSM fetch as streets and stations (same grid, same
+- **Landmarks**: the same OSM `/map` grid fetch as stations (same
   licence). Nodes and ways only — relations are not parsed, like the stations
   build; the five relation-only candidates in the box (Arts Centre and Royal
   Exhibition Building multipolygons, a fire-show "attraction", two minor
@@ -181,33 +178,23 @@ areas. They are context only; none has any area inside the coverage.
   31-LGA coverage (dissolved from `LGA_POLYGON`), so the next parks rebuild
   drops only reserves that lay inside the retired Mitchell ∩ GAIC area.
 
-## Tile consumption (for Agent C)
+## Tile consumption — retired with the CBD street tiles
 
-```js
-new maplibregl.VectorTileSource({
-  tiles: ["/data/streets/{z}/{x}/{y}.pbf"],
-  minzoom: 13, maxzoom: 16, // overzoom above 16
-  // source-layer: "streets"; feature properties: { name: string, class: string }
-});
-```
-
-**Set `bounds` from `metadata.json`** (same directory). On the deployed site
-the SPA fallback (`not_found_handling: single-page-application`) answers every
-unknown path — including a missing `.pbf` — with **200 HTML**, not 404, which
-MapLibre cannot parse. Inside bounds × zooms every tile therefore exists by
-construction: the build script writes all of them, empty ones included.
-`npm test` pins that to the committed files (see below). Local `vite preview`
-differs: it answers 404 for missing files, so test serving on the deployed
-site or with the SPA fallback enabled.
+The CBD-and-Southbank street tiles (`public/data/streets/**`, zooms 13–16)
+are **deleted** (brief item 6): the map's street detail comes from the
+metropolitan tile set in `public/data/detail/` (see "Detail tiles" below), and
+`src/map` no longer reads `/data/streets/*`. `build-streets.mjs` and the
+`streets` block of `config/city.json` are gone with them; nothing in the
+pipeline references either again.
 
 ## Station consumption (for Agent C)
 
 `public/data/stations.geojson` is a plain GeoJSON FeatureCollection of
 Points: properties `{name, class}` (class is always `"station"` today —
 `config.stations.railwayValues` drives it). Fetch it from
-`/data/stations.geojson`; every point sits inside the streets
-`metadata.json` bounds box, so it can ride the same zoom visibility window
-as the street layer.
+`/data/stations.geojson`; every point sits inside the CBD and Southbank box
+(`config.stations.bboxWgs84`, the same box the landmarks cover), so it can
+ride the same zoom visibility window the street layer used.
 
 ## Landmark consumption (for a later round; no map layer uses it yet)
 
@@ -216,8 +203,8 @@ Points: properties `{name, class, wikidata?}` — `class` is one of
 `attraction`, `museum`, `gallery`, `market`, `monument`, `place-of-worship`
 (driven by `config.landmarks.classRules`), and `wikidata` is present only
 where OSM carries one. Fetch it from `/data/landmarks.geojson`; every point
-sits inside the streets `metadata.json` bounds box (the same CBD and
-Southbank detail area), and there are at most
+sits inside the CBD and Southbank box (`config.landmarks.bboxWgs84`, the
+same box the stations cover), and there are at most
 `config.landmarks.maxFeatures` (80) features.
 
 ## Detail tiles, shopping index and transit lines (map-detail round)
@@ -292,18 +279,21 @@ independently) so a bad quarter's file fails `npm test` before it ships.
 Data gates are split by lane, both run with `npm test` (vitest; no network,
 no build):
 
-- `tests/data.test.ts` (Agent A) — the product gates on the shipped files:
+- `tests/data.test.ts` (Agent E's file; product gates on the shipped files) —
   suburbs carry the `SuburbProps` contract with unique ids and
-  `melbourne`/`carlton` present, water/parks are polygon collections, every
-  street tile decodes with the `streets` source layer, metadata matches the
-  tiles on disk, each file under 25 MiB.
+  `melbourne`/`carlton` present, water/parks are polygon collections; the
+  CBD street-tile gates are retired with `public/data/streets/` (REQUEST to
+  lane E in docs/progress/A-TILES.md: the `read()` at the describe callback's
+  top level runs during collection, so the file fails with ENOENT until its
+  "street tiles" describe is deleted).
 - `scripts/data/data.test.mjs` (this lane) — what the build owns:
   - `config/city.json` validates against `config/city.schema.json`
     (validator included, no extra dependency) and satisfies semantic
     invariants JSON Schema cannot express (bbox ordering, zoom ordering,
     the canonical 31 metro LGAs and nothing else under `metro`, inner LGAs ⊆
     metro LGAs); the retired knobs (`metro.extraLgasInsideUrbanGrowthBoundary`,
-    `metro.bboxWgs84`, `dropBelowAreaM2`, `sources.urbanGrowthArea`) and a 32nd
+    `metro.bboxWgs84`, `dropBelowAreaM2`, `sources.urbanGrowthArea`, the
+    `streets` block, `sources.streets`, `simplify.streetsPercent`) and a 32nd
     LGA are rejected by the schema;
   - `scripts/data/geography.test.mjs` — the geographic gates of spec §6.1–§6.3
     on the shipped files: 31 LGAs with the canonical names, the perimeter equals
@@ -324,12 +314,10 @@ no build):
     the confirmed landmarks (Queen Victoria Market, Royal Exhibition
     Building, La Trobe Reading Room) plus every promoted headliner are
     pinned in `landmarks.geojson`;
-  - sizes: every file under 5 MiB and the whole `public/data` directory
-    under 25 MiB;
-  - **streets serving: every tile within `metadata.json` bounds × zooms
-    exists** — a missing tile would get the SPA fallback's 200 HTML, which
-    MapLibre cannot parse. A's decode test only sees tiles that exist, so
-    this coverage check is the guard against the builder ever skipping one.
+  - sizes: the map-detail contract §6 budgets — every file under 1 MB, at
+    most 15,000 files under `public/data/`, the detail set under 70 MB,
+    transit under 3 MB, `shopping.json` under 500 KB, zooms 14–15 only under
+    `public/data/detail/`.
 
 Tile decode verification offline (not part of `npm test`): the devDependencies
 `pbf` and `@mapbox/vector-tile` decode any `.pbf` directly.
