@@ -101,6 +101,17 @@ import { theme } from "./theme";
 /** The only interactive layers: hover, click and selection of localities. */
 export const interactiveLayerIds = [suburbsFillLayerId] as const;
 
+/**
+ * Absolute URL for the shopping sprite: MapLibre rejects a relative sprite
+ * URL ("Invalid sprite URL … must be absolute"), the same rule the tile
+ * protocol follows (src/map/tileProtocol.ts `absoluteUrl`). Node (the
+ * unit tests) has no origin and keeps the path as built.
+ */
+export const absoluteSpriteUrl = (path: string): string =>
+	typeof window === "undefined"
+		? path
+		: `${new URL(window.location.href).origin}${path}`;
+
 /** Extra runtime inputs of the style beyond the phased datasets. */
 export type StyleInputs = {
 	/** the lazily loaded transit line files (empty until their zoom) */
@@ -201,7 +212,11 @@ export function buildStyle(
 		// layer exists (spec §7.4). The diffed setStyle applies the change
 		// as a `setSprite` command when the index lands.
 		...(shopping
-			? { sprite: [{ id: SHOPPING_SPRITE_ID, url: shoppingSprite }] }
+			? {
+					sprite: [
+						{ id: SHOPPING_SPRITE_ID, url: absoluteSpriteUrl(shoppingSprite) },
+					],
+				}
 			: {}),
 		sources: builtSources,
 		layers: withOverlayVisibility(layers, inputs.overlays),

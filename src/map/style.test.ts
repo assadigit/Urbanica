@@ -28,7 +28,12 @@ import {
 } from "../layers/transit";
 import { OVERLAY_LAYERS, hiddenLayerIds } from "./overlayGroups";
 import type { Overlays } from "../core/store";
-import { buildStyle, interactiveLayerIds, layerOrder } from "./style";
+import {
+	absoluteSpriteUrl,
+	buildStyle,
+	interactiveLayerIds,
+	layerOrder,
+} from "./style";
 import { theme } from "./theme";
 
 /** Synthetic detail-tile metadata: the bounds are a test rectangle, not the tile set's. */
@@ -233,8 +238,10 @@ describe("layer order (CONTRACTS §5.1, CONTRACTS-DETAIL §4)", () => {
 		expect(buildStyle(full).sprite).toBeUndefined();
 		expect(buildStyle(full, { shopping: null }).sprite).toBeUndefined();
 		// with data: the sprite array, the shopping id over its base URL
+		// (Node has no origin — the browser absolutizes, see the helper)
 		const sprite = buildStyle(full, { shopping: fixtureShopping }).sprite;
 		expect(sprite).toEqual([{ id: "shopping", url: "/sprites/shopping" }]);
+		expect(absoluteSpriteUrl("/sprites/shopping")).toBe("/sprites/shopping");
 	});
 
 	it("only suburbs-fill is interactive", () => {
