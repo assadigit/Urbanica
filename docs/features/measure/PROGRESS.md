@@ -36,10 +36,20 @@ Gates on this branch: `npm run lint` clean, `npm test` 52 files / 618 passed (40
 - The strings helper is called `tm`, not `t`: the existing test `src/i18n/index.test.ts` scans every `t("…")` call under `src/` and requires those keys in `src/i18n/en.ts`, which this feature may not edit.
 - Three files beyond the §5 list: `keyboard.ts` and `layout.ts` (pure logic, kept out of the components so it can be unit-tested) and `fakeMap.ts` (test double).
 
-## Gate before Phase 2
+## Gate before Phase 2 — closed on 29 December 2026 (not built)
 
-Not checked yet — this file is written at the end of Phase 1.
+Checked after the Phase 1 push, as §7 asks. `origin/main` was `6ff2d57` at the time.
 
-## Phase 2
+| Branch | `git rev-list --count origin/main..<branch> -- src/map/MapCanvas.tsx` |
+|---|---|
+| `origin/integration/visual-fidelity` | **2** |
+| `origin/agent/b-map-fidelity` | **2** |
+| `origin/agent/e-qa-fidelity` | **2** |
 
-Not started.
+Every result must be 0. The two commits are `f29a6a5` (lock markers on regional councils) and `cc0dd05` (central-city pill and leader reach), shared by all three branches.
+
+Open pull requests that change `src/map/MapCanvas.tsx`: **#48** `integration/visual-fidelity` → `main` ("Visual fidelity & spec compliance"), head `e79e535`, which changes the file by +24/−13 among 117 files.
+
+Result: the visual round is still changing `MapCanvas.tsx`, so Phase 2 is **not started**. `MapCanvas.tsx` is untouched on this branch; the three changes, `tests/e2e/measure.e2e.ts`, the evidence screenshots, the pull request, the merge and the live check all wait until the gate is re-run and every count is 0 with no open pull request touching the file.
+
+Note for whoever picks this up: `origin/main` moved from `38ef9ad` to `6ff2d57` while Phase 1 was being built (a content branch merged). The spec's Phase 2 starts with `git merge origin/main`; that merge has not been done yet, so the Phase 1 gates were run against the tree at `38ef9ad`.
