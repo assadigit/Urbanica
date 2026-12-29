@@ -13,6 +13,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { useMap } from "react-map-gl/maplibre";
 import { measureLabel, placeGreedy, pointSlots, rectInsideViewport } from "../../map/labelPlacement";
 import { clearOwnLabels, labelFrame, placeLabel, rectsOverlap, useOverlayUpdate } from "../../map/overlay";
+import { detailSourceId } from "./index";
 import { LABEL_MIN_ZOOM, landmarkRank, shoppingRank, textAABB, toNamePoints, toStreetCandidates, type NamePoint, type StreetCandidate } from "./labels";
 
 /** Point symbol clears the dot/pin (not the 44 px hit area). */
@@ -21,6 +22,29 @@ const GAP = 8;
 const MAX_POINTS = 28;
 const MAX_STREETS = 24;
 const RECOMPUTE_MS = 120;
+
+/**
+ * Recompute when the camera settles, when the detail source has loaded a
+ * batch of tiles, and when the map goes idle. A camera jump fires its
+ * moveend before the new tiles arrive, so moveend alone would read an
+ * empty layer and never run again (Agent B's Session 1 blocker).
+ */
+function useRecompute(map: ReturnType<typeof useMap>["current"], recompute: () => void): void {
+	useEffect(() => {
+		if (!map) return;
+		const onData = (event: { sourceId?: string; isSourceLoaded?: boolean }) => {
+			if (event.sourceId === detailSourceId && event.isSourceLoaded) recompute();
+		};
+		map.on("moveend", recompute);
+		map.on("sourcedata", onData);
+		map.on("idle", recompute);
+		return () => {
+			map.off("moveend", recompute);
+			map.off("sourcedata", onData);
+			map.off("idle", recompute);
+		};
+	}, [map, recompute]);
+}
 
 /** A point-label pass over the given rendered layers. */
 export function PointLabels({ owner, layers, rank, className, max = MAX_POINTS }: { owner: string; layers: string[]; rank: (p: Record<string, unknown>) => number; className: string; max?: number }) {
@@ -87,11 +111,7 @@ export function PointLabels({ owner, layers, rank, className, max = MAX_POINTS }
 		update();
 	}, [points, update]);
 	useOverlayUpdate(map, update);
-	useEffect(() => {
-		if (!map) return;
-		map.on("moveend", recompute);
-		return () => { map.off("moveend", recompute); };
-	}, [map, recompute]);
+	useRecompute(map, recompute);
 
 	return (
 		<div className={`${className}s point-labels`} aria-hidden="true">
@@ -104,10 +124,17 @@ export function PointLabels({ owner, layers, rank, className, max = MAX_POINTS }
 	);
 }
 
-export const StationLabels = () => <PointLabels owner="stations" layers={["detail-station-dot"]} rank={() => 0} className="station-label" />;
-export const LandmarkLabels = () => <PointLabels owner="landmarks" layers={["detail-landmark-dot"]} rank={(p) => landmarkRank(p.class)} className="landmark-label" />;
+const STATION_LAYERS = ["detail-station-dot"];
+const LANDMARK_LAYERS = ["detail-landmark-dot"];
 /** Supermarkets are never named: the pass reads only the pin and fruit-vegetable layers, never detail-supermarket-dot. */
-export const ShoppingLabels = () => <PointLabels owner="shopping" layers={["detail-shopping-pin", "detail-fruit-veg-dot"]} rank={(p) => shoppingRank(p.kind)} className="shopping-label" />;
+const SHOPPING_LAYERS = ["detail-shopping-pin", "detail-fruit-veg-dot"];
+const stationRank = () => 0;
+const landmarkPriority = (p: Record<string, unknown>) => landmarkRank(p.class);
+const shoppingPriority = (p: Record<string, unknown>) => shoppingRank(p.kind);
+
+export const StationLabels = () => <PointLabels owner="stations" layers={STATION_LAYERS} rank={stationRank} className="station-label" />;
+export const LandmarkLabels = () => <PointLabels owner="landmarks" layers={LANDMARK_LAYERS} rank={landmarkPriority} className="landmark-label" />;
+export const ShoppingLabels = () => <PointLabels owner="shopping" layers={SHOPPING_LAYERS} rank={shoppingPriority} className="shopping-label" />;
 
 /** Street names along named freeways, arterials and streets; majors first. */
 export function StreetLabels() {
@@ -121,7 +148,6 @@ export function StreetLabels() {
 		if (!map) return;
 		last.current = performance.now();
 		lastZoom.current = map.getZoom();
-		last.current = performance.now();
 		const present = ["detail-freeway-fill", "detail-arterial-fill", "detail-street-fill"].filter((id) => map.getLayer(id));
 		const features = present.length ? map.queryRenderedFeatures(undefined, { layers: present }) : [];
 		setCandidates(toStreetCandidates(features as never[], (lngLat) => map.project(lngLat)));
@@ -173,11 +199,7 @@ export function StreetLabels() {
 		update();
 	}, [candidates, update]);
 	useOverlayUpdate(map, update);
-	useEffect(() => {
-		if (!map) return;
-		map.on("moveend", recompute);
-		return () => { map.off("moveend", recompute); };
-	}, [map, recompute]);
+	useRecompute(map, recompute);
 	return (
 		<div className="street-labels" aria-hidden="true">
 			{candidates.map((candidate) => (
