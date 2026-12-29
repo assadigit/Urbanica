@@ -130,7 +130,7 @@ test.describe("touch targets ≥ 44 px on phone (CONTRACTS §5.2, §6)", () => {
     for (const marker of await listVisible(page, ".centre-marker[data-centre-id]", ["data-centre-id"])) {
       check(`centre marker ${marker.attrs["data-centre-id"]}`, marker.box);
     }
-    for (const name of ["Zoom in", "Zoom out"]) check(name, await page.getByRole("button", { name }).boundingBox());
+    for (const name of ["Zoom in", "Zoom out", "Metropolitan view"]) check(name, await page.getByRole("button", { name }).boundingBox());
     const sheet = page.getByTestId("bottom-sheet");
     if (await sheet.isVisible().catch(() => false)) {
       const toggle = sheet.locator("button[aria-expanded]").first();
@@ -161,16 +161,25 @@ test.describe("touch targets ≥ 44 px on phone (CONTRACTS §5.2, §6)", () => {
 });
 
 test.describe("contrast — WCAG 2.2 AA (CONTRACTS §6, spec §10)", () => {
-  test("map labels and the callout reach 4.5:1 against the map's land tone", async ({ page }) => {
+  test("map labels reach 4.5:1 against the map's land tone; the callout against its own pill", async ({ page }) => {
     await openOverview(page);
     const surfaces = await mapSurfaces(page);
     const results: string[] = [];
-    for (const selector of [".lga-label[data-lga-id]", ".cbd-callout", ".centre-label[data-centre-id]"]) {
+    for (const selector of [".lga-label[data-lga-id]", ".centre-label[data-centre-id]"]) {
       for (const surface of surfaces) {
         const ratio = await contrastAgainst(page, selector, surface);
         if (ratio !== null) results.push(`${selector} on ${surface}: ${ratio.toFixed(2)}`);
         if (ratio !== null) expect(ratio, `${selector} contrast on ${surface}`).toBeGreaterThanOrEqual(4.5);
       }
+    }
+    // the callout is a navy pill with white text (round-2 palette amendment):
+    // its ground is its own background, not the map — the way axe pairs text
+    // with its nearest opaque surface
+    const callout = await page.evaluate(uiContrast, ".cbd-callout");
+    expect(callout.length, "the callout is visible and sits on an opaque pill").toBeGreaterThan(0);
+    for (const item of callout) {
+      results.push(`.cbd-callout on its pill ${item.surface}: ${item.ratio.toFixed(2)}`);
+      expect(item.ratio, `.cbd-callout text on its own pill (${item.colour} on ${item.surface})`).toBeGreaterThanOrEqual(4.5);
     }
     await flyToLocalityBand(page, "carlton");
     for (const surface of surfaces) {

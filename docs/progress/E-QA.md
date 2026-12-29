@@ -1,8 +1,120 @@
 # Agent E — QA, accessibility & visual regression
 
-Branch `agent/e-qa` · worktree `worktrees/e-qa` · base: contract commit `geo-map/1.0` on `integration/geographic-integrity`.
+Round 1: branch `agent/e-qa` · worktree `worktrees/e-qa` · base: contract commit `geo-map/1.0` on `integration/geographic-integrity`. Round 2: branch `agent/e-qa-fidelity` · worktree `worktrees/e3-qa` · base `main` `ed4de8e` + brief `0c6a432`, PR against `integration/visual-fidelity`.
 
 Report format: `orchestrator/AGENT-RULES.md` §6. This file belongs to this agent only.
+
+## Round 2 — Session 2 (2026-12-29): integrated pass on `integration/visual-fidelity` `98ae54f`
+
+### 1. Status
+
+**AGENT E — DONE (session 2).** Every gate of this lane is green on the integrated tree except the budget gate, which sits at this sandbox's noise floor (1 of 3 standalone runs under 6 s). Firefox and WebKit were not run locally (no Firefox build after the sandbox reset). No open product defect from this lane; two REQUESTs for the orchestrator (budget authority, evidence limit).
+
+### 2. Base / branch / worktree
+
+`main` `ed4de8e` + `0c6a432` + `origin/integration/visual-fidelity` `98ae54f` (B #47, C #44, lane-check join), merged without rebase (`1a9d8c1`) · branch `agent/e-qa-fidelity` · worktree `worktrees/e3-qa`.
+
+### 3. Files created / modified (session 2)
+
+Modified: `tests/e2e/helpers.ts` (Mercator inverse `atan(sinh(y))` — B's REQUEST 4), `tests/e2e/a11y.e2e.ts` (callout contrast against the pill's own background — B's note 5; the reset button in the 44 px gate), `docs/SPEC-COMPLIANCE.md` (re-scored from this run), `docs/QA-REPORT.md` (§R2 session 2), `docs/qa/*` (refreshed on the merged tree), `docs/progress/E-QA.md`. Evidence: `docs/progress/evidence/E-QA/98ae54f-after-overview-{canvas-1280x800,390x844}.png` (replacing two round-1 overview captures that showed the same product state as the `0c6a432-before-*` pair; the folder stays at 10 files).
+
+### 4. Summary and decisions
+
+- The two harness corrections from Agent B's review were applied before the run. With the corrected inverse the lock-marker gate unprojects Mitchell to inside Mitchell Shire, 4.8 km outside the perimeter.
+- The R3 finding (phone pill over the Box Hill / Ringwood dots) **does not reproduce** on the merged tree: 32 overlays / 0 overlapping pairs at 390×844.
+- The compliance matrix was re-scored row by row from this run; 9 `fail` rows and 20 `partial` rows moved to `pass`; the central-city outline rows stay `blocked`.
+- A tally slip in session 1's report is corrected: the base-tree audit was 157 rows — 100 pass / 39 partial / 9 fail / 9 blocked (it said 158 / 40).
+- The regional tone's "levels below white" is now quoted as the lowest channel of the median pixel (15 for `#f0f2f5`, the manifest's `belowWhite`); session 1 quoted the blue channel alone (10). The tolerance (≥ 4) is unchanged.
+
+### 5. Commands run and results (verbatim, integrated tree)
+
+`npm run lint` exit 0 — 159 files, 0 errors, 0 warnings · `npm test` exit 0 — 47 files, 466 passed, 1 skipped · `npm run build` exit 0 — `index-D0fMLvNt.js` 400,438 bytes, `MapCanvas-DfdTKUVK.js` 1,094,960 bytes · Chromium both projects (`E2E_PORT=4180`) — **74 passed, 3 skipped, 1 failed** (8.2 min; the failure is the budget gate at 6120 ms inside the parallel suite) · budget ×3 alone — **5757 (pass) / 6263 / 7187 ms** against 6000, load averages 0.61 / 0.86 / 1.04 before the runs · `node scripts/e2e/visual.mjs --port 4180` — 28 captured, 0 unavailable, 0 errors, 31 files, 8.34 MB, one evidence-budget failure (`transition-390x844.png` 416,626 bytes > 409,600) · Firefox / WebKit — not run (no Firefox build cached).
+
+### 6. Tests, screenshots and evidence
+
+`docs/QA-REPORT.md` §R2-S2 (integrated numbers, pixel samples, contrast table, budget runs, controls, open items) · `docs/SPEC-COMPLIANCE.md` (157 rows: 129 pass / 19 partial / 0 fail / 9 blocked) · `docs/qa/manifest.json` (`scenery`: bay `#cfe2f5` 100 % blue, park 49 / 51 / 37 % green, regional `#f0f2f5`, land `#f5f4ec`) · evidence before/after pair `0c6a432-before-*` / `98ae54f-after-*`.
+
+### 7. Sources, retrieval dates, limitations
+
+No new geographic claim. Limitations: Chromium 143.0.7499.4 only; Firefox and WebKit not run locally; the budget gate is not decidable in this sandbox; the Hoddle Grid outline stays blocked (`docs/CONTEXT-SOURCES.md` §4).
+
+### 8. Commits and PR
+
+`1a9d8c1` (merge), the harness-correction commit and this report's commit (see the PR). PR https://github.com/assadigit/Urbanica/pull/45.
+
+### 9. REQUESTs and findings for the orchestrator
+
+1. **Budget gate:** decide on CI's number — this sandbox spans the 6 s bar for the same build (E 5757 / 6263 / 7187 ms; B 5669–6292 ms; previous round on an idle sandbox 5467–5600 ms).
+2. **Evidence limit (`orchestrator/AGENT-RULES.md` §4):** `docs/qa/transition-390x844.png` is 416,626 bytes against 409,600 — raise the limit for the 2× phone captures or ask for 1× phone captures. A lossless recompression saves only 1 % (tried), so the file is kept as captured and the harness reports the failure.
+3. **Browser gates:** Firefox and WebKit are CI-only this round.
+4. Closed from session 1: R1 (sources registered — `scenery.e2e.ts` green), R3 (callout pass order — overlap gate green on the phone), R4 (lock markers and the reset — palette gates green), the lane-check REQUEST (joined in `98ae54f`).
+
+### 10. Risks and follow-up
+
+The park window at the phone overview is 12×16 device px; the residual check (≤ 1 px) will flag a changed marker anchoring or opening fit rather than sample silently. The budget and the browser gates need CI.
+
+### 11. Exact next step
+
+None for this lane once the orchestrator merges PR #45 and rules on the two REQUESTs. If any lane lands further map changes: re-run lint / test / build, Chromium both projects, the budget ×3 and the visual harness, and refresh `docs/QA-REPORT.md` §R2-S2 and the matrix.
+
+---
+
+## Round 2 — Session 1 (2026-12-29): regression gates and the compliance audit on the base tree
+
+### 1. Status
+
+**AGENT E — DONE (session 1).** Gates and audit built and run on the base tree; the scenery and palette gates fail there by design until Agent B's PR merges (numbers in §5). Two product findings for the orchestrator (R1 is the known regression, R3 is new). Session 2 re-runs everything on the integrated tree.
+
+### 2. Base / branch / worktree
+
+`main` `ed4de8e` (geographic-integrity round) + `0c6a432` (round-2 brief) · branch `agent/e-qa-fidelity` · worktree `worktrees/e3-qa`.
+
+### 3. Files created / modified
+
+Created: `tests/e2e/scenery.e2e.ts`, `tests/e2e/palette.e2e.ts`, `docs/SPEC-COMPLIANCE.md`, `docs/qa/overview-canvas-{1024x768,1280x800,390x844}.png`, `docs/progress/evidence/E-QA/0c6a432-before-*.png` (2).
+Modified: `scripts/e2e/lib/dom.mjs` (marker anchors, canvas-only capture, in-page PNG sampling and pixel classes, transition durations), `scripts/e2e/visual.mjs` (scenery readings in the manifest, canvas-only overview captures), `tests/e2e/helpers.ts` (`openOverview`, `openSurface`, `fitProjection`, `sampleCanvas`), `tests/e2e/overview.e2e.ts` (overlap gates; shared `openSurface`), `docs/QA-REPORT.md` (round-2 section R2, §9 tolerances), `docs/qa/*` (refreshed on this tree: 28 captures + manifest with scenery readings).
+
+### 4. Summary and decisions
+
+- **Regression gates look at the canvas, not the DOM.** The view's projection is fitted from the visible `.centre-marker[data-centre-id]` boxes (CONTRACTS §5.2 hooks) and the shipped `strategic-centres.geojson` — no import from `src/map/**`, no map instance; residuals ≤ 1 CSS px (measured ≤ 0.0001). The DOM overlays are hidden (visibility only), the page is screenshotted, the PNG is decoded in the page (`<img>` → 2D canvas → `getImageData`), pixels are classified at projected coordinates. Tolerances: `tests/e2e/scenery.e2e.ts` header and `docs/QA-REPORT.md` §9.
+- **Sample points are verified against the shipped polygons at test time.** Two corrections to the brief's coordinates: Royal Park ≈ [144.955, −37.781] is in a hole of the shipped polygon (and under the "Melbourne" council label at the desktop overview) → the gate samples the park's deepest interior point [144.95305, −37.78451]; "Mitchell ≈ [144.72, −37.40]" is inside Macedon Ranges Shire → the gate names the shire it finds.
+- **Calibration:** the tolerances were set against a scratch copy of `main` with only the two source registrations added (never committed); the readings are quoted as "calibration build" in the QA report, not as product claims.
+- **Station dots are not pixel-gated** (paint from zoom 14; no public camera move frames the CBD grid deterministically — measured both recipes). The bay gate fails whenever the shared style update is rejected; `stations.e2e.ts` keeps the label gate.
+- **Land "distinct from white"** is gated as a floor (≥ 8 levels below white in some channel); the amendment's value is Agent B's.
+
+### 5. Commands run and results (verbatim, this tree)
+
+`npm run lint` exit 0 — 149 files, 0 errors, 0 warnings · `npm test` exit 0 — 44 files, 403 passed, 1 skipped · `npm run build` exit 0 (`index-CL328e7K.js` 396,532 bytes; `MapCanvas-CBuOGZmz.js` 1,088,814 bytes) · `E2E_PORT=4180 npx playwright test --project=chromium-desktop --project=chromium-phone` exit 1 — **63 passed, 3 skipped, 12 failed** (9.1 min): scenery ×4, painted-fill contrast ×2, reset ×2, reduced motion with the new controls ×2 (all expected until B lands), overview overlap on the phone ×1 (**R3**), budget ×1 · budget ×3 alone — **8225 / 9699 / 9561 ms (fail at 6000)** with Agent B's suite on the same 2 CPUs (load 4.8); not comparable with the previous 5467–5600 ms · `node scripts/e2e/visual.mjs --port 4180` — 28 captured, 0 unavailable, 0 errors, 31 files, 5.93 MB · Firefox / WebKit: not run this session.
+
+### 6. Tests, screenshots and evidence
+
+`docs/QA-REPORT.md` §R2 (readings table, gates, findings, tolerances) · `docs/SPEC-COMPLIANCE.md` (157 rows: 100 pass / 39 partial / 9 fail / 9 blocked; the first report said 158 / 40 — a tally slip) · `docs/qa/manifest.json` (`scenery` per overview capture: bay white 1.0, park green 0, regional `#ffffff`) · `docs/progress/evidence/E-QA/0c6a432-before-overview-canvas-1280x800.png` (no bay, no parks, no regional context) and `0c6a432-before-overview-390x844.png` (R3).
+
+### 7. Sources, retrieval dates, limitations
+
+No new geographic claim: sample points were verified by point-in-polygon against the shipped files (water, parks, regional-context, metro-boundary); the regional point's shire is read from `regional-context-lgas.geojson`. Limitations: Chromium 143.0.7499.4 only (the sandbox build); budget not measurable under the current sandbox load; the Hoddle Grid outline stays blocked (`docs/CONTEXT-SOURCES.md` §4).
+
+### 8. Commits and PR
+
+Commits `03a68db` (gates), `a7ca6a2` (docs) and this report's commit. PR https://github.com/assadigit/Urbanica/pull/45 (`agent/e-qa-fidelity` → `integration/visual-fidelity`).
+
+### 9. REQUESTs and findings for the orchestrator
+
+- **REQUEST (lane check):** add `docs/SPEC-COMPLIANCE.md` to Agent E in `orchestrator/OWNERSHIP-MANIFEST.md` (table row next to `docs/QA-REPORT.md`) and to `pack.e` in `scripts/ci/lane-check.mjs` (`"docs/SPEC-COMPLIANCE.md",`). The round-2 brief assigns the file to this lane, but `scripts/ci/lane-check.mjs` (diff against the PR base) still rejects it; this PR carries the file and will fail that check until the two orchestrator-owned files list it.
+- **R1 (known):** register the `water` and `parks` sources — Agent B.1. `scenery.e2e.ts` turns green when it lands.
+- **R3 (new, product):** on `main` at 390×844 the "Melbourne central city" pill covers the Box Hill and Ringwood marker dots (`overview.e2e.ts › at the overview no council label, callout, centre label or marker dot overlaps another`, phone project). Agent B: the callout should yield to the markers' rectangles (registry order) or pick a slot that leaves the dots visible.
+- **R4:** lock markers (`aria-label="Outside current MVP coverage"`) and the "Metropolitan view" button are gated by their literal names; the gates fail with a clear message until they ship.
+- **Brief §3.B.8 / E.1 coordinates:** Royal Park and "Mitchell" as above.
+
+### 10. Risks and follow-up
+
+The park window at the phone overview is 12×16 device px — a change to the marker anchoring, the opening fit or the label placement will move the fit and the window, and the residual check (≤ 1 px) will say so. The budget needs an idle sandbox or CI. Re-score `docs/SPEC-COMPLIANCE.md` after B and C merge.
+
+### 11. Exact next step
+
+When the orchestrator confirms B's and C's PRs are on `origin/integration/visual-fidelity`: `git merge origin/integration/visual-fidelity`, then `npm run lint && npm test && npm run build`, `E2E_PORT=4180 npx playwright test --project=chromium-desktop --project=chromium-phone` (expect the scenery, palette, lock, reset and overlap gates green), the budget gate ×3 on an idle sandbox, `node scripts/e2e/visual.mjs --port 4180`, then update `docs/QA-REPORT.md` §R2.3 with the integrated numbers and re-score the compliance matrix.
+
+---
 
 ## Session 2 (2026-12-29) — integrated pass
 
