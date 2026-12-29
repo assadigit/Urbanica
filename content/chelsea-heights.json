@@ -1,0 +1,35 @@
+{
+  "suburbId": "chelsea-heights",
+  "guideLine": {
+    "status": "draft",
+    "value": "Inland suburb on the former Isles of Wannarkladdin, high ground of Carrum Carrum Swamp",
+    "source": "https://en.wikipedia.org/wiki/Chelsea_Heights,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Isles of Wannarkladdin",
+      "source": "https://en.wikipedia.org/wiki/Chelsea_Heights,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Bayside Trail, 43km cycling",
+      "source": "https://en.wikipedia.org/wiki/Chelsea_Heights,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

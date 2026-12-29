@@ -1,0 +1,41 @@
+{
+  "suburbId": "seaford",
+  "guideLine": {
+    "status": "draft",
+    "value": "Beachside suburb on Port Phillip with a continuous natural foreshore reserve and wetlands",
+    "source": "https://en.wikipedia.org/wiki/Seaford,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Keast Park café",
+      "source": "https://en.wikipedia.org/wiki/Seaford,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Seaford, Kananook stations; buses",
+      "source": "https://en.wikipedia.org/wiki/Seaford,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Foreshore Reserve, Seaford Wetlands",
+      "source": "https://en.wikipedia.org/wiki/Seaford,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Wetlands birdwatching; migratory birds",
+      "source": "https://en.wikipedia.org/wiki/Seaford,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

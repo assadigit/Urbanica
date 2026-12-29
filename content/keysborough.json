@@ -1,0 +1,44 @@
+{
+  "suburbId": "keysborough",
+  "guideLine": {
+    "status": "draft",
+    "value": "Large suburb from 1960s housing to 2000s estates, with market gardens to the south",
+    "source": "https://en.wikipedia.org/wiki/Keysborough",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Parkmore Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Keysborough",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Mostly separate houses",
+      "source": "https://en.wikipedia.org/wiki/Keysborough",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; SmartBus Springvale Road",
+      "source": "https://en.wikipedia.org/wiki/Keysborough",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Haileybury College campus",
+      "source": "https://en.wikipedia.org/wiki/Keysborough",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Buses only; no trains",
+      "source": "https://en.wikipedia.org/wiki/Keysborough",
+      "date": "2026-12-29"
+    }
+  }
+}

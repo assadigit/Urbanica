@@ -1,0 +1,41 @@
+{
+  "suburbId": "waterways",
+  "guideLine": {
+    "status": "draft",
+    "value": "Man-made wetland suburb, 20% parkland and 40% water, between two conservation areas",
+    "source": "https://en.wikipedia.org/wiki/Waterways,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing estate, 2000-2011",
+      "source": "https://en.wikipedia.org/wiki/Waterways,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Mornington Peninsula Freeway, west",
+      "source": "https://en.wikipedia.org/wiki/Waterways,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Lagoons, wildlife sanctuary",
+      "source": "https://en.wikipedia.org/wiki/Waterways,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Birdwatching, 105 species",
+      "source": "https://en.wikipedia.org/wiki/Waterways,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "croydon-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb 31 km east of Melbourne, developed 1960s–1980s, with parks and cycling paths",
+    "source": "https://en.wikipedia.org/wiki/Croydon_North,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shopping strips, Maroondah Highway",
+      "source": "https://en.wikipedia.org/wiki/Croydon_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1960s–1980s housing, recent subdivisions",
+      "source": "https://en.wikipedia.org/wiki/Croydon_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 670/671/664; V/Line coach",
+      "source": "https://en.wikipedia.org/wiki/Croydon_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Brushy Creek, parks, paths",
+      "source": "https://en.wikipedia.org/wiki/Croydon_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "V/Line Mansfield coach stop",
+      "source": "https://en.wikipedia.org/wiki/Croydon_North,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

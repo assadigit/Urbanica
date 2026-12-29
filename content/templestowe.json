@@ -1,0 +1,41 @@
+{
+  "suburbId": "templestowe",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb on the Yarra River, 16 km north-east, with parklands and rural-residential 'urban forest' blocks",
+    "source": "https://en.wikipedia.org/wiki/Templestowe",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural-residential blocks, 'urban forest'",
+      "source": "https://en.wikipedia.org/wiki/Templestowe",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; SmartBus 905",
+      "source": "https://en.wikipedia.org/wiki/Templestowe",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Yarra River, Pontville Homestead",
+      "source": "https://en.wikipedia.org/wiki/Templestowe",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Westerfolds Park",
+      "source": "https://en.wikipedia.org/wiki/Ruffey_Lake_Park",
+      "date": "2026-12-29"
+    }
+  }
+}

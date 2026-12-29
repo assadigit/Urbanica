@@ -1,0 +1,44 @@
+{
+  "suburbId": "bayswater",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential and industrial Knox suburb on the Belgrave line, known for its Train Park playground",
+    "source": "https://en.wikipedia.org/wiki/Bayswater,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Bayswater Village, Mountain High",
+      "source": "https://en.wikipedia.org/wiki/Bayswater,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Residential and industrial suburb",
+      "source": "https://en.wikipedia.org/wiki/Bayswater,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Belgrave line; Bayswater station",
+      "source": "https://en.wikipedia.org/wiki/Bayswater,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Bayswater Park reserve",
+      "source": "https://en.wikipedia.org/wiki/Bayswater,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Train Park playground",
+      "source": "https://en.wikipedia.org/wiki/Bayswater,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

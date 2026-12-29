@@ -1,0 +1,44 @@
+{
+  "suburbId": "warrandyte",
+  "guideLine": {
+    "status": "draft",
+    "value": "Yarra River gold-rush town, 24 km north-east, site of Victoria's first gold discovery, 1851",
+    "source": "https://en.wikipedia.org/wiki/Warrandyte",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Restaurants, tearooms, artists' community",
+      "source": "https://en.wikipedia.org/wiki/Warrandyte",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Colonial-period buildings, large properties",
+      "source": "https://en.wikipedia.org/wiki/Warrandyte",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Primarily car; buses",
+      "source": "https://en.wikipedia.org/wiki/Warrandyte",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Warrandyte State Park",
+      "source": "https://en.wikipedia.org/wiki/Warrandyte",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Pound Bend, Fourth Hill",
+      "source": "https://en.wikipedia.org/wiki/Warrandyte",
+      "date": "2026-12-29"
+    }
+  }
+}

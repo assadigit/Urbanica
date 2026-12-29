@@ -1,0 +1,41 @@
+{
+  "suburbId": "mentone",
+  "guideLine": {
+    "status": "draft",
+    "value": "Bayside suburb on Beaumaris Bay with Como Parade shopping strip and Frankston line station",
+    "source": "https://en.wikipedia.org/wiki/Mentone,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Como Parade cafés, restaurants",
+      "source": "https://en.wikipedia.org/wiki/Mentone,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Frankston line; buses",
+      "source": "https://en.wikipedia.org/wiki/Mentone,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Mentone Beach, Heidelberg School",
+      "source": "https://en.wikipedia.org/wiki/Mentone,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Mentone Beach, lifesaving club",
+      "source": "https://en.wikipedia.org/wiki/Mentone,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

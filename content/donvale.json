@@ -1,0 +1,35 @@
+{
+  "suburbId": "donvale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb, 20 km east, between Doncaster and Springvale roads, with Yarran Dheran and Currawong bushland",
+    "source": "https://en.wikipedia.org/wiki/Donvale",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Yarran Dheran bushland",
+      "source": "https://en.wikipedia.org/wiki/Donvale",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Currawong Bush Park",
+      "source": "https://en.wikipedia.org/wiki/Donvale",
+      "date": "2026-12-29"
+    }
+  }
+}

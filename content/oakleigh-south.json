@@ -1,0 +1,44 @@
+{
+  "suburbId": "oakleigh-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential Sandbelt suburb with three private golf clubs and Melbourne's oldest ice rink",
+    "source": "https://en.wikipedia.org/wiki/Oakleigh_South,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Ice rink, golf clubs",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh_South,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Separate houses, few flats",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh_South,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Huntingdale station; no trams",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh_South,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Sandbelt golf clubs",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh_South,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Olympic Ice Skating Centre",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh_South,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

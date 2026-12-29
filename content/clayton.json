@@ -1,0 +1,41 @@
+{
+  "suburbId": "clayton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Monash University campus and Australian Synchrotron in one of Australia's largest research precincts",
+    "source": "https://en.wikipedia.org/wiki/Clayton,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Clayton Road shopping strip",
+      "source": "https://en.wikipedia.org/wiki/Clayton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Clayton railway station",
+      "source": "https://en.wikipedia.org/wiki/Clayton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Monash University, Australian Synchrotron",
+      "source": "https://en.wikipedia.org/wiki/Clayton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Community centre: pool, library",
+      "source": "https://en.wikipedia.org/wiki/Clayton,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

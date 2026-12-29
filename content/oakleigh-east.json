@@ -1,0 +1,44 @@
+{
+  "suburbId": "oakleigh-east",
+  "guideLine": {
+    "status": "draft",
+    "value": "Mostly residential suburb with small shopping strips on Huntingdale Road and Princes Highway",
+    "source": "https://en.wikipedia.org/wiki/Oakleigh_East,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Huntingdale Road shops, cafés",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh_East,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Mostly residential, some commercial",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh_East,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 733/742, 900 SmartBus",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh_East,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Oakleigh District Football Club",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh_East,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Princes Highway Reserve playground",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh_East,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

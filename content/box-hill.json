@@ -1,0 +1,44 @@
+{
+  "suburbId": "box-hill",
+  "guideLine": {
+    "status": "draft",
+    "value": "Eastern transport hub with Chinese community, shopping centres and high-rise towers",
+    "source": "https://en.wikipedia.org/wiki/Box_Hill,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Chinese dining, shopping centres",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "High-rise residential towers",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Belgrave/Lilydale lines; tram 109",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Chinese community, high-rise towers",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Station inside shopping centre",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

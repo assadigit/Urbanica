@@ -1,0 +1,44 @@
+{
+  "suburbId": "burwood",
+  "guideLine": {
+    "status": "draft",
+    "value": "Deakin University suburb on Burwood Highway between two tram routes and Wattle Park",
+    "source": "https://en.wikipedia.org/wiki/Burwood,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Warrigal Road, Bennettswood shops",
+      "source": "https://en.wikipedia.org/wiki/Burwood,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Post-war housing, university campus",
+      "source": "https://en.wikipedia.org/wiki/Burwood,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams 70/75; no trains",
+      "source": "https://en.wikipedia.org/wiki/Burwood,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Deakin University, Wattle Park",
+      "source": "https://en.wikipedia.org/wiki/Burwood,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Gardiners Creek bike path",
+      "source": "https://en.wikipedia.org/wiki/Burwood,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "suburbId": "springvale-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb south of Springvale with a concentration of Buddhist temples along Springvale Road",
+    "source": "https://en.wikipedia.org/wiki/Springvale_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Four Ventura bus routes",
+      "source": "https://en.wikipedia.org/wiki/Springvale_South",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Cambodian, Khmer, Vietnamese temples",
+      "source": "https://en.wikipedia.org/wiki/Springvale_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

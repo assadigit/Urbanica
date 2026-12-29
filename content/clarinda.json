@@ -1,0 +1,38 @@
+{
+  "suburbId": "clarinda",
+  "guideLine": {
+    "status": "draft",
+    "value": "Multicultural residential suburb with Vietnamese Buddhist temple on Kingston Road",
+    "source": "https://en.wikipedia.org/wiki/Clarinda,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "PTV bus routes",
+      "source": "https://en.wikipedia.org/wiki/Clarinda,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Bao Minh Temple",
+      "source": "https://en.wikipedia.org/wiki/Clarinda,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Temple on Kingston Road",
+      "source": "https://en.wikipedia.org/wiki/Clarinda,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

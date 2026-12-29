@@ -1,0 +1,38 @@
+{
+  "suburbId": "calder-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "Motor-racing suburb with no homes; Calder Park Raceway fills its northern half",
+    "source": "https://en.wikipedia.org/wiki/Calder_Park,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Raceway and open fields",
+      "source": "https://en.wikipedia.org/wiki/Calder_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Calder Park Raceway, Thunderdome",
+      "source": "https://en.wikipedia.org/wiki/Calder_Park_Raceway",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Dragstrip, road circuit events",
+      "source": "https://en.wikipedia.org/wiki/Calder_Park_Raceway",
+      "date": "2026-12-29"
+    }
+  }
+}

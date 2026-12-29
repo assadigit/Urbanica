@@ -1,0 +1,41 @@
+{
+  "suburbId": "keilor-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small residential-industrial suburb on the Maribyrnong River, beside Melbourne Airport",
+    "source": "https://en.wikipedia.org/wiki/Keilor_Park",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Mixed residential and industrial",
+      "source": "https://en.wikipedia.org/wiki/Keilor_Park",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 465, 476",
+      "source": "https://en.wikipedia.org/wiki/Keilor_Park",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Keilor Botanic Gardens",
+      "source": "https://en.wikipedia.org/wiki/Keilor_Park",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Heritage-listed Keilor Police Hut",
+      "source": "https://en.wikipedia.org/wiki/Keilor_Park",
+      "date": "2026-12-29"
+    }
+  }
+}

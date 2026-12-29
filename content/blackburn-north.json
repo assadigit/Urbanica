@@ -1,0 +1,44 @@
+{
+  "suburbId": "blackburn-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "1960s orchard-land suburb of quarter-acre blocks beside the Koonung Creek Trail",
+    "source": "https://en.wikipedia.org/wiki/Blackburn_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Small strip shops",
+      "source": "https://en.wikipedia.org/wiki/Blackburn_North",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Houses on quarter-acre blocks",
+      "source": "https://en.wikipedia.org/wiki/Blackburn_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses to Box Hill",
+      "source": "https://en.wikipedia.org/wiki/Blackburn_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Old Orchard, Koonung Reserve",
+      "source": "https://en.wikipedia.org/wiki/Blackburn_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "No station; use buses",
+      "source": "https://en.wikipedia.org/wiki/Blackburn_North",
+      "date": "2026-12-29"
+    }
+  }
+}
