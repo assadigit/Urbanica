@@ -296,8 +296,20 @@ try {
 					'[data-testid="preview-panel"] [data-testid="suburb-media"]',
 					{ timeout: 15_000, state: "attached" },
 				);
-			await page.waitForTimeout(600);
-			const fit = await panelFit(page);
+			/* Wait until the panel's content has settled: the tiles' text loads
+			   asynchronously, and a bare-load measurement taken before it lands
+			   would compare this lane's full panel against a shorter one and fail
+			   it for heights the block never added (seen 30 December 2026: a flake
+			   of +62 px between two loads of the same page; one run in two). */
+			let fit = await panelFit(page);
+			let previous = -1;
+			for (let stable = 0, i = 0; i < 15 && stable < 2; i++) {
+				await page.waitForTimeout(300);
+				const next = await panelFit(page);
+				stable = next.panelScroll === previous ? stable + 1 : 0;
+				previous = next.panelScroll;
+				fit = next;
+			}
 			await ctx.close();
 			return fit;
 		};
