@@ -28,6 +28,10 @@ export const rentData = z.object({
     z.object({
       median: z.number().positive(),
       count: z.number().positive().optional(),
+      /** Rent ratio to metro Melbourne (metro = 100) for the report row this
+       * suburb's figure comes from — how the area's rent compares, independent
+       * of inflation. Present only when the pipeline computes it. */
+      index: z.number().positive().optional(),
     }),
   ),
 });

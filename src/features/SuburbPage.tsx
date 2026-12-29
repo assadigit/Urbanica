@@ -115,13 +115,18 @@ export default function SuburbPage() {
 									value={officialRent.value}
 									badge={officialRent.badge}
 									meta={
-										<span>
-											{t("content.sourceLabel")}:{" "}
-											<a href={officialRent.source} rel="noreferrer" target="_blank">
-												{officialRent.host}
-											</a>
-											, {officialRent.dateLine}
-										</span>
+										<>
+											<span>
+												{t("content.sourceLabel")}:{" "}
+												<a href={officialRent.source} rel="noreferrer" target="_blank">
+													{officialRent.host}
+												</a>
+												, {officialRent.dateLine}
+											</span>
+											{officialRent.indexLine !== undefined && (
+												<span className="u-tile-meta-row">{officialRent.indexLine}</span>
+											)}
+										</>
 									}
 								/>
 							);
