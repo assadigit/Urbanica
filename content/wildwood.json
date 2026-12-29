@@ -1,0 +1,29 @@
+{
+  "suburbId": "wildwood",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality of 244 people between Emu and Deep Creeks",
+    "source": "https://en.wikipedia.org/wiki/Wildwood,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

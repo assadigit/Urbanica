@@ -1,0 +1,44 @@
+{
+  "suburbId": "humevale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural locality between Whittlesea and Kinglake West, near Mount Disappointment",
+    "source": "https://en.wikipedia.org/wiki/Humevale",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Whittlesea Golf Club",
+      "source": "https://www.victorianplaces.com.au/kinglake-district",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Small farms, grazing",
+      "source": "https://en.wikipedia.org/wiki/Humevale",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 384 Kinglake-Whittlesea",
+      "source": "https://en.wikipedia.org/wiki/Humevale",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Mount Disappointment range",
+      "source": "https://en.wikipedia.org/wiki/Humevale",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Partly Kinglake National Park",
+      "source": "https://www.victorianplaces.com.au/kinglake-district",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "broadmeadows",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hume's council seat and a rail interchange for regional and interstate services",
+    "source": "https://en.wikipedia.org/wiki/Broadmeadows",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Broadmeadows Shopping Square",
+      "source": "https://www.victorianplaces.com.au/broadmeadows-and-broadmeadows-city",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Postwar Housing Commission estate",
+      "source": "https://en.wikipedia.org/wiki/Broadmeadows",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Broadmeadows station; buses",
+      "source": "https://en.wikipedia.org/wiki/Broadmeadows",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Broady; WWI training camp",
+      "source": "https://en.wikipedia.org/wiki/Broadmeadows",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Buses terminate at station",
+      "source": "https://en.wikipedia.org/wiki/Broadmeadows",
+      "date": "2026-12-29"
+    }
+  }
+}

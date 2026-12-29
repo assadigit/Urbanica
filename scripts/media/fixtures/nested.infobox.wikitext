@@ -1,0 +1,13 @@
+<!-- SYNTHETIC fixture written for build-facts.test.mjs: nested templates, links, refs and comments with pipes. Not from a real article. -->
+{{Infobox Australian place
+| name = Nested
+<!-- the next field has pipes inside links and templates: | pop = 1 | 2 | 3 -->
+| lga = {{nowrap|[[City of Nested|Nested]]<!-- | lga2 = [[Nope]] -->}}
+| lga2 = [[Shire of Outer|Outer]]<ref>{{cite web|url=https://example.org/x?a=1|b=2|title=LGA}}</ref>
+| postcode = 3000{{nbsp}}and{{nbsp}}3004 <!-- two entries -->
+| pop = 1,234 <!-- a comma figure -->
+| pop_year = [[2021 Australian census|2021]] census
+| area = {{convert|1.8|km2|sqmi|0|adj=off}}
+| est = {{circa|1850}}<ref name="a">{{cite book|title=Book|year=2001}}</ref>
+| near-n = {{#if:{{{x|}}}|[[A|B]]|[[C|D]]}}
+}}

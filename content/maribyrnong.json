@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Highpoint shops, cinemas",
+      "source": "https://www.victorianplaces.com.au/maribyrnong",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Half houses, half units/townhouses",
+      "source": "https://www.victorianplaces.com.au/maribyrnong",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

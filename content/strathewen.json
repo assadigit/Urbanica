@@ -1,0 +1,41 @@
+{
+  "suburbId": "strathewen",
+  "guideLine": {
+    "status": "draft",
+    "value": "Apple and pear growing town near Kinglake National Park, devastated by Black Saturday fires",
+    "source": "https://en.wikipedia.org/wiki/Strathewen",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Small vineyards, wineries",
+      "source": "https://en.wikipedia.org/wiki/Strathewen",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Apple, pear orchards; vineyards",
+      "source": "https://en.wikipedia.org/wiki/Strathewen",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Black Saturday bushfires, 2009",
+      "source": "https://en.wikipedia.org/wiki/Strathewen",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Near Kinglake National Park",
+      "source": "https://en.wikipedia.org/wiki/Strathewen",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "diggers-rest",
+  "guideLine": {
+    "status": "draft",
+    "value": "Gold-rush road stop where Houdini made Australia's first controlled powered flight",
+    "source": "https://en.wikipedia.org/wiki/Diggers_Rest",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Houdini café, general store",
+      "source": "https://en.wikipedia.org/wiki/Diggers_Rest",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Small roadside township",
+      "source": "https://en.wikipedia.org/wiki/Diggers_Rest",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Sunbury line; Calder Freeway",
+      "source": "https://en.wikipedia.org/wiki/Diggers_Rest",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Houdini's 1910 flight",
+      "source": "https://en.wikipedia.org/wiki/Diggers_Rest",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Animal Land Children's Farm",
+      "source": "https://en.wikipedia.org/wiki/Diggers_Rest",
+      "date": "2026-12-29"
+    }
+  }
+}

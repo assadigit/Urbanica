@@ -1,0 +1,44 @@
+{
+  "suburbId": "narre-warren-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "The original site of Narre Warren township before the railway shifted the town south",
+    "source": "https://en.wikipedia.org/wiki/Narre_Warren_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Village general store, hall",
+      "source": "https://www.victorianplaces.com.au/narre-warren-north",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural-residential lots around village",
+      "source": "https://www.victorianplaces.com.au/narre-warren-north",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; bus 841",
+      "source": "https://en.wikipedia.org/wiki/Narre_Warren_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Jack Thomas Reserve",
+      "source": "https://en.wikipedia.org/wiki/Narre_Warren_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Village Avenue of Honour",
+      "source": "https://www.victorianplaces.com.au/narre-warren-north",
+      "date": "2026-12-29"
+    }
+  }
+}

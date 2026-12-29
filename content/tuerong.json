@@ -1,0 +1,44 @@
+{
+  "suburbId": "tuerong",
+  "guideLine": {
+    "status": "draft",
+    "value": "Inland rural locality centred on Devilbend Reservoir, with a winery homestead",
+    "source": "https://en.wikipedia.org/wiki/Tuerong",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Tuerong Winery restaurant",
+      "source": "https://en.wikipedia.org/wiki/Tuerong",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural locality",
+      "source": "https://en.wikipedia.org/wiki/Tuerong",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Devilbend Reservoir",
+      "source": "https://en.wikipedia.org/wiki/Tuerong",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Dromana Estate winery",
+      "source": "https://en.wikipedia.org/wiki/Tuerong",
+      "date": "2026-12-29"
+    }
+  }
+}

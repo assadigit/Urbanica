@@ -1,0 +1,44 @@
+{
+  "suburbId": "tooradin",
+  "guideLine": {
+    "status": "draft",
+    "value": "Historic fishing village on Western Port, 57 km south-east of Melbourne, a Phillip Island stopover",
+    "source": "https://en.wikipedia.org/wiki/Tooradin",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Sawtell's Inlet, historic cottage",
+      "source": "https://en.wikipedia.org/wiki/Tooradin",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Historic fishing village",
+      "source": "https://en.wikipedia.org/wiki/Tooradin",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "V/Line coach, no railway",
+      "source": "https://en.wikipedia.org/wiki/Tooradin",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Tooradin Airfield, Sawtell's Inlet",
+      "source": "https://en.wikipedia.org/wiki/Tooradin",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Derelict Edwina May freighter",
+      "source": "https://en.wikipedia.org/wiki/Tooradin",
+      "date": "2026-12-29"
+    }
+  }
+}

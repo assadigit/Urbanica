@@ -1,0 +1,32 @@
+{
+  "suburbId": "quandong",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality west of Melbourne sharing its name with edible native bush fruits",
+    "source": "https://en.wikipedia.org/wiki/Quandong,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "burnside-heights",
+  "guideLine": {
+    "status": "draft",
+    "value": "Young suburb 500 m from Caroline Springs town square",
+    "source": "https://en.wikipedia.org/wiki/Burnside_Heights",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Watervale Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Burnside_Heights",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Well-established young suburb",
+      "source": "https://en.wikipedia.org/wiki/Burnside_Heights",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Caroline Springs; Watergardens stations",
+      "source": "https://en.wikipedia.org/wiki/Burnside_Heights",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Kororoit Creek Trail",
+      "source": "https://en.wikipedia.org/wiki/Burnside_Heights",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Stations 4-8 minutes drive",
+      "source": "https://en.wikipedia.org/wiki/Burnside_Heights",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<!-- Melbourne central business district: the Infobox Australian place template as the article carried it on 2026-12-29 (scripts/media/build-facts.mjs); see public/media/SOURCES.md -->
+{{Infobox Australian place
+| type      = suburb
+| name      = Melbourne CBD
+| image     = Rotor One Helicopter Flying over Melbourne City CBD.jpg
+| caption   = Aerial view of Melbourne CBD from the East, August 2021
+| mapframe = yes
+| state     = vic
+| alternative_location_map = Australia Melbourne
+| lga       = [[City of Melbourne]]
+| lga2      = [[City of Port Phillip]]
+| city      = [[Melbourne]]
+| est       = 1835
+| postcode  = 3000, 3001, 3004<ref>{{Cite web|url=https://dateandtime.info/citycoordinates.php?id=2158177|title=Geographic coordinates of Melbourne. Latitude, longitude, and elevation above sea level of Melbourne, Australia|website=dateandtime.info}}</ref><br /> 8001 <small>''(PO Box)''</small>
+| coordinates = {{coord|37.814|S|144.963|E|display=inline,title}}
+| pop       = 54,941
+| pop_year  = {{CensusAU|2021}}
+| pop_footnotes = <ref name="abs21">{{Census 2021 AUS | id=SAL21640 | name = Melbourne (Suburbs and Localities) | access-date = 29 September 2022 | quick=on}}</ref>
+| elevation = 30
+| area      = 6.5 
+| area_footnotes = <ref>{{cite web |title=2021 Australian Census SAL21640 Community Profile |url=https://abs.gov.au/census/find-census-data/community-profiles/2021/SAL21640/download/GCP_SAL21640.xlsx |access-date=11 January 2023}}</ref>
+|county=[[County of Bourke, Victoria|Bourke]]| stategov  = [[Electoral district of Albert Park|Albert Park]]
+| stategov2 = [[Electoral district of Melbourne|Melbourne]]
+| stategov3 = [[Electoral district of Prahran|Prahran]]
+| fedgov    = [[Division of Macnamara|Macnamara]]
+| fedgov2   = [[Division of Melbourne|Melbourne]]
+| near-nw   = [[North Melbourne]]
+| near-n    = [[Carlton, Victoria|Carlton]] / [[Parkville, Victoria|Parkville]]
+| near-ne   = [[Fitzroy, Victoria|Fitzroy]]
+| near-w    = [[West Melbourne, Victoria|West Melbourne]]
+| near-e    = [[East Melbourne]]
+| near-sw   = [[Docklands, Victoria|Docklands]]
+| near-s    = [[Southbank, Victoria|Southbank]] / [[South Wharf]]
+| near-se   = [[St Kilda Road]] / [[South Yarra]]
+}}

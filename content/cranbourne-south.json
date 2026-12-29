@@ -1,0 +1,38 @@
+{
+  "suburbId": "cranbourne-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural locality 49 km south-east of Melbourne, now developing new estates",
+    "source": "https://en.wikipedia.org/wiki/Cranbourne_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "General store, petrol station",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne_South",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural locality, new estates",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne_South",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Morning Mist Recreation Reserve",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

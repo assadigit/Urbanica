@@ -1,0 +1,44 @@
+{
+  "suburbId": "point-cook",
+  "guideLine": {
+    "status": "draft",
+    "value": "Coastal suburb, Australia's most populated, and birthplace of the Royal Australian Air Force",
+    "source": "https://en.wikipedia.org/wiki/Point_Cook",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "50-plus restaurants, cafes",
+      "source": "https://en.wikipedia.org/wiki/Point_Cook",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rapid-growth housing estates",
+      "source": "https://en.wikipedia.org/wiki/Point_Cook",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Williams Landing station; buses",
+      "source": "https://en.wikipedia.org/wiki/Point_Cook",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "RAAF Museum, Sanctuary Lakes",
+      "source": "https://en.wikipedia.org/wiki/Point_Cook",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Homestead and Cheetham Wetlands",
+      "source": "https://en.wikipedia.org/wiki/Point_Cook",
+      "date": "2026-12-29"
+    }
+  }
+}

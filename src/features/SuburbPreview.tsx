@@ -3,6 +3,7 @@ import { TILES, type SuburbContent } from "../core/contracts";
 import { Icon } from "../design/icons/Icon";
 import { Tile } from "../design/Tile";
 import { t, tileLabels } from "../i18n";
+import { SuburbMedia } from "../media/SuburbMedia";
 import { fieldText } from "./fields";
 import { rentView, useRent } from "./rent";
 import { FULL_PAGE_IDS, type SuburbMeta } from "./suburbs";
@@ -40,6 +41,7 @@ export function SuburbPreview({
 				)}
 			</div>
 			<h2 className="u-display">{meta.name}</h2>
+			<SuburbMedia suburbId={meta.suburbId} compact={compact} />
 			<p className={guide.faint ? "u-lede u-faint" : "u-lede"}>
 				{guide.text}
 				{content.guideLine.status === "draft" && <>{" "}<span className="u-chip">{t("content.draftNote")}</span></>}

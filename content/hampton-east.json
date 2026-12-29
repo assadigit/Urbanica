@@ -20,13 +20,22 @@
       "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "No station; buses 708/825",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Formerly Moorabbin West",
+      "source": "https://www.victorianplaces.com.au/moorabbin",
+      "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Basterfield Park, Wishart Reserve",
+      "source": "https://www.openstreetmap.org/relation/2401685",
+      "date": "2026-12-29"
     }
   }
 }

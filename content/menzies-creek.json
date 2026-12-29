@@ -1,0 +1,44 @@
+{
+  "suburbId": "menzies-creek",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town 40 km east of Melbourne on the Gembrook railway line",
+    "source": "https://en.wikipedia.org/wiki/Menzies_Creek",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Aura Tearooms",
+      "source": "https://en.wikipedia.org/wiki/Menzies_Creek_railway_station",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural township; little subdivision",
+      "source": "https://www.victorianplaces.com.au/menzies-creek",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Puffing Billy railway station",
+      "source": "https://en.wikipedia.org/wiki/Menzies_Creek_railway_station",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Narrow Gauge Museum",
+      "source": "https://en.wikipedia.org/wiki/Menzies_Creek_railway_station",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Menzies Creek Reserve",
+      "source": "https://en.wikipedia.org/wiki/Menzies_Creek",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "warneet",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small town on Rutherford Inlet, an arm of Western Port, 68 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Warneet",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Fishing, boating, general store",
+      "source": "https://www.victorianplaces.com.au/warneet",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Small foreshore holiday township",
+      "source": "https://www.victorianplaces.com.au/warneet",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 795 weekdays",
+      "source": "https://en.wikipedia.org/wiki/Warneet",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Rutherford Inlet",
+      "source": "https://en.wikipedia.org/wiki/Warneet",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Jetty, boat ramps, fishing",
+      "source": "https://www.victorianplaces.com.au/warneet",
+      "date": "2026-12-29"
+    }
+  }
+}

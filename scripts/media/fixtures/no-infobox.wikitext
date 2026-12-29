@@ -1,0 +1,9 @@
+<!-- SYNTHETIC fixture written for build-facts.test.mjs: a disambiguation page whose only infobox is a settlement one. Not from a real article. -->
+'''Anywhere, Victoria''' may refer to:
+* [[Anywhere, Victoria (city)]], a city
+* [[Anywhere, Victoria (town)]], a town
+{{disambiguation}}
+{{Infobox settlement
+| name = Somewhere Else
+| population = 12345
+}}

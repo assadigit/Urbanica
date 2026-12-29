@@ -1,0 +1,44 @@
+{
+  "suburbId": "dallas",
+  "guideLine": {
+    "status": "draft",
+    "value": "Postwar Housing Commission suburb between the Craigieburn and Upfield rail lines",
+    "source": "https://en.wikipedia.org/wiki/Dallas,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shops near the reservoir",
+      "source": "https://www.victorianplaces.com.au/dallas",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing Commission houses",
+      "source": "https://en.wikipedia.org/wiki/Dallas,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; buses",
+      "source": "https://en.wikipedia.org/wiki/Dallas,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Broadmeadows Mosque, King Street",
+      "source": "https://en.wikipedia.org/wiki/Dallas,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Merlynston Creek linear park",
+      "source": "https://www.victorianplaces.com.au/dallas",
+      "date": "2026-12-29"
+    }
+  }
+}

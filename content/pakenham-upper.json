@@ -1,0 +1,44 @@
+{
+  "suburbId": "pakenham-upper",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality north of Pakenham, once known as Gembrook South",
+    "source": "https://en.wikipedia.org/wiki/Pakenham_Upper",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "General store, public hall",
+      "source": "https://www.victorianplaces.com.au/pakenham-upper",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural district; farms, orchards",
+      "source": "https://www.victorianplaces.com.au/pakenham-upper",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Healesville-Koo Wee Rup Road",
+      "source": "https://www.victorianplaces.com.au/pakenham-upper",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Pakenham Upper Riding Club",
+      "source": "https://en.wikipedia.org/wiki/Pakenham_Upper",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "R.J. Chambers flora/fauna reserve",
+      "source": "https://www.victorianplaces.com.au/pakenham-upper",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Puckle Street shops nearby",
+      "source": "https://www.victorianplaces.com.au/essendon-and-essendon-city",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

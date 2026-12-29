@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Small Millers Road shops",
+      "source": "https://www.victorianplaces.com.au/brooklyn",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

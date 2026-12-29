@@ -1,0 +1,44 @@
+{
+  "suburbId": "sunbury",
+  "guideLine": {
+    "status": "draft",
+    "value": "Satellite town where the Ashes trophy originated at Rupertswood, 1882",
+    "source": "https://en.wikipedia.org/wiki/Sunbury,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Rupertswood weddings, golf club",
+      "source": "https://en.wikipedia.org/wiki/Sunbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Town; new housing estates",
+      "source": "https://en.wikipedia.org/wiki/Sunbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Sunbury line; V/Line; buses",
+      "source": "https://en.wikipedia.org/wiki/Sunbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Rupertswood, Ashes, pop festival",
+      "source": "https://en.wikipedia.org/wiki/Sunbury,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Restored Rupertswood hosts weddings",
+      "source": "https://en.wikipedia.org/wiki/Sunbury,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

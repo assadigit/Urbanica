@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Queen Anne, Californian bungalow",
+      "source": "https://www.victorianplaces.com.au/heidelberg",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

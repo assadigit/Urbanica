@@ -1,0 +1,44 @@
+{
+  "suburbId": "nyora",
+  "guideLine": {
+    "status": "draft",
+    "value": "South Gippsland town with a heritage railway, 84 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Nyora",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "General store, golf club",
+      "source": "https://en.wikipedia.org/wiki/Nyora",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Heritage railway town",
+      "source": "https://en.wikipedia.org/wiki/Nyora",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Heritage South Gippsland Railway",
+      "source": "https://en.wikipedia.org/wiki/Nyora",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Emu Springs, 'premiership city'",
+      "source": "https://en.wikipedia.org/wiki/Nyora",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "TV series railway station",
+      "source": "https://en.wikipedia.org/wiki/Nyora",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+<!-- Carlton, Victoria: the Infobox Australian place template as the article carried it on 2026-12-29 (scripts/media/build-facts.mjs); see public/media/SOURCES.md -->
+{{Infobox Australian place
+| name                     = Carlton
+| image                    = Drummond Street Terrace Houses.jpg
+| caption                  = Terraced houses on Drummond Street
+| state                    = vic
+| type                     = suburb
+| lga                      = City of Melbourne
+| alternative_location_map = Australia Victoria metropolitan Melbourne
+| coordinates              = {{coord|37.8001|S|144.9671|E|display=inline,title}}
+| elevation                = 45
+| area                     = 1.8
+| city                     = Melbourne
+| est                      = 1851
+| postcode                 = 3053
+| fedgov                   = [[Division of Melbourne|Melbourne]]
+| stategov                 = [[Electoral district of Melbourne|Melbourne]]
+| pop                      = <!--leave blank to draw the latest automatically from Wikidata-->
+| pop_year                 = {{CensusAU|2021}}
+| pop_footnotes            = <ref name=abs>{{Census 2021 AUS | id = SAL20495 | name = Carlton (Vic.) (Suburbs and Localities) | access-date = 18 July 2022 | quick = on}}</ref>
+| near-nw                  = [[Parkville, Victoria|Parkville]]
+| near-n                   = [[Carlton North]]
+| near-ne                  = [[Fitzroy North]]
+| near-w                   = [[North Melbourne]]
+| near-e                   = [[Fitzroy, Victoria|Fitzroy]]
+| near-sw                  = [[West Melbourne, Victoria|West Melbourne]]
+| near-s                   = [[Melbourne central business district|Melbourne]]
+| near-se                  = [[East Melbourne]]
+| dist1                    = 3
+| location1                = [[Melbourne central business district|Melbourne]]
+| local_map                = yes
+| zoom                     = 13
+}}

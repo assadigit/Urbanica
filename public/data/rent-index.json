@@ -1,0 +1,4658 @@
+{
+ "date": "2026-06-30",
+ "metro_benchmark_weekly": 606.1,
+ "measure": "moving annual median rent, all properties, Homes Victoria",
+ "method": "index = area median / rental-weighted mean of the 110 Melbourne metro row medians * 100. Ratio to the metro median is used instead of the dollar figure because it is inflation-proof: measured over 2000-2026 the ratio of most areas moved by only a few points per decade, while dollar rents roughly tripled.",
+ "stability_all_properties": {
+  "1": {
+   "rows": 110,
+   "corr": 0.978,
+   "mean_abs_change": 2.4,
+   "share_within_10pts": 0.98,
+   "share_within_20pts": 1.0
+  },
+  "3": {
+   "rows": 110,
+   "corr": 0.963,
+   "mean_abs_change": 3.8,
+   "share_within_10pts": 0.97,
+   "share_within_20pts": 1.0
+  },
+  "5": {
+   "rows": 110,
+   "corr": 0.879,
+   "mean_abs_change": 5.1,
+   "share_within_10pts": 0.83,
+   "share_within_20pts": 0.97
+  },
+  "10": {
+   "rows": 110,
+   "corr": 0.921,
+   "mean_abs_change": 5.4,
+   "share_within_10pts": 0.85,
+   "share_within_20pts": 1.0
+  },
+  "20": {
+   "rows": 110,
+   "corr": 0.827,
+   "mean_abs_change": 9.3,
+   "share_within_10pts": 0.59,
+   "share_within_20pts": 0.94
+  },
+  "year_to_year_wobble_mean": 1.3
+ },
+ "stability_2bed_flat": {
+  "1": {
+   "rows": 109,
+   "corr": 0.986,
+   "mean_abs_change": 1.8,
+   "share_within_10pts": 1.0,
+   "share_within_20pts": 1.0
+  },
+  "3": {
+   "rows": 109,
+   "corr": 0.969,
+   "mean_abs_change": 3.1,
+   "share_within_10pts": 0.97,
+   "share_within_20pts": 1.0
+  },
+  "5": {
+   "rows": 109,
+   "corr": 0.877,
+   "mean_abs_change": 7.6,
+   "share_within_10pts": 0.74,
+   "share_within_20pts": 0.99
+  },
+  "10": {
+   "rows": 109,
+   "corr": 0.954,
+   "mean_abs_change": 4.9,
+   "share_within_10pts": 0.88,
+   "share_within_20pts": 0.99
+  },
+  "20": {
+   "rows": 109,
+   "corr": 0.907,
+   "mean_abs_change": 8.8,
+   "share_within_10pts": 0.72,
+   "share_within_20pts": 0.89
+  },
+  "year_to_year_wobble_mean": 1.3
+ },
+ "areas": {
+  "Brighton East": {
+   "region": "Southern Melbourne",
+   "median": 900,
+   "count": 337,
+   "index": 148.5,
+   "index_2bed_flat": 103.0,
+   "index_5y_ago": 169.6,
+   "index_10y_ago": 155.0,
+   "index_20y_ago": 137.4,
+   "drift_10y": -6.5,
+   "wobble_10y": 3.2
+  },
+  "Brighton": {
+   "region": "Southern Melbourne",
+   "median": 893,
+   "count": 738,
+   "index": 147.3,
+   "index_2bed_flat": 109.4,
+   "index_5y_ago": 158.2,
+   "index_10y_ago": 150.0,
+   "index_20y_ago": 157.6,
+   "drift_10y": -2.7,
+   "wobble_10y": 3.4
+  },
+  "Port Melbourne": {
+   "region": "Inner Melbourne",
+   "median": 800,
+   "count": 1079,
+   "index": 132.0,
+   "index_2bed_flat": 118.9,
+   "index_5y_ago": 143.0,
+   "index_10y_ago": 137.5,
+   "index_20y_ago": 145.5,
+   "drift_10y": -5.5,
+   "wobble_10y": 2.1
+  },
+  "Hampton-Beaumaris": {
+   "region": "Southern Melbourne",
+   "median": 800,
+   "count": 896,
+   "index": 132.0,
+   "index_2bed_flat": 106.2,
+   "index_5y_ago": 143.0,
+   "index_10y_ago": 131.2,
+   "index_20y_ago": 137.4,
+   "drift_10y": 0.8,
+   "wobble_10y": 2.1
+  },
+  "Carlton North": {
+   "region": "Inner Melbourne",
+   "median": 763,
+   "count": 348,
+   "index": 125.9,
+   "index_2bed_flat": 95.1,
+   "index_5y_ago": 139.3,
+   "index_10y_ago": 132.5,
+   "index_20y_ago": 129.3,
+   "drift_10y": -6.6,
+   "wobble_10y": 1.6
+  },
+  "Fitzroy North-Clifton Hill": {
+   "region": "Inner Melbourne",
+   "median": 750,
+   "count": 787,
+   "index": 123.7,
+   "index_2bed_flat": 111.0,
+   "index_5y_ago": 128.4,
+   "index_10y_ago": 125.0,
+   "index_20y_ago": 121.2,
+   "drift_10y": -1.3,
+   "wobble_10y": 1.3
+  },
+  "Balwyn": {
+   "region": "Inner Eastern Melbourne",
+   "median": 750,
+   "count": 781,
+   "index": 123.7,
+   "index_2bed_flat": 95.1,
+   "index_5y_ago": 126.0,
+   "index_10y_ago": 125.0,
+   "index_20y_ago": 117.2,
+   "drift_10y": -1.3,
+   "wobble_10y": 1.7
+  },
+  "Doncaster East-Donvale": {
+   "region": "Inner Eastern Melbourne",
+   "median": 750,
+   "count": 859,
+   "index": 123.7,
+   "index_2bed_flat": 94.0,
+   "index_5y_ago": 116.3,
+   "index_10y_ago": 112.5,
+   "index_20y_ago": 115.2,
+   "drift_10y": 11.2,
+   "wobble_10y": 1.3
+  },
+  "Docklands": {
+   "region": "Inner Melbourne",
+   "median": 730,
+   "count": 3032,
+   "index": 120.4,
+   "index_2bed_flat": 126.8,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 132.5,
+   "index_20y_ago": 151.5,
+   "drift_10y": -12.1,
+   "wobble_10y": 2.4
+  },
+  "Glen Waverley-Mulgrave": {
+   "region": "Inner Eastern Melbourne",
+   "median": 730,
+   "count": 1843,
+   "index": 120.4,
+   "index_2bed_flat": 103.0,
+   "index_5y_ago": 116.3,
+   "index_10y_ago": 112.5,
+   "index_20y_ago": 109.1,
+   "drift_10y": 7.9,
+   "wobble_10y": 0.7
+  },
+  "Mount Waverley": {
+   "region": "Inner Eastern Melbourne",
+   "median": 730,
+   "count": 800,
+   "index": 120.4,
+   "index_2bed_flat": 89.6,
+   "index_5y_ago": 121.1,
+   "index_10y_ago": 115.0,
+   "index_20y_ago": 105.1,
+   "drift_10y": 5.4,
+   "wobble_10y": 1.4
+  },
+  "Mt Eliza-Mornington-Mt Martha": {
+   "region": "Mornington Peninsula",
+   "median": 730,
+   "count": 842,
+   "index": 120.4,
+   "index_2bed_flat": 88.8,
+   "index_5y_ago": 132.1,
+   "index_10y_ago": 106.2,
+   "index_20y_ago": 99.0,
+   "drift_10y": 14.2,
+   "wobble_10y": 2.3
+  },
+  "Bentleigh": {
+   "region": "Southern Melbourne",
+   "median": 720,
+   "count": 1847,
+   "index": 118.8,
+   "index_2bed_flat": 95.1,
+   "index_5y_ago": 117.5,
+   "index_10y_ago": 110.0,
+   "index_20y_ago": 107.1,
+   "drift_10y": 8.8,
+   "wobble_10y": 1.2
+  },
+  "Fitzroy": {
+   "region": "Inner Melbourne",
+   "median": 700,
+   "count": 566,
+   "index": 115.5,
+   "index_2bed_flat": 123.0,
+   "index_5y_ago": 129.6,
+   "index_10y_ago": 127.5,
+   "index_20y_ago": 125.3,
+   "drift_10y": -12.0,
+   "wobble_10y": 1.5
+  },
+  "Southbank": {
+   "region": "Inner Melbourne",
+   "median": 700,
+   "count": 4524,
+   "index": 115.5,
+   "index_2bed_flat": 118.9,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 132.5,
+   "index_20y_ago": 153.5,
+   "drift_10y": -17.0,
+   "wobble_10y": 2.1
+  },
+  "Bulleen-Templestowe-Doncaster": {
+   "region": "Inner Eastern Melbourne",
+   "median": 700,
+   "count": 1651,
+   "index": 115.5,
+   "index_2bed_flat": 98.3,
+   "index_5y_ago": 116.3,
+   "index_10y_ago": 112.5,
+   "index_20y_ago": 113.1,
+   "drift_10y": 3.0,
+   "wobble_10y": 1.0
+  },
+  "Burwood-Ashburton": {
+   "region": "Inner Eastern Melbourne",
+   "median": 700,
+   "count": 819,
+   "index": 115.5,
+   "index_2bed_flat": 95.1,
+   "index_5y_ago": 114.6,
+   "index_10y_ago": 113.7,
+   "index_20y_ago": 104.2,
+   "drift_10y": 1.8,
+   "wobble_10y": 1.2
+  },
+  "Kew": {
+   "region": "Inner Eastern Melbourne",
+   "median": 700,
+   "count": 782,
+   "index": 115.5,
+   "index_2bed_flat": 95.1,
+   "index_5y_ago": 116.3,
+   "index_10y_ago": 118.7,
+   "index_20y_ago": 117.2,
+   "drift_10y": -3.2,
+   "wobble_10y": 1.2
+  },
+  "Williamstown": {
+   "region": "Outer Western Melbourne",
+   "median": 700,
+   "count": 396,
+   "index": 115.5,
+   "index_2bed_flat": 93.2,
+   "index_5y_ago": 121.1,
+   "index_10y_ago": 119.5,
+   "index_20y_ago": 119.2,
+   "drift_10y": -4.0,
+   "wobble_10y": 1.9
+  },
+  "Albert Park-Middle Park-West St Kilda": {
+   "region": "Inner Melbourne",
+   "median": 695,
+   "count": 546,
+   "index": 114.7,
+   "index_2bed_flat": 103.0,
+   "index_5y_ago": 121.1,
+   "index_10y_ago": 125.0,
+   "index_20y_ago": 129.3,
+   "drift_10y": -10.3,
+   "wobble_10y": 2.3
+  },
+  "South Melbourne": {
+   "region": "Inner Melbourne",
+   "median": 695,
+   "count": 1315,
+   "index": 114.7,
+   "index_2bed_flat": 118.9,
+   "index_5y_ago": 104.2,
+   "index_10y_ago": 125.0,
+   "index_20y_ago": 141.4,
+   "drift_10y": -10.3,
+   "wobble_10y": 1.4
+  },
+  "Toorak": {
+   "region": "Inner Melbourne",
+   "median": 695,
+   "count": 528,
+   "index": 114.7,
+   "index_2bed_flat": 104.6,
+   "index_5y_ago": 121.1,
+   "index_10y_ago": 116.2,
+   "index_20y_ago": 113.1,
+   "drift_10y": -1.5,
+   "wobble_10y": 1.6
+  },
+  "Caulfield": {
+   "region": "Southern Melbourne",
+   "median": 690,
+   "count": 2278,
+   "index": 113.8,
+   "index_2bed_flat": 103.0,
+   "index_5y_ago": 99.3,
+   "index_10y_ago": 102.5,
+   "index_20y_ago": 101.0,
+   "drift_10y": 11.3,
+   "wobble_10y": 1.2
+  },
+  "CBD-St Kilda Rd": {
+   "region": "Inner Melbourne",
+   "median": 680,
+   "count": 13183,
+   "index": 112.2,
+   "index_2bed_flat": 118.9,
+   "index_5y_ago": 89.6,
+   "index_10y_ago": 115.0,
+   "index_20y_ago": 129.3,
+   "drift_10y": -2.8,
+   "wobble_10y": 2.3
+  },
+  "Camberwell-Glen Iris": {
+   "region": "Inner Eastern Melbourne",
+   "median": 680,
+   "count": 1331,
+   "index": 112.2,
+   "index_2bed_flat": 96.7,
+   "index_5y_ago": 109.0,
+   "index_10y_ago": 110.0,
+   "index_20y_ago": 109.1,
+   "drift_10y": 2.2,
+   "wobble_10y": 1.2
+  },
+  "Canterbury-Surrey Hills-Mont Albert": {
+   "region": "Inner Eastern Melbourne",
+   "median": 680,
+   "count": 533,
+   "index": 112.2,
+   "index_2bed_flat": 94.3,
+   "index_5y_ago": 118.7,
+   "index_10y_ago": 112.5,
+   "index_20y_ago": 113.1,
+   "drift_10y": -0.3,
+   "wobble_10y": 1.3
+  },
+  "Vermont-Forest Hill-Burwood East": {
+   "region": "Inner Eastern Melbourne",
+   "median": 680,
+   "count": 881,
+   "index": 112.2,
+   "index_2bed_flat": 95.1,
+   "index_5y_ago": 109.0,
+   "index_10y_ago": 105.0,
+   "index_20y_ago": 105.1,
+   "drift_10y": 7.2,
+   "wobble_10y": 1.1
+  },
+  "East Melbourne": {
+   "region": "Inner Melbourne",
+   "median": 672,
+   "count": 430,
+   "index": 110.9,
+   "index_2bed_flat": 114.9,
+   "index_5y_ago": 109.0,
+   "index_10y_ago": 119.7,
+   "index_20y_ago": 121.2,
+   "drift_10y": -8.8,
+   "wobble_10y": 2.2
+  },
+  "Richmond-Burnley": {
+   "region": "Inner Melbourne",
+   "median": 670,
+   "count": 2368,
+   "index": 110.5,
+   "index_2bed_flat": 111.0,
+   "index_5y_ago": 111.5,
+   "index_10y_ago": 122.5,
+   "index_20y_ago": 125.3,
+   "drift_10y": -12.0,
+   "wobble_10y": 1.4
+  },
+  "Eltham-Research-Montmorency": {
+   "region": "North Eastern Melbourne",
+   "median": 663,
+   "count": 454,
+   "index": 109.4,
+   "index_2bed_flat": 82.4,
+   "index_5y_ago": 111.5,
+   "index_10y_ago": 100.0,
+   "index_20y_ago": 103.4,
+   "drift_10y": 9.4,
+   "wobble_10y": 1.4
+  },
+  "Rowville": {
+   "region": "Outer Eastern Melbourne",
+   "median": 660,
+   "count": 381,
+   "index": 108.9,
+   "index_2bed_flat": 87.2,
+   "index_5y_ago": 111.5,
+   "index_10y_ago": 105.0,
+   "index_20y_ago": 109.1,
+   "drift_10y": 3.9,
+   "wobble_10y": 1.2
+  },
+  "Armadale": {
+   "region": "Inner Melbourne",
+   "median": 650,
+   "count": 550,
+   "index": 107.2,
+   "index_2bed_flat": 103.0,
+   "index_5y_ago": 106.6,
+   "index_10y_ago": 100.0,
+   "index_20y_ago": 105.1,
+   "drift_10y": 7.2,
+   "wobble_10y": 1.9
+  },
+  "Collingwood-Abbotsford": {
+   "region": "Inner Melbourne",
+   "median": 650,
+   "count": 1525,
+   "index": 107.2,
+   "index_2bed_flat": 114.1,
+   "index_5y_ago": 104.2,
+   "index_10y_ago": 112.5,
+   "index_20y_ago": 119.2,
+   "drift_10y": -5.3,
+   "wobble_10y": 1.1
+  },
+  "South Yarra": {
+   "region": "Inner Melbourne",
+   "median": 650,
+   "count": 3195,
+   "index": 107.2,
+   "index_2bed_flat": 115.7,
+   "index_5y_ago": 99.3,
+   "index_10y_ago": 110.0,
+   "index_20y_ago": 113.1,
+   "drift_10y": -2.8,
+   "wobble_10y": 1.4
+  },
+  "Cheltenham": {
+   "region": "Southern Melbourne",
+   "median": 650,
+   "count": 1504,
+   "index": 107.2,
+   "index_2bed_flat": 94.3,
+   "index_5y_ago": 111.5,
+   "index_10y_ago": 105.0,
+   "index_20y_ago": 101.0,
+   "drift_10y": 2.2,
+   "wobble_10y": 1.2
+  },
+  "Malvern": {
+   "region": "Southern Melbourne",
+   "median": 650,
+   "count": 421,
+   "index": 107.2,
+   "index_2bed_flat": 103.0,
+   "index_5y_ago": 109.0,
+   "index_10y_ago": 113.7,
+   "index_20y_ago": 113.1,
+   "drift_10y": -6.5,
+   "wobble_10y": 1.9
+  },
+  "Newport-Spotswood": {
+   "region": "Outer Western Melbourne",
+   "median": 650,
+   "count": 783,
+   "index": 107.2,
+   "index_2bed_flat": 94.3,
+   "index_5y_ago": 118.7,
+   "index_10y_ago": 112.5,
+   "index_20y_ago": 101.0,
+   "drift_10y": -5.3,
+   "wobble_10y": 1.4
+  },
+  "Yarraville-Seddon": {
+   "region": "Outer Western Melbourne",
+   "median": 650,
+   "count": 1008,
+   "index": 107.2,
+   "index_2bed_flat": 83.2,
+   "index_5y_ago": 115.1,
+   "index_10y_ago": 105.0,
+   "index_20y_ago": 92.9,
+   "drift_10y": 2.2,
+   "wobble_10y": 1.1
+  },
+  "Keilor": {
+   "region": "North Western Melbourne",
+   "median": 650,
+   "count": 39,
+   "index": 107.2,
+   "index_2bed_flat": null,
+   "index_5y_ago": 101.8,
+   "index_10y_ago": 100.0,
+   "index_20y_ago": 97.0,
+   "drift_10y": 7.2,
+   "wobble_10y": 2.3
+  },
+  "Wantirna-Scoresby": {
+   "region": "Outer Eastern Melbourne",
+   "median": 650,
+   "count": 848,
+   "index": 107.2,
+   "index_2bed_flat": 90.4,
+   "index_5y_ago": 109.0,
+   "index_10y_ago": 100.0,
+   "index_20y_ago": 101.0,
+   "drift_10y": 7.2,
+   "wobble_10y": 1.2
+  },
+  "Carlton-Parkville": {
+   "region": "Inner Melbourne",
+   "median": 649,
+   "count": 2461,
+   "index": 107.1,
+   "index_2bed_flat": 111.0,
+   "index_5y_ago": 92.1,
+   "index_10y_ago": 108.7,
+   "index_20y_ago": 117.2,
+   "drift_10y": -1.6,
+   "wobble_10y": 1.9
+  },
+  "Blackburn": {
+   "region": "Inner Eastern Melbourne",
+   "median": 640,
+   "count": 757,
+   "index": 105.6,
+   "index_2bed_flat": 91.9,
+   "index_5y_ago": 101.8,
+   "index_10y_ago": 102.5,
+   "index_20y_ago": 101.0,
+   "drift_10y": 3.1,
+   "wobble_10y": 1.1
+  },
+  "Chadstone-Oakleigh": {
+   "region": "Inner Eastern Melbourne",
+   "median": 640,
+   "count": 935,
+   "index": 105.6,
+   "index_2bed_flat": 94.3,
+   "index_5y_ago": 104.2,
+   "index_10y_ago": 102.5,
+   "index_20y_ago": 101.0,
+   "drift_10y": 3.1,
+   "wobble_10y": 0.8
+  },
+  "Brunswick": {
+   "region": "North Western Melbourne",
+   "median": 640,
+   "count": 1820,
+   "index": 105.6,
+   "index_2bed_flat": 101.9,
+   "index_5y_ago": 103.0,
+   "index_10y_ago": 105.0,
+   "index_20y_ago": 97.0,
+   "drift_10y": 0.6,
+   "wobble_10y": 1.1
+  },
+  "Northcote": {
+   "region": "North Eastern Melbourne",
+   "median": 640,
+   "count": 957,
+   "index": 105.6,
+   "index_2bed_flat": 98.3,
+   "index_5y_ago": 118.7,
+   "index_10y_ago": 112.5,
+   "index_20y_ago": 105.1,
+   "drift_10y": -6.9,
+   "wobble_10y": 1.5
+  },
+  "Malvern East": {
+   "region": "Southern Melbourne",
+   "median": 632,
+   "count": 829,
+   "index": 104.3,
+   "index_2bed_flat": 99.9,
+   "index_5y_ago": 99.3,
+   "index_10y_ago": 105.0,
+   "index_20y_ago": 111.1,
+   "drift_10y": -0.7,
+   "wobble_10y": 1.4
+  },
+  "Box Hill": {
+   "region": "Inner Eastern Melbourne",
+   "median": 630,
+   "count": 2546,
+   "index": 103.9,
+   "index_2bed_flat": 99.9,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 100.0,
+   "index_20y_ago": 99.0,
+   "drift_10y": 3.9,
+   "wobble_10y": 1.1
+  },
+  "Clayton": {
+   "region": "Inner Eastern Melbourne",
+   "median": 630,
+   "count": 1999,
+   "index": 103.9,
+   "index_2bed_flat": 95.1,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 93.7,
+   "index_20y_ago": 97.0,
+   "drift_10y": 10.2,
+   "wobble_10y": 1.1
+  },
+  "Aspendale-Chelsea-Carrum": {
+   "region": "Southern Melbourne",
+   "median": 630,
+   "count": 960,
+   "index": 103.9,
+   "index_2bed_flat": 87.2,
+   "index_5y_ago": 109.0,
+   "index_10y_ago": 97.5,
+   "index_20y_ago": 90.9,
+   "drift_10y": 6.4,
+   "wobble_10y": 1.2
+  },
+  "East Hawthorn": {
+   "region": "Inner Eastern Melbourne",
+   "median": 625,
+   "count": 821,
+   "index": 103.1,
+   "index_2bed_flat": 101.4,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 102.5,
+   "index_20y_ago": 111.1,
+   "drift_10y": 0.6,
+   "wobble_10y": 1.2
+  },
+  "Croydon-Lilydale": {
+   "region": "Outer Eastern Melbourne",
+   "median": 625,
+   "count": 1625,
+   "index": 103.1,
+   "index_2bed_flat": 84.0,
+   "index_5y_ago": 103.0,
+   "index_10y_ago": 92.5,
+   "index_20y_ago": 88.9,
+   "drift_10y": 10.6,
+   "wobble_10y": 1.2
+  },
+  "North Melbourne-West Melbourne": {
+   "region": "Inner Melbourne",
+   "median": 620,
+   "count": 2914,
+   "index": 102.3,
+   "index_2bed_flat": 107.8,
+   "index_5y_ago": 92.1,
+   "index_10y_ago": 110.0,
+   "index_20y_ago": 121.2,
+   "drift_10y": -7.7,
+   "wobble_10y": 1.6
+  },
+  "Nunawading-Mitcham": {
+   "region": "Inner Eastern Melbourne",
+   "median": 620,
+   "count": 696,
+   "index": 102.3,
+   "index_2bed_flat": 85.6,
+   "index_5y_ago": 101.8,
+   "index_10y_ago": 96.2,
+   "index_20y_ago": 95.0,
+   "drift_10y": 6.1,
+   "wobble_10y": 1.1
+  },
+  "Coburg-Pascoe Vale South": {
+   "region": "North Western Melbourne",
+   "median": 620,
+   "count": 1125,
+   "index": 102.3,
+   "index_2bed_flat": 87.2,
+   "index_5y_ago": 109.0,
+   "index_10y_ago": 100.0,
+   "index_20y_ago": 92.9,
+   "drift_10y": 2.3,
+   "wobble_10y": 1.2
+  },
+  "East Brunswick": {
+   "region": "North Western Melbourne",
+   "median": 620,
+   "count": 903,
+   "index": 102.3,
+   "index_2bed_flat": 103.0,
+   "index_5y_ago": 99.3,
+   "index_10y_ago": 106.2,
+   "index_20y_ago": 113.1,
+   "drift_10y": -3.9,
+   "wobble_10y": 1.6
+  },
+  "Elwood": {
+   "region": "Inner Melbourne",
+   "median": 615,
+   "count": 1112,
+   "index": 101.5,
+   "index_2bed_flat": 101.4,
+   "index_5y_ago": 101.8,
+   "index_10y_ago": 100.0,
+   "index_20y_ago": 101.0,
+   "drift_10y": 1.5,
+   "wobble_10y": 1.0
+  },
+  "Elsternwick": {
+   "region": "Southern Melbourne",
+   "median": 615,
+   "count": 549,
+   "index": 101.5,
+   "index_2bed_flat": 101.4,
+   "index_5y_ago": 108.8,
+   "index_10y_ago": 98.7,
+   "index_20y_ago": 101.0,
+   "drift_10y": 2.8,
+   "wobble_10y": 1.5
+  },
+  "Ferntree Gully": {
+   "region": "Outer Eastern Melbourne",
+   "median": 615,
+   "count": 429,
+   "index": 101.5,
+   "index_2bed_flat": 87.2,
+   "index_5y_ago": 101.8,
+   "index_10y_ago": 92.5,
+   "index_20y_ago": 86.9,
+   "drift_10y": 9.0,
+   "wobble_10y": 1.1
+  },
+  "Prahran-Windsor": {
+   "region": "Inner Melbourne",
+   "median": 610,
+   "count": 1815,
+   "index": 100.6,
+   "index_2bed_flat": 103.0,
+   "index_5y_ago": 103.0,
+   "index_10y_ago": 105.0,
+   "index_20y_ago": 113.1,
+   "drift_10y": -4.4,
+   "wobble_10y": 1.3
+  },
+  "Flemington-Kensington": {
+   "region": "Inner Melbourne",
+   "median": 600,
+   "count": 1978,
+   "index": 99.0,
+   "index_2bed_flat": 96.7,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 100.0,
+   "index_20y_ago": 105.1,
+   "drift_10y": -1.0,
+   "wobble_10y": 1.4
+  },
+  "Mentone-Parkdale-Mordialloc": {
+   "region": "Southern Melbourne",
+   "median": 600,
+   "count": 961,
+   "index": 99.0,
+   "index_2bed_flat": 88.8,
+   "index_5y_ago": 104.2,
+   "index_10y_ago": 95.0,
+   "index_20y_ago": 88.9,
+   "drift_10y": 4.0,
+   "wobble_10y": 1.1
+  },
+  "Heidelberg-Heidelberg West": {
+   "region": "North Eastern Melbourne",
+   "median": 600,
+   "count": 1349,
+   "index": 99.0,
+   "index_2bed_flat": 87.2,
+   "index_5y_ago": 100.6,
+   "index_10y_ago": 92.5,
+   "index_20y_ago": 95.0,
+   "drift_10y": 6.5,
+   "wobble_10y": 1.1
+  },
+  "Ivanhoe-Ivanhoe East": {
+   "region": "North Eastern Melbourne",
+   "median": 600,
+   "count": 810,
+   "index": 99.0,
+   "index_2bed_flat": 95.1,
+   "index_5y_ago": 111.5,
+   "index_10y_ago": 105.0,
+   "index_20y_ago": 97.0,
+   "drift_10y": -6.0,
+   "wobble_10y": 1.4
+  },
+  "Preston": {
+   "region": "North Eastern Melbourne",
+   "median": 600,
+   "count": 1350,
+   "index": 99.0,
+   "index_2bed_flat": 87.2,
+   "index_5y_ago": 99.3,
+   "index_10y_ago": 95.0,
+   "index_20y_ago": 88.9,
+   "drift_10y": 4.0,
+   "wobble_10y": 1.1
+  },
+  "Yarra Ranges": {
+   "region": "Outer Eastern Melbourne",
+   "median": 600,
+   "count": 619,
+   "index": 99.0,
+   "index_2bed_flat": 79.3,
+   "index_5y_ago": 100.6,
+   "index_10y_ago": 87.5,
+   "index_20y_ago": 84.9,
+   "drift_10y": 11.5,
+   "wobble_10y": 1.3
+  },
+  "Berwick": {
+   "region": "South Eastern Melbourne",
+   "median": 600,
+   "count": 2376,
+   "index": 99.0,
+   "index_2bed_flat": 79.3,
+   "index_5y_ago": 99.3,
+   "index_10y_ago": 95.0,
+   "index_20y_ago": 95.0,
+   "drift_10y": 4.0,
+   "wobble_10y": 1.1
+  },
+  "Dromana-Portsea": {
+   "region": "Mornington Peninsula",
+   "median": 600,
+   "count": 1501,
+   "index": 99.0,
+   "index_2bed_flat": 79.3,
+   "index_5y_ago": 106.6,
+   "index_10y_ago": 85.0,
+   "index_20y_ago": 72.7,
+   "drift_10y": 14.0,
+   "wobble_10y": 1.7
+  },
+  "Hastings-Flinders": {
+   "region": "Mornington Peninsula",
+   "median": 600,
+   "count": 523,
+   "index": 99.0,
+   "index_2bed_flat": 78.5,
+   "index_5y_ago": 101.8,
+   "index_10y_ago": 85.0,
+   "index_20y_ago": 80.8,
+   "drift_10y": 14.0,
+   "wobble_10y": 1.6
+  },
+  "Springvale": {
+   "region": "South Eastern Melbourne",
+   "median": 599,
+   "count": 1451,
+   "index": 98.8,
+   "index_2bed_flat": 87.2,
+   "index_5y_ago": 94.5,
+   "index_10y_ago": 87.5,
+   "index_20y_ago": 75.6,
+   "drift_10y": 11.3,
+   "wobble_10y": 1.0
+  },
+  "Carnegie": {
+   "region": "Southern Melbourne",
+   "median": 590,
+   "count": 1004,
+   "index": 97.3,
+   "index_2bed_flat": 95.1,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 95.0,
+   "index_20y_ago": 80.8,
+   "drift_10y": 2.3,
+   "wobble_10y": 1.0
+  },
+  "Murrumbeena-Hughesdale": {
+   "region": "Southern Melbourne",
+   "median": 590,
+   "count": 705,
+   "index": 97.3,
+   "index_2bed_flat": 95.1,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 98.7,
+   "index_20y_ago": 97.0,
+   "drift_10y": -1.4,
+   "wobble_10y": 0.9
+  },
+  "Bayswater": {
+   "region": "Outer Eastern Melbourne",
+   "median": 590,
+   "count": 432,
+   "index": 97.3,
+   "index_2bed_flat": 79.3,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 87.5,
+   "index_20y_ago": 80.8,
+   "drift_10y": 9.8,
+   "wobble_10y": 1.1
+  },
+  "Ringwood": {
+   "region": "Outer Eastern Melbourne",
+   "median": 590,
+   "count": 1113,
+   "index": 97.3,
+   "index_2bed_flat": 85.6,
+   "index_5y_ago": 99.3,
+   "index_10y_ago": 91.2,
+   "index_20y_ago": 86.9,
+   "drift_10y": 6.1,
+   "wobble_10y": 1.0
+  },
+  "Cranbourne": {
+   "region": "South Eastern Melbourne",
+   "median": 590,
+   "count": 5190,
+   "index": 97.3,
+   "index_2bed_flat": 75.3,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 90.0,
+   "index_20y_ago": 80.8,
+   "drift_10y": 7.3,
+   "wobble_10y": 1.0
+  },
+  "Moonee Ponds-Ascot Vale": {
+   "region": "North Western Melbourne",
+   "median": 585,
+   "count": 1444,
+   "index": 96.5,
+   "index_2bed_flat": 90.4,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 100.0,
+   "index_20y_ago": 101.0,
+   "drift_10y": -3.5,
+   "wobble_10y": 1.3
+  },
+  "Fairfield-Alphington": {
+   "region": "North Eastern Melbourne",
+   "median": 585,
+   "count": 693,
+   "index": 96.5,
+   "index_2bed_flat": 95.1,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 91.2,
+   "index_20y_ago": 80.8,
+   "drift_10y": 5.3,
+   "wobble_10y": 1.7
+  },
+  "St Kilda": {
+   "region": "Inner Melbourne",
+   "median": 580,
+   "count": 2524,
+   "index": 95.7,
+   "index_2bed_flat": 103.0,
+   "index_5y_ago": 92.1,
+   "index_10y_ago": 98.7,
+   "index_20y_ago": 103.0,
+   "drift_10y": -3.0,
+   "wobble_10y": 0.8
+  },
+  "Hawthorn": {
+   "region": "Inner Eastern Melbourne",
+   "median": 580,
+   "count": 1297,
+   "index": 95.7,
+   "index_2bed_flat": 99.1,
+   "index_5y_ago": 93.3,
+   "index_10y_ago": 98.7,
+   "index_20y_ago": 101.0,
+   "drift_10y": -3.0,
+   "wobble_10y": 1.2
+  },
+  "Boronia": {
+   "region": "Outer Eastern Melbourne",
+   "median": 580,
+   "count": 555,
+   "index": 95.7,
+   "index_2bed_flat": 84.0,
+   "index_5y_ago": 95.7,
+   "index_10y_ago": 87.5,
+   "index_20y_ago": 86.9,
+   "drift_10y": 8.2,
+   "wobble_10y": 1.0
+  },
+  "Narre Warren-Hampton Park": {
+   "region": "South Eastern Melbourne",
+   "median": 580,
+   "count": 1980,
+   "index": 95.7,
+   "index_2bed_flat": 76.1,
+   "index_5y_ago": 94.5,
+   "index_10y_ago": 87.5,
+   "index_20y_ago": 84.9,
+   "drift_10y": 8.2,
+   "wobble_10y": 0.9
+  },
+  "Frankston": {
+   "region": "Mornington Peninsula",
+   "median": 580,
+   "count": 1959,
+   "index": 95.7,
+   "index_2bed_flat": 79.1,
+   "index_5y_ago": 92.1,
+   "index_10y_ago": 82.5,
+   "index_20y_ago": 78.8,
+   "drift_10y": 13.2,
+   "wobble_10y": 1.0
+  },
+  "Seaford-Carrum Downs": {
+   "region": "Mornington Peninsula",
+   "median": 580,
+   "count": 1468,
+   "index": 95.7,
+   "index_2bed_flat": 77.7,
+   "index_5y_ago": 94.5,
+   "index_10y_ago": 85.0,
+   "index_20y_ago": 80.8,
+   "drift_10y": 10.7,
+   "wobble_10y": 1.1
+  },
+  "East St Kilda": {
+   "region": "Inner Melbourne",
+   "median": 575,
+   "count": 1325,
+   "index": 94.9,
+   "index_2bed_flat": 94.3,
+   "index_5y_ago": 93.3,
+   "index_10y_ago": 96.2,
+   "index_20y_ago": 90.9,
+   "drift_10y": -1.3,
+   "wobble_10y": 1.0
+  },
+  "Keilor East-Avondale Heights": {
+   "region": "Outer Western Melbourne",
+   "median": 575,
+   "count": 1097,
+   "index": 94.9,
+   "index_2bed_flat": 87.2,
+   "index_5y_ago": 99.3,
+   "index_10y_ago": 96.2,
+   "index_20y_ago": 92.9,
+   "drift_10y": -1.3,
+   "wobble_10y": 0.9
+  },
+  "Bundoora-Greensborough-Hurstbridge": {
+   "region": "North Eastern Melbourne",
+   "median": 575,
+   "count": 2156,
+   "index": 94.9,
+   "index_2bed_flat": 79.3,
+   "index_5y_ago": 99.3,
+   "index_10y_ago": 90.0,
+   "index_20y_ago": 97.0,
+   "drift_10y": 4.9,
+   "wobble_10y": 1.1
+  },
+  "Essendon": {
+   "region": "North Western Melbourne",
+   "median": 565,
+   "count": 1757,
+   "index": 93.2,
+   "index_2bed_flat": 83.2,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 91.2,
+   "index_20y_ago": 88.9,
+   "drift_10y": 2.0,
+   "wobble_10y": 0.9
+  },
+  "Altona": {
+   "region": "Outer Western Melbourne",
+   "median": 560,
+   "count": 4196,
+   "index": 92.4,
+   "index_2bed_flat": 76.1,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 92.5,
+   "index_20y_ago": 88.9,
+   "drift_10y": -0.1,
+   "wobble_10y": 0.9
+  },
+  "West Footscray": {
+   "region": "Outer Western Melbourne",
+   "median": 560,
+   "count": 1203,
+   "index": 92.4,
+   "index_2bed_flat": 79.3,
+   "index_5y_ago": 95.7,
+   "index_10y_ago": 87.5,
+   "index_20y_ago": 72.7,
+   "drift_10y": 4.9,
+   "wobble_10y": 1.0
+  },
+  "Pascoe Vale-Coburg North": {
+   "region": "North Western Melbourne",
+   "median": 560,
+   "count": 938,
+   "index": 92.4,
+   "index_2bed_flat": 82.4,
+   "index_5y_ago": 99.3,
+   "index_10y_ago": 92.5,
+   "index_20y_ago": 88.9,
+   "drift_10y": -0.1,
+   "wobble_10y": 0.9
+  },
+  "Thornbury": {
+   "region": "North Eastern Melbourne",
+   "median": 560,
+   "count": 763,
+   "index": 92.4,
+   "index_2bed_flat": 87.2,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 91.2,
+   "index_20y_ago": 80.8,
+   "drift_10y": 1.2,
+   "wobble_10y": 1.4
+  },
+  "Gladstone Park-Tullamarine": {
+   "region": "North Western Melbourne",
+   "median": 550,
+   "count": 497,
+   "index": 90.7,
+   "index_2bed_flat": 76.1,
+   "index_5y_ago": 94.5,
+   "index_10y_ago": 85.0,
+   "index_20y_ago": 82.8,
+   "drift_10y": 5.7,
+   "wobble_10y": 1.2
+  },
+  "Oak Park-Glenroy-Fawkner": {
+   "region": "North Western Melbourne",
+   "median": 550,
+   "count": 1676,
+   "index": 90.7,
+   "index_2bed_flat": 79.3,
+   "index_5y_ago": 94.5,
+   "index_10y_ago": 87.5,
+   "index_20y_ago": 80.8,
+   "drift_10y": 3.2,
+   "wobble_10y": 0.9
+  },
+  "Reservoir": {
+   "region": "North Eastern Melbourne",
+   "median": 550,
+   "count": 1727,
+   "index": 90.7,
+   "index_2bed_flat": 80.8,
+   "index_5y_ago": 92.1,
+   "index_10y_ago": 85.0,
+   "index_20y_ago": 80.8,
+   "drift_10y": 5.7,
+   "wobble_10y": 0.9
+  },
+  "Dandenong North-Endeavour Hills": {
+   "region": "South Eastern Melbourne",
+   "median": 550,
+   "count": 1017,
+   "index": 90.7,
+   "index_2bed_flat": 77.7,
+   "index_5y_ago": 87.2,
+   "index_10y_ago": 82.5,
+   "index_20y_ago": 80.8,
+   "drift_10y": 8.2,
+   "wobble_10y": 1.0
+  },
+  "Pakenham": {
+   "region": "South Eastern Melbourne",
+   "median": 550,
+   "count": 1969,
+   "index": 90.7,
+   "index_2bed_flat": 71.3,
+   "index_5y_ago": 88.4,
+   "index_10y_ago": 82.5,
+   "index_20y_ago": 80.8,
+   "drift_10y": 8.2,
+   "wobble_10y": 0.9
+  },
+  "Footscray": {
+   "region": "Outer Western Melbourne",
+   "median": 545,
+   "count": 1708,
+   "index": 89.9,
+   "index_2bed_flat": 91.1,
+   "index_5y_ago": 88.4,
+   "index_10y_ago": 87.5,
+   "index_20y_ago": 80.8,
+   "drift_10y": 2.4,
+   "wobble_10y": 0.8
+  },
+  "Mill Park-Epping": {
+   "region": "North Eastern Melbourne",
+   "median": 540,
+   "count": 1864,
+   "index": 89.1,
+   "index_2bed_flat": 74.5,
+   "index_5y_ago": 92.1,
+   "index_10y_ago": 86.2,
+   "index_20y_ago": 88.9,
+   "drift_10y": 2.9,
+   "wobble_10y": 1.0
+  },
+  "Broadmeadows-Roxburgh Park": {
+   "region": "North Western Melbourne",
+   "median": 530,
+   "count": 1863,
+   "index": 87.4,
+   "index_2bed_flat": 74.5,
+   "index_5y_ago": 88.4,
+   "index_10y_ago": 82.5,
+   "index_20y_ago": 80.8,
+   "drift_10y": 4.9,
+   "wobble_10y": 1.1
+  },
+  "Sunbury": {
+   "region": "North Western Melbourne",
+   "median": 530,
+   "count": 1270,
+   "index": 87.4,
+   "index_2bed_flat": 69.7,
+   "index_5y_ago": 92.1,
+   "index_10y_ago": 82.5,
+   "index_20y_ago": 84.9,
+   "drift_10y": 4.9,
+   "wobble_10y": 1.0
+  },
+  "Whittlesea": {
+   "region": "North Eastern Melbourne",
+   "median": 530,
+   "count": 3044,
+   "index": 87.4,
+   "index_2bed_flat": 72.9,
+   "index_5y_ago": 94.5,
+   "index_10y_ago": 85.0,
+   "index_20y_ago": 97.0,
+   "drift_10y": 2.4,
+   "wobble_10y": 0.9
+  },
+  "Dandenong": {
+   "region": "South Eastern Melbourne",
+   "median": 530,
+   "count": 1552,
+   "index": 87.4,
+   "index_2bed_flat": 74.5,
+   "index_5y_ago": 84.8,
+   "index_10y_ago": 80.0,
+   "index_20y_ago": 66.7,
+   "drift_10y": 7.4,
+   "wobble_10y": 1.0
+  },
+  "Noble Park": {
+   "region": "South Eastern Melbourne",
+   "median": 530,
+   "count": 1031,
+   "index": 87.4,
+   "index_2bed_flat": 79.3,
+   "index_5y_ago": 87.2,
+   "index_10y_ago": 80.5,
+   "index_20y_ago": 70.7,
+   "drift_10y": 6.9,
+   "wobble_10y": 0.9
+  },
+  "West Brunswick": {
+   "region": "North Western Melbourne",
+   "median": 525,
+   "count": 916,
+   "index": 86.6,
+   "index_2bed_flat": 87.2,
+   "index_5y_ago": 87.2,
+   "index_10y_ago": 85.0,
+   "index_20y_ago": 80.8,
+   "drift_10y": 1.6,
+   "wobble_10y": 1.0
+  },
+  "Craigieburn": {
+   "region": "North Western Melbourne",
+   "median": 520,
+   "count": 3731,
+   "index": 85.8,
+   "index_2bed_flat": 69.7,
+   "index_5y_ago": 94.5,
+   "index_10y_ago": 85.0,
+   "index_20y_ago": 88.9,
+   "drift_10y": 0.8,
+   "wobble_10y": 1.0
+  },
+  "Thomastown-Lalor": {
+   "region": "North Eastern Melbourne",
+   "median": 510,
+   "count": 1028,
+   "index": 84.1,
+   "index_2bed_flat": 72.9,
+   "index_5y_ago": 87.2,
+   "index_10y_ago": 82.5,
+   "index_20y_ago": 78.8,
+   "drift_10y": 1.6,
+   "wobble_10y": 0.9
+  },
+  "Sydenham": {
+   "region": "Outer Western Melbourne",
+   "median": 500,
+   "count": 4590,
+   "index": 82.5,
+   "index_2bed_flat": 72.9,
+   "index_5y_ago": 96.9,
+   "index_10y_ago": 91.2,
+   "index_20y_ago": 88.9,
+   "drift_10y": -8.7,
+   "wobble_10y": 1.0
+  },
+  "Sunshine": {
+   "region": "Outer Western Melbourne",
+   "median": 490,
+   "count": 1467,
+   "index": 80.8,
+   "index_2bed_flat": 66.3,
+   "index_5y_ago": 84.8,
+   "index_10y_ago": 80.0,
+   "index_20y_ago": 70.7,
+   "drift_10y": 0.8,
+   "wobble_10y": 0.9
+  },
+  "Werribee-Hoppers Crossing": {
+   "region": "Outer Western Melbourne",
+   "median": 485,
+   "count": 11627,
+   "index": 80.0,
+   "index_2bed_flat": 65.0,
+   "index_5y_ago": 88.4,
+   "index_10y_ago": 80.0,
+   "index_20y_ago": 78.8,
+   "drift_10y": 0.0,
+   "wobble_10y": 0.8
+  },
+  "St Albans-Deer Park": {
+   "region": "Outer Western Melbourne",
+   "median": 480,
+   "count": 1500,
+   "index": 79.2,
+   "index_2bed_flat": 68.2,
+   "index_5y_ago": 84.8,
+   "index_10y_ago": 80.0,
+   "index_20y_ago": 72.7,
+   "drift_10y": -0.8,
+   "wobble_10y": 0.8
+  },
+  "Melton": {
+   "region": "Outer Western Melbourne",
+   "median": 440,
+   "count": 3864,
+   "index": 72.6,
+   "index_2bed_flat": 59.4,
+   "index_5y_ago": 84.8,
+   "index_10y_ago": 73.7,
+   "index_20y_ago": 74.7,
+   "drift_10y": -1.1,
+   "wobble_10y": 1.0
+  }
+ },
+ "suburbs": {
+  "abbotsford": {
+   "area": "Collingwood-Abbotsford",
+   "basis": "named",
+   "index": 107.2,
+   "median": 650
+  },
+  "aberfeldie": {
+   "area": "Moonee Ponds-Ascot Vale",
+   "basis": "postcode",
+   "index": 96.5,
+   "median": 585
+  },
+  "aintree": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "airport-west": {
+   "area": "Keilor East-Avondale Heights",
+   "basis": "postcode",
+   "index": 94.9,
+   "median": 575
+  },
+  "albanvale": {
+   "area": "St Albans-Deer Park",
+   "basis": "postcode",
+   "index": 79.2,
+   "median": 480
+  },
+  "albert-park": {
+   "area": "Albert Park-Middle Park-West St Kilda",
+   "basis": "named",
+   "index": 114.7,
+   "median": 695
+  },
+  "albion": {
+   "area": "Sunshine",
+   "basis": "postcode",
+   "index": 80.8,
+   "median": 490
+  },
+  "alphington": {
+   "area": "Fairfield-Alphington",
+   "basis": "named",
+   "index": 96.5,
+   "median": 585
+  },
+  "altona": {
+   "area": "Altona",
+   "basis": "named",
+   "index": 92.4,
+   "median": 560
+  },
+  "altona-meadows": {
+   "area": "Altona",
+   "basis": "adjacent",
+   "index": 92.4,
+   "median": 560
+  },
+  "altona-north": {
+   "area": "Altona",
+   "basis": "postcode",
+   "index": 92.4,
+   "median": 560
+  },
+  "ardeer": {
+   "area": "St Albans-Deer Park",
+   "basis": "postcode",
+   "index": 79.2,
+   "median": 480
+  },
+  "armadale": {
+   "area": "Armadale",
+   "basis": "named",
+   "index": 107.2,
+   "median": 650
+  },
+  "arthurs-creek": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "adjacent",
+   "index": 109.4,
+   "median": 663
+  },
+  "arthurs-seat": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "ascot-vale": {
+   "area": "Moonee Ponds-Ascot Vale",
+   "basis": "named",
+   "index": 96.5,
+   "median": 585
+  },
+  "ashburton": {
+   "area": "Burwood-Ashburton",
+   "basis": "named",
+   "index": 115.5,
+   "median": 700
+  },
+  "ashwood": {
+   "area": "Burwood-Ashburton",
+   "basis": "postcode",
+   "index": 115.5,
+   "median": 700
+  },
+  "aspendale": {
+   "area": "Aspendale-Chelsea-Carrum",
+   "basis": "named",
+   "index": 103.9,
+   "median": 630
+  },
+  "aspendale-gardens": {
+   "area": "Aspendale-Chelsea-Carrum",
+   "basis": "adjacent",
+   "index": 103.9,
+   "median": 630
+  },
+  "attwood": {
+   "area": "Gladstone Park-Tullamarine",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "avondale-heights": {
+   "area": "Keilor East-Avondale Heights",
+   "basis": "named",
+   "index": 94.9,
+   "median": 575
+  },
+  "avonsleigh": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "badger-creek": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "balaclava": {
+   "area": "East St Kilda",
+   "basis": "postcode",
+   "index": 94.9,
+   "median": 575
+  },
+  "balnarring": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "balnarring-beach": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "balwyn": {
+   "area": "Balwyn",
+   "basis": "named",
+   "index": 123.7,
+   "median": 750
+  },
+  "balwyn-north": {
+   "area": "Balwyn",
+   "basis": "adjacent",
+   "index": 123.7,
+   "median": 750
+  },
+  "bangholme": {
+   "area": "Dandenong",
+   "basis": "postcode",
+   "index": 87.4,
+   "median": 530
+  },
+  "baxter": {
+   "area": "Mt Eliza-Mornington-Mt Martha",
+   "basis": "adjacent",
+   "index": 120.4,
+   "median": 730
+  },
+  "bayles": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "bayswater": {
+   "area": "Bayswater",
+   "basis": "named",
+   "index": 97.3,
+   "median": 590
+  },
+  "bayswater-north": {
+   "area": "Bayswater",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "beaconsfield": {
+   "area": "Berwick",
+   "basis": "adjacent",
+   "index": 99.0,
+   "median": 600
+  },
+  "beaconsfield-upper": {
+   "area": "Berwick",
+   "basis": "adjacent",
+   "index": 99.0,
+   "median": 600
+  },
+  "beaumaris": {
+   "area": "Hampton-Beaumaris",
+   "basis": "named",
+   "index": 132.0,
+   "median": 800
+  },
+  "beenak": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "belgrave": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "belgrave-heights": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "belgrave-south": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "bellfield-greater-melbourne": {
+   "area": "Heidelberg-Heidelberg West",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "bend-of-islands": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "adjacent",
+   "index": 109.4,
+   "median": 663
+  },
+  "bentleigh": {
+   "area": "Bentleigh",
+   "basis": "named",
+   "index": 118.8,
+   "median": 720
+  },
+  "bentleigh-east": {
+   "area": "Bentleigh",
+   "basis": "adjacent",
+   "index": 118.8,
+   "median": 720
+  },
+  "berwick": {
+   "area": "Berwick",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "beveridge": {
+   "area": "Craigieburn",
+   "basis": "adjacent",
+   "index": 85.8,
+   "median": 520
+  },
+  "big-pats-creek": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "bittern": {
+   "area": "Hastings-Flinders",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "black-rock": {
+   "area": "Hampton-Beaumaris",
+   "basis": "adjacent",
+   "index": 132.0,
+   "median": 800
+  },
+  "blackburn": {
+   "area": "Blackburn",
+   "basis": "named",
+   "index": 105.6,
+   "median": 640
+  },
+  "blackburn-north": {
+   "area": "Blackburn",
+   "basis": "postcode",
+   "index": 105.6,
+   "median": 640
+  },
+  "blackburn-south": {
+   "area": "Blackburn",
+   "basis": "postcode",
+   "index": 105.6,
+   "median": 640
+  },
+  "blairgowrie": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "blind-bight": {
+   "area": "Cranbourne",
+   "basis": "adjacent",
+   "index": 97.3,
+   "median": 590
+  },
+  "bonbeach": {
+   "area": "Aspendale-Chelsea-Carrum",
+   "basis": "postcode",
+   "index": 103.9,
+   "median": 630
+  },
+  "boneo": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "bonnie-brook": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "boronia": {
+   "area": "Boronia",
+   "basis": "named",
+   "index": 95.7,
+   "median": 580
+  },
+  "botanic-ridge": {
+   "area": "Cranbourne",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "box-hill": {
+   "area": "Box Hill",
+   "basis": "named",
+   "index": 103.9,
+   "median": 630
+  },
+  "box-hill-north": {
+   "area": "Box Hill",
+   "basis": "postcode",
+   "index": 103.9,
+   "median": 630
+  },
+  "box-hill-south": {
+   "area": "Box Hill",
+   "basis": "postcode",
+   "index": 103.9,
+   "median": 630
+  },
+  "braybrook": {
+   "area": "West Footscray",
+   "basis": "adjacent",
+   "index": 92.4,
+   "median": 560
+  },
+  "briar-hill": {
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "basis": "postcode",
+   "index": 94.9,
+   "median": 575
+  },
+  "brighton": {
+   "area": "Brighton",
+   "basis": "named",
+   "index": 147.3,
+   "median": 893
+  },
+  "brighton-east": {
+   "area": "Brighton East",
+   "basis": "named",
+   "index": 148.5,
+   "median": 900
+  },
+  "broadmeadows": {
+   "area": "Broadmeadows-Roxburgh Park",
+   "basis": "named",
+   "index": 87.4,
+   "median": 530
+  },
+  "brookfield": {
+   "area": "Melton",
+   "basis": "postcode",
+   "index": 72.6,
+   "median": 440
+  },
+  "brooklyn": {
+   "area": "West Footscray",
+   "basis": "postcode",
+   "index": 92.4,
+   "median": 560
+  },
+  "brunswick": {
+   "area": "Brunswick",
+   "basis": "named",
+   "index": 105.6,
+   "median": 640
+  },
+  "brunswick-east": {
+   "area": "East Brunswick",
+   "basis": "named",
+   "index": 102.3,
+   "median": 620
+  },
+  "brunswick-west": {
+   "area": "West Brunswick",
+   "basis": "named",
+   "index": 86.6,
+   "median": 525
+  },
+  "bulla": {
+   "area": "Sunbury",
+   "basis": "postcode",
+   "index": 87.4,
+   "median": 530
+  },
+  "bulleen": {
+   "area": "Bulleen-Templestowe-Doncaster",
+   "basis": "named",
+   "index": 115.5,
+   "median": 700
+  },
+  "bundoora": {
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "basis": "named",
+   "index": 94.9,
+   "median": 575
+  },
+  "bunyip": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "bunyip-north": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "burnley": {
+   "area": "Richmond-Burnley",
+   "basis": "named",
+   "index": 110.5,
+   "median": 670
+  },
+  "burnside": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "burnside-heights": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "burwood": {
+   "area": "Burwood-Ashburton",
+   "basis": "named",
+   "index": 115.5,
+   "median": 700
+  },
+  "burwood-east": {
+   "area": "Vermont-Forest Hill-Burwood East",
+   "basis": "named",
+   "index": 112.2,
+   "median": 680
+  },
+  "cairnlea": {
+   "area": "St Albans-Deer Park",
+   "basis": "adjacent",
+   "index": 79.2,
+   "median": 480
+  },
+  "caldermeade": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "cambarville": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "camberwell": {
+   "area": "Camberwell-Glen Iris",
+   "basis": "named",
+   "index": 112.2,
+   "median": 680
+  },
+  "campbellfield": {
+   "area": "Broadmeadows-Roxburgh Park",
+   "basis": "postcode",
+   "index": 87.4,
+   "median": 530
+  },
+  "cannons-creek": {
+   "area": "Cranbourne",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "canterbury": {
+   "area": "Canterbury-Surrey Hills-Mont Albert",
+   "basis": "named",
+   "index": 112.2,
+   "median": 680
+  },
+  "cape-schanck": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "capel-sound": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "cardinia": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "carlton": {
+   "area": "Carlton-Parkville",
+   "basis": "named",
+   "index": 107.1,
+   "median": 649
+  },
+  "carlton-north": {
+   "area": "Carlton North",
+   "basis": "named",
+   "index": 125.9,
+   "median": 763
+  },
+  "carnegie": {
+   "area": "Carnegie",
+   "basis": "named",
+   "index": 97.3,
+   "median": 590
+  },
+  "caroline-springs": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "carrum": {
+   "area": "Aspendale-Chelsea-Carrum",
+   "basis": "named",
+   "index": 103.9,
+   "median": 630
+  },
+  "carrum-downs": {
+   "area": "Seaford-Carrum Downs",
+   "basis": "named",
+   "index": 95.7,
+   "median": 580
+  },
+  "catani": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "caulfield": {
+   "area": "Caulfield",
+   "basis": "named",
+   "index": 113.8,
+   "median": 690
+  },
+  "caulfield-east": {
+   "area": "Caulfield",
+   "basis": "named",
+   "index": 113.8,
+   "median": 690
+  },
+  "caulfield-north": {
+   "area": "Caulfield",
+   "basis": "named",
+   "index": 113.8,
+   "median": 690
+  },
+  "caulfield-south": {
+   "area": "Caulfield",
+   "basis": "named",
+   "index": 113.8,
+   "median": 690
+  },
+  "chadstone": {
+   "area": "Chadstone-Oakleigh",
+   "basis": "named",
+   "index": 105.6,
+   "median": 640
+  },
+  "chelsea": {
+   "area": "Aspendale-Chelsea-Carrum",
+   "basis": "named",
+   "index": 103.9,
+   "median": 630
+  },
+  "chelsea-heights": {
+   "area": "Aspendale-Chelsea-Carrum",
+   "basis": "postcode",
+   "index": 103.9,
+   "median": 630
+  },
+  "cheltenham": {
+   "area": "Cheltenham",
+   "basis": "named",
+   "index": 107.2,
+   "median": 650
+  },
+  "chirnside-park": {
+   "area": "Croydon-Lilydale",
+   "basis": "postcode",
+   "index": 103.1,
+   "median": 625
+  },
+  "christmas-hills": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "adjacent",
+   "index": 109.4,
+   "median": 663
+  },
+  "chum-creek": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "clarinda": {
+   "area": "Springvale",
+   "basis": "postcode",
+   "index": 98.8,
+   "median": 599
+  },
+  "clarkefield": {
+   "area": "Sunbury",
+   "basis": "adjacent",
+   "index": 87.4,
+   "median": 530
+  },
+  "clayton": {
+   "area": "Clayton",
+   "basis": "named",
+   "index": 103.9,
+   "median": 630
+  },
+  "clayton-south": {
+   "area": "Springvale",
+   "basis": "postcode",
+   "index": 98.8,
+   "median": 599
+  },
+  "clematis": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "clifton-hill": {
+   "area": "Fitzroy North-Clifton Hill",
+   "basis": "named",
+   "index": 123.7,
+   "median": 750
+  },
+  "clyde": {
+   "area": "Cranbourne",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "clyde-north": {
+   "area": "Cranbourne",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "cobblebank": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "coburg": {
+   "area": "Coburg-Pascoe Vale South",
+   "basis": "named",
+   "index": 102.3,
+   "median": 620
+  },
+  "coburg-north": {
+   "area": "Pascoe Vale-Coburg North",
+   "basis": "named",
+   "index": 92.4,
+   "median": 560
+  },
+  "cockatoo": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "cocoroc": {
+   "area": "Werribee-Hoppers Crossing",
+   "basis": "adjacent",
+   "index": 80.0,
+   "median": 485
+  },
+  "coldstream": {
+   "area": "Croydon-Lilydale",
+   "basis": "postcode",
+   "index": 103.1,
+   "median": 625
+  },
+  "collingwood": {
+   "area": "Collingwood-Abbotsford",
+   "basis": "named",
+   "index": 107.2,
+   "median": 650
+  },
+  "coolaroo": {
+   "area": "Broadmeadows-Roxburgh Park",
+   "basis": "adjacent",
+   "index": 87.4,
+   "median": 530
+  },
+  "cora-lynn": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "cottles-bridge": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "adjacent",
+   "index": 109.4,
+   "median": 663
+  },
+  "craigieburn": {
+   "area": "Craigieburn",
+   "basis": "named",
+   "index": 85.8,
+   "median": 520
+  },
+  "cranbourne": {
+   "area": "Cranbourne",
+   "basis": "named",
+   "index": 97.3,
+   "median": 590
+  },
+  "cranbourne-east": {
+   "area": "Cranbourne",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "cranbourne-north": {
+   "area": "Cranbourne",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "cranbourne-south": {
+   "area": "Cranbourne",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "cranbourne-west": {
+   "area": "Cranbourne",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "cremorne": {
+   "area": "Richmond-Burnley",
+   "basis": "postcode",
+   "index": 110.5,
+   "median": 670
+  },
+  "crib-point": {
+   "area": "Hastings-Flinders",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "croydon": {
+   "area": "Croydon-Lilydale",
+   "basis": "named",
+   "index": 103.1,
+   "median": 625
+  },
+  "croydon-hills": {
+   "area": "Croydon-Lilydale",
+   "basis": "postcode",
+   "index": 103.1,
+   "median": 625
+  },
+  "croydon-north": {
+   "area": "Croydon-Lilydale",
+   "basis": "postcode",
+   "index": 103.1,
+   "median": 625
+  },
+  "croydon-south": {
+   "area": "Croydon-Lilydale",
+   "basis": "postcode",
+   "index": 103.1,
+   "median": 625
+  },
+  "dallas": {
+   "area": "Broadmeadows-Roxburgh Park",
+   "basis": "adjacent",
+   "index": 87.4,
+   "median": 530
+  },
+  "dalmore": {
+   "area": "Cranbourne",
+   "basis": "adjacent",
+   "index": 97.3,
+   "median": 590
+  },
+  "dandenong": {
+   "area": "Dandenong",
+   "basis": "named",
+   "index": 87.4,
+   "median": 530
+  },
+  "dandenong-north": {
+   "area": "Dandenong North-Endeavour Hills",
+   "basis": "named",
+   "index": 90.7,
+   "median": 550
+  },
+  "dandenong-south": {
+   "area": "Dandenong",
+   "basis": "postcode",
+   "index": 87.4,
+   "median": 530
+  },
+  "deanside": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "deepdene": {
+   "area": "Balwyn",
+   "basis": "postcode",
+   "index": 123.7,
+   "median": 750
+  },
+  "deer-park": {
+   "area": "St Albans-Deer Park",
+   "basis": "named",
+   "index": 79.2,
+   "median": 480
+  },
+  "delahey": {
+   "area": "Sydenham",
+   "basis": "adjacent",
+   "index": 82.5,
+   "median": 500
+  },
+  "derrimut": {
+   "area": "St Albans-Deer Park",
+   "basis": "adjacent",
+   "index": 79.2,
+   "median": 480
+  },
+  "devon-meadows": {
+   "area": "Cranbourne",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "dewhurst": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "diamond-creek": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "postcode",
+   "index": 109.4,
+   "median": 663
+  },
+  "diggers-rest": {
+   "area": "Sunbury",
+   "basis": "postcode",
+   "index": 87.4,
+   "median": 530
+  },
+  "dingley-village": {
+   "area": "Mentone-Parkdale-Mordialloc",
+   "basis": "adjacent",
+   "index": 99.0,
+   "median": 600
+  },
+  "dixons-creek": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "docklands": {
+   "area": "Docklands",
+   "basis": "named",
+   "index": 120.4,
+   "median": 730
+  },
+  "don-valley": {
+   "area": "Croydon-Lilydale",
+   "basis": "postcode",
+   "index": 103.1,
+   "median": 625
+  },
+  "doncaster": {
+   "area": "Bulleen-Templestowe-Doncaster",
+   "basis": "named",
+   "index": 115.5,
+   "median": 700
+  },
+  "doncaster-east": {
+   "area": "Doncaster East-Donvale",
+   "basis": "named",
+   "index": 123.7,
+   "median": 750
+  },
+  "donnybrook": {
+   "area": "Craigieburn",
+   "basis": "postcode",
+   "index": 85.8,
+   "median": 520
+  },
+  "donvale": {
+   "area": "Doncaster East-Donvale",
+   "basis": "named",
+   "index": 123.7,
+   "median": 750
+  },
+  "doreen": {
+   "area": "Mill Park-Epping",
+   "basis": "adjacent",
+   "index": 89.1,
+   "median": 540
+  },
+  "doveton": {
+   "area": "Springvale",
+   "basis": "adjacent",
+   "index": 98.8,
+   "median": 599
+  },
+  "dromana": {
+   "area": "Dromana-Portsea",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "eaglemont": {
+   "area": "Ivanhoe-Ivanhoe East",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "east-melbourne": {
+   "area": "East Melbourne",
+   "basis": "named",
+   "index": 110.9,
+   "median": 672
+  },
+  "east-warburton": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "eden-park": {
+   "area": "Whittlesea",
+   "basis": "adjacent",
+   "index": 87.4,
+   "median": 530
+  },
+  "edithvale": {
+   "area": "Aspendale-Chelsea-Carrum",
+   "basis": "postcode",
+   "index": 103.9,
+   "median": 630
+  },
+  "elsternwick": {
+   "area": "Elsternwick",
+   "basis": "named",
+   "index": 101.5,
+   "median": 615
+  },
+  "eltham": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "named",
+   "index": 109.4,
+   "median": 663
+  },
+  "eltham-north": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "postcode",
+   "index": 109.4,
+   "median": 663
+  },
+  "elwood": {
+   "area": "Elwood",
+   "basis": "named",
+   "index": 101.5,
+   "median": 615
+  },
+  "emerald": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "endeavour-hills": {
+   "area": "Dandenong North-Endeavour Hills",
+   "basis": "named",
+   "index": 90.7,
+   "median": 550
+  },
+  "epping": {
+   "area": "Mill Park-Epping",
+   "basis": "named",
+   "index": 89.1,
+   "median": 540
+  },
+  "essendon": {
+   "area": "Essendon",
+   "basis": "named",
+   "index": 93.2,
+   "median": 565
+  },
+  "essendon-fields": {
+   "area": "Essendon",
+   "basis": "postcode",
+   "index": 93.2,
+   "median": 565
+  },
+  "essendon-north": {
+   "area": "Essendon",
+   "basis": "postcode",
+   "index": 93.2,
+   "median": 565
+  },
+  "essendon-west": {
+   "area": "Moonee Ponds-Ascot Vale",
+   "basis": "postcode",
+   "index": 96.5,
+   "median": 585
+  },
+  "eumemmerring": {
+   "area": "Dandenong North-Endeavour Hills",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "exford": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "eynesbury": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "fairfield": {
+   "area": "Fairfield-Alphington",
+   "basis": "named",
+   "index": 96.5,
+   "median": 585
+  },
+  "fawkner": {
+   "area": "Oak Park-Glenroy-Fawkner",
+   "basis": "named",
+   "index": 90.7,
+   "median": 550
+  },
+  "fernshaw": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "ferntree-gully": {
+   "area": "Ferntree Gully",
+   "basis": "named",
+   "index": 101.5,
+   "median": 615
+  },
+  "ferny-creek": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "fieldstone": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "fingal": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "fitzroy": {
+   "area": "Fitzroy",
+   "basis": "named",
+   "index": 115.5,
+   "median": 700
+  },
+  "fitzroy-north": {
+   "area": "Fitzroy North-Clifton Hill",
+   "basis": "named",
+   "index": 123.7,
+   "median": 750
+  },
+  "flemington": {
+   "area": "Flemington-Kensington",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "flinders": {
+   "area": "Hastings-Flinders",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "footscray": {
+   "area": "Footscray",
+   "basis": "named",
+   "index": 89.9,
+   "median": 545
+  },
+  "forest-hill": {
+   "area": "Vermont-Forest Hill-Burwood East",
+   "basis": "named",
+   "index": 112.2,
+   "median": 680
+  },
+  "frankston": {
+   "area": "Frankston",
+   "basis": "named",
+   "index": 95.7,
+   "median": 580
+  },
+  "frankston-north": {
+   "area": "Frankston",
+   "basis": "postcode",
+   "index": 95.7,
+   "median": 580
+  },
+  "frankston-south": {
+   "area": "Frankston",
+   "basis": "postcode",
+   "index": 95.7,
+   "median": 580
+  },
+  "fraser-rise": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "gardenvale": {
+   "area": "Elsternwick",
+   "basis": "postcode",
+   "index": 101.5,
+   "median": 615
+  },
+  "garfield": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "garfield-north": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "gembrook": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "gilderoy": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "gisborne": {
+   "area": "Sunbury",
+   "basis": "adjacent",
+   "index": 87.4,
+   "median": 530
+  },
+  "gladstone-park": {
+   "area": "Gladstone Park-Tullamarine",
+   "basis": "named",
+   "index": 90.7,
+   "median": 550
+  },
+  "gladysdale": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "glen-huntly": {
+   "area": "Murrumbeena-Hughesdale",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "glen-iris": {
+   "area": "Camberwell-Glen Iris",
+   "basis": "named",
+   "index": 112.2,
+   "median": 680
+  },
+  "glen-waverley": {
+   "area": "Glen Waverley-Mulgrave",
+   "basis": "named",
+   "index": 120.4,
+   "median": 730
+  },
+  "glenroy": {
+   "area": "Oak Park-Glenroy-Fawkner",
+   "basis": "named",
+   "index": 90.7,
+   "median": 550
+  },
+  "gowanbrae": {
+   "area": "Oak Park-Glenroy-Fawkner",
+   "basis": "postcode",
+   "index": 90.7,
+   "median": 550
+  },
+  "grangefields": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "greensborough": {
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "basis": "named",
+   "index": 94.9,
+   "median": 575
+  },
+  "greenvale": {
+   "area": "Craigieburn",
+   "basis": "postcode",
+   "index": 85.8,
+   "median": 520
+  },
+  "gruyere": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "guys-hill": {
+   "area": "Berwick",
+   "basis": "adjacent",
+   "index": 99.0,
+   "median": 600
+  },
+  "hadfield": {
+   "area": "Pascoe Vale-Coburg North",
+   "basis": "adjacent",
+   "index": 92.4,
+   "median": 560
+  },
+  "hallam": {
+   "area": "Dandenong North-Endeavour Hills",
+   "basis": "postcode",
+   "index": 90.7,
+   "median": 550
+  },
+  "hampton": {
+   "area": "Hampton-Beaumaris",
+   "basis": "named",
+   "index": 132.0,
+   "median": 800
+  },
+  "hampton-east": {
+   "area": "Hampton-Beaumaris",
+   "basis": "postcode",
+   "index": 132.0,
+   "median": 800
+  },
+  "hampton-park": {
+   "area": "Narre Warren-Hampton Park",
+   "basis": "named",
+   "index": 95.7,
+   "median": 580
+  },
+  "harkaway": {
+   "area": "Berwick",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "harkness": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "hastings": {
+   "area": "Hastings-Flinders",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "hawthorn": {
+   "area": "Hawthorn",
+   "basis": "named",
+   "index": 95.7,
+   "median": 580
+  },
+  "hawthorn-east": {
+   "area": "East Hawthorn",
+   "basis": "named",
+   "index": 103.1,
+   "median": 625
+  },
+  "healesville": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "heath-hill": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "heatherton": {
+   "area": "Cheltenham",
+   "basis": "adjacent",
+   "index": 107.2,
+   "median": 650
+  },
+  "heathmont": {
+   "area": "Ringwood",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "heidelberg": {
+   "area": "Heidelberg-Heidelberg West",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "heidelberg-heights": {
+   "area": "Heidelberg-Heidelberg West",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "heidelberg-west": {
+   "area": "Heidelberg-Heidelberg West",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "highett": {
+   "area": "Cheltenham",
+   "basis": "adjacent",
+   "index": 107.2,
+   "median": 650
+  },
+  "hillside-greater-melbourne": {
+   "area": "Sydenham",
+   "basis": "adjacent",
+   "index": 82.5,
+   "median": 500
+  },
+  "hmas-cerberus": {
+   "area": "Hastings-Flinders",
+   "basis": "adjacent",
+   "index": 99.0,
+   "median": 600
+  },
+  "hoddles-creek": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "hoppers-crossing": {
+   "area": "Werribee-Hoppers Crossing",
+   "basis": "named",
+   "index": 80.0,
+   "median": 485
+  },
+  "hughesdale": {
+   "area": "Murrumbeena-Hughesdale",
+   "basis": "named",
+   "index": 97.3,
+   "median": 590
+  },
+  "humevale": {
+   "area": "Whittlesea",
+   "basis": "adjacent",
+   "index": 87.4,
+   "median": 530
+  },
+  "huntingdale": {
+   "area": "Chadstone-Oakleigh",
+   "basis": "postcode",
+   "index": 105.6,
+   "median": 640
+  },
+  "hurstbridge": {
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "basis": "named",
+   "index": 94.9,
+   "median": 575
+  },
+  "iona": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "ivanhoe": {
+   "area": "Ivanhoe-Ivanhoe East",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "ivanhoe-east": {
+   "area": "Ivanhoe-Ivanhoe East",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "jacana": {
+   "area": "Gladstone Park-Tullamarine",
+   "basis": "postcode",
+   "index": 90.7,
+   "median": 550
+  },
+  "junction-village": {
+   "area": "Cranbourne",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "kalkallo": {
+   "area": "Craigieburn",
+   "basis": "postcode",
+   "index": 85.8,
+   "median": 520
+  },
+  "kallista": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "kalorama": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "kangaroo-ground": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "adjacent",
+   "index": 109.4,
+   "median": 663
+  },
+  "kealba": {
+   "area": "St Albans-Deer Park",
+   "basis": "postcode",
+   "index": 79.2,
+   "median": 480
+  },
+  "keilor": {
+   "area": "Keilor",
+   "basis": "named",
+   "index": 107.2,
+   "median": 650
+  },
+  "keilor-downs": {
+   "area": "Sydenham",
+   "basis": "adjacent",
+   "index": 82.5,
+   "median": 500
+  },
+  "keilor-east": {
+   "area": "Keilor East-Avondale Heights",
+   "basis": "named",
+   "index": 94.9,
+   "median": 575
+  },
+  "keilor-lodge": {
+   "area": "Keilor",
+   "basis": "postcode",
+   "index": 107.2,
+   "median": 650
+  },
+  "keilor-north": {
+   "area": "Keilor",
+   "basis": "postcode",
+   "index": 107.2,
+   "median": 650
+  },
+  "keilor-park": {
+   "area": "Keilor East-Avondale Heights",
+   "basis": "postcode",
+   "index": 94.9,
+   "median": 575
+  },
+  "kensington": {
+   "area": "Flemington-Kensington",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "kew": {
+   "area": "Kew",
+   "basis": "named",
+   "index": 115.5,
+   "median": 700
+  },
+  "kew-east": {
+   "area": "Kew",
+   "basis": "adjacent",
+   "index": 115.5,
+   "median": 700
+  },
+  "keysborough": {
+   "area": "Noble Park",
+   "basis": "adjacent",
+   "index": 87.4,
+   "median": 530
+  },
+  "kilsyth": {
+   "area": "Bayswater",
+   "basis": "adjacent",
+   "index": 97.3,
+   "median": 590
+  },
+  "kilsyth-south": {
+   "area": "Bayswater",
+   "basis": "adjacent",
+   "index": 97.3,
+   "median": 590
+  },
+  "kinglake": {
+   "area": "Whittlesea",
+   "basis": "adjacent",
+   "index": 87.4,
+   "median": 530
+  },
+  "kinglake-west": {
+   "area": "Whittlesea",
+   "basis": "adjacent",
+   "index": 87.4,
+   "median": 530
+  },
+  "kings-park": {
+   "area": "St Albans-Deer Park",
+   "basis": "postcode",
+   "index": 79.2,
+   "median": 480
+  },
+  "kingsbury": {
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "basis": "postcode",
+   "index": 94.9,
+   "median": 575
+  },
+  "kingsville": {
+   "area": "Yarraville-Seddon",
+   "basis": "postcode",
+   "index": 107.2,
+   "median": 650
+  },
+  "knoxfield": {
+   "area": "Rowville",
+   "basis": "postcode",
+   "index": 108.9,
+   "median": 660
+  },
+  "koo-wee-rup": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "koo-wee-rup-north": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "kooyong": {
+   "area": "Malvern",
+   "basis": "postcode",
+   "index": 107.2,
+   "median": 650
+  },
+  "kurunjang": {
+   "area": "Melton",
+   "basis": "postcode",
+   "index": 72.6,
+   "median": 440
+  },
+  "lalor": {
+   "area": "Thomastown-Lalor",
+   "basis": "named",
+   "index": 84.1,
+   "median": 510
+  },
+  "lang-lang": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "lang-lang-east": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "langwarrin": {
+   "area": "Seaford-Carrum Downs",
+   "basis": "postcode",
+   "index": 95.7,
+   "median": 580
+  },
+  "langwarrin-south": {
+   "area": "Seaford-Carrum Downs",
+   "basis": "postcode",
+   "index": 95.7,
+   "median": 580
+  },
+  "launching-place": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "laverton": {
+   "area": "Altona",
+   "basis": "adjacent",
+   "index": 92.4,
+   "median": 560
+  },
+  "laverton-north": {
+   "area": "Altona",
+   "basis": "adjacent",
+   "index": 92.4,
+   "median": 560
+  },
+  "lilydale": {
+   "area": "Croydon-Lilydale",
+   "basis": "named",
+   "index": 103.1,
+   "median": 625
+  },
+  "little-river": {
+   "area": "Werribee-Hoppers Crossing",
+   "basis": "adjacent",
+   "index": 80.0,
+   "median": 485
+  },
+  "longwarry": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "longwarry-north": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "lower-plenty": {
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "basis": "postcode",
+   "index": 94.9,
+   "median": 575
+  },
+  "lynbrook": {
+   "area": "Cranbourne",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "lyndhurst": {
+   "area": "Cranbourne",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "lysterfield": {
+   "area": "Ferntree Gully",
+   "basis": "postcode",
+   "index": 101.5,
+   "median": 615
+  },
+  "lysterfield-south": {
+   "area": "Ferntree Gully",
+   "basis": "adjacent",
+   "index": 101.5,
+   "median": 615
+  },
+  "macclesfield": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "macleod": {
+   "area": "Heidelberg-Heidelberg West",
+   "basis": "adjacent",
+   "index": 99.0,
+   "median": 600
+  },
+  "maidstone": {
+   "area": "West Footscray",
+   "basis": "postcode",
+   "index": 92.4,
+   "median": 560
+  },
+  "main-ridge": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "malvern": {
+   "area": "Malvern",
+   "basis": "named",
+   "index": 107.2,
+   "median": 650
+  },
+  "malvern-east": {
+   "area": "Malvern East",
+   "basis": "named",
+   "index": 104.3,
+   "median": 632
+  },
+  "mambourin": {
+   "area": "Werribee-Hoppers Crossing",
+   "basis": "postcode",
+   "index": 80.0,
+   "median": 485
+  },
+  "manor-lakes": {
+   "area": "Werribee-Hoppers Crossing",
+   "basis": "postcode",
+   "index": 80.0,
+   "median": 485
+  },
+  "maribyrnong": {
+   "area": "Flemington-Kensington",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "maryknoll": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "matlock": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "mccrae": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "mckinnon": {
+   "area": "Bentleigh",
+   "basis": "postcode",
+   "index": 118.8,
+   "median": 720
+  },
+  "mcmahons-creek": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "meadow-heights": {
+   "area": "Broadmeadows-Roxburgh Park",
+   "basis": "adjacent",
+   "index": 87.4,
+   "median": 530
+  },
+  "melbourne": {
+   "area": "CBD-St Kilda Rd",
+   "basis": "named",
+   "index": 112.2,
+   "median": 680
+  },
+  "melbourne-airport": {
+   "area": "Gladstone Park-Tullamarine",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "melton": {
+   "area": "Melton",
+   "basis": "named",
+   "index": 72.6,
+   "median": 440
+  },
+  "melton-south": {
+   "area": "Melton",
+   "basis": "postcode",
+   "index": 72.6,
+   "median": 440
+  },
+  "melton-west": {
+   "area": "Melton",
+   "basis": "postcode",
+   "index": 72.6,
+   "median": 440
+  },
+  "mentone": {
+   "area": "Mentone-Parkdale-Mordialloc",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "menzies-creek": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "mernda": {
+   "area": "Mill Park-Epping",
+   "basis": "adjacent",
+   "index": 89.1,
+   "median": 540
+  },
+  "merricks": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "merricks-beach": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "merricks-north": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "mickleham": {
+   "area": "Craigieburn",
+   "basis": "postcode",
+   "index": 85.8,
+   "median": 520
+  },
+  "middle-park": {
+   "area": "Albert Park-Middle Park-West St Kilda",
+   "basis": "named",
+   "index": 114.7,
+   "median": 695
+  },
+  "mill-park": {
+   "area": "Mill Park-Epping",
+   "basis": "named",
+   "index": 89.1,
+   "median": 540
+  },
+  "millgrove": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "mitcham": {
+   "area": "Nunawading-Mitcham",
+   "basis": "named",
+   "index": 102.3,
+   "median": 620
+  },
+  "modella": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "monbulk": {
+   "area": "Croydon-Lilydale",
+   "basis": "adjacent",
+   "index": 103.1,
+   "median": 625
+  },
+  "monomeith": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "mont-albert": {
+   "area": "Canterbury-Surrey Hills-Mont Albert",
+   "basis": "named",
+   "index": 112.2,
+   "median": 680
+  },
+  "mont-albert-north": {
+   "area": "Canterbury-Surrey Hills-Mont Albert",
+   "basis": "postcode",
+   "index": 112.2,
+   "median": 680
+  },
+  "montmorency": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "named",
+   "index": 109.4,
+   "median": 663
+  },
+  "montrose": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "moonee-ponds": {
+   "area": "Moonee Ponds-Ascot Vale",
+   "basis": "named",
+   "index": 96.5,
+   "median": 585
+  },
+  "moorabbin": {
+   "area": "Cheltenham",
+   "basis": "adjacent",
+   "index": 107.2,
+   "median": 650
+  },
+  "moorabbin-airport": {
+   "area": "Mentone-Parkdale-Mordialloc",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "moorooduc": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "mooroolbark": {
+   "area": "Croydon-Lilydale",
+   "basis": "postcode",
+   "index": 103.1,
+   "median": 625
+  },
+  "mordialloc": {
+   "area": "Mentone-Parkdale-Mordialloc",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "mornington": {
+   "area": "Mt Eliza-Mornington-Mt Martha",
+   "basis": "named",
+   "index": 120.4,
+   "median": 730
+  },
+  "mount-burnett": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "mount-cottrell": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "mount-dandenong": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "mount-eliza": {
+   "area": "Mt Eliza-Mornington-Mt Martha",
+   "basis": "named",
+   "index": 120.4,
+   "median": 730
+  },
+  "mount-evelyn": {
+   "area": "Croydon-Lilydale",
+   "basis": "postcode",
+   "index": 103.1,
+   "median": 625
+  },
+  "mount-martha": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "mount-toolebewong": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "mount-waverley": {
+   "area": "Mount Waverley",
+   "basis": "named",
+   "index": 120.4,
+   "median": 730
+  },
+  "mulgrave": {
+   "area": "Glen Waverley-Mulgrave",
+   "basis": "named",
+   "index": 120.4,
+   "median": 730
+  },
+  "murrumbeena": {
+   "area": "Murrumbeena-Hughesdale",
+   "basis": "named",
+   "index": 97.3,
+   "median": 590
+  },
+  "nangana": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "nar-nar-goon": {
+   "area": "Pakenham",
+   "basis": "postcode",
+   "index": 90.7,
+   "median": 550
+  },
+  "nar-nar-goon-north": {
+   "area": "Pakenham",
+   "basis": "postcode",
+   "index": 90.7,
+   "median": 550
+  },
+  "narre-warren": {
+   "area": "Narre Warren-Hampton Park",
+   "basis": "named",
+   "index": 95.7,
+   "median": 580
+  },
+  "narre-warren-east": {
+   "area": "Narre Warren-Hampton Park",
+   "basis": "postcode",
+   "index": 95.7,
+   "median": 580
+  },
+  "narre-warren-north": {
+   "area": "Narre Warren-Hampton Park",
+   "basis": "postcode",
+   "index": 95.7,
+   "median": 580
+  },
+  "narre-warren-south": {
+   "area": "Narre Warren-Hampton Park",
+   "basis": "postcode",
+   "index": 95.7,
+   "median": 580
+  },
+  "newport": {
+   "area": "Newport-Spotswood",
+   "basis": "named",
+   "index": 107.2,
+   "median": 650
+  },
+  "niddrie": {
+   "area": "Keilor East-Avondale Heights",
+   "basis": "postcode",
+   "index": 94.9,
+   "median": 575
+  },
+  "noble-park": {
+   "area": "Noble Park",
+   "basis": "named",
+   "index": 87.4,
+   "median": 530
+  },
+  "noble-park-north": {
+   "area": "Noble Park",
+   "basis": "postcode",
+   "index": 87.4,
+   "median": 530
+  },
+  "north-melbourne": {
+   "area": "North Melbourne-West Melbourne",
+   "basis": "named",
+   "index": 102.3,
+   "median": 620
+  },
+  "north-warrandyte": {
+   "area": "Ringwood",
+   "basis": "adjacent",
+   "index": 97.3,
+   "median": 590
+  },
+  "northcote": {
+   "area": "Northcote",
+   "basis": "named",
+   "index": 105.6,
+   "median": 640
+  },
+  "notting-hill": {
+   "area": "Clayton",
+   "basis": "postcode",
+   "index": 103.9,
+   "median": 630
+  },
+  "nunawading": {
+   "area": "Nunawading-Mitcham",
+   "basis": "named",
+   "index": 102.3,
+   "median": 620
+  },
+  "nutfield": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "adjacent",
+   "index": 109.4,
+   "median": 663
+  },
+  "nyora": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "oak-park": {
+   "area": "Oak Park-Glenroy-Fawkner",
+   "basis": "named",
+   "index": 90.7,
+   "median": 550
+  },
+  "oakleigh": {
+   "area": "Chadstone-Oakleigh",
+   "basis": "named",
+   "index": 105.6,
+   "median": 640
+  },
+  "oakleigh-east": {
+   "area": "Chadstone-Oakleigh",
+   "basis": "postcode",
+   "index": 105.6,
+   "median": 640
+  },
+  "oakleigh-south": {
+   "area": "Chadstone-Oakleigh",
+   "basis": "adjacent",
+   "index": 105.6,
+   "median": 640
+  },
+  "officer": {
+   "area": "Pakenham",
+   "basis": "postcode",
+   "index": 90.7,
+   "median": 550
+  },
+  "officer-south": {
+   "area": "Pakenham",
+   "basis": "postcode",
+   "index": 90.7,
+   "median": 550
+  },
+  "olinda": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "ormond": {
+   "area": "Bentleigh",
+   "basis": "postcode",
+   "index": 118.8,
+   "median": 720
+  },
+  "pakenham": {
+   "area": "Pakenham",
+   "basis": "named",
+   "index": 90.7,
+   "median": 550
+  },
+  "pakenham-south": {
+   "area": "Pakenham",
+   "basis": "postcode",
+   "index": 90.7,
+   "median": 550
+  },
+  "pakenham-upper": {
+   "area": "Pakenham",
+   "basis": "postcode",
+   "index": 90.7,
+   "median": 550
+  },
+  "panton-hill": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "adjacent",
+   "index": 109.4,
+   "median": 663
+  },
+  "park-orchards": {
+   "area": "Ringwood",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "parkdale": {
+   "area": "Mentone-Parkdale-Mordialloc",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "parkville": {
+   "area": "Carlton-Parkville",
+   "basis": "named",
+   "index": 107.1,
+   "median": 649
+  },
+  "parwan": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "pascoe-vale": {
+   "area": "Pascoe Vale-Coburg North",
+   "basis": "named",
+   "index": 92.4,
+   "median": 560
+  },
+  "pascoe-vale-south": {
+   "area": "Coburg-Pascoe Vale South",
+   "basis": "named",
+   "index": 102.3,
+   "median": 620
+  },
+  "patterson-lakes": {
+   "area": "Aspendale-Chelsea-Carrum",
+   "basis": "postcode",
+   "index": 103.9,
+   "median": 630
+  },
+  "pearcedale": {
+   "area": "Cranbourne",
+   "basis": "adjacent",
+   "index": 97.3,
+   "median": 590
+  },
+  "plenty": {
+   "area": "Whittlesea",
+   "basis": "adjacent",
+   "index": 87.4,
+   "median": 530
+  },
+  "plumpton": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "point-cook": {
+   "area": "Werribee-Hoppers Crossing",
+   "basis": "postcode",
+   "index": 80.0,
+   "median": 485
+  },
+  "point-leo": {
+   "area": "Hastings-Flinders",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "port-melbourne": {
+   "area": "Port Melbourne",
+   "basis": "named",
+   "index": 132.0,
+   "median": 800
+  },
+  "portsea": {
+   "area": "Dromana-Portsea",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "powelltown": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "prahran": {
+   "area": "Prahran-Windsor",
+   "basis": "named",
+   "index": 100.6,
+   "median": 610
+  },
+  "preston": {
+   "area": "Preston",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "princes-hill": {
+   "area": "Carlton North",
+   "basis": "postcode",
+   "index": 125.9,
+   "median": 763
+  },
+  "quandong": {
+   "area": "Werribee-Hoppers Crossing",
+   "basis": "postcode",
+   "index": 80.0,
+   "median": 485
+  },
+  "ravenhall": {
+   "area": "Sydenham",
+   "basis": "adjacent",
+   "index": 82.5,
+   "median": 500
+  },
+  "red-hill": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "red-hill-south": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "reefton": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "research": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "named",
+   "index": 109.4,
+   "median": 663
+  },
+  "reservoir": {
+   "area": "Reservoir",
+   "basis": "named",
+   "index": 90.7,
+   "median": 550
+  },
+  "richmond": {
+   "area": "Richmond-Burnley",
+   "basis": "named",
+   "index": 110.5,
+   "median": 670
+  },
+  "ringwood": {
+   "area": "Ringwood",
+   "basis": "named",
+   "index": 97.3,
+   "median": 590
+  },
+  "ringwood-east": {
+   "area": "Ringwood",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "ringwood-north": {
+   "area": "Ringwood",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "ripponlea": {
+   "area": "Elsternwick",
+   "basis": "postcode",
+   "index": 101.5,
+   "median": 615
+  },
+  "rockbank": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "rosanna": {
+   "area": "Heidelberg-Heidelberg West",
+   "basis": "adjacent",
+   "index": 99.0,
+   "median": 600
+  },
+  "rosebud": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "rowville": {
+   "area": "Rowville",
+   "basis": "named",
+   "index": 108.9,
+   "median": 660
+  },
+  "roxburgh-park": {
+   "area": "Broadmeadows-Roxburgh Park",
+   "basis": "named",
+   "index": 87.4,
+   "median": 530
+  },
+  "rye": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "rythdale": {
+   "area": "Pakenham",
+   "basis": "postcode",
+   "index": 90.7,
+   "median": 550
+  },
+  "safety-beach": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "sandhurst": {
+   "area": "Seaford-Carrum Downs",
+   "basis": "adjacent",
+   "index": 95.7,
+   "median": 580
+  },
+  "sandringham": {
+   "area": "Hampton-Beaumaris",
+   "basis": "adjacent",
+   "index": 132.0,
+   "median": 800
+  },
+  "sassafras": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "scoresby": {
+   "area": "Wantirna-Scoresby",
+   "basis": "named",
+   "index": 107.2,
+   "median": 650
+  },
+  "seabrook": {
+   "area": "Altona",
+   "basis": "adjacent",
+   "index": 92.4,
+   "median": 560
+  },
+  "seaford": {
+   "area": "Seaford-Carrum Downs",
+   "basis": "named",
+   "index": 95.7,
+   "median": 580
+  },
+  "seaholme": {
+   "area": "Altona",
+   "basis": "postcode",
+   "index": 92.4,
+   "median": 560
+  },
+  "seddon": {
+   "area": "Yarraville-Seddon",
+   "basis": "named",
+   "index": 107.2,
+   "median": 650
+  },
+  "selby": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "seville": {
+   "area": "Croydon-Lilydale",
+   "basis": "postcode",
+   "index": 103.1,
+   "median": 625
+  },
+  "seville-east": {
+   "area": "Croydon-Lilydale",
+   "basis": "postcode",
+   "index": 103.1,
+   "median": 625
+  },
+  "sherbrooke": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "shoreham": {
+   "area": "Hastings-Flinders",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "silvan": {
+   "area": "Croydon-Lilydale",
+   "basis": "adjacent",
+   "index": 103.1,
+   "median": 625
+  },
+  "skye": {
+   "area": "Cranbourne",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "smiths-gully": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "adjacent",
+   "index": 109.4,
+   "median": 663
+  },
+  "somers": {
+   "area": "Hastings-Flinders",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "somerton": {
+   "area": "Broadmeadows-Roxburgh Park",
+   "basis": "postcode",
+   "index": 87.4,
+   "median": 530
+  },
+  "somerville": {
+   "area": "Hastings-Flinders",
+   "basis": "adjacent",
+   "index": 99.0,
+   "median": 600
+  },
+  "sorrento": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "south-kingsville": {
+   "area": "Newport-Spotswood",
+   "basis": "postcode",
+   "index": 107.2,
+   "median": 650
+  },
+  "south-melbourne": {
+   "area": "South Melbourne",
+   "basis": "named",
+   "index": 114.7,
+   "median": 695
+  },
+  "south-morang": {
+   "area": "Mill Park-Epping",
+   "basis": "postcode",
+   "index": 89.1,
+   "median": 540
+  },
+  "south-wharf": {
+   "area": "Southbank",
+   "basis": "postcode",
+   "index": 115.5,
+   "median": 700
+  },
+  "south-yarra": {
+   "area": "South Yarra",
+   "basis": "named",
+   "index": 107.2,
+   "median": 650
+  },
+  "southbank": {
+   "area": "Southbank",
+   "basis": "named",
+   "index": 115.5,
+   "median": 700
+  },
+  "spotswood": {
+   "area": "Newport-Spotswood",
+   "basis": "named",
+   "index": 107.2,
+   "median": 650
+  },
+  "springvale": {
+   "area": "Springvale",
+   "basis": "named",
+   "index": 98.8,
+   "median": 599
+  },
+  "springvale-south": {
+   "area": "Springvale",
+   "basis": "postcode",
+   "index": 98.8,
+   "median": 599
+  },
+  "st-albans": {
+   "area": "St Albans-Deer Park",
+   "basis": "named",
+   "index": 79.2,
+   "median": 480
+  },
+  "st-andrews": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "adjacent",
+   "index": 109.4,
+   "median": 663
+  },
+  "st-andrews-beach": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "st-helena": {
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "basis": "postcode",
+   "index": 94.9,
+   "median": 575
+  },
+  "st-kilda": {
+   "area": "St Kilda",
+   "basis": "named",
+   "index": 95.7,
+   "median": 580
+  },
+  "st-kilda-east": {
+   "area": "East St Kilda",
+   "basis": "named",
+   "index": 94.9,
+   "median": 575
+  },
+  "st-kilda-west": {
+   "area": "Albert Park-Middle Park-West St Kilda",
+   "basis": "named",
+   "index": 114.7,
+   "median": 695
+  },
+  "steels-creek": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "strathewen": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "adjacent",
+   "index": 109.4,
+   "median": 663
+  },
+  "strathmore": {
+   "area": "Essendon",
+   "basis": "postcode",
+   "index": 93.2,
+   "median": 565
+  },
+  "strathmore-heights": {
+   "area": "Essendon",
+   "basis": "postcode",
+   "index": 93.2,
+   "median": 565
+  },
+  "strathtulloh": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "sunbury": {
+   "area": "Sunbury",
+   "basis": "named",
+   "index": 87.4,
+   "median": 530
+  },
+  "sunshine": {
+   "area": "Sunshine",
+   "basis": "named",
+   "index": 80.8,
+   "median": 490
+  },
+  "sunshine-north": {
+   "area": "Sunshine",
+   "basis": "postcode",
+   "index": 80.8,
+   "median": 490
+  },
+  "sunshine-west": {
+   "area": "Sunshine",
+   "basis": "postcode",
+   "index": 80.8,
+   "median": 490
+  },
+  "surrey-hills": {
+   "area": "Canterbury-Surrey Hills-Mont Albert",
+   "basis": "named",
+   "index": 112.2,
+   "median": 680
+  },
+  "sydenham": {
+   "area": "Sydenham",
+   "basis": "named",
+   "index": 82.5,
+   "median": 500
+  },
+  "tarneit": {
+   "area": "Werribee-Hoppers Crossing",
+   "basis": "postcode",
+   "index": 80.0,
+   "median": 485
+  },
+  "tarrawarra": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "taylors-hill": {
+   "area": "Sydenham",
+   "basis": "adjacent",
+   "index": 82.5,
+   "median": 500
+  },
+  "taylors-lakes": {
+   "area": "Sydenham",
+   "basis": "postcode",
+   "index": 82.5,
+   "median": 500
+  },
+  "tecoma": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "templestowe": {
+   "area": "Bulleen-Templestowe-Doncaster",
+   "basis": "named",
+   "index": 115.5,
+   "median": 700
+  },
+  "templestowe-lower": {
+   "area": "Bulleen-Templestowe-Doncaster",
+   "basis": "named",
+   "index": 115.5,
+   "median": 700
+  },
+  "the-basin": {
+   "area": "Boronia",
+   "basis": "postcode",
+   "index": 95.7,
+   "median": 580
+  },
+  "the-patch": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "thomastown": {
+   "area": "Thomastown-Lalor",
+   "basis": "named",
+   "index": 84.1,
+   "median": 510
+  },
+  "thornbury": {
+   "area": "Thornbury",
+   "basis": "named",
+   "index": 92.4,
+   "median": 560
+  },
+  "thornhill-park": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "three-bridges": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "tonimbuk": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "toolangi": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "toolern-vale": {
+   "area": "Melton",
+   "basis": "postcode",
+   "index": 72.6,
+   "median": 440
+  },
+  "tooradin": {
+   "area": "Cranbourne",
+   "basis": "adjacent",
+   "index": 97.3,
+   "median": 590
+  },
+  "toorak": {
+   "area": "Toorak",
+   "basis": "named",
+   "index": 114.7,
+   "median": 695
+  },
+  "toorongo": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "tootgarook": {
+   "area": "Dromana-Portsea",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "tottenham": {
+   "area": "West Footscray",
+   "basis": "postcode",
+   "index": 92.4,
+   "median": 560
+  },
+  "travancore": {
+   "area": "Flemington-Kensington",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "tremont": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "truganina": {
+   "area": "Werribee-Hoppers Crossing",
+   "basis": "postcode",
+   "index": 80.0,
+   "median": 485
+  },
+  "tuerong": {
+   "area": "Mt Eliza-Mornington-Mt Martha",
+   "basis": "postcode",
+   "index": 120.4,
+   "median": 730
+  },
+  "tullamarine": {
+   "area": "Gladstone Park-Tullamarine",
+   "basis": "named",
+   "index": 90.7,
+   "median": 550
+  },
+  "tyabb": {
+   "area": "Hastings-Flinders",
+   "basis": "postcode",
+   "index": 99.0,
+   "median": 600
+  },
+  "tynong": {
+   "area": "Pakenham",
+   "basis": "postcode",
+   "index": 90.7,
+   "median": 550
+  },
+  "tynong-north": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "upper-ferntree-gully": {
+   "area": "Ferntree Gully",
+   "basis": "postcode",
+   "index": 101.5,
+   "median": 615
+  },
+  "upwey": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "vermont": {
+   "area": "Vermont-Forest Hill-Burwood East",
+   "basis": "named",
+   "index": 112.2,
+   "median": 680
+  },
+  "vermont-south": {
+   "area": "Vermont-Forest Hill-Burwood East",
+   "basis": "postcode",
+   "index": 112.2,
+   "median": 680
+  },
+  "vervale": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "viewbank": {
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "basis": "adjacent",
+   "index": 94.9,
+   "median": 575
+  },
+  "wandin-east": {
+   "area": "Croydon-Lilydale",
+   "basis": "postcode",
+   "index": 103.1,
+   "median": 625
+  },
+  "wandin-north": {
+   "area": "Croydon-Lilydale",
+   "basis": "postcode",
+   "index": 103.1,
+   "median": 625
+  },
+  "wantirna": {
+   "area": "Wantirna-Scoresby",
+   "basis": "named",
+   "index": 107.2,
+   "median": 650
+  },
+  "wantirna-south": {
+   "area": "Wantirna-Scoresby",
+   "basis": "postcode",
+   "index": 107.2,
+   "median": 650
+  },
+  "warburton": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "warneet": {
+   "area": "Cranbourne",
+   "basis": "adjacent",
+   "index": 97.3,
+   "median": 590
+  },
+  "warrandyte": {
+   "area": "Ringwood",
+   "basis": "adjacent",
+   "index": 97.3,
+   "median": 590
+  },
+  "warrandyte-south": {
+   "area": "Ringwood",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "warranwood": {
+   "area": "Ringwood",
+   "basis": "postcode",
+   "index": 97.3,
+   "median": 590
+  },
+  "waterways": {
+   "area": "Dandenong",
+   "basis": "postcode",
+   "index": 87.4,
+   "median": 530
+  },
+  "watsonia": {
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "basis": "adjacent",
+   "index": 94.9,
+   "median": 575
+  },
+  "watsonia-north": {
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "basis": "adjacent",
+   "index": 94.9,
+   "median": 575
+  },
+  "watsons-creek": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "adjacent",
+   "index": 109.4,
+   "median": 663
+  },
+  "wattle-glen": {
+   "area": "Eltham-Research-Montmorency",
+   "basis": "postcode",
+   "index": 109.4,
+   "median": 663
+  },
+  "weir-views": {
+   "area": "Melton",
+   "basis": "adjacent",
+   "index": 72.6,
+   "median": 440
+  },
+  "werribee": {
+   "area": "Werribee-Hoppers Crossing",
+   "basis": "named",
+   "index": 80.0,
+   "median": 485
+  },
+  "werribee-south": {
+   "area": "Werribee-Hoppers Crossing",
+   "basis": "postcode",
+   "index": 80.0,
+   "median": 485
+  },
+  "wesburn": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "west-footscray": {
+   "area": "West Footscray",
+   "basis": "named",
+   "index": 92.4,
+   "median": 560
+  },
+  "west-melbourne": {
+   "area": "North Melbourne-West Melbourne",
+   "basis": "named",
+   "index": 102.3,
+   "median": 620
+  },
+  "westmeadows": {
+   "area": "Gladstone Park-Tullamarine",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "wheelers-hill": {
+   "area": "Glen Waverley-Mulgrave",
+   "basis": "postcode",
+   "index": 120.4,
+   "median": 730
+  },
+  "whittlesea": {
+   "area": "Whittlesea",
+   "basis": "named",
+   "index": 87.4,
+   "median": 530
+  },
+  "wildwood": {
+   "area": "Sunbury",
+   "basis": "adjacent",
+   "index": 87.4,
+   "median": 530
+  },
+  "williams-landing": {
+   "area": "Werribee-Hoppers Crossing",
+   "basis": "postcode",
+   "index": 80.0,
+   "median": 485
+  },
+  "williamstown": {
+   "area": "Williamstown",
+   "basis": "named",
+   "index": 115.5,
+   "median": 700
+  },
+  "williamstown-north": {
+   "area": "Williamstown",
+   "basis": "postcode",
+   "index": 115.5,
+   "median": 700
+  },
+  "windsor": {
+   "area": "Prahran-Windsor",
+   "basis": "named",
+   "index": 100.6,
+   "median": 610
+  },
+  "wollert": {
+   "area": "Mill Park-Epping",
+   "basis": "adjacent",
+   "index": 89.1,
+   "median": 540
+  },
+  "wonga-park": {
+   "area": "Ringwood",
+   "basis": "adjacent",
+   "index": 97.3,
+   "median": 590
+  },
+  "woori-yallock": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "wyndham-vale": {
+   "area": "Werribee-Hoppers Crossing",
+   "basis": "postcode",
+   "index": 80.0,
+   "median": 485
+  },
+  "yallambie": {
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "basis": "postcode",
+   "index": 94.9,
+   "median": 575
+  },
+  "yan-yean": {
+   "area": "Whittlesea",
+   "basis": "adjacent",
+   "index": 87.4,
+   "median": 530
+  },
+  "yannathan": {
+   "area": "Pakenham",
+   "basis": "adjacent",
+   "index": 90.7,
+   "median": 550
+  },
+  "yarra-glen": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "yarra-junction": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "yarrambat": {
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "basis": "adjacent",
+   "index": 94.9,
+   "median": 575
+  },
+  "yarraville": {
+   "area": "Yarraville-Seddon",
+   "basis": "named",
+   "index": 107.2,
+   "median": 650
+  },
+  "yellingbo": {
+   "area": "Yarra Ranges",
+   "basis": "named",
+   "index": 99.0,
+   "median": 600
+  },
+  "yering": {
+   "area": "Croydon-Lilydale",
+   "basis": "postcode",
+   "index": 103.1,
+   "median": 625
+  },
+  "yuroke": {
+   "area": "Broadmeadows-Roxburgh Park",
+   "basis": "postcode",
+   "index": 87.4,
+   "median": 530
+  }
+ }
+}

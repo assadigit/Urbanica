@@ -1,0 +1,44 @@
+{
+  "suburbId": "silvan",
+  "guideLine": {
+    "status": "draft",
+    "value": "Orchard town with Silvan Reservoir, famous for its spring Tulip Festival",
+    "source": "https://en.wikipedia.org/wiki/Silvan,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Pick-yourself orchards, berry farms",
+      "source": "https://en.wikipedia.org/wiki/Silvan,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Fruit, vegetable, flower farms",
+      "source": "https://en.wikipedia.org/wiki/Silvan,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 663, Lilydale–Belgrave",
+      "source": "https://en.wikipedia.org/wiki/List_of_Melbourne_bus_routes",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Tulip Festival, Silvan Reservoir",
+      "source": "https://en.wikipedia.org/wiki/Silvan,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Tulip Festival each September-October",
+      "source": "https://en.wikipedia.org/wiki/Silvan,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

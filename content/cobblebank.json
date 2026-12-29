@@ -1,0 +1,44 @@
+{
+  "suburbId": "cobblebank",
+  "guideLine": {
+    "status": "draft",
+    "value": "Gazetted 2017; outer suburb with railway station and harness-racing venue",
+    "source": "https://en.wikipedia.org/wiki/Cobblebank",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cobblebank Village supermarket",
+      "source": "https://en.wikipedia.org/wiki/Cobblebank",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Developing outer suburb",
+      "source": "https://en.wikipedia.org/wiki/Cobblebank",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Cobblebank station; Western Freeway",
+      "source": "https://en.wikipedia.org/wiki/Cobblebank",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Harness racing; regional park",
+      "source": "https://en.wikipedia.org/wiki/Cobblebank",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Train to Southern Cross",
+      "source": "https://en.wikipedia.org/wiki/Cobblebank",
+      "date": "2026-12-29"
+    }
+  }
+}

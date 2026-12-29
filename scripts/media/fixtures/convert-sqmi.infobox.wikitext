@@ -1,0 +1,7 @@
+<!-- SYNTHETIC fixture written for build-facts.test.mjs: the area's first unit is square miles, so the fact must be omitted; the census year is 2016 and must stay 2016. Not from a real article. -->
+{{Infobox Australian place
+| name = Anywhere
+| area = {{convert|0.7|sqmi|km2|0|adj=off}}
+| pop = 999
+| pop_year = {{Census 2016 AUS}}
+}}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "fraser-rise",
+  "guideLine": {
+    "status": "draft",
+    "value": "Gazetted-2017 suburb, formerly Plumpton, home of George Cross FC",
+    "source": "https://en.wikipedia.org/wiki/Fraser_Rise",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New estate suburb",
+      "source": "https://en.wikipedia.org/wiki/Fraser_Rise",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 463, 464; car-dependent",
+      "source": "https://en.wikipedia.org/wiki/Fraser_Rise",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "George Cross soccer club",
+      "source": "https://en.wikipedia.org/wiki/Fraser_Rise",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Largely car-dependent",
+      "source": "https://en.wikipedia.org/wiki/Fraser_Rise",
+      "date": "2026-12-29"
+    }
+  }
+}

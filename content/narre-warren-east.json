@@ -1,0 +1,38 @@
+{
+  "suburbId": "narre-warren-east",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality just outside metropolitan Melbourne, 38 km south-east of the CBD",
+    "source": "https://en.wikipedia.org/wiki/Narre_Warren_East",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Public hall, Berwick Road",
+      "source": "https://en.wikipedia.org/wiki/Narre_Warren_East",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality of 434 residents",
+      "source": "https://en.wikipedia.org/wiki/Narre_Warren_East",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Kerrs Park, Muddy Creek",
+      "source": "https://en.wikipedia.org/wiki/Narre_Warren_East",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

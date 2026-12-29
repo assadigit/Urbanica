@@ -1,0 +1,44 @@
+{
+  "suburbId": "launching-place",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town on the Warburton Highway, a camping and boating base on the Yarra River",
+    "source": "https://en.wikipedia.org/wiki/Launching_Place",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "General Store",
+      "source": "https://en.wikipedia.org/wiki/Launching_Place",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Camping grounds, general store",
+      "source": "https://en.wikipedia.org/wiki/Launching_Place",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Railway closed; Rail Trail",
+      "source": "https://en.wikipedia.org/wiki/Launching_Place",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Warburton Rail Trail, camping",
+      "source": "https://en.wikipedia.org/wiki/Launching_Place",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Warburton Rail Trail access",
+      "source": "https://en.wikipedia.org/wiki/Launching_Place",
+      "date": "2026-12-29"
+    }
+  }
+}

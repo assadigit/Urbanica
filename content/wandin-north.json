@@ -1,0 +1,44 @@
+{
+  "suburbId": "wandin-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town 49 km east of Melbourne with a surviving Warburton-line station platform",
+    "source": "https://en.wikipedia.org/wiki/Wandin_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shopping centre; community house",
+      "source": "https://www.victorianplaces.com.au/wandin",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Schools, church, railway reserve",
+      "source": "https://en.wikipedia.org/wiki/Wandin_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Railway closed; Rail Trail",
+      "source": "https://en.wikipedia.org/wiki/Wandin_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Wandin station, Rail Trail",
+      "source": "https://en.wikipedia.org/wiki/Wandin_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Rail Trail, station platform",
+      "source": "https://en.wikipedia.org/wiki/Wandin_North",
+      "date": "2026-12-29"
+    }
+  }
+}

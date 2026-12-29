@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Mid-1990s Western Gardens estate",
+      "source": "https://www.victorianplaces.com.au/seabrook",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -26,10 +29,16 @@
       "date": "2026-12-29"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Named from Seabrook Boulevard",
+      "source": "https://www.victorianplaces.com.au/seabrook",
+      "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Skeleton Creek linear park",
+      "source": "https://www.victorianplaces.com.au/seabrook",
+      "date": "2026-12-29"
     }
   }
 }

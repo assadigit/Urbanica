@@ -1,0 +1,41 @@
+{
+  "suburbId": "dixons-creek",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural town 46 km north-east of Melbourne where Black Saturday bushfires destroyed many houses",
+    "source": "https://en.wikipedia.org/wiki/Dixons_Creek",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Winery tourism, Melba Highway",
+      "source": "https://www.victorianplaces.com.au/dixons-creek",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural locality; farms, vineyards",
+      "source": "https://www.victorianplaces.com.au/dixons-creek",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "On the Melba Highway",
+      "source": "https://www.victorianplaces.com.au/dixons-creek",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Black Saturday bushfires",
+      "source": "https://en.wikipedia.org/wiki/Dixons_Creek",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

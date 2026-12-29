@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Gardenworld, J.V. Marine World",
+      "source": "https://en.wikipedia.org/wiki/Braeside,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

@@ -8,16 +8,25 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Small centre; Bentleigh shops",
+      "source": "https://www.victorianplaces.com.au/brighton-east",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Interwar housing; 1922-28 subdivisions",
+      "source": "https://www.victorianplaces.com.au/brighton-east",
+      "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Tram 64, Hawthorn Road",
+      "source": "https://www.victorianplaces.com.au/brighton-east",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",
@@ -26,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Landcox Park; heritage-listed church",
+      "source": "https://en.wikipedia.org/wiki/Brighton_East",
+      "date": "2026-12-29"
     }
   }
 }

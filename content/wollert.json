@@ -1,0 +1,44 @@
+{
+  "suburbId": "wollert",
+  "guideLine": {
+    "status": "draft",
+    "value": "Former dairying and brickmaking area now among Melbourne's largest-growth suburbs",
+    "source": "https://en.wikipedia.org/wiki/Wollert,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Wollert General Store",
+      "source": "https://en.wikipedia.org/wiki/Wollert,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New suburban estates",
+      "source": "https://en.wikipedia.org/wiki/Wollert,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses to Epping station",
+      "source": "https://en.wikipedia.org/wiki/Epping,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Brickworks brick plant",
+      "source": "https://en.wikipedia.org/wiki/Wollert,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Bluestone heritage, Bindts Road",
+      "source": "https://en.wikipedia.org/wiki/Wollert,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

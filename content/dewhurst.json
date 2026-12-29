@@ -1,0 +1,38 @@
+{
+  "suburbId": "dewhurst",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality with surrounding forests and part of Cardinia Reservoir, 48 km from Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Dewhurst,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Forested locality, 151 residents",
+      "source": "https://en.wikipedia.org/wiki/Dewhurst,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Part of Cardinia Reservoir",
+      "source": "https://en.wikipedia.org/wiki/Dewhurst,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Cardinia Reservoir picnic areas",
+      "source": "https://en.wikipedia.org/wiki/Dewhurst,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

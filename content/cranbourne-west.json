@@ -1,0 +1,41 @@
+{
+  "suburbId": "cranbourne-west",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rapidly growing suburb 40 km south-east of Melbourne with an industrial area",
+    "source": "https://en.wikipedia.org/wiki/Cranbourne_West",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Sandhurst Centre shopping",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne_West",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing, parks, industrial area",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne_West",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 897; Cranbourne station",
+      "source": "https://en.wikipedia.org/wiki/Clyde_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Ranfurlie Golf Club",
+      "source": "https://www.victorianplaces.com.au/cranbourne-north-south-east-west",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

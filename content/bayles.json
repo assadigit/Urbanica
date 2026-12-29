@@ -1,0 +1,41 @@
+{
+  "suburbId": "bayles",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality east of Koo Wee Rup on the Koo Wee Rup–Longwarry Road",
+    "source": "https://en.wikipedia.org/wiki/Bayles,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "General store, garage, hall",
+      "source": "https://www.victorianplaces.com.au/bayles",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Hobby and poultry farms",
+      "source": "https://www.victorianplaces.com.au/bayles",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Heritage-listed Bayles Bridges",
+      "source": "https://en.wikipedia.org/wiki/Bayles,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Bayles Fauna Park",
+      "source": "https://www.victorianplaces.com.au/bayles",
+      "date": "2026-12-29"
+    }
+  }
+}
