@@ -4,6 +4,7 @@ import "../design/tokens.css";
 import "../design/ui.css";
 import { TILES, type SuburbContent } from "../core/contracts";
 import { useSelection } from "../core/store";
+import { LogoMark } from "../design/LogoMark";
 import { Tile } from "../design/Tile";
 import { t, tileLabels } from "../i18n";
 import { Credits } from "./Credits";
@@ -88,6 +89,7 @@ export default function SuburbPage() {
 						{t("page.back")}
 					</Link>
 					<Link to="/" className="u-logo">
+						<LogoMark />
 						{t("app.name")}
 					</Link>
 				</div>
