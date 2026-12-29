@@ -171,9 +171,13 @@ Thresholds are lower bounds, inclusive. Fractional zooms are allowed (`minzoom` 
 
 Zoom 16 is overzoom: the zoom-15 tiles are scaled up, nothing else is fetched.
 
+### 6.1 Test hook
+
+`MapView` assigns the MapLibre instance to `window.__urbanicaMap` once the map has loaded (Agent B; declared in `src/map/globals.d.ts` as `interface Window { __urbanicaMap?: maplibregl.Map }`). The browser gates use it for `queryRenderedFeatures`, the current zoom and paint properties; nothing in the app reads it. The hook's id and the switch's `data-testid="bus-routes-switch"` are contract.
+
 ## 7. Colours
 
-B adds these tokens to `src/map/theme.ts`; C mirrors them as CSS variables in `src/design/tokens.css` for the legend swatches (`style.test.ts` guards the mirror as it does for the existing tokens). Values are the contract's starting points; B may calibrate them in Session 3 and records the final values here.
+These tokens live in `src/map/theme.ts` (committed with this contract). C's legend swatches import them from there, as the existing `Swatch` does; C mirrors the ones the shell itself paints as CSS variables in `src/design/tokens.css`. Values are the contract's starting points and are already in `src/map/theme.ts`; B may calibrate them in Session 3 and records the final values here.
 
 ### 7.1 Lines and points
 
