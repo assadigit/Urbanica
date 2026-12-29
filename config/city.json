@@ -59,43 +59,6 @@
       "TOORAK"
     ]
   },
-  "streets": {
-    "label": "CBD and Southbank",
-    "bboxWgs84": [
-      144.9405,
-      -37.8358,
-      144.9758,
-      -37.8015
-    ],
-    "osmGrid": {
-      "cols": 3,
-      "rows": 4
-    },
-    "osmApi": "https://api.openstreetmap.org/api/0.6/map",
-    "tileZooms": [
-      13,
-      16
-    ],
-    "sourceLayer": "streets",
-    "highwayValues": [
-      "motorway",
-      "motorway_link",
-      "trunk",
-      "trunk_link",
-      "primary",
-      "primary_link",
-      "secondary",
-      "secondary_link",
-      "tertiary",
-      "tertiary_link",
-      "residential",
-      "living_street",
-      "unclassified",
-      "pedestrian",
-      "service",
-      "track"
-    ]
-  },
   "stations": {
     "label": "CBD and Southbank",
     "bboxWgs84": [
@@ -348,7 +311,6 @@
     "regionalIntervalM": 100,
     "waterPercent": 4,
     "parksPercent": 4,
-    "streetsPercent": 100,
     "precision": 1e-05
   },
   "sources": {
@@ -389,15 +351,6 @@
       "catalog": "https://discover.data.vic.gov.au/dataset/vicmap-features-of-interest-rest-api",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
-    },
-    "streets": {
-      "id": "openstreetmap",
-      "publisher": "OpenStreetMap contributors",
-      "title": "OpenStreetMap ways with a highway tag in the CBD and Southbank",
-      "url": "https://api.openstreetmap.org/api/0.6/map",
-      "catalog": "https://www.openstreetmap.org/copyright",
-      "licence": "ODbL 1.0",
-      "licenceUrl": "https://opendatacommons.org/licenses/odbl/"
     },
     "stations": {
       "id": "openstreetmap",
