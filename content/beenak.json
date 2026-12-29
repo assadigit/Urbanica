@@ -1,0 +1,29 @@
+{
+  "suburbId": "beenak",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality in the Yarra Ranges, north of Bunyip State Park",
+    "source": "https://en.wikipedia.org/wiki/Beenak",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

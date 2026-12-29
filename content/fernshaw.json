@@ -1,0 +1,32 @@
+{
+  "suburbId": "fernshaw",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality on Acheron Way between Marysville and Warburton",
+    "source": "https://en.wikipedia.org/wiki/Fernshaw",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "On Acheron Way",
+      "source": "https://en.wikipedia.org/wiki/Fernshaw",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

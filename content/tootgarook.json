@@ -1,0 +1,35 @@
+{
+  "suburbId": "tootgarook",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb beside a 300-hectare wetland of rare and endangered species",
+    "source": "https://en.wikipedia.org/wiki/Tootgarook",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Tootgarook Wetland",
+      "source": "https://en.wikipedia.org/wiki/Tootgarook",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Wetland mostly private property",
+      "source": "https://en.wikipedia.org/wiki/Tootgarook",
+      "date": "2026-12-29"
+    }
+  }
+}

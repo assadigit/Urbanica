@@ -1,0 +1,38 @@
+{
+  "suburbId": "tynong-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "West Gippsland locality beside Bunyip State Park with horse riding tracks",
+    "source": "https://en.wikipedia.org/wiki/Tynong_North,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality",
+      "source": "https://en.wikipedia.org/wiki/Tynong_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Bunyip State Park",
+      "source": "https://en.wikipedia.org/wiki/Tynong_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Horse riding tracks, lessons",
+      "source": "https://en.wikipedia.org/wiki/Tynong_North,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

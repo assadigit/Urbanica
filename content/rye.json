@@ -1,0 +1,38 @@
+{
+  "suburbId": "rye",
+  "guideLine": {
+    "status": "draft",
+    "value": "Seaside suburb on Port Phillip with a bay beach, ocean beach and pier dive site",
+    "source": "https://en.wikipedia.org/wiki/Rye,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Eating establishments, summer carnival",
+      "source": "https://en.wikipedia.org/wiki/Rye,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Rye Pier, skatepark",
+      "source": "https://en.wikipedia.org/wiki/Rye,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Ocean beach not patrolled",
+      "source": "https://en.wikipedia.org/wiki/Rye,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

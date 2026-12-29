@@ -1,0 +1,32 @@
+{
+  "suburbId": "garfield-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality 68 km south-east of Melbourne within the Shire of Cardinia",
+    "source": "https://en.wikipedia.org/wiki/Garfield_North,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality",
+      "source": "https://en.wikipedia.org/wiki/Garfield_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

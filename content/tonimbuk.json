@@ -1,0 +1,35 @@
+{
+  "suburbId": "tonimbuk",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality 70 km south-east of Melbourne, rebuilt after March 2019 fires",
+    "source": "https://en.wikipedia.org/wiki/Tonimbuk,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality among state forests",
+      "source": "https://en.wikipedia.org/wiki/Tonimbuk,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "March 2019 fires",
+      "source": "https://en.wikipedia.org/wiki/Tonimbuk,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "suburbId": "parwan",
+  "guideLine": {
+    "status": "draft",
+    "value": "Farming valley locality near Bacchus Marsh, between the Brisbane Ranges and You Yangs",
+    "source": "https://en.wikipedia.org/wiki/Parwan,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Farming valley locality",
+      "source": "https://en.wikipedia.org/wiki/Parwan,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "White Elephant Ridge",
+      "source": "https://en.wikipedia.org/wiki/Parwan,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Werribee Gorge, Brisbane Ranges",
+      "source": "https://en.wikipedia.org/wiki/Parwan,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

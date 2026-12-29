@@ -1,0 +1,44 @@
+{
+  "suburbId": "gisborne",
+  "guideLine": {
+    "status": "draft",
+    "value": "Largest Macedon Ranges town, 54 km north-west of Melbourne on the Calder Freeway",
+    "source": "https://en.wikipedia.org/wiki/Gisborne,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cafés, wine bars, restaurants",
+      "source": "https://en.wikipedia.org/wiki/Gisborne,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Country homesteads, tree-lined streets",
+      "source": "https://en.wikipedia.org/wiki/Gisborne,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "V/Line Bendigo line station",
+      "source": "https://en.wikipedia.org/wiki/Gisborne,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Top 100 golf course",
+      "source": "https://en.wikipedia.org/wiki/Gisborne,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Monthly farmers' market",
+      "source": "https://en.wikipedia.org/wiki/Gisborne,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

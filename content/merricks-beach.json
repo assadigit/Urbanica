@@ -1,0 +1,29 @@
+{
+  "suburbId": "merricks-beach",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town on the eastern side of the peninsula on Western Port Bay",
+    "source": "https://en.wikipedia.org/wiki/Merricks_Beach",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

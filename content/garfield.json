@@ -1,0 +1,41 @@
+{
+  "suburbId": "garfield",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town 79 km south-east of Melbourne, once Cannibal Creek, renamed for President Garfield",
+    "source": "https://en.wikipedia.org/wiki/Garfield,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Sourdough bakery, cafés, festivals",
+      "source": "https://en.wikipedia.org/wiki/Garfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Shops, cafés, church, theatre",
+      "source": "https://en.wikipedia.org/wiki/Garfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Cannibal Creek, Picture Theatre",
+      "source": "https://en.wikipedia.org/wiki/Garfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Theatre's monthly concerts",
+      "source": "https://en.wikipedia.org/wiki/Garfield,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

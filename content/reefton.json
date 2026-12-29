@@ -1,0 +1,35 @@
+{
+  "suburbId": "reefton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality on the Warburton Woods Point Road, containing the Upper Yarra Reservoir",
+    "source": "https://en.wikipedia.org/wiki/Reefton,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Warburton–Woods Point Road",
+      "source": "https://en.wikipedia.org/wiki/Reefton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Upper Yarra Reservoir",
+      "source": "https://en.wikipedia.org/wiki/Reefton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}
