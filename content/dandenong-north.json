@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Brady Road Shopping Centre",
+      "source": "https://www.openstreetmap.org/relation/2421463",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Postwar housing, built 1950s–60s",
+      "source": "https://www.victorianplaces.com.au/dandenong-north",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

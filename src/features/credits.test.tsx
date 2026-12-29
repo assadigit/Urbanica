@@ -23,7 +23,7 @@ describe("Credits (CONTRACTS-DETAIL §11)", () => {
 		}
 		/* the GTFS line is its own paragraph, after the OpenStreetMap line */
 		const list = paragraphs(container);
-		expect(list).toHaveLength(6);
+		expect(list).toHaveLength(7);
 		expect(list[4]).toBe(en["credits.osm"]);
 		expect(list[5]).toBe(en["credits.gtfs"]);
 		expect(list[5]).toContain("Train, tram and bus lines");
@@ -46,6 +46,6 @@ describe("Credits (CONTRACTS-DETAIL §11)", () => {
 	it('can carry the "Credits" heading', () => {
 		const { container, getByRole } = render(<Credits titled />);
 		expect(getByRole("heading", { level: 2, name: "Credits" })).toBeTruthy();
-		expect(paragraphs(container)).toHaveLength(6);
+		expect(paragraphs(container)).toHaveLength(7);
 	});
 });

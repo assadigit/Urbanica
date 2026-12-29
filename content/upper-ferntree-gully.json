@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Post-war hillside suburb",
+      "source": "https://www.victorianplaces.com.au/ferntree-gully",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

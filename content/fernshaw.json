@@ -14,7 +14,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Former township; roadside reserve",
+      "source": "https://www.victorianplaces.com.au/fernshaw",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -23,10 +26,16 @@
       "date": "2026-12-29"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Cleared for Maroondah catchment",
+      "source": "https://www.victorianplaces.com.au/fernshaw",
+      "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Fernshaw reserve; fern gullies",
+      "source": "https://www.victorianplaces.com.au/fernshaw",
+      "date": "2026-12-29"
     }
   }
 }

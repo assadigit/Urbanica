@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Single drive-in shopping centre",
+      "source": "https://www.victorianplaces.com.au/altona-meadows",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

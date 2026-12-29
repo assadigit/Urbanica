@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Oval, tennis courts reserve",
+      "source": "https://www.victorianplaces.com.au/warrandyte-south",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Rural residential, former orchards",
+      "source": "https://www.victorianplaces.com.au/warrandyte-south",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "placeholder"

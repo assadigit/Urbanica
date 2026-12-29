@@ -23,10 +23,16 @@
       "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Buses 897; Cranbourne station",
+      "source": "https://en.wikipedia.org/wiki/Clyde_North,_Victoria",
+      "date": "2026-12-29"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Ranfurlie Golf Club",
+      "source": "https://www.victorianplaces.com.au/cranbourne-north-south-east-west",
+      "date": "2026-12-29"
     },
     "essentials": {
       "status": "placeholder"

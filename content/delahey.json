@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Kings Road shopping centre",
+      "source": "https://www.victorianplaces.com.au/delahey",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -20,7 +23,10 @@
       "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "No rail; bus 425",
+      "source": "https://en.wikipedia.org/wiki/List_of_bus_routes_in_Melbourne",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",
@@ -29,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Linear reserve, neighbourhood parks",
+      "source": "https://www.victorianplaces.com.au/delahey",
+      "date": "2026-12-29"
     }
   }
 }

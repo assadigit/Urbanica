@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Small local shopping area",
+      "source": "https://www.victorianplaces.com.au/tullamarine",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

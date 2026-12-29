@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Postwar suburb, 1960s–90s housing",
+      "source": "https://www.victorianplaces.com.au/ringwood-north",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

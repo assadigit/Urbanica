@@ -23,7 +23,10 @@
       "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Bus 452; Melton station",
+      "source": "https://en.wikipedia.org/wiki/List_of_Melbourne_bus_routes",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",

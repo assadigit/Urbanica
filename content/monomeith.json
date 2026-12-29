@@ -14,10 +14,16 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Locality of 69 residents",
+      "source": "https://en.wikipedia.org/wiki/Monomeith",
+      "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Station closed late 1970s",
+      "source": "https://en.wikipedia.org/wiki/Monomeith",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",
@@ -26,7 +32,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "1942 military airfield site",
+      "source": "https://en.wikipedia.org/wiki/Monomeith",
+      "date": "2026-12-29"
     }
   }
 }

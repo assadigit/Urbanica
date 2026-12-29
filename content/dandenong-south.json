@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Bulky-goods outlets; Lunar Drive-In",
+      "source": "https://www.victorianplaces.com.au/dandenong-south",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -32,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Lunar Drive-In (reopened 2002)",
+      "source": "https://www.victorianplaces.com.au/dandenong-south",
+      "date": "2026-12-29"
     }
   }
 }

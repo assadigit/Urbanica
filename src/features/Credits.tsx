@@ -22,6 +22,7 @@ export function Credits({ titled = false, compact = false }: { titled?: boolean;
 					<p>{t("credits.centreAnchors")}</p>
 					<p>{t("credits.osm")}</p>
 					<p>{t("credits.gtfs")}</p>
+					<p>{t("credits.cbdExtent")}</p>
 				</>
 			)}
 		</div>

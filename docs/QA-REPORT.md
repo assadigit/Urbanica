@@ -57,6 +57,27 @@ Agent B's own measurement (`docs/progress/evidence/B-DETAIL/overlaps.json`: 36 v
 3. **Capture size**: desktop captures over 400 KB are stored at 0.75 scale; if full-size desktop PNGs are wanted, the budget or the format has to change.
 4. (j) allows the tile `water` layer over the bay and excludes everything else; on the published set the bay screen painted water only.
 
+## Round 3 (2026-12-29): the CBD extent and its callout — orchestrator branch `orchestrator/cbd-label` on `main` `e798472`
+
+**Change.** `public/data/central-city-context.geojson` ships one `indicative_derived` Polygon — the Hoddle Grid between Spencer, Flinders, Spring and La Trobe Streets, derived from OpenStreetMap street centrelines (`scripts/context/build-cbd.mjs`; `docs/CONTEXT-SOURCES.md` §4). The callout now reads **"CBD"** and anchors to the polygon's area centroid. No application code changed; the gates run on the polygon branch they already contained.
+
+**Gates on this branch (all run here, nothing carried over).**
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | 0 errors, 0 warnings |
+| `npm test` | 47 files, **466 passed**, 1 skipped (Agent D's absent-file branch, now correctly inactive) |
+| `npm run build` | ok |
+| Playwright, `chromium-desktop` + `chromium-phone` | **75 passed, 3 skipped** — identity gate on the polygon branch (text = `name` "CBD", `data-geometry-kind="polygon"`, `data-geometry-status="indicative_derived"`), legend ("CBD — central-city overlay · Indicative derived extent"), overview overlap gate, callout contrast 11.48:1, budget |
+| `tests/context-data.test.ts` | polygon branch: Polygon, full §4.1 provenance, https source, retrieval date, naming (derived: `sourceName` says Indicative; label never official/statutory/gazetted), area < ½ of the City of Melbourne LGA, interior point inside the perimeter |
+| Builder gates (`build-cbd.mjs`, fail-closed) | corners on the mapped nodes of both streets; size 1.6–2.0 km × 0.75–1.05 km; 8 landmarks on the right side of the edges (contains Rialto Towers, Town Hall, Hotel Windsor; excludes Queen Victoria Market, Federation Square, Marvel Stadium, Parliament House, Old Treasury) |
+| Independent size check | Wikipedia "Hoddle Grid": total dimension 1,880 m; derived 1,860 m (Flinders) / 1,858 m (La Trobe) |
+| `docs/qa/*.png` + manifest | regenerated on this branch (28 captures) |
+
+**Measured callout.** "CBD" pill 41.3 × 18.9 px, white on `rgb(31, 58, 95)`, 11.5 px semibold, at 1280×800 overview (631, 329) beside the target marker; in the locality band the pill sits inside the tinted quadrilateral at its centroid. On 390×844: pill at (100, 392) directly under the marker.
+
+**Observations (not failures).** (1) When the suburb "Melbourne" is selected at the locality band, the bold selected label "Melbourne" touches the centre marker's own label "Melbourne central city" (`docs/qa/locality-inner-1280x800.png`, top of the grid). This exists on `main` without the new file — captured for comparison — where the long "Melbourne central city" callout pill piled onto the same labels as well; the short "CBD" label removes two of the three overlapping labels. A lane-B fix (centre label yields to the selected locality label, or hides at the locality band) is for the next round. (2) `scripts/e2e/visual.mjs` reports `transition-390x844.png` at 416,626 bytes against its 409,600-byte budget; the file is byte-identical to `main`'s, so this predates the round. (3) Firefox and WebKit were not run in the sandbox; CI's matrix is the evidence.
+
 ## Round 2 — session 2 (2026-12-29): integrated pass on `integration/visual-fidelity` `98ae54f`
 
 **Tree:** `agent/e-qa-fidelity` = `main` `ed4de8e` + `0c6a432` + `98ae54f` (Agent B's PR #47, Agent C's PR #44, the orchestrator's lane-check join) merged without rebase, plus E's harness corrections (the Mercator inverse in `helpers.ts`; the a11y callout contrast measured against the pill's own background — both from Agent B's review) and this report. Every number below was measured on this tree in this session. Session 1's audit of the base tree follows in the next section, unchanged.
@@ -285,7 +306,7 @@ Two calibration facts the brief's coordinates needed: the brief's Royal Park poi
 2. **Phone locality density**: 5 locality labels in inner Melbourne at the locality band on 390×844 (25 on desktop; the legacy opening showed 19). §7 sets no phone floor; recorded for B's calibration.
 3. **Lint warning** in `src/layers/precincts/Labels.tsx:11` (unused `useEffect`) — Agent B.
 4. **WebKit** is unverified locally; CI's WebKit projects are the only evidence.
-5. The callout is a **point anchor** this round; the Hoddle Grid outline stays blocked as documented by Agent D.
+5. The callout is a **point anchor** this round; the Hoddle Grid outline stays blocked as documented by Agent D. *(Superseded in round 3: an indicative derived extent ships and the callout is a polygon callout — see the round-3 section above.)*
 
 ## 8. Superseded legacy assertions (unchanged from session 1)
 

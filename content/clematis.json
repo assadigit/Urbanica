@@ -35,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Timber-loading Puffing Billy station",
+      "source": "https://en.wikipedia.org/wiki/Clematis,_Victoria",
+      "date": "2026-12-29"
     }
   }
 }
