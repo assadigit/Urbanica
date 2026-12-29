@@ -1,93 +1,587 @@
 {
-	"_comment": "What the coordinator looks at when the infobox image is poor or names another place: suburbId \u2192 Commons category(ies) and a case-insensitive pattern on file names (\"patternAll\": take every photo). Read by scripts/media/candidates.mjs; the choices land in photo-overrides.json.",
-	"brighton": {
-		"pattern": ".",
-		"patternAll": true,
-		"categories": [
-			"Brighton, Victoria",
-			"Brighton bathing boxes",
-			"Brighton Beach Boxes"
-		]
-	},
-	"abbotsford": {
-		"pattern": "convent|victoria park|abbotsford"
-	},
-	"armadale": {
-		"pattern": ".",
-		"patternAll": true,
-		"categories": [
-			"Armadale, Victoria",
-			"Armadale High Street, Melbourne"
-		]
-	},
-	"balaclava": {
-		"pattern": "balaclava|station|carlisle"
-	},
-	"caulfield": {
-		"pattern": ".",
-		"patternAll": true,
-		"categories": [
-			"Caulfield, Victoria",
-			"Caulfield Racecourse"
-		]
-	},
-	"fitzroy": {
-		"pattern": "brunswick|fitzroy|gertrude"
-	},
-	"ivanhoe": {
-		"pattern": "ivanhoe|boulevard"
-	},
-	"moonee-ponds": {
-		"pattern": "puckle|junction|moonee ponds|clock"
-	},
-	"port-melbourne": {
-		"pattern": "pier|beach|port melbourne"
-	},
-	"glen-waverley": {
-		"pattern": "glen waverley|station|kingsway"
-	},
-	"west-melbourne": {
-		"pattern": "victoria market|flagstaff|errol|west melbourne"
-	},
-	"burnley": {
-		"pattern": "burnley|swan"
-	},
-	"flemington": {
-		"pattern": "racecourse|flemington|race|horse"
-	},
-	"frankston": {
-		"pattern": "beach|pier|frankston|waterfront"
-	},
-	"heidelberg": {
-		"pattern": "heidelberg|burgundy|warringal"
-	},
-	"eltham": {
-		"pattern": "eltham|mud|village|station|street"
-	},
-	"mordialloc": {
-		"pattern": "pier|beach|mordialloc|creek"
-	},
-	"toorak": {
-		"pattern": ".",
-		"patternAll": true
-	},
-	"thornbury": {
-		"pattern": "thornbury|high street"
-	},
-	"yarraville": {
-		"pattern": "sun|ballarat|yarraville|station|village"
-	},
-	"cheltenham": {
-		"pattern": "charman|southland|station|cheltenham|street"
-	},
-	"clifton-hill": {
-		"pattern": ".",
-		"patternAll": true
-	},
-	"collingwood": {
-		"pattern": "smith|collingwood|town hall|street|james"
-	},
-	"north-melbourne": {
-		"pattern": "queensberry|town hall|north melbourne|curtain|houses|station"
-	}
+  "_comment": "What the coordinator looks at when the article has no usable page image (session 1: poor photos or photos naming another place; session 2: the 116 stub articles without a page image and the 6 whose page image is refused \u2014 a licence outside the allowed set, a map, or a file not on Commons). suburbId \u2192 optional Commons category(ies) and a case-insensitive pattern on file names (\"patternAll\": take every photo). Without `categories`, scripts/media/candidates.mjs reads the article's Wikidata Commons category (P373) and \"<Name>, Victoria\". The choices land in photo-overrides.json.",
+  "brighton": {
+    "pattern": ".",
+    "patternAll": true,
+    "categories": [
+      "Brighton, Victoria",
+      "Brighton bathing boxes",
+      "Brighton Beach Boxes"
+    ]
+  },
+  "abbotsford": {
+    "pattern": "convent|victoria park|abbotsford"
+  },
+  "armadale": {
+    "pattern": ".",
+    "patternAll": true,
+    "categories": [
+      "Armadale, Victoria",
+      "Armadale High Street, Melbourne"
+    ]
+  },
+  "balaclava": {
+    "pattern": "balaclava|station|carlisle"
+  },
+  "caulfield": {
+    "pattern": ".",
+    "patternAll": true,
+    "categories": [
+      "Caulfield, Victoria",
+      "Caulfield Racecourse"
+    ]
+  },
+  "fitzroy": {
+    "pattern": "brunswick|fitzroy|gertrude"
+  },
+  "ivanhoe": {
+    "pattern": "ivanhoe|boulevard"
+  },
+  "moonee-ponds": {
+    "pattern": "puckle|junction|moonee ponds|clock"
+  },
+  "port-melbourne": {
+    "pattern": "pier|beach|port melbourne"
+  },
+  "glen-waverley": {
+    "pattern": "glen waverley|station|kingsway"
+  },
+  "west-melbourne": {
+    "pattern": "victoria market|flagstaff|errol|west melbourne"
+  },
+  "burnley": {
+    "pattern": "burnley|swan"
+  },
+  "flemington": {
+    "pattern": "racecourse|flemington|race|horse"
+  },
+  "frankston": {
+    "pattern": "beach|pier|frankston|waterfront"
+  },
+  "heidelberg": {
+    "pattern": "heidelberg|burgundy|warringal"
+  },
+  "eltham": {
+    "pattern": "eltham|mud|village|station|street"
+  },
+  "mordialloc": {
+    "pattern": "pier|beach|mordialloc|creek"
+  },
+  "toorak": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "thornbury": {
+    "pattern": "thornbury|high street"
+  },
+  "yarraville": {
+    "pattern": "sun|ballarat|yarraville|station|village"
+  },
+  "cheltenham": {
+    "pattern": "charman|southland|station|cheltenham|street"
+  },
+  "clifton-hill": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "collingwood": {
+    "pattern": "smith|collingwood|town hall|street|james"
+  },
+  "north-melbourne": {
+    "pattern": "queensberry|town hall|north melbourne|curtain|houses|station"
+  },
+  "arthurs-creek": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "ascot-vale": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "ashwood": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "avonsleigh": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "beaconsfield-upper": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "beenak": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "belgrave-heights": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "bend-of-islands": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "big-pats-creek": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "blackburn-north": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "blackburn-south": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "botanic-ridge": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "briar-hill": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "bunyip-north": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "burnside-heights": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "caldermeade": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "chadstone": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "christmas-hills": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "clarinda": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "clayton-south": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "clematis": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "cocoroc": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "cranbourne-east": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "cranbourne-north": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "cranbourne-south": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "cranbourne-west": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "dalmore": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "dandenong-north": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "delahey": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "dewhurst": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "dingley-village": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "don-valley": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "doncaster-east": {
+    "pattern": ".",
+    "patternAll": true,
+    "search": true
+  },
+  "doveton": {
+    "pattern": ".",
+    "patternAll": true,
+    "search": true
+  },
+  "essendon-north": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "eumemmerring": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "fernshaw": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "ferny-creek": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "garfield-north": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "gilderoy": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "gladstone-park": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "gladysdale": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "grangefields": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "gruyere": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "hallam": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "heath-hill": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "heidelberg-heights": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "hoddles-creek": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "huntingdale": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "iona": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "junction-village": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "kallista": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "kealba": {
+    "pattern": ".",
+    "patternAll": true,
+    "search": true
+  },
+  "keilor-downs": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "keilor-lodge": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "kings-park": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "kingsbury": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "koo-wee-rup-north": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "lang-lang-east": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "langwarrin": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "langwarrin-south": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "laverton-north": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "longwarry-north": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "lysterfield-south": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "macclesfield": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "mambourin": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "maryknoll": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "melton-west": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "menzies-creek": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "millgrove": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "monomeith": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "mont-albert-north": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "moorabbin-airport": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "mount-burnett": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "mount-toolebewong": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "mount-waverley": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "nangana": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "nar-nar-goon-north": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "narre-warren-east": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "narre-warren-north": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "north-warrandyte": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "notting-hill": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "nutfield": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "oakleigh-east": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "officer-south": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "pakenham-upper": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "parwan": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "point-leo": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "quandong": {
+    "pattern": ".",
+    "patternAll": true,
+    "search": true
+  },
+  "reefton": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "rosebud": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "rythdale": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "sandhurst": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "selby": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "seville": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "seville-east": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "skye": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "somerton": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "springvale-south": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "strathewen": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "strathmore": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "strathmore-heights": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "tarrawarra": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "the-patch": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "three-bridges": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "tonimbuk": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "toorongo": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "tremont": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "tynong": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "tynong-north": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "vermont": {
+    "pattern": ".",
+    "patternAll": true,
+    "search": true
+  },
+  "vervale": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "wandin-east": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "wantirna": {
+    "pattern": ".",
+    "patternAll": true,
+    "search": true
+  },
+  "warrandyte-south": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "watsons-creek": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "wattle-glen": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "werribee-south": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "williams-landing": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "yannathan": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "yellingbo": {
+    "pattern": ".",
+    "patternAll": true
+  },
+  "yuroke": {
+    "pattern": ".",
+    "patternAll": true
+  }
 }

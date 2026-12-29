@@ -608,21 +608,22 @@ describe("variants and caps", () => {
 		rmSync(dir, { recursive: true, force: true });
 	});
 
-	it("shares the caps: 500 px ≤ 40 KB, large ≤ 120 KB, the directory under 40,000,000 bytes; targets 16 KB / 50 KB, floors q 40, the large variant 960 px for every tier", () => {
-		expect(PHOTO_CAPS["480"]).toBe(40 * 1024);
-		expect(PHOTO_CAPS["1280"]).toBe(120 * 1024);
+	it("shares the caps: 500 px ≤ 48 KB, large ≤ 180 KB, the directory under 40,000,000 bytes; targets 14 KB / 44 KB, floors q 20, the large variant 960 px for every tier", () => {
+		expect(PHOTO_CAPS["480"]).toBe(48 * 1024);
+		expect(PHOTO_CAPS["1280"]).toBe(180 * 1024);
 		expect(PHOTO_CAPS.total).toBe(40_000_000);
 		expect(TIER3_BUDGET.trimBytes).toBe(38 * 1024 * 1024);
 		expect(TIER3_BUDGET.trimBytes).toBeLessThan(PHOTO_CAPS.total);
 		expect(TIER3_BUDGET.trimBytes).toBeLessThan(TIER3_BUDGET.stopBytes);
 		// decision 29 December 2026 (session 2): small, light pictures for a 740 px box
-		expect(PHOTO_TARGETS["480"]).toBe(16 * 1024);
-		expect(PHOTO_TARGETS["1280"]).toBe(50 * 1024);
-		expect(PHOTO_FLOORS).toEqual({ 480: 40, 1280: 40 });
+		expect(PHOTO_TARGETS["480"]).toBe(14 * 1024);
+		expect(PHOTO_TARGETS["1280"]).toBe(44 * 1024);
+		expect(PHOTO_FLOORS).toEqual({ 480: 20, 1280: 20 });
 		expect(PHOTO_TARGETS["480"]).toBeLessThanOrEqual(PHOTO_CAPS["480"]);
 		expect(PHOTO_TARGETS["1280"]).toBeLessThanOrEqual(PHOTO_CAPS["1280"]);
-		expect(TIER3_BUDGET.narrowMax).toBe(16 * 1024);
-		expect(TIER3_BUDGET.floor).toEqual({ 480: 40, 1280: 40 });
+		// the tier-3 budget is only the stop-and-trim safety net: no byte targets of its own
+		expect(TIER3_BUDGET).not.toHaveProperty("narrowMax");
+		expect(TIER3_BUDGET).not.toHaveProperty("floor");
 		expect(TIER3_BUDGET.wideWidth).toBe(960);
 		expect(THUMB_WIDTHS).toContain(TIER3_BUDGET.wideWidth);
 		// the large variant is 960 px for every tier, and the files carry the real widths in their names
@@ -632,8 +633,8 @@ describe("variants and caps", () => {
 		expect(VARIANT_WIDTHS[1280]).toBeLessThan(1280);
 		expect(TIER3_BUDGET.stopBytes).toBeLessThan(40 * 1024 * 1024);
 		expect(TIER3_BUDGET.trimBytes).toBeLessThan(PHOTO_CAPS.total);
-		expect(QUALITY_LADDER).toContain(TIER3_BUDGET.floor[480]);
-		expect(QUALITY_LADDER).toContain(TIER3_BUDGET.floor[1280]);
+		// the caps leave room for the most detailed photo at the floor (the heaviest 960 px file measured: 169 KB at q 20)
+		expect(PHOTO_CAPS["1280"]).toBeGreaterThan(169 * 1024);
 		expect(QUALITY_LADDER).toContain(PHOTO_FLOORS[1280]);
 		expect(QUALITY_LADDER).toContain(PHOTO_FLOORS[480]);
 		expect([...QUALITY_LADDER].sort((a, b) => a - b)).toEqual([

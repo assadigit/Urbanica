@@ -28,46 +28,51 @@ export const VARIANT_WIDTHS = Object.freeze({ 480: 500, 1280: 960 });
 
 /**
  * Hard caps of public/photos, enforced by the product test: per "480"
- * variant (the 500 px file, 40 KB), per large variant (120 KB) and the
+ * variant (the 500 px file, 48 KB), per large variant (180 KB) and the
  * whole directory under 40,000,000 bytes (40 MB read strictly) for every
- * tier.
+ * tier. The caps sit above what the most detailed photo takes at the
+ * quality floor (measured 29 December 2026: the heaviest 960 px file is
+ * about 150 KB at q 20), so in practice no file is encoded below the floor.
  */
 export const PHOTO_CAPS = Object.freeze({
-	480: 40 * 1024,
-	1280: 120 * 1024,
+	480: 48 * 1024,
+	1280: 180 * 1024,
 	total: 40_000_000,
 });
 
 /**
- * Byte targets of one photo, every tier: the 500 px variant ≤ 16 KB (a
+ * Byte targets of one photo, every tier: the 500 px variant ≤ 14 KB (a
  * 52 px thumbnail on the desktop panel, the phone sheet on a 1× screen),
- * the 960 px variant ≤ 50 KB — about 66 KB a photo, so all 546 suburbs fit
- * under the 40 MB cap (session 1 shipped 371 photos at 107 KB each).
+ * the 960 px variant ≤ 44 KB — about 60 KB a photo, so all 546 suburbs fit
+ * under the 40 MB cap (session 1 shipped 371 photos at 107 KB each; the
+ * first re-encode at floor q 25 averaged 76 KB, too much for full
+ * coverage). Measured 29 December 2026 on the ten most detailed photos,
+ * shown at the 740 px page width: q 20, 25, 30 and 40 are indistinguishable,
+ * so the floor is q 20.
  */
 export const PHOTO_TARGETS = Object.freeze({
-	480: 16 * 1024,
-	1280: 50 * 1024,
+	480: 14 * 1024,
+	1280: 44 * 1024,
 });
 
-/** Quality floors of a photo: neither variant below WebP q 40 (a photo at the floor that is over its target is kept; only a hard cap may push a file lower). */
+/** Quality floors of a photo: neither variant below WebP q 20 (a photo at the floor that is over its target is kept; only a hard cap may push a file lower). */
 export const PHOTO_FLOORS = Object.freeze({
-	480: 40,
-	1280: 40,
+	480: 20,
+	1280: 20,
 });
 
 /**
- * Tier 3 is budgeted as the safety net of the 40 MB cap: per photo =
+ * The safety net of the 40 MB cap for a tier-3 run (tier 3 is built last,
+ * in population order): the run stops when the actual directory size
+ * passes `stopBytes`, and after a tier-1/2 rebuild that grows the
+ * directory, tier-3 photos go from the end of the population order until
+ * the sum is under `trimBytes`. The per-photo share it reports —
  * (stopBytes − the bytes of tiers 1–2) / the tier-3 suburbs with a
- * candidate; the 500 px variant takes up to `narrowMax` first and the
- * 960 px one the rest, never below the floor qualities unless the floor
- * breaks a hard cap (PHOTO_CAPS: the floor is then dropped for that
- * file, "cap-driven"). The run stops only when the actual directory size
- * passes `stopBytes`.
+ * candidate — is information for the report; the byte targets of every
+ * photo are PHOTO_TARGETS.
  */
 export const TIER3_BUDGET = Object.freeze({
 	wideWidth: VARIANT_WIDTHS[1280],
-	narrowMax: PHOTO_TARGETS[480],
-	floor: PHOTO_FLOORS,
 	stopBytes: 38.5 * 1024 * 1024,
 	/** After a tier-1/2 rebuild the directory may exceed it: tier-3 photos then go from the end of the population order until the sum is under this (38.0 MiB, so under 40,000,000 bytes). */
 	trimBytes: 38 * 1024 * 1024,
