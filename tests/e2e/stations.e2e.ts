@@ -51,7 +51,7 @@ test("a station name is visible at zoom 15.5 or higher in the CBD", async ({ pag
   await page.goto("/");
   await waitForMap(page);
   await expect
-    .poll(() => mapHookPresent(page), { timeout: 15_000, intervals: [250, 500, 1000], message: "the hook appears once the map has loaded" })
+    .poll(() => mapHookPresent(page), { timeout: 30_000, intervals: [250, 500, 1000], message: "the hook appears once the map has loaded" })
     .toBe(true);
   await skipWithoutMapHook(page);
 

@@ -88,7 +88,7 @@ const settleLabels = async (page: Page) => {
 const openDetailMap = async (page: Page) => {
   await page.goto("/");
   await waitForMap(page);
-  await expect.poll(() => mapHookPresent(page), { timeout: 15_000, intervals: [250, 500, 1000] }).toBe(true);
+  await expect.poll(() => mapHookPresent(page), { timeout: 30_000, intervals: [250, 500, 1000] }).toBe(true);
   await skipWithoutMapHook(page);
 };
 

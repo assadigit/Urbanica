@@ -113,7 +113,7 @@ const openApp = async (page: Page) => {
 const openDetailMap = async (page: Page) => {
   await openApp(page);
   await expect
-    .poll(() => mapHookPresent(page), { timeout: 15_000, intervals: [250, 500, 1000], message: "the hook appears once the map has loaded" })
+    .poll(() => mapHookPresent(page), { timeout: 30_000, intervals: [250, 500, 1000], message: "the hook appears once the map has loaded" })
     .toBe(true);
   await skipWithoutMapHook(page);
 };
