@@ -12,10 +12,10 @@
  * "Outside MVP coverage" lock markers (last: they yield to everything).
  */
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useRef, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
-import { useSelection } from "../core/store";
+import { useOverlays, useSelection } from "../core/store";
 import CbdCallout from "../layers/central-city/Callout";
 import CentreLabels from "../layers/centres/Labels";
 import CentreMarkers from "../layers/centres/Markers";
@@ -29,10 +29,11 @@ import { suburbsFillLayerId, suburbsSourceId } from "../layers/suburbs";
 import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
 import type { Camera } from "./bounds";
-import type { MapData } from "./data";
+import { emptyTransit, type MapData, type TransitData } from "./data";
 import FeatureStateSync from "./FeatureStateSync";
 import FlyToSelection from "./FlyToSelection";
 import { mapLib } from "./mapLib";
+import TransitLoader from "./TransitLoader";
 import {
 	FlyToEvents,
 	RefineOpening,
@@ -72,11 +73,19 @@ export default function MapCanvas({
 }: MapCanvasProps) {
 	const hover = useSelection((s) => s.hover);
 	const select = useSelection((s) => s.select);
+	/** the overlay flags drive the group layers' visibility (contract §9) */
+	const overlays = useOverlays((s) => s.overlays);
+	const [transit, setTransit] = useState<TransitData>(emptyTransit);
 	const mapRef = useRef<MapRef | null>(null);
 	/** last pointer position on the canvas, for the hover re-query below */
 	const lastPointer = useRef<{ x: number; y: number } | null>(null);
 
-	const style = buildStyle(data);
+	const style = buildStyle(data, { transit, overlays });
+
+	/** the lazy transit loads merge into the state behind the diffed style */
+	const onTransit = useCallback((loaded: Partial<TransitData>) => {
+		setTransit((previous) => ({ ...previous, ...loaded }));
+	}, []);
 
 	const setCursor = (id: string | null): void => {
 		const canvas = mapRef.current?.getCanvas();
@@ -136,6 +145,9 @@ export default function MapCanvas({
 			<RefineOpening initial={opening} target={refinedOpening} />
 			<FlyToEvents lgas={data.lgas} strategicCentres={data.strategicCentres} />
 			<ZoomButtons metro={data.metroBoundary} suburbs={data.suburbs} />
+			{/* the transit line files, fetched only when their zoom and
+			    overlay group ask for them (src/map/TransitLoader.tsx) */}
+			<TransitLoader onLoad={onTransit} />
 			{/* registry order — point symbols first so no name covers a marker */}
 			{data.strategicCentres || data.centralCity ? (
 				<CentreMarkers

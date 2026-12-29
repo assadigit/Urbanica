@@ -14,6 +14,12 @@
  */
 import * as maplibre from "maplibre-gl";
 import { Map as MapLibreMap } from "maplibre-gl";
+import { registerUrbanicaTilesProtocol } from "./tileProtocol";
+
+// the detail tile protocol is registered once per page, before any Map
+// exists (contract §4) — importing this module is what every Map
+// construction goes through
+registerUrbanicaTilesProtocol();
 
 type CameraView = {
 	center: { lng: number; lat: number };
