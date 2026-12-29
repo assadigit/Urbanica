@@ -35,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Settlers Run golf course",
+      "source": "https://en.wikipedia.org/wiki/Botanic_Ridge",
+      "date": "2026-12-30"
     }
   }
 }

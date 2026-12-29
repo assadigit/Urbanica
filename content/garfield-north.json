@@ -8,7 +8,12 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Adjoins Bunyip State Park",
+      "source": "https://www.victorianplaces.com.au/garfield",
+      "date": "2026-12-30",
+      "evidence": "Garfield North is an identified district that extends north to the Bunyip State Park.",
+      "from": "review:garfield"
     },
     "affordability": {
       "status": "placeholder"

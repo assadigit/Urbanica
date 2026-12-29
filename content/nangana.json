@@ -14,10 +14,18 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Rural locality",
+      "source": "https://en.wikipedia.org/wiki/Nangana,_Victoria",
+      "date": "2026-12-30",
+      "evidence": "Nangana is a bounded rural locality 56 kilometres (35 mi) from Melbourne, in Victoria, Australia, located within the Shire of Cardinia local government area.",
+      "from": "review:Nangana_Victoria"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
     },
     "knownFor": {
       "status": "placeholder"
