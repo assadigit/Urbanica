@@ -20,15 +20,14 @@
 // PHOTO_TARGETS / PHOTO_FLOORS in lib/images.mjs):
 //   every tier: the large variant is Wikimedia's 960 px thumbnail (the photo
 //   box is 740 px wide on the page, 390 px on the phone; decision of
-//   29 December 2026 — session 1 shipped tiers 1–2 at 1280 px), 500 px ≤ 16 KB
-//   and 960 px ≤ 50 KB, never below WebP q 40;
-//   tier 3 is budgeted as the safety net of the cap: per photo =
-//   (38.5 MB − the bytes of tiers 1–2) / the tier-3 suburbs with a candidate,
-//   500 px ≤ 16 KB first and the 960 px variant the rest; a floor is dropped
-//   only when it would break a hard cap ("cap-driven", recorded); the run
-//   goes in population order and stops only when the actual directory size
-//   passes 38.5 MB (the projection is reported, not stopped on).
-// Hard caps for every tier (the product test): 500 px ≤ 40 KB, large ≤ 120 KB,
+//   29 December 2026 — session 1 shipped tiers 1–2 at 1280 px), 500 px ≤ 14 KB
+//   and 960 px ≤ 44 KB, never below WebP q 20; a floor is dropped only when
+//   it would break a hard cap ("cap-driven", recorded);
+//   tier 3 is built last, in population order, and stops only when the actual
+//   directory size passes 38.5 MB (the projection is reported, not stopped
+//   on); after a tier-1/2 rebuild that grows the directory, tier-3 photos go
+//   from the end of that order until the sum is under 38 MiB.
+// Hard caps for every tier (the product test): 500 px ≤ 48 KB, large ≤ 180 KB,
 // the directory under 40,000,000 bytes. A suburb whose photo cannot be built whole gets none.
 // Files are named after their widths: <suburbId>-500.webp and <suburbId>-960.webp
 // (the "480" / "1280" keys of photos.json are historical; each entry's
@@ -335,31 +334,19 @@ function otherPlaceNamed(text, suburbId, suburbs) {
 }
 
 /**
- * What one photo may take, in bytes. Tiers 1–2: the fixed targets. Tier 3:
- * `perPhoto` is the budget share; the 500 px variant takes up to
- * TIER3_BUDGET.narrowMax of it first, the large variant the rest; neither
- * goes below its floor quality. The large variant is Wikimedia's 960 px
- * thumbnail for every tier (VARIANT_WIDTHS).
+ * What one photo may take, in bytes: the same byte targets and floors for
+ * every tier (PHOTO_TARGETS / PHOTO_FLOORS; the tier-3 budget is only the
+ * stop-and-trim safety net of the cap). The large variant is Wikimedia's
+ * 960 px thumbnail for every tier (VARIANT_WIDTHS).
  */
 /** What one variant may take: the byte target searched for, and the hard cap a floor may not break. */
-function budgetOf(id, tierOf, tier3) {
-	if (tierOf(id) !== 3)
-		return {
-			narrow: { target: PHOTO_TARGETS[480], hardCap: PHOTO_CAPS[480] },
-			wide: { target: PHOTO_TARGETS[1280], hardCap: PHOTO_CAPS[1280] },
-			perPhoto: null,
-			wideWidth: VARIANT_WIDTHS[1280],
-			floor: PHOTO_FLOORS,
-		};
+function budgetOf() {
 	return {
-		narrow: {
-			target: Math.min(tier3.perPhoto, TIER3_BUDGET.narrowMax),
-			hardCap: PHOTO_CAPS[480],
-		},
-		wide: null,
-		perPhoto: tier3.perPhoto,
-		wideWidth: TIER3_BUDGET.wideWidth,
-		floor: TIER3_BUDGET.floor,
+		narrow: { target: PHOTO_TARGETS[480], hardCap: PHOTO_CAPS[480] },
+		wide: { target: PHOTO_TARGETS[1280], hardCap: PHOTO_CAPS[1280] },
+		perPhoto: null,
+		wideWidth: VARIANT_WIDTHS[1280],
+		floor: PHOTO_FLOORS,
 	};
 }
 
@@ -377,30 +364,23 @@ function overTargetRecord(id, key, bytes, target, hardCap, quality, floor) {
 	};
 }
 
-/** Every shipped file above its byte target (tiers 1–2: PHOTO_TARGETS; tier 3: TIER3_BUDGET.narrowMax for the 500 px variant, the budget share minus it for the large one), read from the files on disk — complete after any run. */
-function overTargetOf(photos, qualityById, tierOf, tier3) {
+/** Every shipped file above its byte target (PHOTO_TARGETS, every tier), read from the files on disk — complete after any run. */
+function overTargetOf(photos, qualityById) {
 	const out = [];
 	for (const [id, entry] of Object.entries(photos)) {
-		const tier3Photo = tierOf(id) === 3;
-		const narrowBytes = fileBytes(entry.variants["480"]);
 		for (const key of ["480", "1280"]) {
 			const bytes = fileBytes(entry.variants[key]);
 			if (bytes === null) continue;
-			const target = tier3Photo
-				? key === "480"
-					? Math.min(tier3.perPhoto, TIER3_BUDGET.narrowMax)
-					: Math.max(0, tier3.perPhoto - (narrowBytes ?? 0))
-				: PHOTO_TARGETS[key];
-			if (bytes <= target) continue;
+			if (bytes <= PHOTO_TARGETS[key]) continue;
 			out.push(
 				overTargetRecord(
 					id,
 					key,
 					bytes,
-					target,
+					PHOTO_TARGETS[key],
 					PHOTO_CAPS[key],
 					qualityById[id]?.[key] ?? null,
-					tier3Photo ? TIER3_BUDGET.floor[key] : PHOTO_FLOORS[key],
+					PHOTO_FLOORS[key],
 				),
 			);
 		}
@@ -496,13 +476,13 @@ async function buildPhoto(
 		),
 		1280: await imageWidth(rawWide, servedWidth(wideUrl) ?? Number(info.width)),
 	};
-	// the 500 px variant first: a budgeted large variant takes what is left of the photo's share
+	// the 500 px variant first
 	const outputs = {};
 	const encode = async (key, raw, type, { target, hardCap }) => {
 		const ext = outputExt(converter, type);
 		const result = await encodeVariant(
 			raw,
-			lanePath(`${PHOTOS_DIR}/${id}-${key}${ext}`),
+			lanePath(`${PHOTOS_DIR}/${id}-${VARIANT_WIDTHS[key]}${ext}`),
 			{ target, hardCap, floor: budget.floor[key] },
 		);
 		if (!result.ok) {
@@ -542,11 +522,7 @@ async function buildPhoto(
 		budget.narrow,
 	);
 	if (!narrowEncoded.ok) return narrowEncoded;
-	const wideEncoded = await encode("1280", rawWide, wide.type, {
-		target:
-			budget.wide?.target ?? Math.max(0, budget.perPhoto - outputs[480].bytes),
-		hardCap: budget.wide?.hardCap ?? PHOTO_CAPS[1280],
-	});
+	const wideEncoded = await encode("1280", rawWide, wide.type, budget.wide);
 	if (!wideEncoded.ok) return wideEncoded;
 	cleanup();
 
@@ -721,7 +697,7 @@ ${table}
 ## Sizes
 
 - Every tier: 500 px variant ≤ ${kb(PHOTO_TARGETS[480])}, large (960 px) variant ≤ ${kb(PHOTO_TARGETS[1280])}, neither below WebP q ${PHOTO_FLOORS[1280]} (tiers 1–2: ${tiers[1].photos + tiers[2].photos} photos, ${kb(tiers[1].bytes + tiers[2].bytes)}). The files are named \`<suburbId>-500.webp\` and \`<suburbId>-960.webp\`; the keys of photos.json ("480", "1280") are historical.
-- Tier 3 is budgeted as the safety net of the cap: what tiers 1–2 leave of the 38.5 MB line (${kb(tier3.remainingBytes)} for ${tier3.photoCount} candidate photos, ${kb(tier3.perPhoto)} per photo) — 500 px ≤ ${kb(tier3.narrowMax)} first, the 960 px variant the rest, floors dropped only to meet a hard cap (then it is dropped for that file) (${tiers[3].photos} photos, ${kb(tiers[3].bytes)}). ${tier3Line}${droppedLine}
+- Tier 3 (${tiers[3].photos} photos, ${kb(tiers[3].bytes)}) has the same targets; it is built last, in population order, and stops at the 38.5 MB line (what tiers 1–2 leave of it: ${kb(tier3.remainingBytes)} for ${tier3.photoCount} candidate photos, ${kb(tier3.perPhoto)} each). ${tier3Line}${droppedLine}
 - Hard caps for every tier (checked by the product test): 500 px ≤ ${kb(PHOTO_CAPS[480])}, large variant ≤ ${kb(PHOTO_CAPS[1280])}, the directory under ${PHOTO_CAPS.total.toLocaleString("en-AU")} bytes (40 MB read strictly; the sum is kept under ${kb(TIER3_BUDGET.trimBytes)}) — tier-3 photos beyond it are dropped from the end of the population order ("dropped for the 40 MB cap").
 
 ## Manual choices (\`scripts/media/photo-overrides.json\`)
@@ -773,7 +749,7 @@ function renderReportMarkdown(report) {
 		"Per-tier totals and WebP quality (min / median / max per variant):",
 		...[1, 2, 3].map((t) => tierLine(t, report.tiers[t])),
 		"",
-		`Byte targets (every tier): the large variant is Wikimedia's 960 px thumbnail (decision 29 December 2026: the photo box is 740 px wide on the page, 390 px on the phone; session 1 shipped tiers 1–2 at 1280 px) — tiers 1–2: 500 px ≤ ${kb(PHOTO_TARGETS[480])}, large ≤ ${kb(PHOTO_TARGETS[1280])} (floors q ${PHOTO_FLOORS[480]} / q ${PHOTO_FLOORS[1280]}). Tier 3 — budgeted as the safety net of the cap: ${kb(report.targets.tier3.perPhoto)} per photo (${kb(report.targets.tier3.remainingBytes)} of the ${kb(report.targets.tier3.stopBytes)} line for ${report.targets.tier3.photoCount} candidates), 500 px ≤ ${kb(report.targets.tier3.narrowMax)} first, the 960 px variant the rest, floors q ${report.targets.tier3.floor[480]} / q ${report.targets.tier3.floor[1280]} dropped only to meet a hard cap; the run stops when the actual directory size passes the line (the projection is reported, not stopped on).`,
+		`Byte targets (every tier): the large variant is Wikimedia's 960 px thumbnail (decision 29 December 2026: the photo box is 740 px wide on the page, 390 px on the phone; session 1 shipped tiers 1–2 at 1280 px) — every tier: 500 px ≤ ${kb(PHOTO_TARGETS[480])}, large ≤ ${kb(PHOTO_TARGETS[1280])} (floors q ${PHOTO_FLOORS[480]} / q ${PHOTO_FLOORS[1280]}, dropped only to meet a hard cap). Tier 3 is built last, in population order: the run stops when the actual directory size passes ${kb(report.targets.tier3.stopBytes)} (${kb(report.targets.tier3.remainingBytes)} left for ${report.targets.tier3.photoCount} candidates, ${kb(report.targets.tier3.perPhoto)} each; the projection is reported, not stopped on).`,
 		report.tier3Outcome?.stopped
 			? `Tier 3 stopped before ${report.tier3Outcome.stopped.before} (run of ${report.tier3Outcome.run}); ${report.tier3Outcome.built} of ${report.tier3Outcome.planned} candidate photos are in place: directory ${kb(report.tier3Outcome.stopped.used)} when it passed the line, projected total ${kb(report.tier3Outcome.stopped.projected)}; the rest have no photo ("stopped at the 38.5 MB budget").${report.tier3Outcome.reached?.lastBuilt ? ` The run got through rank ${report.tier3Outcome.reached.rank} of ${report.tier3Outcome.reached.of} tier-3 suburbs in population order (last photo built: ${report.tier3Outcome.reached.lastBuilt}).` : ""}`
 			: report.tier3Outcome
@@ -798,7 +774,7 @@ function renderReportMarkdown(report) {
 	);
 	if (overHard.length === 0)
 		lines.push(
-			`Every file is within the hard caps (60 KB / ${kb(PHOTO_CAPS[1280])}).`,
+			`Every file is within the hard caps (${kb(PHOTO_CAPS[480])} / ${kb(PHOTO_CAPS[1280])}).`,
 		);
 	else {
 		lines.push("Over the hard caps (the test fails until they are replaced):");
@@ -1155,9 +1131,7 @@ async function main() {
 		remainingBytes,
 		tier12Bytes,
 		photoCount,
-		narrowMax: TIER3_BUDGET.narrowMax,
 		wideWidth: TIER3_BUDGET.wideWidth,
-		floor: TIER3_BUDGET.floor,
 		stopBytes: TIER3_BUDGET.stopBytes,
 		active: tier3Plans.length > 0,
 		built: 0,
@@ -1170,7 +1144,7 @@ async function main() {
 		: (previousReport?.targets?.tier3 ?? tier3);
 	if (tier3.active)
 		log(
-			`tier 3 budget: ${kb(remainingBytes)} of the ${kb(tier3.stopBytes)} line left after tiers 1–2 for ${photoCount} candidate photos → ${kb(tier3.perPhoto)} per photo (large variant ${tier3.wideWidth} px; 500 px ≤ ${kb(tier3.narrowMax)}, floors q ${tier3.floor[480]} / q ${tier3.floor[1280]}, dropped only to meet a hard cap; stops when the actual size passes the line)`,
+			`tier 3 safety net: ${kb(remainingBytes)} of the ${kb(tier3.stopBytes)} line left after tiers 1–2 for ${photoCount} candidate photos (${kb(tier3.perPhoto)} each; the run stops when the actual size passes the line`,
 		);
 	else
 		log(
@@ -1210,7 +1184,7 @@ async function main() {
 			}
 		}
 		const result = await buildPhoto(
-			{ ...plans[i], budget: budgetOf(id, tierOf, tier3) },
+			{ ...plans[i], budget: budgetOf() },
 			converter,
 			state,
 			suburbs,
@@ -1397,15 +1371,17 @@ async function main() {
 		bytes,
 		tiers,
 		// complete after any run: read from the shipped files, not only this run's builds
-		overTarget: overTargetOf(sorted, qualityById, tierOf, tier3Budget),
+		overTarget: overTargetOf(sorted, qualityById),
 		// files encoded below their quality floor because the floor broke a hard cap
 		capDriven: Object.entries(sorted).flatMap(([id, entry]) =>
 			["480", "1280"]
 				.filter((key) => {
 					const quality = qualityById[id]?.[key];
-					const floor =
-						tierOf(id) === 3 ? TIER3_BUDGET.floor[key] : PHOTO_FLOORS[key];
-					return quality !== null && quality !== undefined && quality < floor;
+					return (
+						quality !== null &&
+						quality !== undefined &&
+						quality < PHOTO_FLOORS[key]
+					);
 				})
 				.map((key) => ({
 					suburbId: id,

@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-29T03:26:01.993Z",
+	"generated": "2026-12-29T06:18:33.758Z",
 	"photos": {
 		"abbotsford": {
 			"file": "Abbotsford Convent Looking North.jpg",
@@ -11,12 +11,12 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/abbotsford-480.webp",
-				"1280": "/photos/abbotsford-1280.webp"
+				"480": "/photos/abbotsford-500.webp",
+				"1280": "/photos/abbotsford-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"aberfeldie": {
@@ -29,8 +29,8 @@
 			"width": 1280,
 			"height": 960,
 			"variants": {
-				"480": "/photos/aberfeldie-480.webp",
-				"1280": "/photos/aberfeldie-1280.webp"
+				"480": "/photos/aberfeldie-500.webp",
+				"1280": "/photos/aberfeldie-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -47,8 +47,8 @@
 			"width": 5483,
 			"height": 3559,
 			"variants": {
-				"480": "/photos/aintree-480.webp",
-				"1280": "/photos/aintree-1280.webp"
+				"480": "/photos/aintree-500.webp",
+				"1280": "/photos/aintree-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -65,8 +65,8 @@
 			"width": 4000,
 			"height": 3000,
 			"variants": {
-				"480": "/photos/airport-west-480.webp",
-				"1280": "/photos/airport-west-1280.webp"
+				"480": "/photos/airport-west-500.webp",
+				"1280": "/photos/airport-west-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -83,8 +83,8 @@
 			"width": 2304,
 			"height": 1728,
 			"variants": {
-				"480": "/photos/albanvale-480.webp",
-				"1280": "/photos/albanvale-1280.webp"
+				"480": "/photos/albanvale-500.webp",
+				"1280": "/photos/albanvale-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -101,12 +101,12 @@
 			"width": 2288,
 			"height": 1712,
 			"variants": {
-				"480": "/photos/albert-park-480.webp",
-				"1280": "/photos/albert-park-1280.webp"
+				"480": "/photos/albert-park-500.webp",
+				"1280": "/photos/albert-park-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"albion": {
@@ -119,8 +119,8 @@
 			"width": 1812,
 			"height": 979,
 			"variants": {
-				"480": "/photos/albion-480.webp",
-				"1280": "/photos/albion-1280.webp"
+				"480": "/photos/albion-500.webp",
+				"1280": "/photos/albion-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -137,8 +137,8 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/alphington-480.webp",
-				"1280": "/photos/alphington-1280.webp"
+				"480": "/photos/alphington-500.webp",
+				"1280": "/photos/alphington-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -155,8 +155,8 @@
 			"width": 2272,
 			"height": 1161,
 			"variants": {
-				"480": "/photos/altona-480.webp",
-				"1280": "/photos/altona-1280.webp"
+				"480": "/photos/altona-500.webp",
+				"1280": "/photos/altona-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -173,8 +173,8 @@
 			"width": 4000,
 			"height": 2250,
 			"variants": {
-				"480": "/photos/altona-meadows-480.webp",
-				"1280": "/photos/altona-meadows-1280.webp"
+				"480": "/photos/altona-meadows-500.webp",
+				"1280": "/photos/altona-meadows-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -191,8 +191,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/altona-north-480.webp",
-				"1280": "/photos/altona-north-1280.webp"
+				"480": "/photos/altona-north-500.webp",
+				"1280": "/photos/altona-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -209,8 +209,8 @@
 			"width": 2304,
 			"height": 1728,
 			"variants": {
-				"480": "/photos/ardeer-480.webp",
-				"1280": "/photos/ardeer-1280.webp"
+				"480": "/photos/ardeer-500.webp",
+				"1280": "/photos/ardeer-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -227,12 +227,48 @@
 			"width": 2032,
 			"height": 1354,
 			"variants": {
-				"480": "/photos/armadale-480.webp",
-				"1280": "/photos/armadale-1280.webp"
+				"480": "/photos/armadale-500.webp",
+				"1280": "/photos/armadale-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
+			}
+		},
+		"arthurs-seat": {
+			"file": "Murrays lookout August 2014 rubbish and overgrown.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Murrays_lookout_August_2014_rubbish_and_overgrown.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Mjw1990",
+			"description": "Overgrown, vandalised and rubbish. View from Murrays lookout, Arthurs Seat, Victoria, Australia. 2014.",
+			"width": 1277,
+			"height": 718,
+			"variants": {
+				"480": "/photos/arthurs-seat-500.webp",
+				"1280": "/photos/arthurs-seat-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"ascot-vale": {
+			"file": "Craigieburn line near Ascot Vale.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Craigieburn_line_near_Ascot_Vale.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Wongm",
+			"description": "w:Craigieburn railway line, Melbourne near w:Ascot Vale railway station, Melbourne, looking away from the city",
+			"width": 1024,
+			"height": 683,
+			"variants": {
+				"480": "/photos/ascot-vale-500.webp",
+				"1280": "/photos/ascot-vale-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"ashburton": {
@@ -245,8 +281,26 @@
 			"width": 1605,
 			"height": 989,
 			"variants": {
-				"480": "/photos/ashburton-480.webp",
-				"1280": "/photos/ashburton-1280.webp"
+				"480": "/photos/ashburton-500.webp",
+				"1280": "/photos/ashburton-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"ashwood": {
+			"file": "Gardiners Creek Trail sign, Ashwood (31451300855).jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Gardiners_Creek_Trail_sign,_Ashwood_(31451300855).jpg",
+			"licence": "CC BY-SA 2.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+			"artist": "Philip Mallis from Melbourne",
+			"description": "Gardiners Creek Trail sign, Ashwood",
+			"width": 2560,
+			"height": 1536,
+			"variants": {
+				"480": "/photos/ashwood-500.webp",
+				"1280": "/photos/ashwood-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -263,8 +317,8 @@
 			"width": 3072,
 			"height": 2304,
 			"variants": {
-				"480": "/photos/aspendale-480.webp",
-				"1280": "/photos/aspendale-1280.webp"
+				"480": "/photos/aspendale-500.webp",
+				"1280": "/photos/aspendale-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -281,8 +335,8 @@
 			"width": 1266,
 			"height": 622,
 			"variants": {
-				"480": "/photos/aspendale-gardens-480.webp",
-				"1280": "/photos/aspendale-gardens-1280.webp"
+				"480": "/photos/aspendale-gardens-500.webp",
+				"1280": "/photos/aspendale-gardens-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -299,8 +353,8 @@
 			"width": 3168,
 			"height": 2112,
 			"variants": {
-				"480": "/photos/attwood-480.webp",
-				"1280": "/photos/attwood-1280.webp"
+				"480": "/photos/attwood-500.webp",
+				"1280": "/photos/attwood-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -317,8 +371,26 @@
 			"width": 4032,
 			"height": 1860,
 			"variants": {
-				"480": "/photos/avondale-heights-480.webp",
-				"1280": "/photos/avondale-heights-1280.webp"
+				"480": "/photos/avondale-heights-500.webp",
+				"1280": "/photos/avondale-heights-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"avonsleigh": {
+			"file": "Photo of Sacred Heart Mission Avonsleigh aged care hostel.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:Photo_of_Sacred_Heart_Mission_Avonsleigh_aged_care_hostel.JPG",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "MarikaFengler",
+			"description": "Sacred Heart Mission Avonsleigh Terrace aged care hostel, Robe Street, St Kilda, Melbourne, Australia",
+			"width": 3456,
+			"height": 2304,
+			"variants": {
+				"480": "/photos/avonsleigh-500.webp",
+				"1280": "/photos/avonsleigh-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -335,8 +407,8 @@
 			"width": 4608,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/badger-creek-480.webp",
-				"1280": "/photos/badger-creek-1280.webp"
+				"480": "/photos/badger-creek-500.webp",
+				"1280": "/photos/badger-creek-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -353,12 +425,12 @@
 			"width": 2700,
 			"height": 1800,
 			"variants": {
-				"480": "/photos/balaclava-480.webp",
-				"1280": "/photos/balaclava-1280.webp"
+				"480": "/photos/balaclava-500.webp",
+				"1280": "/photos/balaclava-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"balnarring": {
@@ -371,8 +443,26 @@
 			"width": 2660,
 			"height": 1581,
 			"variants": {
-				"480": "/photos/balnarring-480.webp",
-				"1280": "/photos/balnarring-1280.webp"
+				"480": "/photos/balnarring-500.webp",
+				"1280": "/photos/balnarring-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"balnarring-beach": {
+			"file": "Balnarring Beach, Victoria.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Balnarring_Beach,_Victoria.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "ozzmosis (talk)",
+			"description": "en:Balnarring Beach, Victoria panorama",
+			"width": 3118,
+			"height": 1595,
+			"variants": {
+				"480": "/photos/balnarring-beach-500.webp",
+				"1280": "/photos/balnarring-beach-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -389,12 +479,12 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/balwyn-480.webp",
-				"1280": "/photos/balwyn-1280.webp"
+				"480": "/photos/balwyn-500.webp",
+				"1280": "/photos/balwyn-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"balwyn-north": {
@@ -407,8 +497,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/balwyn-north-480.webp",
-				"1280": "/photos/balwyn-north-1280.webp"
+				"480": "/photos/balwyn-north-500.webp",
+				"1280": "/photos/balwyn-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -425,8 +515,8 @@
 			"width": 750,
 			"height": 1150,
 			"variants": {
-				"480": "/photos/bangholme-480.webp",
-				"1280": "/photos/bangholme-1280.webp"
+				"480": "/photos/bangholme-500.webp",
+				"1280": "/photos/bangholme-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -443,8 +533,26 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/baxter-480.webp",
-				"1280": "/photos/baxter-1280.webp"
+				"480": "/photos/baxter-500.webp",
+				"1280": "/photos/baxter-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"bayles": {
+			"file": "Bayles General Store.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Bayles_General_Store.jpg",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Melburnian",
+			"description": "General Store and Post Office, Bayles, Victoria, Australia",
+			"width": 1434,
+			"height": 1000,
+			"variants": {
+				"480": "/photos/bayles-500.webp",
+				"1280": "/photos/bayles-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -461,8 +569,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/bayswater-480.webp",
-				"1280": "/photos/bayswater-1280.webp"
+				"480": "/photos/bayswater-500.webp",
+				"1280": "/photos/bayswater-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -479,8 +587,8 @@
 			"width": 6774,
 			"height": 4492,
 			"variants": {
-				"480": "/photos/bayswater-north-480.webp",
-				"1280": "/photos/bayswater-north-1280.webp"
+				"480": "/photos/bayswater-north-500.webp",
+				"1280": "/photos/bayswater-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -497,8 +605,8 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/beaconsfield-480.webp",
-				"1280": "/photos/beaconsfield-1280.webp"
+				"480": "/photos/beaconsfield-500.webp",
+				"1280": "/photos/beaconsfield-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -515,12 +623,30 @@
 			"width": 1692,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/beaumaris-480.webp",
-				"1280": "/photos/beaumaris-1280.webp"
+				"480": "/photos/beaumaris-500.webp",
+				"1280": "/photos/beaumaris-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
+			}
+		},
+		"beenak": {
+			"file": "2013-07-09 Mount Beenak summit panorama.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:2013-07-09_Mount_Beenak_summit_panorama.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Peter Campbell",
+			"description": "Mount Beenak panorama looking towards Yarra Valley",
+			"width": 1942,
+			"height": 440,
+			"variants": {
+				"480": "/photos/beenak-500.webp",
+				"1280": "/photos/beenak-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"belgrave": {
@@ -533,8 +659,8 @@
 			"width": 6016,
 			"height": 4016,
 			"variants": {
-				"480": "/photos/belgrave-480.webp",
-				"1280": "/photos/belgrave-1280.webp"
+				"480": "/photos/belgrave-500.webp",
+				"1280": "/photos/belgrave-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -551,8 +677,8 @@
 			"width": 2288,
 			"height": 1712,
 			"variants": {
-				"480": "/photos/belgrave-south-480.webp",
-				"1280": "/photos/belgrave-south-1280.webp"
+				"480": "/photos/belgrave-south-500.webp",
+				"1280": "/photos/belgrave-south-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -569,8 +695,8 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/bellfield-greater-melbourne-480.webp",
-				"1280": "/photos/bellfield-greater-melbourne-1280.webp"
+				"480": "/photos/bellfield-greater-melbourne-500.webp",
+				"1280": "/photos/bellfield-greater-melbourne-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -587,8 +713,8 @@
 			"width": 3968,
 			"height": 2401,
 			"variants": {
-				"480": "/photos/bentleigh-480.webp",
-				"1280": "/photos/bentleigh-1280.webp"
+				"480": "/photos/bentleigh-500.webp",
+				"1280": "/photos/bentleigh-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -605,8 +731,8 @@
 			"width": 1434,
 			"height": 1134,
 			"variants": {
-				"480": "/photos/bentleigh-east-480.webp",
-				"1280": "/photos/bentleigh-east-1280.webp"
+				"480": "/photos/bentleigh-east-500.webp",
+				"1280": "/photos/bentleigh-east-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -623,8 +749,8 @@
 			"width": 1868,
 			"height": 1551,
 			"variants": {
-				"480": "/photos/berwick-480.webp",
-				"1280": "/photos/berwick-1280.webp"
+				"480": "/photos/berwick-500.webp",
+				"1280": "/photos/berwick-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -641,8 +767,26 @@
 			"width": 2272,
 			"height": 1704,
 			"variants": {
-				"480": "/photos/beveridge-480.webp",
-				"1280": "/photos/beveridge-1280.webp"
+				"480": "/photos/beveridge-500.webp",
+				"1280": "/photos/beveridge-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"big-pats-creek": {
+			"file": "Big Pats Creek - Old Pine Trees 03.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Big_Pats_Creek_-_Old_Pine_Trees_03.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Luke Steenhuis",
+			"description": "Old pine trees on a settlement site at Big Pats Creek near Warburton, Victoria.",
+			"width": 2048,
+			"height": 1536,
+			"variants": {
+				"480": "/photos/big-pats-creek-500.webp",
+				"1280": "/photos/big-pats-creek-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -659,8 +803,8 @@
 			"width": 2463,
 			"height": 1085,
 			"variants": {
-				"480": "/photos/bittern-480.webp",
-				"1280": "/photos/bittern-1280.webp"
+				"480": "/photos/bittern-500.webp",
+				"1280": "/photos/bittern-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -677,12 +821,12 @@
 			"width": 1388,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/black-rock-480.webp",
-				"1280": "/photos/black-rock-1280.webp"
+				"480": "/photos/black-rock-500.webp",
+				"1280": "/photos/black-rock-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"blackburn": {
@@ -695,8 +839,44 @@
 			"width": 1500,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/blackburn-480.webp",
-				"1280": "/photos/blackburn-1280.webp"
+				"480": "/photos/blackburn-500.webp",
+				"1280": "/photos/blackburn-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"blackburn-north": {
+			"file": "Front of milk bar with old signs at shopping strip on Raymond Street near Charlton Street in Blackburn North, Melbourne.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Front_of_milk_bar_with_old_signs_at_shopping_strip_on_Raymond_Street_near_Charlton_Street_in_Blackburn_North,_Melbourne.jpg",
+			"licence": "CC BY-SA 2.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+			"artist": "Philip Mallis",
+			"description": "Front of milk bar with old signs at shopping strip on Raymond Street near Charlton Street in Blackburn North, Melbourne",
+			"width": 4032,
+			"height": 2268,
+			"variants": {
+				"480": "/photos/blackburn-north-500.webp",
+				"1280": "/photos/blackburn-north-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"blackburn-south": {
+			"file": "Bicycle priority crossing of South Parade, Blackburn (52141863418).jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Bicycle_priority_crossing_of_South_Parade,_Blackburn_(52141863418).jpg",
+			"licence": "CC BY-SA 2.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+			"artist": "Philip Mallis from Melbourne",
+			"description": "Bicycle priority crossing of South Parade, Blackburn",
+			"width": 4032,
+			"height": 3024,
+			"variants": {
+				"480": "/photos/blackburn-south-500.webp",
+				"1280": "/photos/blackburn-south-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -713,8 +893,8 @@
 			"width": 1600,
 			"height": 1200,
 			"variants": {
-				"480": "/photos/blairgowrie-480.webp",
-				"1280": "/photos/blairgowrie-1280.webp"
+				"480": "/photos/blairgowrie-500.webp",
+				"1280": "/photos/blairgowrie-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -731,8 +911,8 @@
 			"width": 1265,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/blind-bight-480.webp",
-				"1280": "/photos/blind-bight-1280.webp"
+				"480": "/photos/blind-bight-500.webp",
+				"1280": "/photos/blind-bight-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -749,8 +929,44 @@
 			"width": 4000,
 			"height": 2250,
 			"variants": {
-				"480": "/photos/bonbeach-480.webp",
-				"1280": "/photos/bonbeach-1280.webp"
+				"480": "/photos/bonbeach-500.webp",
+				"1280": "/photos/bonbeach-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"boneo": {
+			"file": "Windbreaks - panoramio.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Windbreaks_-_panoramio.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Richard Horvath",
+			"description": "Windbreaks",
+			"width": 1200,
+			"height": 900,
+			"variants": {
+				"480": "/photos/boneo-500.webp",
+				"1280": "/photos/boneo-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"bonnie-brook": {
+			"file": "Bonnie Brook Locality Entry Sign.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:Bonnie_Brook_Locality_Entry_Sign.JPG",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Mattinbgn (talk · contribs)",
+			"description": "Locality entry sign on Leakes Road at Bonnie Brook, Victoria",
+			"width": 4576,
+			"height": 3603,
+			"variants": {
+				"480": "/photos/bonnie-brook-500.webp",
+				"1280": "/photos/bonnie-brook-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -767,8 +983,26 @@
 			"width": 1024,
 			"height": 558,
 			"variants": {
-				"480": "/photos/boronia-480.webp",
-				"1280": "/photos/boronia-1280.webp"
+				"480": "/photos/boronia-500.webp",
+				"1280": "/photos/boronia-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"botanic-ridge": {
+			"file": "Acacia Botanic Ridge.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Acacia_Botanic_Ridge.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Mills Wilson",
+			"description": "An artist's impression of Acacia Botanic Ridge's open space",
+			"width": 1500,
+			"height": 806,
+			"variants": {
+				"480": "/photos/botanic-ridge-500.webp",
+				"1280": "/photos/botanic-ridge-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -785,12 +1019,12 @@
 			"width": 4032,
 			"height": 2268,
 			"variants": {
-				"480": "/photos/box-hill-480.webp",
-				"1280": "/photos/box-hill-1280.webp"
+				"480": "/photos/box-hill-500.webp",
+				"1280": "/photos/box-hill-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"box-hill-north": {
@@ -803,8 +1037,8 @@
 			"width": 2560,
 			"height": 1536,
 			"variants": {
-				"480": "/photos/box-hill-north-480.webp",
-				"1280": "/photos/box-hill-north-1280.webp"
+				"480": "/photos/box-hill-north-500.webp",
+				"1280": "/photos/box-hill-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -821,8 +1055,26 @@
 			"width": 1375,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/box-hill-south-480.webp",
-				"1280": "/photos/box-hill-south-1280.webp"
+				"480": "/photos/box-hill-south-500.webp",
+				"1280": "/photos/box-hill-south-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"braeside": {
+			"file": "Fauna at Braeside Park.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Fauna_at_Braeside_Park.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Danielmendelbaum",
+			"description": "Braeside Park' s pelicans",
+			"width": 3543,
+			"height": 2353,
+			"variants": {
+				"480": "/photos/braeside-500.webp",
+				"1280": "/photos/braeside-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -839,8 +1091,8 @@
 			"width": 4608,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/braybrook-480.webp",
-				"1280": "/photos/braybrook-1280.webp"
+				"480": "/photos/braybrook-500.webp",
+				"1280": "/photos/braybrook-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -857,12 +1109,12 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/brighton-480.webp",
-				"1280": "/photos/brighton-1280.webp"
+				"480": "/photos/brighton-500.webp",
+				"1280": "/photos/brighton-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"brighton-east": {
@@ -875,8 +1127,8 @@
 			"width": 2214,
 			"height": 2214,
 			"variants": {
-				"480": "/photos/brighton-east-480.webp",
-				"1280": "/photos/brighton-east-1280.webp"
+				"480": "/photos/brighton-east-500.webp",
+				"1280": "/photos/brighton-east-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -893,8 +1145,8 @@
 			"width": 3168,
 			"height": 2112,
 			"variants": {
-				"480": "/photos/broadmeadows-480.webp",
-				"1280": "/photos/broadmeadows-1280.webp"
+				"480": "/photos/broadmeadows-500.webp",
+				"1280": "/photos/broadmeadows-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -911,8 +1163,8 @@
 			"width": 3712,
 			"height": 2456,
 			"variants": {
-				"480": "/photos/brookfield-480.webp",
-				"1280": "/photos/brookfield-1280.webp"
+				"480": "/photos/brookfield-500.webp",
+				"1280": "/photos/brookfield-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -929,8 +1181,8 @@
 			"width": 2816,
 			"height": 2112,
 			"variants": {
-				"480": "/photos/brooklyn-480.webp",
-				"1280": "/photos/brooklyn-1280.webp"
+				"480": "/photos/brooklyn-500.webp",
+				"1280": "/photos/brooklyn-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -947,12 +1199,12 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/brunswick-480.webp",
-				"1280": "/photos/brunswick-1280.webp"
+				"480": "/photos/brunswick-500.webp",
+				"1280": "/photos/brunswick-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"brunswick-east": {
@@ -965,8 +1217,8 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/brunswick-east-480.webp",
-				"1280": "/photos/brunswick-east-1280.webp"
+				"480": "/photos/brunswick-east-500.webp",
+				"1280": "/photos/brunswick-east-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -983,8 +1235,26 @@
 			"width": 2842,
 			"height": 1881,
 			"variants": {
-				"480": "/photos/brunswick-west-480.webp",
-				"1280": "/photos/brunswick-west-1280.webp"
+				"480": "/photos/brunswick-west-500.webp",
+				"1280": "/photos/brunswick-west-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"bulla": {
+			"file": "View of Bulla, Victoria.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:View_of_Bulla,_Victoria.JPG",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Scottius11",
+			"description": "Part of the small town of en:Bulla, Victoria as viewed from the other (western) side of the Deep Creek valley",
+			"width": 3264,
+			"height": 2448,
+			"variants": {
+				"480": "/photos/bulla-500.webp",
+				"1280": "/photos/bulla-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1001,8 +1271,8 @@
 			"width": 2560,
 			"height": 1712,
 			"variants": {
-				"480": "/photos/bulleen-480.webp",
-				"1280": "/photos/bulleen-1280.webp"
+				"480": "/photos/bulleen-500.webp",
+				"1280": "/photos/bulleen-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1019,8 +1289,8 @@
 			"width": 2581,
 			"height": 1666,
 			"variants": {
-				"480": "/photos/bundoora-480.webp",
-				"1280": "/photos/bundoora-1280.webp"
+				"480": "/photos/bundoora-500.webp",
+				"1280": "/photos/bundoora-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1037,8 +1307,8 @@
 			"width": 1933,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/bunyip-480.webp",
-				"1280": "/photos/bunyip-1280.webp"
+				"480": "/photos/bunyip-500.webp",
+				"1280": "/photos/bunyip-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1055,12 +1325,12 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/burnley-480.webp",
-				"1280": "/photos/burnley-1280.webp"
+				"480": "/photos/burnley-500.webp",
+				"1280": "/photos/burnley-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"burnside": {
@@ -1073,8 +1343,8 @@
 			"width": 2304,
 			"height": 1728,
 			"variants": {
-				"480": "/photos/burnside-480.webp",
-				"1280": "/photos/burnside-1280.webp"
+				"480": "/photos/burnside-500.webp",
+				"1280": "/photos/burnside-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1091,8 +1361,8 @@
 			"width": 2236,
 			"height": 1440,
 			"variants": {
-				"480": "/photos/burwood-480.webp",
-				"1280": "/photos/burwood-1280.webp"
+				"480": "/photos/burwood-500.webp",
+				"1280": "/photos/burwood-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1109,8 +1379,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/burwood-east-480.webp",
-				"1280": "/photos/burwood-east-1280.webp"
+				"480": "/photos/burwood-east-500.webp",
+				"1280": "/photos/burwood-east-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1127,8 +1397,62 @@
 			"width": 2304,
 			"height": 1728,
 			"variants": {
-				"480": "/photos/cairnlea-480.webp",
-				"1280": "/photos/cairnlea-1280.webp"
+				"480": "/photos/cairnlea-500.webp",
+				"1280": "/photos/cairnlea-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"calder-park": {
+			"file": "Calder Park aerial.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Calder_Park_aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Graeme Bartlett",
+			"description": "Aerial view of Calder Park Raceway in Victoria Australia, aerial view from north.",
+			"width": 1659,
+			"height": 979,
+			"variants": {
+				"480": "/photos/calder-park-500.webp",
+				"1280": "/photos/calder-park-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"caldermeade": {
+			"file": "Caldermeade VIC 3984, Australia - panoramio (3).jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Caldermeade_VIC_3984,_Australia_-_panoramio_(3).jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Maksym Kozlenko",
+			"description": "Caldermeade VIC 3984, Australia",
+			"width": 2700,
+			"height": 1800,
+			"variants": {
+				"480": "/photos/caldermeade-500.webp",
+				"1280": "/photos/caldermeade-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"cambarville": {
+			"file": "Cumberland Junction 001.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:Cumberland_Junction_001.JPG",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Mattinbgn (talk · contribs)",
+			"description": "Cumberland Junction on the top of the Great Dividing Range. This is the watershed of the Acheron River, a tributary of the Goulburn River and the Yarra River",
+			"width": 3572,
+			"height": 2432,
+			"variants": {
+				"480": "/photos/cambarville-500.webp",
+				"1280": "/photos/cambarville-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1145,12 +1469,12 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/camberwell-480.webp",
-				"1280": "/photos/camberwell-1280.webp"
+				"480": "/photos/camberwell-500.webp",
+				"1280": "/photos/camberwell-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"campbellfield": {
@@ -1163,8 +1487,26 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/campbellfield-480.webp",
-				"1280": "/photos/campbellfield-1280.webp"
+				"480": "/photos/campbellfield-500.webp",
+				"1280": "/photos/campbellfield-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"cannons-creek": {
+			"file": "Cannons Creek.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Cannons_Creek.jpg",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Melburnian",
+			"description": "Cannons Creek, Victoria, Australia",
+			"width": 1333,
+			"height": 1000,
+			"variants": {
+				"480": "/photos/cannons-creek-500.webp",
+				"1280": "/photos/cannons-creek-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1181,12 +1523,30 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/canterbury-480.webp",
-				"1280": "/photos/canterbury-1280.webp"
+				"480": "/photos/canterbury-500.webp",
+				"1280": "/photos/canterbury-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
+			}
+		},
+		"cape-schanck": {
+			"file": "Cape schanck looking towards pulpit rock at dawn.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Cape_schanck_looking_towards_pulpit_rock_at_dawn.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Marshlung",
+			"description": "Cape schanck looking towards pulpit rock at dawn",
+			"width": 6000,
+			"height": 4000,
+			"variants": {
+				"480": "/photos/cape-schanck-500.webp",
+				"1280": "/photos/cape-schanck-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"capel-sound": {
@@ -1199,8 +1559,26 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/capel-sound-480.webp",
-				"1280": "/photos/capel-sound-1280.webp"
+				"480": "/photos/capel-sound-500.webp",
+				"1280": "/photos/capel-sound-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"cardinia": {
+			"file": "Cardinia Aerial.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Cardinia_Aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Graeme Bartlett",
+			"description": "Aerial photo of Cardinia Victoria Australia",
+			"width": 1433,
+			"height": 1185,
+			"variants": {
+				"480": "/photos/cardinia-500.webp",
+				"1280": "/photos/cardinia-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1217,12 +1595,12 @@
 			"width": 1800,
 			"height": 1200,
 			"variants": {
-				"480": "/photos/carlton-480.webp",
-				"1280": "/photos/carlton-1280.webp"
+				"480": "/photos/carlton-500.webp",
+				"1280": "/photos/carlton-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"carlton-north": {
@@ -1235,12 +1613,12 @@
 			"width": 3456,
 			"height": 2304,
 			"variants": {
-				"480": "/photos/carlton-north-480.webp",
-				"1280": "/photos/carlton-north-1280.webp"
+				"480": "/photos/carlton-north-500.webp",
+				"1280": "/photos/carlton-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"carnegie": {
@@ -1253,8 +1631,8 @@
 			"width": 2592,
 			"height": 1944,
 			"variants": {
-				"480": "/photos/carnegie-480.webp",
-				"1280": "/photos/carnegie-1280.webp"
+				"480": "/photos/carnegie-500.webp",
+				"1280": "/photos/carnegie-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1271,8 +1649,8 @@
 			"width": 3959,
 			"height": 2226,
 			"variants": {
-				"480": "/photos/caroline-springs-480.webp",
-				"1280": "/photos/caroline-springs-1280.webp"
+				"480": "/photos/caroline-springs-500.webp",
+				"1280": "/photos/caroline-springs-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1289,8 +1667,8 @@
 			"width": 1000,
 			"height": 750,
 			"variants": {
-				"480": "/photos/carrum-480.webp",
-				"1280": "/photos/carrum-1280.webp"
+				"480": "/photos/carrum-500.webp",
+				"1280": "/photos/carrum-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1307,12 +1685,30 @@
 			"width": 800,
 			"height": 539,
 			"variants": {
-				"480": "/photos/carrum-downs-480.webp",
-				"1280": "/photos/carrum-downs-1280.webp"
+				"480": "/photos/carrum-downs-500.webp",
+				"1280": "/photos/carrum-downs-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
 				"1280": 800
+			}
+		},
+		"catani": {
+			"file": "Catani Taplins Road.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Catani_Taplins_Road.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Melburnian",
+			"description": "Taplins Road, Catani, Victoria, Australia",
+			"width": 1254,
+			"height": 871,
+			"variants": {
+				"480": "/photos/catani-500.webp",
+				"1280": "/photos/catani-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"caulfield": {
@@ -1325,12 +1721,12 @@
 			"width": 2896,
 			"height": 1034,
 			"variants": {
-				"480": "/photos/caulfield-480.webp",
-				"1280": "/photos/caulfield-1280.webp"
+				"480": "/photos/caulfield-500.webp",
+				"1280": "/photos/caulfield-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"caulfield-east": {
@@ -1343,8 +1739,8 @@
 			"width": 2576,
 			"height": 1932,
 			"variants": {
-				"480": "/photos/caulfield-east-480.webp",
-				"1280": "/photos/caulfield-east-1280.webp"
+				"480": "/photos/caulfield-east-500.webp",
+				"1280": "/photos/caulfield-east-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1361,8 +1757,8 @@
 			"width": 800,
 			"height": 600,
 			"variants": {
-				"480": "/photos/caulfield-north-480.webp",
-				"1280": "/photos/caulfield-north-1280.webp"
+				"480": "/photos/caulfield-north-500.webp",
+				"1280": "/photos/caulfield-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1379,8 +1775,26 @@
 			"width": 4608,
 			"height": 2689,
 			"variants": {
-				"480": "/photos/caulfield-south-480.webp",
-				"1280": "/photos/caulfield-south-1280.webp"
+				"480": "/photos/caulfield-south-500.webp",
+				"1280": "/photos/caulfield-south-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"chadstone": {
+			"file": "Aerial panorama of Chadstone Shopping Centre and its surrounds.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Aerial_panorama_of_Chadstone_Shopping_Centre_and_its_surrounds.jpg",
+			"licence": "CC BY 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+			"artist": "Bob Tan",
+			"description": "Aerial panorama of Chadstone Shopping Centre and its surrounds",
+			"width": 8192,
+			"height": 3314,
+			"variants": {
+				"480": "/photos/chadstone-500.webp",
+				"1280": "/photos/chadstone-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1397,8 +1811,8 @@
 			"width": 2732,
 			"height": 1276,
 			"variants": {
-				"480": "/photos/chelsea-480.webp",
-				"1280": "/photos/chelsea-1280.webp"
+				"480": "/photos/chelsea-500.webp",
+				"1280": "/photos/chelsea-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1415,8 +1829,8 @@
 			"width": 2592,
 			"height": 1944,
 			"variants": {
-				"480": "/photos/chelsea-heights-480.webp",
-				"1280": "/photos/chelsea-heights-1280.webp"
+				"480": "/photos/chelsea-heights-500.webp",
+				"1280": "/photos/chelsea-heights-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1433,12 +1847,12 @@
 			"width": 2560,
 			"height": 1920,
 			"variants": {
-				"480": "/photos/cheltenham-480.webp",
-				"1280": "/photos/cheltenham-1280.webp"
+				"480": "/photos/cheltenham-500.webp",
+				"1280": "/photos/cheltenham-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"chirnside-park": {
@@ -1451,8 +1865,26 @@
 			"width": 2592,
 			"height": 1944,
 			"variants": {
-				"480": "/photos/chirnside-park-480.webp",
-				"1280": "/photos/chirnside-park-1280.webp"
+				"480": "/photos/chirnside-park-500.webp",
+				"1280": "/photos/chirnside-park-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"christmas-hills": {
+			"file": "Sugarloaf Reservoir Melbourne.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Sugarloaf_Reservoir_Melbourne.jpg",
+			"licence": "CC BY-SA 2.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+			"artist": "Lonely Radio",
+			"description": "Sugarloaf Reservoir, Christmas Hills, Melbourne",
+			"width": 1024,
+			"height": 1024,
+			"variants": {
+				"480": "/photos/christmas-hills-500.webp",
+				"1280": "/photos/christmas-hills-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1469,8 +1901,26 @@
 			"width": 1024,
 			"height": 768,
 			"variants": {
-				"480": "/photos/chum-creek-480.webp",
-				"1280": "/photos/chum-creek-1280.webp"
+				"480": "/photos/chum-creek-500.webp",
+				"1280": "/photos/chum-creek-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"clarkefield": {
+			"file": "Clarkefield Victoria.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Clarkefield_Victoria.jpg",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Melburnian",
+			"description": "Station Street, Clarkefield, Victoria, Australia. Coach & Horses Inn and railway station in background",
+			"width": 1999,
+			"height": 1000,
+			"variants": {
+				"480": "/photos/clarkefield-500.webp",
+				"1280": "/photos/clarkefield-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1487,12 +1937,30 @@
 			"width": 640,
 			"height": 480,
 			"variants": {
-				"480": "/photos/clayton-480.webp",
-				"1280": "/photos/clayton-1280.webp"
+				"480": "/photos/clayton-500.webp",
+				"1280": "/photos/clayton-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
 				"1280": 640
+			}
+		},
+		"clematis": {
+			"file": "Clematis Puffing Billy Station.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Clematis_Puffing_Billy_Station.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Effluvium1",
+			"description": "Clematis Puffing Billy Station, Victoria",
+			"width": 3264,
+			"height": 2448,
+			"variants": {
+				"480": "/photos/clematis-500.webp",
+				"1280": "/photos/clematis-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"clifton-hill": {
@@ -1505,12 +1973,12 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/clifton-hill-480.webp",
-				"1280": "/photos/clifton-hill-1280.webp"
+				"480": "/photos/clifton-hill-500.webp",
+				"1280": "/photos/clifton-hill-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"clyde": {
@@ -1523,8 +1991,8 @@
 			"width": 3456,
 			"height": 2304,
 			"variants": {
-				"480": "/photos/clyde-480.webp",
-				"1280": "/photos/clyde-1280.webp"
+				"480": "/photos/clyde-500.webp",
+				"1280": "/photos/clyde-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1541,8 +2009,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/clyde-north-480.webp",
-				"1280": "/photos/clyde-north-1280.webp"
+				"480": "/photos/clyde-north-500.webp",
+				"1280": "/photos/clyde-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1559,8 +2027,8 @@
 			"width": 1000,
 			"height": 667,
 			"variants": {
-				"480": "/photos/cobblebank-480.webp",
-				"1280": "/photos/cobblebank-1280.webp"
+				"480": "/photos/cobblebank-500.webp",
+				"1280": "/photos/cobblebank-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1577,12 +2045,12 @@
 			"width": 2042,
 			"height": 1360,
 			"variants": {
-				"480": "/photos/coburg-480.webp",
-				"1280": "/photos/coburg-1280.webp"
+				"480": "/photos/coburg-500.webp",
+				"1280": "/photos/coburg-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"coburg-north": {
@@ -1595,8 +2063,8 @@
 			"width": 2042,
 			"height": 1360,
 			"variants": {
-				"480": "/photos/coburg-north-480.webp",
-				"1280": "/photos/coburg-north-1280.webp"
+				"480": "/photos/coburg-north-500.webp",
+				"1280": "/photos/coburg-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1613,8 +2081,8 @@
 			"width": 500,
 			"height": 375,
 			"variants": {
-				"480": "/photos/cockatoo-480.webp",
-				"1280": "/photos/cockatoo-1280.webp"
+				"480": "/photos/cockatoo-500.webp",
+				"1280": "/photos/cockatoo-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1631,8 +2099,8 @@
 			"width": 3872,
 			"height": 2592,
 			"variants": {
-				"480": "/photos/coldstream-480.webp",
-				"1280": "/photos/coldstream-1280.webp"
+				"480": "/photos/coldstream-500.webp",
+				"1280": "/photos/coldstream-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1649,8 +2117,8 @@
 			"width": 800,
 			"height": 600,
 			"variants": {
-				"480": "/photos/collingwood-480.webp",
-				"1280": "/photos/collingwood-1280.webp"
+				"480": "/photos/collingwood-500.webp",
+				"1280": "/photos/collingwood-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1667,8 +2135,44 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/coolaroo-480.webp",
-				"1280": "/photos/coolaroo-1280.webp"
+				"480": "/photos/coolaroo-500.webp",
+				"1280": "/photos/coolaroo-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"cora-lynn": {
+			"file": "Cora Lynn Cheese Factory (8684479625).jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Cora_Lynn_Cheese_Factory_(8684479625).jpg",
+			"licence": "CC BY 2.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+			"artist": "Simon Yeo from Pakenham, Australia",
+			"description": "Cora Lynn Cheese Factory",
+			"width": 4754,
+			"height": 2751,
+			"variants": {
+				"480": "/photos/cora-lynn-500.webp",
+				"1280": "/photos/cora-lynn-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"cottles-bridge": {
+			"file": "Old farm in Cottle's Bridge near Melbourne - panoramio.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Old_farm_in_Cottle%27s_Bridge_near_Melbourne_-_panoramio.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Kim Carter",
+			"description": "Old farm in Cottle's Bridge near Melbourne",
+			"width": 1600,
+			"height": 1200,
+			"variants": {
+				"480": "/photos/cottles-bridge-500.webp",
+				"1280": "/photos/cottles-bridge-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1685,8 +2189,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/craigieburn-480.webp",
-				"1280": "/photos/craigieburn-1280.webp"
+				"480": "/photos/craigieburn-500.webp",
+				"1280": "/photos/craigieburn-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1703,8 +2207,26 @@
 			"width": 3000,
 			"height": 4000,
 			"variants": {
-				"480": "/photos/cranbourne-480.webp",
-				"1280": "/photos/cranbourne-1280.webp"
+				"480": "/photos/cranbourne-500.webp",
+				"1280": "/photos/cranbourne-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"cranbourne-east": {
+			"file": "East Cranbourne railway station 2026 1.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:East_Cranbourne_railway_station_2026_1.jpg",
+			"licence": "CC BY 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+			"artist": "Totallynotarandomalt69",
+			"description": "Future site of East Cranbourne railway station (with abandoned tracks from the South Gippsland railway line visible) in August 2026",
+			"width": 4032,
+			"height": 3024,
+			"variants": {
+				"480": "/photos/cranbourne-east-500.webp",
+				"1280": "/photos/cranbourne-east-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1721,8 +2243,8 @@
 			"width": 800,
 			"height": 600,
 			"variants": {
-				"480": "/photos/cremorne-480.webp",
-				"1280": "/photos/cremorne-1280.webp"
+				"480": "/photos/cremorne-500.webp",
+				"1280": "/photos/cremorne-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1739,8 +2261,8 @@
 			"width": 1789,
 			"height": 848,
 			"variants": {
-				"480": "/photos/crib-point-480.webp",
-				"1280": "/photos/crib-point-1280.webp"
+				"480": "/photos/crib-point-500.webp",
+				"1280": "/photos/crib-point-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1757,8 +2279,8 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/croydon-480.webp",
-				"1280": "/photos/croydon-1280.webp"
+				"480": "/photos/croydon-500.webp",
+				"1280": "/photos/croydon-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1775,8 +2297,8 @@
 			"width": 2767,
 			"height": 1845,
 			"variants": {
-				"480": "/photos/croydon-hills-480.webp",
-				"1280": "/photos/croydon-hills-1280.webp"
+				"480": "/photos/croydon-hills-500.webp",
+				"1280": "/photos/croydon-hills-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1793,8 +2315,8 @@
 			"width": 1762,
 			"height": 1321,
 			"variants": {
-				"480": "/photos/croydon-north-480.webp",
-				"1280": "/photos/croydon-north-1280.webp"
+				"480": "/photos/croydon-north-500.webp",
+				"1280": "/photos/croydon-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1811,8 +2333,8 @@
 			"width": 2016,
 			"height": 1512,
 			"variants": {
-				"480": "/photos/croydon-south-480.webp",
-				"1280": "/photos/croydon-south-1280.webp"
+				"480": "/photos/croydon-south-500.webp",
+				"1280": "/photos/croydon-south-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1829,8 +2351,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/dallas-480.webp",
-				"1280": "/photos/dallas-1280.webp"
+				"480": "/photos/dallas-500.webp",
+				"1280": "/photos/dallas-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1847,12 +2369,66 @@
 			"width": 2448,
 			"height": 2385,
 			"variants": {
-				"480": "/photos/dandenong-480.webp",
-				"1280": "/photos/dandenong-1280.webp"
+				"480": "/photos/dandenong-500.webp",
+				"1280": "/photos/dandenong-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
+			}
+		},
+		"dandenong-north": {
+			"file": "Dandenong North VIC 3175, Australia - panoramio (1).jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Dandenong_North_VIC_3175,_Australia_-_panoramio_(1).jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Maksym Kozlenko",
+			"description": "Dandenong North VIC 3175, Australia",
+			"width": 2700,
+			"height": 1800,
+			"variants": {
+				"480": "/photos/dandenong-north-500.webp",
+				"1280": "/photos/dandenong-north-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"dandenong-south": {
+			"file": "View from hotel room in Dandenong South.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:View_from_hotel_room_in_Dandenong_South.jpg",
+			"licence": "CC BY-SA 2.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+			"artist": "Sam Wilson",
+			"description": "View from hotel room in Dandenong South. Taken by Sam Wilson on Flickr.",
+			"width": 4000,
+			"height": 3000,
+			"variants": {
+				"480": "/photos/dandenong-south-500.webp",
+				"1280": "/photos/dandenong-south-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"deanside": {
+			"file": "Rosewood Deanside, September 2026.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Rosewood_Deanside,_September_2026.jpg",
+			"licence": "CC BY 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+			"artist": "Onmaditque",
+			"description": "Townhouses in Rosewood Estate at the intersection of Merindah Boulevard and Taylors Road, Deanside, Victoria, in September 2026",
+			"width": 5712,
+			"height": 4284,
+			"variants": {
+				"480": "/photos/deanside-500.webp",
+				"1280": "/photos/deanside-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"deepdene": {
@@ -1865,8 +2441,8 @@
 			"width": 4000,
 			"height": 3000,
 			"variants": {
-				"480": "/photos/deepdene-480.webp",
-				"1280": "/photos/deepdene-1280.webp"
+				"480": "/photos/deepdene-500.webp",
+				"1280": "/photos/deepdene-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1883,12 +2459,30 @@
 			"width": 2304,
 			"height": 1728,
 			"variants": {
-				"480": "/photos/deer-park-480.webp",
-				"1280": "/photos/deer-park-1280.webp"
+				"480": "/photos/deer-park-500.webp",
+				"1280": "/photos/deer-park-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
 				"1280": 960
+			}
+		},
+		"delahey": {
+			"file": "Casa de colombianos jhon y adriana - panoramio.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Casa_de_colombianos_jhon_y_adriana_-_panoramio.jpg",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "jorge4138",
+			"description": "casa de colombianos jhon y adriana",
+			"width": 600,
+			"height": 450,
+			"variants": {
+				"480": "/photos/delahey-500.webp",
+				"1280": "/photos/delahey-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 600
 			}
 		},
 		"derrimut": {
@@ -1901,8 +2495,8 @@
 			"width": 4272,
 			"height": 2848,
 			"variants": {
-				"480": "/photos/derrimut-480.webp",
-				"1280": "/photos/derrimut-1280.webp"
+				"480": "/photos/derrimut-500.webp",
+				"1280": "/photos/derrimut-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1919,8 +2513,8 @@
 			"width": 2519,
 			"height": 2008,
 			"variants": {
-				"480": "/photos/devon-meadows-480.webp",
-				"1280": "/photos/devon-meadows-1280.webp"
+				"480": "/photos/devon-meadows-500.webp",
+				"1280": "/photos/devon-meadows-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1937,8 +2531,8 @@
 			"width": 4000,
 			"height": 2250,
 			"variants": {
-				"480": "/photos/diamond-creek-480.webp",
-				"1280": "/photos/diamond-creek-1280.webp"
+				"480": "/photos/diamond-creek-500.webp",
+				"1280": "/photos/diamond-creek-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1955,8 +2549,26 @@
 			"width": 2288,
 			"height": 1712,
 			"variants": {
-				"480": "/photos/diggers-rest-480.webp",
-				"1280": "/photos/diggers-rest-1280.webp"
+				"480": "/photos/diggers-rest-500.webp",
+				"1280": "/photos/diggers-rest-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"dixons-creek": {
+			"file": "DixonsCreekPrimarySchool.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:DixonsCreekPrimarySchool.JPG",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Mattinbgn",
+			"description": "Primary school at en:Dixons Creek, Victoria",
+			"width": 3456,
+			"height": 2234,
+			"variants": {
+				"480": "/photos/dixons-creek-500.webp",
+				"1280": "/photos/dixons-creek-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -1973,12 +2585,12 @@
 			"width": 4010,
 			"height": 2498,
 			"variants": {
-				"480": "/photos/docklands-480.webp",
-				"1280": "/photos/docklands-1280.webp"
+				"480": "/photos/docklands-500.webp",
+				"1280": "/photos/docklands-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"doncaster": {
@@ -1991,12 +2603,12 @@
 			"width": 2592,
 			"height": 1587,
 			"variants": {
-				"480": "/photos/doncaster-480.webp",
-				"1280": "/photos/doncaster-1280.webp"
+				"480": "/photos/doncaster-500.webp",
+				"1280": "/photos/doncaster-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"donnybrook": {
@@ -2009,8 +2621,8 @@
 			"width": 5712,
 			"height": 4284,
 			"variants": {
-				"480": "/photos/donnybrook-480.webp",
-				"1280": "/photos/donnybrook-1280.webp"
+				"480": "/photos/donnybrook-500.webp",
+				"1280": "/photos/donnybrook-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2027,8 +2639,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/donvale-480.webp",
-				"1280": "/photos/donvale-1280.webp"
+				"480": "/photos/donvale-500.webp",
+				"1280": "/photos/donvale-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2045,8 +2657,26 @@
 			"width": 5528,
 			"height": 3528,
 			"variants": {
-				"480": "/photos/doreen-480.webp",
-				"1280": "/photos/doreen-1280.webp"
+				"480": "/photos/doreen-500.webp",
+				"1280": "/photos/doreen-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"doveton": {
+			"file": "Eumemmerring Creek spillway at Doveton, Victoria.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Eumemmerring_Creek_spillway_at_Doveton,_Victoria.jpg",
+			"licence": "Public domain",
+			"licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+			"artist": "Dandenong Valley Authority",
+			"description": "Photograph scanned from the third annual report of the Dandenong Valley Authority (1966-67)",
+			"width": 3146,
+			"height": 2102,
+			"variants": {
+				"480": "/photos/doveton-500.webp",
+				"1280": "/photos/doveton-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2063,8 +2693,8 @@
 			"width": 3648,
 			"height": 2736,
 			"variants": {
-				"480": "/photos/dromana-480.webp",
-				"1280": "/photos/dromana-1280.webp"
+				"480": "/photos/dromana-500.webp",
+				"1280": "/photos/dromana-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2081,8 +2711,8 @@
 			"width": 2592,
 			"height": 1944,
 			"variants": {
-				"480": "/photos/eaglemont-480.webp",
-				"1280": "/photos/eaglemont-1280.webp"
+				"480": "/photos/eaglemont-500.webp",
+				"1280": "/photos/eaglemont-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2099,12 +2729,12 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/east-melbourne-480.webp",
-				"1280": "/photos/east-melbourne-1280.webp"
+				"480": "/photos/east-melbourne-500.webp",
+				"1280": "/photos/east-melbourne-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"east-warburton": {
@@ -2117,8 +2747,8 @@
 			"width": 3596,
 			"height": 2536,
 			"variants": {
-				"480": "/photos/east-warburton-480.webp",
-				"1280": "/photos/east-warburton-1280.webp"
+				"480": "/photos/east-warburton-500.webp",
+				"1280": "/photos/east-warburton-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2135,8 +2765,8 @@
 			"width": 2288,
 			"height": 1712,
 			"variants": {
-				"480": "/photos/eden-park-480.webp",
-				"1280": "/photos/eden-park-1280.webp"
+				"480": "/photos/eden-park-500.webp",
+				"1280": "/photos/eden-park-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2153,8 +2783,8 @@
 			"width": 2113,
 			"height": 1342,
 			"variants": {
-				"480": "/photos/edithvale-480.webp",
-				"1280": "/photos/edithvale-1280.webp"
+				"480": "/photos/edithvale-500.webp",
+				"1280": "/photos/edithvale-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2171,8 +2801,8 @@
 			"width": 2288,
 			"height": 1712,
 			"variants": {
-				"480": "/photos/elsternwick-480.webp",
-				"1280": "/photos/elsternwick-1280.webp"
+				"480": "/photos/elsternwick-500.webp",
+				"1280": "/photos/elsternwick-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2189,12 +2819,12 @@
 			"width": 6016,
 			"height": 4000,
 			"variants": {
-				"480": "/photos/eltham-480.webp",
-				"1280": "/photos/eltham-1280.webp"
+				"480": "/photos/eltham-500.webp",
+				"1280": "/photos/eltham-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"eltham-north": {
@@ -2207,8 +2837,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/eltham-north-480.webp",
-				"1280": "/photos/eltham-north-1280.webp"
+				"480": "/photos/eltham-north-500.webp",
+				"1280": "/photos/eltham-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2225,12 +2855,12 @@
 			"width": 2252,
 			"height": 1205,
 			"variants": {
-				"480": "/photos/elwood-480.webp",
-				"1280": "/photos/elwood-1280.webp"
+				"480": "/photos/elwood-500.webp",
+				"1280": "/photos/elwood-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"emerald": {
@@ -2243,8 +2873,8 @@
 			"width": 1728,
 			"height": 2304,
 			"variants": {
-				"480": "/photos/emerald-480.webp",
-				"1280": "/photos/emerald-1280.webp"
+				"480": "/photos/emerald-500.webp",
+				"1280": "/photos/emerald-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2261,8 +2891,8 @@
 			"width": 4000,
 			"height": 3000,
 			"variants": {
-				"480": "/photos/endeavour-hills-480.webp",
-				"1280": "/photos/endeavour-hills-1280.webp"
+				"480": "/photos/endeavour-hills-500.webp",
+				"1280": "/photos/endeavour-hills-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2279,8 +2909,8 @@
 			"width": 5053,
 			"height": 3369,
 			"variants": {
-				"480": "/photos/epping-480.webp",
-				"1280": "/photos/epping-1280.webp"
+				"480": "/photos/epping-500.webp",
+				"1280": "/photos/epping-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2297,12 +2927,30 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/essendon-480.webp",
-				"1280": "/photos/essendon-1280.webp"
+				"480": "/photos/essendon-500.webp",
+				"1280": "/photos/essendon-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
+			}
+		},
+		"essendon-fields": {
+			"file": "Essendon Fields Shopping Centre.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Essendon_Fields_Shopping_Centre.jpg",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Melburnian",
+			"description": "Essendon Fields Shopping Centre, Victoria, Australia",
+			"width": 1846,
+			"height": 1000,
+			"variants": {
+				"480": "/photos/essendon-fields-500.webp",
+				"1280": "/photos/essendon-fields-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"essendon-west": {
@@ -2315,8 +2963,26 @@
 			"width": 1600,
 			"height": 1067,
 			"variants": {
-				"480": "/photos/essendon-west-480.webp",
-				"1280": "/photos/essendon-west-1280.webp"
+				"480": "/photos/essendon-west-500.webp",
+				"1280": "/photos/essendon-west-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"exford": {
+			"file": "ExfordPrimarySchool.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:ExfordPrimarySchool.JPG",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Mattinbgn",
+			"description": "Primary school at en:Exford, Victoria",
+			"width": 3226,
+			"height": 1873,
+			"variants": {
+				"480": "/photos/exford-500.webp",
+				"1280": "/photos/exford-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2333,8 +2999,8 @@
 			"width": 3692,
 			"height": 2270,
 			"variants": {
-				"480": "/photos/eynesbury-480.webp",
-				"1280": "/photos/eynesbury-1280.webp"
+				"480": "/photos/eynesbury-500.webp",
+				"1280": "/photos/eynesbury-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2351,8 +3017,8 @@
 			"width": 789,
 			"height": 518,
 			"variants": {
-				"480": "/photos/fairfield-480.webp",
-				"1280": "/photos/fairfield-1280.webp"
+				"480": "/photos/fairfield-500.webp",
+				"1280": "/photos/fairfield-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2369,12 +3035,30 @@
 			"width": 825,
 			"height": 459,
 			"variants": {
-				"480": "/photos/fawkner-480.webp",
-				"1280": "/photos/fawkner-1280.webp"
+				"480": "/photos/fawkner-500.webp",
+				"1280": "/photos/fawkner-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
 				"1280": 825
+			}
+		},
+		"fernshaw": {
+			"file": "Louis Buvelot - Near Fernshaw - Google Art Project.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Louis_Buvelot_-_Near_Fernshaw_-_Google_Art_Project.jpg",
+			"licence": "Public domain",
+			"licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+			"artist": "Louis BUVELOT (03 March 1814 - 30 May 1888); Born in Morges, Switzerland. Died in Melbourne, Victoria, Australia.; Details on Google Art Project",
+			"description": "Near Fernshawtitle QS:P1476,en:\"Near Fernshaw\"label QS:Len,\"Near Fernshaw\"",
+			"width": 4545,
+			"height": 3081,
+			"variants": {
+				"480": "/photos/fernshaw-500.webp",
+				"1280": "/photos/fernshaw-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"ferntree-gully": {
@@ -2387,8 +3071,62 @@
 			"width": 1600,
 			"height": 1200,
 			"variants": {
-				"480": "/photos/ferntree-gully-480.webp",
-				"1280": "/photos/ferntree-gully-1280.webp"
+				"480": "/photos/ferntree-gully-500.webp",
+				"1280": "/photos/ferntree-gully-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"ferny-creek": {
+			"file": "Snow in Ferny Creek, Victoria, Australia, August 10, 2008.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Snow_in_Ferny_Creek,_Victoria,_Australia,_August_10,_2008.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Davidarfonjones",
+			"description": "Snow in Ferny Creek, Victoria, Australia, August 10, 2008. At approximately 350 m elevation.",
+			"width": 3888,
+			"height": 2592,
+			"variants": {
+				"480": "/photos/ferny-creek-500.webp",
+				"1280": "/photos/ferny-creek-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"fieldstone": {
+			"file": "Fieldstone Beam Wireless Receiving Station.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:Fieldstone_Beam_Wireless_Receiving_Station.JPG",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Mattinbgn (talk · contribs)",
+			"description": "Former Australian Beam Wireless Receiving Station at Fieldstone, Victoria",
+			"width": 5318,
+			"height": 3647,
+			"variants": {
+				"480": "/photos/fieldstone-500.webp",
+				"1280": "/photos/fieldstone-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"fingal": {
+			"file": "Sunset surf (Unsplash).jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Sunset_surf_(Unsplash).jpg",
+			"licence": "CC0",
+			"licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+			"artist": "Alex Wigan alwig64",
+			"description": "Gunnamatta Ocean Beach, Fingal, Australia",
+			"width": 6000,
+			"height": 4000,
+			"variants": {
+				"480": "/photos/fingal-500.webp",
+				"1280": "/photos/fingal-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2405,12 +3143,12 @@
 			"width": 3456,
 			"height": 2304,
 			"variants": {
-				"480": "/photos/fitzroy-480.webp",
-				"1280": "/photos/fitzroy-1280.webp"
+				"480": "/photos/fitzroy-500.webp",
+				"1280": "/photos/fitzroy-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"fitzroy-north": {
@@ -2423,12 +3161,12 @@
 			"width": 3840,
 			"height": 2160,
 			"variants": {
-				"480": "/photos/fitzroy-north-480.webp",
-				"1280": "/photos/fitzroy-north-1280.webp"
+				"480": "/photos/fitzroy-north-500.webp",
+				"1280": "/photos/fitzroy-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"flemington": {
@@ -2441,12 +3179,12 @@
 			"width": 4000,
 			"height": 2252,
 			"variants": {
-				"480": "/photos/flemington-480.webp",
-				"1280": "/photos/flemington-1280.webp"
+				"480": "/photos/flemington-500.webp",
+				"1280": "/photos/flemington-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"flinders": {
@@ -2459,8 +3197,8 @@
 			"width": 800,
 			"height": 533,
 			"variants": {
-				"480": "/photos/flinders-480.webp",
-				"1280": "/photos/flinders-1280.webp"
+				"480": "/photos/flinders-500.webp",
+				"1280": "/photos/flinders-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2477,12 +3215,12 @@
 			"width": 2042,
 			"height": 1360,
 			"variants": {
-				"480": "/photos/footscray-480.webp",
-				"1280": "/photos/footscray-1280.webp"
+				"480": "/photos/footscray-500.webp",
+				"1280": "/photos/footscray-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"forest-hill": {
@@ -2495,8 +3233,8 @@
 			"width": 2816,
 			"height": 2112,
 			"variants": {
-				"480": "/photos/forest-hill-480.webp",
-				"1280": "/photos/forest-hill-1280.webp"
+				"480": "/photos/forest-hill-500.webp",
+				"1280": "/photos/forest-hill-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2513,12 +3251,12 @@
 			"width": 1600,
 			"height": 1200,
 			"variants": {
-				"480": "/photos/frankston-480.webp",
-				"1280": "/photos/frankston-1280.webp"
+				"480": "/photos/frankston-500.webp",
+				"1280": "/photos/frankston-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"frankston-north": {
@@ -2531,8 +3269,8 @@
 			"width": 2592,
 			"height": 1944,
 			"variants": {
-				"480": "/photos/frankston-north-480.webp",
-				"1280": "/photos/frankston-north-1280.webp"
+				"480": "/photos/frankston-north-500.webp",
+				"1280": "/photos/frankston-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2549,8 +3287,8 @@
 			"width": 1290,
 			"height": 820,
 			"variants": {
-				"480": "/photos/frankston-south-480.webp",
-				"1280": "/photos/frankston-south-1280.webp"
+				"480": "/photos/frankston-south-500.webp",
+				"1280": "/photos/frankston-south-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2567,8 +3305,8 @@
 			"width": 5692,
 			"height": 3492,
 			"variants": {
-				"480": "/photos/fraser-rise-480.webp",
-				"1280": "/photos/fraser-rise-1280.webp"
+				"480": "/photos/fraser-rise-500.webp",
+				"1280": "/photos/fraser-rise-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2585,8 +3323,8 @@
 			"width": 1600,
 			"height": 1200,
 			"variants": {
-				"480": "/photos/gardenvale-480.webp",
-				"1280": "/photos/gardenvale-1280.webp"
+				"480": "/photos/gardenvale-500.webp",
+				"1280": "/photos/gardenvale-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2603,8 +3341,8 @@
 			"width": 3072,
 			"height": 2304,
 			"variants": {
-				"480": "/photos/garfield-480.webp",
-				"1280": "/photos/garfield-1280.webp"
+				"480": "/photos/garfield-500.webp",
+				"1280": "/photos/garfield-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2621,12 +3359,30 @@
 			"width": 1288,
 			"height": 966,
 			"variants": {
-				"480": "/photos/gembrook-480.webp",
-				"1280": "/photos/gembrook-1280.webp"
+				"480": "/photos/gembrook-500.webp",
+				"1280": "/photos/gembrook-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
 				"1280": 960
+			}
+		},
+		"gilderoy": {
+			"file": "Powelltown 'Express' at Gilderoy, 1914.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Powelltown_%27Express%27_at_Gilderoy,_1914.jpg",
+			"licence": "Public domain",
+			"licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+			"artist": "Unknown photographer",
+			"description": "Old Railway Station (On the Warby Trail) Warburton Highway Yarra Junction Victoria The 'Express' is pulled by the Little Yarra steam engine, and crosses the",
+			"width": 500,
+			"height": 350,
+			"variants": {
+				"480": "/photos/gilderoy-500.webp",
+				"1280": "/photos/gilderoy-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 500
 			}
 		},
 		"gisborne": {
@@ -2639,8 +3395,26 @@
 			"width": 2848,
 			"height": 2136,
 			"variants": {
-				"480": "/photos/gisborne-480.webp",
-				"1280": "/photos/gisborne-1280.webp"
+				"480": "/photos/gisborne-500.webp",
+				"1280": "/photos/gisborne-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"gladstone-park": {
+			"file": "Western Ring Road in Gladstone Park - panoramio.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Western_Ring_Road_in_Gladstone_Park_-_panoramio.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Maksym Kozlenko",
+			"description": "Gladstone Park VIC 3043, Australia",
+			"width": 2700,
+			"height": 1800,
+			"variants": {
+				"480": "/photos/gladstone-park-500.webp",
+				"1280": "/photos/gladstone-park-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2657,8 +3431,8 @@
 			"width": 1600,
 			"height": 1200,
 			"variants": {
-				"480": "/photos/glen-huntly-480.webp",
-				"1280": "/photos/glen-huntly-1280.webp"
+				"480": "/photos/glen-huntly-500.webp",
+				"1280": "/photos/glen-huntly-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2675,8 +3449,8 @@
 			"width": 1675,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/glen-iris-480.webp",
-				"1280": "/photos/glen-iris-1280.webp"
+				"480": "/photos/glen-iris-500.webp",
+				"1280": "/photos/glen-iris-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2693,12 +3467,12 @@
 			"width": 4000,
 			"height": 3000,
 			"variants": {
-				"480": "/photos/glen-waverley-480.webp",
-				"1280": "/photos/glen-waverley-1280.webp"
+				"480": "/photos/glen-waverley-500.webp",
+				"1280": "/photos/glen-waverley-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"glenroy": {
@@ -2711,8 +3485,8 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/glenroy-480.webp",
-				"1280": "/photos/glenroy-1280.webp"
+				"480": "/photos/glenroy-500.webp",
+				"1280": "/photos/glenroy-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2729,8 +3503,8 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/gowanbrae-480.webp",
-				"1280": "/photos/gowanbrae-1280.webp"
+				"480": "/photos/gowanbrae-500.webp",
+				"1280": "/photos/gowanbrae-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2747,8 +3521,8 @@
 			"width": 1024,
 			"height": 664,
 			"variants": {
-				"480": "/photos/greensborough-480.webp",
-				"1280": "/photos/greensborough-1280.webp"
+				"480": "/photos/greensborough-500.webp",
+				"1280": "/photos/greensborough-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2765,8 +3539,44 @@
 			"width": 4000,
 			"height": 2256,
 			"variants": {
-				"480": "/photos/greenvale-480.webp",
-				"1280": "/photos/greenvale-1280.webp"
+				"480": "/photos/greenvale-500.webp",
+				"1280": "/photos/greenvale-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"gruyere": {
+			"file": "CSIRO ScienceImage 7374 View across farm.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_7374_View_across_farm.jpg",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Nick Pitsas, CSIRO",
+			"description": "View across farm, Gruyere, Victoria",
+			"width": 2657,
+			"height": 1779,
+			"variants": {
+				"480": "/photos/gruyere-500.webp",
+				"1280": "/photos/gruyere-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"guys-hill": {
+			"file": "Guys Hill from Beaconsfield - panoramio.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Guys_Hill_from_Beaconsfield_-_panoramio.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Shane Smith",
+			"description": "Guys Hill from Beaconsfield",
+			"width": 3264,
+			"height": 2448,
+			"variants": {
+				"480": "/photos/guys-hill-500.webp",
+				"1280": "/photos/guys-hill-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2783,8 +3593,26 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/hadfield-480.webp",
-				"1280": "/photos/hadfield-1280.webp"
+				"480": "/photos/hadfield-500.webp",
+				"1280": "/photos/hadfield-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"hallam": {
+			"file": "Hallam Westbound View.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Hallam_Westbound_View.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Bananabones",
+			"description": "Westbound view of Hallam station in November 2022.",
+			"width": 6960,
+			"height": 4640,
+			"variants": {
+				"480": "/photos/hallam-500.webp",
+				"1280": "/photos/hallam-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2801,12 +3629,12 @@
 			"width": 3072,
 			"height": 3072,
 			"variants": {
-				"480": "/photos/hampton-480.webp",
-				"1280": "/photos/hampton-1280.webp"
+				"480": "/photos/hampton-500.webp",
+				"1280": "/photos/hampton-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"hampton-east": {
@@ -2819,8 +3647,8 @@
 			"width": 1668,
 			"height": 922,
 			"variants": {
-				"480": "/photos/hampton-east-480.webp",
-				"1280": "/photos/hampton-east-1280.webp"
+				"480": "/photos/hampton-east-500.webp",
+				"1280": "/photos/hampton-east-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2837,8 +3665,8 @@
 			"width": 831,
 			"height": 382,
 			"variants": {
-				"480": "/photos/hampton-park-480.webp",
-				"1280": "/photos/hampton-park-1280.webp"
+				"480": "/photos/hampton-park-500.webp",
+				"1280": "/photos/hampton-park-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2855,8 +3683,8 @@
 			"width": 1515,
 			"height": 861,
 			"variants": {
-				"480": "/photos/harkaway-480.webp",
-				"1280": "/photos/harkaway-1280.webp"
+				"480": "/photos/harkaway-500.webp",
+				"1280": "/photos/harkaway-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2873,8 +3701,8 @@
 			"width": 5493,
 			"height": 3546,
 			"variants": {
-				"480": "/photos/harkness-480.webp",
-				"1280": "/photos/harkness-1280.webp"
+				"480": "/photos/harkness-500.webp",
+				"1280": "/photos/harkness-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2891,8 +3719,8 @@
 			"width": 3652,
 			"height": 2188,
 			"variants": {
-				"480": "/photos/hastings-480.webp",
-				"1280": "/photos/hastings-1280.webp"
+				"480": "/photos/hastings-500.webp",
+				"1280": "/photos/hastings-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2909,12 +3737,12 @@
 			"width": 1200,
 			"height": 800,
 			"variants": {
-				"480": "/photos/hawthorn-480.webp",
-				"1280": "/photos/hawthorn-1280.webp"
+				"480": "/photos/hawthorn-500.webp",
+				"1280": "/photos/hawthorn-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1200
+				"1280": 960
 			}
 		},
 		"hawthorn-east": {
@@ -2927,8 +3755,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/hawthorn-east-480.webp",
-				"1280": "/photos/hawthorn-east-1280.webp"
+				"480": "/photos/hawthorn-east-500.webp",
+				"1280": "/photos/hawthorn-east-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2945,8 +3773,8 @@
 			"width": 3128,
 			"height": 2324,
 			"variants": {
-				"480": "/photos/healesville-480.webp",
-				"1280": "/photos/healesville-1280.webp"
+				"480": "/photos/healesville-500.webp",
+				"1280": "/photos/healesville-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2963,8 +3791,8 @@
 			"width": 3264,
 			"height": 1796,
 			"variants": {
-				"480": "/photos/heatherton-480.webp",
-				"1280": "/photos/heatherton-1280.webp"
+				"480": "/photos/heatherton-500.webp",
+				"1280": "/photos/heatherton-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2981,8 +3809,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/heathmont-480.webp",
-				"1280": "/photos/heathmont-1280.webp"
+				"480": "/photos/heathmont-500.webp",
+				"1280": "/photos/heathmont-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -2999,12 +3827,12 @@
 			"width": 4394,
 			"height": 3032,
 			"variants": {
-				"480": "/photos/heidelberg-480.webp",
-				"1280": "/photos/heidelberg-1280.webp"
+				"480": "/photos/heidelberg-500.webp",
+				"1280": "/photos/heidelberg-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"heidelberg-west": {
@@ -3017,8 +3845,8 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/heidelberg-west-480.webp",
-				"1280": "/photos/heidelberg-west-1280.webp"
+				"480": "/photos/heidelberg-west-500.webp",
+				"1280": "/photos/heidelberg-west-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3035,8 +3863,8 @@
 			"width": 2425,
 			"height": 1973,
 			"variants": {
-				"480": "/photos/highett-480.webp",
-				"1280": "/photos/highett-1280.webp"
+				"480": "/photos/highett-500.webp",
+				"1280": "/photos/highett-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3053,8 +3881,8 @@
 			"width": 2285,
 			"height": 1295,
 			"variants": {
-				"480": "/photos/hillside-greater-melbourne-480.webp",
-				"1280": "/photos/hillside-greater-melbourne-1280.webp"
+				"480": "/photos/hillside-greater-melbourne-500.webp",
+				"1280": "/photos/hillside-greater-melbourne-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3071,8 +3899,8 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/hmas-cerberus-480.webp",
-				"1280": "/photos/hmas-cerberus-1280.webp"
+				"480": "/photos/hmas-cerberus-500.webp",
+				"1280": "/photos/hmas-cerberus-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3089,8 +3917,8 @@
 			"width": 1644,
 			"height": 2468,
 			"variants": {
-				"480": "/photos/hoppers-crossing-480.webp",
-				"1280": "/photos/hoppers-crossing-1280.webp"
+				"480": "/photos/hoppers-crossing-500.webp",
+				"1280": "/photos/hoppers-crossing-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3107,12 +3935,48 @@
 			"width": 600,
 			"height": 379,
 			"variants": {
-				"480": "/photos/hughesdale-480.webp",
-				"1280": "/photos/hughesdale-1280.webp"
+				"480": "/photos/hughesdale-500.webp",
+				"1280": "/photos/hughesdale-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
 				"1280": 600
+			}
+		},
+		"humevale": {
+			"file": "Humevale aerial.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Humevale_aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Graeme Bartlett",
+			"description": "Humevale Victoria from north west",
+			"width": 2288,
+			"height": 1712,
+			"variants": {
+				"480": "/photos/humevale-500.webp",
+				"1280": "/photos/humevale-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"huntingdale": {
+			"file": "Huntingdale Railway Station.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Huntingdale_Railway_Station.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Thebusofdoom",
+			"description": "Looking in the down direction",
+			"width": 6016,
+			"height": 4000,
+			"variants": {
+				"480": "/photos/huntingdale-500.webp",
+				"1280": "/photos/huntingdale-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"hurstbridge": {
@@ -3125,8 +3989,26 @@
 			"width": 1536,
 			"height": 2048,
 			"variants": {
-				"480": "/photos/hurstbridge-480.webp",
-				"1280": "/photos/hurstbridge-1280.webp"
+				"480": "/photos/hurstbridge-500.webp",
+				"1280": "/photos/hurstbridge-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"iona": {
+			"file": "StJosephsIona.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:StJosephsIona.jpg",
+			"licence": "Public domain",
+			"licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+			"artist": "Bernard Michael O'Hanlon",
+			"description": "Interior of St Joseph's, Iona",
+			"width": 2015,
+			"height": 1536,
+			"variants": {
+				"480": "/photos/iona-500.webp",
+				"1280": "/photos/iona-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3143,12 +4025,12 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/ivanhoe-480.webp",
-				"1280": "/photos/ivanhoe-1280.webp"
+				"480": "/photos/ivanhoe-500.webp",
+				"1280": "/photos/ivanhoe-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"ivanhoe-east": {
@@ -3161,8 +4043,8 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/ivanhoe-east-480.webp",
-				"1280": "/photos/ivanhoe-east-1280.webp"
+				"480": "/photos/ivanhoe-east-500.webp",
+				"1280": "/photos/ivanhoe-east-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3179,8 +4061,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/jacana-480.webp",
-				"1280": "/photos/jacana-1280.webp"
+				"480": "/photos/jacana-500.webp",
+				"1280": "/photos/jacana-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3197,8 +4079,26 @@
 			"width": 2288,
 			"height": 1712,
 			"variants": {
-				"480": "/photos/kalkallo-480.webp",
-				"1280": "/photos/kalkallo-1280.webp"
+				"480": "/photos/kalkallo-500.webp",
+				"1280": "/photos/kalkallo-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"kallista": {
+			"file": "Kallista1.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Kallista1.jpg",
+			"licence": "Public domain",
+			"licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+			"artist": "Ottre",
+			"description": "The main road in Kallista, Victoria.",
+			"width": 2592,
+			"height": 1944,
+			"variants": {
+				"480": "/photos/kallista-500.webp",
+				"1280": "/photos/kallista-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3215,8 +4115,8 @@
 			"width": 1440,
 			"height": 1081,
 			"variants": {
-				"480": "/photos/kalorama-480.webp",
-				"1280": "/photos/kalorama-1280.webp"
+				"480": "/photos/kalorama-500.webp",
+				"1280": "/photos/kalorama-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3233,8 +4133,8 @@
 			"width": 3872,
 			"height": 2592,
 			"variants": {
-				"480": "/photos/kangaroo-ground-480.webp",
-				"1280": "/photos/kangaroo-ground-1280.webp"
+				"480": "/photos/kangaroo-ground-500.webp",
+				"1280": "/photos/kangaroo-ground-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3251,8 +4151,26 @@
 			"width": 1601,
 			"height": 1067,
 			"variants": {
-				"480": "/photos/keilor-480.webp",
-				"1280": "/photos/keilor-1280.webp"
+				"480": "/photos/keilor-500.webp",
+				"1280": "/photos/keilor-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"keilor-downs": {
+			"file": "Heading to Melbourne.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Heading_to_Melbourne.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Gimmmore",
+			"description": "The 2011 supercell on its way to wreak havoc in the Melbourne CBD after just destroying St Albans, Keilor Downs, Taylors Lakes & Melton",
+			"width": 1880,
+			"height": 2816,
+			"variants": {
+				"480": "/photos/keilor-downs-500.webp",
+				"1280": "/photos/keilor-downs-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3269,8 +4187,26 @@
 			"width": 3909,
 			"height": 2933,
 			"variants": {
-				"480": "/photos/keilor-east-480.webp",
-				"1280": "/photos/keilor-east-1280.webp"
+				"480": "/photos/keilor-east-500.webp",
+				"1280": "/photos/keilor-east-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"keilor-north": {
+			"file": "Organ Pipes Geological Feature Melbourne Australia.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:Organ_Pipes_Geological_Feature_Melbourne_Australia.JPG",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Nick carson (English Wikipedia)",
+			"description": "The Organ Pipes, Victoria, Australia. Photo taken by myself in late 2009.",
+			"width": 2592,
+			"height": 1944,
+			"variants": {
+				"480": "/photos/keilor-north-500.webp",
+				"1280": "/photos/keilor-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3287,8 +4223,8 @@
 			"width": 2880,
 			"height": 2160,
 			"variants": {
-				"480": "/photos/keilor-park-480.webp",
-				"1280": "/photos/keilor-park-1280.webp"
+				"480": "/photos/keilor-park-500.webp",
+				"1280": "/photos/keilor-park-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3305,8 +4241,8 @@
 			"width": 731,
 			"height": 468,
 			"variants": {
-				"480": "/photos/kensington-480.webp",
-				"1280": "/photos/kensington-1280.webp"
+				"480": "/photos/kensington-500.webp",
+				"1280": "/photos/kensington-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3323,12 +4259,12 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/kew-480.webp",
-				"1280": "/photos/kew-1280.webp"
+				"480": "/photos/kew-500.webp",
+				"1280": "/photos/kew-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"kew-east": {
@@ -3341,8 +4277,8 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/kew-east-480.webp",
-				"1280": "/photos/kew-east-1280.webp"
+				"480": "/photos/kew-east-500.webp",
+				"1280": "/photos/kew-east-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3359,8 +4295,8 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/keysborough-480.webp",
-				"1280": "/photos/keysborough-1280.webp"
+				"480": "/photos/keysborough-500.webp",
+				"1280": "/photos/keysborough-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3377,8 +4313,8 @@
 			"width": 6774,
 			"height": 4492,
 			"variants": {
-				"480": "/photos/kilsyth-480.webp",
-				"1280": "/photos/kilsyth-1280.webp"
+				"480": "/photos/kilsyth-500.webp",
+				"1280": "/photos/kilsyth-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3395,8 +4331,8 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/kilsyth-south-480.webp",
-				"1280": "/photos/kilsyth-south-1280.webp"
+				"480": "/photos/kilsyth-south-500.webp",
+				"1280": "/photos/kilsyth-south-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3413,8 +4349,8 @@
 			"width": 3872,
 			"height": 2592,
 			"variants": {
-				"480": "/photos/kinglake-480.webp",
-				"1280": "/photos/kinglake-1280.webp"
+				"480": "/photos/kinglake-500.webp",
+				"1280": "/photos/kinglake-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3431,8 +4367,44 @@
 			"width": 3872,
 			"height": 2592,
 			"variants": {
-				"480": "/photos/kinglake-west-480.webp",
-				"1280": "/photos/kinglake-west-1280.webp"
+				"480": "/photos/kinglake-west-500.webp",
+				"1280": "/photos/kinglake-west-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"kings-park": {
+			"file": "A3 Cross Road, Kings Park 20251017-142912.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:A3_Cross_Road,_Kings_Park_20251017-142912.jpg",
+			"licence": "CC0",
+			"licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+			"artist": "RegionVisitor90",
+			"description": "A3 Cross Road westbound towards Glenelg from the Adelaide to Melbourne railway",
+			"width": 4032,
+			"height": 3024,
+			"variants": {
+				"480": "/photos/kings-park-500.webp",
+				"1280": "/photos/kings-park-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"kingsbury": {
+			"file": "Darebin Creek Trail near Bundoora Park, Kingsbury.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Darebin_Creek_Trail_near_Bundoora_Park,_Kingsbury.jpg",
+			"licence": "CC BY-SA 2.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+			"artist": "Philip Mallis",
+			"description": "Darebin Creek Trail near Bundoora Park, Kingsbury",
+			"width": 4032,
+			"height": 3024,
+			"variants": {
+				"480": "/photos/kingsbury-500.webp",
+				"1280": "/photos/kingsbury-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3449,8 +4421,8 @@
 			"width": 3632,
 			"height": 2505,
 			"variants": {
-				"480": "/photos/kingsville-480.webp",
-				"1280": "/photos/kingsville-1280.webp"
+				"480": "/photos/kingsville-500.webp",
+				"1280": "/photos/kingsville-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3467,8 +4439,8 @@
 			"width": 3355,
 			"height": 1631,
 			"variants": {
-				"480": "/photos/knoxfield-480.webp",
-				"1280": "/photos/knoxfield-1280.webp"
+				"480": "/photos/knoxfield-500.webp",
+				"1280": "/photos/knoxfield-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3485,8 +4457,26 @@
 			"width": 1712,
 			"height": 2288,
 			"variants": {
-				"480": "/photos/koo-wee-rup-480.webp",
-				"1280": "/photos/koo-wee-rup-1280.webp"
+				"480": "/photos/koo-wee-rup-500.webp",
+				"1280": "/photos/koo-wee-rup-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"koo-wee-rup-north": {
+			"file": "Harewood 2013.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Harewood_2013.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Pat Macwhirter",
+			"description": "Harewood Harewood at Koo Wee Rup was completed in 1868 on a sandy rise on the northern shore of Western Port Bay for pastoralist William Lyall and his wife",
+			"width": 4320,
+			"height": 3240,
+			"variants": {
+				"480": "/photos/koo-wee-rup-north-500.webp",
+				"1280": "/photos/koo-wee-rup-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3503,8 +4493,8 @@
 			"width": 6000,
 			"height": 4000,
 			"variants": {
-				"480": "/photos/kooyong-480.webp",
-				"1280": "/photos/kooyong-1280.webp"
+				"480": "/photos/kooyong-500.webp",
+				"1280": "/photos/kooyong-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3521,8 +4511,8 @@
 			"width": 2272,
 			"height": 1704,
 			"variants": {
-				"480": "/photos/kurunjang-480.webp",
-				"1280": "/photos/kurunjang-1280.webp"
+				"480": "/photos/kurunjang-500.webp",
+				"1280": "/photos/kurunjang-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3539,8 +4529,8 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/lalor-480.webp",
-				"1280": "/photos/lalor-1280.webp"
+				"480": "/photos/lalor-500.webp",
+				"1280": "/photos/lalor-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3557,8 +4547,44 @@
 			"width": 2288,
 			"height": 1712,
 			"variants": {
-				"480": "/photos/lang-lang-480.webp",
-				"1280": "/photos/lang-lang-1280.webp"
+				"480": "/photos/lang-lang-500.webp",
+				"1280": "/photos/lang-lang-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"langwarrin": {
+			"file": "Inge-King-Flight-Arrested-1964-photo-2009-05-b.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Inge-King-Flight-Arrested-1964-photo-2009-05-b.jpg",
+			"licence": "CC BY-SA 2.5 au",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5/au/deed.en/",
+			"artist": "Robin Whittle",
+			"description": "Inge King's 1964 steel sculpture \"Arrested Flight\" is located at the McClelland Gallery and Sculpture Park, 390 McClelland Drive Langwarrin, Victoria",
+			"width": 2560,
+			"height": 1920,
+			"variants": {
+				"480": "/photos/langwarrin-500.webp",
+				"1280": "/photos/langwarrin-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"langwarrin-south": {
+			"file": "Inge-King-Island-Sculpture-1991-photo-2009-05-c.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Inge-King-Island-Sculpture-1991-photo-2009-05-c.jpg",
+			"licence": "CC BY-SA 2.5 au",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5/au/deed.en/",
+			"artist": "Robin Whittle",
+			"description": "Inge King's 1991 steel sculpture \"Island Sculpture\" is located at the McClelland Gallery and Sculpture Park, 390 McClelland Drive Langwarrin, Victoria",
+			"width": 2560,
+			"height": 1920,
+			"variants": {
+				"480": "/photos/langwarrin-south-500.webp",
+				"1280": "/photos/langwarrin-south-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3575,8 +4601,8 @@
 			"width": 3664,
 			"height": 2062,
 			"variants": {
-				"480": "/photos/launching-place-480.webp",
-				"1280": "/photos/launching-place-1280.webp"
+				"480": "/photos/launching-place-500.webp",
+				"1280": "/photos/launching-place-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3593,8 +4619,8 @@
 			"width": 1000,
 			"height": 556,
 			"variants": {
-				"480": "/photos/laverton-480.webp",
-				"1280": "/photos/laverton-1280.webp"
+				"480": "/photos/laverton-500.webp",
+				"1280": "/photos/laverton-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3611,8 +4637,8 @@
 			"width": 1300,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/lilydale-480.webp",
-				"1280": "/photos/lilydale-1280.webp"
+				"480": "/photos/lilydale-500.webp",
+				"1280": "/photos/lilydale-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3629,8 +4655,8 @@
 			"width": 1575,
 			"height": 1050,
 			"variants": {
-				"480": "/photos/little-river-480.webp",
-				"1280": "/photos/little-river-1280.webp"
+				"480": "/photos/little-river-500.webp",
+				"1280": "/photos/little-river-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3647,8 +4673,8 @@
 			"width": 1448,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/longwarry-480.webp",
-				"1280": "/photos/longwarry-1280.webp"
+				"480": "/photos/longwarry-500.webp",
+				"1280": "/photos/longwarry-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3665,8 +4691,8 @@
 			"width": 3167,
 			"height": 1779,
 			"variants": {
-				"480": "/photos/lower-plenty-480.webp",
-				"1280": "/photos/lower-plenty-1280.webp"
+				"480": "/photos/lower-plenty-500.webp",
+				"1280": "/photos/lower-plenty-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3683,8 +4709,8 @@
 			"width": 3008,
 			"height": 2000,
 			"variants": {
-				"480": "/photos/lynbrook-480.webp",
-				"1280": "/photos/lynbrook-1280.webp"
+				"480": "/photos/lynbrook-500.webp",
+				"1280": "/photos/lynbrook-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3701,8 +4727,8 @@
 			"width": 4128,
 			"height": 2322,
 			"variants": {
-				"480": "/photos/lyndhurst-480.webp",
-				"1280": "/photos/lyndhurst-1280.webp"
+				"480": "/photos/lyndhurst-500.webp",
+				"1280": "/photos/lyndhurst-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3719,8 +4745,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/lysterfield-480.webp",
-				"1280": "/photos/lysterfield-1280.webp"
+				"480": "/photos/lysterfield-500.webp",
+				"1280": "/photos/lysterfield-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3737,8 +4763,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/macleod-480.webp",
-				"1280": "/photos/macleod-1280.webp"
+				"480": "/photos/macleod-500.webp",
+				"1280": "/photos/macleod-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3755,8 +4781,26 @@
 			"width": 1136,
 			"height": 640,
 			"variants": {
-				"480": "/photos/maidstone-480.webp",
-				"1280": "/photos/maidstone-1280.webp"
+				"480": "/photos/maidstone-500.webp",
+				"1280": "/photos/maidstone-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"main-ridge": {
+			"file": "Sunset in Main Ridge.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Sunset_in_Main_Ridge.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Kf1976",
+			"description": "Sunset in Main Ridge",
+			"width": 1024,
+			"height": 768,
+			"variants": {
+				"480": "/photos/main-ridge-500.webp",
+				"1280": "/photos/main-ridge-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3773,8 +4817,8 @@
 			"width": 705,
 			"height": 573,
 			"variants": {
-				"480": "/photos/malvern-480.webp",
-				"1280": "/photos/malvern-1280.webp"
+				"480": "/photos/malvern-500.webp",
+				"1280": "/photos/malvern-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3791,8 +4835,8 @@
 			"width": 1603,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/malvern-east-480.webp",
-				"1280": "/photos/malvern-east-1280.webp"
+				"480": "/photos/malvern-east-500.webp",
+				"1280": "/photos/malvern-east-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3809,8 +4853,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/manor-lakes-480.webp",
-				"1280": "/photos/manor-lakes-1280.webp"
+				"480": "/photos/manor-lakes-500.webp",
+				"1280": "/photos/manor-lakes-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3827,8 +4871,26 @@
 			"width": 4272,
 			"height": 2848,
 			"variants": {
-				"480": "/photos/maribyrnong-480.webp",
-				"1280": "/photos/maribyrnong-1280.webp"
+				"480": "/photos/maribyrnong-500.webp",
+				"1280": "/photos/maribyrnong-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"matlock": {
+			"file": "Matlock Victoria 001.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:Matlock_Victoria_001.JPG",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Mattinbgn (talk · contribs)",
+			"description": "Matlock, Victoria",
+			"width": 3772,
+			"height": 2300,
+			"variants": {
+				"480": "/photos/matlock-500.webp",
+				"1280": "/photos/matlock-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3845,8 +4907,8 @@
 			"width": 4500,
 			"height": 3370,
 			"variants": {
-				"480": "/photos/mccrae-480.webp",
-				"1280": "/photos/mccrae-1280.webp"
+				"480": "/photos/mccrae-500.webp",
+				"1280": "/photos/mccrae-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3863,8 +4925,26 @@
 			"width": 2448,
 			"height": 1834,
 			"variants": {
-				"480": "/photos/mckinnon-480.webp",
-				"1280": "/photos/mckinnon-1280.webp"
+				"480": "/photos/mckinnon-500.webp",
+				"1280": "/photos/mckinnon-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"mcmahons-creek": {
+			"file": "McMahons Creek Reefton Hotel 002.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:McMahons_Creek_Reefton_Hotel_002.JPG",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Mattinbgn (talk · contribs)",
+			"description": "Reefton Hotel at McMahons Creek, Victoria",
+			"width": 3872,
+			"height": 2592,
+			"variants": {
+				"480": "/photos/mcmahons-creek-500.webp",
+				"1280": "/photos/mcmahons-creek-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3881,8 +4961,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/meadow-heights-480.webp",
-				"1280": "/photos/meadow-heights-1280.webp"
+				"480": "/photos/meadow-heights-500.webp",
+				"1280": "/photos/meadow-heights-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3899,12 +4979,30 @@
 			"width": 2419,
 			"height": 1512,
 			"variants": {
-				"480": "/photos/melbourne-480.webp",
-				"1280": "/photos/melbourne-1280.webp"
+				"480": "/photos/melbourne-500.webp",
+				"1280": "/photos/melbourne-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
+			}
+		},
+		"melbourne-airport": {
+			"file": "Melbourne Airport 2.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Melbourne_Airport_2.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "SimonEast",
+			"description": "Melbourne Airport",
+			"width": 640,
+			"height": 480,
+			"variants": {
+				"480": "/photos/melbourne-airport-500.webp",
+				"1280": "/photos/melbourne-airport-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 640
 			}
 		},
 		"melton": {
@@ -3917,8 +5015,8 @@
 			"width": 1600,
 			"height": 1200,
 			"variants": {
-				"480": "/photos/melton-480.webp",
-				"1280": "/photos/melton-1280.webp"
+				"480": "/photos/melton-500.webp",
+				"1280": "/photos/melton-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3935,8 +5033,26 @@
 			"width": 3484,
 			"height": 2423,
 			"variants": {
-				"480": "/photos/melton-south-480.webp",
-				"1280": "/photos/melton-south-1280.webp"
+				"480": "/photos/melton-south-500.webp",
+				"1280": "/photos/melton-south-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"melton-west": {
+			"file": "Djerriwarrh Creek 001.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:Djerriwarrh_Creek_001.JPG",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Mattinbgn (talk · contribs)",
+			"description": "Djerriwarrh Creek at Long Forest, Victoria and Melton West, Victoria",
+			"width": 6000,
+			"height": 4000,
+			"variants": {
+				"480": "/photos/melton-west-500.webp",
+				"1280": "/photos/melton-west-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3953,12 +5069,30 @@
 			"width": 1200,
 			"height": 724,
 			"variants": {
-				"480": "/photos/mentone-480.webp",
-				"1280": "/photos/mentone-1280.webp"
+				"480": "/photos/mentone-500.webp",
+				"1280": "/photos/mentone-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1200
+				"1280": 960
+			}
+		},
+		"menzies-creek": {
+			"file": "Puffing Billy Railway 14A at Menzies Creek - May 2014 - 02.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Puffing_Billy_Railway_14A_at_Menzies_Creek_-_May_2014_-_02.jpg",
+			"licence": "CC BY 2.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+			"artist": "nzsteam",
+			"description": "Built in 1908 and painted Canadian Pacific red & dark brown, this locomotive was issued to the Upper Ferntree Gully to Gembrook line. Over the years, it saw",
+			"width": 1800,
+			"height": 1184,
+			"variants": {
+				"480": "/photos/menzies-creek-500.webp",
+				"1280": "/photos/menzies-creek-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"mernda": {
@@ -3971,8 +5105,62 @@
 			"width": 5520,
 			"height": 3672,
 			"variants": {
-				"480": "/photos/mernda-480.webp",
-				"1280": "/photos/mernda-1280.webp"
+				"480": "/photos/mernda-500.webp",
+				"1280": "/photos/mernda-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"merricks": {
+			"file": "Merricks General Store 2023-02-24.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Merricks_General_Store_2023-02-24.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Tangerineduel",
+			"description": "Merricks General Store side and car park. Merricks.",
+			"width": 5184,
+			"height": 3456,
+			"variants": {
+				"480": "/photos/merricks-500.webp",
+				"1280": "/photos/merricks-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"merricks-beach": {
+			"file": "Merricks Beach, Victoria panorama.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Merricks_Beach,_Victoria_panorama.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "ozzmosis (talk)",
+			"description": "w:Merricks Beach, Victoria panorama",
+			"width": 2608,
+			"height": 1063,
+			"variants": {
+				"480": "/photos/merricks-beach-500.webp",
+				"1280": "/photos/merricks-beach-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"merricks-north": {
+			"file": "Bittern-Dromana Rd Merricks Rd 2023-02-24.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Bittern-Dromana_Rd_Merricks_Rd_2023-02-24.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Tangerineduel",
+			"description": "Bittern-Dromana Road and turn off for Merricks Road. Merricks North.",
+			"width": 5184,
+			"height": 3456,
+			"variants": {
+				"480": "/photos/merricks-north-500.webp",
+				"1280": "/photos/merricks-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -3989,8 +5177,8 @@
 			"width": 2285,
 			"height": 961,
 			"variants": {
-				"480": "/photos/mickleham-480.webp",
-				"1280": "/photos/mickleham-1280.webp"
+				"480": "/photos/mickleham-500.webp",
+				"1280": "/photos/mickleham-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4007,12 +5195,12 @@
 			"width": 4476,
 			"height": 2972,
 			"variants": {
-				"480": "/photos/middle-park-480.webp",
-				"1280": "/photos/middle-park-1280.webp"
+				"480": "/photos/middle-park-500.webp",
+				"1280": "/photos/middle-park-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"mill-park": {
@@ -4025,8 +5213,26 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/mill-park-480.webp",
-				"1280": "/photos/mill-park-1280.webp"
+				"480": "/photos/mill-park-500.webp",
+				"1280": "/photos/mill-park-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"millgrove": {
+			"file": "Millgrove railway station Victoria station sign.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Millgrove_railway_station_Victoria_station_sign.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "BakuFromAus",
+			"description": "Millgrove railway station Victoria station sign",
+			"width": 3456,
+			"height": 2592,
+			"variants": {
+				"480": "/photos/millgrove-500.webp",
+				"1280": "/photos/millgrove-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4043,8 +5249,26 @@
 			"width": 1389,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/mitcham-480.webp",
-				"1280": "/photos/mitcham-1280.webp"
+				"480": "/photos/mitcham-500.webp",
+				"1280": "/photos/mitcham-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"modella": {
+			"file": "Modella.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Modella.jpg",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Melburnian",
+			"description": "Modella, Victoria, Australia",
+			"width": 1277,
+			"height": 944,
+			"variants": {
+				"480": "/photos/modella-500.webp",
+				"1280": "/photos/modella-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4061,8 +5285,26 @@
 			"width": 3637,
 			"height": 2433,
 			"variants": {
-				"480": "/photos/monbulk-480.webp",
-				"1280": "/photos/monbulk-1280.webp"
+				"480": "/photos/monbulk-500.webp",
+				"1280": "/photos/monbulk-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"monomeith": {
+			"file": "Monomeith VIC 3984, Australia - panoramio (1).jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Monomeith_VIC_3984,_Australia_-_panoramio_(1).jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Maksym Kozlenko",
+			"description": "Monomeith VIC 3984, Australia",
+			"width": 2700,
+			"height": 1800,
+			"variants": {
+				"480": "/photos/monomeith-500.webp",
+				"1280": "/photos/monomeith-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4079,8 +5321,26 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/mont-albert-480.webp",
-				"1280": "/photos/mont-albert-1280.webp"
+				"480": "/photos/mont-albert-500.webp",
+				"1280": "/photos/mont-albert-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"mont-albert-north": {
+			"file": "Koonung Creek wetlands.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Koonung_Creek_wetlands.jpg",
+			"licence": "CC BY-SA 2.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+			"artist": "Philip Mallis",
+			"description": "Koonung Creek wetlands in Mont Albert North, Victoria",
+			"width": 3264,
+			"height": 2448,
+			"variants": {
+				"480": "/photos/mont-albert-north-500.webp",
+				"1280": "/photos/mont-albert-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4097,8 +5357,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/montmorency-480.webp",
-				"1280": "/photos/montmorency-1280.webp"
+				"480": "/photos/montmorency-500.webp",
+				"1280": "/photos/montmorency-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4115,8 +5375,8 @@
 			"width": 4000,
 			"height": 3000,
 			"variants": {
-				"480": "/photos/montrose-480.webp",
-				"1280": "/photos/montrose-1280.webp"
+				"480": "/photos/montrose-500.webp",
+				"1280": "/photos/montrose-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4133,12 +5393,12 @@
 			"width": 2034,
 			"height": 1261,
 			"variants": {
-				"480": "/photos/moonee-ponds-480.webp",
-				"1280": "/photos/moonee-ponds-1280.webp"
+				"480": "/photos/moonee-ponds-500.webp",
+				"1280": "/photos/moonee-ponds-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"moorabbin": {
@@ -4151,12 +5411,30 @@
 			"width": 928,
 			"height": 1281,
 			"variants": {
-				"480": "/photos/moorabbin-480.webp",
-				"1280": "/photos/moorabbin-1280.webp"
+				"480": "/photos/moorabbin-500.webp",
+				"1280": "/photos/moorabbin-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
 				"1280": 928
+			}
+		},
+		"moorabbin-airport": {
+			"file": "King Island plane at Moorabbin b.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:King_Island_plane_at_Moorabbin_b.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Peterdownunder; derivative work: Georgfotoart",
+			"description": "King Island Airline plane coming into the terminal building at Moorabbin Airport, Victoria, Australia.",
+			"width": 1280,
+			"height": 621,
+			"variants": {
+				"480": "/photos/moorabbin-airport-500.webp",
+				"1280": "/photos/moorabbin-airport-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"moorooduc": {
@@ -4169,8 +5447,8 @@
 			"width": 5196,
 			"height": 3632,
 			"variants": {
-				"480": "/photos/moorooduc-480.webp",
-				"1280": "/photos/moorooduc-1280.webp"
+				"480": "/photos/moorooduc-500.webp",
+				"1280": "/photos/moorooduc-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4187,8 +5465,8 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/mooroolbark-480.webp",
-				"1280": "/photos/mooroolbark-1280.webp"
+				"480": "/photos/mooroolbark-500.webp",
+				"1280": "/photos/mooroolbark-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4205,12 +5483,12 @@
 			"width": 2592,
 			"height": 1936,
 			"variants": {
-				"480": "/photos/mordialloc-480.webp",
-				"1280": "/photos/mordialloc-1280.webp"
+				"480": "/photos/mordialloc-500.webp",
+				"1280": "/photos/mordialloc-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"mornington": {
@@ -4223,8 +5501,26 @@
 			"width": 3634,
 			"height": 2044,
 			"variants": {
-				"480": "/photos/mornington-480.webp",
-				"1280": "/photos/mornington-1280.webp"
+				"480": "/photos/mornington-500.webp",
+				"1280": "/photos/mornington-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"mount-cottrell": {
+			"file": "MountCottrell.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:MountCottrell.JPG",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Mattinbgn",
+			"description": "en:Mount Cottrell, Victoria, a 200m volcanic cone that has lent it's name to the locality",
+			"width": 3508,
+			"height": 2236,
+			"variants": {
+				"480": "/photos/mount-cottrell-500.webp",
+				"1280": "/photos/mount-cottrell-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4241,8 +5537,8 @@
 			"width": 3637,
 			"height": 2433,
 			"variants": {
-				"480": "/photos/mount-dandenong-480.webp",
-				"1280": "/photos/mount-dandenong-1280.webp"
+				"480": "/photos/mount-dandenong-500.webp",
+				"1280": "/photos/mount-dandenong-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4259,8 +5555,8 @@
 			"width": 3178,
 			"height": 1575,
 			"variants": {
-				"480": "/photos/mount-eliza-480.webp",
-				"1280": "/photos/mount-eliza-1280.webp"
+				"480": "/photos/mount-eliza-500.webp",
+				"1280": "/photos/mount-eliza-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4277,8 +5573,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/mount-evelyn-480.webp",
-				"1280": "/photos/mount-evelyn-1280.webp"
+				"480": "/photos/mount-evelyn-500.webp",
+				"1280": "/photos/mount-evelyn-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4295,8 +5591,44 @@
 			"width": 1600,
 			"height": 1200,
 			"variants": {
-				"480": "/photos/mount-martha-480.webp",
-				"1280": "/photos/mount-martha-1280.webp"
+				"480": "/photos/mount-martha-500.webp",
+				"1280": "/photos/mount-martha-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"mount-toolebewong": {
+			"file": "Mountoolebewong07.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Mountoolebewong07.jpg",
+			"licence": "Public domain",
+			"licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+			"artist": "RealNRG (English Wikipedia)",
+			"description": "Photo of Mount Riddle from Queens Park Oval, taken on the 17th December 2007.",
+			"width": 1024,
+			"height": 768,
+			"variants": {
+				"480": "/photos/mount-toolebewong-500.webp",
+				"1280": "/photos/mount-toolebewong-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"mount-waverley": {
+			"file": "Looking at a Eucalyptus Tree from Below.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Looking_at_a_Eucalyptus_Tree_from_Below.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Ralicep",
+			"description": "A bright summer day looking up at a eucalyptus tree.",
+			"width": 2448,
+			"height": 2448,
+			"variants": {
+				"480": "/photos/mount-waverley-500.webp",
+				"1280": "/photos/mount-waverley-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4313,8 +5645,8 @@
 			"width": 3191,
 			"height": 2393,
 			"variants": {
-				"480": "/photos/mulgrave-480.webp",
-				"1280": "/photos/mulgrave-1280.webp"
+				"480": "/photos/mulgrave-500.webp",
+				"1280": "/photos/mulgrave-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4331,8 +5663,8 @@
 			"width": 3298,
 			"height": 2368,
 			"variants": {
-				"480": "/photos/murrumbeena-480.webp",
-				"1280": "/photos/murrumbeena-1280.webp"
+				"480": "/photos/murrumbeena-500.webp",
+				"1280": "/photos/murrumbeena-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4349,8 +5681,8 @@
 			"width": 1024,
 			"height": 457,
 			"variants": {
-				"480": "/photos/nar-nar-goon-480.webp",
-				"1280": "/photos/nar-nar-goon-1280.webp"
+				"480": "/photos/nar-nar-goon-500.webp",
+				"1280": "/photos/nar-nar-goon-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4367,8 +5699,8 @@
 			"width": 1800,
 			"height": 1200,
 			"variants": {
-				"480": "/photos/narre-warren-480.webp",
-				"1280": "/photos/narre-warren-1280.webp"
+				"480": "/photos/narre-warren-500.webp",
+				"1280": "/photos/narre-warren-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4385,8 +5717,8 @@
 			"width": 1280,
 			"height": 443,
 			"variants": {
-				"480": "/photos/narre-warren-south-480.webp",
-				"1280": "/photos/narre-warren-south-1280.webp"
+				"480": "/photos/narre-warren-south-500.webp",
+				"1280": "/photos/narre-warren-south-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4403,12 +5735,12 @@
 			"width": 4000,
 			"height": 3000,
 			"variants": {
-				"480": "/photos/newport-480.webp",
-				"1280": "/photos/newport-1280.webp"
+				"480": "/photos/newport-500.webp",
+				"1280": "/photos/newport-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"niddrie": {
@@ -4421,8 +5753,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/niddrie-480.webp",
-				"1280": "/photos/niddrie-1280.webp"
+				"480": "/photos/niddrie-500.webp",
+				"1280": "/photos/niddrie-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4439,8 +5771,8 @@
 			"width": 3026,
 			"height": 1980,
 			"variants": {
-				"480": "/photos/noble-park-480.webp",
-				"1280": "/photos/noble-park-1280.webp"
+				"480": "/photos/noble-park-500.webp",
+				"1280": "/photos/noble-park-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4457,8 +5789,8 @@
 			"width": 6000,
 			"height": 3438,
 			"variants": {
-				"480": "/photos/noble-park-north-480.webp",
-				"1280": "/photos/noble-park-north-1280.webp"
+				"480": "/photos/noble-park-north-500.webp",
+				"1280": "/photos/noble-park-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4475,12 +5807,12 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/north-melbourne-480.webp",
-				"1280": "/photos/north-melbourne-1280.webp"
+				"480": "/photos/north-melbourne-500.webp",
+				"1280": "/photos/north-melbourne-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"northcote": {
@@ -4493,12 +5825,12 @@
 			"width": 1242,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/northcote-480.webp",
-				"1280": "/photos/northcote-1280.webp"
+				"480": "/photos/northcote-500.webp",
+				"1280": "/photos/northcote-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1242
+				"1280": 960
 			}
 		},
 		"nunawading": {
@@ -4511,8 +5843,8 @@
 			"width": 2592,
 			"height": 1944,
 			"variants": {
-				"480": "/photos/nunawading-480.webp",
-				"1280": "/photos/nunawading-1280.webp"
+				"480": "/photos/nunawading-500.webp",
+				"1280": "/photos/nunawading-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4529,8 +5861,8 @@
 			"width": 2288,
 			"height": 1712,
 			"variants": {
-				"480": "/photos/nyora-480.webp",
-				"1280": "/photos/nyora-1280.webp"
+				"480": "/photos/nyora-500.webp",
+				"1280": "/photos/nyora-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4547,8 +5879,26 @@
 			"width": 2782,
 			"height": 1666,
 			"variants": {
-				"480": "/photos/oak-park-480.webp",
-				"1280": "/photos/oak-park-1280.webp"
+				"480": "/photos/oak-park-500.webp",
+				"1280": "/photos/oak-park-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"oaklands-junction": {
+			"file": "Wildwood Vineyards.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Wildwood_Vineyards.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "John Torcasio",
+			"description": "Wildwood Cafe & Vineyards Oaklands Junction VIC 3063",
+			"width": 4377,
+			"height": 2918,
+			"variants": {
+				"480": "/photos/oaklands-junction-500.webp",
+				"1280": "/photos/oaklands-junction-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4565,12 +5915,12 @@
 			"width": 1939,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/oakleigh-480.webp",
-				"1280": "/photos/oakleigh-1280.webp"
+				"480": "/photos/oakleigh-500.webp",
+				"1280": "/photos/oakleigh-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"oakleigh-south": {
@@ -4583,8 +5933,8 @@
 			"width": 1600,
 			"height": 1025,
 			"variants": {
-				"480": "/photos/oakleigh-south-480.webp",
-				"1280": "/photos/oakleigh-south-1280.webp"
+				"480": "/photos/oakleigh-south-500.webp",
+				"1280": "/photos/oakleigh-south-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4601,8 +5951,8 @@
 			"width": 1299,
 			"height": 931,
 			"variants": {
-				"480": "/photos/officer-480.webp",
-				"1280": "/photos/officer-1280.webp"
+				"480": "/photos/officer-500.webp",
+				"1280": "/photos/officer-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4619,8 +5969,8 @@
 			"width": 1037,
 			"height": 778,
 			"variants": {
-				"480": "/photos/olinda-480.webp",
-				"1280": "/photos/olinda-1280.webp"
+				"480": "/photos/olinda-500.webp",
+				"1280": "/photos/olinda-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4637,8 +5987,8 @@
 			"width": 3264,
 			"height": 1639,
 			"variants": {
-				"480": "/photos/ormond-480.webp",
-				"1280": "/photos/ormond-1280.webp"
+				"480": "/photos/ormond-500.webp",
+				"1280": "/photos/ormond-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4655,8 +6005,26 @@
 			"width": 2203,
 			"height": 1101,
 			"variants": {
-				"480": "/photos/pakenham-480.webp",
-				"1280": "/photos/pakenham-1280.webp"
+				"480": "/photos/pakenham-500.webp",
+				"1280": "/photos/pakenham-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"pakenham-south": {
+			"file": "Pakenham South 2026 3 (cropped).jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Pakenham_South_2026_3_(cropped).jpg",
+			"licence": "CC BY 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+			"artist": "Totallynotarandomalt69",
+			"description": "View from a passing V/Line coach of Pakenham South in July 2026",
+			"width": 4032,
+			"height": 2584,
+			"variants": {
+				"480": "/photos/pakenham-south-500.webp",
+				"1280": "/photos/pakenham-south-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4673,8 +6041,8 @@
 			"width": 1395,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/panton-hill-480.webp",
-				"1280": "/photos/panton-hill-1280.webp"
+				"480": "/photos/panton-hill-500.webp",
+				"1280": "/photos/panton-hill-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4691,8 +6059,8 @@
 			"width": 2816,
 			"height": 1461,
 			"variants": {
-				"480": "/photos/park-orchards-480.webp",
-				"1280": "/photos/park-orchards-1280.webp"
+				"480": "/photos/park-orchards-500.webp",
+				"1280": "/photos/park-orchards-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4709,8 +6077,8 @@
 			"width": 3601,
 			"height": 2433,
 			"variants": {
-				"480": "/photos/parkdale-480.webp",
-				"1280": "/photos/parkdale-1280.webp"
+				"480": "/photos/parkdale-500.webp",
+				"1280": "/photos/parkdale-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4727,12 +6095,30 @@
 			"width": 4320,
 			"height": 3240,
 			"variants": {
-				"480": "/photos/parkville-480.webp",
-				"1280": "/photos/parkville-1280.webp"
+				"480": "/photos/parkville-500.webp",
+				"1280": "/photos/parkville-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
+			}
+		},
+		"parwan": {
+			"file": "Ararat railway line at Parwan 23122026 2.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Ararat_railway_line_at_Parwan_23122026_2.jpg",
+			"licence": "CC0",
+			"licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+			"artist": "Totallynotarandomalt69",
+			"description": "Looking eastbound (towards Melbourne) on the Ararat railway line at the Cowans Lane level crossing in Parwan in December 2026",
+			"width": 4032,
+			"height": 3024,
+			"variants": {
+				"480": "/photos/parwan-500.webp",
+				"1280": "/photos/parwan-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"pascoe-vale": {
@@ -4745,8 +6131,26 @@
 			"width": 2734,
 			"height": 1754,
 			"variants": {
-				"480": "/photos/pascoe-vale-480.webp",
-				"1280": "/photos/pascoe-vale-1280.webp"
+				"480": "/photos/pascoe-vale-500.webp",
+				"1280": "/photos/pascoe-vale-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"pascoe-vale-south": {
+			"file": "Post office Pascoe Vale South b (cropped).jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Post_office_Pascoe_Vale_South_b_(cropped).jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Celco85; derivative work: Georgfotoart",
+			"description": "Pascoe Vale South Post Office",
+			"width": 1457,
+			"height": 1218,
+			"variants": {
+				"480": "/photos/pascoe-vale-south-500.webp",
+				"1280": "/photos/pascoe-vale-south-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4763,8 +6167,8 @@
 			"width": 568,
 			"height": 316,
 			"variants": {
-				"480": "/photos/patterson-lakes-480.webp",
-				"1280": "/photos/patterson-lakes-1280.webp"
+				"480": "/photos/patterson-lakes-500.webp",
+				"1280": "/photos/patterson-lakes-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4781,8 +6185,8 @@
 			"width": 746,
 			"height": 554,
 			"variants": {
-				"480": "/photos/pearcedale-480.webp",
-				"1280": "/photos/pearcedale-1280.webp"
+				"480": "/photos/pearcedale-500.webp",
+				"1280": "/photos/pearcedale-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4799,8 +6203,26 @@
 			"width": 5368,
 			"height": 3728,
 			"variants": {
-				"480": "/photos/plenty-480.webp",
-				"1280": "/photos/plenty-1280.webp"
+				"480": "/photos/plenty-500.webp",
+				"1280": "/photos/plenty-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"plumpton": {
+			"file": "Plumpton entrance sign 2026.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Plumpton_entrance_sign_2026.jpg",
+			"licence": "CC0",
+			"licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+			"artist": "Totallynotarandomalt69",
+			"description": "Entrance sign for the suburb of Plumpton, located on Leakes Road slightly north from the Melton Highway intersection, pictured in December 2026",
+			"width": 3843,
+			"height": 2562,
+			"variants": {
+				"480": "/photos/plumpton-500.webp",
+				"1280": "/photos/plumpton-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4817,8 +6239,26 @@
 			"width": 960,
 			"height": 720,
 			"variants": {
-				"480": "/photos/point-cook-480.webp",
-				"1280": "/photos/point-cook-1280.webp"
+				"480": "/photos/point-cook-500.webp",
+				"1280": "/photos/point-cook-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"point-leo": {
+			"file": "Flugelman Conversation.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Flugelman_Conversation.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Craigzzz",
+			"description": "Bert Flugelman 2007, Conversation, stainless steel, Point Leo, Victoria",
+			"width": 4080,
+			"height": 3072,
+			"variants": {
+				"480": "/photos/point-leo-500.webp",
+				"1280": "/photos/point-leo-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4835,12 +6275,12 @@
 			"width": 4075,
 			"height": 3255,
 			"variants": {
-				"480": "/photos/port-melbourne-480.webp",
-				"1280": "/photos/port-melbourne-1280.webp"
+				"480": "/photos/port-melbourne-500.webp",
+				"1280": "/photos/port-melbourne-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"portsea": {
@@ -4853,8 +6293,26 @@
 			"width": 3818,
 			"height": 2521,
 			"variants": {
-				"480": "/photos/portsea-480.webp",
-				"1280": "/photos/portsea-1280.webp"
+				"480": "/photos/portsea-500.webp",
+				"1280": "/photos/portsea-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"powelltown": {
+			"file": "Powelltown Main Street 002.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:Powelltown_Main_Street_002.JPG",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Mattinbgn (talk · contribs)",
+			"description": "Main street of Powelltown, Victoria",
+			"width": 6016,
+			"height": 4000,
+			"variants": {
+				"480": "/photos/powelltown-500.webp",
+				"1280": "/photos/powelltown-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4871,12 +6329,12 @@
 			"width": 1024,
 			"height": 683,
 			"variants": {
-				"480": "/photos/prahran-480.webp",
-				"1280": "/photos/prahran-1280.webp"
+				"480": "/photos/prahran-500.webp",
+				"1280": "/photos/prahran-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1024
+				"1280": 960
 			}
 		},
 		"preston": {
@@ -4889,12 +6347,12 @@
 			"width": 1600,
 			"height": 1200,
 			"variants": {
-				"480": "/photos/preston-480.webp",
-				"1280": "/photos/preston-1280.webp"
+				"480": "/photos/preston-500.webp",
+				"1280": "/photos/preston-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"princes-hill": {
@@ -4907,12 +6365,12 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/princes-hill-480.webp",
-				"1280": "/photos/princes-hill-1280.webp"
+				"480": "/photos/princes-hill-500.webp",
+				"1280": "/photos/princes-hill-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"ravenhall": {
@@ -4925,8 +6383,8 @@
 			"width": 2700,
 			"height": 1800,
 			"variants": {
-				"480": "/photos/ravenhall-480.webp",
-				"1280": "/photos/ravenhall-1280.webp"
+				"480": "/photos/ravenhall-500.webp",
+				"1280": "/photos/ravenhall-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4943,8 +6401,44 @@
 			"width": 3872,
 			"height": 2592,
 			"variants": {
-				"480": "/photos/red-hill-480.webp",
-				"1280": "/photos/red-hill-1280.webp"
+				"480": "/photos/red-hill-500.webp",
+				"1280": "/photos/red-hill-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"red-hill-south": {
+			"file": "Red Hill Recreation Reserve.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:Red_Hill_Recreation_Reserve.JPG",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Mattinbgn",
+			"description": "Recreation reserve at en:Red Hill, Victoria",
+			"width": 3872,
+			"height": 2592,
+			"variants": {
+				"480": "/photos/red-hill-south-500.webp",
+				"1280": "/photos/red-hill-south-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"reefton": {
+			"file": "Reefton Victoria Town Entry Sign.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:Reefton_Victoria_Town_Entry_Sign.JPG",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Mattinbgn (talk · contribs)",
+			"description": "Entering Reefton, Victoria",
+			"width": 3680,
+			"height": 2480,
+			"variants": {
+				"480": "/photos/reefton-500.webp",
+				"1280": "/photos/reefton-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4961,8 +6455,8 @@
 			"width": 3588,
 			"height": 2524,
 			"variants": {
-				"480": "/photos/research-480.webp",
-				"1280": "/photos/research-1280.webp"
+				"480": "/photos/research-500.webp",
+				"1280": "/photos/research-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4979,8 +6473,8 @@
 			"width": 3168,
 			"height": 2112,
 			"variants": {
-				"480": "/photos/reservoir-480.webp",
-				"1280": "/photos/reservoir-1280.webp"
+				"480": "/photos/reservoir-500.webp",
+				"1280": "/photos/reservoir-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -4997,12 +6491,12 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/richmond-480.webp",
-				"1280": "/photos/richmond-1280.webp"
+				"480": "/photos/richmond-500.webp",
+				"1280": "/photos/richmond-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"ringwood": {
@@ -5015,12 +6509,12 @@
 			"width": 1600,
 			"height": 1200,
 			"variants": {
-				"480": "/photos/ringwood-480.webp",
-				"1280": "/photos/ringwood-1280.webp"
+				"480": "/photos/ringwood-500.webp",
+				"1280": "/photos/ringwood-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"ringwood-east": {
@@ -5033,8 +6527,8 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/ringwood-east-480.webp",
-				"1280": "/photos/ringwood-east-1280.webp"
+				"480": "/photos/ringwood-east-500.webp",
+				"1280": "/photos/ringwood-east-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5051,8 +6545,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/ringwood-north-480.webp",
-				"1280": "/photos/ringwood-north-1280.webp"
+				"480": "/photos/ringwood-north-500.webp",
+				"1280": "/photos/ringwood-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5069,8 +6563,8 @@
 			"width": 800,
 			"height": 600,
 			"variants": {
-				"480": "/photos/ripponlea-480.webp",
-				"1280": "/photos/ripponlea-1280.webp"
+				"480": "/photos/ripponlea-500.webp",
+				"1280": "/photos/ripponlea-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5087,8 +6581,8 @@
 			"width": 3540,
 			"height": 2320,
 			"variants": {
-				"480": "/photos/rockbank-480.webp",
-				"1280": "/photos/rockbank-1280.webp"
+				"480": "/photos/rockbank-500.webp",
+				"1280": "/photos/rockbank-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5105,8 +6599,26 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/rosanna-480.webp",
-				"1280": "/photos/rosanna-1280.webp"
+				"480": "/photos/rosanna-500.webp",
+				"1280": "/photos/rosanna-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"rosebud": {
+			"file": "Rosebud near Rotary Park 2018-05-14.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Rosebud_near_Rotary_Park_2018-05-14.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Tangerineduel",
+			"description": "Rosebud - Point Nepean Road/Nepean Highway from area near Rotary Park.",
+			"width": 4032,
+			"height": 3024,
+			"variants": {
+				"480": "/photos/rosebud-500.webp",
+				"1280": "/photos/rosebud-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5123,8 +6635,8 @@
 			"width": 893,
 			"height": 568,
 			"variants": {
-				"480": "/photos/rowville-480.webp",
-				"1280": "/photos/rowville-1280.webp"
+				"480": "/photos/rowville-500.webp",
+				"1280": "/photos/rowville-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5141,8 +6653,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/roxburgh-park-480.webp",
-				"1280": "/photos/roxburgh-park-1280.webp"
+				"480": "/photos/roxburgh-park-500.webp",
+				"1280": "/photos/roxburgh-park-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5159,8 +6671,8 @@
 			"width": 968,
 			"height": 648,
 			"variants": {
-				"480": "/photos/rye-480.webp",
-				"1280": "/photos/rye-1280.webp"
+				"480": "/photos/rye-500.webp",
+				"1280": "/photos/rye-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5177,8 +6689,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/safety-beach-480.webp",
-				"1280": "/photos/safety-beach-1280.webp"
+				"480": "/photos/safety-beach-500.webp",
+				"1280": "/photos/safety-beach-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5195,12 +6707,12 @@
 			"width": 2005,
 			"height": 1405,
 			"variants": {
-				"480": "/photos/sandringham-480.webp",
-				"1280": "/photos/sandringham-1280.webp"
+				"480": "/photos/sandringham-500.webp",
+				"1280": "/photos/sandringham-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"sassafras": {
@@ -5213,8 +6725,8 @@
 			"width": 1296,
 			"height": 972,
 			"variants": {
-				"480": "/photos/sassafras-480.webp",
-				"1280": "/photos/sassafras-1280.webp"
+				"480": "/photos/sassafras-500.webp",
+				"1280": "/photos/sassafras-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5231,8 +6743,8 @@
 			"width": 4842,
 			"height": 3649,
 			"variants": {
-				"480": "/photos/scoresby-480.webp",
-				"1280": "/photos/scoresby-1280.webp"
+				"480": "/photos/scoresby-500.webp",
+				"1280": "/photos/scoresby-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5249,8 +6761,8 @@
 			"width": 2592,
 			"height": 1944,
 			"variants": {
-				"480": "/photos/seabrook-480.webp",
-				"1280": "/photos/seabrook-1280.webp"
+				"480": "/photos/seabrook-500.webp",
+				"1280": "/photos/seabrook-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5267,8 +6779,8 @@
 			"width": 1600,
 			"height": 1200,
 			"variants": {
-				"480": "/photos/seaford-480.webp",
-				"1280": "/photos/seaford-1280.webp"
+				"480": "/photos/seaford-500.webp",
+				"1280": "/photos/seaford-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5285,8 +6797,8 @@
 			"width": 4032,
 			"height": 1860,
 			"variants": {
-				"480": "/photos/seaholme-480.webp",
-				"1280": "/photos/seaholme-1280.webp"
+				"480": "/photos/seaholme-500.webp",
+				"1280": "/photos/seaholme-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5303,12 +6815,84 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/seddon-480.webp",
-				"1280": "/photos/seddon-1280.webp"
+				"480": "/photos/seddon-500.webp",
+				"1280": "/photos/seddon-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
+			}
+		},
+		"selby": {
+			"file": "Selby Station on Gembrook Railway - July 2023.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Selby_Station_on_Gembrook_Railway_-_July_2023.jpg",
+			"licence": "CC BY-SA 2.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+			"artist": "Philip Mallis",
+			"description": "Selby railway station was opened in May 1904, and named after the local landowner and Shire President W. Selby. The station consists of a short platform and",
+			"width": 5184,
+			"height": 3456,
+			"variants": {
+				"480": "/photos/selby-500.webp",
+				"1280": "/photos/selby-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"seville": {
+			"file": "Warburton rail trail, Seville.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Warburton_rail_trail,_Seville.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "ozzmosis (talk)",
+			"description": "Lilydale to Warburton Rail Trail, Seville, Victoria",
+			"width": 3664,
+			"height": 2062,
+			"variants": {
+				"480": "/photos/seville-500.webp",
+				"1280": "/photos/seville-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"sherbrooke": {
+			"file": "BurnhamBeeches1947.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:BurnhamBeeches1947.jpg",
+			"licence": "Public domain",
+			"licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+			"artist": "Unknown author",
+			"description": "BurnhamBeeches1947",
+			"width": 704,
+			"height": 528,
+			"variants": {
+				"480": "/photos/sherbrooke-500.webp",
+				"1280": "/photos/sherbrooke-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 704
+			}
+		},
+		"shoreham": {
+			"file": "Shoreham Hall.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:Shoreham_Hall.JPG",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Mattinbgn",
+			"description": "Public hall at en:Shoreham, Victoria",
+			"width": 3584,
+			"height": 2368,
+			"variants": {
+				"480": "/photos/shoreham-500.webp",
+				"1280": "/photos/shoreham-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"silvan": {
@@ -5321,8 +6905,26 @@
 			"width": 3648,
 			"height": 2736,
 			"variants": {
-				"480": "/photos/silvan-480.webp",
-				"1280": "/photos/silvan-1280.webp"
+				"480": "/photos/silvan-500.webp",
+				"1280": "/photos/silvan-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"smiths-gully": {
+			"file": "Smiths Gully General Store.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Smiths_Gully_General_Store.jpg",
+			"licence": "CC BY 2.5",
+			"licenceUrl": "https://creativecommons.org/licenses/by/2.5/",
+			"artist": "Melburnian",
+			"description": "Smiths Gully General Store, Smiths Gully, Victoria, Australia.",
+			"width": 1392,
+			"height": 1000,
+			"variants": {
+				"480": "/photos/smiths-gully-500.webp",
+				"1280": "/photos/smiths-gully-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5339,8 +6941,26 @@
 			"width": 2048,
 			"height": 1536,
 			"variants": {
-				"480": "/photos/somers-480.webp",
-				"1280": "/photos/somers-1280.webp"
+				"480": "/photos/somers-500.webp",
+				"1280": "/photos/somers-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"somerton": {
+			"file": "8171Somerton.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:8171Somerton.jpg",
+			"licence": "Public domain",
+			"licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+			"artist": "Alex1991 (en.wikipedia)",
+			"description": "8171 at Somerton, Victoria.",
+			"width": 1600,
+			"height": 1200,
+			"variants": {
+				"480": "/photos/somerton-500.webp",
+				"1280": "/photos/somerton-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5357,8 +6977,8 @@
 			"width": 1171,
 			"height": 526,
 			"variants": {
-				"480": "/photos/somerville-480.webp",
-				"1280": "/photos/somerville-1280.webp"
+				"480": "/photos/somerville-500.webp",
+				"1280": "/photos/somerville-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5375,8 +6995,8 @@
 			"width": 800,
 			"height": 450,
 			"variants": {
-				"480": "/photos/sorrento-480.webp",
-				"1280": "/photos/sorrento-1280.webp"
+				"480": "/photos/sorrento-500.webp",
+				"1280": "/photos/sorrento-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5393,8 +7013,8 @@
 			"width": 2911,
 			"height": 2183,
 			"variants": {
-				"480": "/photos/south-kingsville-480.webp",
-				"1280": "/photos/south-kingsville-1280.webp"
+				"480": "/photos/south-kingsville-500.webp",
+				"1280": "/photos/south-kingsville-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5411,12 +7031,12 @@
 			"width": 5016,
 			"height": 3240,
 			"variants": {
-				"480": "/photos/south-melbourne-480.webp",
-				"1280": "/photos/south-melbourne-1280.webp"
+				"480": "/photos/south-melbourne-500.webp",
+				"1280": "/photos/south-melbourne-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"south-morang": {
@@ -5429,8 +7049,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/south-morang-480.webp",
-				"1280": "/photos/south-morang-1280.webp"
+				"480": "/photos/south-morang-500.webp",
+				"1280": "/photos/south-morang-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5447,12 +7067,12 @@
 			"width": 3648,
 			"height": 2736,
 			"variants": {
-				"480": "/photos/south-wharf-480.webp",
-				"1280": "/photos/south-wharf-1280.webp"
+				"480": "/photos/south-wharf-500.webp",
+				"1280": "/photos/south-wharf-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"south-yarra": {
@@ -5465,12 +7085,12 @@
 			"width": 7254,
 			"height": 4534,
 			"variants": {
-				"480": "/photos/south-yarra-480.webp",
-				"1280": "/photos/south-yarra-1280.webp"
+				"480": "/photos/south-yarra-500.webp",
+				"1280": "/photos/south-yarra-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"southbank": {
@@ -5483,12 +7103,12 @@
 			"width": 1491,
 			"height": 880,
 			"variants": {
-				"480": "/photos/southbank-480.webp",
-				"1280": "/photos/southbank-1280.webp"
+				"480": "/photos/southbank-500.webp",
+				"1280": "/photos/southbank-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"spotswood": {
@@ -5501,8 +7121,8 @@
 			"width": 3888,
 			"height": 1688,
 			"variants": {
-				"480": "/photos/spotswood-480.webp",
-				"1280": "/photos/spotswood-1280.webp"
+				"480": "/photos/spotswood-500.webp",
+				"1280": "/photos/spotswood-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5519,8 +7139,8 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/springvale-480.webp",
-				"1280": "/photos/springvale-1280.webp"
+				"480": "/photos/springvale-500.webp",
+				"1280": "/photos/springvale-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5537,8 +7157,8 @@
 			"width": 6016,
 			"height": 4000,
 			"variants": {
-				"480": "/photos/st-albans-480.webp",
-				"1280": "/photos/st-albans-1280.webp"
+				"480": "/photos/st-albans-500.webp",
+				"1280": "/photos/st-albans-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5555,8 +7175,8 @@
 			"width": 1593,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/st-andrews-480.webp",
-				"1280": "/photos/st-andrews-1280.webp"
+				"480": "/photos/st-andrews-500.webp",
+				"1280": "/photos/st-andrews-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5573,8 +7193,8 @@
 			"width": 1200,
 			"height": 900,
 			"variants": {
-				"480": "/photos/st-andrews-beach-480.webp",
-				"1280": "/photos/st-andrews-beach-1280.webp"
+				"480": "/photos/st-andrews-beach-500.webp",
+				"1280": "/photos/st-andrews-beach-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5591,8 +7211,8 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/st-helena-480.webp",
-				"1280": "/photos/st-helena-1280.webp"
+				"480": "/photos/st-helena-500.webp",
+				"1280": "/photos/st-helena-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5609,12 +7229,12 @@
 			"width": 6720,
 			"height": 4480,
 			"variants": {
-				"480": "/photos/st-kilda-480.webp",
-				"1280": "/photos/st-kilda-1280.webp"
+				"480": "/photos/st-kilda-500.webp",
+				"1280": "/photos/st-kilda-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"st-kilda-east": {
@@ -5627,8 +7247,8 @@
 			"width": 574,
 			"height": 548,
 			"variants": {
-				"480": "/photos/st-kilda-east-480.webp",
-				"1280": "/photos/st-kilda-east-1280.webp"
+				"480": "/photos/st-kilda-east-500.webp",
+				"1280": "/photos/st-kilda-east-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5645,12 +7265,66 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/st-kilda-west-480.webp",
-				"1280": "/photos/st-kilda-west-1280.webp"
+				"480": "/photos/st-kilda-west-500.webp",
+				"1280": "/photos/st-kilda-west-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
+			}
+		},
+		"steels-creek": {
+			"file": "Steels Creek Road.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Steels_Creek_Road.jpg",
+			"licence": "CC BY 2.5",
+			"licenceUrl": "https://creativecommons.org/licenses/by/2.5/",
+			"artist": "Melburnian",
+			"description": "Steels Creek Road, Steels Creek, Victoria, Australia.",
+			"width": 1362,
+			"height": 1000,
+			"variants": {
+				"480": "/photos/steels-creek-500.webp",
+				"1280": "/photos/steels-creek-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"strathewen": {
+			"file": "CSIRO ScienceImage 10407 Eucalypt regrowth after Black Saturday bushfires.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_10407_Eucalypt_regrowth_after_Black_Saturday_bushfires.jpg",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Robert Kerton, CSIRO",
+			"description": "Epicormic regrowth from bark of Eucalypt, four months after Black Saturday bushfires, Strathewen, Victoria.",
+			"width": 1771,
+			"height": 2657,
+			"variants": {
+				"480": "/photos/strathewen-500.webp",
+				"1280": "/photos/strathewen-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"strathmore": {
+			"file": "Strathmore Northbound View.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Strathmore_Northbound_View.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Bananabones",
+			"description": "Northbound view of Strathmore station from Platform 2. December 2022.",
+			"width": 6960,
+			"height": 4640,
+			"variants": {
+				"480": "/photos/strathmore-500.webp",
+				"1280": "/photos/strathmore-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"strathtulloh": {
@@ -5663,8 +7337,8 @@
 			"width": 5340,
 			"height": 3613,
 			"variants": {
-				"480": "/photos/strathtulloh-480.webp",
-				"1280": "/photos/strathtulloh-1280.webp"
+				"480": "/photos/strathtulloh-500.webp",
+				"1280": "/photos/strathtulloh-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5681,8 +7355,8 @@
 			"width": 2288,
 			"height": 1712,
 			"variants": {
-				"480": "/photos/sunbury-480.webp",
-				"1280": "/photos/sunbury-1280.webp"
+				"480": "/photos/sunbury-500.webp",
+				"1280": "/photos/sunbury-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5699,12 +7373,12 @@
 			"width": 2204,
 			"height": 2204,
 			"variants": {
-				"480": "/photos/sunshine-480.webp",
-				"1280": "/photos/sunshine-1280.webp"
+				"480": "/photos/sunshine-500.webp",
+				"1280": "/photos/sunshine-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"sunshine-north": {
@@ -5717,8 +7391,8 @@
 			"width": 1600,
 			"height": 1067,
 			"variants": {
-				"480": "/photos/sunshine-north-480.webp",
-				"1280": "/photos/sunshine-north-1280.webp"
+				"480": "/photos/sunshine-north-500.webp",
+				"1280": "/photos/sunshine-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5735,8 +7409,8 @@
 			"width": 3840,
 			"height": 2160,
 			"variants": {
-				"480": "/photos/sunshine-west-480.webp",
-				"1280": "/photos/sunshine-west-1280.webp"
+				"480": "/photos/sunshine-west-500.webp",
+				"1280": "/photos/sunshine-west-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5753,8 +7427,8 @@
 			"width": 894,
 			"height": 634,
 			"variants": {
-				"480": "/photos/surrey-hills-480.webp",
-				"1280": "/photos/surrey-hills-1280.webp"
+				"480": "/photos/surrey-hills-500.webp",
+				"1280": "/photos/surrey-hills-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5771,8 +7445,8 @@
 			"width": 2288,
 			"height": 1712,
 			"variants": {
-				"480": "/photos/sydenham-480.webp",
-				"1280": "/photos/sydenham-1280.webp"
+				"480": "/photos/sydenham-500.webp",
+				"1280": "/photos/sydenham-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5789,8 +7463,26 @@
 			"width": 3902,
 			"height": 5200,
 			"variants": {
-				"480": "/photos/tarneit-480.webp",
-				"1280": "/photos/tarneit-1280.webp"
+				"480": "/photos/tarneit-500.webp",
+				"1280": "/photos/tarneit-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"tarrawarra": {
+			"file": "TarraWarra Estate vineyard.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:TarraWarra_Estate_vineyard.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "John Vandenberg",
+			"description": "TarraWarra Estate vineyard",
+			"width": 3472,
+			"height": 2604,
+			"variants": {
+				"480": "/photos/tarrawarra-500.webp",
+				"1280": "/photos/tarrawarra-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5807,8 +7499,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/taylors-hill-480.webp",
-				"1280": "/photos/taylors-hill-1280.webp"
+				"480": "/photos/taylors-hill-500.webp",
+				"1280": "/photos/taylors-hill-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5825,8 +7517,8 @@
 			"width": 2043,
 			"height": 1063,
 			"variants": {
-				"480": "/photos/taylors-lakes-480.webp",
-				"1280": "/photos/taylors-lakes-1280.webp"
+				"480": "/photos/taylors-lakes-500.webp",
+				"1280": "/photos/taylors-lakes-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5843,8 +7535,8 @@
 			"width": 5543,
 			"height": 3700,
 			"variants": {
-				"480": "/photos/tecoma-480.webp",
-				"1280": "/photos/tecoma-1280.webp"
+				"480": "/photos/tecoma-500.webp",
+				"1280": "/photos/tecoma-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5861,8 +7553,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/templestowe-480.webp",
-				"1280": "/photos/templestowe-1280.webp"
+				"480": "/photos/templestowe-500.webp",
+				"1280": "/photos/templestowe-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5879,8 +7571,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/templestowe-lower-480.webp",
-				"1280": "/photos/templestowe-lower-1280.webp"
+				"480": "/photos/templestowe-lower-500.webp",
+				"1280": "/photos/templestowe-lower-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5897,8 +7589,8 @@
 			"width": 4032,
 			"height": 2268,
 			"variants": {
-				"480": "/photos/the-basin-480.webp",
-				"1280": "/photos/the-basin-1280.webp"
+				"480": "/photos/the-basin-500.webp",
+				"1280": "/photos/the-basin-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5915,8 +7607,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/thomastown-480.webp",
-				"1280": "/photos/thomastown-1280.webp"
+				"480": "/photos/thomastown-500.webp",
+				"1280": "/photos/thomastown-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5933,12 +7625,12 @@
 			"width": 4000,
 			"height": 2250,
 			"variants": {
-				"480": "/photos/thornbury-480.webp",
-				"1280": "/photos/thornbury-1280.webp"
+				"480": "/photos/thornbury-500.webp",
+				"1280": "/photos/thornbury-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"thornhill-park": {
@@ -5951,8 +7643,26 @@
 			"width": 5632,
 			"height": 3696,
 			"variants": {
-				"480": "/photos/thornhill-park-480.webp",
-				"1280": "/photos/thornhill-park-1280.webp"
+				"480": "/photos/thornhill-park-500.webp",
+				"1280": "/photos/thornhill-park-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"toolangi": {
+			"file": "Toolangi township from the air in June 2020.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Toolangi_township_from_the_air_in_June_2020.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Bob T",
+			"description": "Toolangi from the air in June 2020",
+			"width": 4000,
+			"height": 2250,
+			"variants": {
+				"480": "/photos/toolangi-500.webp",
+				"1280": "/photos/toolangi-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5969,8 +7679,8 @@
 			"width": 5637,
 			"height": 3691,
 			"variants": {
-				"480": "/photos/toolern-vale-480.webp",
-				"1280": "/photos/toolern-vale-1280.webp"
+				"480": "/photos/toolern-vale-500.webp",
+				"1280": "/photos/toolern-vale-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -5987,8 +7697,8 @@
 			"width": 1333,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/tooradin-480.webp",
-				"1280": "/photos/tooradin-1280.webp"
+				"480": "/photos/tooradin-500.webp",
+				"1280": "/photos/tooradin-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6005,12 +7715,30 @@
 			"width": 2592,
 			"height": 1944,
 			"variants": {
-				"480": "/photos/toorak-480.webp",
-				"1280": "/photos/toorak-1280.webp"
+				"480": "/photos/toorak-500.webp",
+				"1280": "/photos/toorak-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
+			}
+		},
+		"toorongo": {
+			"file": "Tooronga Falls - Noojee, Victoria, Australia (15069688970).jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Tooronga_Falls_-_Noojee,_Victoria,_Australia_(15069688970).jpg",
+			"licence": "CC BY 2.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+			"artist": "Rexness",
+			"description": "The Toorongo Falls Reserve is situated 100 kms east of Melbourne, north of the town of Noojee in Gippsland. A beautiful walk through tall wet forest takes in",
+			"width": 2700,
+			"height": 1800,
+			"variants": {
+				"480": "/photos/toorongo-500.webp",
+				"1280": "/photos/toorongo-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"tootgarook": {
@@ -6023,8 +7751,26 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/tootgarook-480.webp",
-				"1280": "/photos/tootgarook-1280.webp"
+				"480": "/photos/tootgarook-500.webp",
+				"1280": "/photos/tootgarook-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"tottenham": {
+			"file": "Tottenham railway station Platform 2 (western view)(21 January 2026).jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Tottenham_railway_station_Platform_2_(western_view)(21_January_2026).jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "PEPSI697",
+			"description": "Westbound view from Platform 2 at Tottenham railway station, showing the station seating, bike racks and station building. Tottenham Yard can be seen to the",
+			"width": 4032,
+			"height": 3024,
+			"variants": {
+				"480": "/photos/tottenham-500.webp",
+				"1280": "/photos/tottenham-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6041,8 +7787,8 @@
 			"width": 4000,
 			"height": 3000,
 			"variants": {
-				"480": "/photos/travancore-480.webp",
-				"1280": "/photos/travancore-1280.webp"
+				"480": "/photos/travancore-500.webp",
+				"1280": "/photos/travancore-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6059,8 +7805,26 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/truganina-480.webp",
-				"1280": "/photos/truganina-1280.webp"
+				"480": "/photos/truganina-500.webp",
+				"1280": "/photos/truganina-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"tuerong": {
+			"file": "Devilbend aerial.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Devilbend_aerial.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Smartiejl",
+			"description": "Devilbend Reservoir - aerial towards the south",
+			"width": 1920,
+			"height": 1080,
+			"variants": {
+				"480": "/photos/tuerong-500.webp",
+				"1280": "/photos/tuerong-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6077,8 +7841,8 @@
 			"width": 3840,
 			"height": 2160,
 			"variants": {
-				"480": "/photos/tullamarine-480.webp",
-				"1280": "/photos/tullamarine-1280.webp"
+				"480": "/photos/tullamarine-500.webp",
+				"1280": "/photos/tullamarine-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6095,8 +7859,44 @@
 			"width": 5712,
 			"height": 4284,
 			"variants": {
-				"480": "/photos/tyabb-480.webp",
-				"1280": "/photos/tyabb-1280.webp"
+				"480": "/photos/tyabb-500.webp",
+				"1280": "/photos/tyabb-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"tynong": {
+			"file": "Tynong Railway Station, Victoria.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Tynong_Railway_Station,_Victoria.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Brad F 89",
+			"description": "Photo of the platform at Tynong, Victoria.",
+			"width": 2592,
+			"height": 1944,
+			"variants": {
+				"480": "/photos/tynong-500.webp",
+				"1280": "/photos/tynong-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"tynong-north": {
+			"file": "Sunset on the M1 in Tynong North.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Sunset_on_the_M1_in_Tynong_North.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "100percent ballerina",
+			"description": "Sunset on the Princes Freeway (M1) in Tynong North, Victoria",
+			"width": 4032,
+			"height": 3024,
+			"variants": {
+				"480": "/photos/tynong-north-500.webp",
+				"1280": "/photos/tynong-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6113,8 +7913,8 @@
 			"width": 3637,
 			"height": 2433,
 			"variants": {
-				"480": "/photos/upper-ferntree-gully-480.webp",
-				"1280": "/photos/upper-ferntree-gully-1280.webp"
+				"480": "/photos/upper-ferntree-gully-500.webp",
+				"1280": "/photos/upper-ferntree-gully-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6131,8 +7931,8 @@
 			"width": 6016,
 			"height": 4016,
 			"variants": {
-				"480": "/photos/upwey-480.webp",
-				"1280": "/photos/upwey-1280.webp"
+				"480": "/photos/upwey-500.webp",
+				"1280": "/photos/upwey-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6149,8 +7949,8 @@
 			"width": 5184,
 			"height": 3456,
 			"variants": {
-				"480": "/photos/vermont-south-480.webp",
-				"1280": "/photos/vermont-south-1280.webp"
+				"480": "/photos/vermont-south-500.webp",
+				"1280": "/photos/vermont-south-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6167,8 +7967,8 @@
 			"width": 3648,
 			"height": 2536,
 			"variants": {
-				"480": "/photos/viewbank-480.webp",
-				"1280": "/photos/viewbank-1280.webp"
+				"480": "/photos/viewbank-500.webp",
+				"1280": "/photos/viewbank-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6185,8 +7985,26 @@
 			"width": 2592,
 			"height": 1944,
 			"variants": {
-				"480": "/photos/wandin-north-480.webp",
-				"1280": "/photos/wandin-north-1280.webp"
+				"480": "/photos/wandin-north-500.webp",
+				"1280": "/photos/wandin-north-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"wantirna": {
+			"file": "The Dandenong Ranges from Wantirna.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:The_Dandenong_Ranges_from_Wantirna.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Bob T",
+			"description": "the Dandenong Ranges from Wantirna",
+			"width": 4000,
+			"height": 2250,
+			"variants": {
+				"480": "/photos/wantirna-500.webp",
+				"1280": "/photos/wantirna-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6203,8 +8021,8 @@
 			"width": 3535,
 			"height": 2271,
 			"variants": {
-				"480": "/photos/wantirna-south-480.webp",
-				"1280": "/photos/wantirna-south-1280.webp"
+				"480": "/photos/wantirna-south-500.webp",
+				"1280": "/photos/wantirna-south-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6221,8 +8039,26 @@
 			"width": 3888,
 			"height": 2035,
 			"variants": {
-				"480": "/photos/warburton-480.webp",
-				"1280": "/photos/warburton-1280.webp"
+				"480": "/photos/warburton-500.webp",
+				"1280": "/photos/warburton-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"warneet": {
+			"file": "Warneet Jetty.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Warneet_Jetty.jpg",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Melburnian",
+			"description": "Jetty, Warneet, Victoria, Australia",
+			"width": 1333,
+			"height": 1000,
+			"variants": {
+				"480": "/photos/warneet-500.webp",
+				"1280": "/photos/warneet-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6239,8 +8075,8 @@
 			"width": 2048,
 			"height": 1536,
 			"variants": {
-				"480": "/photos/warrandyte-480.webp",
-				"1280": "/photos/warrandyte-1280.webp"
+				"480": "/photos/warrandyte-500.webp",
+				"1280": "/photos/warrandyte-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6257,8 +8093,8 @@
 			"width": 1806,
 			"height": 1179,
 			"variants": {
-				"480": "/photos/warranwood-480.webp",
-				"1280": "/photos/warranwood-1280.webp"
+				"480": "/photos/warranwood-500.webp",
+				"1280": "/photos/warranwood-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6275,8 +8111,8 @@
 			"width": 3264,
 			"height": 2448,
 			"variants": {
-				"480": "/photos/waterways-480.webp",
-				"1280": "/photos/waterways-1280.webp"
+				"480": "/photos/waterways-500.webp",
+				"1280": "/photos/waterways-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6293,8 +8129,8 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/watsonia-480.webp",
-				"1280": "/photos/watsonia-1280.webp"
+				"480": "/photos/watsonia-500.webp",
+				"1280": "/photos/watsonia-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6311,8 +8147,26 @@
 			"width": 8192,
 			"height": 3308,
 			"variants": {
-				"480": "/photos/watsonia-north-480.webp",
-				"1280": "/photos/watsonia-north-1280.webp"
+				"480": "/photos/watsonia-north-500.webp",
+				"1280": "/photos/watsonia-north-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"wattle-glen": {
+			"file": "Wattle Glen station.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Wattle_Glen_station.jpg",
+			"licence": "CC BY-SA 4.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"artist": "Thebusofdoom",
+			"description": "Looking in the down direction",
+			"width": 6016,
+			"height": 4000,
+			"variants": {
+				"480": "/photos/wattle-glen-500.webp",
+				"1280": "/photos/wattle-glen-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6329,8 +8183,8 @@
 			"width": 5379,
 			"height": 3646,
 			"variants": {
-				"480": "/photos/weir-views-480.webp",
-				"1280": "/photos/weir-views-1280.webp"
+				"480": "/photos/weir-views-500.webp",
+				"1280": "/photos/weir-views-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6347,12 +8201,30 @@
 			"width": 800,
 			"height": 600,
 			"variants": {
-				"480": "/photos/werribee-480.webp",
-				"1280": "/photos/werribee-1280.webp"
+				"480": "/photos/werribee-500.webp",
+				"1280": "/photos/werribee-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
 				"1280": 800
+			}
+		},
+		"werribee-south": {
+			"file": "Werribee-South-Beach-01.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:Werribee-South-Beach-01.JPG",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Kingpomba",
+			"description": "Photograph of Werribee South beach",
+			"width": 3264,
+			"height": 2448,
+			"variants": {
+				"480": "/photos/werribee-south-500.webp",
+				"1280": "/photos/werribee-south-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		},
 		"wesburn": {
@@ -6365,8 +8237,8 @@
 			"width": 3872,
 			"height": 2592,
 			"variants": {
-				"480": "/photos/wesburn-480.webp",
-				"1280": "/photos/wesburn-1280.webp"
+				"480": "/photos/wesburn-500.webp",
+				"1280": "/photos/wesburn-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6383,8 +8255,8 @@
 			"width": 4032,
 			"height": 3024,
 			"variants": {
-				"480": "/photos/west-footscray-480.webp",
-				"1280": "/photos/west-footscray-1280.webp"
+				"480": "/photos/west-footscray-500.webp",
+				"1280": "/photos/west-footscray-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6401,12 +8273,12 @@
 			"width": 1800,
 			"height": 1200,
 			"variants": {
-				"480": "/photos/west-melbourne-480.webp",
-				"1280": "/photos/west-melbourne-1280.webp"
+				"480": "/photos/west-melbourne-500.webp",
+				"1280": "/photos/west-melbourne-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"westmeadows": {
@@ -6419,8 +8291,8 @@
 			"width": 1998,
 			"height": 1209,
 			"variants": {
-				"480": "/photos/westmeadows-480.webp",
-				"1280": "/photos/westmeadows-1280.webp"
+				"480": "/photos/westmeadows-500.webp",
+				"1280": "/photos/westmeadows-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6437,8 +8309,8 @@
 			"width": 2592,
 			"height": 1944,
 			"variants": {
-				"480": "/photos/wheelers-hill-480.webp",
-				"1280": "/photos/wheelers-hill-1280.webp"
+				"480": "/photos/wheelers-hill-500.webp",
+				"1280": "/photos/wheelers-hill-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6455,8 +8327,44 @@
 			"width": 2272,
 			"height": 1704,
 			"variants": {
-				"480": "/photos/whittlesea-480.webp",
-				"1280": "/photos/whittlesea-1280.webp"
+				"480": "/photos/whittlesea-500.webp",
+				"1280": "/photos/whittlesea-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"wildwood": {
+			"file": "Wildwood Road Bridge 001.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:Wildwood_Road_Bridge_001.JPG",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Mattinbgn (talk · contribs)",
+			"description": "Wildwood Road Bridge at Wildwood, Victoria",
+			"width": 6016,
+			"height": 4000,
+			"variants": {
+				"480": "/photos/wildwood-500.webp",
+				"1280": "/photos/wildwood-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"williams-landing": {
+			"file": "Overton Road, Williams Landing.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Overton_Road,_Williams_Landing.jpg",
+			"licence": "CC BY-SA 2.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+			"artist": "Philip Mallis",
+			"description": "Overton Road, Williams Landing",
+			"width": 3264,
+			"height": 2448,
+			"variants": {
+				"480": "/photos/williams-landing-500.webp",
+				"1280": "/photos/williams-landing-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6473,12 +8381,12 @@
 			"width": 2304,
 			"height": 1728,
 			"variants": {
-				"480": "/photos/williamstown-480.webp",
-				"1280": "/photos/williamstown-1280.webp"
+				"480": "/photos/williamstown-500.webp",
+				"1280": "/photos/williamstown-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"williamstown-north": {
@@ -6491,8 +8399,8 @@
 			"width": 2241,
 			"height": 1681,
 			"variants": {
-				"480": "/photos/williamstown-north-480.webp",
-				"1280": "/photos/williamstown-north-1280.webp"
+				"480": "/photos/williamstown-north-500.webp",
+				"1280": "/photos/williamstown-north-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6509,12 +8417,12 @@
 			"width": 2560,
 			"height": 1920,
 			"variants": {
-				"480": "/photos/windsor-480.webp",
-				"1280": "/photos/windsor-1280.webp"
+				"480": "/photos/windsor-500.webp",
+				"1280": "/photos/windsor-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
 			}
 		},
 		"wollert": {
@@ -6527,8 +8435,8 @@
 			"width": 693,
 			"height": 455,
 			"variants": {
-				"480": "/photos/wollert-480.webp",
-				"1280": "/photos/wollert-1280.webp"
+				"480": "/photos/wollert-500.webp",
+				"1280": "/photos/wollert-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6545,8 +8453,26 @@
 			"width": 1332,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/wonga-park-480.webp",
-				"1280": "/photos/wonga-park-1280.webp"
+				"480": "/photos/wonga-park-500.webp",
+				"1280": "/photos/wonga-park-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"woodstock": {
+			"file": "Woodstock Merriang Rd.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Woodstock_Merriang_Rd.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Graeme Bartlett",
+			"description": "Woodstock Merriang Rd in Victoria Australia, aerial view from north west",
+			"width": 2288,
+			"height": 1712,
+			"variants": {
+				"480": "/photos/woodstock-500.webp",
+				"1280": "/photos/woodstock-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6563,8 +8489,8 @@
 			"width": 3456,
 			"height": 2592,
 			"variants": {
-				"480": "/photos/woori-yallock-480.webp",
-				"1280": "/photos/woori-yallock-1280.webp"
+				"480": "/photos/woori-yallock-500.webp",
+				"1280": "/photos/woori-yallock-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6581,8 +8507,8 @@
 			"width": 6016,
 			"height": 4000,
 			"variants": {
-				"480": "/photos/wyndham-vale-480.webp",
-				"1280": "/photos/wyndham-vale-1280.webp"
+				"480": "/photos/wyndham-vale-500.webp",
+				"1280": "/photos/wyndham-vale-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6599,8 +8525,26 @@
 			"width": 8192,
 			"height": 3320,
 			"variants": {
-				"480": "/photos/yallambie-480.webp",
-				"1280": "/photos/yallambie-1280.webp"
+				"480": "/photos/yallambie-500.webp",
+				"1280": "/photos/yallambie-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
+			}
+		},
+		"yan-yean": {
+			"file": "Yan Yean Reservoir.jpg",
+			"page": "https://commons.wikimedia.org/wiki/File:Yan_Yean_Reservoir.jpg",
+			"licence": "CC BY-SA 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+			"artist": "Graeme Bartlett",
+			"description": "Yan Yean Reservoir in Victoria view from North. Yan Yean village is in the background behind the reservoir",
+			"width": 1516,
+			"height": 754,
+			"variants": {
+				"480": "/photos/yan-yean-500.webp",
+				"1280": "/photos/yan-yean-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6617,8 +8561,8 @@
 			"width": 1496,
 			"height": 1000,
 			"variants": {
-				"480": "/photos/yarra-glen-480.webp",
-				"1280": "/photos/yarra-glen-1280.webp"
+				"480": "/photos/yarra-glen-500.webp",
+				"1280": "/photos/yarra-glen-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6635,8 +8579,8 @@
 			"width": 7902,
 			"height": 3162,
 			"variants": {
-				"480": "/photos/yarra-junction-480.webp",
-				"1280": "/photos/yarra-junction-1280.webp"
+				"480": "/photos/yarra-junction-500.webp",
+				"1280": "/photos/yarra-junction-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6653,8 +8597,8 @@
 			"width": 6016,
 			"height": 4000,
 			"variants": {
-				"480": "/photos/yarrambat-480.webp",
-				"1280": "/photos/yarrambat-1280.webp"
+				"480": "/photos/yarrambat-500.webp",
+				"1280": "/photos/yarrambat-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
@@ -6671,12 +8615,30 @@
 			"width": 4000,
 			"height": 3000,
 			"variants": {
-				"480": "/photos/yarraville-480.webp",
-				"1280": "/photos/yarraville-1280.webp"
+				"480": "/photos/yarraville-500.webp",
+				"1280": "/photos/yarraville-960.webp"
 			},
 			"variantWidths": {
 				"480": 500,
-				"1280": 1280
+				"1280": 960
+			}
+		},
+		"yering": {
+			"file": "Yering Primary School.JPG",
+			"page": "https://commons.wikimedia.org/wiki/File:Yering_Primary_School.JPG",
+			"licence": "CC BY 3.0",
+			"licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+			"artist": "Mattinbgn (talk · contribs)",
+			"description": "Yering Primary school at Yering, Victoria",
+			"width": 3664,
+			"height": 2444,
+			"variants": {
+				"480": "/photos/yering-500.webp",
+				"1280": "/photos/yering-960.webp"
+			},
+			"variantWidths": {
+				"480": 500,
+				"1280": 960
 			}
 		}
 	}

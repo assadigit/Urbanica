@@ -49,7 +49,11 @@ export const USER_AGENT =
 	process.env.URBANICA_MEDIA_UA ??
 	`UrbanicaMediaBot/1.0 (https://github.com/assadigit/Urbanica; ${process.env.URBANICA_MEDIA_CONTACT ?? "urbanica@atomicmail.io"})`;
 
-const API_HOSTS = Object.freeze({ enwiki: "https://en.wikipedia.org", commons: "https://commons.wikimedia.org" });
+const API_HOSTS = Object.freeze({
+	enwiki: "https://en.wikipedia.org",
+	commons: "https://commons.wikimedia.org",
+	wikidata: "https://www.wikidata.org",
+});
 
 /* ---- shared rate log ---- */
 
@@ -298,7 +302,93 @@ export async function categoryFiles(categoryName, { limit = 200 } = {}) {
 	return { files: (body.query?.categorymembers ?? []).map((m) => m.title.replace(/^File:/, "")), error: null };
 }
 
-/** Download a binary (thumbnail) to `rel` under the project root. Retries like every request. */
+/**
+ * Wikidata item ids (Q…) of many Wikipedia titles in one request (≤ 50;
+ * callers batch):
+ * a Map of the requested title → the id, or null when the page is missing
+ * or has no item. Redirects are followed like pageImages does.
+ */
+export async function wikibaseItems(titles) {
+	const body = await apiGet("enwiki", {
+		action: "query",
+		titles: titles.join("|"),
+		prop: "pageprops",
+		ppprop: "wikibase_item",
+		redirects: "1",
+	});
+	if (body.error) throw new Error(`pageprops: ${JSON.stringify(body.error)}`);
+	const query = body.query ?? {};
+	const resolved = new Map(titles.map((t) => [t, t]));
+	for (const { from, to } of [...(query.normalized ?? []), ...(query.redirects ?? [])]) {
+		for (const [k, v] of resolved) if (v === from) resolved.set(k, to);
+	}
+	const byTitle = new Map((query.pages ?? []).map((p) => [p.title, p]));
+	const out = new Map();
+	for (const requested of titles) {
+		const page = byTitle.get(resolved.get(requested));
+		out.set(requested, page?.pageprops?.wikibase_item ?? null);
+	}
+	return out;
+}
+
+/**
+ * The Commons category (P373) of many Wikidata items in one request
+ * (≤ 50 ids): a Map of the id → the category name without "Category:", or
+ * null when the item has none.
+ */
+export async function commonsCategories(itemIds) {
+	const body = await apiGet("wikidata", {
+		action: "wbgetentities",
+		ids: itemIds.join("|"),
+		props: "claims",
+		languages: "en",
+	});
+	if (body.error) throw new Error(`wbgetentities: ${JSON.stringify(body.error)}`);
+	const out = new Map();
+	for (const id of itemIds) {
+		const claims = body.entities?.[id]?.claims?.P373;
+		const value = claims?.[0]?.mainsnak?.datavalue?.value;
+		out.set(id, typeof value === "string" && value ? value : null);
+	}
+	return out;
+}
+
+/**
+ * Commons full-text search over file pages (namespace File): the names
+ * (without "File:") of the best `limit` matches of `term`. The search
+ * backend answers "cirrussearch-too-busy-error" under load; the call
+ * waits `busyWaitMs` (growing) and tries again up to `tries` times, and
+ * resolves { files, error } — an error only when it stayed busy.
+ */
+export async function commonsSearch(
+	term,
+	{ limit = 50, tries = 8, busyWaitMs = 4_000 } = {},
+) {
+	const url = `https://commons.wikimedia.org/w/api.php?${new URLSearchParams({
+		action: "query",
+		list: "search",
+		srsearch: term,
+		srnamespace: "6",
+		srlimit: String(limit),
+		format: "json",
+		formatversion: "2",
+		maxlag: "5",
+	})}`;
+	for (let attempt = 1; attempt <= tries; attempt++) {
+		const body = await (await politeFetch(url)).json();
+		if (body.error?.code === "cirrussearch-too-busy-error") {
+			log(`commons search busy (${attempt}/${tries}): ${term}`);
+			await sleep(busyWaitMs * attempt);
+			continue;
+		}
+		if (body.error) return { files: [], error: body.error };
+		return {
+			files: (body.query?.search ?? []).map((m) => m.title.replace(/^File:/, "")),
+			error: null,
+		};
+	}
+	return { files: [], error: { code: "cirrussearch-too-busy-error" } };
+}
 export async function download(url, rel) {
 	const response = await politeFetch(url, { headers: { Accept: "image/*,*/*;q=0.5" } });
 	if (response.status === 404) return { ok: false, status: 404, rel };
