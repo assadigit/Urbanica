@@ -41,7 +41,8 @@ describe("detail colour tokens (CONTRACTS-DETAIL §7)", () => {
 		expect(css).toContain(`${token}: ${value};`);
 	});
 
-	it("defines the small-park green, whose value Agent B calibrates (one step lighter than the Vicmap park green)", () => {
-		expect(css).toMatch(/--u-detail-park-small: #[0-9a-f]{6};/);
+	it("pins the small-park green to Agent B's calibrated value (read from the drawn detail-park fill, 30 December 2026)", () => {
+		// pinned, not patterned: the legend swatch must not drift from the map
+		expect(css).toContain("--u-detail-park-small: #d5e9cb;");
 	});
 });
