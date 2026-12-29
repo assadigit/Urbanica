@@ -1,5 +1,50 @@
 # QA Report — Geographic Integrity & Map Experience pack (Agent E)
 
+
+## Map-detail round — Session 3 (2026-12-30): the camera fix, the post-B rerun, the retirement
+
+**Tree.** `agent/e-qa` = the Session-2 tip `80dc6cf5` + `origin/integration/map-detail` `c30adba3` merged (B's #78 fix, C's #74, A's #73, the closing record, the `detail-taxi-label` contract blessing) + this session's commits.
+
+### The camera model (the closing record's E item, fixed)
+
+The finding: the fly-to-centre camera centres its target at the FREE-area centre (desktop (830, 435)); composing the ±1-zoom button steps about the canvas centre — geometrically correct, MapLibre eases around the map's own centre — pushed every sampled point off-screen (B's measurement: the CBD point at (830, 435) lands at (2160, 680) after three steps).
+
+The fix (in `tests/e2e/detail.ts`): after the landing, a real drag moves the target onto the CANVAS centre — a synthetic mousedown → mousemove → mouseup sequence with the buttons state (MapLibre's drag handler cancels a move whose buttons flag reads 0; a Playwright CDP drag is ignored by this build entirely — both measured). The camera's geographic centre then IS the target: the zoom steps keep it at the canvas centre, the composition about the canvas centre is exact, and the fixture samples around the target stay on-screen. `centreCamera` also gained a `centreOn` argument: the view centres wherever a gate needs its samples (the road gate centres the samples' centroid). No `ZoomButtons zoomIn({around})` anchor needed in the app — B's matching option, closed as unnecessary.
+
+Validated: the centred camera agrees with the app's own DOM placement of the centre marker within **2 px** (the gate now checks the anchor marker — the full marker fit needs ≥ 3 markers, unreadable at the centred view), and the model's projection of the Footscray Market pin lands within the same pixels as the drawn pin at zoom 16.
+
+### The gates after B's #78 (the post-B rerun — all green)
+
+`tests/e2e/detail.e2e.ts` on the merged tip: **13/13 green on chromium-desktop** (3.8 min). The seven red-with-owner gates of Session 2 are green — B's deferred detail load (the opening view loads no detail tile/transit file/shopping sprite) and the rendering fix did land. Two harness corrections of mine were needed beside the camera fix, both calibrations of the harness against B's real §7 values (the prompt's sanctioned kind):
+
+- **The classifier lacked shopping ink** (`sampleDetailPatches`): the owner purple #7a3ea1 was classified `trainBlue` (it satisfies the train test's windows) and the class lilac #b58ac9 fell to `other`. Both now have their own classes, ordered BEFORE the train test (the Metro blue #0b5cab matches no shopping window: |r−122| = 111). The lilac window is ±45 — a 1.5-px-radius dot's anti-aliased edge (a 50 % blend with land is (220, 199, 229), 39 levels off the pure colour) would otherwise read as nothing: the greengrocer dot measured 2 px at ±30, 3 px at ±45. Gate meanings unchanged.
+- **The samples re-picked to the view** (the closing record's other option): the zoom-15 view is ±1.2 km × ±750 m of latitude — the old 2-km-radius picks projected off-screen (the street sample 315 px above the top edge, the freeway 393 px below the bottom). The road-hierarchy gate now centres FOOTSCRAY — the one fixture place whose zoom-15 view holds freeway, street AND lane together (the CBD view has no freeway; the nearest motorway runs 1.5 km south) — with `clusteredRoadSamples`: the tightest triple of class samples, not three independent most-isolated picks (which scattered across 1.5 km). The zoom-16 boxes were corrected (±0.0069° lng — the old box used the zoom-15 width) and the greengrocer/supermarket samples moved to the Footscray zoom-16 view (the CBD zoom-16 view holds no greengrocer — measured, the nearest sits 1.2 km north).
+
+The taxi-rank sample moved to the zoom-16 batch — its contract threshold is 15.6, and the gate's own failure message had anticipated exactly this ("sampled at zoom 15, so red here may mean the sample point moved past the 15.6 threshold — check lane B's calibration").
+
+### The retirement
+
+`tests/e2e/stations.e2e.ts` deleted: the DOM station labels it gated are gone since B's #78 (verified before retiring — the gate ran red with zero `.station-label` elements in the DOM; `src/layers/stations/` no longer exists; the style carries the native `transit-station-label`). The label itself stays gated: the zoom-12 network-view test requires a station's label ink near the projected station point.
+
+### The budget re-measure (post-B)
+
+`tests/e2e/budget.e2e.ts` (chromium-phone, the Lighthouse profile), three runs alone, load 1.2–1.5 on this 2-CPU sandbox: **5974 ms / 6067 ms / 6666 ms** against the 6000 bar. The orchestrator's own post-B measurement on its runner: 5757 ms. The gate sits at this sandbox's noise floor — the same behaviour round 2 recorded (5757/6263/7187 then); CI's number is the authority.
+
+### The numbers
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — 233 files, 0 errors, 1 pre-existing warning (`src/design/ui.css:888`, C's lane, recorded since Session 2) |
+| `npm test` | exit 0 — **66 files, 918 passed, 2 skipped** (matches the closing record's integrated-tip count) |
+| `npm run build` | exit 0 |
+| `npx playwright test tests/e2e/detail.e2e.ts --project=chromium-desktop` | **13/13 green** (3.8 min) — the seven Session-2 red gates all green |
+| `tests/e2e/stations.e2e.ts` | retired (red with the DOM labels gone — the closing record's instruction, verified first) |
+| budget ×3 (solo) | 5974 / 6067 / 6666 ms vs 6000 (the sandbox's noise floor; orchestrator: 5757 ms) |
+| Full Chromium regression (both projects, `--grep-invert "main content"`) | **92 passed, 10 skipped, 0 failed** (13.4 min) — every gate green on both projects |
+
+**Still owed by the round (recorded for the next session):** the 60-frame recapture with the overlay control open, the label-overlap thresholds against the real native labels, the coast failure demonstration, and `docs/SPEC-COMPLIANCE.md`'s round re-score — the Session-2 prompt's items 3–5, all of which need the release-candidate tree and the capture harness (the round's release PR #66 sequencing: the orchestrator's call).
+
+
 ## Round 4 (2026-12-30): the selected-label yield and the visual budget — orchestrator branch `orchestrator/centre-label-yield` on `main` `8593d7e` + `1865213`
 
 **Change.** Round-3 observation 1 is fixed: with a locality selected, its bold label is the user's locked focus, and the "Melbourne central city" centre label now takes another slot of its marker (at the real camera: the slot above) or hides when none is free — never the reverse. The yield is computed fresh in `CentreLabels` from the locality anchor's projection and the bold element's measured size (`selectedLabelRect`, `src/map/labelPlacement.ts`), never from the one-frame-old registry; the pass also re-runs directly on a selection that lands without a camera move. Unit tests and an e2e gate (`tests/e2e/overview.e2e.ts`, Melbourne selected at the locality band) pin it. Round-3 observation 2 is fixed the same round: `scripts/e2e/visual.mjs` now re-encodes an over-budget shot as a ≤256-colour palette PNG (sharp, a declared devDependency; the manifest records `quantizedFrom`), and `transition-390x844.png` ships at **181,082 bytes** against the 409,600-byte budget — the orchestrator's call on E's REQUEST: keep both the 400 KB rule (AGENT-RULES §4) and the 2× phone captures, and compress the one offender at the source (visually lossless for this map's flat fills; the white fade dithers cleanly; the in-page pixel sampling reads the raw capture before any re-encode, so the scenery classes are unchanged).

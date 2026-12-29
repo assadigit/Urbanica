@@ -12,14 +12,12 @@
  *
  *  2. Gates against the CONTRACT's layers and thresholds (road hierarchy,
  *     stops, taxi ranks, parks, landmarks, shopping pins, bus switch,
- *     overlay control, coast). Seven are EXPECTED-RED on the integrated
- *     tip 07e499b2 (B's layers and C's control are merged in #68/#69):
- *     B's eager loadDetail fetch at the opening view (:100) and B's detail
- *     tile layers rendering zero pixels at zoom 15 in the built app
- *     (:175/:202/:240/:278/:302/:359 — pixel classes show only the base
- *     map). Each failure message names the contract layer or behaviour it
- *     waits for. They are never skipped: a merged regression must turn
- *     them red, not hide behind a skip.
+ *     overlay control, coast). All green since B's PR #78 (the deferred
+ *     detail load + the rendering fix) and C's #74: they were red on the
+ *     pre-#78 tip 07e499b2 (the eager loadDetail fetch and zero detail
+ *     pixels at zoom 15) with the defects diagnosed to lane B. They are
+ *     never skipped: a merged regression must turn them red, not hide
+ *     behind a skip.
  *
  * Camera: the public `urbanica:fly-to-centre` event (CONTRACTS §6) plus
  * the zoom buttons; the analytic projection of tests/e2e/detail.ts
@@ -35,7 +33,7 @@ import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { failOnPageError, fitProjection, waitForMap } from "./helpers";
+import { failOnPageError, waitForMap } from "./helpers";
 import {
   PLACES,
   afterSteps,
@@ -44,6 +42,7 @@ import {
   cbdPoiSamples,
   cbdRoadSamples,
   centreCamera,
+  clusteredRoadSamples,
   sampleAt,
   shoppingPins,
   stepZoom,
@@ -115,21 +114,37 @@ test.describe("opening view (green now; binds lazy loading)", () => {
 });
 
 test.describe("camera model (green now; the harness the pixel gates rely on)", () => {
-  test("the fly-to-centre landing camera matches the analytic model within 2 px", async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== "chromium-desktop", "the analytic camera is validated against the marker fit — desktop only (see file header)");
+  test("the centred camera matches the app's own marker placement within 2 px", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "chromium-desktop", "the analytic camera is validated against the app's own DOM placement — desktop only (see file header)");
     const camera = await centreCamera(page, PLACES.cbd.centreId, PLACES.cbd.point);
     expect(camera.zoom, "the fly-to-centre landing zoom (MapLibre)").toBe(12);
-    // the fitted marker projection is the independent measurement
-    const fitted = await fitProjection(page);
-    let worst = 0;
-    for (const lng of [144.90286, 144.9643, 145.12406]) {
-      const a = camera.project([lng, -37.81329]);
-      const b = fitted.project([lng, -37.81329]);
-      worst = Math.max(worst, Math.hypot(a.x - b.x, a.y - b.y));
-    }
+    // the independent measurement: the centre's own DOM marker, whose
+    // screen box centre is where the app placed it. The full marker fit
+    // (≥ 3 markers) is unreadable at the centred view — the drag that
+    // moves the target onto the canvas centre leaves only two markers on
+    // screen — so the anchor is the one marker that must sit at the
+    // canvas centre by construction, checked against its real DOM box.
+    const anchor = await page.evaluate((id) => {
+      for (const marker of document.querySelectorAll(".centre-marker[data-centre-id]")) {
+        if (marker.getAttribute("data-centre-id") !== id) continue;
+        const style = getComputedStyle(marker);
+        if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) continue;
+        const rect = (marker as HTMLElement).getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) continue;
+        return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+      }
+      return null;
+    }, PLACES.cbd.centreId);
+    expect(anchor, "the CBD centre's own marker is on screen at the centred view").not.toBeNull();
+    const projected = camera.project(PLACES.cbd.point);
+    const error = Math.hypot(projected.x - (anchor?.x ?? 0), projected.y - (anchor?.y ?? 0));
+    testInfo.annotations.push({
+      type: "camera",
+      description: `model (${projected.x.toFixed(1)}, ${projected.y.toFixed(1)}) vs marker DOM (${anchor?.x.toFixed(1)}, ${anchor?.y.toFixed(1)}): ${error.toFixed(2)} px at zoom 12; canvas centre ${(camera.canvas.width / 2).toFixed(0)}, ${(camera.canvas.height / 2).toFixed(0)}`,
+    });
     expect(
-      worst,
-      `analytic landing projection vs the fitted marker projection (max CSS px over three longitudes; fitted helper-zoom ${fitted.zoom.toFixed(3)} = MapLibre ${fitted.zoom - 1})`,
+      error,
+      `the analytic camera agrees with the app's own placement of the ${PLACES.cbd.centreId} marker (${error.toFixed(2)} px) — the landing, the drag and the composition all hold`,
     ).toBeLessThanOrEqual(2);
   });
 });
@@ -171,20 +186,29 @@ test.describe("zoom-12 network view (lane B's transit network merged in #68 — 
   });
 });
 
-test.describe("detail zooms in the fixture area (expected-red: lane B's detail tile layers render zero pixels at zoom 15 in the built app — diagnosed, B Session 2)", () => {
+test.describe("detail zooms in the fixture area (green since B's PR #78; binds every merge)", () => {
   test("the road hierarchy: a freeway is wider than a street and a street wider than a lane", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "chromium-desktop", "pixel gates — desktop only (see file header)");
     test.setTimeout(90_000);
     const errors = watchConsole(page);
-    const base = await centreCamera(page, PLACES.cbd.centreId, PLACES.cbd.point);
+    // Footscray is the fixture place whose zoom-15 view holds freeway,
+    // street and lane together — the CBD view has no freeway (the nearest
+    // motorway runs 1.5 km south of the Hoddle Grid centre, outside the
+    // ±1.2 km × ±750 m screen). The samples are picked as a CLUSTER (the
+    // tightest triple) and the view centres on their centroid.
+    const samples = clusteredRoadSamples(PLACES.footscray.point, 1);
+    for (const key of ["highway", "street", "lane"] as const) {
+      expect(samples[key], `the fixture holds an isolated ${key} sample around Footscray`).not.toBeNull();
+      expect(samples[key].isolationM, `the ${key} sample is isolated from other road classes (got ${samples[key].isolationM.toFixed(0)} m)`).toBeGreaterThan(8);
+    }
+    const centroid: [number, number] = [
+      (samples.highway.lngLat[0] + samples.street.lngLat[0] + samples.lane.lngLat[0]) / 3,
+      (samples.highway.lngLat[1] + samples.street.lngLat[1] + samples.lane.lngLat[1]) / 3,
+    ];
+    const base = await centreCamera(page, PLACES.footscray.centreId, PLACES.footscray.point, centroid);
     await stepZoom(page, 3); // MapLibre zoom 15 (detail roads from 14, street names from 15)
     const camera = afterSteps(base, 3);
     expect(camera.zoom).toBe(15);
-    const samples = cbdRoadSamples();
-    for (const key of ["highway", "street", "lane"] as const) {
-      expect(samples[key], `the fixture holds an isolated ${key} sample`).not.toBeNull();
-      expect(samples[key].isolationM, `the ${key} sample is isolated from other road classes (got ${samples[key].isolationM.toFixed(0)} m)`).toBeGreaterThan(8);
-    }
     const patches = (["highway", "street", "lane"] as const).map((key) => {
       const at = camera.project(samples[key].lngLat);
       return { id: key, x: at.x, y: at.y, r: 9 };
@@ -217,26 +241,28 @@ test.describe("detail zooms in the fixture area (expected-red: lane B's detail t
     const z15Samples = await sampleAt(page, [
       { id: "station-dot", x: z15.project([pois.station.point[0], pois.station.point[1]]).x, y: z15.project([pois.station.point[0], pois.station.point[1]]).y, r: 6 },
       { id: "tram-stop", x: z15.project([pois.tramStop.point[0], pois.tramStop.point[1]]).x, y: z15.project([pois.tramStop.point[0], pois.tramStop.point[1]]).y, r: 6 },
-      { id: "taxi", x: z15.project([pois.taxi.point[0], pois.taxi.point[1]]).x, y: z15.project([pois.taxi.point[0], pois.taxi.point[1]]).y, r: 6 },
       { id: "park", x: z15.project(park.lngLat).x, y: z15.project(park.lngLat).y, r: 10 },
     ]);
     const by15 = new Map(z15Samples.map((p) => [p.id, p.classes]));
     expect((by15.get("station-dot")?.dark ?? 0), `the station dot draws at zoom 15 at ${pois.station.name} — detail-stop-station (§2: station dot from 14.6); classes: ${JSON.stringify(by15.get("station-dot"))}`).toBeGreaterThanOrEqual(4);
     expect((by15.get("tram-stop")?.tramGreen ?? 0), `a tram-stop dot draws at zoom 15 — detail-stop-tram (§2: from 15.0); classes: ${JSON.stringify(by15.get("tram-stop"))}`).toBeGreaterThanOrEqual(3);
-    expect((by15.get("taxi")?.taxiYellow ?? 0), `a taxi rank draws at zoom 15 — detail-taxi (§2: from 15.6; sampled at zoom 15, so red here may mean the sample point moved past the 15.6 threshold — check lane B's calibration); classes: ${JSON.stringify(by15.get("taxi"))}`).toBeGreaterThanOrEqual(3);
     expect((by15.get("park")?.parkGreen ?? 0), `a small park draws at zoom 15 — detail-park (§5: parks from 14.0); classes: ${JSON.stringify(by15.get("park"))}`).toBeGreaterThanOrEqual(20);
 
     await stepZoom(page, 1); // zoom 16 overzoom
     const z16 = afterSteps(base, 4);
-    const [busStop] = await sampleAt(page, [
+    // the taxi rank draws from zoom 15.6 (§2) — sampled at 16, its contract
+    // zoom, beside the bus-stop dot (16.0)
+    const [busStop, taxiRank] = await sampleAt(page, [
       { id: "bus-stop", x: z16.project([pois.busStop.point[0], pois.busStop.point[1]]).x, y: z16.project([pois.busStop.point[0], pois.busStop.point[1]]).y, r: 6 },
+      { id: "taxi", x: z16.project([pois.taxi.point[0], pois.taxi.point[1]]).x, y: z16.project([pois.taxi.point[0], pois.taxi.point[1]]).y, r: 6 },
     ]);
     expect((busStop.classes.busOrange ?? 0), `a bus-stop dot draws at zoom 16 — detail-stop-bus (§2: from 16.0); classes: ${JSON.stringify(busStop.classes)}`).toBeGreaterThanOrEqual(3);
+    expect((taxiRank.classes.taxiYellow ?? 0), `a taxi rank draws at zoom 16 at ${pois.taxi.name} — detail-taxi (§2: from 15.6); classes: ${JSON.stringify(taxiRank.classes)}`).toBeGreaterThanOrEqual(3);
     expect(errors, "no console error at the detail zooms").toEqual([]);
   });
 });
 
-test.describe("shopping pins (expected-red: same zero-pixel rendering as the detail zooms — lane B)", () => {
+test.describe("shopping pins (green since B's PR #78; binds every merge)", () => {
   test("owner-named pins render within 300 m of their shopping.json coordinates", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "chromium-desktop", "pixel gates — desktop only (see file header)");
     test.setTimeout(120_000);
@@ -280,9 +306,12 @@ test.describe("shopping pins (expected-red: same zero-pixel rendering as the det
     test.setTimeout(90_000);
     const errors = watchConsole(page);
     const pins = shoppingPins();
-    expect(pins.greengrocer, "a fixture greengrocer in the CBD z16 view").not.toBeNull();
-    expect(pins.supermarket, "a fixture independent supermarket in the CBD z16 view").not.toBeNull();
-    const base = await centreCamera(page, PLACES.cbd.centreId, PLACES.cbd.point);
+    expect(pins.greengrocer, "a fixture greengrocer in the Footscray z16 view").not.toBeNull();
+    expect(pins.supermarket, "a fixture independent supermarket in the Footscray z16 view").not.toBeNull();
+    // the samples are Footscray stores — the CBD zoom-16 view holds no
+    // greengrocer (the nearest sits 1.2 km north of the Hoddle Grid centre,
+    // outside the ±375 m latitude span)
+    const base = await centreCamera(page, PLACES.footscray.centreId, PLACES.footscray.point);
     await stepZoom(page, 4); // MapLibre zoom 16
     const camera = afterSteps(base, 4);
     expect(camera.zoom).toBe(16);
@@ -298,7 +327,7 @@ test.describe("shopping pins (expected-red: same zero-pixel rendering as the det
   });
 });
 
-test.describe("overlay control (C's control merged in #69; expected-red on lane B's rendering — the DOM rows all exist once the disclosure is opened)", () => {
+test.describe("overlay control (C's control in #69, B's rendering in #78 — green; binds every merge)", () => {
   test("every overlay group hides when unticked, the others stay drawn, and the choice persists", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "chromium-desktop", "the toggle probe samples canvas pixels at projected points — desktop only (see file header)");
     test.setTimeout(120_000);
@@ -446,3 +475,15 @@ test.describe("coast and the six places (green now; binds every merge)", () => {
     }
   });
 });
+
+/**
+ * Retired with B's PR #78: tests/e2e/stations.e2e.ts gated the DOM
+ * station labels (`.station-label`, the nine CBD stations of
+ * public/data/stations.geojson). The native `transit-station-label` layer
+ * replaced them (verified before retiring: the stations gate ran red on
+ * this tree with zero `.station-label` elements in the DOM, and
+ * src/layers/stations/ no longer exists — the style carries the native
+ * layer). The label itself stays gated here: the zoom-12 network-view
+ * test above requires a station's label ink near the projected station
+ * point at the network view's zoom.
+ */

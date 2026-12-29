@@ -99,6 +99,61 @@ Round 1: branch `agent/e-qa` · worktree `worktrees/e-qa` · base: contract comm
 
 Report format: `orchestrator/AGENT-RULES.md` §6. This file belongs to this agent only.
 
+---
+
+## Round 3 — Session 3 (2026-12-30): the camera fix, the post-B rerun, the retirement
+
+**AGENT E — DONE (session 3).** The closing record's E items are delivered: the camera model fixed and validated (2 px against the app's own marker placement), the seven Session-2 red gates rerun green on the integrated tip (13/13), `stations.e2e.ts` retired after verifying the DOM labels are gone, the budget re-measured (the sandbox's noise floor; the orchestrator's own number is 5757 ms). The capture/label-overlap/coast items remain for the release-candidate session, recorded below.
+
+### 1–2. Base / branch / worktree
+
+`80dc6cf5` (Session-2 tip) + `origin/integration/map-detail` `c30adba3` merged (B #78, C #74, A #73, the closing record) · branch `agent/e-qa` · this sandbox: a fresh clone at `/tmp/urbanica-e` (`node_modules` from the unchanged lockfile via `npm ci` — this sandbox has no shared symlink; `package.json`/`package-lock.json` verified byte-identical after).
+
+### 3. Files created / modified
+
+`tests/e2e/detail.ts` (the drag-centre camera + `centreOn`, `clusteredRoadSamples`, the view-box sample picks, the corrected zoom-16 boxes), `tests/e2e/detail.e2e.ts` (camera test on the anchor marker, Footscray road gate, z16 taxi sample, sample imports, the green describe titles, the retirement note), `scripts/e2e/lib/dom.mjs` (shoppingOwner/shoppingOther classes, ordered before trainBlue; the ±45 lilac window), `tests/e2e/stations.e2e.ts` (deleted), `docs/QA-REPORT.md` (the Session-3 section), `docs/progress/E-QA.md`.
+
+### 4. Summary and decisions
+
+- **The camera fix is E's own, not B's**: the drag-centre model makes the zoom composition exact with the app as it ships — the closing record's "B then lands the matching `ZoomButtons` anchor" option is closed as unnecessary. The drag is a synthetic MouseEvent sequence with the buttons state (MapLibre's drag handler rejects moves without it; Playwright's CDP drag is ignored by this build — measured both).
+- **The classifier calibration is recorded before/after**: owner purple #7a3ea1 previously read `trainBlue` (it satisfies the train test's windows); the class lilac #b58ac9 read `other`; a 1.5-px greengrocer dot measured 2 px at ±30 and 3 px at ±45 — the widened window catches the anti-aliased dot edge. Gate meanings unchanged (the prompt's sanctioned calibration).
+- **The sample re-picks are the record's other option**: zoom-15 view = ±1.2 km × ±750 m lat; the old 2-km-radius picks projected off-screen (street 315 px above the top, freeway 393 px below the bottom). The road gate now centres Footscray (`clusteredRoadSamples` — the tightest triple; the CBD view holds no freeway). The zoom-16 boxes were corrected (±0.0069° lng; the old box used the zoom-15 width — the bus-stop sample projected 602 px off-screen left).
+- **The taxi sample moved to zoom 16**, its contract threshold (15.6) — the gate's own message had anticipated this ("check lane B's calibration").
+- **The stations retirement verified first**: the gate ran red with zero `.station-label` elements; `src/layers/stations/` no longer exists; the native `transit-station-label` is gated by the zoom-12 network-view test.
+
+### 5. Commands run and results
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — 233 files, 0 errors, 1 pre-existing warning (`src/design/ui.css:888`, C's lane) |
+| `npm test` | exit 0 — **66 files, 918 passed, 2 skipped** (matches the closing record's integrated-tip count) |
+| `npm run build` | exit 0 |
+| `npx playwright test tests/e2e/detail.e2e.ts --project=chromium-desktop` | **13/13 green** (3.8 min) — the seven Session-2 red gates green on the post-#78 tip |
+| budget ×3 solo (chromium-phone) | **5974 / 6067 / 6666 ms** vs 6000 (load 1.2–1.5; the orchestrator's own post-B number: 5757 ms — the sandbox's noise floor, CI is the authority) |
+| Full Chromium regression (both projects) | **92 passed, 10 skipped, 0 failed** (13.4 min) — no regression from the camera fix, the classifier calibration, the re-picks or the retirement |
+| `tests/e2e/stations.e2e.ts` | red (DOM labels gone) → retired, per the closing record, verified before deletion |
+
+### 6. REQUESTs and findings
+
+- **REQUEST (Agent B, informational — the closing record's ZoomButtons anchor item):** E's camera fix needs no `zoomIn({around})` anchor; the record's "B then lands the matching `ZoomButtons zoomIn({around})` anchor" is closed as unnecessary unless B wants the visible-centre zoom for its own UX reasons.
+- **Finding (closed):** the CBD zoom-16 view holds no greengrocer (nearest 1.2 km north) and no freeway in the zoom-15 view (nearest 1.5 km south) — the gates sample Footscray, recorded in the gate comments.
+
+### 7. Risks and follow-ups
+
+The capture round (60 frames with the overlay control open), the label-overlap thresholds against the real native labels, the coast failure demonstration and `docs/SPEC-COMPLIANCE.md`'s re-score remain — they need the release-candidate tree and the capture harness; the next prompt below carries them.
+
+### 8. Next session's prompt
+
+### The next session's ready-to-paste prompt
+
+> You are Agent E (QA) for Round 3 "map detail" of github.com/assadigit/Urbanica — the release-candidate capture round. Read `docs/map-detail-round/map-detail-pack/agents/AGENT-E-QA.md` and `docs/progress/E-QA.md` (your progress file — Session 3 fixed the camera model, reran the detail gates green 13/13 on the integrated tip `c30adba3`, retired `stations.e2e.ts`, and re-measured the budget at the sandbox's noise floor). Work on branch `agent/e-qa`; merge `origin/integration/map-detail` first (the release PR #66 may have moved the base — check the open PRs and follow the orchestrator's sequencing).
+>
+> 1. Recapture the 60 frames (`node scripts/e2e/detail-captures.mjs`) on the release candidate with the overlay control open; keep `docs/qa/manifest.json` current with the commit.
+> 2. Rerun `node scripts/e2e/label-overlap.mjs` against the real native labels; record the thresholds' measurements (no landmark/station/shopping label on an overlay label; street names ≤ 2 per screen) and the failure demonstration.
+> 3. The coast failure demonstration (a doctored fixture tile at the coastal slot, or the documented reason the zero-byte tile makes the gate structurally unbreakable).
+> 4. Re-score `docs/SPEC-COMPLIANCE.md` for the round's spec rows and finish the round's QA report section.
+> 5. Full `npm run lint && npm test && npm run build` + the Chromium projects; report with the AGENT-RULES §6 session report; say "Agent E is finished" if the lane is done.
+
 ## Round 2 — Session 3 (2026-12-29): CI cross-browser harness fix
 
 ### 1. Status

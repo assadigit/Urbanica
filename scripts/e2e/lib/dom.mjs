@@ -479,6 +479,12 @@ export async function sampleDetailPatches({ b64, patches }) {
   const classify = (r, g, b) => {
     if (r >= 248 && g >= 248 && b >= 248) return "roadWhite";
     if (near(r, g, b, 12, 245, 244, 236)) return "land";
+    // shopping ink first: the owner purple #7a3ea1 also satisfies the
+    // trainBlue test (b 161 > r+30 for r 122) — classify it here before
+    // the train test claims it (the Metro blue #0b5cab matches no
+    // shopping window: |r−122| = 111)
+    if (Math.abs(r - 122) <= 40 && Math.abs(g - 62) <= 40 && Math.abs(b - 161) <= 40 && b > g + 30) return "shoppingOwner";
+    if (Math.abs(r - 181) <= 45 && Math.abs(g - 138) <= 45 && Math.abs(b - 201) <= 45) return "shoppingOther";
     if (b > r + 30 && b > g + 10 && b < 200) return "trainBlue";
     if (near(r, g, b, 26, 141, 75, 158) && Math.abs(r - b) < 40 && r > 100 && r < 190) return "vlinePurple";
     if (g > r + 30 && g > b + 20 && g < 180) return "tramGreen";
