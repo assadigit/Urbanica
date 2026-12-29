@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Alfred Nicholas Gardens",
+      "source": "https://www.victorianplaces.com.au/sherbrooke-and-sherbrooke-shire",
+      "date": "2026-12-30"
     },
     "affordability": {
       "status": "placeholder"

@@ -20,7 +20,10 @@
       "status": "placeholder"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Buses 513/514/517/548/550/551/903",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
     },
     "knownFor": {
       "status": "draft",

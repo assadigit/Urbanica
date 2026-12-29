@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Tooradin-Dalmore football team",
+      "source": "https://en.wikipedia.org/wiki/Dalmore,_Victoria",
+      "date": "2026-12-30"
     },
     "affordability": {
       "status": "placeholder"
@@ -32,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Asparagus, Dalmore Cold Store",
+      "source": "https://www.victorianplaces.com.au/dalmore",
+      "date": "2026-12-30"
     }
   }
 }

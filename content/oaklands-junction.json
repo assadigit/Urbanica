@@ -14,7 +14,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Stud properties, quarry",
+      "source": "https://www.victorianplaces.com.au/greenvale",
+      "date": "2026-12-30"
     },
     "transport": {
       "status": "draft",
