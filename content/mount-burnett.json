@@ -1,0 +1,32 @@
+{
+  "suburbId": "mount-burnett",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality 72 km from Melbourne in Cardinia Shire",
+    "source": "https://en.wikipedia.org/wiki/Mount_Burnett,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Mount Burnett Observatory",
+      "source": "https://en.wikipedia.org/wiki/Mount_Burnett_Observatory",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

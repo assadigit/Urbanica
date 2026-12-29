@@ -1,0 +1,44 @@
+{
+  "suburbId": "meadow-heights",
+  "guideLine": {
+    "status": "draft",
+    "value": "Housing estate suburb beside Broadmeadows Valley Park, which runs south to Jacana",
+    "source": "https://en.wikipedia.org/wiki/Meadow_Heights,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Meadow Heights Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Meadow_Heights,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Public housing estate",
+      "source": "https://en.wikipedia.org/wiki/Meadow_Heights,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; Coolaroo station nearby",
+      "source": "https://en.wikipedia.org/wiki/Meadow_Heights,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Broadmeadows Valley Park, wetlands",
+      "source": "https://en.wikipedia.org/wiki/Meadow_Heights,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Valley Park bike trail",
+      "source": "https://en.wikipedia.org/wiki/Meadow_Heights,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

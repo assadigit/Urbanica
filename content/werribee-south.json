@@ -1,0 +1,41 @@
+{
+  "suburbId": "werribee-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Irrigated market-garden locality supplying around 70% of Australia's lettuce",
+    "source": "https://en.wikipedia.org/wiki/Werribee_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Recreational fishing; beach food",
+      "source": "https://en.wikipedia.org/wiki/Werribee_South",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural-urban; vegetable farms",
+      "source": "https://en.wikipedia.org/wiki/Werribee_South",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Werribee Park Mansion, Zoo",
+      "source": "https://en.wikipedia.org/wiki/Werribee_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Landmarks along K Road",
+      "source": "https://en.wikipedia.org/wiki/Werribee_South",
+      "date": "2026-12-29"
+    }
+  }
+}

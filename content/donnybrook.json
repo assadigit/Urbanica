@@ -1,0 +1,41 @@
+{
+  "suburbId": "donnybrook",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rapidly growing suburb on the Seymour rail line, between Merri and Darebin creeks",
+    "source": "https://en.wikipedia.org/wiki/Donnybrook,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New housing estates",
+      "source": "https://en.wikipedia.org/wiki/Donnybrook,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Donnybrook station; V/Line; buses",
+      "source": "https://en.wikipedia.org/wiki/Donnybrook,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Olivine, Peppercorn Hill estates",
+      "source": "https://en.wikipedia.org/wiki/Donnybrook,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Murnong Community Centre library",
+      "source": "https://en.wikipedia.org/wiki/Donnybrook,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

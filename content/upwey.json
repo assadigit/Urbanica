@@ -1,0 +1,44 @@
+{
+  "suburbId": "upwey",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential hillside suburb on the Belgrave line with a village-style Main Street of cafes",
+    "source": "https://en.wikipedia.org/wiki/Upwey,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cafes, restaurants, curbside dining",
+      "source": "https://en.wikipedia.org/wiki/Upwey,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Hillside residential suburb",
+      "source": "https://en.wikipedia.org/wiki/Upwey,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Belgrave line station; buses",
+      "source": "https://en.wikipedia.org/wiki/Upwey,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Burrinja Cultural Centre, bushlands",
+      "source": "https://en.wikipedia.org/wiki/Upwey,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Glenfern Valley Bushlands walk",
+      "source": "https://en.wikipedia.org/wiki/Upwey,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

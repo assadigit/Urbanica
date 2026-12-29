@@ -1,0 +1,44 @@
+{
+  "suburbId": "sorrento",
+  "guideLine": {
+    "status": "draft",
+    "value": "Historic limestone seaside town on Port Phillip, linked by daily ferry to Queenscliff",
+    "source": "https://en.wikipedia.org/wiki/Sorrento,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Ocean Beach Road restaurants",
+      "source": "https://en.wikipedia.org/wiki/Sorrento,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Limestone heritage town",
+      "source": "https://en.wikipedia.org/wiki/Sorrento,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Daily ferry to Queenscliff",
+      "source": "https://en.wikipedia.org/wiki/Sorrento,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Limestone buildings, Collins settlement",
+      "source": "https://en.wikipedia.org/wiki/Sorrento,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "First settlement outside Sydney",
+      "source": "https://en.wikipedia.org/wiki/Sorrento,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

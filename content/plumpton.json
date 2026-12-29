@@ -1,0 +1,32 @@
+{
+  "suburbId": "plumpton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Planned for 29,900 residents; 79 at 2021 census",
+    "source": "https://en.wikipedia.org/wiki/Plumpton,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Planned residential precinct",
+      "source": "https://en.wikipedia.org/wiki/Plumpton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

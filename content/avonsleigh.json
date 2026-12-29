@@ -1,0 +1,29 @@
+{
+  "suburbId": "avonsleigh",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small Cardinia town 47 km east of Melbourne, named after an early guest house",
+    "source": "https://en.wikipedia.org/wiki/Avonsleigh",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

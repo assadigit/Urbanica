@@ -1,0 +1,32 @@
+{
+  "suburbId": "manor-lakes",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb split from Wyndham Vale, officially gazetted as its own suburb in March 2016",
+    "source": "https://en.wikipedia.org/wiki/Manor_Lakes,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Manor Lakes P-12 College",
+      "source": "https://en.wikipedia.org/wiki/Manor_Lakes,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

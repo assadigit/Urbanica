@@ -1,0 +1,41 @@
+{
+  "suburbId": "harkaway",
+  "guideLine": {
+    "status": "draft",
+    "value": "Historic German-settled locality 39 km south-east of Melbourne, never a declared townsite",
+    "source": "https://en.wikipedia.org/wiki/Harkaway,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Community hall, tennis courts",
+      "source": "https://en.wikipedia.org/wiki/Harkaway,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No Melbourne public transport",
+      "source": "https://en.wikipedia.org/wiki/Harkaway,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Lutheran church belfry",
+      "source": "https://en.wikipedia.org/wiki/Harkaway,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Walking, equestrian trails",
+      "source": "https://en.wikipedia.org/wiki/Harkaway,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

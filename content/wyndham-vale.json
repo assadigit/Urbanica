@@ -1,0 +1,41 @@
+{
+  "suburbId": "wyndham-vale",
+  "guideLine": {
+    "status": "draft",
+    "value": "One of Melbourne's fastest-growing suburbs, served by V/Line Geelong trains",
+    "source": "https://en.wikipedia.org/wiki/Wyndham_Vale",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Fast-growing new-housing suburb",
+      "source": "https://en.wikipedia.org/wiki/Wyndham_Vale",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "V/Line Geelong station; buses",
+      "source": "https://en.wikipedia.org/wiki/Wyndham_Vale",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Mad Max sites nearby",
+      "source": "https://en.wikipedia.org/wiki/Wyndham_Vale",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "President's Park wetlands",
+      "source": "https://en.wikipedia.org/wiki/Wyndham_Vale",
+      "date": "2026-12-29"
+    }
+  }
+}

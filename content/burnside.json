@@ -1,0 +1,32 @@
+{
+  "suburbId": "burnside",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb 20 km west of Melbourne's CBD beside Kororoit Creek",
+    "source": "https://en.wikipedia.org/wiki/Burnside,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Burnside Hub; Kororoit Creek",
+      "source": "https://en.wikipedia.org/wiki/Burnside,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

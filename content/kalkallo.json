@@ -1,0 +1,41 @@
+{
+  "suburbId": "kalkallo",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small highway town absorbed by the Cloverton housing development on Melbourne's northern edge",
+    "source": "https://en.wikipedia.org/wiki/Kalkallo",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Highway town; new estates",
+      "source": "https://en.wikipedia.org/wiki/Kalkallo",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; Donnybrook V/Line station",
+      "source": "https://en.wikipedia.org/wiki/Kalkallo",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Kalkallo Grasslands, Bald Hill",
+      "source": "https://en.wikipedia.org/wiki/Kalkallo",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Kalkallo Common grassland reserve",
+      "source": "https://en.wikipedia.org/wiki/Kalkallo",
+      "date": "2026-12-29"
+    }
+  }
+}

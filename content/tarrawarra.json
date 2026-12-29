@@ -1,0 +1,41 @@
+{
+  "suburbId": "tarrawarra",
+  "guideLine": {
+    "status": "draft",
+    "value": "Winery locality with TarraWarra Museum of Art and a Trappist abbey",
+    "source": "https://en.wikipedia.org/wiki/Tarrawarra",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "TarraWarra Estate winery",
+      "source": "https://en.wikipedia.org/wiki/Tarrawarra",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Abbey, winery, art museum",
+      "source": "https://en.wikipedia.org/wiki/Tarrawarra",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "TarraWarra Estate, Trappist abbey",
+      "source": "https://en.wikipedia.org/wiki/Tarrawarra",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "TarraWarra Museum of Art",
+      "source": "https://en.wikipedia.org/wiki/Tarrawarra",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "tullamarine",
+  "guideLine": {
+    "status": "draft",
+    "value": "Airport-edge suburb of housing estates and light industry along the Tullamarine Freeway",
+    "source": "https://en.wikipedia.org/wiki/Tullamarine",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing estates, light industry",
+      "source": "https://en.wikipedia.org/wiki/Tullamarine",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; buses",
+      "source": "https://en.wikipedia.org/wiki/Tullamarine",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "URBNSURF, The Hangar",
+      "source": "https://en.wikipedia.org/wiki/Tullamarine",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Bus 479 to airport",
+      "source": "https://en.wikipedia.org/wiki/Tullamarine",
+      "date": "2026-12-29"
+    }
+  }
+}

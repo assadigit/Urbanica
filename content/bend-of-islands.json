@@ -1,0 +1,41 @@
+{
+  "suburbId": "bend-of-islands",
+  "guideLine": {
+    "status": "draft",
+    "value": "Environmental living locality on a Yarra River bend where cats and dogs are banned",
+    "source": "https://en.wikipedia.org/wiki/Bend_of_Islands",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Weekly bird, flora walks",
+      "source": "https://en.wikipedia.org/wiki/Bend_of_Islands",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Environmental living zone",
+      "source": "https://en.wikipedia.org/wiki/Bend_of_Islands",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Nillumbik Open Studios origins",
+      "source": "https://en.wikipedia.org/wiki/Bend_of_Islands",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Dogs and cats banned",
+      "source": "https://en.wikipedia.org/wiki/Bend_of_Islands",
+      "date": "2026-12-29"
+    }
+  }
+}

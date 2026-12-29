@@ -1,0 +1,38 @@
+{
+  "suburbId": "belgrave-heights",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb with the Birdsland bushland reserve and Belgrave Heights Convention grounds",
+    "source": "https://en.wikipedia.org/wiki/Belgrave_Heights",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Residential bushland suburb",
+      "source": "https://en.wikipedia.org/wiki/Belgrave_Heights",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Birdsland reserve, Convention grounds",
+      "source": "https://en.wikipedia.org/wiki/Belgrave_Heights",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Birdsland bushwalking, picnicking",
+      "source": "https://en.wikipedia.org/wiki/Belgrave_Heights",
+      "date": "2026-12-29"
+    }
+  }
+}

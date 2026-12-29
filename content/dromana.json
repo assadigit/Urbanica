@@ -1,0 +1,41 @@
+{
+  "suburbId": "dromana",
+  "guideLine": {
+    "status": "draft",
+    "value": "Seaside resort town below Arthurs Seat, with pier, drive-in cinema and vineyards",
+    "source": "https://en.wikipedia.org/wiki/Dromana",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Vineyards, restaurants, drive-in cinema",
+      "source": "https://en.wikipedia.org/wiki/Dromana",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Seaside resort town",
+      "source": "https://en.wikipedia.org/wiki/Dromana",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Dromana Pier, drive-in cinema",
+      "source": "https://en.wikipedia.org/wiki/Dromana",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Peninsula visitor information centre",
+      "source": "https://en.wikipedia.org/wiki/Dromana",
+      "date": "2026-12-29"
+    }
+  }
+}

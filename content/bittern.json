@@ -1,0 +1,38 @@
+{
+  "suburbId": "bittern",
+  "guideLine": {
+    "status": "draft",
+    "value": "Stony Point line town on Western Port, part of the Hastings urban enclave",
+    "source": "https://en.wikipedia.org/wiki/Bittern,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Town amid native bushland",
+      "source": "https://en.wikipedia.org/wiki/Bittern,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Stony Point line station",
+      "source": "https://en.wikipedia.org/wiki/Bittern,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Australasian bittern namesake",
+      "source": "https://en.wikipedia.org/wiki/Bittern,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

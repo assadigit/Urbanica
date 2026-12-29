@@ -1,0 +1,29 @@
+{
+  "suburbId": "watsons-creek",
+  "guideLine": {
+    "status": "draft",
+    "value": "Tiny farming locality named after cattle farmer Sandy Watson",
+    "source": "https://en.wikipedia.org/wiki/Watsons_Creek,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

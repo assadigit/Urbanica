@@ -1,0 +1,44 @@
+{
+  "suburbId": "tyabb",
+  "guideLine": {
+    "status": "draft",
+    "value": "Antiques and airfield town on the Stony Point line with biennial air show",
+    "source": "https://en.wikipedia.org/wiki/Tyabb",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cafes, bakery, antique shops",
+      "source": "https://en.wikipedia.org/wiki/Tyabb",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Small township, formerly rural",
+      "source": "https://en.wikipedia.org/wiki/Tyabb",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Stony Point line station",
+      "source": "https://en.wikipedia.org/wiki/Tyabb",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Tyabb Packing House antiques",
+      "source": "https://en.wikipedia.org/wiki/Tyabb",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Biennial Tyabb air show",
+      "source": "https://en.wikipedia.org/wiki/Tyabb",
+      "date": "2026-12-29"
+    }
+  }
+}

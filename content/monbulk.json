@@ -1,0 +1,35 @@
+{
+  "suburbId": "monbulk",
+  "guideLine": {
+    "status": "draft",
+    "value": "Horticulture town of flower growers, nurseries and the historic Monbulk jam industry",
+    "source": "https://en.wikipedia.org/wiki/Monbulk",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Farms, orchards, flower nurseries",
+      "source": "https://en.wikipedia.org/wiki/Monbulk",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Monbulk Jam, Tesselaar Flowers",
+      "source": "https://en.wikipedia.org/wiki/Monbulk",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

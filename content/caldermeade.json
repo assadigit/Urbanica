@@ -1,0 +1,32 @@
+{
+  "suburbId": "caldermeade",
+  "guideLine": {
+    "status": "draft",
+    "value": "Cardinia locality 71 km south-east of Melbourne; its rail station closed in the 1960s",
+    "source": "https://en.wikipedia.org/wiki/Caldermeade",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Railway station closed 1960s",
+      "source": "https://en.wikipedia.org/wiki/Caldermeade",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "suburbId": "steels-creek",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural locality 7 km north of Yarra Glen; 2009 bushfire destroyed at least 26 houses",
+    "source": "https://en.wikipedia.org/wiki/Steels_Creek,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural locality, community centre",
+      "source": "https://en.wikipedia.org/wiki/Steels_Creek,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "2009 bushfire",
+      "source": "https://en.wikipedia.org/wiki/Steels_Creek,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

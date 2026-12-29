@@ -1,0 +1,41 @@
+{
+  "suburbId": "mambourin",
+  "guideLine": {
+    "status": "draft",
+    "value": "Newly developed growth suburb around a planned Regional Rail Link station",
+    "source": "https://en.wikipedia.org/wiki/Mambourin",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New housing estates",
+      "source": "https://en.wikipedia.org/wiki/Mambourin",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Planned railway station",
+      "source": "https://en.wikipedia.org/wiki/Mambourin",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Windermere and Frasers estates",
+      "source": "https://en.wikipedia.org/wiki/Mambourin",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "New estates under construction",
+      "source": "https://en.wikipedia.org/wiki/Mambourin",
+      "date": "2026-12-29"
+    }
+  }
+}

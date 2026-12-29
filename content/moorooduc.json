@@ -1,0 +1,44 @@
+{
+  "suburbId": "moorooduc",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural town with heritage steam trains running weekends and holidays from Moorooduc station",
+    "source": "https://en.wikipedia.org/wiki/Moorooduc",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Devilbend golf club",
+      "source": "https://en.wikipedia.org/wiki/Moorooduc",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural town",
+      "source": "https://en.wikipedia.org/wiki/Moorooduc",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Moorooduc Highway through town",
+      "source": "https://en.wikipedia.org/wiki/Moorooduc",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Mornington tourist railway",
+      "source": "https://en.wikipedia.org/wiki/Moorooduc",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Steam trains weekends, holidays",
+      "source": "https://en.wikipedia.org/wiki/Moorooduc",
+      "date": "2026-12-29"
+    }
+  }
+}

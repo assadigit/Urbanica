@@ -1,0 +1,38 @@
+{
+  "suburbId": "weir-views",
+  "guideLine": {
+    "status": "draft",
+    "value": "Gazetted-2017 estate suburb, formerly part of Melton South",
+    "source": "https://en.wikipedia.org/wiki/Weir_Views",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Opalia Plaza; McDonald's; cafés",
+      "source": "https://en.wikipedia.org/wiki/Weir_Views",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Four new housing estates",
+      "source": "https://en.wikipedia.org/wiki/Weir_Views",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Exford Waters; Opalia estates",
+      "source": "https://en.wikipedia.org/wiki/Weir_Views",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

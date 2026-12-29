@@ -1,0 +1,29 @@
+{
+  "suburbId": "nangana",
+  "guideLine": {
+    "status": "draft",
+    "value": "Bounded rural locality 56 km from Melbourne with no town centre",
+    "source": "https://en.wikipedia.org/wiki/Nangana,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

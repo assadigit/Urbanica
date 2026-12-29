@@ -1,0 +1,41 @@
+{
+  "suburbId": "clyde-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Growth suburb 46 km south-east of Melbourne; new estates west, market gardens east",
+    "source": "https://en.wikipedia.org/wiki/Clyde_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Bunnings lifestyle centre, Aldi",
+      "source": "https://en.wikipedia.org/wiki/Clyde_North",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New estates, green wedge",
+      "source": "https://en.wikipedia.org/wiki/Clyde_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses to surrounding stations",
+      "source": "https://en.wikipedia.org/wiki/Clyde_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Cascades on Clyde estate",
+      "source": "https://en.wikipedia.org/wiki/Clyde_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

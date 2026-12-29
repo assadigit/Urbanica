@@ -1,0 +1,44 @@
+{
+  "suburbId": "mount-martha",
+  "guideLine": {
+    "status": "draft",
+    "value": "Bayside suburb with bathing beach, Balcombe Creek boardwalk and The Briars historic homestead",
+    "source": "https://en.wikipedia.org/wiki/Mount_Martha,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Golf club, MMAD swim",
+      "source": "https://en.wikipedia.org/wiki/Mount_Martha,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Bayside residential suburb",
+      "source": "https://en.wikipedia.org/wiki/Mount_Martha,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Peninsula Link freeway",
+      "source": "https://en.wikipedia.org/wiki/Mount_Martha,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Boardwalk, The Briars homestead",
+      "source": "https://en.wikipedia.org/wiki/Mount_Martha,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Summer parking is limited",
+      "source": "https://en.wikipedia.org/wiki/Mount_Martha,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

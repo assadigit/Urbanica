@@ -1,0 +1,35 @@
+{
+  "suburbId": "thornhill-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "Gazetted-2017 family suburb around a stormwater wetland park",
+    "source": "https://en.wikipedia.org/wiki/Thornhill_Park",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New estate suburb",
+      "source": "https://en.wikipedia.org/wiki/Thornhill_Park",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Wetland and boardwalks",
+      "source": "https://en.wikipedia.org/wiki/Thornhill_Park",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

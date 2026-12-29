@@ -1,0 +1,44 @@
+{
+  "suburbId": "belgrave",
+  "guideLine": {
+    "status": "draft",
+    "value": "Dandenong Ranges foothills town, terminus of the Belgrave line and Puffing Billy steam railway",
+    "source": "https://en.wikipedia.org/wiki/Belgrave,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Galleries, bookshops, Main Street",
+      "source": "https://en.wikipedia.org/wiki/Belgrave,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Foothills residential town",
+      "source": "https://en.wikipedia.org/wiki/Belgrave,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Belgrave line terminus; buses",
+      "source": "https://en.wikipedia.org/wiki/Belgrave,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Puffing Billy steam railway",
+      "source": "https://en.wikipedia.org/wiki/Belgrave,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Puffing Billy to Gembrook",
+      "source": "https://en.wikipedia.org/wiki/Belgrave,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

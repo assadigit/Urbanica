@@ -1,0 +1,44 @@
+{
+  "suburbId": "blind-bight",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small coastal town on mangrove shores of Western Port, 55 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Blind_Bight,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Sanjos general store",
+      "source": "https://en.wikipedia.org/wiki/Blind_Bight,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Most developed coastal village",
+      "source": "https://en.wikipedia.org/wiki/Blind_Bight,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Periodic bus route 795",
+      "source": "https://en.wikipedia.org/wiki/Blind_Bight,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Birdwatching, foreshore walking tracks",
+      "source": "https://en.wikipedia.org/wiki/Blind_Bight,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Boat ramp, bay lookout",
+      "source": "https://en.wikipedia.org/wiki/Blind_Bight,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "rockbank",
+  "guideLine": {
+    "status": "draft",
+    "value": "Volcanic-plain suburb with dry-stone walls, wineries and Olive Festival",
+    "source": "https://en.wikipedia.org/wiki/Rockbank",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Wineries; general store",
+      "source": "https://en.wikipedia.org/wiki/Rockbank",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Farmland with dry-stone walls",
+      "source": "https://en.wikipedia.org/wiki/Rockbank",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Rockbank station; Ararat line",
+      "source": "https://en.wikipedia.org/wiki/Rockbank",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Olive Festival; Deanside Woolshed",
+      "source": "https://en.wikipedia.org/wiki/Rockbank",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

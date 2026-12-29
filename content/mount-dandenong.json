@@ -1,0 +1,38 @@
+{
+  "suburbId": "mount-dandenong",
+  "guideLine": {
+    "status": "draft",
+    "value": "Elevated township on Mount Dandenong where light snowfalls occur most years",
+    "source": "https://en.wikipedia.org/wiki/Mount_Dandenong",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Elevated residential township",
+      "source": "https://en.wikipedia.org/wiki/Mount_Dandenong",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Snowfalls, Burkes Lookout",
+      "source": "https://en.wikipedia.org/wiki/Mount_Dandenong",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "4-6°C cooler than Melbourne",
+      "source": "https://en.wikipedia.org/wiki/Mount_Dandenong",
+      "date": "2026-12-29"
+    }
+  }
+}
