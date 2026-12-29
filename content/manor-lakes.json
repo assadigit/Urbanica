@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Suburb gazetted in 2016",
+      "source": "https://en.wikipedia.org/wiki/Manor_Lakes,_Victoria",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -32,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Manor Lakes P-12 College",
+      "source": "https://en.wikipedia.org/wiki/Manor_Lakes,_Victoria",
+      "date": "2026-12-29"
     }
   }
 }

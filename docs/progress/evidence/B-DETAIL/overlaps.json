@@ -1,0 +1,375 @@
+{
+ "rule": "landmark/station/shopping labels never overlap another overlay label; street names overlap at most twice per screen",
+ "method": "jumpTo + 3 s; visible = style.display !== none; overlaps by getBoundingClientRect against .suburb-label, .lga-label, .water-label, .park-label, .precinct-label, .centre-label",
+ "summary": {
+  "views": 36,
+  "pointRuleViolations": 0,
+  "streetRuleViolations": 0,
+  "maxStreetOverlaps": 0,
+  "maxPointLabels": 20,
+  "totalPointOverlaps": 0,
+  "pageErrors": []
+ },
+ "results": [
+  {
+   "viewport": "desktop",
+   "place": "cbd",
+   "zoom": 14,
+   "others": 7,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "footscray",
+   "zoom": 14,
+   "others": 6,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "stkilda",
+   "zoom": 14,
+   "others": 5,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "boxhill",
+   "zoom": 14,
+   "others": 3,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "frankston",
+   "zoom": 14,
+   "others": 0,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "coast",
+   "zoom": 14,
+   "others": 0,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "cbd",
+   "zoom": 15,
+   "others": 4,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "footscray",
+   "zoom": 15,
+   "others": 2,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "stkilda",
+   "zoom": 15,
+   "others": 2,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "boxhill",
+   "zoom": 15,
+   "others": 3,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "frankston",
+   "zoom": 15,
+   "others": 0,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "coast",
+   "zoom": 15,
+   "others": 0,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "cbd",
+   "zoom": 16,
+   "others": 0,
+   "pointLabels": 14,
+   "pointOverlaps": [],
+   "streetLabels": 15,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "footscray",
+   "zoom": 16,
+   "others": 1,
+   "pointLabels": 20,
+   "pointOverlaps": [],
+   "streetLabels": 24,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "stkilda",
+   "zoom": 16,
+   "others": 0,
+   "pointLabels": 8,
+   "pointOverlaps": [],
+   "streetLabels": 24,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "boxhill",
+   "zoom": 16,
+   "others": 1,
+   "pointLabels": 12,
+   "pointOverlaps": [],
+   "streetLabels": 24,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "frankston",
+   "zoom": 16,
+   "others": 0,
+   "pointLabels": 2,
+   "pointOverlaps": [],
+   "streetLabels": 6,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "desktop",
+   "place": "coast",
+   "zoom": 16,
+   "others": 0,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "cbd",
+   "zoom": 14,
+   "others": 2,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "footscray",
+   "zoom": 14,
+   "others": 2,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "stkilda",
+   "zoom": 14,
+   "others": 1,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "boxhill",
+   "zoom": 14,
+   "others": 1,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "frankston",
+   "zoom": 14,
+   "others": 0,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "coast",
+   "zoom": 14,
+   "others": 0,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "cbd",
+   "zoom": 15,
+   "others": 1,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "footscray",
+   "zoom": 15,
+   "others": 1,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "stkilda",
+   "zoom": 15,
+   "others": 0,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "boxhill",
+   "zoom": 15,
+   "others": 1,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "frankston",
+   "zoom": 15,
+   "others": 0,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "coast",
+   "zoom": 15,
+   "others": 0,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "cbd",
+   "zoom": 16,
+   "others": 0,
+   "pointLabels": 4,
+   "pointOverlaps": [],
+   "streetLabels": 4,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "footscray",
+   "zoom": 16,
+   "others": 1,
+   "pointLabels": 7,
+   "pointOverlaps": [],
+   "streetLabels": 8,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "stkilda",
+   "zoom": 16,
+   "others": 0,
+   "pointLabels": 1,
+   "pointOverlaps": [],
+   "streetLabels": 7,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "boxhill",
+   "zoom": 16,
+   "others": 0,
+   "pointLabels": 5,
+   "pointOverlaps": [],
+   "streetLabels": 10,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "frankston",
+   "zoom": 16,
+   "others": 0,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  },
+  {
+   "viewport": "phone",
+   "place": "coast",
+   "zoom": 16,
+   "others": 0,
+   "pointLabels": 0,
+   "pointOverlaps": [],
+   "streetLabels": 0,
+   "streetOverlaps": []
+  }
+ ]
+}

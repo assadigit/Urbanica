@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "New estates since 1980s",
+      "source": "https://en.wikipedia.org/wiki/Brookfield,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

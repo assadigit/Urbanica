@@ -4,7 +4,7 @@ A walking-visitor's map of metropolitan Melbourne: the most essential facts in t
 
 **Live:** https://urbanica.urbanica.workers.dev — deploys automatically from `main` (Cloudflare Workers, static assets with SPA fallback).
 
-**State (29 December 2026):** the MVP is about 94% done and live — 546 locality outlines clipped to the 31 metropolitan local government areas, 31 council outlines and the derived metropolitan perimeter, search, preview panel, real sourced content for the CBD and Carlton, CBD streets and stations. The geographic-integrity round (`spec.md`, `orchestrator/`) rebuilt the coverage on the 31 LGAs (Mitchell Shire excluded) and gave the map a full-metropolitan opening view with council labels, a central-city callout and Metropolitan Activity Centre markers. Round 2 (`docs/PLAN.md`) closes the MVP and starts the Fill phase: official rent figures for every suburb and sourced content for inner Melbourne.
+**State (29 December 2026):** the MVP is about 94% done and live — 546 locality outlines clipped to the 31 metropolitan local government areas, 31 council outlines and the derived metropolitan perimeter, search, preview panel, real sourced content for the CBD and Carlton. Round 3 (`docs/ROUND-3-MAP-DETAIL.md`, `orchestrator/CONTRACTS-DETAIL.md`) adds map detail everywhere: from zoom 14 the whole metropolis shows roads of every kind, railway lines and tram tracks, every station, tram stop and bus stop, taxi ranks, rivers, small parks, landmarks and affordable shopping as self-hosted OpenStreetMap tiles (zooms 14–15, 8,223 tiles, 20 MB); train lines from zoom 11, tram lines from zoom 12.5 and bus routes behind a legend switch, from the Department of Transport and Planning's GTFS data. The geographic-integrity round (`spec.md`, `orchestrator/`) rebuilt the coverage on the 31 LGAs (Mitchell Shire excluded) and gave the map a full-metropolitan opening view with council labels, a central-city callout and Metropolitan Activity Centre markers. Round 2 (`docs/PLAN.md`) closes the MVP and starts the Fill phase: official rent figures for every suburb and sourced content for inner Melbourne.
 
 ## What is here
 
@@ -16,9 +16,9 @@ A walking-visitor's map of metropolitan Melbourne: the most essential facts in t
 | `docs/prompts/` | The prompts that start each agent. |
 | `src/` | The app: `src/core` contracts, `src/map` + `src/layers` rendering, `src/features` + `src/i18n` interface. |
 | `content/` | Per-suburb content files (`<suburbId>.json`); adding one needs no code change. |
-| `public/data/` | Served data: locality, council, metropolitan-perimeter and regional-context GeoJSON, strategic-centre markers, water/parks/stations GeoJSON, CBD street tiles, build metadata and QA report, `SOURCES.md` credits. |
+| `public/data/` | Served data: locality, council, metropolitan-perimeter and regional-context GeoJSON, strategic-centre markers, water/parks GeoJSON, the metropolitan detail tiles (`detail/`, zooms 14–15, with `detail.json`), the transit line files (`transit/`) and the affordable-shopping index (`shopping.json`), build metadata and QA report, `SOURCES.md` credits. |
 | `tests/`, `tests/e2e/` | Unit gates (vitest) and Playwright browser gates. |
-| `scripts/data/`, `scripts/ci/`, `scripts/e2e/` | Data pipelines, the lane check, the gzip test server. |
+| `scripts/data/`, `scripts/ci/`, `scripts/e2e/` | Data pipelines (`build-detail-tiles.mjs` and `build-transit.mjs` build the map-detail set from the Protomaps daily build and the GTFS feed), the lane check, the gzip test server. |
 
 ## Install and run the gates
 
@@ -38,5 +38,5 @@ A pull request must pass all of these in CI (`.github/workflows/ci.yml`, `e2e.ym
 
 Five agents (A lead, B data, C map, D interface, E content) plus a coordinator; each works on `lane/<letter>-<topic>` branches and only Agent A merges. The geographic-integrity round (`spec.md`) ran a second set of five isolated lanes on `agent/<letter>-<role>` branches — A geography, B map layers, C UI shell, D context data, E QA — integrated by the orchestrator through `integration/geographic-integrity`; the ownership map, shared contracts and baseline are in `orchestrator/`. The rules, the contracts between lanes and this round's task list are in `docs/SPEC.md` and `docs/PLAN.md`; the history of decisions is in `docs/DECISIONS.md` and `docs/archive/`.
 
-- **Specification:** [docs/SPEC.md](docs/SPEC.md) · **Round plan:** [docs/PLAN.md](docs/PLAN.md) · **Progress:** [docs/progress/](docs/progress/)
+- **Specification:** [docs/SPEC.md](docs/SPEC.md) · **Round plans:** [Round 3 — map detail](docs/ROUND-3-MAP-DETAIL.md), [Round 2](docs/PLAN.md) · **Contracts:** [orchestrator/CONTRACTS-DETAIL.md](orchestrator/CONTRACTS-DETAIL.md) · **Progress:** [docs/progress/](docs/progress/)
 - Research: [competitors](docs/12-competitors.md), [data sources](docs/13-data-sources.md), [stack audit](docs/STACK-AUDIT.md), [naming](BRAND-NAMING-STRATEGY.md)
