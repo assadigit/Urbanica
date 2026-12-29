@@ -15,43 +15,59 @@ import { stripHtml } from "./wiki.mjs";
 /* ---- size targets (shared with the tests) ---- */
 
 /**
- * Hard caps of public/photos, enforced by the product test: per "480" variant
- * (the 500 px file, 60 KB), per large variant (240 KB: tier-1/2 photos are
- * detailed and sit near it; the tier-3 budget keeps tier 3 far below) and the
- * whole directory under 40,000,000 bytes (40 MB read strictly) for every tier.
+ * The Wikimedia thumbnail width each contract variant is cut from (the
+ * contract keys are historical: "480" is the 500 px file Wikimedia serves,
+ * "1280" is the large variant). Decision of 29 December 2026 (session 2, the
+ * owner asked for small, light pictures "similar to Google Maps"): the large
+ * variant is 960 px for every tier — the photo box is 740 px wide on the
+ * full page and 390 px on the phone sheet, so 960 px is crisp up to a 2×
+ * screen and a 1280 px file was never shown at its own size. Files are
+ * named after these widths (`<id>-500.webp`, `<id>-960.webp`).
+ */
+export const VARIANT_WIDTHS = Object.freeze({ 480: 500, 1280: 960 });
+
+/**
+ * Hard caps of public/photos, enforced by the product test: per "480"
+ * variant (the 500 px file, 40 KB), per large variant (120 KB) and the
+ * whole directory under 40,000,000 bytes (40 MB read strictly) for every
+ * tier.
  */
 export const PHOTO_CAPS = Object.freeze({
-	480: 60 * 1024,
-	1280: 240 * 1024,
+	480: 40 * 1024,
+	1280: 120 * 1024,
 	total: 40_000_000,
 });
 
-/** Byte targets of one tier-1/2 photo: the 500 px variant ≤ 45 KB so detailed photos reach at least WebP q 30; the large variant ≤ 240 KB. */
+/**
+ * Byte targets of one photo, every tier: the 500 px variant ≤ 16 KB (a
+ * 52 px thumbnail on the desktop panel, the phone sheet on a 1× screen),
+ * the 960 px variant ≤ 50 KB — about 66 KB a photo, so all 546 suburbs fit
+ * under the 40 MB cap (session 1 shipped 371 photos at 107 KB each).
+ */
 export const PHOTO_TARGETS = Object.freeze({
-	480: 45 * 1024,
-	1280: 240 * 1024,
+	480: 16 * 1024,
+	1280: 50 * 1024,
 });
 
-/** Quality floors of a tier-1/2 photo: the large variant never below q 30 (the 500 px one never below the ladder's minimum, 8). */
+/** Quality floors of a photo: neither variant below WebP q 40 (a photo at the floor that is over its target is kept; only a hard cap may push a file lower). */
 export const PHOTO_FLOORS = Object.freeze({
-	480: 8,
-	1280: 30,
+	480: 40,
+	1280: 40,
 });
 
 /**
- * Tier 3 is budgeted (decision 2026-12-29: 40 MB cannot hold ~460 more photos
- * at 1280 px with usable quality, so its large variant is Wikimedia's served
- * 960 px thumbnail): per photo = (stopBytes − the bytes of tiers 1–2) / the
- * tier-3 suburbs with a candidate; the 500 px variant takes up to `narrowMax`
- * first and the 960 px one the rest, never below the floor qualities unless
- * the floor breaks a hard cap (PHOTO_CAPS: the floor is then dropped for that
+ * Tier 3 is budgeted as the safety net of the 40 MB cap: per photo =
+ * (stopBytes − the bytes of tiers 1–2) / the tier-3 suburbs with a
+ * candidate; the 500 px variant takes up to `narrowMax` first and the
+ * 960 px one the rest, never below the floor qualities unless the floor
+ * breaks a hard cap (PHOTO_CAPS: the floor is then dropped for that
  * file, "cap-driven"). The run stops only when the actual directory size
  * passes `stopBytes`.
  */
 export const TIER3_BUDGET = Object.freeze({
-	wideWidth: 960,
-	narrowMax: 20 * 1024,
-	floor: Object.freeze({ 480: 30, 1280: 20 }),
+	wideWidth: VARIANT_WIDTHS[1280],
+	narrowMax: PHOTO_TARGETS[480],
+	floor: PHOTO_FLOORS,
 	stopBytes: 38.5 * 1024 * 1024,
 	/** After a tier-1/2 rebuild the directory may exceed it: tier-3 photos then go from the end of the population order until the sum is under this (38.0 MiB, so under 40,000,000 bytes). */
 	trimBytes: 38 * 1024 * 1024,

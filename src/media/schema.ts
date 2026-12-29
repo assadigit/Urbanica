@@ -61,7 +61,8 @@ export type FactsFile = z.infer<typeof factsFile>;
  * public/media/photos.json — one entry per suburb with a freely licensed
  * photo (CC BY, CC BY-SA, CC0 or public domain). `width` and `height` are the
  * original file's pixel size; the variants are the two thumbnails shipped
- * under public/photos/.
+ * under public/photos/ (`<id>-500.webp` and `<id>-960.webp`; the keys are
+ * historical).
  */
 export const suburbPhoto = z.object({
 	/** Commons file name without the "File:" prefix. */
@@ -80,9 +81,9 @@ export const suburbPhoto = z.object({
 	}),
 	/**
 	 * Actual pixel widths of the two variants. Wikimedia renders only certain
-	 * thumbnail widths (the "480" variant is the 500 px file; tier-3 photos use
-	 * a 960 px large variant), so the interface reads these for its srcSet.
-	 * Absent means 500 and 1280.
+	 * thumbnail widths (the "480" variant is the 500 px file), and an original
+	 * narrower than the 960 px large variant ships at its own width, so the
+	 * interface reads these for its srcSet. Absent means 500 and 960.
 	 */
 	variantWidths: z
 		.object({

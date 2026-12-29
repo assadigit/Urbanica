@@ -35,15 +35,15 @@ export function SuburbPhoto({
 	const page = variant === "page";
 	/* The contract keys are historical: Wikimedia renders only certain
 	   widths (480 px URLs return HTTP 400), so build-photos.mjs keeps the
-	   keys but ships files of other sizes — tier-3 photos at 500 and 960 px,
-	   tiers 1–2 at 500 and 1280, and an original narrower than the requested
-	   width at its own width. The srcSet descriptors must state the real
-	   widths or the browser picks the wrong candidate, so they come from
-	   `variantWidths`; absent means 500 and 1280. */
+	   keys but ships files of other sizes — 500 and 960 px since 29 December
+	   2026 (session 1 shipped tiers 1–2 at 1280 px), and an original narrower
+	   than the requested width at its own width. The srcSet descriptors must
+	   state the real widths or the browser picks the wrong candidate, so they
+	   come from `variantWidths`; absent means 500 and 960. */
 	const [small, large] = [photo.variants["480"], photo.variants["1280"]];
 	const [smallWidth, largeWidth] = [
 		photo.variantWidths?.["480"] ?? 500,
-		photo.variantWidths?.["1280"] ?? 1280,
+		photo.variantWidths?.["1280"] ?? 960,
 	];
 	return (
 		<img
