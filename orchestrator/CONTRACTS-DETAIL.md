@@ -158,7 +158,7 @@ Thresholds are lower bounds, inclusive. Fractional zooms are allowed (`minzoom` 
 | Train lines (GTFS) | **11** | network view; V/Line dashed |
 | Tram lines (GTFS) | **12.5** | network view |
 | Bus lines (GTFS) | **14.5** | only while the switch is on (§8) |
-| — transit lines fade out | 13.5 → 15 | opacity 1 up to 13.5, 0 at 15: the network view yields to the tile tracks |
+| — train and tram lines fade out | 13.5 → 15 | opacity 1 up to 13.5, 0 at 15: the network view yields to the tile tracks. Bus lines do not fade — no tile layer shows bus routes — and keep their opacity from 14.5 up |
 | `water`, `parks`, `waterway` | 14 | tile scenery complements the Vicmap water and parks |
 | `roads` freeway, arterial, street, lane | 14 | widths: freeway > arterial > street > lane (§7.2) |
 | `roads` footpath | 15 | dashed |
@@ -220,7 +220,7 @@ These tokens live in `src/map/theme.ts` (committed with this contract). C's lege
 | `fruitVegDot` | `#5c8f3e` | fruit and vegetable shop dot |
 | `supermarketDot` | `#585e6a` | supermarket plain dot |
 
-Line opacities: train 0.55, tram 0.6, bus 0.45, multiplied by a fade that is 1 up to zoom 13.5 and 0 at 15 (§6). Line widths at zoom 12 → 14: train 1.5 → 3, tram 1 → 2, bus 0.8 → 1.5.
+Line opacities: train 0.55, tram 0.6, bus 0.45; the train and tram opacities are multiplied by a fade that is 1 up to zoom 13.5 and 0 at 15 (§6), the bus opacity is not. Line widths at zoom 12 → 14: train 1.5 → 3, tram 1 → 2, bus 0.8 → 1.5.
 
 ### 7.2 Road widths (line width in px, zoom 14 → 15.5)
 
