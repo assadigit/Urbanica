@@ -94,7 +94,7 @@ export function PointLabels({ owner, layers, rank, className, max = MAX_POINTS }
 	}, [map, recompute]);
 
 	return (
-		<div className={`${className} point-labels`} aria-hidden="true">
+		<div className={`${className}s point-labels`} aria-hidden="true">
 			{points.map((point) => (
 				<div key={point.key} ref={(element) => { if (element) elements.current.set(point.key, element); else elements.current.delete(point.key); }} className={className} style={{ display: "none" }}>
 					{point.name}
