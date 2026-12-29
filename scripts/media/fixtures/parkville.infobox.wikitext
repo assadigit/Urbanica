@@ -1,0 +1,37 @@
+<!-- Parkville, Victoria: the Infobox Australian place template as the article carried it on 2026-12-29 (scripts/media/build-facts.mjs); see public/media/SOURCES.md -->
+{{Infobox Australian place
+| name                     = Parkville
+| image                    = Trinity_Terrace,_Royal_Parade,_Parkville,_Melbourne.jpg
+| caption                  = Terrace houses in Parkville
+| state                    = vic
+| type                     = suburb
+| elevation                = 41
+| area                     = 4
+| lga                      = City of Melbourne
+| lga2                     = City of Merri-bek
+| city                     = Melbourne
+| alternative_location_map = Australia Victoria metropolitan Melbourne
+| coordinates              = {{coord|37.788|S|144.951|E|display=inline,title}}
+| pushpin_caption          = Location in metropolitan Melbourne
+| est                      = 1861
+| postcode                 = 3052, 3010
+| pop                      = 7,074
+| pop_year                 = {{CensusAU|2021}}
+| pop_footnotes            = <ref name="abs21">{{Census 2021 AUS | id = SAL22038 | name = Parkville (Vic.) (Suburbs and Localities) | access-date = 2 July 2022 | quick = on}}</ref>
+| fedgov                   = [[Division of Melbourne|Melbourne]]
+| stategov                 = [[Electoral district of Brunswick|Brunswick]]
+| stategov2                = [[Electoral district of Melbourne|Melbourne]]
+| near-nw                  = [[Moonee Ponds, Victoria|Moonee Ponds]]
+| near-n                   = [[Brunswick West, Victoria|Brunswick West]]
+| near-ne                  = [[Brunswick, Victoria|Brunswick]]
+| near-w                   = [[Flemington, Victoria|Flemington]]<br />[[Travancore, Victoria|Travancore]]
+| near-e                   = [[Carlton North, Victoria|Carlton North]]
+| near-sw                  = [[North Melbourne, Victoria|North Melbourne]]
+| near-s                   = [[Melbourne city centre|Melbourne]]
+| near-se                  = [[Carlton, Victoria|Carlton]]
+| dist1                    = 3
+| dir1                     = N
+| location1                = [[Melbourne city centre|Melbourne]]
+| local_map                = yes
+| zoom                     = 12
+}}

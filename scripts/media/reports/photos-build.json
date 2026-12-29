@@ -1,0 +1,6118 @@
+{
+	"generated": "2026-12-29T03:30:44.910Z",
+	"run": {
+		"tiers": [],
+		"only": [
+			"carlton"
+		],
+		"overrides": false,
+		"force": false,
+		"converter": "sharp",
+		"built": 0,
+		"skipped": 1
+	},
+	"targets": {
+		"tiers12": {
+			"480": 46080,
+			"1280": 245760
+		},
+		"tier3": {
+			"perPhoto": 78449,
+			"remainingBytes": 27378868,
+			"tier12Bytes": 12991308,
+			"photoCount": 349,
+			"narrowMax": 20480,
+			"wideWidth": 960,
+			"floor": {
+				"480": 30,
+				"1280": 20
+			},
+			"stopBytes": 40370176,
+			"active": true,
+			"built": 0,
+			"stopped": {
+				"before": "point-cook",
+				"used": 40378194,
+				"projected": 43334239
+			},
+			"reached": null
+		}
+	},
+	"tier3Outcome": {
+		"run": "2026-12-29T03:09:24.461Z",
+		"built": 296,
+		"planned": 349,
+		"stopped": {
+			"before": "humevale",
+			"used": null,
+			"projected": null
+		},
+		"reached": {
+			"lastBuilt": "bangholme",
+			"rank": 364,
+			"of": 471
+		},
+		"dropped": [
+			{
+				"suburbId": "tuerong",
+				"rank": 395,
+				"of": 471,
+				"bytes": 74422
+			},
+			{
+				"suburbId": "toolangi",
+				"rank": 393,
+				"of": 471,
+				"bytes": 192194
+			},
+			{
+				"suburbId": "guys-hill",
+				"rank": 392,
+				"of": 471,
+				"bytes": 76304
+			},
+			{
+				"suburbId": "arthurs-seat",
+				"rank": 390,
+				"of": 471,
+				"bytes": 77518
+			},
+			{
+				"suburbId": "main-ridge",
+				"rank": 389,
+				"of": 471,
+				"bytes": 41550
+			},
+			{
+				"suburbId": "merricks-north",
+				"rank": 388,
+				"of": 471,
+				"bytes": 96496
+			},
+			{
+				"suburbId": "oaklands-junction",
+				"rank": 385,
+				"of": 471,
+				"bytes": 101916
+			},
+			{
+				"suburbId": "bayles",
+				"rank": 383,
+				"of": 471,
+				"bytes": 74890
+			},
+			{
+				"suburbId": "red-hill-south",
+				"rank": 382,
+				"of": 471,
+				"bytes": 107366
+			},
+			{
+				"suburbId": "balnarring-beach",
+				"rank": 381,
+				"of": 471,
+				"bytes": 76790
+			},
+			{
+				"suburbId": "mount-cottrell",
+				"rank": 379,
+				"of": 471,
+				"bytes": 75118
+			},
+			{
+				"suburbId": "warneet",
+				"rank": 377,
+				"of": 471,
+				"bytes": 76872
+			},
+			{
+				"suburbId": "cape-schanck",
+				"rank": 376,
+				"of": 471,
+				"bytes": 106416
+			},
+			{
+				"suburbId": "cottles-bridge",
+				"rank": 373,
+				"of": 471,
+				"bytes": 88574
+			},
+			{
+				"suburbId": "fingal",
+				"rank": 372,
+				"of": 471,
+				"bytes": 39582
+			},
+			{
+				"suburbId": "cannons-creek",
+				"rank": 370,
+				"of": 471,
+				"bytes": 74722
+			},
+			{
+				"suburbId": "deanside",
+				"rank": 369,
+				"of": 471,
+				"bytes": 81718
+			},
+			{
+				"suburbId": "bulla",
+				"rank": 368,
+				"of": 471,
+				"bytes": 115140
+			},
+			{
+				"suburbId": "shoreham",
+				"rank": 365,
+				"of": 471,
+				"bytes": 77178
+			}
+		]
+	},
+	"stats": {
+		"photos": 371,
+		"byTier": {
+			"1": 35,
+			"2": 40,
+			"3": 296
+		},
+		"byGroup": {
+			"cc-by-sa": 249,
+			"cc-by": 61,
+			"cc0": 9,
+			"public-domain": 52
+		},
+		"byLicence": {
+			"CC BY-SA 4.0": 88,
+			"CC BY-SA 2.0": 72,
+			"CC BY 3.0": 32,
+			"Public domain": 52,
+			"CC BY-SA 3.0": 88,
+			"CC BY 2.5": 9,
+			"CC BY 2.0": 13,
+			"CC0": 9,
+			"CC BY 4.0": 7,
+			"CC BY-SA 2.5": 1
+		}
+	},
+	"bytes": {
+		"files": 742,
+		"total": 39823422,
+		"biggest": {
+			"file": "williamstown-1280.webp",
+			"bytes": 244284
+		}
+	},
+	"tiers": {
+		"1": {
+			"photos": 35,
+			"files": 70,
+			"bytes": 6351940,
+			"variants": {
+				"480": {
+					"files": 35,
+					"minBytes": 20832,
+					"medianBytes": 41066,
+					"maxBytes": 46038,
+					"minQuality": 35,
+					"medianQuality": 80,
+					"maxQuality": 80
+				},
+				"1280": {
+					"files": 35,
+					"minBytes": 51254,
+					"medianBytes": 146422,
+					"maxBytes": 237384,
+					"minQuality": 25,
+					"medianQuality": 60,
+					"maxQuality": 80
+				}
+			}
+		},
+		"2": {
+			"photos": 40,
+			"files": 80,
+			"bytes": 7739362,
+			"variants": {
+				"480": {
+					"files": 40,
+					"minBytes": 18592,
+					"medianBytes": 39379,
+					"maxBytes": 45602,
+					"minQuality": 30,
+					"medianQuality": 80,
+					"maxQuality": 80
+				},
+				"1280": {
+					"files": 40,
+					"minBytes": 78374,
+					"medianBytes": 147155,
+					"maxBytes": 244284,
+					"minQuality": 25,
+					"medianQuality": 70,
+					"maxQuality": 80
+				}
+			}
+		},
+		"3": {
+			"photos": 296,
+			"files": 592,
+			"bytes": 25732120,
+			"variants": {
+				"480": {
+					"files": 296,
+					"minBytes": 7288,
+					"medianBytes": 20218,
+					"maxBytes": 59762,
+					"minQuality": 30,
+					"medianQuality": 35,
+					"maxQuality": 80
+				},
+				"1280": {
+					"files": 296,
+					"minBytes": 13776,
+					"medianBytes": 56820,
+					"maxBytes": 185872,
+					"minQuality": 20,
+					"medianQuality": 35,
+					"maxQuality": 80
+				}
+			}
+		}
+	},
+	"overTarget": [
+		{
+			"suburbId": "aberfeldie",
+			"variant": "480",
+			"bytes": 22914,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "aberfeldie",
+			"variant": "1280",
+			"bytes": 65816,
+			"target": 55535,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "aintree",
+			"variant": "480",
+			"bytes": 24998,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "aintree",
+			"variant": "1280",
+			"bytes": 72532,
+			"target": 53451,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "albanvale",
+			"variant": "480",
+			"bytes": 34800,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "albanvale",
+			"variant": "1280",
+			"bytes": 104406,
+			"target": 43649,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "altona-meadows",
+			"variant": "480",
+			"bytes": 24406,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "altona-meadows",
+			"variant": "1280",
+			"bytes": 60980,
+			"target": 54043,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "altona-north",
+			"variant": "480",
+			"bytes": 29702,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "altona-north",
+			"variant": "1280",
+			"bytes": 77370,
+			"target": 48747,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "ardeer",
+			"variant": "480",
+			"bytes": 34800,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "ardeer",
+			"variant": "1280",
+			"bytes": 104406,
+			"target": 43649,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "aspendale",
+			"variant": "1280",
+			"bytes": 60354,
+			"target": 58281,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "attwood",
+			"variant": "480",
+			"bytes": 38166,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "attwood",
+			"variant": "1280",
+			"bytes": 91086,
+			"target": 40283,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "badger-creek",
+			"variant": "480",
+			"bytes": 43956,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "badger-creek",
+			"variant": "1280",
+			"bytes": 119948,
+			"target": 34493,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "balwyn-north",
+			"variant": "480",
+			"bytes": 24714,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "balwyn-north",
+			"variant": "1280",
+			"bytes": 66390,
+			"target": 53735,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "beaconsfield",
+			"variant": "480",
+			"bytes": 20744,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "beaconsfield",
+			"variant": "1280",
+			"bytes": 61822,
+			"target": 57705,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "belgrave-south",
+			"variant": "480",
+			"bytes": 44524,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "belgrave-south",
+			"variant": "1280",
+			"bytes": 108394,
+			"target": 33925,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "bellfield-greater-melbourne",
+			"variant": "480",
+			"bytes": 32092,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "bellfield-greater-melbourne",
+			"variant": "1280",
+			"bytes": 89554,
+			"target": 46357,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "bentleigh-east",
+			"variant": "480",
+			"bytes": 22976,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "bentleigh-east",
+			"variant": "1280",
+			"bytes": 65340,
+			"target": 55473,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "berwick",
+			"variant": "480",
+			"bytes": 24626,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "berwick",
+			"variant": "1280",
+			"bytes": 66724,
+			"target": 53823,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "blairgowrie",
+			"variant": "480",
+			"bytes": 29564,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "blairgowrie",
+			"variant": "1280",
+			"bytes": 91092,
+			"target": 48885,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "bonbeach",
+			"variant": "480",
+			"bytes": 23950,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "bonbeach",
+			"variant": "1280",
+			"bytes": 67502,
+			"target": 54499,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "box-hill-north",
+			"variant": "480",
+			"bytes": 39640,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "box-hill-north",
+			"variant": "1280",
+			"bytes": 115066,
+			"target": 38809,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "box-hill-south",
+			"variant": "480",
+			"bytes": 30666,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "box-hill-south",
+			"variant": "1280",
+			"bytes": 83120,
+			"target": 47783,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "brighton-east",
+			"variant": "480",
+			"bytes": 22110,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "brunswick-east",
+			"variant": "480",
+			"bytes": 21000,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "bulleen",
+			"variant": "480",
+			"bytes": 31380,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "bulleen",
+			"variant": "1280",
+			"bytes": 69854,
+			"target": 47069,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "burnside",
+			"variant": "480",
+			"bytes": 34800,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "burnside",
+			"variant": "1280",
+			"bytes": 104406,
+			"target": 43649,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "cairnlea",
+			"variant": "480",
+			"bytes": 32556,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "cairnlea",
+			"variant": "1280",
+			"bytes": 93354,
+			"target": 45893,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "caroline-springs",
+			"variant": "480",
+			"bytes": 23138,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "caroline-springs",
+			"variant": "1280",
+			"bytes": 64624,
+			"target": 55311,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "caulfield-east",
+			"variant": "480",
+			"bytes": 40640,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "caulfield-east",
+			"variant": "1280",
+			"bytes": 125346,
+			"target": 37809,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "chelsea-heights",
+			"variant": "480",
+			"bytes": 20540,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "chum-creek",
+			"variant": "480",
+			"bytes": 24174,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "coburg-north",
+			"variant": "480",
+			"bytes": 29046,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "coburg-north",
+			"variant": "1280",
+			"bytes": 94540,
+			"target": 49403,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "cockatoo",
+			"variant": "480",
+			"bytes": 23846,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "cranbourne",
+			"variant": "480",
+			"bytes": 38084,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "cranbourne",
+			"variant": "1280",
+			"bytes": 108668,
+			"target": 40365,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "croydon",
+			"variant": "480",
+			"bytes": 36070,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "croydon",
+			"variant": "1280",
+			"bytes": 104888,
+			"target": 42379,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "croydon-hills",
+			"variant": "480",
+			"bytes": 40580,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "croydon-hills",
+			"variant": "1280",
+			"bytes": 122616,
+			"target": 37869,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "croydon-north",
+			"variant": "480",
+			"bytes": 20614,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "deepdene",
+			"variant": "480",
+			"bytes": 36938,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "deepdene",
+			"variant": "1280",
+			"bytes": 108822,
+			"target": 41511,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "deer-park",
+			"variant": "480",
+			"bytes": 24000,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "deer-park",
+			"variant": "1280",
+			"bytes": 78566,
+			"target": 54449,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "devon-meadows",
+			"variant": "480",
+			"bytes": 25902,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "devon-meadows",
+			"variant": "1280",
+			"bytes": 65768,
+			"target": 52547,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "diamond-creek",
+			"variant": "480",
+			"bytes": 28846,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "diamond-creek",
+			"variant": "1280",
+			"bytes": 69198,
+			"target": 49603,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "diggers-rest",
+			"variant": "480",
+			"bytes": 27672,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "diggers-rest",
+			"variant": "1280",
+			"bytes": 60372,
+			"target": 50777,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "eaglemont",
+			"variant": "480",
+			"bytes": 20930,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "east-warburton",
+			"variant": "480",
+			"bytes": 21218,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "edithvale",
+			"variant": "480",
+			"bytes": 26112,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "edithvale",
+			"variant": "1280",
+			"bytes": 65606,
+			"target": 52337,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "elsternwick",
+			"variant": "480",
+			"bytes": 27060,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "elsternwick",
+			"variant": "1280",
+			"bytes": 69238,
+			"target": 51389,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "eltham-north",
+			"variant": "480",
+			"bytes": 43132,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "eltham-north",
+			"variant": "1280",
+			"bytes": 137964,
+			"target": 35317,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "emerald",
+			"variant": "480",
+			"bytes": 42216,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "emerald",
+			"variant": "1280",
+			"bytes": 90660,
+			"target": 36233,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "essendon-west",
+			"variant": "480",
+			"bytes": 26336,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "essendon-west",
+			"variant": "1280",
+			"bytes": 67104,
+			"target": 52113,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "eynesbury",
+			"variant": "480",
+			"bytes": 27896,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "eynesbury",
+			"variant": "1280",
+			"bytes": 76576,
+			"target": 50553,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "fawkner",
+			"variant": "480",
+			"bytes": 22828,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "ferntree-gully",
+			"variant": "480",
+			"bytes": 38966,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "ferntree-gully",
+			"variant": "1280",
+			"bytes": 84042,
+			"target": 39483,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "flinders",
+			"variant": "480",
+			"bytes": 31098,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "gisborne",
+			"variant": "480",
+			"bytes": 29822,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "gisborne",
+			"variant": "1280",
+			"bytes": 85974,
+			"target": 48627,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "glenroy",
+			"variant": "480",
+			"bytes": 23396,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "glenroy",
+			"variant": "1280",
+			"bytes": 59800,
+			"target": 55053,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "gowanbrae",
+			"variant": "480",
+			"bytes": 27776,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "gowanbrae",
+			"variant": "1280",
+			"bytes": 83544,
+			"target": 50673,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "greensborough",
+			"variant": "480",
+			"bytes": 24306,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "greenvale",
+			"variant": "480",
+			"bytes": 31372,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "greenvale",
+			"variant": "1280",
+			"bytes": 102672,
+			"target": 47077,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "hadfield",
+			"variant": "480",
+			"bytes": 31924,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "hadfield",
+			"variant": "1280",
+			"bytes": 82104,
+			"target": 46525,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "harkaway",
+			"variant": "480",
+			"bytes": 32688,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "harkaway",
+			"variant": "1280",
+			"bytes": 73240,
+			"target": 45761,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "heidelberg-west",
+			"variant": "480",
+			"bytes": 29690,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "heidelberg-west",
+			"variant": "1280",
+			"bytes": 83046,
+			"target": 48759,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "highett",
+			"variant": "480",
+			"bytes": 20828,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "highett",
+			"variant": "1280",
+			"bytes": 59956,
+			"target": 57621,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "hillside-greater-melbourne",
+			"variant": "480",
+			"bytes": 34312,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "hillside-greater-melbourne",
+			"variant": "1280",
+			"bytes": 86480,
+			"target": 44137,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "hoppers-crossing",
+			"variant": "480",
+			"bytes": 21542,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "hurstbridge",
+			"variant": "480",
+			"bytes": 25212,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "ivanhoe-east",
+			"variant": "480",
+			"bytes": 25418,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "ivanhoe-east",
+			"variant": "1280",
+			"bytes": 79460,
+			"target": 53031,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "jacana",
+			"variant": "480",
+			"bytes": 23464,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "jacana",
+			"variant": "1280",
+			"bytes": 59564,
+			"target": 54985,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "kalkallo",
+			"variant": "480",
+			"bytes": 28318,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "kalkallo",
+			"variant": "1280",
+			"bytes": 72886,
+			"target": 50131,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "kalorama",
+			"variant": "480",
+			"bytes": 59762,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "kalorama",
+			"variant": "1280",
+			"bytes": 185872,
+			"target": 18687,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "keilor",
+			"variant": "480",
+			"bytes": 30194,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "keilor",
+			"variant": "1280",
+			"bytes": 71444,
+			"target": 48255,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "keilor-park",
+			"variant": "480",
+			"bytes": 32892,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "keilor-park",
+			"variant": "1280",
+			"bytes": 76982,
+			"target": 45557,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "kew-east",
+			"variant": "480",
+			"bytes": 22066,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "kew-east",
+			"variant": "1280",
+			"bytes": 60514,
+			"target": 56383,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "kilsyth-south",
+			"variant": "480",
+			"bytes": 20998,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "kinglake-west",
+			"variant": "480",
+			"bytes": 40716,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "kinglake-west",
+			"variant": "1280",
+			"bytes": 106472,
+			"target": 37733,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "kingsville",
+			"variant": "480",
+			"bytes": 25284,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "kingsville",
+			"variant": "1280",
+			"bytes": 72950,
+			"target": 53165,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "koo-wee-rup",
+			"variant": "480",
+			"bytes": 45688,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "koo-wee-rup",
+			"variant": "1280",
+			"bytes": 126070,
+			"target": 32761,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "lang-lang",
+			"variant": "480",
+			"bytes": 26860,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "lang-lang",
+			"variant": "1280",
+			"bytes": 85380,
+			"target": 51589,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "launching-place",
+			"variant": "480",
+			"bytes": 21244,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "launching-place",
+			"variant": "1280",
+			"bytes": 60686,
+			"target": 57205,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "lilydale",
+			"variant": "480",
+			"bytes": 30250,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "lilydale",
+			"variant": "1280",
+			"bytes": 71034,
+			"target": 48199,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "lower-plenty",
+			"variant": "480",
+			"bytes": 41704,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "lower-plenty",
+			"variant": "1280",
+			"bytes": 140812,
+			"target": 36745,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "lynbrook",
+			"variant": "480",
+			"bytes": 24124,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "lynbrook",
+			"variant": "1280",
+			"bytes": 61864,
+			"target": 54325,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "macleod",
+			"variant": "480",
+			"bytes": 23250,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "macleod",
+			"variant": "1280",
+			"bytes": 63376,
+			"target": 55199,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "maidstone",
+			"variant": "480",
+			"bytes": 25970,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "maidstone",
+			"variant": "1280",
+			"bytes": 68116,
+			"target": 52479,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "maribyrnong",
+			"variant": "480",
+			"bytes": 30998,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "maribyrnong",
+			"variant": "1280",
+			"bytes": 87168,
+			"target": 47451,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "monbulk",
+			"variant": "480",
+			"bytes": 35296,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "monbulk",
+			"variant": "1280",
+			"bytes": 100930,
+			"target": 43153,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "mont-albert",
+			"variant": "480",
+			"bytes": 21456,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "montmorency",
+			"variant": "480",
+			"bytes": 39294,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "montmorency",
+			"variant": "1280",
+			"bytes": 114430,
+			"target": 39155,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "moorooduc",
+			"variant": "480",
+			"bytes": 28792,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "moorooduc",
+			"variant": "1280",
+			"bytes": 80894,
+			"target": 49657,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "mooroolbark",
+			"variant": "480",
+			"bytes": 22514,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "mooroolbark",
+			"variant": "1280",
+			"bytes": 72052,
+			"target": 55935,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "mount-dandenong",
+			"variant": "480",
+			"bytes": 30004,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "mount-dandenong",
+			"variant": "1280",
+			"bytes": 72578,
+			"target": 48445,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "mount-evelyn",
+			"variant": "480",
+			"bytes": 26290,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "mount-evelyn",
+			"variant": "1280",
+			"bytes": 60086,
+			"target": 52159,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "murrumbeena",
+			"variant": "480",
+			"bytes": 26930,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "murrumbeena",
+			"variant": "1280",
+			"bytes": 58454,
+			"target": 51519,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "officer",
+			"variant": "480",
+			"bytes": 26234,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "officer",
+			"variant": "1280",
+			"bytes": 52230,
+			"target": 52215,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "olinda",
+			"variant": "480",
+			"bytes": 27158,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "pakenham",
+			"variant": "480",
+			"bytes": 20696,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "pakenham",
+			"variant": "1280",
+			"bytes": 58402,
+			"target": 57753,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "panton-hill",
+			"variant": "480",
+			"bytes": 25946,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "panton-hill",
+			"variant": "1280",
+			"bytes": 62870,
+			"target": 52503,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "pearcedale",
+			"variant": "480",
+			"bytes": 26540,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "plenty",
+			"variant": "480",
+			"bytes": 29240,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "plenty",
+			"variant": "1280",
+			"bytes": 84784,
+			"target": 49209,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "research",
+			"variant": "480",
+			"bytes": 22886,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "reservoir",
+			"variant": "480",
+			"bytes": 23196,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "reservoir",
+			"variant": "1280",
+			"bytes": 68364,
+			"target": 55253,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "scoresby",
+			"variant": "480",
+			"bytes": 32998,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "scoresby",
+			"variant": "1280",
+			"bytes": 71846,
+			"target": 45451,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "south-morang",
+			"variant": "480",
+			"bytes": 30218,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "south-morang",
+			"variant": "1280",
+			"bytes": 79344,
+			"target": 48231,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "st-andrews-beach",
+			"variant": "480",
+			"bytes": 21892,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "st-andrews-beach",
+			"variant": "1280",
+			"bytes": 61740,
+			"target": 56557,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "st-kilda-east",
+			"variant": "480",
+			"bytes": 24196,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "strathtulloh",
+			"variant": "480",
+			"bytes": 32628,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "strathtulloh",
+			"variant": "1280",
+			"bytes": 102888,
+			"target": 45821,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "sunbury",
+			"variant": "480",
+			"bytes": 36464,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "sunbury",
+			"variant": "1280",
+			"bytes": 111904,
+			"target": 41985,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "sunshine-north",
+			"variant": "480",
+			"bytes": 30138,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "sunshine-north",
+			"variant": "1280",
+			"bytes": 81780,
+			"target": 48311,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "surrey-hills",
+			"variant": "480",
+			"bytes": 23304,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "sydenham",
+			"variant": "480",
+			"bytes": 41022,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "sydenham",
+			"variant": "1280",
+			"bytes": 106352,
+			"target": 37427,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "tarneit",
+			"variant": "480",
+			"bytes": 55456,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "tarneit",
+			"variant": "1280",
+			"bytes": 134648,
+			"target": 22993,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "taylors-lakes",
+			"variant": "480",
+			"bytes": 27622,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "taylors-lakes",
+			"variant": "1280",
+			"bytes": 79688,
+			"target": 50827,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "templestowe",
+			"variant": "480",
+			"bytes": 24918,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "templestowe",
+			"variant": "1280",
+			"bytes": 63386,
+			"target": 53531,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "templestowe-lower",
+			"variant": "480",
+			"bytes": 25004,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "templestowe-lower",
+			"variant": "1280",
+			"bytes": 66036,
+			"target": 53445,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "thomastown",
+			"variant": "480",
+			"bytes": 31950,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "thomastown",
+			"variant": "1280",
+			"bytes": 86986,
+			"target": 46499,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "tyabb",
+			"variant": "480",
+			"bytes": 21062,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "tyabb",
+			"variant": "1280",
+			"bytes": 63356,
+			"target": 57387,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "wantirna-south",
+			"variant": "480",
+			"bytes": 24934,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "wantirna-south",
+			"variant": "1280",
+			"bytes": 86302,
+			"target": 53515,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "warrandyte",
+			"variant": "480",
+			"bytes": 24914,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "warrandyte",
+			"variant": "1280",
+			"bytes": 72788,
+			"target": 53535,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "waterways",
+			"variant": "480",
+			"bytes": 32310,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "waterways",
+			"variant": "1280",
+			"bytes": 90070,
+			"target": 46139,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "werribee",
+			"variant": "480",
+			"bytes": 20812,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "wonga-park",
+			"variant": "480",
+			"bytes": 34258,
+			"target": 20480,
+			"quality": 30,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		},
+		{
+			"suburbId": "wonga-park",
+			"variant": "1280",
+			"bytes": 94630,
+			"target": 44191,
+			"quality": 20,
+			"floorReached": true,
+			"capDriven": false,
+			"overHardCap": false
+		}
+	],
+	"capDriven": [
+		{
+			"suburbId": "burnley",
+			"variant": "1280",
+			"quality": 25,
+			"bytes": 234152
+		},
+		{
+			"suburbId": "newport",
+			"variant": "1280",
+			"quality": 25,
+			"bytes": 235006
+		}
+	],
+	"without": [
+		{
+			"suburbId": "arthurs-creek",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "arthurs-seat",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 390 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "ascot-vale",
+			"tier": 3,
+			"reason": "licence not allowed",
+			"detail": "Copyrighted free use — copyrighted, no free licence",
+			"title": "Ascot Vale, Victoria"
+		},
+		{
+			"suburbId": "ashwood",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "avonsleigh",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "balnarring-beach",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 381 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "bayles",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 383 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "beaconsfield-upper",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "beenak",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "belgrave-heights",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "bend-of-islands",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "big-pats-creek",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "blackburn-north",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "blackburn-south",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "boneo",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Boneo, Victoria"
+		},
+		{
+			"suburbId": "bonnie-brook",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Bonnie Brook, Victoria"
+		},
+		{
+			"suburbId": "botanic-ridge",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "braeside",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Braeside, Victoria"
+		},
+		{
+			"suburbId": "briar-hill",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "bulla",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 368 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "bunyip-north",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "burnside-heights",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "calder-park",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Calder Park, Victoria"
+		},
+		{
+			"suburbId": "caldermeade",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "cambarville",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Cambarville, Victoria"
+		},
+		{
+			"suburbId": "cannons-creek",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 370 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "cape-schanck",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 376 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "cardinia",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Cardinia, Victoria"
+		},
+		{
+			"suburbId": "catani",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Catani, Victoria"
+		},
+		{
+			"suburbId": "chadstone",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "christmas-hills",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "clarinda",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "clarkefield",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Clarkefield, Victoria"
+		},
+		{
+			"suburbId": "clayton-south",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "clematis",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "cocoroc",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "cora-lynn",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Cora Lynn, Victoria"
+		},
+		{
+			"suburbId": "cottles-bridge",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 373 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "cranbourne-east",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "cranbourne-north",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "cranbourne-south",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "cranbourne-west",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "dalmore",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "dandenong-north",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "dandenong-south",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Dandenong South, Victoria"
+		},
+		{
+			"suburbId": "deanside",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 369 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "delahey",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "dewhurst",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "dingley-village",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "dixons-creek",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Dixons Creek, Victoria"
+		},
+		{
+			"suburbId": "don-valley",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "doncaster-east",
+			"tier": 3,
+			"reason": "graphic",
+			"detail": "Doncaster east map.PNG",
+			"title": "Doncaster East, Victoria"
+		},
+		{
+			"suburbId": "doveton",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "essendon-fields",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Essendon Fields, Victoria"
+		},
+		{
+			"suburbId": "essendon-north",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "eumemmerring",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "exford",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Exford, Victoria"
+		},
+		{
+			"suburbId": "fernshaw",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "ferny-creek",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "fieldstone",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Fieldstone, Victoria"
+		},
+		{
+			"suburbId": "fingal",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 372 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "garfield-north",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "gilderoy",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "gladstone-park",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "gladysdale",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "grangefields",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "gruyere",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "guys-hill",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 392 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "hallam",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "heath-hill",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "heidelberg-heights",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "hoddles-creek",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "humevale",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Humevale, Victoria"
+		},
+		{
+			"suburbId": "huntingdale",
+			"tier": 3,
+			"reason": "file not on Commons",
+			"detail": "Huntingdale Train Station Entrance, July 2018.jpg",
+			"title": "Huntingdale, Victoria"
+		},
+		{
+			"suburbId": "iona",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "junction-village",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "kallista",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "kealba",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "keilor-downs",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "keilor-lodge",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "keilor-north",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Keilor North, Victoria"
+		},
+		{
+			"suburbId": "kings-park",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "kingsbury",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "koo-wee-rup-north",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "lang-lang-east",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "langwarrin",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "langwarrin-south",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "laverton-north",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "longwarry-north",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "lysterfield-south",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "macclesfield",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "main-ridge",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 389 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "mambourin",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "maryknoll",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "matlock",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Matlock, Victoria"
+		},
+		{
+			"suburbId": "mcmahons-creek",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "McMahons Creek, Victoria"
+		},
+		{
+			"suburbId": "melbourne-airport",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Melbourne Airport (suburb)"
+		},
+		{
+			"suburbId": "melton-west",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "menzies-creek",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "merricks",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Merricks, Victoria"
+		},
+		{
+			"suburbId": "merricks-beach",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Merricks Beach, Victoria"
+		},
+		{
+			"suburbId": "merricks-north",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 388 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "millgrove",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "modella",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Modella, Victoria"
+		},
+		{
+			"suburbId": "monomeith",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "mont-albert-north",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "moorabbin-airport",
+			"tier": 3,
+			"reason": "licence not allowed",
+			"detail": "GFDL — GFDL only",
+			"title": "Moorabbin Airport, Victoria"
+		},
+		{
+			"suburbId": "mount-burnett",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "mount-cottrell",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 379 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "mount-toolebewong",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "mount-waverley",
+			"tier": 3,
+			"reason": "licence not allowed",
+			"detail": "FAL — licence not in the allowed list: FAL",
+			"title": "Mount Waverley, Victoria"
+		},
+		{
+			"suburbId": "nangana",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "nar-nar-goon-north",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "narre-warren-east",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "narre-warren-north",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "north-warrandyte",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "notting-hill",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "nutfield",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "oaklands-junction",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 385 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "oakleigh-east",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "officer-south",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "pakenham-south",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Pakenham South, Victoria"
+		},
+		{
+			"suburbId": "pakenham-upper",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "parwan",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "pascoe-vale-south",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Pascoe Vale South, Victoria"
+		},
+		{
+			"suburbId": "plumpton",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Plumpton, Victoria"
+		},
+		{
+			"suburbId": "point-leo",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "powelltown",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Powelltown, Victoria"
+		},
+		{
+			"suburbId": "quandong",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "red-hill-south",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 382 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "reefton",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "rosebud",
+			"tier": 3,
+			"reason": "file not on Commons",
+			"detail": "Rosebud Pier.JPG",
+			"title": "Rosebud, Victoria"
+		},
+		{
+			"suburbId": "rythdale",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "sandhurst",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "selby",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "seville",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "seville-east",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "sherbrooke",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Sherbrooke, Victoria"
+		},
+		{
+			"suburbId": "shoreham",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 365 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "skye",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "smiths-gully",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Smiths Gully, Victoria"
+		},
+		{
+			"suburbId": "somerton",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "springvale-south",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "steels-creek",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Steels Creek, Victoria"
+		},
+		{
+			"suburbId": "strathewen",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "strathmore",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "strathmore-heights",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "tarrawarra",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "the-patch",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "three-bridges",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "tonimbuk",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "toolangi",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 393 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "toorongo",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "tottenham",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Tottenham, Victoria"
+		},
+		{
+			"suburbId": "tremont",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "tuerong",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 395 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "tynong",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "tynong-north",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "vermont",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "vervale",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "wandin-east",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "wantirna",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "warneet",
+			"tier": 3,
+			"reason": "dropped for the 40 MB cap",
+			"detail": "tier-3 photo removed from the end of the population order (rank 377 of 471) so the directory stays under 38912.0 KB",
+			"title": null
+		},
+		{
+			"suburbId": "warrandyte-south",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "watsons-creek",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "wattle-glen",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "werribee-south",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "wildwood",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Wildwood, Victoria"
+		},
+		{
+			"suburbId": "williams-landing",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "woodstock",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Woodstock, Victoria"
+		},
+		{
+			"suburbId": "yan-yean",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Yan Yean, Victoria"
+		},
+		{
+			"suburbId": "yannathan",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "yellingbo",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		},
+		{
+			"suburbId": "yering",
+			"tier": 3,
+			"reason": "stopped at the 38.5 MB budget",
+			"detail": "tier 3 stopped before point-cook at 39431.8 KB (projected 42318.6 KB)",
+			"title": "Yering, Victoria"
+		},
+		{
+			"suburbId": "yuroke",
+			"tier": 3,
+			"reason": "title did not resolve",
+			"detail": "no page image for any tried title",
+			"title": null
+		}
+	],
+	"unresolvedTitles": [
+		{
+			"suburbId": "arthurs-creek",
+			"tried": [
+				"Arthurs Creek, Victoria"
+			]
+		},
+		{
+			"suburbId": "ashwood",
+			"tried": [
+				"Ashwood, Victoria"
+			]
+		},
+		{
+			"suburbId": "avonsleigh",
+			"tried": [
+				"Avonsleigh, Victoria"
+			]
+		},
+		{
+			"suburbId": "beaconsfield-upper",
+			"tried": [
+				"Beaconsfield Upper, Victoria"
+			]
+		},
+		{
+			"suburbId": "beenak",
+			"tried": [
+				"Beenak, Victoria"
+			]
+		},
+		{
+			"suburbId": "belgrave-heights",
+			"tried": [
+				"Belgrave Heights, Victoria"
+			]
+		},
+		{
+			"suburbId": "bend-of-islands",
+			"tried": [
+				"Bend of Islands, Victoria",
+				"Bend Of Islands, Victoria"
+			]
+		},
+		{
+			"suburbId": "big-pats-creek",
+			"tried": [
+				"Big Pats Creek, Victoria"
+			]
+		},
+		{
+			"suburbId": "blackburn-north",
+			"tried": [
+				"Blackburn North, Victoria"
+			]
+		},
+		{
+			"suburbId": "blackburn-south",
+			"tried": [
+				"Blackburn South, Victoria"
+			]
+		},
+		{
+			"suburbId": "botanic-ridge",
+			"tried": [
+				"Botanic Ridge, Victoria"
+			]
+		},
+		{
+			"suburbId": "briar-hill",
+			"tried": [
+				"Briar Hill, Victoria"
+			]
+		},
+		{
+			"suburbId": "bunyip-north",
+			"tried": [
+				"Bunyip North, Victoria"
+			]
+		},
+		{
+			"suburbId": "burnside-heights",
+			"tried": [
+				"Burnside Heights, Victoria"
+			]
+		},
+		{
+			"suburbId": "caldermeade",
+			"tried": [
+				"Caldermeade, Victoria"
+			]
+		},
+		{
+			"suburbId": "chadstone",
+			"tried": [
+				"Chadstone, Victoria"
+			]
+		},
+		{
+			"suburbId": "christmas-hills",
+			"tried": [
+				"Christmas Hills, Victoria"
+			]
+		},
+		{
+			"suburbId": "clarinda",
+			"tried": [
+				"Clarinda, Victoria"
+			]
+		},
+		{
+			"suburbId": "clayton-south",
+			"tried": [
+				"Clayton South, Victoria"
+			]
+		},
+		{
+			"suburbId": "clematis",
+			"tried": [
+				"Clematis, Victoria"
+			]
+		},
+		{
+			"suburbId": "cocoroc",
+			"tried": [
+				"Cocoroc, Victoria"
+			]
+		},
+		{
+			"suburbId": "cranbourne-east",
+			"tried": [
+				"Cranbourne East, Victoria"
+			]
+		},
+		{
+			"suburbId": "cranbourne-north",
+			"tried": [
+				"Cranbourne North, Victoria"
+			]
+		},
+		{
+			"suburbId": "cranbourne-south",
+			"tried": [
+				"Cranbourne South, Victoria"
+			]
+		},
+		{
+			"suburbId": "cranbourne-west",
+			"tried": [
+				"Cranbourne West, Victoria"
+			]
+		},
+		{
+			"suburbId": "dalmore",
+			"tried": [
+				"Dalmore, Victoria"
+			]
+		},
+		{
+			"suburbId": "dandenong-north",
+			"tried": [
+				"Dandenong North, Victoria"
+			]
+		},
+		{
+			"suburbId": "delahey",
+			"tried": [
+				"Delahey, Victoria"
+			]
+		},
+		{
+			"suburbId": "dewhurst",
+			"tried": [
+				"Dewhurst, Victoria"
+			]
+		},
+		{
+			"suburbId": "dingley-village",
+			"tried": [
+				"Dingley Village, Victoria"
+			]
+		},
+		{
+			"suburbId": "don-valley",
+			"tried": [
+				"Don Valley, Victoria"
+			]
+		},
+		{
+			"suburbId": "doveton",
+			"tried": [
+				"Doveton, Victoria"
+			]
+		},
+		{
+			"suburbId": "essendon-north",
+			"tried": [
+				"Essendon North, Victoria"
+			]
+		},
+		{
+			"suburbId": "eumemmerring",
+			"tried": [
+				"Eumemmerring, Victoria"
+			]
+		},
+		{
+			"suburbId": "fernshaw",
+			"tried": [
+				"Fernshaw, Victoria"
+			]
+		},
+		{
+			"suburbId": "ferny-creek",
+			"tried": [
+				"Ferny Creek, Victoria"
+			]
+		},
+		{
+			"suburbId": "garfield-north",
+			"tried": [
+				"Garfield North, Victoria"
+			]
+		},
+		{
+			"suburbId": "gilderoy",
+			"tried": [
+				"Gilderoy, Victoria"
+			]
+		},
+		{
+			"suburbId": "gladstone-park",
+			"tried": [
+				"Gladstone Park, Victoria"
+			]
+		},
+		{
+			"suburbId": "gladysdale",
+			"tried": [
+				"Gladysdale, Victoria"
+			]
+		},
+		{
+			"suburbId": "grangefields",
+			"tried": [
+				"Grangefields, Victoria"
+			]
+		},
+		{
+			"suburbId": "gruyere",
+			"tried": [
+				"Gruyere, Victoria"
+			]
+		},
+		{
+			"suburbId": "hallam",
+			"tried": [
+				"Hallam, Victoria"
+			]
+		},
+		{
+			"suburbId": "heath-hill",
+			"tried": [
+				"Heath Hill, Victoria"
+			]
+		},
+		{
+			"suburbId": "heidelberg-heights",
+			"tried": [
+				"Heidelberg Heights, Victoria"
+			]
+		},
+		{
+			"suburbId": "hoddles-creek",
+			"tried": [
+				"Hoddles Creek, Victoria"
+			]
+		},
+		{
+			"suburbId": "iona",
+			"tried": [
+				"Iona, Victoria"
+			]
+		},
+		{
+			"suburbId": "junction-village",
+			"tried": [
+				"Junction Village, Victoria"
+			]
+		},
+		{
+			"suburbId": "kallista",
+			"tried": [
+				"Kallista, Victoria"
+			]
+		},
+		{
+			"suburbId": "kealba",
+			"tried": [
+				"Kealba, Victoria"
+			]
+		},
+		{
+			"suburbId": "keilor-downs",
+			"tried": [
+				"Keilor Downs, Victoria"
+			]
+		},
+		{
+			"suburbId": "keilor-lodge",
+			"tried": [
+				"Keilor Lodge, Victoria"
+			]
+		},
+		{
+			"suburbId": "kings-park",
+			"tried": [
+				"Kings Park, Victoria"
+			]
+		},
+		{
+			"suburbId": "kingsbury",
+			"tried": [
+				"Kingsbury, Victoria"
+			]
+		},
+		{
+			"suburbId": "koo-wee-rup-north",
+			"tried": [
+				"Koo Wee Rup North, Victoria"
+			]
+		},
+		{
+			"suburbId": "lang-lang-east",
+			"tried": [
+				"Lang Lang East, Victoria"
+			]
+		},
+		{
+			"suburbId": "langwarrin",
+			"tried": [
+				"Langwarrin, Victoria"
+			]
+		},
+		{
+			"suburbId": "langwarrin-south",
+			"tried": [
+				"Langwarrin South, Victoria"
+			]
+		},
+		{
+			"suburbId": "laverton-north",
+			"tried": [
+				"Laverton North, Victoria"
+			]
+		},
+		{
+			"suburbId": "longwarry-north",
+			"tried": [
+				"Longwarry North, Victoria"
+			]
+		},
+		{
+			"suburbId": "lysterfield-south",
+			"tried": [
+				"Lysterfield South, Victoria"
+			]
+		},
+		{
+			"suburbId": "macclesfield",
+			"tried": [
+				"Macclesfield, Victoria",
+				"MacClesfield, Victoria"
+			]
+		},
+		{
+			"suburbId": "mambourin",
+			"tried": [
+				"Mambourin, Victoria"
+			]
+		},
+		{
+			"suburbId": "maryknoll",
+			"tried": [
+				"Maryknoll, Victoria"
+			]
+		},
+		{
+			"suburbId": "melton-west",
+			"tried": [
+				"Melton West, Victoria"
+			]
+		},
+		{
+			"suburbId": "menzies-creek",
+			"tried": [
+				"Menzies Creek, Victoria"
+			]
+		},
+		{
+			"suburbId": "millgrove",
+			"tried": [
+				"Millgrove, Victoria"
+			]
+		},
+		{
+			"suburbId": "monomeith",
+			"tried": [
+				"Monomeith, Victoria"
+			]
+		},
+		{
+			"suburbId": "mont-albert-north",
+			"tried": [
+				"Mont Albert North, Victoria"
+			]
+		},
+		{
+			"suburbId": "mount-burnett",
+			"tried": [
+				"Mount Burnett, Victoria"
+			]
+		},
+		{
+			"suburbId": "mount-toolebewong",
+			"tried": [
+				"Mount Toolebewong, Victoria"
+			]
+		},
+		{
+			"suburbId": "nangana",
+			"tried": [
+				"Nangana, Victoria"
+			]
+		},
+		{
+			"suburbId": "nar-nar-goon-north",
+			"tried": [
+				"Nar Nar Goon North, Victoria"
+			]
+		},
+		{
+			"suburbId": "narre-warren-east",
+			"tried": [
+				"Narre Warren East, Victoria"
+			]
+		},
+		{
+			"suburbId": "narre-warren-north",
+			"tried": [
+				"Narre Warren North, Victoria"
+			]
+		},
+		{
+			"suburbId": "north-warrandyte",
+			"tried": [
+				"North Warrandyte, Victoria"
+			]
+		},
+		{
+			"suburbId": "notting-hill",
+			"tried": [
+				"Notting Hill, Victoria"
+			]
+		},
+		{
+			"suburbId": "nutfield",
+			"tried": [
+				"Nutfield, Victoria"
+			]
+		},
+		{
+			"suburbId": "oakleigh-east",
+			"tried": [
+				"Oakleigh East, Victoria"
+			]
+		},
+		{
+			"suburbId": "officer-south",
+			"tried": [
+				"Officer South, Victoria"
+			]
+		},
+		{
+			"suburbId": "pakenham-upper",
+			"tried": [
+				"Pakenham Upper, Victoria"
+			]
+		},
+		{
+			"suburbId": "parwan",
+			"tried": [
+				"Parwan, Victoria"
+			]
+		},
+		{
+			"suburbId": "point-leo",
+			"tried": [
+				"Point Leo, Victoria"
+			]
+		},
+		{
+			"suburbId": "quandong",
+			"tried": [
+				"Quandong, Victoria"
+			]
+		},
+		{
+			"suburbId": "reefton",
+			"tried": [
+				"Reefton, Victoria"
+			]
+		},
+		{
+			"suburbId": "rythdale",
+			"tried": [
+				"Rythdale, Victoria"
+			]
+		},
+		{
+			"suburbId": "sandhurst",
+			"tried": [
+				"Sandhurst, Victoria"
+			]
+		},
+		{
+			"suburbId": "selby",
+			"tried": [
+				"Selby, Victoria"
+			]
+		},
+		{
+			"suburbId": "seville",
+			"tried": [
+				"Seville, Victoria"
+			]
+		},
+		{
+			"suburbId": "seville-east",
+			"tried": [
+				"Seville East, Victoria"
+			]
+		},
+		{
+			"suburbId": "skye",
+			"tried": [
+				"Skye, Victoria"
+			]
+		},
+		{
+			"suburbId": "somerton",
+			"tried": [
+				"Somerton, Victoria"
+			]
+		},
+		{
+			"suburbId": "springvale-south",
+			"tried": [
+				"Springvale South, Victoria"
+			]
+		},
+		{
+			"suburbId": "strathewen",
+			"tried": [
+				"Strathewen, Victoria"
+			]
+		},
+		{
+			"suburbId": "strathmore",
+			"tried": [
+				"Strathmore, Victoria"
+			]
+		},
+		{
+			"suburbId": "strathmore-heights",
+			"tried": [
+				"Strathmore Heights, Victoria"
+			]
+		},
+		{
+			"suburbId": "tarrawarra",
+			"tried": [
+				"Tarrawarra, Victoria"
+			]
+		},
+		{
+			"suburbId": "the-patch",
+			"tried": [
+				"The Patch, Victoria"
+			]
+		},
+		{
+			"suburbId": "three-bridges",
+			"tried": [
+				"Three Bridges, Victoria"
+			]
+		},
+		{
+			"suburbId": "tonimbuk",
+			"tried": [
+				"Tonimbuk, Victoria"
+			]
+		},
+		{
+			"suburbId": "toorongo",
+			"tried": [
+				"Toorongo, Victoria"
+			]
+		},
+		{
+			"suburbId": "tremont",
+			"tried": [
+				"Tremont, Victoria"
+			]
+		},
+		{
+			"suburbId": "tynong",
+			"tried": [
+				"Tynong, Victoria"
+			]
+		},
+		{
+			"suburbId": "tynong-north",
+			"tried": [
+				"Tynong North, Victoria"
+			]
+		},
+		{
+			"suburbId": "vermont",
+			"tried": [
+				"Vermont, Victoria"
+			]
+		},
+		{
+			"suburbId": "vervale",
+			"tried": [
+				"Vervale, Victoria"
+			]
+		},
+		{
+			"suburbId": "wandin-east",
+			"tried": [
+				"Wandin East, Victoria"
+			]
+		},
+		{
+			"suburbId": "wantirna",
+			"tried": [
+				"Wantirna, Victoria"
+			]
+		},
+		{
+			"suburbId": "warrandyte-south",
+			"tried": [
+				"Warrandyte South, Victoria"
+			]
+		},
+		{
+			"suburbId": "watsons-creek",
+			"tried": [
+				"Watsons Creek, Victoria"
+			]
+		},
+		{
+			"suburbId": "wattle-glen",
+			"tried": [
+				"Wattle Glen, Victoria"
+			]
+		},
+		{
+			"suburbId": "werribee-south",
+			"tried": [
+				"Werribee South, Victoria"
+			]
+		},
+		{
+			"suburbId": "williams-landing",
+			"tried": [
+				"Williams Landing, Victoria"
+			]
+		},
+		{
+			"suburbId": "yannathan",
+			"tried": [
+				"Yannathan, Victoria"
+			]
+		},
+		{
+			"suburbId": "yellingbo",
+			"tried": [
+				"Yellingbo, Victoria"
+			]
+		},
+		{
+			"suburbId": "yuroke",
+			"tried": [
+				"Yuroke, Victoria"
+			]
+		}
+	],
+	"resolvedVariants": {},
+	"overridesApplied": {
+		"replace": [
+			"abbotsford",
+			"brighton",
+			"burnley",
+			"caulfield",
+			"cheltenham",
+			"clifton-hill",
+			"collingwood",
+			"eltham",
+			"fitzroy",
+			"flemington",
+			"frankston",
+			"heidelberg",
+			"ivanhoe",
+			"moonee-ponds",
+			"mordialloc",
+			"north-melbourne",
+			"port-melbourne",
+			"thornbury",
+			"toorak",
+			"west-melbourne",
+			"yarraville"
+		],
+		"replaceDetails": {
+			"brighton": "Brighton bathing boxes.jpg",
+			"toorak": "Edzett Mansion Toorak.jpeg",
+			"caulfield": "Caulfieldracecourse2021 b.jpg",
+			"clifton-hill": "Empty Heidelberg Road during COVID-19, Clifton Hill (50387032658).jpg",
+			"collingwood": "Foy & Gibson building, Oxford Street, Collingwood.jpg",
+			"north-melbourne": "North Melbourne Grigons & Orr store.jpg",
+			"flemington": "Government Pavilion, Flemington-Carpark view.jpg",
+			"burnley": "Pedestrian bridge at Burnley Harbour, Melbourne.jpg",
+			"frankston": "Bridge at Frankston Waterfront (November 2005).jpg",
+			"heidelberg": "Heidelberg Historical Society Museum.jpg",
+			"eltham": "ElthamTrestleBridge.jpg",
+			"mordialloc": "Mordialloc Beach and Pier.jpg",
+			"thornbury": "Looking along Darebin Creek, Thornbury.jpg",
+			"yarraville": "13 Ballarat St Yarraville 2026.jpg",
+			"cheltenham": "Bernard street Cheltenham 2021.jpg",
+			"abbotsford": "Abbotsford Convent Looking North.jpg",
+			"fitzroy": "Brunswick Street, Fitzroy, Victoria, Australia.jpg",
+			"ivanhoe": "Darebin Creek Trail from Heidelberg Road bridge, Ivanhoe.jpg",
+			"moonee-ponds": "Moonee Ponds Clocktower Centre.jpg",
+			"port-melbourne": "Bay Street, Port Melbourne.jpg",
+			"west-melbourne": "West Melbourne Central School, West Melbourne Australia (4534866118).jpg"
+		},
+		"none": []
+	},
+	"orphansRemoved": [],
+	"failed": [],
+	"notes": {
+		"port-melbourne": [
+			"override chosen by the coordinator"
+		],
+		"melbourne": [],
+		"west-melbourne": [
+			"override chosen by the coordinator"
+		],
+		"richmond": [],
+		"toorak": [
+			"override chosen by the coordinator"
+		],
+		"parkville": [],
+		"south-yarra": [],
+		"fairfield": [
+			"original is only 789 px wide"
+		],
+		"st-kilda": [],
+		"docklands": [],
+		"flemington": [
+			"override chosen by the coordinator"
+		],
+		"albert-park": [
+			"names another place: Port Melbourne"
+		],
+		"elwood": [],
+		"fitzroy-north": [],
+		"south-melbourne": [],
+		"kensington": [
+			"original is only 731 px wide"
+		],
+		"southbank": [],
+		"carlton-north": [],
+		"prahran": [
+			"original is only 1024 px wide"
+		],
+		"east-melbourne": [],
+		"abbotsford": [
+			"override chosen by the coordinator"
+		],
+		"carlton": [],
+		"fitzroy": [
+			"override chosen by the coordinator",
+			"names another place: Brunswick"
+		],
+		"burnley": [
+			"override chosen by the coordinator"
+		],
+		"windsor": [],
+		"middle-park": [],
+		"balaclava": [],
+		"cremorne": [
+			"original is only 800 px wide",
+			"names another place: Richmond"
+		],
+		"st-kilda-west": [],
+		"princes-hill": [],
+		"ripponlea": [
+			"original is only 800 px wide"
+		],
+		"south-wharf": [],
+		"brighton": [
+			"override chosen by the coordinator"
+		],
+		"hampton": [],
+		"sandringham": [],
+		"williamstown": [],
+		"yarraville": [
+			"override chosen by the coordinator",
+			"names another place: Canterbury"
+		],
+		"seddon": [],
+		"footscray": [],
+		"northcote": [
+			"original is only 1242 px wide"
+		],
+		"thornbury": [
+			"override chosen by the coordinator"
+		],
+		"ivanhoe": [
+			"override chosen by the coordinator",
+			"names another place: Heidelberg"
+		],
+		"kew": [],
+		"hawthorn": [
+			"original is only 1200 px wide"
+		],
+		"camberwell": [],
+		"malvern": [
+			"original is only 705 px wide"
+		],
+		"caulfield": [
+			"override chosen by the coordinator"
+		],
+		"brunswick": [],
+		"coburg": [],
+		"preston": [],
+		"essendon": [],
+		"moonee-ponds": [
+			"override chosen by the coordinator"
+		],
+		"moorabbin": [
+			"original is only 928 px wide"
+		],
+		"cheltenham": [
+			"override chosen by the coordinator"
+		],
+		"box-hill": [
+			"names another place: Mont Albert"
+		],
+		"dandenong": [],
+		"frankston": [
+			"override chosen by the coordinator"
+		],
+		"armadale": [],
+		"balwyn": [],
+		"beaumaris": [],
+		"black-rock": [],
+		"canterbury": [],
+		"doncaster": [],
+		"eltham": [
+			"override chosen by the coordinator"
+		],
+		"glen-waverley": [
+			"truncated on Commons; completed from the description"
+		],
+		"heidelberg": [
+			"override chosen by the coordinator"
+		],
+		"mentone": [
+			"original is only 1200 px wide",
+			"names another place: Beaumaris"
+		],
+		"mordialloc": [
+			"override chosen by the coordinator"
+		],
+		"newport": [],
+		"oakleigh": [],
+		"sunshine": [],
+		"ringwood": [
+			"no author on Commons"
+		],
+		"clifton-hill": [
+			"override chosen by the coordinator",
+			"names another place: Heidelberg"
+		],
+		"collingwood": [
+			"original is only 800 px wide",
+			"override chosen by the coordinator"
+		],
+		"north-melbourne": [
+			"override chosen by the coordinator"
+		],
+		"point-cook": [
+			"original is only 960 px wide"
+		],
+		"craigieburn": [],
+		"tarneit": [],
+		"pakenham": [],
+		"reservoir": [],
+		"berwick": [
+			"names another place: Narre Warren"
+		],
+		"werribee": [
+			"original is only 800 px wide",
+			"no author on Commons"
+		],
+		"sunbury": [],
+		"st-albans": [],
+		"hoppers-crossing": [],
+		"truganina": [],
+		"rowville": [
+			"original is only 893 px wide"
+		],
+		"epping": [],
+		"noble-park": [
+			"no author on Commons"
+		],
+		"clyde-north": [],
+		"narre-warren-south": [],
+		"bentleigh-east": [],
+		"keysborough": [],
+		"mill-park": [
+			"names another place: Epping"
+		],
+		"croydon": [],
+		"bundoora": [],
+		"narre-warren": [],
+		"ferntree-gully": [
+			"names another place: Dandenong"
+		],
+		"doreen": [],
+		"glen-iris": [],
+		"hampton-park": [
+			"original is only 831 px wide"
+		],
+		"mornington": [],
+		"south-morang": [],
+		"endeavour-hills": [
+			"truncated on Commons"
+		],
+		"wollert": [
+			"original is only 693 px wide"
+		],
+		"roxburgh-park": [],
+		"glenroy": [],
+		"boronia": [
+			"original is only 1024 px wide"
+		],
+		"mernda": [],
+		"lalor": [],
+		"mooroolbark": [],
+		"malvern-east": [],
+		"springvale": [],
+		"carrum-downs": [
+			"original is only 800 px wide",
+			"names another place: Dandenong"
+		],
+		"balwyn-north": [],
+		"cranbourne": [],
+		"greenvale": [],
+		"greensborough": [
+			"original is only 1024 px wide"
+		],
+		"wantirna-south": [],
+		"wheelers-hill": [],
+		"wyndham-vale": [],
+		"caroline-springs": [],
+		"mulgrave": [],
+		"mount-martha": [
+			"names another place: Mornington"
+		]
+	},
+	"quality": {
+		"port-melbourne": {
+			"480": 80,
+			"1280": 50
+		},
+		"melbourne": {
+			"480": 70,
+			"1280": 35
+		},
+		"west-melbourne": {
+			"480": 75,
+			"1280": 35
+		},
+		"richmond": {
+			"480": 75,
+			"1280": 40
+		},
+		"toorak": {
+			"480": 80,
+			"1280": 50
+		},
+		"parkville": {
+			"480": 75,
+			"1280": 40
+		},
+		"south-yarra": {
+			"480": 80,
+			"1280": 75
+		},
+		"fairfield": {
+			"480": 80,
+			"1280": 80
+		},
+		"st-kilda": {
+			"480": 80,
+			"1280": 80
+		},
+		"docklands": {
+			"480": 80,
+			"1280": 55
+		},
+		"flemington": {
+			"480": 80,
+			"1280": 55
+		},
+		"albert-park": {
+			"480": 80,
+			"1280": 55
+		},
+		"elwood": {
+			"480": 80,
+			"1280": 65
+		},
+		"fitzroy-north": {
+			"480": 80,
+			"1280": 65
+		},
+		"south-melbourne": {
+			"480": 80,
+			"1280": 80
+		},
+		"kensington": {
+			"480": 80,
+			"1280": 80
+		},
+		"southbank": {
+			"480": 80,
+			"1280": 80
+		},
+		"carlton-north": {
+			"480": 75,
+			"1280": 50
+		},
+		"prahran": {
+			"480": 80,
+			"1280": 80
+		},
+		"east-melbourne": {
+			"480": 50,
+			"1280": 55
+		},
+		"abbotsford": {
+			"480": 65,
+			"1280": 45
+		},
+		"carlton": {
+			"480": 75,
+			"1280": 45
+		},
+		"fitzroy": {
+			"480": 80,
+			"1280": 75
+		},
+		"burnley": {
+			"480": 40,
+			"1280": 25
+		},
+		"windsor": {
+			"480": 80,
+			"1280": 75
+		},
+		"middle-park": {
+			"480": 80,
+			"1280": 40
+		},
+		"balaclava": {
+			"480": 80,
+			"1280": 55
+		},
+		"cremorne": {
+			"480": 80,
+			"1280": 80
+		},
+		"st-kilda-west": {
+			"480": 35,
+			"1280": 45
+		},
+		"princes-hill": {
+			"480": 80,
+			"1280": 75
+		},
+		"ripponlea": {
+			"480": 80,
+			"1280": 80
+		},
+		"south-wharf": {
+			"480": 80,
+			"1280": 80
+		},
+		"brighton": {
+			"480": 80,
+			"1280": 50
+		},
+		"hampton": {
+			"480": 60,
+			"1280": 40
+		},
+		"sandringham": {
+			"480": 80,
+			"1280": 70
+		},
+		"williamstown": {
+			"480": 35,
+			"1280": 35
+		},
+		"yarraville": {
+			"480": 75,
+			"1280": 40
+		},
+		"seddon": {
+			"480": 80,
+			"1280": 50
+		},
+		"footscray": {
+			"480": 80,
+			"1280": 65
+		},
+		"northcote": {
+			"480": 75,
+			"1280": 80
+		},
+		"thornbury": {
+			"480": 70,
+			"1280": 40
+		},
+		"ivanhoe": {
+			"480": 55,
+			"1280": 40
+		},
+		"kew": {
+			"480": 40,
+			"1280": 40
+		},
+		"hawthorn": {
+			"480": 80,
+			"1280": 80
+		},
+		"camberwell": {
+			"480": 75,
+			"1280": 60
+		},
+		"malvern": {
+			"480": 65,
+			"1280": 80
+		},
+		"caulfield": {
+			"480": 80,
+			"1280": 80
+		},
+		"brunswick": {
+			"480": 80,
+			"1280": 70
+		},
+		"coburg": {
+			"480": 75,
+			"1280": 65
+		},
+		"preston": {
+			"480": 80,
+			"1280": 80
+		},
+		"essendon": {
+			"480": 80,
+			"1280": 70
+		},
+		"moonee-ponds": {
+			"480": 80,
+			"1280": 70
+		},
+		"moorabbin": {
+			"480": 80,
+			"1280": 80
+		},
+		"cheltenham": {
+			"480": 80,
+			"1280": 80
+		},
+		"box-hill": {
+			"480": 75,
+			"1280": 30
+		},
+		"dandenong": {
+			"480": 60,
+			"1280": 30
+		},
+		"frankston": {
+			"480": 80,
+			"1280": 80
+		},
+		"armadale": {
+			"480": 65,
+			"1280": 30
+		},
+		"balwyn": {
+			"480": 35,
+			"1280": 30
+		},
+		"beaumaris": {
+			"480": 80,
+			"1280": 80
+		},
+		"black-rock": {
+			"480": 80,
+			"1280": 80
+		},
+		"canterbury": {
+			"480": 80,
+			"1280": 75
+		},
+		"doncaster": {
+			"480": 80,
+			"1280": 80
+		},
+		"eltham": {
+			"480": 80,
+			"1280": 50
+		},
+		"glen-waverley": {
+			"480": 80,
+			"1280": 80
+		},
+		"heidelberg": {
+			"480": 55,
+			"1280": 35
+		},
+		"mentone": {
+			"480": 80,
+			"1280": 80
+		},
+		"mordialloc": {
+			"480": 80,
+			"1280": 55
+		},
+		"newport": {
+			"480": 30,
+			"1280": 25
+		},
+		"oakleigh": {
+			"480": 80,
+			"1280": 80
+		},
+		"sunshine": {
+			"480": 80,
+			"1280": 75
+		},
+		"ringwood": {
+			"480": 80,
+			"1280": 75
+		},
+		"clifton-hill": {
+			"480": 80,
+			"1280": 65
+		},
+		"collingwood": {
+			"480": 80,
+			"1280": 80
+		},
+		"north-melbourne": {
+			"480": 75,
+			"1280": 60
+		},
+		"point-cook": {
+			"480": 30,
+			"1280": 50
+		},
+		"craigieburn": {
+			"480": 70,
+			"1280": 65
+		},
+		"tarneit": {
+			"480": 30,
+			"1280": 20
+		},
+		"pakenham": {
+			"480": 30,
+			"1280": 20
+		},
+		"reservoir": {
+			"480": 30,
+			"1280": 20
+		},
+		"berwick": {
+			"480": 30,
+			"1280": 20
+		},
+		"werribee": {
+			"480": 30,
+			"1280": 60
+		},
+		"sunbury": {
+			"480": 30,
+			"1280": 20
+		},
+		"st-albans": {
+			"480": 40,
+			"1280": 40
+		},
+		"hoppers-crossing": {
+			"480": 30,
+			"1280": 35
+		},
+		"truganina": {
+			"480": 40,
+			"1280": 35
+		},
+		"rowville": {
+			"480": 75,
+			"1280": 80
+		},
+		"epping": {
+			"480": 50,
+			"1280": 45
+		},
+		"noble-park": {
+			"480": 50,
+			"1280": 55
+		},
+		"clyde-north": {
+			"480": 65,
+			"1280": 60
+		},
+		"narre-warren-south": {
+			"480": 80,
+			"1280": 80
+		},
+		"bentleigh-east": {
+			"480": 30,
+			"1280": 20
+		},
+		"keysborough": {
+			"480": null,
+			"1280": 80
+		},
+		"mill-park": {
+			"480": 45,
+			"1280": 35
+		},
+		"croydon": {
+			"480": 30,
+			"1280": 20
+		},
+		"bundoora": {
+			"480": 30,
+			"1280": 35
+		},
+		"narre-warren": {
+			"480": 80,
+			"1280": 80
+		},
+		"ferntree-gully": {
+			"480": 30,
+			"1280": 20
+		},
+		"doreen": {
+			"480": 60,
+			"1280": 60
+		},
+		"glen-iris": {
+			"480": 35,
+			"1280": 35
+		},
+		"hampton-park": {
+			"480": 80,
+			"1280": 80
+		},
+		"mornington": {
+			"480": 40,
+			"1280": 35
+		},
+		"south-morang": {
+			"480": 30,
+			"1280": 20
+		},
+		"endeavour-hills": {
+			"480": 80,
+			"1280": 75
+		},
+		"wollert": {
+			"480": 35,
+			"1280": 80
+		},
+		"roxburgh-park": {
+			"480": 55,
+			"1280": 45
+		},
+		"glenroy": {
+			"480": 30,
+			"1280": 20
+		},
+		"boronia": {
+			"480": 55,
+			"1280": 75
+		},
+		"mernda": {
+			"480": 45,
+			"1280": 45
+		},
+		"lalor": {
+			"480": 35,
+			"1280": 20
+		},
+		"mooroolbark": {
+			"480": 30,
+			"1280": 20
+		},
+		"malvern-east": {
+			"480": 45,
+			"1280": 40
+		},
+		"springvale": {
+			"480": 35,
+			"1280": 40
+		},
+		"carrum-downs": {
+			"480": 80,
+			"1280": 80
+		},
+		"balwyn-north": {
+			"480": 30,
+			"1280": 20
+		},
+		"cranbourne": {
+			"480": 30,
+			"1280": 20
+		},
+		"greenvale": {
+			"480": 30,
+			"1280": 20
+		},
+		"greensborough": {
+			"480": 30,
+			"1280": 45
+		},
+		"wantirna-south": {
+			"480": 30,
+			"1280": 20
+		},
+		"wheelers-hill": {
+			"480": 40,
+			"1280": 35
+		},
+		"wyndham-vale": {
+			"480": 50,
+			"1280": 45
+		},
+		"caroline-springs": {
+			"480": 30,
+			"1280": 20
+		},
+		"mulgrave": {
+			"480": 55,
+			"1280": 50
+		},
+		"mount-martha": {
+			"480": 55,
+			"1280": 45
+		},
+		"aberfeldie": {
+			"480": 30,
+			"1280": 20
+		},
+		"aintree": {
+			"480": 30,
+			"1280": 20
+		},
+		"airport-west": {
+			"480": 60,
+			"1280": 50
+		},
+		"albanvale": {
+			"480": 30,
+			"1280": 20
+		},
+		"albion": {
+			"480": 35,
+			"1280": 25
+		},
+		"alphington": {
+			"480": 45,
+			"1280": 35
+		},
+		"altona": {
+			"480": 75,
+			"1280": 65
+		},
+		"altona-meadows": {
+			"480": 30,
+			"1280": 20
+		},
+		"altona-north": {
+			"480": 30,
+			"1280": 20
+		},
+		"ardeer": {
+			"480": 30,
+			"1280": 20
+		},
+		"ashburton": {
+			"480": 30,
+			"1280": 30
+		},
+		"aspendale": {
+			"480": 35,
+			"1280": 20
+		},
+		"aspendale-gardens": {
+			"480": 80,
+			"1280": 75
+		},
+		"attwood": {
+			"480": 30,
+			"1280": 20
+		},
+		"avondale-heights": {
+			"480": 65,
+			"1280": 50
+		},
+		"badger-creek": {
+			"480": 30,
+			"1280": 20
+		},
+		"balnarring": {
+			"480": 50,
+			"1280": 40
+		},
+		"bangholme": {
+			"480": 80,
+			"1280": 80
+		},
+		"baxter": {
+			"480": 45,
+			"1280": 45
+		},
+		"bayswater": {
+			"480": 70,
+			"1280": 60
+		},
+		"bayswater-north": {
+			"480": 60,
+			"1280": 50
+		},
+		"beaconsfield": {
+			"480": 30,
+			"1280": 20
+		},
+		"belgrave": {
+			"480": 35,
+			"1280": 25
+		},
+		"belgrave-south": {
+			"480": 30,
+			"1280": 20
+		},
+		"bellfield-greater-melbourne": {
+			"480": 30,
+			"1280": 20
+		},
+		"bentleigh": {
+			"480": 65,
+			"1280": 60
+		},
+		"beveridge": {
+			"480": 40,
+			"1280": 35
+		},
+		"bittern": {
+			"480": 65,
+			"1280": 50
+		},
+		"blackburn": {
+			"480": 35,
+			"1280": 35
+		},
+		"blairgowrie": {
+			"480": 30,
+			"1280": 20
+		},
+		"blind-bight": {
+			"480": 40,
+			"1280": 35
+		},
+		"bonbeach": {
+			"480": 30,
+			"1280": 20
+		},
+		"box-hill-north": {
+			"480": 30,
+			"1280": 20
+		},
+		"box-hill-south": {
+			"480": 30,
+			"1280": 20
+		},
+		"braybrook": {
+			"480": 55,
+			"1280": 50
+		},
+		"brighton-east": {
+			"480": 30,
+			"1280": 25
+		},
+		"broadmeadows": {
+			"480": 30,
+			"1280": 20
+		},
+		"brookfield": {
+			"480": 50,
+			"1280": 45
+		},
+		"brooklyn": {
+			"480": 50,
+			"1280": 45
+		},
+		"brunswick-east": {
+			"480": 30,
+			"1280": 20
+		},
+		"brunswick-west": {
+			"480": 50,
+			"1280": 45
+		},
+		"bulleen": {
+			"480": 30,
+			"1280": 20
+		},
+		"bunyip": {
+			"480": 75,
+			"1280": 75
+		},
+		"burnside": {
+			"480": 30,
+			"1280": 20
+		},
+		"burwood": {
+			"480": 30,
+			"1280": 25
+		},
+		"burwood-east": {
+			"480": 40,
+			"1280": 30
+		},
+		"cairnlea": {
+			"480": 30,
+			"1280": 20
+		},
+		"campbellfield": {
+			"480": 55,
+			"1280": 60
+		},
+		"capel-sound": {
+			"480": 45,
+			"1280": 30
+		},
+		"carnegie": {
+			"480": 70,
+			"1280": 75
+		},
+		"carrum": {
+			"480": 30,
+			"1280": 50
+		},
+		"caulfield-east": {
+			"480": 30,
+			"1280": 20
+		},
+		"caulfield-north": {
+			"480": 35,
+			"1280": 75
+		},
+		"caulfield-south": {
+			"480": 50,
+			"1280": 45
+		},
+		"chelsea": {
+			"480": 45,
+			"1280": 40
+		},
+		"chelsea-heights": {
+			"480": 30,
+			"1280": 20
+		},
+		"chirnside-park": {
+			"480": 35,
+			"1280": 20
+		},
+		"chum-creek": {
+			"480": 30,
+			"1280": 35
+		},
+		"clayton": {
+			"480": 55,
+			"1280": 80
+		},
+		"clyde": {
+			"480": 75,
+			"1280": 80
+		},
+		"cobblebank": {
+			"480": 40,
+			"1280": 55
+		},
+		"coburg-north": {
+			"480": 30,
+			"1280": 20
+		},
+		"cockatoo": {
+			"480": 30,
+			"1280": 75
+		},
+		"coldstream": {
+			"480": 40,
+			"1280": 25
+		},
+		"coolaroo": {
+			"480": 65,
+			"1280": 60
+		},
+		"crib-point": {
+			"480": 55,
+			"1280": 40
+		},
+		"croydon-hills": {
+			"480": 30,
+			"1280": 20
+		},
+		"croydon-north": {
+			"480": 30,
+			"1280": 30
+		},
+		"croydon-south": {
+			"480": 40,
+			"1280": 25
+		},
+		"dallas": {
+			"480": 30,
+			"1280": 30
+		},
+		"deepdene": {
+			"480": 30,
+			"1280": 20
+		},
+		"deer-park": {
+			"480": 30,
+			"1280": 20
+		},
+		"derrimut": {
+			"480": 70,
+			"1280": 75
+		},
+		"devon-meadows": {
+			"480": 30,
+			"1280": 20
+		},
+		"diamond-creek": {
+			"480": 30,
+			"1280": 20
+		},
+		"diggers-rest": {
+			"480": 30,
+			"1280": 20
+		},
+		"donnybrook": {
+			"480": 55,
+			"1280": 45
+		},
+		"donvale": {
+			"480": 35,
+			"1280": 35
+		},
+		"dromana": {
+			"480": 55,
+			"1280": 45
+		},
+		"eaglemont": {
+			"480": 30,
+			"1280": 20
+		},
+		"east-warburton": {
+			"480": 30,
+			"1280": 20
+		},
+		"eden-park": {
+			"480": 30,
+			"1280": 30
+		},
+		"edithvale": {
+			"480": 30,
+			"1280": 20
+		},
+		"elsternwick": {
+			"480": 30,
+			"1280": 20
+		},
+		"eltham-north": {
+			"480": 30,
+			"1280": 20
+		},
+		"emerald": {
+			"480": 30,
+			"1280": 20
+		},
+		"essendon-west": {
+			"480": 30,
+			"1280": 20
+		},
+		"eynesbury": {
+			"480": 30,
+			"1280": 20
+		},
+		"fawkner": {
+			"480": 30,
+			"1280": 55
+		},
+		"flinders": {
+			"480": 30,
+			"1280": 25
+		},
+		"forest-hill": {
+			"480": 35,
+			"1280": 45
+		},
+		"frankston-north": {
+			"480": 40,
+			"1280": 30
+		},
+		"frankston-south": {
+			"480": 45,
+			"1280": 35
+		},
+		"fraser-rise": {
+			"480": 80,
+			"1280": 75
+		},
+		"gardenvale": {
+			"480": 35,
+			"1280": 30
+		},
+		"garfield": {
+			"480": 35,
+			"1280": 35
+		},
+		"gembrook": {
+			"480": 50,
+			"1280": 45
+		},
+		"gisborne": {
+			"480": 30,
+			"1280": 20
+		},
+		"glen-huntly": {
+			"480": 40,
+			"1280": 45
+		},
+		"gowanbrae": {
+			"480": 30,
+			"1280": 20
+		},
+		"hadfield": {
+			"480": 30,
+			"1280": 20
+		},
+		"hampton-east": {
+			"480": 35,
+			"1280": 40
+		},
+		"harkaway": {
+			"480": 30,
+			"1280": 20
+		},
+		"harkness": {
+			"480": 55,
+			"1280": 45
+		},
+		"hastings": {
+			"480": 30,
+			"1280": 25
+		},
+		"hawthorn-east": {
+			"480": 45,
+			"1280": 40
+		},
+		"healesville": {
+			"480": 40,
+			"1280": 35
+		},
+		"heatherton": {
+			"480": 55,
+			"1280": 60
+		},
+		"heathmont": {
+			"480": 40,
+			"1280": 35
+		},
+		"heidelberg-west": {
+			"480": 30,
+			"1280": 20
+		},
+		"highett": {
+			"480": 30,
+			"1280": 20
+		},
+		"hillside-greater-melbourne": {
+			"480": 30,
+			"1280": 20
+		},
+		"hmas-cerberus": {
+			"480": 55,
+			"1280": 45
+		},
+		"hughesdale": {
+			"480": 30,
+			"1280": 80
+		},
+		"hurstbridge": {
+			"480": 30,
+			"1280": 20
+		},
+		"ivanhoe-east": {
+			"480": 30,
+			"1280": 20
+		},
+		"jacana": {
+			"480": 30,
+			"1280": 20
+		},
+		"kalkallo": {
+			"480": 30,
+			"1280": 20
+		},
+		"kalorama": {
+			"480": 30,
+			"1280": 20
+		},
+		"kangaroo-ground": {
+			"480": 55,
+			"1280": 50
+		},
+		"keilor": {
+			"480": 30,
+			"1280": 20
+		},
+		"keilor-east": {
+			"480": 35,
+			"1280": 30
+		},
+		"keilor-park": {
+			"480": 30,
+			"1280": 20
+		},
+		"kew-east": {
+			"480": 30,
+			"1280": 20
+		},
+		"kilsyth": {
+			"480": 50,
+			"1280": 50
+		},
+		"kilsyth-south": {
+			"480": 30,
+			"1280": 20
+		},
+		"kinglake": {
+			"480": 40,
+			"1280": 40
+		},
+		"kinglake-west": {
+			"480": 30,
+			"1280": 20
+		},
+		"kingsville": {
+			"480": 30,
+			"1280": 20
+		},
+		"knoxfield": {
+			"480": 65,
+			"1280": 50
+		},
+		"koo-wee-rup": {
+			"480": 30,
+			"1280": 20
+		},
+		"kooyong": {
+			"480": 55,
+			"1280": 50
+		},
+		"kurunjang": {
+			"480": 80,
+			"1280": 80
+		},
+		"lang-lang": {
+			"480": 30,
+			"1280": 20
+		},
+		"launching-place": {
+			"480": 30,
+			"1280": 20
+		},
+		"laverton": {
+			"480": 70,
+			"1280": 80
+		},
+		"lilydale": {
+			"480": 30,
+			"1280": 20
+		},
+		"little-river": {
+			"480": 55,
+			"1280": 55
+		},
+		"longwarry": {
+			"480": 50,
+			"1280": 50
+		},
+		"lower-plenty": {
+			"480": 30,
+			"1280": 20
+		},
+		"lynbrook": {
+			"480": 30,
+			"1280": 20
+		},
+		"lyndhurst": {
+			"480": 75,
+			"1280": 65
+		},
+		"lysterfield": {
+			"480": 60,
+			"1280": 50
+		},
+		"macleod": {
+			"480": 30,
+			"1280": 20
+		},
+		"maidstone": {
+			"480": 30,
+			"1280": 20
+		},
+		"manor-lakes": {
+			"480": 75,
+			"1280": 70
+		},
+		"maribyrnong": {
+			"480": 30,
+			"1280": 20
+		},
+		"mccrae": {
+			"480": 35,
+			"1280": 30
+		},
+		"mckinnon": {
+			"480": 45,
+			"1280": 50
+		},
+		"meadow-heights": {
+			"480": 55,
+			"1280": 55
+		},
+		"melton": {
+			"480": 30,
+			"1280": 25
+		},
+		"melton-south": {
+			"480": 60,
+			"1280": 60
+		},
+		"mickleham": {
+			"480": 40,
+			"1280": 30
+		},
+		"mitcham": {
+			"480": 50,
+			"1280": 55
+		},
+		"monbulk": {
+			"480": 30,
+			"1280": 20
+		},
+		"mont-albert": {
+			"480": 30,
+			"1280": 20
+		},
+		"montmorency": {
+			"480": 30,
+			"1280": 20
+		},
+		"montrose": {
+			"480": 35,
+			"1280": 40
+		},
+		"moorooduc": {
+			"480": 30,
+			"1280": 20
+		},
+		"mount-dandenong": {
+			"480": 30,
+			"1280": 20
+		},
+		"mount-eliza": {
+			"480": 60,
+			"1280": 50
+		},
+		"mount-evelyn": {
+			"480": 30,
+			"1280": 20
+		},
+		"murrumbeena": {
+			"480": 30,
+			"1280": 20
+		},
+		"nar-nar-goon": {
+			"480": 80,
+			"1280": 80
+		},
+		"niddrie": {
+			"480": 45,
+			"1280": 40
+		},
+		"noble-park-north": {
+			"480": 65,
+			"1280": 55
+		},
+		"nunawading": {
+			"480": 80,
+			"1280": 80
+		},
+		"nyora": {
+			"480": 45,
+			"1280": 40
+		},
+		"oak-park": {
+			"480": 35,
+			"1280": 25
+		},
+		"oakleigh-south": {
+			"480": 35,
+			"1280": 45
+		},
+		"officer": {
+			"480": 30,
+			"1280": 20
+		},
+		"olinda": {
+			"480": 30,
+			"1280": 25
+		},
+		"ormond": {
+			"480": 65,
+			"1280": 70
+		},
+		"panton-hill": {
+			"480": 30,
+			"1280": 20
+		},
+		"park-orchards": {
+			"480": 40,
+			"1280": 30
+		},
+		"parkdale": {
+			"480": 50,
+			"1280": 40
+		},
+		"pascoe-vale": {
+			"480": 50,
+			"1280": 50
+		},
+		"patterson-lakes": {
+			"480": 50,
+			"1280": 80
+		},
+		"pearcedale": {
+			"480": 30,
+			"1280": 45
+		},
+		"plenty": {
+			"480": 30,
+			"1280": 20
+		},
+		"portsea": {
+			"480": 40,
+			"1280": 35
+		},
+		"ravenhall": {
+			"480": 80,
+			"1280": 80
+		},
+		"red-hill": {
+			"480": 75,
+			"1280": 75
+		},
+		"research": {
+			"480": 30,
+			"1280": 25
+		},
+		"ringwood-east": {
+			"480": 35,
+			"1280": 30
+		},
+		"ringwood-north": {
+			"480": 80,
+			"1280": 80
+		},
+		"rockbank": {
+			"480": 35,
+			"1280": 30
+		},
+		"rosanna": {
+			"480": 75,
+			"1280": 80
+		},
+		"rye": {
+			"480": 80,
+			"1280": 80
+		},
+		"safety-beach": {
+			"480": 55,
+			"1280": 50
+		},
+		"sassafras": {
+			"480": 45,
+			"1280": 30
+		},
+		"scoresby": {
+			"480": 30,
+			"1280": 20
+		},
+		"seabrook": {
+			"480": 35,
+			"1280": 25
+		},
+		"seaford": {
+			"480": 50,
+			"1280": 50
+		},
+		"seaholme": {
+			"480": 55,
+			"1280": 50
+		},
+		"silvan": {
+			"480": 65,
+			"1280": 70
+		},
+		"somers": {
+			"480": 75,
+			"1280": 65
+		},
+		"somerville": {
+			"480": 65,
+			"1280": 75
+		},
+		"sorrento": {
+			"480": 40,
+			"1280": 70
+		},
+		"south-kingsville": {
+			"480": 35,
+			"1280": 30
+		},
+		"spotswood": {
+			"480": 40,
+			"1280": 35
+		},
+		"st-andrews": {
+			"480": 35,
+			"1280": 35
+		},
+		"st-andrews-beach": {
+			"480": 30,
+			"1280": 20
+		},
+		"st-helena": {
+			"480": 45,
+			"1280": 40
+		},
+		"st-kilda-east": {
+			"480": 30,
+			"1280": 60
+		},
+		"strathtulloh": {
+			"480": 30,
+			"1280": 20
+		},
+		"sunshine-north": {
+			"480": 30,
+			"1280": 20
+		},
+		"sunshine-west": {
+			"480": 75,
+			"1280": 75
+		},
+		"surrey-hills": {
+			"480": 30,
+			"1280": 40
+		},
+		"sydenham": {
+			"480": 30,
+			"1280": 20
+		},
+		"taylors-hill": {
+			"480": 35,
+			"1280": 25
+		},
+		"taylors-lakes": {
+			"480": 30,
+			"1280": 20
+		},
+		"tecoma": {
+			"480": 55,
+			"1280": 45
+		},
+		"templestowe": {
+			"480": 30,
+			"1280": 20
+		},
+		"templestowe-lower": {
+			"480": 30,
+			"1280": 20
+		},
+		"the-basin": {
+			"480": 50,
+			"1280": 45
+		},
+		"thomastown": {
+			"480": 30,
+			"1280": 20
+		},
+		"thornhill-park": {
+			"480": 75,
+			"1280": 75
+		},
+		"toolern-vale": {
+			"480": 45,
+			"1280": 35
+		},
+		"tooradin": {
+			"480": 30,
+			"1280": 25
+		},
+		"tootgarook": {
+			"480": 60,
+			"1280": 45
+		},
+		"travancore": {
+			"480": 35,
+			"1280": 30
+		},
+		"tullamarine": {
+			"480": 75,
+			"1280": 75
+		},
+		"tyabb": {
+			"480": 30,
+			"1280": 20
+		},
+		"upper-ferntree-gully": {
+			"480": 50,
+			"1280": 50
+		},
+		"upwey": {
+			"480": 40,
+			"1280": 30
+		},
+		"vermont-south": {
+			"480": 40,
+			"1280": 35
+		},
+		"viewbank": {
+			"480": 30,
+			"1280": 25
+		},
+		"wandin-north": {
+			"480": 55,
+			"1280": 45
+		},
+		"warburton": {
+			"480": 45,
+			"1280": 40
+		},
+		"warrandyte": {
+			"480": 30,
+			"1280": 20
+		},
+		"warranwood": {
+			"480": 45,
+			"1280": 55
+		},
+		"waterways": {
+			"480": 30,
+			"1280": 20
+		},
+		"watsonia": {
+			"480": 65,
+			"1280": 60
+		},
+		"watsonia-north": {
+			"480": 55,
+			"1280": 45
+		},
+		"weir-views": {
+			"480": null,
+			"1280": 50
+		},
+		"wesburn": {
+			"480": 40,
+			"1280": 35
+		},
+		"west-footscray": {
+			"480": 30,
+			"1280": 20
+		},
+		"westmeadows": {
+			"480": 45,
+			"1280": 35
+		},
+		"whittlesea": {
+			"480": 50,
+			"1280": 45
+		},
+		"williamstown-north": {
+			"480": 55,
+			"1280": 50
+		},
+		"wonga-park": {
+			"480": 30,
+			"1280": 20
+		},
+		"woori-yallock": {
+			"480": 35,
+			"1280": 25
+		},
+		"yallambie": {
+			"480": 50,
+			"1280": 40
+		},
+		"yarra-glen": {
+			"480": 30,
+			"1280": 30
+		},
+		"yarra-junction": {
+			"480": 35,
+			"1280": 40
+		},
+		"yarrambat": {
+			"480": 30,
+			"1280": 20
+		}
+	},
+	"narrowServedWidth": 500
+}

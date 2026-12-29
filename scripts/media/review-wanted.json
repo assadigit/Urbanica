@@ -1,0 +1,93 @@
+{
+	"_comment": "What the coordinator looks at when the infobox image is poor or names another place: suburbId \u2192 Commons category(ies) and a case-insensitive pattern on file names (\"patternAll\": take every photo). Read by scripts/media/candidates.mjs; the choices land in photo-overrides.json.",
+	"brighton": {
+		"pattern": ".",
+		"patternAll": true,
+		"categories": [
+			"Brighton, Victoria",
+			"Brighton bathing boxes",
+			"Brighton Beach Boxes"
+		]
+	},
+	"abbotsford": {
+		"pattern": "convent|victoria park|abbotsford"
+	},
+	"armadale": {
+		"pattern": ".",
+		"patternAll": true,
+		"categories": [
+			"Armadale, Victoria",
+			"Armadale High Street, Melbourne"
+		]
+	},
+	"balaclava": {
+		"pattern": "balaclava|station|carlisle"
+	},
+	"caulfield": {
+		"pattern": ".",
+		"patternAll": true,
+		"categories": [
+			"Caulfield, Victoria",
+			"Caulfield Racecourse"
+		]
+	},
+	"fitzroy": {
+		"pattern": "brunswick|fitzroy|gertrude"
+	},
+	"ivanhoe": {
+		"pattern": "ivanhoe|boulevard"
+	},
+	"moonee-ponds": {
+		"pattern": "puckle|junction|moonee ponds|clock"
+	},
+	"port-melbourne": {
+		"pattern": "pier|beach|port melbourne"
+	},
+	"glen-waverley": {
+		"pattern": "glen waverley|station|kingsway"
+	},
+	"west-melbourne": {
+		"pattern": "victoria market|flagstaff|errol|west melbourne"
+	},
+	"burnley": {
+		"pattern": "burnley|swan"
+	},
+	"flemington": {
+		"pattern": "racecourse|flemington|race|horse"
+	},
+	"frankston": {
+		"pattern": "beach|pier|frankston|waterfront"
+	},
+	"heidelberg": {
+		"pattern": "heidelberg|burgundy|warringal"
+	},
+	"eltham": {
+		"pattern": "eltham|mud|village|station|street"
+	},
+	"mordialloc": {
+		"pattern": "pier|beach|mordialloc|creek"
+	},
+	"toorak": {
+		"pattern": ".",
+		"patternAll": true
+	},
+	"thornbury": {
+		"pattern": "thornbury|high street"
+	},
+	"yarraville": {
+		"pattern": "sun|ballarat|yarraville|station|village"
+	},
+	"cheltenham": {
+		"pattern": "charman|southland|station|cheltenham|street"
+	},
+	"clifton-hill": {
+		"pattern": ".",
+		"patternAll": true
+	},
+	"collingwood": {
+		"pattern": "smith|collingwood|town hall|street|james"
+	},
+	"north-melbourne": {
+		"pattern": "queensberry|town hall|north melbourne|curtain|houses|station"
+	}
+}

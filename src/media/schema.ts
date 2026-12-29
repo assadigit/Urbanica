@@ -30,7 +30,8 @@ export type Compass = (typeof COMPASS)[number];
  */
 export const suburbFacts = z.object({
 	lga: z.string().min(1).optional(),
-	postcodes: z.array(z.string().regex(/^\d{4}$/)).min(1).optional(),
+	/** Victorian postcodes as four-digit strings; a range the infobox gives ("3121–3124") is kept as one entry. */
+	postcodes: z.array(z.string().regex(/^\d{4}(–\d{4})?$/)).min(1).optional(),
 	population: z
 		.object({
 			value: z.number().int().nonnegative(),
@@ -77,6 +78,18 @@ export const suburbPhoto = z.object({
 		"480": z.string().startsWith("/photos/"),
 		"1280": z.string().startsWith("/photos/"),
 	}),
+	/**
+	 * Actual pixel widths of the two variants. Wikimedia renders only certain
+	 * thumbnail widths (the "480" variant is the 500 px file; tier-3 photos use
+	 * a 960 px large variant), so the interface reads these for its srcSet.
+	 * Absent means 500 and 1280.
+	 */
+	variantWidths: z
+		.object({
+			"480": z.number().int().positive(),
+			"1280": z.number().int().positive(),
+		})
+		.optional(),
 });
 export type SuburbPhoto = z.infer<typeof suburbPhoto>;
 

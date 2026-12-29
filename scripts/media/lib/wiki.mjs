@@ -214,14 +214,16 @@ export async function imageInfo(fileNames, width = 1280) {
 		action: "query",
 		titles: fileNames.map((f) => `File:${f}`).join("|"),
 		prop: "imageinfo",
-		iiprop: "url|size|extmetadata",
+		iiprop: "url|size|mime|extmetadata",
 		iiurlwidth: String(width),
 	});
 	if (body.error) throw new Error(`imageinfo: ${JSON.stringify(body.error)}`);
-	const byTitle = new Map((body.query?.pages ?? []).map((p) => [p.title.replace(/^File:/, ""), p]));
+	// The API normalises underscoresd titles to spaces; match on the normalised name.
+	const norm = (title) => title.replaceAll("_", " ");
+	const byTitle = new Map((body.query?.pages ?? []).map((p) => [norm(p.title.replace(/^File:/, "")), p]));
 	const out = new Map();
 	for (const name of fileNames) {
-		const page = byTitle.get(name);
+		const page = byTitle.get(norm(name));
 		const info = page?.imageinfo?.[0];
 		if (!info) {
 			out.set(name, null);
@@ -244,15 +246,40 @@ export async function imageInfo(fileNames, width = 1280) {
 	return out;
 }
 
-/** The thumbnail URL for another width of the same file (Wikimedia's URL scheme). */
+/**
+ * Thumbnail widths Wikimedia actually renders (checked 2026-12-29: 320, 400,
+ * 480, 640, 800, 1024, 1080 and 1440 return HTTP 400; 500, 960, 1280 and
+ * 1920 are served). A request for another width is snapped to the nearest one.
+ */
+export const THUMB_WIDTHS = Object.freeze([500, 960, 1280, 1920]);
+
+export const snapThumbWidth = (width) =>
+	THUMB_WIDTHS.reduce((best, w) => (Math.abs(w - width) < Math.abs(best - width) ? w : best), THUMB_WIDTHS[0]);
+
+/** The directory of a file's thumbnails: derived from the original URL ("thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/<name>"). */
+function thumbDir(info) {
+	const m = /^(https:\/\/[^/]+\/wikipedia\/commons)\/(\w\/\w\w\/[^/?]+)/.exec(info.url.split("?")[0]);
+	if (m) return `https://thumb.wikimedia.org/wikipedia/commons/thumb/${m[2]}`;
+	return null;
+}
+
+/**
+ * The thumbnail URL for another width of the same file. `info.thumburl` is the
+ * API's URL for the width that was asked for; when the original is narrower
+ * than that width the API returns the original URL, so the thumbnail
+ * directory is derived from the original URL instead. The width is snapped to
+ * one Wikimedia renders.
+ */
 export function thumbAt(info, width) {
-	if (!info.thumburl) return info.url;
-	const m = /^(.*)\/(\d+)px-([^/?]+)/.exec(info.thumburl.split("?")[0]);
-	if (!m) return info.thumburl.split("?")[0];
-	const name = m[3];
-	if (name.endsWith(".svg.png") || name.endsWith(".svg.jpg")) return `${m[1]}/${width}px-${name}`;
-	if (name.endsWith(".svg")) return `${m[1]}/lossy-page1-${width}px-${name}.jpg`;
-	return `${m[1]}/${width}px-${name}`;
+	const wanted = snapThumbWidth(width);
+	const thumb = (info.thumburl ?? "").split("?")[0];
+	const m = /^(.*)\/(\d+)px-([^/?]+)/.exec(thumb);
+	const dir = m ? m[1] : thumbDir(info);
+	const name = m?.[3] ?? info.url.split("?")[0].split("/").pop();
+	if (!dir || !name) return info.url.split("?")[0];
+	if (name.endsWith(".svg.png") || name.endsWith(".svg.jpg")) return `${dir}/${wanted}px-${name}`;
+	if (name.endsWith(".svg")) return `${dir}/lossy-page1-${wanted}px-${name}.jpg`;
+	return `${dir}/${wanted}px-${name}`;
 }
 
 /** Thumbnail URL without the API's tracking parameters. */

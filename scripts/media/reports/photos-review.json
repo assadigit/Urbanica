@@ -1,0 +1,6420 @@
+{
+	"generated": "2026-12-29T03:26:01.993Z",
+	"_comment": "Photos for the coordinator's visual review (tier 1 and 2): suburbId → file — description. Replace a choice in scripts/media/photo-overrides.json (replace / none) and re-run with --overrides; tier 3 photos are accepted without review.",
+	"photos": [
+		{
+			"suburbId": "abbotsford",
+			"tier": 1,
+			"review": true,
+			"file": "Abbotsford Convent Looking North.jpg",
+			"description": "The main building and gardens of the Abbotsford Convent, Melbourne, Australia, taken facing north",
+			"page": "https://commons.wikimedia.org/wiki/File:Abbotsford_Convent_Looking_North.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Redtree21",
+			"width": 4032,
+			"height": 3024,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 65,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "albert-park",
+			"tier": 1,
+			"review": true,
+			"file": "Port Melbourne Bayside Foreshore Promenade.jpg",
+			"description": "Beach road between Middle Park and Port Melbourne bayside foreshore promenade",
+			"page": "https://commons.wikimedia.org/wiki/File:Port_Melbourne_Bayside_Foreshore_Promenade.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Donaldytong",
+			"width": 2288,
+			"height": 1712,
+			"notes": [
+				"names another place: Port Melbourne"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 55
+			}
+		},
+		{
+			"suburbId": "balaclava",
+			"tier": 1,
+			"review": true,
+			"file": "Balaclava VIC 3183, Australia - panoramio (9).jpg",
+			"description": "Balaclava VIC 3183, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Balaclava_VIC_3183,_Australia_-_panoramio_(9).jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Maksym Kozlenko",
+			"width": 2700,
+			"height": 1800,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 55
+			}
+		},
+		{
+			"suburbId": "burnley",
+			"tier": 1,
+			"review": true,
+			"file": "Pedestrian bridge at Burnley Harbour, Melbourne.jpg",
+			"description": "Photo of a pedestrian bridge across Burnley Harbour.",
+			"page": "https://commons.wikimedia.org/wiki/File:Pedestrian_bridge_at_Burnley_Harbour,_Melbourne.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 5184,
+			"height": 3456,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 40,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "carlton",
+			"tier": 1,
+			"review": true,
+			"file": "Drummond Street Terrace Houses.jpg",
+			"description": "Drummond Street terraces",
+			"page": "https://commons.wikimedia.org/wiki/File:Drummond_Street_Terrace_Houses.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "rexness",
+			"width": 1800,
+			"height": 1200,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "carlton-north",
+			"tier": 1,
+			"review": true,
+			"file": "Rathdowne st, carlton north.jpg",
+			"description": "Rathdowne Street in Carlton North, Victoria, Australia, looking south-west from Curtain Square",
+			"page": "https://commons.wikimedia.org/wiki/File:Rathdowne_st,_carlton_north.jpg",
+			"licence": "CC BY 2.5",
+			"artist": "Matnkat",
+			"width": 3456,
+			"height": 2304,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "clifton-hill",
+			"tier": 1,
+			"review": true,
+			"file": "Empty Heidelberg Road during COVID-19, Clifton Hill (50387032658).jpg",
+			"description": "Empty Heidelberg Road during COVID-19, Clifton Hill",
+			"page": "https://commons.wikimedia.org/wiki/File:Empty_Heidelberg_Road_during_COVID-19,_Clifton_Hill_(50387032658).jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis from Melbourne",
+			"width": 4032,
+			"height": 3024,
+			"notes": [
+				"override chosen by the coordinator",
+				"names another place: Heidelberg"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 65
+			}
+		},
+		{
+			"suburbId": "collingwood",
+			"tier": 1,
+			"review": true,
+			"file": "Foy & Gibson building, Oxford Street, Collingwood.jpg",
+			"description": "One of the buildings formerly occupied by the Foy & Gibson department store. Foy & Gibson built and occupied many on the large redbrick warehouses, factories",
+			"page": "https://commons.wikimedia.org/wiki/File:Foy_%26_Gibson_building,_Oxford_Street,_Collingwood.jpg",
+			"licence": "Public domain",
+			"artist": "Cnwb",
+			"width": 800,
+			"height": 600,
+			"notes": [
+				"original is only 800 px wide",
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "cremorne",
+			"tier": 1,
+			"review": true,
+			"file": "Shops on church street richmond.jpg",
+			"description": "Shops on Church Street. Richmond, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Shops_on_church_street_richmond.jpg",
+			"licence": "Public domain",
+			"artist": "Biatch (English Wikipedia)",
+			"width": 800,
+			"height": 600,
+			"notes": [
+				"original is only 800 px wide",
+				"names another place: Richmond"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "docklands",
+			"tier": 1,
+			"review": true,
+			"file": "Etihad Stadium, Melbourne 2017-10-28.jpg",
+			"description": "Etihad Stadium, Melbourne",
+			"page": "https://commons.wikimedia.org/wiki/File:Etihad_Stadium,_Melbourne_2017-10-28.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Crisco 1492",
+			"width": 4010,
+			"height": 2498,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 55
+			}
+		},
+		{
+			"suburbId": "east-melbourne",
+			"tier": 1,
+			"review": true,
+			"file": "View of Melbourne looking east from CBD.jpg",
+			"description": "Looking east-north-east with St Patrick's Cathedral, Parliament House and other landmarks visible in the scene.",
+			"page": "https://commons.wikimedia.org/wiki/File:View_of_Melbourne_looking_east_from_CBD.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis from Melbourne",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 55
+			}
+		},
+		{
+			"suburbId": "elwood",
+			"tier": 1,
+			"review": true,
+			"file": "Elwood Beach.jpg",
+			"description": "Elwood Beach & Port Philip Bay",
+			"page": "https://commons.wikimedia.org/wiki/File:Elwood_Beach.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "Donaldytong",
+			"width": 2252,
+			"height": 1205,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 65
+			}
+		},
+		{
+			"suburbId": "fairfield",
+			"tier": 1,
+			"review": true,
+			"file": "Grandview Hotel, Fairfield.jpg",
+			"description": "Grandview Hotel, Fairfield, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Grandview_Hotel,_Fairfield.jpg",
+			"licence": "Public domain",
+			"artist": "Biatch (English Wikipedia)",
+			"width": 789,
+			"height": 518,
+			"notes": [
+				"original is only 789 px wide"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "fitzroy",
+			"tier": 1,
+			"review": true,
+			"file": "Brunswick Street, Fitzroy, Victoria, Australia.jpg",
+			"description": "Brunswick Street, Victoria, Australia looking south east towards the city",
+			"page": "https://commons.wikimedia.org/wiki/File:Brunswick_Street,_Fitzroy,_Victoria,_Australia.jpg",
+			"licence": "CC BY 2.5",
+			"artist": "Mat Connolley (Matnkat)",
+			"width": 3456,
+			"height": 2304,
+			"notes": [
+				"override chosen by the coordinator",
+				"names another place: Brunswick"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "fitzroy-north",
+			"tier": 1,
+			"review": true,
+			"file": "Scotchmer Street tram stop on Nicholson Street.jpg",
+			"description": "Scotchmer Street tram stop on Nicholson Street.",
+			"page": "https://commons.wikimedia.org/wiki/File:Scotchmer_Street_tram_stop_on_Nicholson_Street.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Bidgee",
+			"width": 3840,
+			"height": 2160,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 65
+			}
+		},
+		{
+			"suburbId": "flemington",
+			"tier": 1,
+			"review": true,
+			"file": "Government Pavilion, Flemington-Carpark view.jpg",
+			"description": "Government Pavilion, Flemington-Carpark view",
+			"page": "https://commons.wikimedia.org/wiki/File:Government_Pavilion,_Flemington-Carpark_view.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Shkuru Afshar",
+			"width": 4000,
+			"height": 2252,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 55
+			}
+		},
+		{
+			"suburbId": "kensington",
+			"tier": 1,
+			"review": true,
+			"file": "Cnr bellair and macauley streets kensington.jpg",
+			"description": "Corner of Bellair and Macauley Streets. The commercial centre of Kensington, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Cnr_bellair_and_macauley_streets_kensington.jpg",
+			"licence": "Public domain",
+			"artist": "Biatch2 - I made this !",
+			"width": 731,
+			"height": 468,
+			"notes": [
+				"original is only 731 px wide"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "melbourne",
+			"tier": 1,
+			"review": true,
+			"file": "Rotor One Helicopter Flying over Melbourne City CBD.jpg",
+			"description": "Aerial view of Rotor One helicopter flying over Melbourne CBD",
+			"page": "https://commons.wikimedia.org/wiki/File:Rotor_One_Helicopter_Flying_over_Melbourne_City_CBD.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Edtau",
+			"width": 2419,
+			"height": 1512,
+			"notes": [],
+			"quality": {
+				"480": 70,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "middle-park",
+			"tier": 1,
+			"review": true,
+			"file": "Middle Park Hotel.jpg",
+			"description": "Middle Park Hotel, Middle Park, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Middle_Park_Hotel.jpg",
+			"licence": "CC BY-SA 2.5",
+			"artist": "Donaldytong",
+			"width": 4476,
+			"height": 2972,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "north-melbourne",
+			"tier": 1,
+			"review": true,
+			"file": "North Melbourne Grigons & Orr store.jpg",
+			"description": "Old Grigons & Orr corner store in Chetwynd Street, North Melbourne",
+			"page": "https://commons.wikimedia.org/wiki/File:North_Melbourne_Grigons_%26_Orr_store.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Orderinchaos",
+			"width": 3264,
+			"height": 2448,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 75,
+				"1280": 60
+			}
+		},
+		{
+			"suburbId": "parkville",
+			"tier": 1,
+			"review": true,
+			"file": "Trinity Terrace, Royal Parade, Parkville, Melbourne.jpg",
+			"description": "Photograph of Trinity Terrace, Melbourne, 1887",
+			"page": "https://commons.wikimedia.org/wiki/File:Trinity_Terrace,_Royal_Parade,_Parkville,_Melbourne.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "PeterChickenCampbell",
+			"width": 4320,
+			"height": 3240,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "port-melbourne",
+			"tier": 1,
+			"review": true,
+			"file": "Bay Street, Port Melbourne.jpg",
+			"description": "Bay Street Front Shops in Port Melbourne",
+			"page": "https://commons.wikimedia.org/wiki/File:Bay_Street,_Port_Melbourne.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Donaldytong",
+			"width": 4075,
+			"height": 3255,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "prahran",
+			"tier": 1,
+			"review": true,
+			"file": "Pran-central-shopping-centre-01.jpg",
+			"description": "Pran Central Chapel St view",
+			"page": "https://commons.wikimedia.org/wiki/File:Pran-central-shopping-centre-01.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Prancentral",
+			"width": 1024,
+			"height": 683,
+			"notes": [
+				"original is only 1024 px wide"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "princes-hill",
+			"tier": 1,
+			"review": true,
+			"file": "Heritage homes, Princes Hill.jpg",
+			"description": "Heritage homes, Princes Hill",
+			"page": "https://commons.wikimedia.org/wiki/File:Heritage_homes,_Princes_Hill.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "richmond",
+			"tier": 1,
+			"review": true,
+			"file": "Swan Street, Richmond.jpg",
+			"description": "Richmond, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Swan_Street,_Richmond.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "jfp93",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "ripponlea",
+			"tier": 1,
+			"review": true,
+			"file": "Ripponlea village.jpg",
+			"description": "Ripponlea Village",
+			"page": "https://commons.wikimedia.org/wiki/File:Ripponlea_village.jpg",
+			"licence": "Public domain",
+			"artist": "Biatch (en.wikipedia)",
+			"width": 800,
+			"height": 600,
+			"notes": [
+				"original is only 800 px wide"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "south-melbourne",
+			"tier": 1,
+			"review": true,
+			"file": "South Melbourne Townhall.jpg",
+			"description": "South Melbourne Townhall.",
+			"page": "https://commons.wikimedia.org/wiki/File:South_Melbourne_Townhall.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Donaldytong",
+			"width": 5016,
+			"height": 3240,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "south-wharf",
+			"tier": 1,
+			"review": true,
+			"file": "The Yarra River in Melbourne.jpg",
+			"description": "The Yarra River in Melbourne near the Melbourne Convention and Exhibition Center. Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:The_Yarra_River_in_Melbourne.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Douglas P. Perkins",
+			"width": 3648,
+			"height": 2736,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "south-yarra",
+			"tier": 1,
+			"review": true,
+			"file": "Northwest view of South Yarra skyline 20230221 1.jpg",
+			"description": "A northwest view of South Yarra skyline, as seen from Hoddle Bridge",
+			"page": "https://commons.wikimedia.org/wiki/File:Northwest_view_of_South_Yarra_skyline_20230221_1.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "DXR",
+			"width": 7254,
+			"height": 4534,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "southbank",
+			"tier": 1,
+			"review": true,
+			"file": "Southbank-Melbourne skyscrapers in January 2021.jpg",
+			"description": "The Southbank-Melbourne CBD in January 2021, with recently completed skyscrapers Melbourne Square Towers and Australia 108 (centre). Image has been cropped and",
+			"page": "https://commons.wikimedia.org/wiki/File:Southbank-Melbourne_skyscrapers_in_January_2021.jpg",
+			"licence": "CC0",
+			"artist": "Andrew Ho",
+			"width": 1491,
+			"height": 880,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "st-kilda",
+			"tier": 1,
+			"review": true,
+			"file": "Melbourne (AU), St Kilda Beach -- 2019 -- 1590.jpg",
+			"description": "St Kilda Beach, Melbourne, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Melbourne_(AU),_St_Kilda_Beach_--_2019_--_1590.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Dietmar Rabich",
+			"width": 6720,
+			"height": 4480,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "st-kilda-west",
+			"tier": 1,
+			"review": true,
+			"file": "Trees in residential street, St Kilda West.jpg",
+			"description": "Trees in residential street, St Kilda West",
+			"page": "https://commons.wikimedia.org/wiki/File:Trees_in_residential_street,_St_Kilda_West.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "toorak",
+			"tier": 1,
+			"review": true,
+			"file": "Edzett Mansion Toorak.jpeg",
+			"description": "Edzell Mansion, Toorakm Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Edzett_Mansion_Toorak.jpeg",
+			"licence": "CC0",
+			"artist": "JATT-ARCH",
+			"width": 2592,
+			"height": 1944,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "west-melbourne",
+			"tier": 1,
+			"review": true,
+			"file": "West Melbourne Central School, West Melbourne Australia (4534866118).jpg",
+			"description": "A school was opened in King Street in 1853. It was replaced by a State School in 1875 at the corner of King and Roden Streets. The building is on the Victorian",
+			"page": "https://commons.wikimedia.org/wiki/File:West_Melbourne_Central_School,_West_Melbourne_Australia_(4534866118).jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Rexness",
+			"width": 1800,
+			"height": 1200,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 75,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "windsor",
+			"tier": 1,
+			"review": true,
+			"file": "SW6 954 (Melbourne tram) in Windsor, on route 79, September 2006.jpg",
+			"description": "Tram on Chapel Street, Windsor stopping at Windsor Station",
+			"page": "https://commons.wikimedia.org/wiki/File:SW6_954_(Melbourne_tram)_in_Windsor,_on_route_79,_September_2006.jpg",
+			"licence": "Public domain",
+			"artist": "Biatch (English Wikipedia)",
+			"width": 2560,
+			"height": 1920,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "armadale",
+			"tier": 2,
+			"review": true,
+			"file": "ArmadaleTrainStation.jpg",
+			"description": "Subject: Armadale, Victoria train station Author: PageantUpdater Date: 25 June 2006",
+			"page": "https://commons.wikimedia.org/wiki/File:ArmadaleTrainStation.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "PageantUpdater (assumed)",
+			"width": 2032,
+			"height": 1354,
+			"notes": [],
+			"quality": {
+				"480": 65,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "balwyn",
+			"tier": 2,
+			"review": true,
+			"file": "Knutsford Street, Balwyn.jpg",
+			"description": "Knutsford Street, Balwyn",
+			"page": "https://commons.wikimedia.org/wiki/File:Knutsford_Street,_Balwyn.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "beaumaris",
+			"tier": 2,
+			"review": true,
+			"file": "Watkins Bay Beaumaris Victoria b.jpg",
+			"description": "Watkins Bay from Ricketts Point, Beaumaris, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Watkins_Bay_Beaumaris_Victoria_b.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "Melburnian; derivative work: Georgfotoart",
+			"width": 1692,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "black-rock",
+			"tier": 2,
+			"review": true,
+			"file": "Black Rock Victoria b.jpg",
+			"description": "Black Rock, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Black_Rock_Victoria_b.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "Melburnian; derivative work: Georgfotoart",
+			"width": 1388,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "box-hill",
+			"tier": 2,
+			"review": true,
+			"file": "Aerial view of Box Hill CBD looking east from Kingsley Gardens in Mont Albert, Melbourne.jpg",
+			"description": "Aerial view of Box Hill CBD looking east from Kingsley Gardens in Mont Albert, Melbourne",
+			"page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Box_Hill_CBD_looking_east_from_Kingsley_Gardens_in_Mont_Albert,_Melbourne.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 4032,
+			"height": 2268,
+			"notes": [
+				"names another place: Mont Albert"
+			],
+			"quality": {
+				"480": 75,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "brighton",
+			"tier": 2,
+			"review": true,
+			"file": "Brighton bathing boxes.jpg",
+			"description": "Brighton bathing boxes",
+			"page": "https://commons.wikimedia.org/wiki/File:Brighton_bathing_boxes.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Misaochan2",
+			"width": 4032,
+			"height": 3024,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "brunswick",
+			"tier": 2,
+			"review": true,
+			"file": "Heritage buildings on Sydney Road, Brunswick.jpg",
+			"description": "Historical buildings, from 575 to 585 Sydney Road, Brunswick, in Melbourne, Victoria, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:Heritage_buildings_on_Sydney_Road,_Brunswick.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 70
+			}
+		},
+		{
+			"suburbId": "camberwell",
+			"tier": 2,
+			"review": true,
+			"file": "Burke Rd S from Camberwell shops.jpg",
+			"description": "Burke Road looking south from the Camberwell shopping area in eastern Melbourne.",
+			"page": "https://commons.wikimedia.org/wiki/File:Burke_Rd_S_from_Camberwell_shops.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Orderinchaos",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 60
+			}
+		},
+		{
+			"suburbId": "canterbury",
+			"tier": 2,
+			"review": true,
+			"file": "Maling Road looking north-east, Canterbury.jpg",
+			"description": "Maling Road looking north-east, Canterbury",
+			"page": "https://commons.wikimedia.org/wiki/File:Maling_Road_looking_north-east,_Canterbury.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "caulfield",
+			"tier": 2,
+			"review": true,
+			"file": "Caulfieldracecourse2021 b.jpg",
+			"description": "Caulfield race course 2021",
+			"page": "https://commons.wikimedia.org/wiki/File:Caulfieldracecourse2021_b.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85; derivative work: Georgfotoart",
+			"width": 2896,
+			"height": 1034,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "cheltenham",
+			"tier": 2,
+			"review": true,
+			"file": "Bernard street Cheltenham 2021.jpg",
+			"description": "Cheltenham 2021",
+			"page": "https://commons.wikimedia.org/wiki/File:Bernard_street_Cheltenham_2021.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85",
+			"width": 2560,
+			"height": 1920,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "coburg",
+			"tier": 2,
+			"review": true,
+			"file": "Melbourne City from Pentridge Boulevard 2020.jpg",
+			"description": "The View from 19 Pentridge Boulevard Coburg Victoria 3058",
+			"page": "https://commons.wikimedia.org/wiki/File:Melbourne_City_from_Pentridge_Boulevard_2020.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Michael J Fromholtz",
+			"width": 2042,
+			"height": 1360,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 65
+			}
+		},
+		{
+			"suburbId": "dandenong",
+			"tier": 2,
+			"review": true,
+			"file": "Dandenong Town Hall.jpg",
+			"description": "View of Dandenong Town Hall (Drum Theatre) from Harmony Square",
+			"page": "https://commons.wikimedia.org/wiki/File:Dandenong_Town_Hall.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "SamuelSofos",
+			"width": 2448,
+			"height": 2385,
+			"notes": [],
+			"quality": {
+				"480": 60,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "doncaster",
+			"tier": 2,
+			"review": true,
+			"file": "Doncaster-front.jpg",
+			"description": "Westfield Doncaster Shopping Centre seen from the Williamsons Rd/Doncaster Rd intersection.",
+			"page": "https://commons.wikimedia.org/wiki/File:Doncaster-front.jpg",
+			"licence": "Public domain",
+			"artist": "Chicken7",
+			"width": 2592,
+			"height": 1587,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "eltham",
+			"tier": 2,
+			"review": true,
+			"file": "ElthamTrestleBridge.jpg",
+			"description": "An X'trapolis 100 crosses the Eltham Trestle Bridge.",
+			"page": "https://commons.wikimedia.org/wiki/File:ElthamTrestleBridge.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Thebusofdoom",
+			"width": 6016,
+			"height": 4000,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "essendon",
+			"tier": 2,
+			"review": true,
+			"file": "Essendon Napier terraced houses at 57-71.jpg",
+			"description": "Terraced houses at 57-71 Napier Street, Essendon, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Essendon_Napier_terraced_houses_at_57-71.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Orderinchaos",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 70
+			}
+		},
+		{
+			"suburbId": "footscray",
+			"tier": 2,
+			"review": true,
+			"file": "The Footscray Hotel 2016.jpg",
+			"description": "48 Hopkins St, Footscray, Melbourne, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:The_Footscray_Hotel_2016.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Michael J Fromholtz",
+			"width": 2042,
+			"height": 1360,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 65
+			}
+		},
+		{
+			"suburbId": "frankston",
+			"tier": 2,
+			"review": true,
+			"file": "Bridge at Frankston Waterfront (November 2005).jpg",
+			"description": "Photo by User:Adam Carr, November 2005",
+			"page": "https://commons.wikimedia.org/wiki/File:Bridge_at_Frankston_Waterfront_(November_2005).jpg",
+			"licence": "Public domain",
+			"artist": "Adam Carr (English Wikipedia)",
+			"width": 1600,
+			"height": 1200,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "glen-waverley",
+			"tier": 2,
+			"review": true,
+			"file": "Glen Waverley-Dragan Jankovic Fazan - panoramio.jpg",
+			"description": "Glen Waverley-Dragan Jankovic Fazan",
+			"page": "https://commons.wikimedia.org/wiki/File:Glen_Waverley-Dragan_Jankovic_Fazan_-_panoramio.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Dragan Jankovic Fazan",
+			"width": 4000,
+			"height": 3000,
+			"notes": [
+				"truncated on Commons; completed from the description"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "hampton",
+			"tier": 2,
+			"review": true,
+			"file": "Hampton St b.jpg",
+			"description": "A street in Hampton",
+			"page": "https://commons.wikimedia.org/wiki/File:Hampton_St_b.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85; derivative work: Georgfotoart",
+			"width": 3072,
+			"height": 3072,
+			"notes": [],
+			"quality": {
+				"480": 60,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "hawthorn",
+			"tier": 2,
+			"review": true,
+			"file": "Glenferrie road hawthorn b.jpg",
+			"description": "Glenferrie Road, Hawthorn, looking north towards Kew. Taken with a Canon 5D and 17-40mm f/4L on the 13th of October, 2005.",
+			"page": "https://commons.wikimedia.org/wiki/File:Glenferrie_road_hawthorn_b.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Diliff; derivative work: Georgfotoart",
+			"width": 1200,
+			"height": 800,
+			"notes": [
+				"original is only 1200 px wide"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "heidelberg",
+			"tier": 2,
+			"review": true,
+			"file": "Heidelberg Historical Society Museum.jpg",
+			"description": "Heidelberg Courthouse Museum",
+			"page": "https://commons.wikimedia.org/wiki/File:Heidelberg_Historical_Society_Museum.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Johntorcasio",
+			"width": 4394,
+			"height": 3032,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 55,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "ivanhoe",
+			"tier": 2,
+			"review": true,
+			"file": "Darebin Creek Trail from Heidelberg Road bridge, Ivanhoe.jpg",
+			"description": "Darebin Creek Trail from Heidelberg Road bridge, Ivanhoe",
+			"page": "https://commons.wikimedia.org/wiki/File:Darebin_Creek_Trail_from_Heidelberg_Road_bridge,_Ivanhoe.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 5184,
+			"height": 3456,
+			"notes": [
+				"override chosen by the coordinator",
+				"names another place: Heidelberg"
+			],
+			"quality": {
+				"480": 55,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "kew",
+			"tier": 2,
+			"review": true,
+			"file": "Divided road at Kellett Grove, Kew.jpg",
+			"description": "Divided road at Kellett Grove, Kew",
+			"page": "https://commons.wikimedia.org/wiki/File:Divided_road_at_Kellett_Grove,_Kew.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "malvern",
+			"tier": 2,
+			"review": true,
+			"file": "Malvern town hall b.jpg",
+			"description": "Malvern town hall",
+			"page": "https://commons.wikimedia.org/wiki/File:Malvern_town_hall_b.jpg",
+			"licence": "Public domain",
+			"artist": "Biatch (English Wikipedia); derivative work: Georgfotoart",
+			"width": 705,
+			"height": 573,
+			"notes": [
+				"original is only 705 px wide"
+			],
+			"quality": {
+				"480": 65,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "mentone",
+			"tier": 2,
+			"review": true,
+			"file": "Mentone Beach 2, Mentone, Vic, jjron, 08.01.2014 b.jpg",
+			"description": "Looking south-east over Mentone Beach and Beaumaris Bay with the Mentone Lifesaving Club to the far left of image, Mentone, Victoria, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:Mentone_Beach_2,_Mentone,_Vic,_jjron,_08.01.2014_b.jpg",
+			"licence": "Public domain",
+			"artist": "John O'Neill (jjron); derivative work: Georgfotoart",
+			"width": 1200,
+			"height": 724,
+			"notes": [
+				"original is only 1200 px wide",
+				"names another place: Beaumaris"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "moonee-ponds",
+			"tier": 2,
+			"review": true,
+			"file": "Moonee Ponds Clocktower Centre.jpg",
+			"description": "Moonee Ponds Clocktower Centre Melbourne Victoria, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:Moonee_Ponds_Clocktower_Centre.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Johntorcasio",
+			"width": 2034,
+			"height": 1261,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 70
+			}
+		},
+		{
+			"suburbId": "moorabbin",
+			"tier": 2,
+			"review": true,
+			"file": "Town Hall Moorabbin 2024 (cropped).jpg",
+			"description": "Town Hall at Moorabbin in 2024 Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:Town_Hall_Moorabbin_2024_(cropped).jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85",
+			"width": 928,
+			"height": 1281,
+			"notes": [
+				"original is only 928 px wide"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "mordialloc",
+			"tier": 2,
+			"review": true,
+			"file": "Mordialloc Beach and Pier.jpg",
+			"description": "Mordialloc Beach with pier in the background",
+			"page": "https://commons.wikimedia.org/wiki/File:Mordialloc_Beach_and_Pier.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Beckmc",
+			"width": 2592,
+			"height": 1936,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 55
+			}
+		},
+		{
+			"suburbId": "newport",
+			"tier": 2,
+			"review": true,
+			"file": "Paine Reserve Newport.jpg",
+			"description": "Paine Reserve, Newport, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Paine_Reserve_Newport.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Brooklyn3012",
+			"width": 4000,
+			"height": 3000,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "northcote",
+			"tier": 2,
+			"review": true,
+			"file": "Northcote Town Hall 01a.jpg",
+			"description": "Northcote Town Hall, Melbourne",
+			"page": "https://commons.wikimedia.org/wiki/File:Northcote_Town_Hall_01a.jpg",
+			"licence": "CC BY 2.5",
+			"artist": "Melburnian",
+			"width": 1242,
+			"height": 1000,
+			"notes": [
+				"original is only 1242 px wide"
+			],
+			"quality": {
+				"480": 75,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "oakleigh",
+			"tier": 2,
+			"review": true,
+			"file": "Centro Oakleigh.jpg",
+			"description": "Centro Oakleigh shopping centre, Oakleigh, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Centro_Oakleigh.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "Melburnian",
+			"width": 1939,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "preston",
+			"tier": 2,
+			"review": true,
+			"file": "High Street, Preston.jpg",
+			"description": "High Street, Preston, Victoria, Australia Original photograph taken by Paul Fenwick, 10th August 2004.",
+			"page": "https://commons.wikimedia.org/wiki/File:High_Street,_Preston.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Pjf (English Wikipedia)",
+			"width": 1600,
+			"height": 1200,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "ringwood",
+			"tier": 2,
+			"review": true,
+			"file": "Ringwood Cloclocktower.JPG",
+			"description": "Ringwood Cloclocktower",
+			"page": "https://commons.wikimedia.org/wiki/File:Ringwood_Cloclocktower.JPG",
+			"licence": "Public domain",
+			"artist": "Unknown author",
+			"width": 1600,
+			"height": 1200,
+			"notes": [
+				"no author on Commons"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "sandringham",
+			"tier": 2,
+			"review": true,
+			"file": "Sandringham, Victoria, 7 July 2015 b (cropped).jpg",
+			"description": "Sandringham beach, Victoria, Australia, 7 July 2015",
+			"page": "https://commons.wikimedia.org/wiki/File:Sandringham,_Victoria,_7_July_2015_b_(cropped).jpg",
+			"licence": "CC BY 2.0",
+			"artist": "Ian Cochrane; derivative work: Georgfotoart",
+			"width": 2005,
+			"height": 1405,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 70
+			}
+		},
+		{
+			"suburbId": "seddon",
+			"tier": 2,
+			"review": true,
+			"file": "Charles Street, Seddon, April 2020.jpg",
+			"description": "Charles Street, Seddon, April 2020",
+			"page": "https://commons.wikimedia.org/wiki/File:Charles_Street,_Seddon,_April_2020.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "The Drover's Wife",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "sunshine",
+			"tier": 2,
+			"review": true,
+			"file": "Hampshire Rd, Sunshine town centre.png",
+			"description": "Hampshire Rd, Sunshine town centre, looking southwards. Brimbank Council head offices incorporating Sunshine Library are on the right. Sunshine Plaza is on the",
+			"page": "https://commons.wikimedia.org/wiki/File:Hampshire_Rd,_Sunshine_town_centre.png",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Reinthal",
+			"width": 2204,
+			"height": 2204,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "thornbury",
+			"tier": 2,
+			"review": true,
+			"file": "Looking along Darebin Creek, Thornbury.jpg",
+			"description": "Looking along Darebin Creek, Thornbury",
+			"page": "https://commons.wikimedia.org/wiki/File:Looking_along_Darebin_Creek,_Thornbury.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis from Melbourne",
+			"width": 4000,
+			"height": 2250,
+			"notes": [
+				"override chosen by the coordinator"
+			],
+			"quality": {
+				"480": 70,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "williamstown",
+			"tier": 2,
+			"review": true,
+			"file": "Williamstown Melbourne.JPG",
+			"description": "Nelson Place, in the restaurant precinct, Williamstown, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Williamstown_Melbourne.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Frances76",
+			"width": 2304,
+			"height": 1728,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "yarraville",
+			"tier": 2,
+			"review": true,
+			"file": "13 Ballarat St Yarraville 2026.jpg",
+			"description": "The red-brick State Savings Bank building at the intersection of Ballarat Street and Canterbury Street in Yarraville, Melbourne, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:13_Ballarat_St_Yarraville_2026.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Neegzistuoja",
+			"width": 4000,
+			"height": 3000,
+			"notes": [
+				"override chosen by the coordinator",
+				"names another place: Canterbury"
+			],
+			"quality": {
+				"480": 75,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "aberfeldie",
+			"tier": 3,
+			"review": false,
+			"file": "Walter Burleigh Griffin and Eric Nicholls, Essendon Municipal Incinerator- 1929-30.jpg",
+			"description": "Walter Burleigh Griffin and Eric Nicholls, Essendon Municipal Incinerator- 1929-30",
+			"page": "https://commons.wikimedia.org/wiki/File:Walter_Burleigh_Griffin_and_Eric_Nicholls,_Essendon_Municipal_Incinerator-_1929-30.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Rory Hyde",
+			"width": 1280,
+			"height": 960,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "aintree",
+			"tier": 3,
+			"review": false,
+			"file": "Aintree Woodlea Houses 002.JPG",
+			"description": "Houses in the Woodlea subdivision at Aintree, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Aintree_Woodlea_Houses_002.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn (talk · contribs)",
+			"width": 5483,
+			"height": 3559,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "airport-west",
+			"tier": 3,
+			"review": false,
+			"file": "Hood Street, Airport West.jpg",
+			"description": "Hood Street, Airport West",
+			"page": "https://commons.wikimedia.org/wiki/File:Hood_Street,_Airport_West.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 4000,
+			"height": 3000,
+			"notes": [],
+			"quality": {
+				"480": 60,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "albanvale",
+			"tier": 3,
+			"review": false,
+			"file": "Kororoit Creek.jpg",
+			"description": "Kororoit Creek pic1",
+			"page": "https://commons.wikimedia.org/wiki/File:Kororoit_Creek.jpg",
+			"licence": "Public domain",
+			"artist": "Joyceclintonphillip",
+			"width": 2304,
+			"height": 1728,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "albion",
+			"tier": 3,
+			"review": false,
+			"file": "John Darling & Son flour mill, Albion, Victoria.jpg",
+			"description": "The John Darling & Son flour mill in Albion, Victoria. Looking north-eastwards.",
+			"page": "https://commons.wikimedia.org/wiki/File:John_Darling_%26_Son_flour_mill,_Albion,_Victoria.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Reinthal",
+			"width": 1812,
+			"height": 979,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "alphington",
+			"tier": 3,
+			"review": false,
+			"file": "Heidelberg Road, Alphington.jpg",
+			"description": "Heidelberg Road, Alphington",
+			"page": "https://commons.wikimedia.org/wiki/File:Heidelberg_Road,_Alphington.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "altona",
+			"tier": 3,
+			"review": false,
+			"file": "Altona, Victoria main street.jpg",
+			"description": "Main street of Altona, on a warm spring day. I, the author of this work, hereby publish it under the following license: Creative Commons Attribution 2.5",
+			"page": "https://commons.wikimedia.org/wiki/File:Altona,_Victoria_main_street.jpg",
+			"licence": "CC BY 2.5",
+			"artist": "John Shadbolt (user page)",
+			"width": 2272,
+			"height": 1161,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 65
+			}
+		},
+		{
+			"suburbId": "altona-meadows",
+			"tier": 3,
+			"review": false,
+			"file": "Altona Meadows from AB Shaw Reserve.jpg",
+			"description": "Altona Meadows from AB Shaw Reserve",
+			"page": "https://commons.wikimedia.org/wiki/File:Altona_Meadows_from_AB_Shaw_Reserve.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 4000,
+			"height": 2250,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "altona-north",
+			"tier": 3,
+			"review": false,
+			"file": "Altona Memorial Park sundial.jpg",
+			"description": "Altona Memorial Park, Altona North, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Altona_Memorial_Park_sundial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Orderinchaos",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "ardeer",
+			"tier": 3,
+			"review": false,
+			"file": "Kororoit Creek.jpg",
+			"description": "Kororoit Creek pic1",
+			"page": "https://commons.wikimedia.org/wiki/File:Kororoit_Creek.jpg",
+			"licence": "Public domain",
+			"artist": "Joyceclintonphillip",
+			"width": 2304,
+			"height": 1728,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "ashburton",
+			"tier": 3,
+			"review": false,
+			"file": "Ashburton High Street.jpg",
+			"description": "High Street in Ashburton, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Ashburton_High_Street.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "Melburnian",
+			"width": 1605,
+			"height": 989,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "aspendale",
+			"tier": 3,
+			"review": false,
+			"file": "Aspendale beach.jpg",
+			"description": "Beach scene at Aspendale, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Aspendale_beach.jpg",
+			"licence": "Public domain",
+			"artist": "StAnselm",
+			"width": 3072,
+			"height": 2304,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "aspendale-gardens",
+			"tier": 3,
+			"review": false,
+			"file": "Aspendale Gardens shopping centre.JPG",
+			"description": "Aspendale Gardens shopping centre in Melbourne, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Aspendale_Gardens_shopping_centre.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "StAnselm",
+			"width": 1266,
+			"height": 622,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "attwood",
+			"tier": 3,
+			"review": false,
+			"file": "Attwood VIC 2017.jpg",
+			"description": "Houses in Attwood, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Attwood_VIC_2017.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Wpcpey",
+			"width": 3168,
+			"height": 2112,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "avondale-heights",
+			"tier": 3,
+			"review": false,
+			"file": "Avondale Heights.jpg",
+			"description": "Avondale Heights (suburb of Melbourne, Victoria, Australia) view of part of the suburb and city skyline from Templewood Drive",
+			"page": "https://commons.wikimedia.org/wiki/File:Avondale_Heights.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Sgroey",
+			"width": 4032,
+			"height": 1860,
+			"notes": [],
+			"quality": {
+				"480": 65,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "badger-creek",
+			"tier": 3,
+			"review": false,
+			"file": "Beautiful badger creek.jpg",
+			"description": "OLYMPUS DIGITAL CAMERA",
+			"page": "https://commons.wikimedia.org/wiki/File:Beautiful_badger_creek.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Sean Kelleher",
+			"width": 4608,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "balnarring",
+			"tier": 3,
+			"review": false,
+			"file": "Balnarring village shopping centre, Victoria.jpg",
+			"description": "Balnarring village shopping centre in en:Balnarring, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Balnarring_village_shopping_centre,_Victoria.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "ozzmosis (talk)",
+			"width": 2660,
+			"height": 1581,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "balwyn-north",
+			"tier": 3,
+			"review": false,
+			"file": "Dunstan Street, Balwyn North.jpg",
+			"description": "Dunstan Street, Balwyn North",
+			"page": "https://commons.wikimedia.org/wiki/File:Dunstan_Street,_Balwyn_North.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "bangholme",
+			"tier": 3,
+			"review": false,
+			"file": "GreaterDandenongSuburbs-Bangholme.png",
+			"description": "Shows the suburb of Bangholme in relation to the City of Greater Dandenong. It is created with the same style as",
+			"page": "https://commons.wikimedia.org/wiki/File:GreaterDandenongSuburbs-Bangholme.png",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Glen Pringle",
+			"width": 750,
+			"height": 1150,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "baxter",
+			"tier": 3,
+			"review": false,
+			"file": "Baxter-Tooradin Road from Peninsula Link Bridge.jpg",
+			"description": "Baxter-Tooradin Road from Peninsula Link Bridge",
+			"page": "https://commons.wikimedia.org/wiki/File:Baxter-Tooradin_Road_from_Peninsula_Link_Bridge.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "bayswater",
+			"tier": 3,
+			"review": false,
+			"file": "Mountain Highway, Bayswater (2).jpg",
+			"description": "Mountain Highway, Bayswater",
+			"page": "https://commons.wikimedia.org/wiki/File:Mountain_Highway,_Bayswater_(2).jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 70,
+				"1280": 60
+			}
+		},
+		{
+			"suburbId": "bayswater-north",
+			"tier": 3,
+			"review": false,
+			"file": "State Route 32 Bayswater North.jpg",
+			"description": "Camera used: Kodak Star 275 Film used: Kodak Ultramax 400 Location: Bayswater North, Victoria, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:State_Route_32_Bayswater_North.jpg",
+			"licence": "CC BY 2.0",
+			"artist": "Matthew Paul Argall",
+			"width": 6774,
+			"height": 4492,
+			"notes": [],
+			"quality": {
+				"480": 60,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "beaconsfield",
+			"tier": 3,
+			"review": false,
+			"file": "Beaconsfield Victoria by Old Princes Highway.jpg",
+			"description": "Beaconsfield Victoria by Old Princes Highway. Taken next to Beaconsfield Plaza Shopping Centre. Faces the Old Post Office (white building) and the cenotaph.",
+			"page": "https://commons.wikimedia.org/wiki/File:Beaconsfield_Victoria_by_Old_Princes_Highway.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Seanwhiteaus",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "belgrave",
+			"tier": 3,
+			"review": false,
+			"file": "2023-05-07 Belgrave Main Street.jpg",
+			"description": "Belgrave main street shops located on Burwood Highway",
+			"page": "https://commons.wikimedia.org/wiki/File:2023-05-07_Belgrave_Main_Street.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "NatoV",
+			"width": 6016,
+			"height": 4016,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "belgrave-south",
+			"tier": 3,
+			"review": false,
+			"file": "Belgrave South aerial 1.jpg",
+			"description": "Belgrave South Victoria aerial view from west",
+			"page": "https://commons.wikimedia.org/wiki/File:Belgrave_South_aerial_1.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 2288,
+			"height": 1712,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "bellfield-greater-melbourne",
+			"tier": 3,
+			"review": false,
+			"file": "Bellfield Community Centre on Oriel Road.jpg",
+			"description": "Bellfield Community Centre on Oriel Road",
+			"page": "https://commons.wikimedia.org/wiki/File:Bellfield_Community_Centre_on_Oriel_Road.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "bentleigh",
+			"tier": 3,
+			"review": false,
+			"file": "Gilmour Road Sep 2021 (cropped).jpg",
+			"description": "Gilmour Road",
+			"page": "https://commons.wikimedia.org/wiki/File:Gilmour_Road_Sep_2021_(cropped).jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85",
+			"width": 3968,
+			"height": 2401,
+			"notes": [],
+			"quality": {
+				"480": 65,
+				"1280": 60
+			}
+		},
+		{
+			"suburbId": "bentleigh-east",
+			"tier": 3,
+			"review": false,
+			"file": "East Bentleigh August 2021 b (cropped).jpg",
+			"description": "Bentleigh East which in August 2021 went into a COVID Lockdown in Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:East_Bentleigh_August_2021_b_(cropped).jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85; derivative work: Georgfotoart",
+			"width": 1434,
+			"height": 1134,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "berwick",
+			"tier": 3,
+			"review": false,
+			"file": "Berwick August 2007.JPG",
+			"description": "I took this photo in August, 2007. It's an overview of the Berwick, Timbarra and Narre Warren areas.",
+			"page": "https://commons.wikimedia.org/wiki/File:Berwick_August_2007.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Naraath (English Wikipedia)",
+			"width": 1868,
+			"height": 1551,
+			"notes": [
+				"names another place: Narre Warren"
+			],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "beveridge",
+			"tier": 3,
+			"review": false,
+			"file": "BeveridgeHotel.JPG",
+			"description": "Bluestone hotel at en:Beveridge, Victoria, including Post Office agency",
+			"page": "https://commons.wikimedia.org/wiki/File:BeveridgeHotel.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Mattinbgn",
+			"width": 2272,
+			"height": 1704,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "bittern",
+			"tier": 3,
+			"review": false,
+			"file": "Bittern general store, Victoria.jpg",
+			"description": "Bittern General Store on Frankston-Flinders Road in Bittern.",
+			"page": "https://commons.wikimedia.org/wiki/File:Bittern_general_store,_Victoria.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "ozzmosis (talk)",
+			"width": 2463,
+			"height": 1085,
+			"notes": [],
+			"quality": {
+				"480": 65,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "blackburn",
+			"tier": 3,
+			"review": false,
+			"file": "BlackburnLakeVicAU.JPG",
+			"description": "Blackburn Lake Sanctuary, Blackburn, VIC, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:BlackburnLakeVicAU.JPG",
+			"licence": "Public domain",
+			"artist": "Wong_bejo (talk) (Uploads)",
+			"width": 1500,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "blairgowrie",
+			"tier": 3,
+			"review": false,
+			"file": "Welcome to Blairgowrie.jpg",
+			"description": "Sign identifying entrance to Blairgowrie.Mornington Peninsula",
+			"page": "https://commons.wikimedia.org/wiki/File:Welcome_to_Blairgowrie.jpg",
+			"licence": "CC BY 2.0",
+			"artist": "Aenneken",
+			"width": 1600,
+			"height": 1200,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "blind-bight",
+			"tier": 3,
+			"review": false,
+			"file": "Blind Bight jetty.jpg",
+			"description": "Jetty, boat ramp and mangroves, Blind Bight, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Blind_Bight_jetty.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "Melburnian",
+			"width": 1265,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "bonbeach",
+			"tier": 3,
+			"review": false,
+			"file": "View of Bonbeach from the shore.jpg",
+			"description": "Aerial view of Bonbeach taken from above the water, looking towards the shoreline",
+			"page": "https://commons.wikimedia.org/wiki/File:View_of_Bonbeach_from_the_shore.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Danieldouch",
+			"width": 4000,
+			"height": 2250,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "boronia",
+			"tier": 3,
+			"review": false,
+			"file": "Boronia, Vic, east towards One Tree Hill.JPG",
+			"description": "Image of Boronia Vic taken by HelloMojo",
+			"page": "https://commons.wikimedia.org/wiki/File:Boronia,_Vic,_east_towards_One_Tree_Hill.JPG",
+			"licence": "Public domain",
+			"artist": "HelloMojo (en.wikipedia)",
+			"width": 1024,
+			"height": 558,
+			"notes": [
+				"original is only 1024 px wide"
+			],
+			"quality": {
+				"480": 55,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "box-hill-north",
+			"tier": 3,
+			"review": false,
+			"file": "Bushy Creek Trail, Mont Albert North (30560247513).jpg",
+			"description": "Bushy Creek Trail, Mont Albert North",
+			"page": "https://commons.wikimedia.org/wiki/File:Bushy_Creek_Trail,_Mont_Albert_North_(30560247513).jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis from Melbourne",
+			"width": 2560,
+			"height": 1536,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "box-hill-south",
+			"tier": 3,
+			"review": false,
+			"file": "Box Hill South Riversdale Road.jpg",
+			"description": "Riversdale Road looking east, Box Hill South, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Box_Hill_South_Riversdale_Road.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "Melburnian",
+			"width": 1375,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "braybrook",
+			"tier": 3,
+			"review": false,
+			"file": "CentralWest SC Footscray (2).jpg",
+			"description": "CentralWest SC Footscray",
+			"page": "https://commons.wikimedia.org/wiki/File:CentralWest_SC_Footscray_(2).jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Medelam",
+			"width": 4608,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "brighton-east",
+			"tier": 3,
+			"review": false,
+			"file": "Brightoneastphotodec21 b.jpg",
+			"description": "Brighton East Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Brightoneastphotodec21_b.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85; derivative work: Georgfotoart",
+			"width": 2214,
+			"height": 2214,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "broadmeadows",
+			"tier": 3,
+			"review": false,
+			"file": "Broadmeadows VIC 2017.jpg",
+			"description": "Broadmeadows, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Broadmeadows_VIC_2017.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Wpcpey",
+			"width": 3168,
+			"height": 2112,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "brookfield",
+			"tier": 3,
+			"review": false,
+			"file": "Brookfield Clarkes Road 005.JPG",
+			"description": "Looking towards Clarkes Road over a small reserve in en:Brookfield, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Brookfield_Clarkes_Road_005.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn",
+			"width": 3712,
+			"height": 2456,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "brooklyn",
+			"tier": 3,
+			"review": false,
+			"file": "Federation Trail Brooklyn.jpg",
+			"description": "Federation Cycle Trail, Brooklyn, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Federation_Trail_Brooklyn.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Brooklyn3012",
+			"width": 2816,
+			"height": 2112,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "brunswick-east",
+			"tier": 3,
+			"review": false,
+			"file": "Part-time tram lane on Nicholson Street, Brunswick East.jpg",
+			"description": "Part-time tram lane on Nicholson Street, Brunswick East",
+			"page": "https://commons.wikimedia.org/wiki/File:Part-time_tram_lane_on_Nicholson_Street,_Brunswick_East.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "brunswick-west",
+			"tier": 3,
+			"review": false,
+			"file": "Jamesstbrunswickwest b.jpg",
+			"description": "Brunswickwest Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Jamesstbrunswickwest_b.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85; derivative work: Georgfotoart",
+			"width": 2842,
+			"height": 1881,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "bulleen",
+			"tier": 3,
+			"review": false,
+			"file": "Bulleen shopping centre-01 from balloon 2007-03-05.jpg",
+			"description": "Bulleen shopping centre and surrounding area, photo taken from hot air balloon 5th March 2007.",
+			"page": "https://commons.wikimedia.org/wiki/File:Bulleen_shopping_centre-01_from_balloon_2007-03-05.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Tangerineduel",
+			"width": 2560,
+			"height": 1712,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "bundoora",
+			"tier": 3,
+			"review": false,
+			"file": "Bundoora VIC 2017.jpg",
+			"description": "Bundoora, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Bundoora_VIC_2017.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Wpcpey",
+			"width": 2581,
+			"height": 1666,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "bunyip",
+			"tier": 3,
+			"review": false,
+			"file": "Bunyip Main Street.jpg",
+			"description": "Main Street, Bunyip, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Bunyip_Main_Street.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "Melburnian",
+			"width": 1933,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "burnside",
+			"tier": 3,
+			"review": false,
+			"file": "Kororoit Creek.jpg",
+			"description": "Kororoit Creek pic1",
+			"page": "https://commons.wikimedia.org/wiki/File:Kororoit_Creek.jpg",
+			"licence": "Public domain",
+			"artist": "Joyceclintonphillip",
+			"width": 2304,
+			"height": 1728,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "burwood",
+			"tier": 3,
+			"review": false,
+			"file": "Deakin University Burwood Campus.jpg",
+			"description": "Deakin University Burwood Campus",
+			"page": "https://commons.wikimedia.org/wiki/File:Deakin_University_Burwood_Campus.jpg",
+			"licence": "Public domain",
+			"artist": "Donaldytong",
+			"width": 2236,
+			"height": 1440,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "burwood-east",
+			"tier": 3,
+			"review": false,
+			"file": "Robinson Drive, Burwood East.jpg",
+			"description": "Robinson Drive, Burwood East",
+			"page": "https://commons.wikimedia.org/wiki/File:Robinson_Drive,_Burwood_East.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "cairnlea",
+			"tier": 3,
+			"review": false,
+			"file": "Kororoit Creek Cairnlea 2.jpg",
+			"description": "Kororoit Creek, Cairnlea, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Kororoit_Creek_Cairnlea_2.jpg",
+			"licence": "Public domain",
+			"artist": "Joyceclintonphillip (talk) (Uploads)",
+			"width": 2304,
+			"height": 1728,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "campbellfield",
+			"tier": 3,
+			"review": false,
+			"file": "Campbellfield shops 1.jpg",
+			"description": "Shops at Campbellfield, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Campbellfield_shops_1.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Orderinchaos",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 60
+			}
+		},
+		{
+			"suburbId": "capel-sound",
+			"tier": 3,
+			"review": false,
+			"file": "Capel Sound Truemans Road Recreation Reserve 2023-02-22.jpg",
+			"description": "Capel Sound Truemans Road Recreation Reserve, 22nd February 2023.",
+			"page": "https://commons.wikimedia.org/wiki/File:Capel_Sound_Truemans_Road_Recreation_Reserve_2023-02-22.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Tangerineduel",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "carnegie",
+			"tier": 3,
+			"review": false,
+			"file": "Carnegie Princes Entertainment Centre.jpg",
+			"description": "Princes Entertainment Centre in Carnegie on Princes Hwy to Caulfield-City.",
+			"page": "https://commons.wikimedia.org/wiki/File:Carnegie_Princes_Entertainment_Centre.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "CommuterUser16 (talk)",
+			"width": 2592,
+			"height": 1944,
+			"notes": [],
+			"quality": {
+				"480": 70,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "caroline-springs",
+			"tier": 3,
+			"review": false,
+			"file": "Lake Caroline at Caroline Springs, Melbourne.jpg",
+			"description": "Lake Caroline at Caroline Springs, Melbourne",
+			"page": "https://commons.wikimedia.org/wiki/File:Lake_Caroline_at_Caroline_Springs,_Melbourne.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Philip Mallis",
+			"width": 3959,
+			"height": 2226,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "carrum",
+			"tier": 3,
+			"review": false,
+			"file": "Carrum from across Patterson River.jpg",
+			"description": "w:Patterson River in the w:Melbourne suburb of Carrum, Victoria, w:Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:Carrum_from_across_Patterson_River.jpg",
+			"licence": "Public domain",
+			"artist": "John Shadbolt",
+			"width": 1000,
+			"height": 750,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "carrum-downs",
+			"tier": 3,
+			"review": false,
+			"file": "View-from-carrum-downs-of-dandenong-ranges.jpg",
+			"description": "Views of the Dandenong Ranges from Carrum Downs.",
+			"page": "https://commons.wikimedia.org/wiki/File:View-from-carrum-downs-of-dandenong-ranges.jpg",
+			"licence": "Public domain",
+			"artist": "Lynbrook1",
+			"width": 800,
+			"height": 539,
+			"notes": [
+				"original is only 800 px wide",
+				"names another place: Dandenong"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "caulfield-east",
+			"tier": 3,
+			"review": false,
+			"file": "MonashUni-Caulfield-H building.jpg",
+			"description": "A photo of 'H' building at Monash University's Caulfield campus",
+			"page": "https://commons.wikimedia.org/wiki/File:MonashUni-Caulfield-H_building.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Natebailey",
+			"width": 2576,
+			"height": 1932,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "caulfield-north",
+			"tier": 3,
+			"review": false,
+			"file": "Labassa.jpg",
+			"description": "Labassa mansion. Caulfield North, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Labassa.jpg",
+			"licence": "Public domain",
+			"artist": "Biatch (English Wikipedia)",
+			"width": 800,
+			"height": 600,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "caulfield-south",
+			"tier": 3,
+			"review": false,
+			"file": "Brighton Cemetery b.jpg",
+			"description": "Brighton Cemetery, Melbourne",
+			"page": "https://commons.wikimedia.org/wiki/File:Brighton_Cemetery_b.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "StAnselm; derivative work: Georgfotoart",
+			"width": 4608,
+			"height": 2689,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "chelsea",
+			"tier": 3,
+			"review": false,
+			"file": "Chelsea shopping b.jpg",
+			"description": "Downtown Chelsea",
+			"page": "https://commons.wikimedia.org/wiki/File:Chelsea_shopping_b.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85; derivative work: Georgfotoart",
+			"width": 2732,
+			"height": 1276,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "chelsea-heights",
+			"tier": 3,
+			"review": false,
+			"file": "Chelsea Heights, VIC, Wells-Springvale Rd ; 3-10-09.jpg",
+			"description": "Chelsea Heights Fast Food area across the 7-Eleven on Wells Rd and Springvale Road intersection.",
+			"page": "https://commons.wikimedia.org/wiki/File:Chelsea_Heights,_VIC,_Wells-Springvale_Rd_;_3-10-09.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "CommuterUser16 (talk)",
+			"width": 2592,
+			"height": 1944,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "chirnside-park",
+			"tier": 3,
+			"review": false,
+			"file": "Edward Road, Chirnside2.jpg",
+			"description": "Major road in Chirnside Park",
+			"page": "https://commons.wikimedia.org/wiki/File:Edward_Road,_Chirnside2.jpg",
+			"licence": "Public domain",
+			"artist": "Ottre",
+			"width": 2592,
+			"height": 1944,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "chum-creek",
+			"tier": 3,
+			"review": false,
+			"file": "Chumcreekstore.jpg",
+			"description": "Photo of the Chum Creek General Store, taken on the 17th December 2007.",
+			"page": "https://commons.wikimedia.org/wiki/File:Chumcreekstore.jpg",
+			"licence": "Public domain",
+			"artist": "RealNRG (English Wikipedia)",
+			"width": 1024,
+			"height": 768,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "clayton",
+			"tier": 3,
+			"review": false,
+			"file": "Claytonshops.JPG",
+			"description": "Clayton Road, Clayton, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Claytonshops.JPG",
+			"licence": "Public domain",
+			"artist": "Vincent Pac Soo, aka User:Vincentshia",
+			"width": 640,
+			"height": 480,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "clyde",
+			"tier": 3,
+			"review": false,
+			"file": "Cranbourne Transit Bus Clyde Dec24.jpg",
+			"description": "A Cranbourne Transit bus arriving at a stop on Railway Road, Clyde, in the early morning. The historic Clyde Post Office can be seen in the background.",
+			"page": "https://commons.wikimedia.org/wiki/File:Cranbourne_Transit_Bus_Clyde_Dec24.jpg",
+			"licence": "CC0",
+			"artist": "Liamdstuff",
+			"width": 3456,
+			"height": 2304,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "clyde-north",
+			"tier": 3,
+			"review": false,
+			"file": "Medium-density development, Clyde North, Victoria.jpg",
+			"description": "Medium-density development, Clyde North, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Medium-density_development,_Clyde_North,_Victoria.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 65,
+				"1280": 60
+			}
+		},
+		{
+			"suburbId": "cobblebank",
+			"tier": 3,
+			"review": false,
+			"file": "Western BACE Cobblebank.jpg",
+			"description": "Western BACE first building in Toolern Town Centre, Cobblebank, Victoria Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Western_BACE_Cobblebank.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Kiwi222222",
+			"width": 1000,
+			"height": 667,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 55
+			}
+		},
+		{
+			"suburbId": "coburg-north",
+			"tier": 3,
+			"review": false,
+			"file": "Merri Creek Coburg April 2021.jpg",
+			"description": "Merri Creek at Lake Reserve Coburg at sunrise April 2021",
+			"page": "https://commons.wikimedia.org/wiki/File:Merri_Creek_Coburg_April_2021.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Michael J Fromholtz",
+			"width": 2042,
+			"height": 1360,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "cockatoo",
+			"tier": 3,
+			"review": false,
+			"file": "Cockatoo102.jpg",
+			"description": "McBride St. in Cockatoo, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Cockatoo102.jpg",
+			"licence": "Public domain",
+			"artist": "Bschueddekopf (en.wikipedia)",
+			"width": 500,
+			"height": 375,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "coldstream",
+			"tier": 3,
+			"review": false,
+			"file": "Coldstream Corner.JPG",
+			"description": "The main intersection at Coldstream, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Coldstream_Corner.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn (talk · contribs)",
+			"width": 3872,
+			"height": 2592,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "coolaroo",
+			"tier": 3,
+			"review": false,
+			"file": "Coolaroo Station from west side of Pascoe Vale Road.jpg",
+			"description": "Coolaroo Station from west side of Pascoe Vale Road",
+			"page": "https://commons.wikimedia.org/wiki/File:Coolaroo_Station_from_west_side_of_Pascoe_Vale_Road.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 65,
+				"1280": 60
+			}
+		},
+		{
+			"suburbId": "craigieburn",
+			"tier": 3,
+			"review": false,
+			"file": "Entrance to residential estate, Craigieburn.jpg",
+			"description": "Entrance to residential estate, Craigieburn",
+			"page": "https://commons.wikimedia.org/wiki/File:Entrance_to_residential_estate,_Craigieburn.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 70,
+				"1280": 65
+			}
+		},
+		{
+			"suburbId": "cranbourne",
+			"tier": 3,
+			"review": false,
+			"file": "High-Street-Cranbourne-Oct2024.jpg",
+			"description": "Cranbourne's High Street is among the busiest streets along the South Gippsland Highway. Until 2024, it served as part of the main route between Melbourne and",
+			"page": "https://commons.wikimedia.org/wiki/File:High-Street-Cranbourne-Oct2024.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Liamdstuff",
+			"width": 3000,
+			"height": 4000,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "crib-point",
+			"tier": 3,
+			"review": false,
+			"file": "Cribpoint2025.jpg",
+			"description": "Town of Crib Point in Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Cribpoint2025.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85",
+			"width": 1789,
+			"height": 848,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "croydon",
+			"tier": 3,
+			"review": false,
+			"file": "Croydon Victoria Main Street.jpg",
+			"description": "Croydon Victoria Main Street showing outdoor cafe's.",
+			"page": "https://commons.wikimedia.org/wiki/File:Croydon_Victoria_Main_Street.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "NatoV",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "croydon-hills",
+			"tier": 3,
+			"review": false,
+			"file": "CROYDON HILLS SIGN.jpg",
+			"description": "this is a sign located on the corner of Narr-Maen drive and Plymouth road. I belive it dates back to when the suburb was developed in the late 80s early 90s??",
+			"page": "https://commons.wikimedia.org/wiki/File:CROYDON_HILLS_SIGN.jpg",
+			"licence": "CC BY 4.0",
+			"artist": "Joel200716",
+			"width": 2767,
+			"height": 1845,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "croydon-north",
+			"tier": 3,
+			"review": false,
+			"file": "Bus Croydon North.jpg",
+			"description": "Welcome to Croydon North Sign",
+			"page": "https://commons.wikimedia.org/wiki/File:Bus_Croydon_North.jpg",
+			"licence": "CC0",
+			"artist": "Thomashobley7532",
+			"width": 1762,
+			"height": 1321,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "croydon-south",
+			"tier": 3,
+			"review": false,
+			"file": "Eastfield Shopping Centre from Bayswater Road.jpg",
+			"description": "Eastfield Shopping Centre from Bayswater Road",
+			"page": "https://commons.wikimedia.org/wiki/File:Eastfield_Shopping_Centre_from_Bayswater_Road.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Wikibility",
+			"width": 2016,
+			"height": 1512,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "dallas",
+			"tier": 3,
+			"review": false,
+			"file": "Millewa Crescent, Dallas.jpg",
+			"description": "Millewa Crescent, Dallas",
+			"page": "https://commons.wikimedia.org/wiki/File:Millewa_Crescent,_Dallas.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "deepdene",
+			"tier": 3,
+			"review": false,
+			"file": "Outer Circle Trail next to carpark, Deepdene.jpg",
+			"description": "Outer Circle Trail next to carpark, Deepdene",
+			"page": "https://commons.wikimedia.org/wiki/File:Outer_Circle_Trail_next_to_carpark,_Deepdene.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 4000,
+			"height": 3000,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "deer-park",
+			"tier": 3,
+			"review": false,
+			"file": "Kororoit Creek Deer Park 2.jpg",
+			"description": "Kororoit Creek, Deer Park, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Kororoit_Creek_Deer_Park_2.jpg",
+			"licence": "Public domain",
+			"artist": "Joyceclintonphillip (talk) (Uploads)",
+			"width": 2304,
+			"height": 1728,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "derrimut",
+			"tier": 3,
+			"review": false,
+			"file": "Derrimut VIC 3030, Australia - panoramio (1).jpg",
+			"description": "Derrimut VIC 3030, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Derrimut_VIC_3030,_Australia_-_panoramio_(1).jpg",
+			"licence": "CC BY 3.0",
+			"artist": "malinhett",
+			"width": 4272,
+			"height": 2848,
+			"notes": [],
+			"quality": {
+				"480": 70,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "devon-meadows",
+			"tier": 3,
+			"review": false,
+			"file": "Devon Meadows Worthing Road.jpg",
+			"description": "Worthing Road, Devon Meadows, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Devon_Meadows_Worthing_Road.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "Melburnian",
+			"width": 2519,
+			"height": 2008,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "diamond-creek",
+			"tier": 3,
+			"review": false,
+			"file": "View of central Diamond Creek looking north-east.jpg",
+			"description": "Photo from drone across main central area of Diamond Creek, Victoria, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:View_of_central_Diamond_Creek_looking_north-east.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis from Melbourne",
+			"width": 4000,
+			"height": 2250,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "diggers-rest",
+			"tier": 3,
+			"review": false,
+			"file": "Diggers Rest Victoria SE.jpg",
+			"description": "Diggers Rest Victoria viewed from south east",
+			"page": "https://commons.wikimedia.org/wiki/File:Diggers_Rest_Victoria_SE.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 2288,
+			"height": 1712,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "donnybrook",
+			"tier": 3,
+			"review": false,
+			"file": "Donnybrook, Victoria Olivine October 2025.jpg",
+			"description": "Entrance to the Olivine Estate Sales Centre and Display Village at the intersection of Patterson Drive and Donnybrook Road, Donnybrook, Victoria, in October",
+			"page": "https://commons.wikimedia.org/wiki/File:Donnybrook,_Victoria_Olivine_October_2025.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Onmaditque",
+			"width": 5712,
+			"height": 4284,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "donvale",
+			"tier": 3,
+			"review": false,
+			"file": "Entrance to Eastlink tunnels, Melbourne.jpg",
+			"description": "View of entrances of Melba and Mullum Mullum tunnels for Eastlink in Donvale.",
+			"page": "https://commons.wikimedia.org/wiki/File:Entrance_to_Eastlink_tunnels,_Melbourne.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "doreen",
+			"tier": 3,
+			"review": false,
+			"file": "Doreen General Store 001.JPG",
+			"description": "General store and post office in Doreen, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Doreen_General_Store_001.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn (talk · contribs)",
+			"width": 5528,
+			"height": 3528,
+			"notes": [],
+			"quality": {
+				"480": 60,
+				"1280": 60
+			}
+		},
+		{
+			"suburbId": "dromana",
+			"tier": 3,
+			"review": false,
+			"file": "Dromana Nepean Highway 2010.JPG",
+			"description": "Dromana main street / Nepean Highway beach side of road looking left",
+			"page": "https://commons.wikimedia.org/wiki/File:Dromana_Nepean_Highway_2010.JPG",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Tangerineduel",
+			"width": 3648,
+			"height": 2736,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "eaglemont",
+			"tier": 3,
+			"review": false,
+			"file": "House at Eaglemont1.jpg",
+			"description": "House at Eaglemont, Victoria. Note that despite the fairly typical design, position means it nevertheless rises prominently above the street.",
+			"page": "https://commons.wikimedia.org/wiki/File:House_at_Eaglemont1.jpg",
+			"licence": "Public domain",
+			"artist": "Ottre",
+			"width": 2592,
+			"height": 1944,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "east-warburton",
+			"tier": 3,
+			"review": false,
+			"file": "East Warburton Public Hall.JPG",
+			"description": "East Warburton Public Hall at Warburton East, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:East_Warburton_Public_Hall.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn (talk · contribs)",
+			"width": 3596,
+			"height": 2536,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "eden-park",
+			"tier": 3,
+			"review": false,
+			"file": "Eden Park nth.jpg",
+			"description": "Eden Park North with Yan Yean Reservoir in background (over exposed)",
+			"page": "https://commons.wikimedia.org/wiki/File:Eden_Park_nth.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 2288,
+			"height": 1712,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "edithvale",
+			"tier": 3,
+			"review": false,
+			"file": "Edithvale 2021 Reserve b (cropped).jpg",
+			"description": "Beeson reserve Edithvale",
+			"page": "https://commons.wikimedia.org/wiki/File:Edithvale_2021_Reserve_b_(cropped).jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85; derivative work: Georgfotoart",
+			"width": 2113,
+			"height": 1342,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "elsternwick",
+			"tier": 3,
+			"review": false,
+			"file": "Shops - Elsternwick.jpg",
+			"description": "Shops in Elsternwick.",
+			"page": "https://commons.wikimedia.org/wiki/File:Shops_-_Elsternwick.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Original uploader was Donaldytong (en.wikipedia)",
+			"width": 2288,
+			"height": 1712,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "eltham-north",
+			"tier": 3,
+			"review": false,
+			"file": "Diamond Creek Trail, Eltham North.jpg",
+			"description": "Diamond Creek Trail, Eltham North",
+			"page": "https://commons.wikimedia.org/wiki/File:Diamond_Creek_Trail,_Eltham_North.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "emerald",
+			"tier": 3,
+			"review": false,
+			"file": "Lake emerald.jpg",
+			"description": "Lake emerald",
+			"page": "https://commons.wikimedia.org/wiki/File:Lake_emerald.jpg",
+			"licence": "Public domain",
+			"artist": "Unknown author",
+			"width": 1728,
+			"height": 2304,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "endeavour-hills",
+			"tier": 3,
+			"review": false,
+			"file": "Draganova i Kacina kuca - panoramio.jpg",
+			"description": "Draganova i Kacina kuca",
+			"page": "https://commons.wikimedia.org/wiki/File:Draganova_i_Kacina_kuca_-_panoramio.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Dragan Jankovic Faza…",
+			"width": 4000,
+			"height": 3000,
+			"notes": [
+				"truncated on Commons"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "epping",
+			"tier": 3,
+			"review": false,
+			"file": "Median of Findon Road, Epping.jpg",
+			"description": "Median of Findon Road, Epping",
+			"page": "https://commons.wikimedia.org/wiki/File:Median_of_Findon_Road,_Epping.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 5053,
+			"height": 3369,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "essendon-west",
+			"tier": 3,
+			"review": false,
+			"file": "Maribyrnong river at West Essendon.jpg",
+			"description": "Maribyrnong River at West Essendon looking towards Melbourne CBD. Photo by Takver (www.takver.com) taken on 14 March 2005. Released under the GNU FDL licence.",
+			"page": "https://commons.wikimedia.org/wiki/File:Maribyrnong_river_at_West_Essendon.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Tirin (English Wikipedia)",
+			"width": 1600,
+			"height": 1067,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "eynesbury",
+			"tier": 3,
+			"review": false,
+			"file": "EynesburyHouse.JPG",
+			"description": "Eynesbury Homestead at en:Eynesbury, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:EynesburyHouse.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Mattinbgn",
+			"width": 3692,
+			"height": 2270,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "fawkner",
+			"tier": 3,
+			"review": false,
+			"file": "Fawkner Suburb Snapshot.jpg",
+			"description": "From top left across and down: Snapshot of Bonwick Street Sign, Bonwick Street Shops, Fawkner Street Art, Fawkner Cemetery, Moomba Park Dog Park and Moomba Park",
+			"page": "https://commons.wikimedia.org/wiki/File:Fawkner_Suburb_Snapshot.jpg",
+			"licence": "CC0",
+			"artist": "DanielM1495",
+			"width": 825,
+			"height": 459,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 55
+			}
+		},
+		{
+			"suburbId": "ferntree-gully",
+			"tier": 3,
+			"review": false,
+			"file": "Monts dandenong, Victoria, Australie.jpg",
+			"description": "Les 1000 marches, Monts Dandenongs, Victoria, Australie",
+			"page": "https://commons.wikimedia.org/wiki/File:Monts_dandenong,_Victoria,_Australie.jpg",
+			"licence": "CC BY 2.0",
+			"artist": "Wilson Afonso",
+			"width": 1600,
+			"height": 1200,
+			"notes": [
+				"names another place: Dandenong"
+			],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "flinders",
+			"tier": 3,
+			"review": false,
+			"file": "Flinders Main Street, Flinders, Vic, jjron, 12.04.2013.jpg",
+			"description": "View looking east along Cook St, the main street of Flinders, Victoria, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:Flinders_Main_Street,_Flinders,_Vic,_jjron,_12.04.2013.jpg",
+			"licence": "Public domain",
+			"artist": "John O'Neill (jjron)",
+			"width": 800,
+			"height": 533,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "forest-hill",
+			"tier": 3,
+			"review": false,
+			"file": "Forest Hill Chase 3 Level View.JPG",
+			"description": "View of the 3 levels of Forest Hill Chase Shopping Centre",
+			"page": "https://commons.wikimedia.org/wiki/File:Forest_Hill_Chase_3_Level_View.JPG",
+			"licence": "Public domain",
+			"artist": "Lakeyboy",
+			"width": 2816,
+			"height": 2112,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "frankston-north",
+			"tier": 3,
+			"review": false,
+			"file": "Streetview Frankston North.jpg",
+			"description": "Typical street in Frankston North, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Streetview_Frankston_North.jpg",
+			"licence": "Public domain",
+			"artist": "Ottre",
+			"width": 2592,
+			"height": 1944,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "frankston-south",
+			"tier": 3,
+			"review": false,
+			"file": "Frankstonsouthrooftops01.jpg",
+			"description": "Rooftops of Frankston South, with glimpses of Port Phillip and Seaford Pier.",
+			"page": "https://commons.wikimedia.org/wiki/File:Frankstonsouthrooftops01.jpg",
+			"licence": "Public domain",
+			"artist": "NaotaOe",
+			"width": 1290,
+			"height": 820,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "fraser-rise",
+			"tier": 3,
+			"review": false,
+			"file": "Fraser Rise Locality Entry Sign.JPG",
+			"description": "Locality entry sign at Fraser Rise, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Fraser_Rise_Locality_Entry_Sign.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn (talk · contribs)",
+			"width": 5692,
+			"height": 3492,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "gardenvale",
+			"tier": 3,
+			"review": false,
+			"file": "Gardenvale shopping strip.jpg",
+			"description": "Shopping strip on Gardenvale Road, Gardenvale, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Gardenvale_shopping_strip.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "orderinchaos",
+			"width": 1600,
+			"height": 1200,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "garfield",
+			"tier": 3,
+			"review": false,
+			"file": "Main Street Garfield Victoria -2- 070610.JPG",
+			"description": "Main Street Garfield Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Main_Street_Garfield_Victoria_-2-_070610.JPG",
+			"licence": "Public domain",
+			"artist": "Retiriano (English Wikipedia)",
+			"width": 3072,
+			"height": 2304,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "gembrook",
+			"tier": 3,
+			"review": false,
+			"file": "GembrookMainStreet.jpg",
+			"description": "An eastbound view of Gembrook's Main street.",
+			"page": "https://commons.wikimedia.org/wiki/File:GembrookMainStreet.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Unknown author",
+			"width": 1288,
+			"height": 966,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "gisborne",
+			"tier": 3,
+			"review": false,
+			"file": "Looking down Gisbornes main street.JPG",
+			"description": "The view down Gisborne's main street from the South",
+			"page": "https://commons.wikimedia.org/wiki/File:Looking_down_Gisbornes_main_street.JPG",
+			"licence": "Public domain",
+			"artist": "Andrew Francis",
+			"width": 2848,
+			"height": 2136,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "glen-huntly",
+			"tier": 3,
+			"review": false,
+			"file": "Glenhuntly Rd looking E from stn.jpg",
+			"description": "Glenhuntly Road looking east from Glenhuntly Station, Melbourne, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:Glenhuntly_Rd_looking_E_from_stn.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "orderinchaos",
+			"width": 1600,
+			"height": 1200,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "glen-iris",
+			"tier": 3,
+			"review": false,
+			"file": "Glen Iris.jpg",
+			"description": "Shopping centre, Glen Iris, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Glen_Iris.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Melburnian",
+			"width": 1675,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "glenroy",
+			"tier": 3,
+			"review": false,
+			"file": "John St, Glenroy - 100 photos of Merlynston Creek (35152329332).jpg",
+			"description": "Merlynston Creek is a tributary of Merri Creek in Melbourne's northern suburbs. It is about 11 km long from its source in the industrial areas in north",
+			"page": "https://commons.wikimedia.org/wiki/File:John_St,_Glenroy_-_100_photos_of_Merlynston_Creek_(35152329332).jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Takver from Australia",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "gowanbrae",
+			"tier": 3,
+			"review": false,
+			"file": "Moonee Ponds Creek Trail, Gowanbrae.jpg",
+			"description": "Moonee Ponds Creek Trail, Gowanbrae",
+			"page": "https://commons.wikimedia.org/wiki/File:Moonee_Ponds_Creek_Trail,_Gowanbrae.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "greensborough",
+			"tier": 3,
+			"review": false,
+			"file": "Greensborough-overall-aerial.jpg",
+			"description": "Overview of Greensborough, Victoria from the north, Greensborough Bypass just in foreground and to right, Greensborough Plaza in centre of image, Greensborough",
+			"page": "https://commons.wikimedia.org/wiki/File:Greensborough-overall-aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Wongm",
+			"width": 1024,
+			"height": 664,
+			"notes": [
+				"original is only 1024 px wide"
+			],
+			"quality": {
+				"480": 30,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "greenvale",
+			"tier": 3,
+			"review": false,
+			"file": "Woodlands Historic Park Greenvale.jpg",
+			"description": "Woodlands Historic Park serves as a native animal sanctuary, Wurundjeri heritage site, and public walking space, dotted with historical early settlement ruins.",
+			"page": "https://commons.wikimedia.org/wiki/File:Woodlands_Historic_Park_Greenvale.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Thocking78",
+			"width": 4000,
+			"height": 2256,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "hadfield",
+			"tier": 3,
+			"review": false,
+			"file": "Martin Reserve, Hadfield - 100 photos of Merlynston Creek (35152609452).jpg",
+			"description": "Merlynston Creek is a tributary of Merri Creek in Melbourne's northern suburbs. It is about 11 km long from its source in the industrial areas in north",
+			"page": "https://commons.wikimedia.org/wiki/File:Martin_Reserve,_Hadfield_-_100_photos_of_Merlynston_Creek_(35152609452).jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Takver from Australia",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "hampton-east",
+			"tier": 3,
+			"review": false,
+			"file": "Hampton East b.jpg",
+			"description": "Keiller street Hampton East",
+			"page": "https://commons.wikimedia.org/wiki/File:Hampton_East_b.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85; derivative work: Georgfotoart",
+			"width": 1668,
+			"height": 922,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "hampton-park",
+			"tier": 3,
+			"review": false,
+			"file": "Hampton Park Shopping Centre.jpg",
+			"description": "Hampton Park Shopping Centre, Hampton Park, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Hampton_Park_Shopping_Centre.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Orthogonal1",
+			"width": 831,
+			"height": 382,
+			"notes": [
+				"original is only 831 px wide"
+			],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "harkaway",
+			"tier": 3,
+			"review": false,
+			"file": "Harkaway-aerial.jpg",
+			"description": "suburb of Harkaway Victoria Australia, north end with Pioneer quarry.",
+			"page": "https://commons.wikimedia.org/wiki/File:Harkaway-aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 1515,
+			"height": 861,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "harkness",
+			"tier": 3,
+			"review": false,
+			"file": "Harkness Shopping Centre 001.JPG",
+			"description": "A small shopping centre at Harkness, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Harkness_Shopping_Centre_001.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn (talk · contribs)",
+			"width": 5493,
+			"height": 3546,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "hastings",
+			"tier": 3,
+			"review": false,
+			"file": "Hastings Main Street.JPG",
+			"description": "Main street of en:Hastings, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Hastings_Main_Street.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Mattinbgn",
+			"width": 3652,
+			"height": 2188,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "hawthorn-east",
+			"tier": 3,
+			"review": false,
+			"file": "Toorak Rd W from Tooronga.jpg",
+			"description": "Toorak Road looking west from Tooronga Road, Hawthorn East.",
+			"page": "https://commons.wikimedia.org/wiki/File:Toorak_Rd_W_from_Tooronga.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Orderinchaos",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "healesville",
+			"tier": 3,
+			"review": false,
+			"file": "Healesville Grand Hotel.JPG",
+			"description": "Grand Hotel at en:Healesville, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Healesville_Grand_Hotel.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Mattinbgn",
+			"width": 3128,
+			"height": 2324,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "heatherton",
+			"tier": 3,
+			"review": false,
+			"file": "Karkarook Park b.jpg",
+			"description": "Artificial lake at Karkarook Park in Moorabbin, Melbourne, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:Karkarook_Park_b.jpg",
+			"licence": "CC0",
+			"artist": "Dtfman; derivative work: Georgfotoart",
+			"width": 3264,
+			"height": 1796,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 60
+			}
+		},
+		{
+			"suburbId": "heathmont",
+			"tier": 3,
+			"review": false,
+			"file": "Canterbury Road, Heathmont.jpg",
+			"description": "Canterbury Road, Heathmont",
+			"page": "https://commons.wikimedia.org/wiki/File:Canterbury_Road,_Heathmont.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "heidelberg-west",
+			"tier": 3,
+			"review": false,
+			"file": "Melbourne Olympic Village houses, West Heidelberg.jpg",
+			"description": "Melbourne Olympic Village houses, West Heidelberg",
+			"page": "https://commons.wikimedia.org/wiki/File:Melbourne_Olympic_Village_houses,_West_Heidelberg.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "highett",
+			"tier": 3,
+			"review": false,
+			"file": "Stagneschurch b.jpg",
+			"description": "Saint Agnes Catholic Church Highett Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Stagneschurch_b.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85; derivative work: Georgfotoart",
+			"width": 2425,
+			"height": 1973,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "hillside-greater-melbourne",
+			"tier": 3,
+			"review": false,
+			"file": "Hillside Vic aerial.jpg",
+			"description": "Hillside Victoria aerial photo from north west. The Calder Park Drive cuts off the top left corner, is the eastern boundary of Hillside suburb. The southern",
+			"page": "https://commons.wikimedia.org/wiki/File:Hillside_Vic_aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 2285,
+			"height": 1295,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "hmas-cerberus",
+			"tier": 3,
+			"review": false,
+			"file": "Warrant Officers' and Sergeants' Mess at HMAS Cerberus (1).jpg",
+			"description": "Warrant Officers' and Sergeants' Mess at HMAS Cerberus",
+			"page": "https://commons.wikimedia.org/wiki/File:Warrant_Officers%27_and_Sergeants%27_Mess_at_HMAS_Cerberus_(1).jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "HoHo3143",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "hoppers-crossing",
+			"tier": 3,
+			"review": false,
+			"file": "Hoppers-Crossing-Radio-Towers.JPG",
+			"description": "Radio towers and canola fields in Hoppers Crossing",
+			"page": "https://commons.wikimedia.org/wiki/File:Hoppers-Crossing-Radio-Towers.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Damo1986",
+			"width": 1644,
+			"height": 2468,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "hughesdale",
+			"tier": 3,
+			"review": false,
+			"file": "Poath road hughesdale.jpg",
+			"description": "View of Poath Road, Hughesdale. Looking North",
+			"page": "https://commons.wikimedia.org/wiki/File:Poath_road_hughesdale.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Biatch (talk)",
+			"width": 600,
+			"height": 379,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "hurstbridge",
+			"tier": 3,
+			"review": false,
+			"file": "Hurstbridge Post Office.jpg",
+			"description": "Post Office at Hurstbridge, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Hurstbridge_Post_Office.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Pru.mitchell",
+			"width": 1536,
+			"height": 2048,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "ivanhoe-east",
+			"tier": 3,
+			"review": false,
+			"file": "Glenard Drive, Ivanhoe East.jpg",
+			"description": "Glenard Drive, Ivanhoe East",
+			"page": "https://commons.wikimedia.org/wiki/File:Glenard_Drive,_Ivanhoe_East.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "jacana",
+			"tier": 3,
+			"review": false,
+			"file": "Jacana Railway Station December 2018.jpg",
+			"description": "Jacana Railway Station December 2018",
+			"page": "https://commons.wikimedia.org/wiki/File:Jacana_Railway_Station_December_2018.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "kalkallo",
+			"tier": 3,
+			"review": false,
+			"file": "Beveridge Kalkello aerial.jpg",
+			"description": "Aerial view of the area between Beveridge and Kalkello with a striking hedge pattern. Merri Creek snakes from left to right. And Hayes Hill, a volcano, is in",
+			"page": "https://commons.wikimedia.org/wiki/File:Beveridge_Kalkello_aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 2288,
+			"height": 1712,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "kalorama",
+			"tier": 3,
+			"review": false,
+			"file": "St Michael and All Angels Church in Kalorama, Victoria, Australia - autumn 2024.jpg",
+			"description": "St Michael and All Angels Church in Kalorama, Victoria, consecrated in 1940.",
+			"page": "https://commons.wikimedia.org/wiki/File:St_Michael_and_All_Angels_Church_in_Kalorama,_Victoria,_Australia_-_autumn_2024.jpg",
+			"licence": "CC0",
+			"artist": "Dr-ziego",
+			"width": 1440,
+			"height": 1081,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "kangaroo-ground",
+			"tier": 3,
+			"review": false,
+			"file": "KangarooGroundGeneralStore.JPG",
+			"description": "General store at en:Kangaroo Ground, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:KangarooGroundGeneralStore.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Mattinbgn",
+			"width": 3872,
+			"height": 2592,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "keilor",
+			"tier": 3,
+			"review": false,
+			"file": "Brimbank Park.jpg",
+			"description": "Brimbank Park and the Maribyrnong River.",
+			"page": "https://commons.wikimedia.org/wiki/File:Brimbank_Park.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Tirin (English Wikipedia)",
+			"width": 1601,
+			"height": 1067,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "keilor-east",
+			"tier": 3,
+			"review": false,
+			"file": "View of Valley Lake Estate looking east, Keilor East.jpg",
+			"description": "View of Valley Lake Estate looking east, Keilor East",
+			"page": "https://commons.wikimedia.org/wiki/File:View_of_Valley_Lake_Estate_looking_east,_Keilor_East.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3909,
+			"height": 2933,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "keilor-park",
+			"tier": 3,
+			"review": false,
+			"file": "Melb aerial 2020 - Keilor Park looking E.jpg",
+			"description": "An aerial photograph looking east along Calder Freeway at its intersection with the Western Ring Road towards the suburb of Airport West and, in the distance",
+			"page": "https://commons.wikimedia.org/wiki/File:Melb_aerial_2020_-_Keilor_Park_looking_E.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Orderinchaos",
+			"width": 2880,
+			"height": 2160,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "kew-east",
+			"tier": 3,
+			"review": false,
+			"file": "White Avenue, Kew East.jpg",
+			"description": "White Avenue, Kew East",
+			"page": "https://commons.wikimedia.org/wiki/File:White_Avenue,_Kew_East.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "keysborough",
+			"tier": 3,
+			"review": false,
+			"file": "Parkmore Entrance Keysborough.jpg",
+			"description": "Entrance to Parkmore Shopping Centre, Keysborough, in August 2025.",
+			"page": "https://commons.wikimedia.org/wiki/File:Parkmore_Entrance_Keysborough.jpg",
+			"licence": "CC0",
+			"artist": "Liamdstuff",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": null,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "kilsyth",
+			"tier": 3,
+			"review": false,
+			"file": "Montgomery Court, Kilsyth.jpg",
+			"description": "Camera used: Kodak Star 500AF Film used: Kodak Pro Image 100 Location: Kilsyth, Victoria, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:Montgomery_Court,_Kilsyth.jpg",
+			"licence": "CC BY 2.0",
+			"artist": "Matthew Paul Argall",
+			"width": 6774,
+			"height": 4492,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "kilsyth-south",
+			"tier": 3,
+			"review": false,
+			"file": "Ormond Place, Kilsyth South.jpg",
+			"description": "Ormond Place, Kilsyth South",
+			"page": "https://commons.wikimedia.org/wiki/File:Ormond_Place,_Kilsyth_South.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "kinglake",
+			"tier": 3,
+			"review": false,
+			"file": "Kinglake.JPG",
+			"description": "Main street of en:Kinglake, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Kinglake.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Mattinbgn",
+			"width": 3872,
+			"height": 2592,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "kinglake-west",
+			"tier": 3,
+			"review": false,
+			"file": "KinglakeWestUnitingChurch.JPG",
+			"description": "Uniting church at en:Kinglake West, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:KinglakeWestUnitingChurch.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Mattinbgn",
+			"width": 3872,
+			"height": 2592,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "kingsville",
+			"tier": 3,
+			"review": false,
+			"file": "Williamstown Rd Kingsville Victoria.jpg",
+			"description": "Street scene in Williamstown Road, Kingsville, a suburb in Melbourne, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Williamstown_Rd_Kingsville_Victoria.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "BlackCab",
+			"width": 3632,
+			"height": 2505,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "knoxfield",
+			"tier": 3,
+			"review": false,
+			"file": "Ferny Creek trail - panoramio.jpg",
+			"description": "Ferny Creek trail",
+			"page": "https://commons.wikimedia.org/wiki/File:Ferny_Creek_trail_-_panoramio.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "ozzmosis",
+			"width": 3355,
+			"height": 1631,
+			"notes": [],
+			"quality": {
+				"480": 65,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "koo-wee-rup",
+			"tier": 3,
+			"review": false,
+			"file": "Koo-wee-rup Aerial.jpg",
+			"description": "Aerial photo of Kooweerup Victoria Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Koo-wee-rup_Aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 1712,
+			"height": 2288,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "kooyong",
+			"tier": 3,
+			"review": false,
+			"file": "Exterior of Kooyong Stadium.jpg",
+			"description": "Image of the exterior grandstand (North) of Kooyong tennis stadium in Melbourne Australia showing iconic lettering and broadcast boxes.",
+			"page": "https://commons.wikimedia.org/wiki/File:Exterior_of_Kooyong_Stadium.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Brycewhite",
+			"width": 6000,
+			"height": 4000,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "kurunjang",
+			"tier": 3,
+			"review": false,
+			"file": "NewEstateMelton.JPG",
+			"description": "A new housing estate, in the Kurunjang area of Melton, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:NewEstateMelton.JPG",
+			"licence": "Public domain",
+			"artist": "Mattinbgn (English Wikipedia)",
+			"width": 2272,
+			"height": 1704,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "lalor",
+			"tier": 3,
+			"review": false,
+			"file": "View of Lalor Plaza Shopping Centre from Casey Drive Park, Lalor.jpg",
+			"description": "View of Lalor Plaza Shopping Centre from Casey Drive Park, Lalor",
+			"page": "https://commons.wikimedia.org/wiki/File:View_of_Lalor_Plaza_Shopping_Centre_from_Casey_Drive_Park,_Lalor.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "lang-lang",
+			"tier": 3,
+			"review": false,
+			"file": "Lang Lang Aerial.jpg",
+			"description": "Aerial photo of Lang Lang Victoria Australia from south west",
+			"page": "https://commons.wikimedia.org/wiki/File:Lang_Lang_Aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 2288,
+			"height": 1712,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "launching-place",
+			"tier": 3,
+			"review": false,
+			"file": "Launching Place, Victoria.jpg",
+			"description": "Launching Place Hotel on the Warburton Highway, Launching Place",
+			"page": "https://commons.wikimedia.org/wiki/File:Launching_Place,_Victoria.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "ozzmosis (talk)",
+			"width": 3664,
+			"height": 2062,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "laverton",
+			"tier": 3,
+			"review": false,
+			"file": "Laverton main street.jpg",
+			"description": "Looking north along Aviation Rd, main street of Laverton, Victoria, Victoria, Australia. Dashboard vents are faintly visible in bottom of photo.",
+			"page": "https://commons.wikimedia.org/wiki/File:Laverton_main_street.jpg",
+			"licence": "Public domain",
+			"artist": "John Shadbolt",
+			"width": 1000,
+			"height": 556,
+			"notes": [],
+			"quality": {
+				"480": 70,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "lilydale",
+			"tier": 3,
+			"review": false,
+			"file": "Lilydale Maroondah Highway.jpg",
+			"description": "Maroondah Highway, Lilydale, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Lilydale_Maroondah_Highway.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "Melburnian",
+			"width": 1300,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "little-river",
+			"tier": 3,
+			"review": false,
+			"file": "Little River Railway Station (4482957039).jpg",
+			"description": "Little River, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Little_River_Railway_Station_(4482957039).jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Rexness",
+			"width": 1575,
+			"height": 1050,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 55
+			}
+		},
+		{
+			"suburbId": "longwarry",
+			"tier": 3,
+			"review": false,
+			"file": "Longwarry Mackay Street.jpg",
+			"description": "Mackay Street, Longwarry Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Longwarry_Mackay_Street.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Melburnian",
+			"width": 1448,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "lower-plenty",
+			"tier": 3,
+			"review": false,
+			"file": "Aerial perspective of Odyssey House along the Yarra Main Trail.jpg",
+			"description": "Aerial perspective of Odyssey House along the Yarra Main Trail. Shot with the DJI Mavic Pro. December 2018.",
+			"page": "https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_Odyssey_House_along_the_Yarra_Main_Trail.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Bob Tan",
+			"width": 3167,
+			"height": 1779,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "lynbrook",
+			"tier": 3,
+			"review": false,
+			"file": "Lynbrook station platform 1.jpg",
+			"description": "Main entrance",
+			"page": "https://commons.wikimedia.org/wiki/File:Lynbrook_station_platform_1.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Thebusofdoom",
+			"width": 3008,
+			"height": 2000,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "lyndhurst",
+			"tier": 3,
+			"review": false,
+			"file": "MerindaParkStationEntranceP1.jpg",
+			"description": "The entrance to platform 1 of Merinda Park station, as viewed from the car park in February, 2022.",
+			"page": "https://commons.wikimedia.org/wiki/File:MerindaParkStationEntranceP1.jpg",
+			"licence": "CC BY 4.0",
+			"artist": "MooTransit",
+			"width": 4128,
+			"height": 2322,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 65
+			}
+		},
+		{
+			"suburbId": "lysterfield",
+			"tier": 3,
+			"review": false,
+			"file": "Lysterfield (3981461850).jpg",
+			"description": "People kept telling us how dry it was, but it was incredible how green things looked in suburban Melbourne after a year in Saudi Arabia!",
+			"page": "https://commons.wikimedia.org/wiki/File:Lysterfield_(3981461850).jpg",
+			"licence": "CC BY 2.0",
+			"artist": "Peter Dowley from Dubai, United Arab Emirates",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 60,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "macleod",
+			"tier": 3,
+			"review": false,
+			"file": "Springthorpe Estate, Macleod.jpg",
+			"description": "Springthorpe Estate, Macleod",
+			"page": "https://commons.wikimedia.org/wiki/File:Springthorpe_Estate,_Macleod.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "maidstone",
+			"tier": 3,
+			"review": false,
+			"file": "Maidstonevic4.png",
+			"description": "Street in Maidstone, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Maidstonevic4.png",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Zs9",
+			"width": 1136,
+			"height": 640,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "malvern-east",
+			"tier": 3,
+			"review": false,
+			"file": "Malvern East Waverley Road.jpg",
+			"description": "Waverley Road, Malvern East, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Malvern_East_Waverley_Road.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "Melburnian",
+			"width": 1603,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "manor-lakes",
+			"tier": 3,
+			"review": false,
+			"file": "Manor Lakes Boulevard looking west, Manor Lakes.jpg",
+			"description": "Manor Lakes Boulevard looking west, Manor Lakes",
+			"page": "https://commons.wikimedia.org/wiki/File:Manor_Lakes_Boulevard_looking_west,_Manor_Lakes.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 70
+			}
+		},
+		{
+			"suburbId": "maribyrnong",
+			"tier": 3,
+			"review": false,
+			"file": "Maribrynong - panoramio.jpg",
+			"description": "Maribrynong",
+			"page": "https://commons.wikimedia.org/wiki/File:Maribrynong_-_panoramio.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "malinhett",
+			"width": 4272,
+			"height": 2848,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "mccrae",
+			"tier": 3,
+			"review": false,
+			"file": "20250313-DJI 0074.jpg",
+			"description": "Aerial McCrae Lighthouse, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:20250313-DJI_0074.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Thomas Berwing",
+			"width": 4500,
+			"height": 3370,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "mckinnon",
+			"tier": 3,
+			"review": false,
+			"file": "McKinnon Road shops, Victoria b.jpg",
+			"description": "McKinnon Road shops, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:McKinnon_Road_shops,_Victoria_b.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis; derivative work: Georgfotoart",
+			"width": 2448,
+			"height": 1834,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "meadow-heights",
+			"tier": 3,
+			"review": false,
+			"file": "Paringa Boulevard, Meadow Heights.jpg",
+			"description": "Paringa Boulevard, Meadow Heights",
+			"page": "https://commons.wikimedia.org/wiki/File:Paringa_Boulevard,_Meadow_Heights.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 55
+			}
+		},
+		{
+			"suburbId": "melton",
+			"tier": 3,
+			"review": false,
+			"file": "Aerial - Melton from north.jpg",
+			"description": "Aerial photo of Melton, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Aerial_-_Melton_from_north.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Orderinchaos",
+			"width": 1600,
+			"height": 1200,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "melton-south",
+			"tier": 3,
+			"review": false,
+			"file": "MeltonSouthShops2.JPG",
+			"description": "Shops at en:Melton South, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:MeltonSouthShops2.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Mattinbgn",
+			"width": 3484,
+			"height": 2423,
+			"notes": [],
+			"quality": {
+				"480": 60,
+				"1280": 60
+			}
+		},
+		{
+			"suburbId": "mernda",
+			"tier": 3,
+			"review": false,
+			"file": "Mernda Bridge Inn Hotel 005.JPG",
+			"description": "Bridge Inn Hotel at Mernda, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Mernda_Bridge_Inn_Hotel_005.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn (talk · contribs)",
+			"width": 5520,
+			"height": 3672,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "mickleham",
+			"tier": 3,
+			"review": false,
+			"file": "Mickleham 2 aerial.jpg",
+			"description": "Aerial photo of Mickleham Victoria from north west. Hume Highway cuts top left, Mickleham Road cuts across the bottom. Mount Ridley Road slices off the top",
+			"page": "https://commons.wikimedia.org/wiki/File:Mickleham_2_aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 2285,
+			"height": 961,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "mill-park",
+			"tier": 3,
+			"review": false,
+			"file": "View of Epping and Mill Park from Quarry Hills Park, Epping.jpg",
+			"description": "View of Epping and Mill Park from Quarry Hills Park, Epping",
+			"page": "https://commons.wikimedia.org/wiki/File:View_of_Epping_and_Mill_Park_from_Quarry_Hills_Park,_Epping.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 5184,
+			"height": 3456,
+			"notes": [
+				"names another place: Epping"
+			],
+			"quality": {
+				"480": 45,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "mitcham",
+			"tier": 3,
+			"review": false,
+			"file": "Mitcham Post Office.jpg",
+			"description": "Mitcham Post Office, Whitehorse Road, Mitcham, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Mitcham_Post_Office.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "Melburnian",
+			"width": 1389,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 55
+			}
+		},
+		{
+			"suburbId": "monbulk",
+			"tier": 3,
+			"review": false,
+			"file": "Monbulk shopping with trees (27251401352) b.jpg",
+			"description": "==",
+			"page": "https://commons.wikimedia.org/wiki/File:Monbulk_shopping_with_trees_(27251401352)_b.jpg",
+			"licence": "CC BY 2.0",
+			"artist": "Matthew Paul Argall from Australia; derivative work: Georgfotoart",
+			"width": 3637,
+			"height": 2433,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "mont-albert",
+			"tier": 3,
+			"review": false,
+			"file": "Hamilton Street, Mont Albert.jpg",
+			"description": "Hamilton Street, Mont Albert",
+			"page": "https://commons.wikimedia.org/wiki/File:Hamilton_Street,_Mont_Albert.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "montmorency",
+			"tier": 3,
+			"review": false,
+			"file": "Plenty River, Montmorency.jpg",
+			"description": "Plenty River, Montmorency",
+			"page": "https://commons.wikimedia.org/wiki/File:Plenty_River,_Montmorency.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "montrose",
+			"tier": 3,
+			"review": false,
+			"file": "Montrose-victoria-australia.jpg",
+			"description": "Centre of the Eastern Melbourne Suburb of Montrose",
+			"page": "https://commons.wikimedia.org/wiki/File:Montrose-victoria-australia.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "Ger rebe",
+			"width": 4000,
+			"height": 3000,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "moorooduc",
+			"tier": 3,
+			"review": false,
+			"file": "Moorooduc Mornington-Tyabb Road 2022-12-12.jpg",
+			"description": "From footpath looking east on Mornington-Tyabb Road, Moorooduc. Derril Road intersection.",
+			"page": "https://commons.wikimedia.org/wiki/File:Moorooduc_Mornington-Tyabb_Road_2022-12-12.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Tangerineduel",
+			"width": 5196,
+			"height": 3632,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "mooroolbark",
+			"tier": 3,
+			"review": false,
+			"file": "Mooroolbark station front.jpg",
+			"description": "mooroolbark",
+			"page": "https://commons.wikimedia.org/wiki/File:Mooroolbark_station_front.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Phenix1888",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "mornington",
+			"tier": 3,
+			"review": false,
+			"file": "Oceanmornington2024 b.jpg",
+			"description": "Mornington Victoria the yacht club and Pier in the background",
+			"page": "https://commons.wikimedia.org/wiki/File:Oceanmornington2024_b.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85; derivative work: Georgfotoart",
+			"width": 3634,
+			"height": 2044,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "mount-dandenong",
+			"tier": 3,
+			"review": false,
+			"file": "Mount Dandenong Tourist Road (38566480375).jpg",
+			"description": "Photographed using the Hanimex 35es, and Kodak Ultramax 400 film. Taken in Mount Dandenong, Victoria, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:Mount_Dandenong_Tourist_Road_(38566480375).jpg",
+			"licence": "CC BY 2.0",
+			"artist": "Matthew Paul Argall from Australia",
+			"width": 3637,
+			"height": 2433,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "mount-eliza",
+			"tier": 3,
+			"review": false,
+			"file": "Earimil beach, Mt Eliza - panoramio - ozzmosis.jpg",
+			"description": "Earimil beach, Mt Eliza",
+			"page": "https://commons.wikimedia.org/wiki/File:Earimil_beach,_Mt_Eliza_-_panoramio_-_ozzmosis.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "ozzmosis",
+			"width": 3178,
+			"height": 1575,
+			"notes": [],
+			"quality": {
+				"480": 60,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "mount-evelyn",
+			"tier": 3,
+			"review": false,
+			"file": "Lilydale-Warburton Rail Trail, Mount Evelyn.jpg",
+			"description": "Lilydale-Warburton Rail Trail, Mount Evelyn",
+			"page": "https://commons.wikimedia.org/wiki/File:Lilydale-Warburton_Rail_Trail,_Mount_Evelyn.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "mount-martha",
+			"tier": 3,
+			"review": false,
+			"file": "Mount Martha sign.jpg",
+			"description": "Sign on Esplanade at Mount Martha on the Mornington Peninsula, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Mount_Martha_sign.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "orderinchaos",
+			"width": 1600,
+			"height": 1200,
+			"notes": [
+				"names another place: Mornington"
+			],
+			"quality": {
+				"480": 55,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "mulgrave",
+			"tier": 3,
+			"review": false,
+			"file": "Intersection of Wellington Road and Wanda Street, Mulgrave.jpg",
+			"description": "Intersection of Wellington Road and Wanda Street, Mulgrave",
+			"page": "https://commons.wikimedia.org/wiki/File:Intersection_of_Wellington_Road_and_Wanda_Street,_Mulgrave.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3191,
+			"height": 2393,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "murrumbeena",
+			"tier": 3,
+			"review": false,
+			"file": "Plaque 2021 Murrumbeena b.jpg",
+			"description": "Mallanbol Reserve plaque",
+			"page": "https://commons.wikimedia.org/wiki/File:Plaque_2021_Murrumbeena_b.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85; derivative work: Georgfotoart",
+			"width": 3298,
+			"height": 2368,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "nar-nar-goon",
+			"tier": 3,
+			"review": false,
+			"file": "NarNarGoon 6.jpg",
+			"description": "Murals on the intersection of Nar Nar Goon Road and Carney Street in Nar Nar Goon, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:NarNarGoon_6.jpg",
+			"licence": "Public domain",
+			"artist": "Lomaprieta 04:37, 30 July 2006 (UTC)",
+			"width": 1024,
+			"height": 457,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "narre-warren",
+			"tier": 3,
+			"review": false,
+			"file": "Summer storm in Narre Warren.jpg",
+			"description": "Stormy weather over Narre Warren",
+			"page": "https://commons.wikimedia.org/wiki/File:Summer_storm_in_Narre_Warren.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Rexness",
+			"width": 1800,
+			"height": 1200,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "narre-warren-south",
+			"tier": 3,
+			"review": false,
+			"file": "NarreWarrenSouthP-12CollegeBasketballCourtsAndBuildings.jpeg",
+			"description": "Basketball courts and buildings at Narre Warren South P-12 College",
+			"page": "https://commons.wikimedia.org/wiki/File:NarreWarrenSouthP-12CollegeBasketballCourtsAndBuildings.jpeg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Orthogonal1",
+			"width": 1280,
+			"height": 443,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "niddrie",
+			"tier": 3,
+			"review": false,
+			"file": "Hoffmans Road shops, Niddrie.jpg",
+			"description": "Hoffmans Road shops, Niddrie",
+			"page": "https://commons.wikimedia.org/wiki/File:Hoffmans_Road_shops,_Niddrie.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "noble-park",
+			"tier": 3,
+			"review": false,
+			"file": "Noble Park centre.jpg",
+			"description": "Noble Park's commercial centre",
+			"page": "https://commons.wikimedia.org/wiki/File:Noble_Park_centre.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Unknown author",
+			"width": 3026,
+			"height": 1980,
+			"notes": [
+				"no author on Commons"
+			],
+			"quality": {
+				"480": 50,
+				"1280": 55
+			}
+		},
+		{
+			"suburbId": "noble-park-north",
+			"tier": 3,
+			"review": false,
+			"file": "Shopping strip, Elonera Road, Noble Park North.jpg",
+			"description": "The shopping strip at the foot of Elonera Road, Noble Park, on the corner of Princes Highway.",
+			"page": "https://commons.wikimedia.org/wiki/File:Shopping_strip,_Elonera_Road,_Noble_Park_North.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Gatoclass",
+			"width": 6000,
+			"height": 3438,
+			"notes": [],
+			"quality": {
+				"480": 65,
+				"1280": 55
+			}
+		},
+		{
+			"suburbId": "nunawading",
+			"tier": 3,
+			"review": false,
+			"file": "Intersection Nunawading1.jpg",
+			"description": "The intersection of Springvale Road and the Maroondah Highway/Whitehorse Road at Nunawading, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Intersection_Nunawading1.jpg",
+			"licence": "Public domain",
+			"artist": "Ottre",
+			"width": 2592,
+			"height": 1944,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "nyora",
+			"tier": 3,
+			"review": false,
+			"file": "Nyora Aerial..jpg",
+			"description": "aerial photo of Nyora Victoria from the south west",
+			"page": "https://commons.wikimedia.org/wiki/File:Nyora_Aerial..jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 2288,
+			"height": 1712,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "oak-park",
+			"tier": 3,
+			"review": false,
+			"file": "Oak Park 2.jpg",
+			"description": "Oak Park (suburb of Melbourne, Victoria, Australia)",
+			"page": "https://commons.wikimedia.org/wiki/File:Oak_Park_2.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Sgroey",
+			"width": 2782,
+			"height": 1666,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "oakleigh-south",
+			"tier": 3,
+			"review": false,
+			"file": "Carroll-road-oakleigh-south b.jpg",
+			"description": "Coombs ave , Oakleigh South, Victoria, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:Carroll-road-oakleigh-south_b.jpg",
+			"licence": "Public domain",
+			"artist": "Dtfman; derivative work: Georgfotoart",
+			"width": 1600,
+			"height": 1025,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "officer",
+			"tier": 3,
+			"review": false,
+			"file": "Officer Aerial.jpg",
+			"description": "Aerial photo of Officer Victoria Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Officer_Aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 1299,
+			"height": 931,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "olinda",
+			"tier": 3,
+			"review": false,
+			"file": "Olinda-main-street-01.jpg",
+			"description": "Main street Olinda, Victoria in early Spring, 2007",
+			"page": "https://commons.wikimedia.org/wiki/File:Olinda-main-street-01.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Electriceel",
+			"width": 1037,
+			"height": 778,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "ormond",
+			"tier": 3,
+			"review": false,
+			"file": "Forecourt of Ormond Railway Station b.jpg",
+			"description": "Forecourt of Ormond Railway Station",
+			"page": "https://commons.wikimedia.org/wiki/File:Forecourt_of_Ormond_Railway_Station_b.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis; derivative work: Georgfotoart",
+			"width": 3264,
+			"height": 1639,
+			"notes": [],
+			"quality": {
+				"480": 65,
+				"1280": 70
+			}
+		},
+		{
+			"suburbId": "pakenham",
+			"tier": 3,
+			"review": false,
+			"file": "Pakenham Aerial.jpg",
+			"description": "Aerial photo of Pakenham Victoria Australia from south west",
+			"page": "https://commons.wikimedia.org/wiki/File:Pakenham_Aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 2203,
+			"height": 1101,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "panton-hill",
+			"tier": 3,
+			"review": false,
+			"file": "Panton Hill General Store.jpg",
+			"description": "Panton Hill General Store, Panton Hill, Victoria, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:Panton_Hill_General_Store.jpg",
+			"licence": "CC BY 2.5",
+			"artist": "Melburnian",
+			"width": 1395,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "park-orchards",
+			"tier": 3,
+			"review": false,
+			"file": "Park Orchards shops, Park Road, Park Orchards, Australia.jpg",
+			"description": "Park Orchards, Melbourne, Victoria, Australia, 2011. Showing the shops on Park Road.",
+			"page": "https://commons.wikimedia.org/wiki/File:Park_Orchards_shops,_Park_Road,_Park_Orchards,_Australia.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Kiewa",
+			"width": 2816,
+			"height": 1461,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "parkdale",
+			"tier": 3,
+			"review": false,
+			"file": "Parkdalesummer.jpg",
+			"description": "Parkdale (Victoria Australia) in 2026",
+			"page": "https://commons.wikimedia.org/wiki/File:Parkdalesummer.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85",
+			"width": 3601,
+			"height": 2433,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "pascoe-vale",
+			"tier": 3,
+			"review": false,
+			"file": "Catholic church Pascoe Vale, Victoria b.jpg",
+			"description": "St Oliver Plunkett Parish at Pascoe Vale Victoria in 2022",
+			"page": "https://commons.wikimedia.org/wiki/File:Catholic_church_Pascoe_Vale,_Victoria_b.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85; derivative work: Georgfotoart",
+			"width": 2734,
+			"height": 1754,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "patterson-lakes",
+			"tier": 3,
+			"review": false,
+			"file": "Middle Harbour - Patterson Lakes Marina.jpg",
+			"description": "View of Middle Harbour in the Patterson Lakes Marina.",
+			"page": "https://commons.wikimedia.org/wiki/File:Middle_Harbour_-_Patterson_Lakes_Marina.jpg",
+			"licence": "Public domain",
+			"artist": "1subwoofer",
+			"width": 568,
+			"height": 316,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "pearcedale",
+			"tier": 3,
+			"review": false,
+			"file": "Pearcedale Village.JPG",
+			"description": "Pearcedale Village Shops, Baxter-Tooradin Road, Pearcedale. The horse at the top of the sign identifies with many in the region.",
+			"page": "https://commons.wikimedia.org/wiki/File:Pearcedale_Village.JPG",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Spaceman145",
+			"width": 746,
+			"height": 554,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "plenty",
+			"tier": 3,
+			"review": false,
+			"file": "Plenty Hall 002.JPG",
+			"description": "Public hall at Plenty, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Plenty_Hall_002.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn (talk · contribs)",
+			"width": 5368,
+			"height": 3728,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "point-cook",
+			"tier": 3,
+			"review": false,
+			"file": "Main Street Point Cook .jpg",
+			"description": "Downtown Point Cook",
+			"page": "https://commons.wikimedia.org/wiki/File:Main_Street_Point_Cook_.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Girod1970",
+			"width": 960,
+			"height": 720,
+			"notes": [
+				"original is only 960 px wide"
+			],
+			"quality": {
+				"480": 30,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "portsea",
+			"tier": 3,
+			"review": false,
+			"file": "London Bridge Portsea.jpg",
+			"description": "London Bridge at Portsea, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:London_Bridge_Portsea.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Stephen Bain",
+			"width": 3818,
+			"height": 2521,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "ravenhall",
+			"tier": 3,
+			"review": false,
+			"file": "Ravenhall VIC 3023, Australia - panoramio (2).jpg",
+			"description": "Ravenhall VIC 3023, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Ravenhall_VIC_3023,_Australia_-_panoramio_(2).jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Maksym Kozlenko",
+			"width": 2700,
+			"height": 1800,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "red-hill",
+			"tier": 3,
+			"review": false,
+			"file": "Red Hill General Store.JPG",
+			"description": "General store at en:Red Hill, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Red_Hill_General_Store.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Mattinbgn",
+			"width": 3872,
+			"height": 2592,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "research",
+			"tier": 3,
+			"review": false,
+			"file": "Research Post Office.JPG",
+			"description": "Post office at en:Research, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Research_Post_Office.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn",
+			"width": 3588,
+			"height": 2524,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "reservoir",
+			"tier": 3,
+			"review": false,
+			"file": "Reservoir VIC 2017.jpg",
+			"description": "Reservoir, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Reservoir_VIC_2017.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Wpcpey",
+			"width": 3168,
+			"height": 2112,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "ringwood-east",
+			"tier": 3,
+			"review": false,
+			"file": "RingwoodEastNewTrainStation.jpg",
+			"description": "Ringwood East Train Station",
+			"page": "https://commons.wikimedia.org/wiki/File:RingwoodEastNewTrainStation.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Space999",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "ringwood-north",
+			"tier": 3,
+			"review": false,
+			"file": "Lane behind shops at Ringwood North Shopping Centre.jpg",
+			"description": "Lane behind shops at Ringwood North Shopping Centre",
+			"page": "https://commons.wikimedia.org/wiki/File:Lane_behind_shops_at_Ringwood_North_Shopping_Centre.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "rockbank",
+			"tier": 3,
+			"review": false,
+			"file": "RockbankCommunityHall.JPG",
+			"description": "Community hall at en:Rockbank, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:RockbankCommunityHall.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Mattinbgn",
+			"width": 3540,
+			"height": 2320,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "rosanna",
+			"tier": 3,
+			"review": false,
+			"file": "Beetham Parade, Rosanna.jpg",
+			"description": "Shops adjacent to Rosanna Station",
+			"page": "https://commons.wikimedia.org/wiki/File:Beetham_Parade,_Rosanna.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "rowville",
+			"tier": 3,
+			"review": false,
+			"file": "Tirhatuan Wetlands.PNG",
+			"description": "Tirhatuan Wetlands, to the south of Rowville, Victoria (Australia).",
+			"page": "https://commons.wikimedia.org/wiki/File:Tirhatuan_Wetlands.PNG",
+			"licence": "CC0",
+			"artist": "TheArtfulD",
+			"width": 893,
+			"height": 568,
+			"notes": [
+				"original is only 893 px wide"
+			],
+			"quality": {
+				"480": 75,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "roxburgh-park",
+			"tier": 3,
+			"review": false,
+			"file": "Thomas Brunton Parade, Roxburgh Park.jpg",
+			"description": "Thomas Brunton Parade, Roxburgh Park",
+			"page": "https://commons.wikimedia.org/wiki/File:Thomas_Brunton_Parade,_Roxburgh_Park.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "rye",
+			"tier": 3,
+			"review": false,
+			"file": "Kitesurfing Rye Australia DSC 1990.JPG",
+			"description": "Kitesurfing, Rye, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Kitesurfing_Rye_Australia_DSC_1990.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Peter Campbell",
+			"width": 968,
+			"height": 648,
+			"notes": [],
+			"quality": {
+				"480": 80,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "safety-beach",
+			"tier": 3,
+			"review": false,
+			"file": "Boats at Martha Cove, Safety Beach.jpg",
+			"description": "Boats at Martha Cove, Safety Beach",
+			"page": "https://commons.wikimedia.org/wiki/File:Boats_at_Martha_Cove,_Safety_Beach.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "sassafras",
+			"tier": 3,
+			"review": false,
+			"file": "Sassafras-township-01.jpg",
+			"description": "A photo of main street Sassafras, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Sassafras-township-01.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Electriceel",
+			"width": 1296,
+			"height": 972,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "scoresby",
+			"tier": 3,
+			"review": false,
+			"file": "Small bridge (photo 2).jpg",
+			"description": "Camera used: Minolta Pocket Autopak 470 Film used: Lomography Tiger 110 format film Scoresby, Victoria, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:Small_bridge_(photo_2).jpg",
+			"licence": "CC BY 2.0",
+			"artist": "Matthew Paul Argall",
+			"width": 4842,
+			"height": 3649,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "seabrook",
+			"tier": 3,
+			"review": false,
+			"file": "Seabrook-park.jpg",
+			"description": "Homestead Run Reserve in Seabrook, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:Seabrook-park.jpg",
+			"licence": "Public domain",
+			"artist": "Chicken7",
+			"width": 2592,
+			"height": 1944,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "seaford",
+			"tier": 3,
+			"review": false,
+			"file": "Seaford - Station St looking W 2007.jpg",
+			"description": "Station Street looking west along the shopping strip at Seaford, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Seaford_-_Station_St_looking_W_2007.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "orderinchaos",
+			"width": 1600,
+			"height": 1200,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "seaholme",
+			"tier": 3,
+			"review": false,
+			"file": "Seaholme.jpg",
+			"description": "Seaholme (suburb of Melbourne, Victoria, Australia)",
+			"page": "https://commons.wikimedia.org/wiki/File:Seaholme.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Sgroey",
+			"width": 4032,
+			"height": 1860,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "silvan",
+			"tier": 3,
+			"review": false,
+			"file": "Silvan Reservoir from Kalorama.JPG",
+			"description": "Silvan Reservoir from Kalorama, Victoria, in the Dandenong Ranges. Photo taken by Nick carson in January 2010.",
+			"page": "https://commons.wikimedia.org/wiki/File:Silvan_Reservoir_from_Kalorama.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Nick carson (English Wikipedia)",
+			"width": 3648,
+			"height": 2736,
+			"notes": [],
+			"quality": {
+				"480": 65,
+				"1280": 70
+			}
+		},
+		{
+			"suburbId": "somers",
+			"tier": 3,
+			"review": false,
+			"file": "Somers, Victoria Sunset.jpg",
+			"description": "Photograph taken with an Olympus IR-300 at 3Megapixils by Nick Carson in Melbourne, Australia in January 2006.",
+			"page": "https://commons.wikimedia.org/wiki/File:Somers,_Victoria_Sunset.jpg",
+			"licence": "Public domain",
+			"artist": "Nick Carson",
+			"width": 2048,
+			"height": 1536,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 65
+			}
+		},
+		{
+			"suburbId": "somerville",
+			"tier": 3,
+			"review": false,
+			"file": "Sommerville shopping centre 2021.jpg",
+			"description": "Sommerville shopping centre",
+			"page": "https://commons.wikimedia.org/wiki/File:Sommerville_shopping_centre_2021.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Celco85",
+			"width": 1171,
+			"height": 526,
+			"notes": [],
+			"quality": {
+				"480": 65,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "sorrento",
+			"tier": 3,
+			"review": false,
+			"file": "Sorrento beach melbourne b.jpg",
+			"description": "Sorrento beach Melbourne",
+			"page": "https://commons.wikimedia.org/wiki/File:Sorrento_beach_melbourne_b.jpg",
+			"licence": "Public domain",
+			"artist": "Biatch (English Wikipedia); derivative work: Georgfotoart",
+			"width": 800,
+			"height": 450,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 70
+			}
+		},
+		{
+			"suburbId": "south-kingsville",
+			"tier": 3,
+			"review": false,
+			"file": "Vernon St, South Kingsville, Victoria, Australia.jpg",
+			"description": "Vernon St, South Kingsville, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Vernon_St,_South_Kingsville,_Victoria,_Australia.jpg",
+			"licence": "CC BY 4.0",
+			"artist": "Sgroey",
+			"width": 2911,
+			"height": 2183,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "south-morang",
+			"tier": 3,
+			"review": false,
+			"file": "Hillsview Recreation Reserve Playground - panoramio.jpg",
+			"description": "Hillsview Recreation Reserve Playground",
+			"page": "https://commons.wikimedia.org/wiki/File:Hillsview_Recreation_Reserve_Playground_-_panoramio.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Wayne Eddy",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "spotswood",
+			"tier": 3,
+			"review": false,
+			"file": "Spotswood2.jpg",
+			"description": "Looking down on Spotswood from the middle of the Westgate Bridge. If you are wondering how i got onto the Westgate Bridge to take this photo, it was during a",
+			"page": "https://commons.wikimedia.org/wiki/File:Spotswood2.jpg",
+			"licence": "CC BY 2.0",
+			"artist": "Mick Stanic",
+			"width": 3888,
+			"height": 1688,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "springvale",
+			"tier": 3,
+			"review": false,
+			"file": "Pedestrianised street, Springvale, Victoria.jpg",
+			"description": "Pedestrianised street, Springvale, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Pedestrianised_street,_Springvale,_Victoria.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "st-albans",
+			"tier": 3,
+			"review": false,
+			"file": "St Albans Railway Station.jpg",
+			"description": "Looking north in November 2016, taken on the first day of opening.",
+			"page": "https://commons.wikimedia.org/wiki/File:St_Albans_Railway_Station.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Thebusofdoom",
+			"width": 6016,
+			"height": 4000,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "st-andrews",
+			"tier": 3,
+			"review": false,
+			"file": "St Andrews Hotel.jpg",
+			"description": "St Andrews Hotel, St Andrews, Victoria, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:St_Andrews_Hotel.jpg",
+			"licence": "CC BY 2.5",
+			"artist": "Melburnian",
+			"width": 1593,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "st-andrews-beach",
+			"tier": 3,
+			"review": false,
+			"file": "Sunny Day on Constantine - panoramio.jpg",
+			"description": "Sunny Day on Constantine",
+			"page": "https://commons.wikimedia.org/wiki/File:Sunny_Day_on_Constantine_-_panoramio.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Richard Horvath",
+			"width": 1200,
+			"height": 900,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "st-helena",
+			"tier": 3,
+			"review": false,
+			"file": "Roundabout at intersection of Aqueduct Road and St Helena Road, St Helena.jpg",
+			"description": "Roundabout at intersection of Aqueduct Road and St Helena Road, St Helena",
+			"page": "https://commons.wikimedia.org/wiki/File:Roundabout_at_intersection_of_Aqueduct_Road_and_St_Helena_Road,_St_Helena.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "st-kilda-east",
+			"tier": 3,
+			"review": false,
+			"file": "439 inkerman street east st kilda.jpg",
+			"description": "439 Inkerman Street. East St Kilda.",
+			"page": "https://commons.wikimedia.org/wiki/File:439_inkerman_street_east_st_kilda.jpg",
+			"licence": "Public domain",
+			"artist": "Biatch (en.wikipedia)",
+			"width": 574,
+			"height": 548,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 60
+			}
+		},
+		{
+			"suburbId": "strathtulloh",
+			"tier": 3,
+			"review": false,
+			"file": "Strathtulloh Subdivision Sign.JPG",
+			"description": "A sign marking the entrance to the Strathtulloh large lot subdivision at Strathtulloh, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Strathtulloh_Subdivision_Sign.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn (talk · contribs)",
+			"width": 5340,
+			"height": 3613,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "sunbury",
+			"tier": 3,
+			"review": false,
+			"file": "Sunbury Victoria aerial.jpg",
+			"description": "aerial photo of Sunbury Victoria from south west",
+			"page": "https://commons.wikimedia.org/wiki/File:Sunbury_Victoria_aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 2288,
+			"height": 1712,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "sunshine-north",
+			"tier": 3,
+			"review": false,
+			"file": "Maribyrnong River Trail.jpg",
+			"description": "Cycling beside the Maribyrnong River at Avondale Heights.",
+			"page": "https://commons.wikimedia.org/wiki/File:Maribyrnong_River_Trail.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Tirin",
+			"width": 1600,
+			"height": 1067,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "sunshine-west",
+			"tier": 3,
+			"review": false,
+			"file": "Glengala Village, September 2014.JPG",
+			"description": "Glengala Village in Sunshine West, September 2014",
+			"page": "https://commons.wikimedia.org/wiki/File:Glengala_Village,_September_2014.JPG",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Presste",
+			"width": 3840,
+			"height": 2160,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "surrey-hills",
+			"tier": 3,
+			"review": false,
+			"file": "Surrey Gardens Surrey Hills Australia 2.JPG",
+			"description": "Surrey Gardens, Surrey Hills, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Surrey_Gardens_Surrey_Hills_Australia_2.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Peter Campbell",
+			"width": 894,
+			"height": 634,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "sydenham",
+			"tier": 3,
+			"review": false,
+			"file": "Sydenham Victoria aerial.jpg",
+			"description": "Aerial view of Sydenham, Victoria from northwest. Sydenham is bounded by the railway and Sydenham road on the left side of the picture, and Calder Park drive",
+			"page": "https://commons.wikimedia.org/wiki/File:Sydenham_Victoria_aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 2288,
+			"height": 1712,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "tarneit",
+			"tier": 3,
+			"review": false,
+			"file": "Vertical aerial panorama of Wyndham Village Shopping Centre.jpg",
+			"description": "Vertical aerial panorama of Wyndham Village Shopping Centre",
+			"page": "https://commons.wikimedia.org/wiki/File:Vertical_aerial_panorama_of_Wyndham_Village_Shopping_Centre.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Bob T",
+			"width": 3902,
+			"height": 5200,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "taylors-hill",
+			"tier": 3,
+			"review": false,
+			"file": "Collins Street, Taylors Hill.jpg",
+			"description": "Collins Street, Taylors Hill",
+			"page": "https://commons.wikimedia.org/wiki/File:Collins_Street,_Taylors_Hill.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "taylors-lakes",
+			"tier": 3,
+			"review": false,
+			"file": "Taylors Lakes aerial.jpg",
+			"description": "Taylors Lakes a suburb of Melbourne Victoria, aerial view from north",
+			"page": "https://commons.wikimedia.org/wiki/File:Taylors_Lakes_aerial.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Graeme Bartlett",
+			"width": 2043,
+			"height": 1063,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "tecoma",
+			"tier": 3,
+			"review": false,
+			"file": "2023-05-07 Tecoma Shops.jpg",
+			"description": "Tecoma shops on Burwood Highway in Melbourne Victoria Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:2023-05-07_Tecoma_Shops.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "NatoV",
+			"width": 5543,
+			"height": 3700,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "templestowe",
+			"tier": 3,
+			"review": false,
+			"file": "Streetview Templestowe.jpg",
+			"description": "Typical street in Templestowe",
+			"page": "https://commons.wikimedia.org/wiki/File:Streetview_Templestowe.jpg",
+			"licence": "Public domain",
+			"artist": "Ottre",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "templestowe-lower",
+			"tier": 3,
+			"review": false,
+			"file": "Streetview Lower Templestowe.JPG",
+			"description": "Typical street (Rose Ave.) in Lower Templestowe, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Streetview_Lower_Templestowe.JPG",
+			"licence": "Public domain",
+			"artist": "Ottre",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "the-basin",
+			"tier": 3,
+			"review": false,
+			"file": "The Basin.jpg",
+			"description": "A photo of a mountain range with three radio towers atop them, trees coat the below valley in green. Taken on DJI Mini 3 pro, fifty (50) meters up.",
+			"page": "https://commons.wikimedia.org/wiki/File:The_Basin.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Mayish",
+			"width": 4032,
+			"height": 2268,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "thomastown",
+			"tier": 3,
+			"review": false,
+			"file": "Westgarthtown Lutheran Church, west elevation.jpg",
+			"description": "The historic Lutheran Church in Westgarthtown (Thomastown), Melbourne, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Westgarthtown_Lutheran_Church,_west_elevation.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Scottius11",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "thornhill-park",
+			"tier": 3,
+			"review": false,
+			"file": "Thornhill Park October 2018.JPG",
+			"description": "A new housing subdivision at Thornhill Park, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Thornhill_Park_October_2018.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn (talk · contribs)",
+			"width": 5632,
+			"height": 3696,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "toolern-vale",
+			"tier": 3,
+			"review": false,
+			"file": "Toolern Vale Primary School 002.JPG",
+			"description": "Primary school at Toolern Vale, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Toolern_Vale_Primary_School_002.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn (talk · contribs)",
+			"width": 5637,
+			"height": 3691,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "tooradin",
+			"tier": 3,
+			"review": false,
+			"file": "Tooradin Sawtells Inlet.jpg",
+			"description": "Sawtells Inlet, Tooradin, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Tooradin_Sawtells_Inlet.jpg",
+			"licence": "CC BY 3.0",
+			"artist": "Melburnian",
+			"width": 1333,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "tootgarook",
+			"tier": 3,
+			"review": false,
+			"file": "Tootgarook Recreation Reserve 2023-02-22.jpg",
+			"description": "Tootgarook Recreation Reserve from Marshall Street side. 23rd February 2023.",
+			"page": "https://commons.wikimedia.org/wiki/File:Tootgarook_Recreation_Reserve_2023-02-22.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Tangerineduel",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 60,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "travancore",
+			"tier": 3,
+			"review": false,
+			"file": "Heritage administration building at Essendon Tram Depot, Travancore.jpg",
+			"description": "Heritage administration building at Essendon Tram Depot, Travancore",
+			"page": "https://commons.wikimedia.org/wiki/File:Heritage_administration_building_at_Essendon_Tram_Depot,_Travancore.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 4000,
+			"height": 3000,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "truganina",
+			"tier": 3,
+			"review": false,
+			"file": "Truganina Cemetery surrounded by suburban sprawl - 50153091618.jpg",
+			"description": "Truganina, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Truganina_Cemetery_surrounded_by_suburban_sprawl_-_50153091618.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "philip.mallis",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "tullamarine",
+			"tier": 3,
+			"review": false,
+			"file": "Looking south bound down the Tullamarine Freeway at Airport West.jpg",
+			"description": "Looking south bound down the Tullamarine Freeway at Airport West.",
+			"page": "https://commons.wikimedia.org/wiki/File:Looking_south_bound_down_the_Tullamarine_Freeway_at_Airport_West.jpg",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Bidgee",
+			"width": 3840,
+			"height": 2160,
+			"notes": [],
+			"quality": {
+				"480": 75,
+				"1280": 75
+			}
+		},
+		{
+			"suburbId": "tyabb",
+			"tier": 3,
+			"review": false,
+			"file": "Tyabb shops west side 2025-01-08.jpg",
+			"description": "Tyabb shops on the west side, viewed across Frankston-Flinders Road on 8th January 2025.",
+			"page": "https://commons.wikimedia.org/wiki/File:Tyabb_shops_west_side_2025-01-08.jpg",
+			"licence": "CC BY 4.0",
+			"artist": "Tangerineduel",
+			"width": 5712,
+			"height": 4284,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "upper-ferntree-gully",
+			"tier": 3,
+			"review": false,
+			"file": "The Royal Hotel, Upper Ferntree Gully.jpg",
+			"description": "Photographed using the Smena 8, and Kodak Gold 200 film. Taken in Upper Ferntree Gully, Victoria, Australia.",
+			"page": "https://commons.wikimedia.org/wiki/File:The_Royal_Hotel,_Upper_Ferntree_Gully.jpg",
+			"licence": "CC BY 2.0",
+			"artist": "Matthew Paul Argall",
+			"width": 3637,
+			"height": 2433,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "upwey",
+			"tier": 3,
+			"review": false,
+			"file": "2023-05-07 Upwey Shops.jpg",
+			"description": "Upwey main street shops",
+			"page": "https://commons.wikimedia.org/wiki/File:2023-05-07_Upwey_Shops.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "NatoV",
+			"width": 6016,
+			"height": 4016,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "vermont-south",
+			"tier": 3,
+			"review": false,
+			"file": "Morack Road, Vermont South.jpg",
+			"description": "Morack Road, Vermont South",
+			"page": "https://commons.wikimedia.org/wiki/File:Morack_Road,_Vermont_South.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 5184,
+			"height": 3456,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "viewbank",
+			"tier": 3,
+			"review": false,
+			"file": "Banyule Swamp, Viewbank.jpg",
+			"description": "Banyule Swamp, Viewbank",
+			"page": "https://commons.wikimedia.org/wiki/File:Banyule_Swamp,_Viewbank.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 3648,
+			"height": 2536,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "wandin-north",
+			"tier": 3,
+			"review": false,
+			"file": "Wandin North3.jpg",
+			"description": "Pastoral property at Wandin North, Victoria.",
+			"page": "https://commons.wikimedia.org/wiki/File:Wandin_North3.jpg",
+			"licence": "Public domain",
+			"artist": "Ottre",
+			"width": 2592,
+			"height": 1944,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "wantirna-south",
+			"tier": 3,
+			"review": false,
+			"file": "Knox Gardens Reserve 2026 15 (cropped).jpg",
+			"description": "Knox Gardens Reserve in July 2026",
+			"page": "https://commons.wikimedia.org/wiki/File:Knox_Gardens_Reserve_2026_15_(cropped).jpg",
+			"licence": "CC BY 4.0",
+			"artist": "Totallynotarandomalt69",
+			"width": 3535,
+			"height": 2271,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "warburton",
+			"tier": 3,
+			"review": false,
+			"file": "Warburton Main Street.jpg",
+			"description": "Otherwise known as the Warburton Highway.Main Street, Warburton",
+			"page": "https://commons.wikimedia.org/wiki/File:Warburton_Main_Street.jpg",
+			"licence": "CC BY 2.0",
+			"artist": "Mick Stanic",
+			"width": 3888,
+			"height": 2035,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "warrandyte",
+			"tier": 3,
+			"review": false,
+			"file": "Yarra River at Warrandyte.jpg",
+			"description": "A typical riverside scene in Warrandyte. Image taken by me in 2006.",
+			"page": "https://commons.wikimedia.org/wiki/File:Yarra_River_at_Warrandyte.jpg",
+			"licence": "Public domain",
+			"artist": "Nick carson (English Wikipedia)",
+			"width": 2048,
+			"height": 1536,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "warranwood",
+			"tier": 3,
+			"review": false,
+			"file": "Warranwood Suburbia.jpg",
+			"description": "Taken at Hexham street, Warranwood, Victoria, Australia, at some point during the 2000s, meaning I took this photo as a teenager. Unfortunately, the photo is",
+			"page": "https://commons.wikimedia.org/wiki/File:Warranwood_Suburbia.jpg",
+			"licence": "CC BY 2.0",
+			"artist": "Matthew Paul Argall",
+			"width": 1806,
+			"height": 1179,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 55
+			}
+		},
+		{
+			"suburbId": "waterways",
+			"tier": 3,
+			"review": false,
+			"file": "Waterways Main Lake from Cafe path.jpg",
+			"description": "Waterways Main Lake from Cafe path on a sunny afternoon",
+			"page": "https://commons.wikimedia.org/wiki/File:Waterways_Main_Lake_from_Cafe_path.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Beckmc",
+			"width": 3264,
+			"height": 2448,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "watsonia",
+			"tier": 3,
+			"review": false,
+			"file": "Shops on Watsonia Road, Watsonia.jpg",
+			"description": "Shops on Watsonia Road, Watsonia",
+			"page": "https://commons.wikimedia.org/wiki/File:Shops_on_Watsonia_Road,_Watsonia.jpg",
+			"licence": "CC BY-SA 2.0",
+			"artist": "Philip Mallis",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 65,
+				"1280": 60
+			}
+		},
+		{
+			"suburbId": "watsonia-north",
+			"tier": 3,
+			"review": false,
+			"file": "Watsonia facing north, with the Northeast Link Big Build.jpg",
+			"description": "Watsonia facing north, with the Northeast Link Big Build in 2025",
+			"page": "https://commons.wikimedia.org/wiki/File:Watsonia_facing_north,_with_the_Northeast_Link_Big_Build.jpg",
+			"licence": "CC BY 4.0",
+			"artist": "BobTanGo",
+			"width": 8192,
+			"height": 3308,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "weir-views",
+			"tier": 3,
+			"review": false,
+			"file": "Weir Views Waterway Boulevard.JPG",
+			"description": "Waterway Boulevard at Weir Views, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Weir_Views_Waterway_Boulevard.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn (talk · contribs)",
+			"width": 5379,
+			"height": 3646,
+			"notes": [],
+			"quality": {
+				"480": null,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "werribee",
+			"tier": 3,
+			"review": false,
+			"file": "Werribeepark.jpg",
+			"description": "Werribeepark",
+			"page": "https://commons.wikimedia.org/wiki/File:Werribeepark.jpg",
+			"licence": "Public domain",
+			"artist": "Unknown author",
+			"width": 800,
+			"height": 600,
+			"notes": [
+				"original is only 800 px wide",
+				"no author on Commons"
+			],
+			"quality": {
+				"480": 30,
+				"1280": 60
+			}
+		},
+		{
+			"suburbId": "wesburn",
+			"tier": 3,
+			"review": false,
+			"file": "Wesburn Victoria.JPG",
+			"description": "The Warburton Highway passing through Wesburn, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Wesburn_Victoria.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn (talk · contribs)",
+			"width": 3872,
+			"height": 2592,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "west-footscray",
+			"tier": 3,
+			"review": false,
+			"file": "Clarke St Pop-up Park, West Footscray.jpg",
+			"description": "Clarke St Pop-up Park, West Footscray",
+			"page": "https://commons.wikimedia.org/wiki/File:Clarke_St_Pop-up_Park,_West_Footscray.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Sgroey",
+			"width": 4032,
+			"height": 3024,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "westmeadows",
+			"tier": 3,
+			"review": false,
+			"file": "Westmeadows Bridge (Small).jpg",
+			"description": "Photo of Westmeadows (Victoria, Aust) bluestone bridge. Own work. Created: 2007-03-23 Author: DSC I release into public domain. Please acknowledge me as the",
+			"page": "https://commons.wikimedia.org/wiki/File:Westmeadows_Bridge_(Small).jpg",
+			"licence": "CC BY 2.5",
+			"artist": "DSC1 (assumed)",
+			"width": 1998,
+			"height": 1209,
+			"notes": [],
+			"quality": {
+				"480": 45,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "wheelers-hill",
+			"tier": 3,
+			"review": false,
+			"file": "Jells Park 1.JPG",
+			"description": "Jells Park.",
+			"page": "https://commons.wikimedia.org/wiki/File:Jells_Park_1.JPG",
+			"licence": "Public domain",
+			"artist": "Fneep",
+			"width": 2592,
+			"height": 1944,
+			"notes": [],
+			"quality": {
+				"480": 40,
+				"1280": 35
+			}
+		},
+		{
+			"suburbId": "whittlesea",
+			"tier": 3,
+			"review": false,
+			"file": "WhittleseaMainSt.JPG",
+			"description": "Church St, Whittlesea, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:WhittleseaMainSt.JPG",
+			"licence": "CC BY-SA 3.0",
+			"artist": "Mattinbgn",
+			"width": 2272,
+			"height": 1704,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "williamstown-north",
+			"tier": 3,
+			"review": false,
+			"file": "Williamstown N 1.jpg",
+			"description": "Williamstown North industrial area",
+			"page": "https://commons.wikimedia.org/wiki/File:Williamstown_N_1.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Sgroey",
+			"width": 2241,
+			"height": 1681,
+			"notes": [],
+			"quality": {
+				"480": 55,
+				"1280": 50
+			}
+		},
+		{
+			"suburbId": "wollert",
+			"tier": 3,
+			"review": false,
+			"file": "Wollert church.JPG",
+			"description": "Uniting church at en:Wollert, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Wollert_church.JPG",
+			"licence": "Public domain",
+			"artist": "Kelokko",
+			"width": 693,
+			"height": 455,
+			"notes": [
+				"original is only 693 px wide"
+			],
+			"quality": {
+				"480": 35,
+				"1280": 80
+			}
+		},
+		{
+			"suburbId": "wonga-park",
+			"tier": 3,
+			"review": false,
+			"file": "Yarra River Wonga Park.jpg",
+			"description": "Yarra River, Wittons Reserve, Wonga Park, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Yarra_River_Wonga_Park.jpg",
+			"licence": "CC BY 2.5",
+			"artist": "Melburnian",
+			"width": 1332,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		},
+		{
+			"suburbId": "woori-yallock",
+			"tier": 3,
+			"review": false,
+			"file": "Woori Yallock railway station looking up towards Lillydale.jpg",
+			"description": "Woori Yallock railway station looking up towards Lillydale",
+			"page": "https://commons.wikimedia.org/wiki/File:Woori_Yallock_railway_station_looking_up_towards_Lillydale.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "BakuFromAus",
+			"width": 3456,
+			"height": 2592,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 25
+			}
+		},
+		{
+			"suburbId": "wyndham-vale",
+			"tier": 3,
+			"review": false,
+			"file": "Wyndham Vale Railway Station.jpg",
+			"description": "Looking south in June 2015.",
+			"page": "https://commons.wikimedia.org/wiki/File:Wyndham_Vale_Railway_Station.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Thebusofdoom",
+			"width": 6016,
+			"height": 4000,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 45
+			}
+		},
+		{
+			"suburbId": "yallambie",
+			"tier": 3,
+			"review": false,
+			"file": "Yallambie aerial panorama facing the Melbourne skyline. February 2024.jpg",
+			"description": "Yallambie aerial panorama facing the Melbourne skyline. February 2024.",
+			"page": "https://commons.wikimedia.org/wiki/File:Yallambie_aerial_panorama_facing_the_Melbourne_skyline._February_2024.jpg",
+			"licence": "CC BY 4.0",
+			"artist": "Wanderingchina",
+			"width": 8192,
+			"height": 3320,
+			"notes": [],
+			"quality": {
+				"480": 50,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "yarra-glen",
+			"tier": 3,
+			"review": false,
+			"file": "Grand Hotel Yarra Glen.jpg",
+			"description": "Grand Hotel, Yarra Glen, Victoria, Australia",
+			"page": "https://commons.wikimedia.org/wiki/File:Grand_Hotel_Yarra_Glen.jpg",
+			"licence": "CC BY 2.5",
+			"artist": "Melburnian",
+			"width": 1496,
+			"height": 1000,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 30
+			}
+		},
+		{
+			"suburbId": "yarra-junction",
+			"tier": 3,
+			"review": false,
+			"file": "Yarra junction.jpg",
+			"description": "Panorama",
+			"page": "https://commons.wikimedia.org/wiki/File:Yarra_junction.jpg",
+			"licence": "CC BY-SA 4.0",
+			"artist": "Bob T",
+			"width": 7902,
+			"height": 3162,
+			"notes": [],
+			"quality": {
+				"480": 35,
+				"1280": 40
+			}
+		},
+		{
+			"suburbId": "yarrambat",
+			"tier": 3,
+			"review": false,
+			"file": "Yarrambat General Store 001.JPG",
+			"description": "General store in Yarrambat, Victoria",
+			"page": "https://commons.wikimedia.org/wiki/File:Yarrambat_General_Store_001.JPG",
+			"licence": "CC BY 3.0",
+			"artist": "Mattinbgn (talk · contribs)",
+			"width": 6016,
+			"height": 4000,
+			"notes": [],
+			"quality": {
+				"480": 30,
+				"1280": 20
+			}
+		}
+	]
+}

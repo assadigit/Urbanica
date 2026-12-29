@@ -1,0 +1,27 @@
+{
+	"_comment": "Manual photo choices by the coordinator (Agent F), reviewed visually on 2026-12-29 (contact sheets of the article page images, then Commons category/search candidates). `replace`: suburbId → a Commons file name without \"File:\", used instead of the article's page image (the same licence check applies). `none`: suburbs that show no photo. Applied with `node scripts/media/build-photos.mjs --overrides`.",
+	"replace": {
+		"brighton": "Brighton bathing boxes.jpg",
+		"toorak": "Edzett Mansion Toorak.jpeg",
+		"caulfield": "Caulfieldracecourse2021_b.jpg",
+		"clifton-hill": "Empty Heidelberg Road during COVID-19, Clifton Hill (50387032658).jpg",
+		"collingwood": "Foy & Gibson building, Oxford Street, Collingwood.jpg",
+		"north-melbourne": "North Melbourne Grigons & Orr store.jpg",
+		"flemington": "Government Pavilion, Flemington-Carpark view.jpg",
+		"burnley": "Pedestrian bridge at Burnley Harbour, Melbourne.jpg",
+		"frankston": "Bridge at Frankston Waterfront (November 2005).jpg",
+		"heidelberg": "Heidelberg Historical Society Museum.jpg",
+		"eltham": "ElthamTrestleBridge.jpg",
+		"mordialloc": "Mordialloc Beach and Pier.jpg",
+		"thornbury": "Looking along Darebin Creek, Thornbury.jpg",
+		"yarraville": "13 Ballarat St Yarraville 2026.jpg",
+		"cheltenham": "Bernard street Cheltenham 2021.jpg",
+		"abbotsford": "Abbotsford Convent Looking North.jpg",
+		"fitzroy": "Brunswick Street, Fitzroy, Victoria, Australia.jpg",
+		"ivanhoe": "Darebin Creek Trail from Heidelberg Road bridge, Ivanhoe.jpg",
+		"moonee-ponds": "Moonee Ponds Clocktower Centre.jpg",
+		"port-melbourne": "Bay Street, Port Melbourne.jpg",
+		"west-melbourne": "West Melbourne Central School, West Melbourne Australia (4534866118).jpg"
+	},
+	"none": []
+}

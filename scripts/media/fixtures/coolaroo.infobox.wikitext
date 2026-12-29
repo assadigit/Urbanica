@@ -1,0 +1,36 @@
+<!-- Coolaroo: the Infobox Australian place template as the article carried it on 2026-12-29 (scripts/media/build-facts.mjs) -->
+{{Infobox Australian place
+| type                     = suburb
+| name                     = Coolaroo
+| city                     = Melbourne
+| state                    = vic
+| image                    = Coolaroo_Station_from_west_side_of_Pascoe_Vale_Road.jpg
+| caption                  = [[Coolaroo railway station]] in October 2019
+| lga                      = City of Hume
+| alternative_location_map = Australia Victoria metropolitan Melbourne
+| pushpin_caption          = Location in metropolitan Melbourne
+| coordinates              = {{coord|37.657|S|144.927|E|display=inline,title}}
+| postcode                 = 3048 (shared with [[Meadow Heights, Victoria|Meadow Heights]])
+| pop                      = 3,193
+| pop_year                 = {{CensusAU|2021}}
+| pop_footnotes            = <ref name="abs21">{{Census 2021 AUS | id = SAL20624 | name = Coolaroo (Suburbs and Localities) | access-date = 1 July 2022 | quick = on}}</ref>
+| area                     = 3
+| est                      = 
+| stategov                 = [[Electoral district of Broadmeadows|Broadmeadows]]
+| fedgov                   = [[Division of Calwell|Calwell]]
+| dist1                    = 18
+| dir1                     = N
+| location1                = [[Melbourne]]
+| dist2                    = 
+| location2                = 
+| near-nw                  = [[Roxburgh Park, Victoria|Roxburgh Park]]
+| near-n                   = [[Roxburgh Park, Victoria|Roxburgh Park]]
+| near-ne                  = [[Somerton, Victoria|Somerton]]
+| near-w                   = [[Meadow Heights, Victoria|Meadow Heights]]
+| near-e                   = [[Campbellfield, Victoria|Campbellfield]]
+| near-sw                  = [[Broadmeadows, Victoria|Broadmeadows]]<br/>[[Westmeadows, Victoria|Westmeadows]]
+| near-s                   = [[Dallas, Victoria|Dallas]]
+| near-se                  = [[Campbellfield, Victoria|Campbellfield]]
+| local_map                = yes
+| zoom                     = 12
+}}
