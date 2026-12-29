@@ -20,12 +20,20 @@ Headless Chromium on Linux (DejaVu Sans, wider than SF — a conservative font).
 - First fact line in the narrow faces uses a 75-character budget (parts kept whole in the order distance → LGA → postcodes): 54 of 544 entries lose their postcodes part there, 6 lose the LGA part; nothing wraps to a third line (the phone sheet and the page always show every part).
 - Opening budget: the critical bundle grows by 0.2 KB gzip (396.53 → 397.03 kB raw, 121.44 → 121.64 kB gzip — the lazy wrapper); the media code is a separate chunk (5.97 kB raw, 2.40 kB gzip + 0.5 kB CSS) requested only when a suburb is shown. A cold home load makes no request under `/media/` or `/photos/` (`node scripts/media/check.mjs`) Measured before and after on the same idle machine; the numbers are in the pull requests.
 
-## Gates
+## Gates (run on the exact tree of each push; CI agreed on both PR heads)
 
-Run on the final tree before each push: `npm run lint` (187 files clean), `npm test`, `npm run build` (`tsc` + Vite), `node scripts/ci/lane-check.mjs` (exits 0 for `lane/F-*`: F is not in its ownership map — the lane's own ownership was checked by hand: PR 1 adds new paths only), Agent A's Playwright suite on Chromium at desktop and phone sizes, and the main-content budget before and after. Numbers are in the pull requests.
+- PR 1 tree: lint 187 files clean; `npm test` 639 passed / 2 skipped (51 files; main 403 / 1); build OK with the critical chunk byte-identical to main (`index-B9p1rEEO.js`, 396.53 kB raw / 121.44 kB gzip); lane-check exit 0; Playwright Chromium desktop + phone 55 passed / 3 honest skips, budget 5745 ms on the sandbox. CI: "lint, test, build, lane check" and the six-project Playwright matrix green.
+- PR 2 tree (wired): the same lint and tests; critical chunk 397.03 kB raw / 121.64 kB gzip (+0.2 KB gzip, the lazy wrapper), media chunk 6.37 kB raw / 2.50 kB gzip + 0.55 kB CSS requested only when a suburb is shown; lane-check exit 0; Playwright Chromium desktop + phone 55 passed / 3 skipped, budget 5438 ms; `node scripts/media/check.mjs` all green. CI green. Budget before/after on the same idle sandbox: main 6017 / 5341 / 5954 ms, media tree 5581 / 5402 / 5290 ms (main's first run is over the bar here — the ±10 % runner noise A recorded; the structural facts are the byte-identical-PR-1 bundle, the +0.2 KB wrapper and zero media requests on a cold load).
+- `node scripts/ci/lane-check.mjs` exits 0 for `lane/F-*` because F is not in its ownership map; the lane's ownership was checked by hand: PR 1 (`git diff --name-only origin/main...HEAD`) touches only `scripts/media/`, `public/media/`, `public/photos/`, `src/media/`, `docs/progress/F.md`; PR 2 is 2 files, +4 / −0.
+
+## Pull requests
+
+- PR #51 "media lane: data and components" — https://github.com/assadigit/Urbanica/pull/51 (branch `lane/F-data-components`, base `main`, new files only).
+- PR #52 "media lane: wiring" — https://github.com/assadigit/Urbanica/pull/52 (branch `lane/F-wiring`, stacked on `lane/F-data-components`; exactly two one-line insertions in `src/features/SuburbPreview.tsx` and `src/features/SuburbPage.tsx`). After merging #51, retarget it to `main` (GitHub does it when the base branch is deleted on merge). Only Agent A merges.
 
 ## Next
 
+- Merge #51, then retarget and merge #52 (Agent A).
 - 175 tier-3 suburbs have no photo: 53 stop at the 40 MB cap (the smallest populations), 116 are stub articles without a page image, 3 have a licence outside the allowed set, 2 are not on Commons, 1 is a map. Raising the photo budget, or 960 px for tiers 1–2 too, would cover the capped ones; the Commons categories of the stub suburbs are the place to look for the rest.
 - Re-run when Wikipedia articles change (`node scripts/media/build-facts.mjs` then `build-photos.mjs --tier all`); `scripts/media/review-wanted.json` + `candidates.mjs` is the tool for replacing poor photos (the coordinator reviews, then `photo-overrides.json`).
 - The 2026 census figures (ABS release June 2027) will change population entries; `checked` carries the date each article was read.
