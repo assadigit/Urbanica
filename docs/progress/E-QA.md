@@ -4,6 +4,40 @@ Round 1: branch `agent/e-qa` · worktree `worktrees/e-qa` · base: contract comm
 
 Report format: `orchestrator/AGENT-RULES.md` §6. This file belongs to this agent only.
 
+## Round 2 — Session 3 (2026-12-29): CI cross-browser harness fix
+
+### 1. Status
+
+**AGENT E — DONE (session 3).** The harness waits for a painted canvas and settled cameras before sampling; Chromium both projects pass locally (75 / 3 skipped / 0 failed). WebKit and Firefox cannot be run locally — the CI run of the follow-up PR is their evidence.
+
+### 2. Base / branch / worktree
+
+`agent/e-qa-fidelity` fast-forwarded to `origin/integration/visual-fidelity` `e79e535` (PR #45 merged), plus this fix. Worktree `worktrees/e3-qa`.
+
+### 3. Files created / modified
+
+`tests/e2e/helpers.ts` (`waitForPaintedCanvas`, `waitForScenery`, `stableProjection`), `tests/e2e/scenery.e2e.ts`, `tests/e2e/palette.e2e.ts` (paint waits before every pixel sample; stable reads in the reset gate), `tests/e2e/flyto.e2e.ts` (idle wait, 0.5 px drift tolerance), `docs/QA-REPORT.md` (§R2-S3 CI cross-browser), `docs/progress/E-QA.md`.
+
+### 4. Summary and decisions
+
+- PR #48's Playwright matrix: 213 passed, 7 failed, 1 flaky, 7 skipped. Chromium passed everywhere; WebKit's six failures were a blank overview canvas at capture time (software GL paints after the DOM overlays), Firefox phone's reset failure an unsettled camera.
+- A blank canvas after 30 s now **fails with the engine's name and the sampled colour** — no silent skip, so a runner where an engine never paints the overview is seen.
+- Idle means three identical reads 400–500 ms apart; the no-move fly-to gate tolerates 0.5 px of float drift (documented in the test).
+
+### 5. Commands run and results
+
+`npm run lint` 159 files, 0 errors, 0 warnings · Chromium desktop + phone: **75 passed, 3 skipped, 0 failed** (8.3 min; budget inside the suite 5930 ms, load average 2.61) · WebKit / Firefox: **not run locally**.
+
+### 6. Evidence
+
+`docs/QA-REPORT.md` §R2-S3 (per-engine results on PR #48 and the fix). The CI run of the follow-up PR is the cross-browser evidence.
+
+### 7–11. Limitations, REQUESTs, next step
+
+No REQUEST. Open question for CI: whether WebKit paints the overview within 30 s — if not, the new failure message will say so with the sampled RGB. Next step: the orchestrator re-runs the matrix on the follow-up PR and promotes.
+
+---
+
 ## Round 2 — Session 2 (2026-12-29): integrated pass on `integration/visual-fidelity` `98ae54f`
 
 ### 1. Status

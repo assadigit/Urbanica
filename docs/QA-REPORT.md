@@ -55,6 +55,25 @@ The regional column is the darker of the painted tone and the legend swatch (the
 
 `docs/SPEC-COMPLIANCE.md`, re-scored from this run: **157 rows — 129 pass, 19 partial, 0 fail, 9 blocked** (session 1 on the base tree: 100 / 39 / 9 / 9). The blocked rows all trace to `docs/CONTEXT-SOURCES.md` §4–§5 (Hoddle Grid outline, precincts). The partial rows name what is approximated or not gated: label-anchor placement end to end, deterministic placement, "equal weight" judgement, locality size rule, hover priority, callout wording without an outline, the Cloverton omission, double-click zoom, the automated-only WCAG subset, methodology accuracy against live sources, and the browser/budget gates not verifiable in this sandbox.
 
+### R2-S3 CI cross-browser (promotion PR #48, run 52432512367) and the harness fix
+
+**What CI ran on PR #48** (`integration/visual-fidelity` `e79e535`, six Playwright projects under `xvfb-run`; the budget is a separate job and was skipped because the matrix failed): **213 passed, 7 failed, 1 flaky, 7 skipped.**
+
+| Engine (desktop + phone) | Result on PR #48 | Cause (from the failure screenshots) |
+|---|---|---|
+| Chromium | all passed | — |
+| WebKit | 6 failures — `palette.e2e.ts` ×3 on each size (label contrast / land distinct, perimeter tone at vertices, lock markers legible on the regional tone); 1 flaky (passed on retry) — `flyto.e2e.ts:120` "clicking a suburb that is already fully in view does not move the map" (desktop) | the **overview canvas was blank at capture time** — pure white at Royal Park's window (672/672 px) while every DOM overlay was already placed; the zoomed-in Carlton view in the fly-to capture paints normally. WebKit on the CI runner's software GL paints the overview later than the gates' fixed settle wait. The fly-to drift was 0.043 px between `before` and `after` reads. |
+| Firefox | 1 failure — `palette.e2e.ts:233` reset "restores the opening scale (within 1 %)" (phone, 2.2 % off) | the camera had not settled when the opening scale was read (sparse frames under software GL) |
+
+**Harness fix (this commit; E cannot run WebKit or Firefox locally — the sandbox has no Firefox build and WebKit lacks system libraries — so CI is the evidence for these engines):**
+
+- `helpers.waitForPaintedCanvas` — polls a canvas patch every 250 ms for up to 30 s until fewer than half of its pixels are pure white (a projected land point at the overview, the central window after the Parkville flight); on timeout it **fails, naming the engine and the sampled colour** — never a silent skip. Used before every pixel sample in `scenery.e2e.ts` and `palette.e2e.ts`.
+- `helpers.waitForScenery` — polls the bay sample until it is blue (30 s), same failure message; the scenery lands in a later phase than the land.
+- `helpers.stableProjection` — the fitted scale must agree across three fits 500 ms apart; used for the opening and post-reset reads of the reset gate (tolerance unchanged at 1 %).
+- `flyto.e2e.ts` "already fully in view" — "idle" is three identical label-transform reads 400 ms apart before `before` and before `after`; the comparison tolerates **0.5 px** on each axis (documented in the test: WebKit re-projects an unmoved camera with a few hundredths of a pixel of float drift; a real move displaces the label by at least a pixel).
+
+**Local re-run after the fix (Chromium 143.0.7499.4, desktop + phone, port 4180):** `npm run lint` 159 files, 0 errors, 0 warnings · `E2E_PORT=4180 npx playwright test --project=chromium-desktop --project=chromium-phone` — **75 passed, 3 skipped, 0 failed** (8.3 min; the budget gate inside the suite: 5930 ms, load average 2.61 at the end). WebKit and Firefox: **not run locally** — the CI run of the follow-up PR is their evidence.
+
 ### R2-S2.7 Open items for the orchestrator
 
 1. **Budget gate:** 1 of 3 standalone runs under 6 s in this sandbox (5757 / 6263 / 7187 ms). Same build, same sandbox, B: 5669–6292 ms. Decide on CI's number.
