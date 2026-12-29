@@ -79,9 +79,10 @@
 	--u-detail-road-name-major: #7a7a78;
 	--u-detail-road-name-minor: #8b8b89;
 	/* small parks: one step lighter than the Vicmap park green (theme.park
-	   #cfe6c4, mirrored as --u-park-fill in MapView.css) — a starting value;
-	   Agent B calibrates it against screenshots and reports the final one */
-	--u-detail-park-small: #d9edcf;
+	   #cfe6c4, mirrored as --u-park-fill in MapView.css) — Agent B's
+	   calibrated value (src/map/theme.ts detailPark), checked against the
+	   tiles; the mirror test in tokens.test.ts fails if the two drift */
+	--u-detail-park-small: #d5e9cb;
 
 	color-scheme: light;
 }
