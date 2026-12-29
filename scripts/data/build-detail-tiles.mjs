@@ -57,13 +57,17 @@ export const tileBounds = (z, x, y) => {
   return [(x / n) * 360 - 180, yToLat(y + 1), ((x + 1) / n) * 360 - 180, yToLat(y)];
 };
 
+/** The metropolitan perimeter as the Polygon list `pointInPolygons` reads. */
+export const metroPolygons = (geometry) =>
+  geometry.type === "Polygon" ? [geometry] : geometry.coordinates.map((p) => ({ type: "Polygon", coordinates: p }));
+
 /**
  * Every tile of the metropolitan bbox that touches the metropolitan
  * perimeter: a tile is kept when its centre or any point of a
  * `clipGrid` × `clipGrid` sample lies inside the metro polygon.
  */
 export function metroTiles(bbox, geometry, zooms, clipGrid = 4) {
-  const polygons = geometry.type === "Polygon" ? [geometry] : geometry.coordinates.map((p) => ({ type: "Polygon", coordinates: p }));
+  const polygons = metroPolygons(geometry);
   const [xmin, ymin, xmax, ymax] = bbox;
   const tiles = [];
   for (const z of zooms) {
@@ -101,16 +105,14 @@ const cleanName = (value) => (typeof value === "string" ? value.trim() : "");
 
 /**
  * Curates one Protomaps tile into the contract's layers. Returns
- * `{ layers: {name: [{type, geometry, tags}]}, counts: {...} }` — the
- * shape vt-pbf's fromGeojsonVt reads.
+ * `{ layers: {name: [{type, geometry, tags}]} }` — the shape vt-pbf's
+ * fromGeojsonVt reads. Counts are kept by the caller, from the layers as
+ * written (after the zoom-14 filter, the perimeter clip and the pinned places).
  */
 export function curateTile(mvt) {
   const layers = Object.fromEntries(DETAIL_LAYERS.map((name) => [name, []]));
-  const counts = {};
-  const bump = (key) => (counts[key] = (counts[key] ?? 0) + 1);
   const add = (layer, type, geometry, tags) => {
     layers[layer].push({ type, geometry, tags });
-    bump(`${layer}.${tags.kind ?? tags.class}`);
   };
 
   const roads = mvt.layers.roads;
@@ -171,45 +173,46 @@ export function curateTile(mvt) {
     const features = [];
     for (let i = 0; i < pois.length; i++) {
       const feature = pois.feature(i);
-      const [pt] = [toCoords(feature.loadGeometry(), 1)];
-      features.push({ p: feature.properties, pt });
+      // the geometry vt-pbf wants ([[x, y]]) and the plain point for the distance test
+      const [[x, y]] = toCoords(feature.loadGeometry(), 1);
+      features.push({ p: feature.properties, pt: [[x, y]], x, y });
     }
     const marketNames = new Set();
     // pass 1 — affordable shopping, markets first
-    for (const { p, pt } of features) {
+    for (const { p, pt, x, y } of features) {
       const shop = shoppingKind(p, chainNames);
       if (!shop) continue;
       const name = cleanName(p.name);
       if (!name) continue;
       const key = `shopping:${shop.kind}:${name}`;
-      if (shop.kind === "market" ? marketNames.has(name) : duplicate(key, pt[0], pt[1])) continue;
+      if (shop.kind === "market" ? marketNames.has(name) : duplicate(key, x, y)) continue;
       if (shop.kind === "market") marketNames.add(name);
       add("shopping", 1, pt, shop.brand ? { kind: shop.kind, name, brand: shop.brand } : { kind: shop.kind, name });
-      remember(key, pt[0], pt[1]);
+      remember(key, x, y);
     }
     // pass 2 — landmarks (a landmark that is a market yields to the market pin)
-    for (const { p, pt } of features) {
+    for (const { p, pt, x, y } of features) {
       const landmark = landmarkClass(p);
       if (!landmark) continue;
       const name = cleanName(p.name);
       if (!name || marketNames.has(name)) continue;
       const key = `landmark:${landmark}:${name}`;
-      if (duplicate(key, pt[0], pt[1])) continue;
+      if (duplicate(key, x, y)) continue;
       add("landmarks", 1, pt, { class: landmark, name });
-      remember(key, pt[0], pt[1]);
+      remember(key, x, y);
     }
     // pass 3 — stops
-    for (const { p, pt } of features) {
+    for (const { p, pt, x, y } of features) {
       const stop = stopKind(p);
       if (!stop) continue;
       const name = cleanName(p.name);
       const key = `stop:${stop}:${name}`;
-      if (stop === "station" && (!name || duplicate(key, pt[0], pt[1]))) continue;
+      if (stop === "station" && (!name || duplicate(key, x, y))) continue;
       add("stops", 1, pt, name ? { kind: stop, name } : { kind: stop });
-      if (name) remember(key, pt[0], pt[1]);
+      if (name) remember(key, x, y);
     }
   }
-  return { layers, counts };
+  return { layers };
 }
 
 /** Converts tile coordinates to [lng, lat]. */
@@ -232,6 +235,7 @@ const near = (f, px, py, radius = 120) => { const [fx, fy] = f.geometry[0]; retu
 
 // ---- main -----------------------------------------------------------------------
 const metro = JSON.parse(readFileSync(metroFile, "utf8")).features[0].geometry;
+const perimeter = metroPolygons(metro);
 const requested = arg("--tiles", null);
 const tiles = requested
   ? requested.split(",").map((t) => t.split("/").map(Number))
@@ -266,14 +270,17 @@ const perZoom = {};
 for (const [z, x, y] of tiles) {
   const raw = results.get(`${z}/${x}/${y}`);
   const mvt = raw ? new VectorTile(new Pbf(raw)) : null;
-  const { layers, counts: c } = mvt ? curateTile(mvt) : { layers: Object.fromEntries(DETAIL_LAYERS.map((n) => [n, []])), counts: {} };
+  const { layers } = mvt ? curateTile(mvt) : { layers: Object.fromEntries(DETAIL_LAYERS.map((n) => [n, []])) };
   // a pinned place joins the tile's shopping layer and replaces the features of the same name nearby
   for (const pin of pinnedPlaces(z, x, y)) {
     const [px, py] = [(lonToX(pin.lng, z) - x) * 4096, (latToY(pin.lat, z) - y) * 4096];
     layers.shopping = layers.shopping.filter((f) => !(f.tags.name === pin.name && near(f, px, py, 1300)));
     layers.landmarks = layers.landmarks.filter((f) => !(f.tags.name === pin.name && near(f, px, py, 1300)));
-    layers.shopping.push({ type: 1, geometry: [[px, py]], tags: pin.kind === "discount_chain" ? { kind: pin.kind, name: pin.name, brand: pin.name, pinned: true } : { kind: pin.kind, name: pin.name, pinned: true } });
+    layers.shopping.push({ type: 1, geometry: [[px, py]], tags: pin.kind === "discount_chain" ? { kind: pin.kind, name: pin.name, brand: pin.name, pinned: "true" } : { kind: pin.kind, name: pin.name, pinned: "true" } });
   }
+  // the shopping index lists places inside the metropolis only (CONTRACTS-DETAIL §4):
+  // a fringe tile reaches up to one tile width beyond the perimeter
+  layers.shopping = layers.shopping?.filter((f) => pointInPolygons(tileToLngLat(z, x, y, f.geometry[0]), perimeter));
   // zoom-14 tiles carry only what draws at zoom 14 (CONTRACTS-DETAIL §2.1):
   // stops that are not stations and the shopping layer draw from zoom-15 tiles only
   if (z === 14) {
@@ -281,11 +288,17 @@ for (const [z, x, y] of tiles) {
     delete layers.shopping;
   }
   const kept = Object.fromEntries(Object.entries(layers).filter(([, features]) => features.length > 0));
+  // every count comes from the layers as written, so the zoom-14 filter, the
+  // perimeter clip and the pinned-place injection are all reflected
   for (const [name, features] of Object.entries(kept)) {
     counts[name] = (counts[name] ?? 0) + features.length;
     perZoom[`${z}:${name}`] = (perZoom[`${z}:${name}`] ?? 0) + features.length;
+    for (const f of features) {
+      const key = `${name}.${f.tags.kind ?? f.tags.class}`;
+      counts[key] = (counts[key] ?? 0) + 1;
+      perZoom[`${z}:${key}`] = (perZoom[`${z}:${key}`] ?? 0) + 1;
+    }
   }
-  for (const [key, n] of Object.entries(c)) counts[key] = (counts[key] ?? 0) + n;
   for (const f of layers.shopping ?? []) {
     const [lng, lat] = tileToLngLat(z, x, y, f.geometry[0]);
     const key = `${f.tags.kind}|${f.tags.name}|${lng.toFixed(4)}|${lat.toFixed(4)}`;

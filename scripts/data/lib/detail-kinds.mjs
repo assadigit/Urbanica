@@ -27,6 +27,24 @@ export const DETAIL_KINDS = {
   shopping: ["market", "fruit_veg", "discount_chain", "op_shop", "chemist", "supermarket"],
 };
 
+/** Properties per layer (CONTRACTS-DETAIL §2.2): required ones always, optional ones only when the feature has them. Every value is a string. */
+export const DETAIL_PROPERTIES = {
+  water: { required: ["kind"], optional: ["name"] },
+  parks: { required: ["kind"], optional: ["name"] },
+  waterway: { required: ["kind"], optional: ["name"] },
+  roads: { required: ["kind"], optional: ["name"] },
+  rail: { required: ["kind"], optional: [] },
+  stops: { required: ["kind"], optional: ["name"] },
+  landmarks: { required: ["class", "name"], optional: [] },
+  shopping: { required: ["kind", "name"], optional: ["brand", "pinned"] },
+};
+
+/** Mapbox Vector Tile geometry type per layer (CONTRACTS-DETAIL §2.2): 1 Point, 2 LineString, 3 Polygon. */
+export const DETAIL_GEOMETRY = { water: 3, parks: 3, waterway: 2, roads: 2, rail: 2, stops: 1, landmarks: 1, shopping: 1 };
+
+/** Layers a zoom-14 tile carries (CONTRACTS-DETAIL §2.1); zoom 15 carries all eight. */
+export const DETAIL_ZOOM14_LAYERS = ["water", "parks", "waterway", "roads", "rail", "stops", "landmarks"];
+
 /**
  * Protomaps `roads.kind_detail` (the OpenStreetMap highway value) → road kind.
  * Order matters only for readability; a value appears once.
