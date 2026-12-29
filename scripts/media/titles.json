@@ -1,0 +1,4 @@
+{
+	"_comment": "Wikipedia article titles for suburbs whose article is not \"<Name>, Victoria\". Keyed by suburbId (public/data/suburbs.geojson). Kept by build-facts.mjs; read by build-photos.mjs.",
+	"melbourne": "Melbourne central business district"
+}
