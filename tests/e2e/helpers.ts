@@ -243,7 +243,8 @@ export type Projection = {
 };
 
 const mercatorY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
-const mercatorLat = (y: number) => ((Math.atan(Math.sinh(y)) * 2 - Math.PI / 2) * 180) / Math.PI;
+/** inverse of mercatorY: the Gudermannian, latitude in degrees from the Mercator ordinate */
+const mercatorLat = (y: number) => (Math.atan(Math.sinh(y)) * 180) / Math.PI;
 
 const fitLine = (xs: number[], ys: number[]) => {
   const n = xs.length;
