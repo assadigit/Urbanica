@@ -816,6 +816,13 @@
 	line-height: 1.4;
 }
 
+/* A second line inside a tile's small print (e.g. the rent index under
+   "Year to June 2026"): always starts a new row instead of trailing the
+   first line on wide tiles. */
+.u-tile-meta-row {
+	flex-basis: 100%;
+}
+
 /* ---- compact panel: short desktop windows ----
    With real draft content the full preview needs ~832–856px of panel and
    its guide button only stays above the fold from ~880px-tall viewports,

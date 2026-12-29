@@ -37,6 +37,8 @@ export const en = {
 	   collapsed peek and the compact panel); the full list names every
 	   source. */
 	"credits.summary": "Vicmap (CC BY 4.0) · © OpenStreetMap contributors (ODbL) · GTFS: Department of Transport and Planning (CC BY 4.0)",
+	/* {index} is the suburb's rent as a ratio to metro Melbourne (= 100). */
+	"rent.index": "Rent index {index} (metro = 100)",
 	"content.placeholder": "Coming later",
 	"content.draftNote": "Not yet checked",
 	"content.sourceLabel": "Source",

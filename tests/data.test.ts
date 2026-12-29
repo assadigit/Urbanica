@@ -86,6 +86,18 @@ describe("rent", () => {
 		expect(result.success).toBe(true);
 	});
 
+	it("gives every rent index a plausible value (metro = 100)", () => {
+		if (!existsSync(file(DATA.rent))) return;
+		const rent = read(DATA.rent) as { suburbs: Record<string, { index?: number }> };
+		for (const [id, entry] of Object.entries(rent.suburbs)) {
+			if (entry.index === undefined) continue;
+			/* Melbourne rows sit between roughly 70 and 160 of the metro mean;
+			   anything outside that means a refresh mis-matched a row. */
+			expect(entry.index, `${id} rent index`).toBeGreaterThan(40);
+			expect(entry.index, `${id} rent index`).toBeLessThan(200);
+		}
+	});
+
 	it("only lists suburbs the map knows", () => {
 		if (!existsSync(file(DATA.rent))) return;
 		const known = new Set(
