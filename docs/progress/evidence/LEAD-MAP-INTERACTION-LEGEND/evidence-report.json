@@ -1,0 +1,236 @@
+{
+  "started": "2026-12-29T16:16:59.921Z",
+  "viewports": {
+    "1280x800": {
+      "phone": false,
+      "checks": [
+        {
+          "name": "legend visible at the opening",
+          "ok": true
+        },
+        {
+          "name": "legend does not overlap the zoom column",
+          "ok": true
+        },
+        {
+          "name": "legend does not overlap the attribution",
+          "ok": true
+        },
+        {
+          "name": "legend does not overlap the left panel",
+          "ok": true
+        },
+        {
+          "name": "legend stays inside the viewport",
+          "ok": true
+        },
+        {
+          "name": "Dandenong band locality reached (locality)",
+          "ok": true
+        },
+        {
+          "name": "Dandenong highlight persists in locality",
+          "ok": true
+        },
+        {
+          "name": "Dandenong band transition reached (transition)",
+          "ok": true
+        },
+        {
+          "name": "Dandenong highlight persists in transition",
+          "ok": true
+        },
+        {
+          "name": "Dandenong band overview reached (overview)",
+          "ok": true
+        },
+        {
+          "name": "Dandenong highlight persists in overview",
+          "ok": true
+        },
+        {
+          "name": "1280x800: Zoom out is aria-disabled at the floor",
+          "ok": true
+        },
+        {
+          "name": "Zoom in is aria-disabled at the ceiling (z19)",
+          "ok": true
+        }
+      ],
+      "shots": [
+        "1280x800-01-opening-legend.png",
+        "1280x800-02-council-dandenong-locality.png",
+        "1280x800-03-council-dandenong-transition.png",
+        "1280x800-04-council-dandenong-overview.png",
+        "1280x800-05-zoom-floor.png",
+        "1280x800-06-ceiling-cbd-z19.png"
+      ],
+      "opening": {
+        "legend": {
+          "x": 912,
+          "y": 438,
+          "w": 300,
+          "h": 318,
+          "right": 1212,
+          "bottom": 756
+        },
+        "zooms": {
+          "x": 1224,
+          "y": 602,
+          "w": 44,
+          "h": 154,
+          "right": 1268,
+          "bottom": 756
+        },
+        "attrib": {
+          "x": 1246,
+          "y": 766,
+          "w": 24,
+          "h": 24,
+          "right": 1270,
+          "bottom": 790
+        },
+        "panel": {
+          "x": 33,
+          "y": 308,
+          "w": 310,
+          "h": 187,
+          "right": 343,
+          "bottom": 495
+        },
+        "sheet": null,
+        "sheetToggle": null
+      }
+    },
+    "390x844": {
+      "phone": true,
+      "checks": [
+        {
+          "name": "legend visible at the opening",
+          "ok": true
+        },
+        {
+          "name": "legend does not overlap the zoom column",
+          "ok": true
+        },
+        {
+          "name": "legend does not overlap the attribution",
+          "ok": true
+        },
+        {
+          "name": "legend trigger sits fully above the sheet",
+          "ok": true
+        },
+        {
+          "name": "legend trigger does not overlap the sheet's toggle",
+          "ok": true
+        },
+        {
+          "name": "opened legend stays above the sheet",
+          "ok": true
+        },
+        {
+          "name": "opened legend does not overlap the zoom column",
+          "ok": true
+        },
+        {
+          "name": "opened legend lists its 5 entries",
+          "ok": true
+        },
+        {
+          "name": "Dandenong band locality reached (locality)",
+          "ok": true
+        },
+        {
+          "name": "Dandenong highlight persists in locality",
+          "ok": true
+        },
+        {
+          "name": "Dandenong band transition reached (transition)",
+          "ok": true
+        },
+        {
+          "name": "Dandenong highlight persists in transition",
+          "ok": true
+        },
+        {
+          "name": "Dandenong band overview reached (overview)",
+          "ok": true
+        },
+        {
+          "name": "Dandenong highlight persists in overview",
+          "ok": true
+        },
+        {
+          "name": "390x844: Zoom out is aria-disabled at the floor",
+          "ok": true
+        },
+        {
+          "name": "Zoom in is aria-disabled at the ceiling (z19)",
+          "ok": true
+        }
+      ],
+      "shots": [
+        "390x844-01-opening-legend.png",
+        "390x844-02-legend-open.png",
+        "390x844-03-council-dandenong-locality.png",
+        "390x844-04-council-dandenong-transition.png",
+        "390x844-05-council-dandenong-overview.png",
+        "390x844-06-ceiling-cbd-z19.png"
+      ],
+      "opening": {
+        "legend": {
+          "x": 12,
+          "y": 680,
+          "w": 201,
+          "h": 54,
+          "right": 213,
+          "bottom": 734
+        },
+        "zooms": {
+          "x": 334,
+          "y": 580,
+          "w": 44,
+          "h": 154,
+          "right": 378,
+          "bottom": 734
+        },
+        "attrib": {
+          "x": 356,
+          "y": 538,
+          "w": 24,
+          "h": 24,
+          "right": 380,
+          "bottom": 562
+        },
+        "panel": null,
+        "sheet": {
+          "x": 0,
+          "y": 742,
+          "w": 390,
+          "h": 102,
+          "right": 390,
+          "bottom": 844
+        },
+        "sheetToggle": {
+          "x": 0,
+          "y": 755,
+          "w": 390,
+          "h": 53,
+          "right": 390,
+          "bottom": 808
+        }
+      },
+      "legendOpen": {
+        "x": 12,
+        "y": 464,
+        "w": 310,
+        "h": 270,
+        "right": 322,
+        "bottom": 734
+      }
+    }
+  },
+  "pageErrors": [],
+  "finished": "2026-12-29T16:17:46.535Z"
+}
