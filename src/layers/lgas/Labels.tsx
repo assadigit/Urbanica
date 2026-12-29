@@ -16,9 +16,10 @@
  *    further out, nearest first, and a hairline leader from its anchor to
  *    the name keeps the association readable (round-2 stretch: ≥ 29 names
  *    at 1280×800 without shrinking the type);
- *  - this pass is the FIRST label pass in the registry (src/map/overlay.ts):
- *    it yields to no other label, only to the point symbols (centre dots
- *    and the CBD anchor) placed before it — a name never covers a marker.
+ *  - this pass yields to no other council or locality name: only to the
+ *    point symbols (centre dots and the CBD anchor) and — since round 2 —
+ *    to the central-city callout placed just before it (the pill must sit
+ *    beside its target; src/map/overlay.ts). A name never covers a marker.
  *
  * Zoom bands (src/map/zoomBands.ts): shown in the overview band at full
  * emphasis, fading linearly through the transition band (`is-dim`), hidden
@@ -40,6 +41,7 @@ import {
 } from "react";
 import { useMap } from "react-map-gl/maplibre";
 import {
+	CBD_CALLOUT_OWNER,
 	clearOwnLabels,
 	labelsOf,
 	placeLabel,
@@ -60,6 +62,7 @@ import {
 	councilEmphasis,
 	councilLabelsAllowed,
 } from "../../map/zoomBands";
+import { isPhone } from "../../map/motion";
 import { toLgaLabels } from "./index";
 
 /** Registry owner of this pass (first label pass; see src/map/overlay.ts). */
@@ -72,6 +75,9 @@ const MARGIN = 60;
 const LEADER_GAP = 14;
 /** How many area slots a name tries before it falls back to leader slots (areaSlots). */
 const AREA_SLOT_COUNT = 7;
+/** Leader rings a name may use: two on a phone (names stay near home), five on desktop. */
+const LEADER_RINGS_PHONE = 2;
+const LEADER_RINGS_DESKTOP = 3;
 
 /**
  * Names shown by the last council pass. Centre labels of the same name are
@@ -118,8 +124,12 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 		const emphasis = councilEmphasis(zoom);
 		const opacity = emphasis.toFixed(2);
 		const dim = band === "transition";
-		// point symbols placed earlier this frame; never another label
-		const blocked = labelsOf(MARKERS_OWNER);
+		// point symbols and the central-city callout (placed before this pass
+		// since round 2: the pill must sit beside its target); never another label
+		const blocked = [
+			...labelsOf(MARKERS_OWNER),
+			...labelsOf(CBD_CALLOUT_OWNER),
+		];
 		visibleCouncilNames.clear();
 
 		// pass 1 — candidates: geometry and text sizes, no visibility writes
@@ -151,7 +161,13 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 			// be named — with a hairline back to its anchor
 			const slots: Slot[] = [
 				...areaSlots(point, size.w, size.h),
-				...calloutSlots(point, size.w, size.h, LEADER_GAP),
+				...calloutSlots(
+					point,
+					size.w,
+					size.h,
+					LEADER_GAP,
+					isPhone() ? LEADER_RINGS_PHONE : LEADER_RINGS_DESKTOP,
+				),
 			]
 				.map((slot, rank) => ({ ...slot, rank }))
 				.filter((slot) => rectInsideViewport(slot.rect, width, height));

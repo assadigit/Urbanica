@@ -7,7 +7,7 @@
  * (docs/progress/A.md REQUEST C-2).
  *
  * Overlay mount order = collision registry order (src/map/overlay.ts):
- * point symbols → council names → CBD callout → centre names → locality
+ * point symbols → CBD callout → council names → centre names → locality
  * names → water → stations → parks → precincts → streets → the sparse
  * "Outside MVP coverage" lock markers (last: they yield to everything).
  */
@@ -143,13 +143,15 @@ export default function MapCanvas({
 					centralCity={data.centralCity}
 				/>
 			) : null}
-			{data.lgas ? <LgaLabels lgas={data.lgas} /> : null}
+			{/* round 2: the callout precedes the council names so the pill sits
+			    beside its target (REQUEST to amend CONTRACTS §5.3's order) */}
 			{data.centralCity || data.strategicCentres ? (
 				<CbdCallout
 					centralCity={data.centralCity}
 					centres={data.strategicCentres}
 				/>
 			) : null}
+			{data.lgas ? <LgaLabels lgas={data.lgas} /> : null}
 			{data.strategicCentres ? (
 				<CentreLabels centres={data.strategicCentres} />
 			) : null}
