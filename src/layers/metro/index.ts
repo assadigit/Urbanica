@@ -11,13 +11,30 @@ import { theme } from "../../map/theme";
 
 export const metroSourceId = "metro-boundary" as const;
 export const metroPerimeterLayerId = "metro-perimeter" as const;
+export const metroPerimeterShadowLayerId = "metro-perimeter-shadow" as const;
 
-export const metroSource = (
-	data: FeatureCollection,
-): SourceSpecification => ({
+export const metroSource = (data: FeatureCollection): SourceSpecification => ({
 	type: "geojson",
 	data,
 });
+
+/**
+ * A very soft neutral shadow under the teal line (the round-2 palette
+ * amendment allows one; it is a shadow, not a glow — grey-navy at 10 %,
+ * blurred, never the perimeter colour). It sits directly below the
+ * perimeter and above the streets, so the line itself stays crisp.
+ */
+export const metroPerimeterShadowLayer: LayerSpecification = {
+	id: metroPerimeterShadowLayerId,
+	type: "line",
+	source: metroSourceId,
+	layout: { "line-join": "round", "line-cap": "round" },
+	paint: {
+		"line-color": theme.perimeterShadow,
+		"line-width": ["interpolate", ["linear"], ["zoom"], 7, 4, 10, 6, 13, 8],
+		"line-blur": ["interpolate", ["linear"], ["zoom"], 7, 2, 10, 3, 13, 4],
+	},
+};
 
 /** Continuous teal line, slightly heavier as the view tightens. */
 export const metroPerimeterLayer: LayerSpecification = {
@@ -27,16 +44,6 @@ export const metroPerimeterLayer: LayerSpecification = {
 	layout: { "line-join": "round", "line-cap": "round" },
 	paint: {
 		"line-color": theme.perimeter,
-		"line-width": [
-			"interpolate",
-			["linear"],
-			["zoom"],
-			7,
-			1.4,
-			10,
-			2,
-			13,
-			2.6,
-		],
+		"line-width": ["interpolate", ["linear"], ["zoom"], 7, 1.4, 10, 2, 13, 2.6],
 	},
 };

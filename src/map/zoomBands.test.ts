@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+	COUNCIL_FADE_FLOOR,
 	councilEmphasis,
 	localityLabelsAllowed,
 	zoomBand,
@@ -32,10 +33,14 @@ describe("zoom bands (CONTRACTS §5.3)", () => {
 		expect(localityLabelsAllowed("locality")).toBe(true);
 	});
 
-	it("fades council names linearly across the transition band", () => {
+	it("fades council names linearly across the transition band, never below the contrast floor", () => {
 		expect(councilEmphasis(8)).toBe(1);
 		expect(councilEmphasis(9.5)).toBe(1);
-		expect(councilEmphasis(10)).toBeCloseTo(0.84, 2);
-		expect(councilEmphasis(10.5)).toBeCloseTo(0.68, 5);
+		expect(councilEmphasis(10)).toBeCloseTo(0.875, 3);
+		expect(councilEmphasis(10.5)).toBeCloseTo(0.75, 5);
+		// the floor is the lowest emphasis the navy name keeps ≥ 4.5:1 on
+		// every fill (see the comment on COUNCIL_FADE_FLOOR)
+		expect(COUNCIL_FADE_FLOOR).toBeGreaterThanOrEqual(0.75);
+		expect(COUNCIL_FADE_FLOOR).toBeLessThan(1);
 	});
 });

@@ -1,8 +1,21 @@
 /**
  * Colour and type constants for the map.
- * The palette follows docs/SPEC.md ("Experience and design") and the calm
- * light treatment of docs/assets/concepts/03. Colours are kept in one place
- * and mirrored as CSS variables in MapView.css so DOM overlays stay in sync.
+ * The palette follows docs/SPEC.md ("Experience and design"), the calm
+ * light treatment of docs/assets/concepts/03 and the round-2 palette
+ * amendment (orchestrator/CONTRACTS.md §5.6 as amended in
+ * orchestrator/VISUAL-FIDELITY-ROUND.md §2): a warm atlas — ivory land,
+ * blue water, green parks, a teal perimeter, navy names and markers, with
+ * the out-of-scope context dissolving to the white canvas. Colours are
+ * kept in one place and mirrored as CSS variables in MapView.css so DOM
+ * overlays stay in sync (style.test.ts guards the mirror).
+ *
+ * Contrast (WCAG 2.x, computed against every fill the text can sit on —
+ * canvas #ffffff, land, water, park, regional — and the selection tints):
+ * councilLabel ≥ 9.70:1 at full emphasis and ≥ 5.05:1 at the transition
+ * floor (zoomBands.ts COUNCIL_FADE_FLOOR); label 4.72:1 (selection tint,
+ * the lowest fill); waterLabel 4.79:1; parkLabel 4.56:1; streetLabel
+ * 4.85:1; centreLabel 8.23:1; lockLabel 4.83:1 on the white pill it sits
+ * on. theme.test.ts recomputes every pair.
  */
 
 export const theme = {
@@ -10,31 +23,38 @@ export const theme = {
 	text: "#1d1d1f",
 	/** accent colour from the spec */
 	accent: "#1a5cff",
+	/** accent as text on a tinted fill (hovered locality name): ≥ 4.86:1 on every fill where #1a5cff drops to 3.79 */
+	accentText: "#1a4fd6",
+	/** brand teal — the logo mark and brand dot in the shell (Agent C) */
+	accentTeal: "#1f7a8c",
 	/**
 	 * the blank canvas behind every layer: pure white, the tone the regional
 	 * context dissolves into (spec §9.2) — so the far map and the fade's
 	 * far edge are indistinguishable
 	 */
 	canvas: "#ffffff",
-	/** active land tone (lgas-fill, suburbs-fill) — a hair off white so the open coverage reads as a surface */
-	land: "#f4f6f8",
+	/** active land tone (lgas-fill, suburbs-fill) — warm ivory: reads as "open" against the white canvas at every zoom */
+	land: "#f5f4ec",
 	/** faint suburb boundary */
 	outline: "#d8dce3",
-	/** suburb name at rest */
-	/** locality name at rest — ≥ 4.5:1 on land, regional, water and park fills (WCAG AA) */
-	label: "#5c6270",
-	/** calm water fill */
-	water: "#dce7f2",
-	/** rivers, a shade deeper than still water */
-	waterLine: "#c3d7ea",
-	/** water caption text (italic) — ≥ 4.5:1 on every fill */
-	waterLabel: "#4f6478",
+	/**
+	 * locality name at rest — ≥ 4.5:1 on every fill including the selection
+	 * tint (4.72:1 there; 4.92:1 on water, 5.90:1 on land). The amendment's
+	 * #5c6270 measured 4.43:1 on the selection tint, so it is a hair darker.
+	 */
+	label: "#585e6a",
+	/** calm water fill — soft blue, visible at the overview, never covered by the fade */
+	water: "#cfe2f5",
+	/** river/shore line, a shade deeper than still water */
+	waterLine: "#a9c9e8",
+	/** water caption text (italic) — ≥ 4.5:1 on every fill (4.99:1 on water, 4.79:1 on the selection tint) */
+	waterLabel: "#4a5f73",
 	/** street name text — ≥ 4.5:1 on every fill */
 	streetLabel: "#565c6b",
 	/** park name text — ≥ 4.5:1 on every fill */
 	parkLabel: "#40694a",
-	/** calm park fill */
-	park: "#d5e8cf",
+	/** calm park fill — soft green, visible at the overview, never covered by the fade */
+	park: "#cfe6c4",
 	/** street casing (halo) */
 	streetCasing: "#ffffff",
 	/** street centre line */
@@ -53,36 +73,40 @@ export const theme = {
 	 * Agent C's legend swatches import them here so map and legend cannot
 	 * drift apart.
 	 */
-	/** metropolitan coverage perimeter (derived from the 31 LGAs) — the strongest geographic outline */
+	/** metropolitan coverage perimeter (derived from the 31 LGAs) — the strongest geographic outline; crisp at every zoom */
 	perimeter: "#1f7a8c",
+	/** the perimeter's very soft outer shadow (neutral, no glow): a wider blurred line under the teal one */
+	perimeterShadow: "rgba(29, 47, 78, 0.10)",
 	/** internal LGA boundary — quieter than the perimeter */
 	lgaOutline: "#b8c2cb",
-	/** out-of-scope regional context fill */
+	/** out-of-scope regional context fill — faintly visible near the perimeter, dissolving to white with distance (fadeImage.ts) */
 	regionalLand: "#eef0f3",
 	/** out-of-scope regional context edge */
 	regionalOutline: "#dde2e7",
-	/** central-city / Hoddle Grid outline accent */
-	centralCity: "#8a5a00",
-	/** central-city tint, extremely light */
-	centralCityFill: "rgba(255, 214, 140, 0.25)",
-	/** existing Metropolitan Activity Centre marker */
-	centreDot: "#1d1d1f",
+	/** central-city / Hoddle Grid outline accent — navy, restrained */
+	centralCity: "#1f3a5f",
+	/** central-city tint, extremely light navy */
+	centralCityFill: "rgba(31, 58, 95, 0.10)",
+	/** existing Metropolitan Activity Centre marker — navy with a white halo */
+	centreDot: "#1f3a5f",
 	/** future / planned Metropolitan Activity Centre marker */
 	centreFuture: "#8e8e93",
 	/** central-city precinct outline */
 	precinctOutline: "#c9b37e",
 	/** central-city precinct tint (detail band only) */
 	precinctFill: "rgba(201, 179, 126, 0.12)",
-	/** council label text */
-	councilLabel: "#1d1d1f",
+	/** council label text — deep navy, semibold (≥ 4.5:1 on land, water, park and regional fills) */
+	councilLabel: "#1d2f4e",
 	/** strategic-centre name label (secondary weight) */
 	centreLabel: "#3a3a3c",
-	/** future centre name label */
-	centreLabelFuture: "#5c6270",
+	/** future centre name label — the locality tone */
+	centreLabelFuture: "#585e6a",
 	/** central-city precinct name label */
 	precinctLabel: "#6b5728",
-	/** the CBD callout pill border, a shade of the central-city accent */
-	centralCityInk: "#6b4500",
+	/** the CBD callout pill: navy ground with white text (11.5:1) and its leader line */
+	centralCityInk: "#1f3a5f",
+	/** "Outside MVP coverage" lock marker and text — ≥ 4.5:1 on the white pill it sits on; sparse, never inside active coverage */
+	lockLabel: "#6b7280",
 } as const;
 
 export const mapTypography = {
