@@ -28,8 +28,11 @@ const full: ScopeData = {
 const card = (scope: ScopeData, props: Partial<Parameters<typeof ScopeCard>[0]> = {}) =>
 	render(<ScopeCard scope={scope} {...props} />);
 
+/* The coverage and centre rows. Since the map-detail round the key holds
+   five groups (legendDetail.test.tsx covers the other four), so the rows
+   are read from the coverage group alone. */
 const rows = (container: HTMLElement) =>
-	[...container.querySelectorAll<HTMLElement>(".u-legend-row")].map((row) => row.dataset.entry);
+	[...container.querySelectorAll<HTMLElement>('[data-group="coverage"] .u-legend-row')].map((row) => row.dataset.entry);
 
 afterEach(cleanup);
 
