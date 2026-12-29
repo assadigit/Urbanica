@@ -6,6 +6,7 @@ import { TILES, type SuburbContent } from "../core/contracts";
 import { useSelection } from "../core/store";
 import { Tile } from "../design/Tile";
 import { t, tileLabels } from "../i18n";
+import { SuburbMedia } from "../media/SuburbMedia";
 import { Credits } from "./Credits";
 import { formatDate, loadContent, placeholderContent, sourceHost } from "./content";
 import { fieldText } from "./fields";
@@ -92,6 +93,7 @@ export default function SuburbPage() {
 					</Link>
 				</div>
 				<h1 className="u-page-title">{meta?.name ?? suburbId}</h1>
+				<SuburbMedia suburbId={suburbId} page />
 				<p className={guide.faint ? "u-lede u-faint" : "u-lede"}>
 					{guide.text}
 					{view.guideLine.status === "draft" && (
