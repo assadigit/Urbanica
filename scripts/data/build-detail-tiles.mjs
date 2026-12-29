@@ -276,7 +276,7 @@ for (const [z, x, y] of tiles) {
     const [px, py] = [(lonToX(pin.lng, z) - x) * 4096, (latToY(pin.lat, z) - y) * 4096];
     layers.shopping = layers.shopping.filter((f) => !(f.tags.name === pin.name && near(f, px, py, 1300)));
     layers.landmarks = layers.landmarks.filter((f) => !(f.tags.name === pin.name && near(f, px, py, 1300)));
-    layers.shopping.push({ type: 1, geometry: [[px, py]], tags: pin.kind === "discount_chain" ? { kind: pin.kind, name: pin.name, brand: pin.name, pinned: true } : { kind: pin.kind, name: pin.name, pinned: true } });
+    layers.shopping.push({ type: 1, geometry: [[px, py]], tags: pin.kind === "discount_chain" ? { kind: pin.kind, name: pin.name, brand: pin.name, pinned: "true" } : { kind: pin.kind, name: pin.name, pinned: "true" } });
   }
   // the shopping index lists places inside the metropolis only (CONTRACTS-DETAIL §4):
   // a fringe tile reaches up to one tile width beyond the perimeter

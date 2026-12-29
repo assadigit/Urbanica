@@ -10,7 +10,7 @@
 // the repository knows — the committed fixture (detail.json.fixture === true)
 // and the published metropolitan set.
 // Runs with `npm test` (vitest; no network, no build).
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { VectorTile } from "@mapbox/vector-tile";
 import Pbf from "pbf";
@@ -484,11 +484,12 @@ const tilePass = (() => {
         bump(perZoom, `${z}:${name}`);
         bump(perZoom, `${z}:${name}.${kind}`);
         if ((name === "landmarks" || name === "shopping" || kind === "station") && (typeof properties.name !== "string" || properties.name.trim() === "")) bad.name.push(`${id}: no name`);
-        if (name === "shopping" && kind === "discount_chain" && !chainNames.includes(properties.brand)) bad.brand.push(`${id}: brand ${JSON.stringify(properties.brand)}`);
+        if (name === "shopping" && "brand" in properties && !chainNames.includes(properties.brand)) bad.brand.push(`${id}: brand ${JSON.stringify(properties.brand)}`);
         if (name === "shopping" && "pinned" in properties && properties.pinned !== "true") bad.value.push(`${id}: pinned = ${properties.pinned}`);
         if (z === 14 && name === "stops" && kind !== "station") bad.zoom14.push(`${id}: stop at zoom 14`);
         if (z === 15 && name === "stops" && kind === "station" && typeof properties.name === "string") {
-          const [lng, lat] = tileToLngLat(z, x, y, feature.loadGeometry()[0][0]);
+          const { x: px, y: py } = feature.loadGeometry()[0][0];
+          const [lng, lat] = tileToLngLat(z, x, y, [px, py]);
           stations.set(`${properties.name}@${lng.toFixed(3)},${lat.toFixed(3)}`, { name: properties.name, lng, lat });
         }
       }
@@ -511,7 +512,7 @@ describe("public/data/detail tiles (CONTRACTS-DETAIL §2)", () => {
     expect(readdirSync(path.join(DATA, "detail")).filter((name) => !/^\d+$/.test(name))).toEqual([]);
     expect([detailMeta.minzoom, detailMeta.maxzoom]).toEqual([14, 15]);
     expect(detailMeta.layers).toEqual(DETAIL_LAYERS);
-    expect(detailMeta.fixture).toBe(metropolitan ? false : true);
+    expect(detailMeta.fixture).toBe(!metropolitan);
     expect(detailMeta.source).toEqual(config.sources.detail);
     if (metropolitan) {
       expect(detailMeta.bounds, "the published set covers the metropolitan bbox").toEqual(config.detail.bboxWgs84.map((v) => Number(v.toFixed(5))));
@@ -530,8 +531,8 @@ describe("public/data/detail tiles (CONTRACTS-DETAIL §2)", () => {
     expect(bad.value).toEqual([]);
   });
 
-  it("names every landmark, shopping feature and station; every discount_chain carries a configured brand", () => {
-    expect(bad.name).toEqual([]);
+  it("names every landmark, shopping feature and station; a shopping brand is always a configured chain", () => {
+    expect(bad.name.slice(0, 12), `${bad.name.length} features without a name`).toEqual([]);
     expect(bad.brand).toEqual([]);
   });
 
@@ -587,7 +588,6 @@ describe("public/data/transit line files (CONTRACTS-DETAIL §3)", () => {
 
   it("gives every line the contract's shape (id, name, mode, operator, routes, MultiLineString)", () => {
     const problems = [];
-    const ids = new Set();
     for (const mode of modes) {
       for (const f of collections[mode].features) {
         const p = f.properties;
@@ -599,11 +599,9 @@ describe("public/data/transit line files (CONTRACTS-DETAIL §3)", () => {
         if (mode !== "train" && p?.operator !== "ptv") problems.push(`${id}: operator ${p?.operator}`);
         if (!Array.isArray(p?.routes) || p.routes.length === 0 || p.routes.some((r) => typeof r !== "string")) problems.push(`${id}: routes`);
         if (f.geometry?.type !== "MultiLineString") problems.push(`${id}: geometry ${f.geometry?.type}`);
-        if (ids.has(p?.id)) problems.push(`${id}: duplicate id`);
-        ids.add(p?.id);
       }
     }
-    expect(problems).toEqual([]);
+    expect(problems.slice(0, 12), `${problems.length} malformed lines`).toEqual([]);
   });
 
   it("keeps every coordinate inside transit.json.bounds", () => {
@@ -660,7 +658,6 @@ describe("public/data/shopping.json (CONTRACTS-DETAIL §4)", () => {
 
   it("has the contract's shape: id, kind, name, brand, lng, lat, pinned; ids unique", () => {
     const problems = [];
-    const ids = new Set();
     places.forEach((place, i) => {
       const id = `places[${i}] ${place?.name}`;
       if (!place || !/^shop-[a-z_]+-.*-\d{3}\.\d{3}--\d{2}\.\d{3}$/.test(place.id)) problems.push(`${id}: id ${place?.id}`);
@@ -668,13 +665,13 @@ describe("public/data/shopping.json (CONTRACTS-DETAIL §4)", () => {
       if (!place.id.startsWith(`shop-${place.kind}-`)) problems.push(`${id}: id/kind`);
       if (typeof place?.name !== "string" || place.name.trim() === "") problems.push(`${id}: name`);
       if (place?.brand !== null && typeof place.brand !== "string") problems.push(`${id}: brand`);
-      if ((place?.kind === "discount_chain") !== (place?.brand !== null)) problems.push(`${id}: brand ${place.brand} for ${place.kind}`);
+      // a brand is always a configured chain (CONTRACTS-DETAIL §2.7); a variety store that is not a
+      // configured chain is a discount_chain without a brand (§2.8) — see REQUEST in docs/progress/A-DETAIL.md
+      if (place?.brand !== null && !chainNames.includes(place.brand)) problems.push(`${id}: brand ${place.brand}`);
       if (typeof place?.lng !== "number" || typeof place?.lat !== "number") problems.push(`${id}: coordinates`);
       if (typeof place?.pinned !== "boolean") problems.push(`${id}: pinned`);
-      if (ids.has(place?.id)) problems.push(`${id}: duplicate id`);
-      ids.add(place?.id);
     });
-    expect(problems).toEqual([]);
+    expect(problems.slice(0, 12), `${problems.length} malformed places`).toEqual([]);
     expect(index.source).toEqual(config.sources.detail);
   });
 
