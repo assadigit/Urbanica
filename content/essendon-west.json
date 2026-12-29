@@ -1,0 +1,38 @@
+{
+  "suburbId": "essendon-west",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small residential suburb on Maribyrnong River sand-mining cliffs",
+    "source": "https://en.wikipedia.org/wiki/Essendon_West,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Californian bungalows, postwar homes",
+      "source": "https://en.wikipedia.org/wiki/Essendon_West,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Afton Street Conservation Reserve",
+      "source": "https://en.wikipedia.org/wiki/Essendon_West,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Sand-mining remains, river cliffs",
+      "source": "https://en.wikipedia.org/wiki/Essendon_West,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

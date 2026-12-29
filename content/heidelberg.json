@@ -1,0 +1,41 @@
+{
+  "suburbId": "heidelberg",
+  "guideLine": {
+    "status": "draft",
+    "value": "Historic suburb on the Yarra that gave the Heidelberg School art movement its name",
+    "source": "https://en.wikipedia.org/wiki/Heidelberg,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Burgundy Street shopping precinct",
+      "source": "https://en.wikipedia.org/wiki/Heidelberg,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Hurstbridge line, bus hub",
+      "source": "https://en.wikipedia.org/wiki/Heidelberg,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Austin Hospital, Heidelberg School",
+      "source": "https://en.wikipedia.org/wiki/Heidelberg,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Main Yarra Trail",
+      "source": "https://en.wikipedia.org/wiki/Heidelberg,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

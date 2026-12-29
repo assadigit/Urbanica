@@ -1,0 +1,41 @@
+{
+  "suburbId": "altona-meadows",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb adjoining Cheetham Wetlands, popular for boardwalks and birdwatching",
+    "source": "https://en.wikipedia.org/wiki/Altona_Meadows",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New housing estates",
+      "source": "https://en.wikipedia.org/wiki/Altona_Meadows",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; Laverton station",
+      "source": "https://en.wikipedia.org/wiki/Altona_Meadows",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Cheetham Wetlands",
+      "source": "https://en.wikipedia.org/wiki/Altona_Meadows",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Cheetham Wetlands boardwalks",
+      "source": "https://en.wikipedia.org/wiki/Altona_Meadows",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "camberwell",
+  "guideLine": {
+    "status": "draft",
+    "value": "Burke Road shopping strip, Sunday market and Victorian houses around Camberwell Junction",
+    "source": "https://en.wikipedia.org/wiki/Camberwell,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Burke Road shopping strip",
+      "source": "https://en.wikipedia.org/wiki/Camberwell,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Victorian and Edwardian houses",
+      "source": "https://en.wikipedia.org/wiki/Camberwell,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Five stations, trams 70/72/75",
+      "source": "https://en.wikipedia.org/wiki/Camberwell,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Camberwell Junction, Sunday market",
+      "source": "https://en.wikipedia.org/wiki/Camberwell,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Camberwell Fresh Food Market",
+      "source": "https://en.wikipedia.org/wiki/Camberwell,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "caulfield-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Caulfield Park and the National Trust's Labassa mansion beside Balaclava Junction",
+    "source": "https://en.wikipedia.org/wiki/Caulfield_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Subdivided Victorian mansion estates",
+      "source": "https://en.wikipedia.org/wiki/Caulfield_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams 3/16/64; Balaclava Junction",
+      "source": "https://en.wikipedia.org/wiki/Caulfield_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Caulfield Park, Labassa mansion",
+      "source": "https://en.wikipedia.org/wiki/Caulfield_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Grand union tram junction",
+      "source": "https://en.wikipedia.org/wiki/Caulfield_North",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "briar-hill",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small residential and light industrial suburb 1 km east of Greensborough",
+    "source": "https://www.victorianplaces.com.au/briar-hill",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Small shopping centre",
+      "source": "https://www.victorianplaces.com.au/briar-hill",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing, light industrial",
+      "source": "https://www.victorianplaces.com.au/briar-hill",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Twelve Foot Ninja band",
+      "source": "https://en.wikipedia.org/wiki/Briar_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Libraries at Greensborough, Eltham",
+      "source": "https://en.wikipedia.org/wiki/Briar_Hill,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

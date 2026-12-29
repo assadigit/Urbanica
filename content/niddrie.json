@@ -1,0 +1,41 @@
+{
+  "suburbId": "niddrie",
+  "guideLine": {
+    "status": "draft",
+    "value": "Keilor Road cafe-strip suburb beside a redeveloped quarry lake",
+    "source": "https://en.wikipedia.org/wiki/Niddrie,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Keilor Road cafes, restaurants",
+      "source": "https://en.wikipedia.org/wiki/Niddrie,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Tram 59, seven buses",
+      "source": "https://en.wikipedia.org/wiki/Niddrie,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Valley Lake quarry estate",
+      "source": "https://en.wikipedia.org/wiki/Niddrie,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Steele Creek Trail",
+      "source": "https://en.wikipedia.org/wiki/Niddrie,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

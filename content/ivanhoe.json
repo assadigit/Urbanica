@@ -1,0 +1,44 @@
+{
+  "suburbId": "ivanhoe",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb beside the Yarra River with a shopping strip along Upper Heidelberg Road",
+    "source": "https://en.wikipedia.org/wiki/Ivanhoe,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Upper Heidelberg Road shops",
+      "source": "https://en.wikipedia.org/wiki/Ivanhoe,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Inter-war period buildings",
+      "source": "https://en.wikipedia.org/wiki/Ivanhoe,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Ivanhoe, Darebin train stations",
+      "source": "https://en.wikipedia.org/wiki/Ivanhoe,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Boulevard Christmas lights",
+      "source": "https://en.wikipedia.org/wiki/Ivanhoe,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Library and Cultural Hub",
+      "source": "https://en.wikipedia.org/wiki/Ivanhoe,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

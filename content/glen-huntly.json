@@ -1,0 +1,38 @@
+{
+  "suburbId": "glen-huntly",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small suburb on the Frankston line, named for an 1840 immigrant ship",
+    "source": "https://en.wikipedia.org/wiki/Glen_Huntly",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Frankston line, tram 67",
+      "source": "https://en.wikipedia.org/wiki/Glen_Huntly",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Glen Huntly ship, 1840",
+      "source": "https://en.wikipedia.org/wiki/Glen_Huntly",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Station rebuilt 2023",
+      "source": "https://en.wikipedia.org/wiki/Glen_Huntly",
+      "date": "2026-12-29"
+    }
+  }
+}

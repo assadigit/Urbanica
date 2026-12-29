@@ -1,0 +1,38 @@
+{
+  "suburbId": "spotswood",
+  "guideLine": {
+    "status": "draft",
+    "value": "Inner suburb known for the Scienceworks museum, 7 km south-west of the CBD",
+    "source": "https://en.wikipedia.org/wiki/Spotswood,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Werribee, Williamstown lines; buses",
+      "source": "https://en.wikipedia.org/wiki/Spotswood,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Scienceworks",
+      "source": "https://en.wikipedia.org/wiki/Spotswood,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Scienceworks, 1897 pumping station",
+      "source": "https://en.wikipedia.org/wiki/Spotswood,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

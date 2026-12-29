@@ -1,0 +1,41 @@
+{
+  "suburbId": "avondale-heights",
+  "guideLine": {
+    "status": "draft",
+    "value": "Plateau suburb in a Maribyrnong River bend, partly Griffin-designed",
+    "source": "https://en.wikipedia.org/wiki/Avondale_Heights,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Late-1960s houses, city views",
+      "source": "https://en.wikipedia.org/wiki/Avondale_Heights,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 406/407/465/903, no trams",
+      "source": "https://en.wikipedia.org/wiki/Avondale_Heights,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Solomon's Ford, Milleara Estate",
+      "source": "https://en.wikipedia.org/wiki/Avondale_Heights,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Maribyrnong River Trail",
+      "source": "https://en.wikipedia.org/wiki/Avondale_Heights,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

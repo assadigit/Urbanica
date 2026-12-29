@@ -1,0 +1,44 @@
+{
+  "suburbId": "airport-west",
+  "guideLine": {
+    "status": "draft",
+    "value": "Light-industrial and retail suburb west of Essendon Airport, anchored by a Westfield mall",
+    "source": "https://en.wikipedia.org/wiki/Airport_West,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Skyways Hotel, cinema",
+      "source": "https://en.wikipedia.org/wiki/Airport_West,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Postwar houses, light industry",
+      "source": "https://en.wikipedia.org/wiki/Airport_West,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Trams 59, seven buses",
+      "source": "https://en.wikipedia.org/wiki/Airport_West,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Westfield Airport West mall",
+      "source": "https://en.wikipedia.org/wiki/Airport_West,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "No trains; use trams",
+      "source": "https://en.wikipedia.org/wiki/Airport_West,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

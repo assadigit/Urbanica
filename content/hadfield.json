@@ -1,0 +1,44 @@
+{
+  "suburbId": "hadfield",
+  "guideLine": {
+    "status": "draft",
+    "value": "Postwar suburb between Fawkner and Glenroy, home to Fawkner Memorial Park",
+    "source": "https://en.wikipedia.org/wiki/Hadfield,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "West Street shopping strip",
+      "source": "https://en.wikipedia.org/wiki/Hadfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Postwar houses",
+      "source": "https://en.wikipedia.org/wiki/Hadfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Fawkner station, Upfield line",
+      "source": "https://en.wikipedia.org/wiki/Hadfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Fawkner Crematorium, Memorial Park",
+      "source": "https://en.wikipedia.org/wiki/Hadfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Station inside memorial park",
+      "source": "https://en.wikipedia.org/wiki/Hadfield,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

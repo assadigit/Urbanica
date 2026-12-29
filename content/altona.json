@@ -1,0 +1,44 @@
+{
+  "suburbId": "altona",
+  "guideLine": {
+    "status": "draft",
+    "value": "Western bayside suburb with Altona Beach, one of the west's two swimming beaches",
+    "source": "https://en.wikipedia.org/wiki/Altona,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Altona Beach Festival, theatre",
+      "source": "https://en.wikipedia.org/wiki/Altona,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Low-density homes, mixed industry",
+      "source": "https://en.wikipedia.org/wiki/Altona,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Altona Loop stations; buses",
+      "source": "https://en.wikipedia.org/wiki/Altona,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Altona Beach, pier",
+      "source": "https://en.wikipedia.org/wiki/Altona,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Altona Beach, coastal trail",
+      "source": "https://en.wikipedia.org/wiki/Altona,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

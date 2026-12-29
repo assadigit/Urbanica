@@ -1,0 +1,41 @@
+{
+  "suburbId": "caulfield-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Detached period homes, Princes Park and Brighton Cemetery south of Glen Huntly Road",
+    "source": "https://en.wikipedia.org/wiki/Caulfield_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Edwardian weatherboards, Californian bungalows",
+      "source": "https://en.wikipedia.org/wiki/Caulfield_South",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; trams 64/67",
+      "source": "https://en.wikipedia.org/wiki/Caulfield_South",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Brighton Cemetery, Princes Park",
+      "source": "https://en.wikipedia.org/wiki/Caulfield_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Rosstown Railway remnant trail",
+      "source": "https://en.wikipedia.org/wiki/Caulfield_South",
+      "date": "2026-12-29"
+    }
+  }
+}

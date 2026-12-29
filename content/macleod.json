@@ -1,0 +1,44 @@
+{
+  "suburbId": "macleod",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb on the Hurstbridge line with 1950s shops on Aberdeen Road",
+    "source": "https://en.wikipedia.org/wiki/Macleod,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Aberdeen Road shops",
+      "source": "https://en.wikipedia.org/wiki/Macleod,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Twentieth century housing estates",
+      "source": "https://en.wikipedia.org/wiki/Macleod,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Hurstbridge line; buses 514/548/561",
+      "source": "https://en.wikipedia.org/wiki/Macleod,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Springthorpe Estate, Mont Park",
+      "source": "https://en.wikipedia.org/wiki/Macleod,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Macleod Park sports ground",
+      "source": "https://en.wikipedia.org/wiki/Macleod,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

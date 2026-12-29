@@ -1,0 +1,44 @@
+{
+  "suburbId": "laverton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Werribee line suburb with RAAF base history and the Melbourne Ballpark baseball stadium",
+    "source": "https://en.wikipedia.org/wiki/Laverton,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "New restaurants, cafés",
+      "source": "https://en.wikipedia.org/wiki/Laverton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing Commission estate",
+      "source": "https://en.wikipedia.org/wiki/Laverton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Werribee line, two stations",
+      "source": "https://en.wikipedia.org/wiki/Laverton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "RAAF base, baseball stadium",
+      "source": "https://en.wikipedia.org/wiki/Laverton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Woods Street Art Space",
+      "source": "https://en.wikipedia.org/wiki/Laverton,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "suburbId": "carnegie",
+  "guideLine": {
+    "status": "draft",
+    "value": "Formerly Rosstown; now known for its multicultural eat street on Koornang Road",
+    "source": "https://en.wikipedia.org/wiki/Carnegie,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Koornang Road cafés, restaurants",
+      "source": "https://en.wikipedia.org/wiki/Carnegie,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Carnegie station; tram 67",
+      "source": "https://en.wikipedia.org/wiki/Carnegie,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Rosstown Hotel, eat street",
+      "source": "https://en.wikipedia.org/wiki/Carnegie,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Djerring Trail, Koornang Park",
+      "source": "https://en.wikipedia.org/wiki/Carnegie,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

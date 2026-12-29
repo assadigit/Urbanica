@@ -1,0 +1,44 @@
+{
+  "suburbId": "hawthorn",
+  "guideLine": {
+    "status": "draft",
+    "value": "Swinburne University suburb with Glenferrie Road restaurants, heritage housing, two stations",
+    "source": "https://en.wikipedia.org/wiki/Hawthorn,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Glenferrie Road restaurants",
+      "source": "https://en.wikipedia.org/wiki/Hawthorn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Victorian and Edwardian houses",
+      "source": "https://en.wikipedia.org/wiki/Hawthorn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Two stations; trams 16/48/70/72/75/109",
+      "source": "https://en.wikipedia.org/wiki/Hawthorn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Swinburne University, Glenferrie Oval",
+      "source": "https://en.wikipedia.org/wiki/Hawthorn,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Hawthorn Arts Centre",
+      "source": "https://en.wikipedia.org/wiki/Hawthorn,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

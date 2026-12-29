@@ -1,0 +1,44 @@
+{
+  "suburbId": "gardenvale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Melbourne's smallest suburb, mostly residential with a Gardenvale Road shopping strip",
+    "source": "https://en.wikipedia.org/wiki/Gardenvale",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Gardenvale Road shopping strip",
+      "source": "https://en.wikipedia.org/wiki/Gardenvale",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Mostly residential",
+      "source": "https://en.wikipedia.org/wiki/Gardenvale",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Sandringham line, buses 605/630",
+      "source": "https://en.wikipedia.org/wiki/Gardenvale",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Melbourne's smallest suburb",
+      "source": "https://en.wikipedia.org/wiki/Gardenvale",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Station actually in Brighton",
+      "source": "https://en.wikipedia.org/wiki/Gardenvale",
+      "date": "2026-12-29"
+    }
+  }
+}

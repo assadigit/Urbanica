@@ -1,0 +1,38 @@
+{
+  "suburbId": "deepdene",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small suburb excised from Balwyn in 2010, on the Outer Circle rail trail",
+    "source": "https://en.wikipedia.org/wiki/Deepdene,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No trains; Anniversary Trail",
+      "source": "https://en.wikipedia.org/wiki/Deepdene,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Deepdene Dasher",
+      "source": "https://en.wikipedia.org/wiki/Deepdene,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Outer Circle Anniversary Trail",
+      "source": "https://en.wikipedia.org/wiki/Deepdene,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}
