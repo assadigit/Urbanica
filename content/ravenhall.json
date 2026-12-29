@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "2,295 residents, outer suburb",
+      "source": "https://en.wikipedia.org/wiki/Ravenhall,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Outer suburban locality",
+      "source": "https://en.wikipedia.org/wiki/Ravenhall,_Victoria",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -29,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Boral Quarry nearby",
+      "source": "https://en.wikipedia.org/wiki/Ravenhall,_Victoria",
+      "date": "2026-12-29"
     }
   }
 }

@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "69 residents, national park",
+      "source": "https://en.wikipedia.org/wiki/Tremont,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

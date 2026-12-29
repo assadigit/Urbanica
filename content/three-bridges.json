@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "188 residents, Yarra Ranges",
+      "source": "https://en.wikipedia.org/wiki/Three_Bridges,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

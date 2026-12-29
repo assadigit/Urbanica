@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "58 residents, Nillumbik locality",
+      "source": "https://en.wikipedia.org/wiki/Watsons_Creek,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Locality of 58 residents",
+      "source": "https://en.wikipedia.org/wiki/Watsons_Creek,_Victoria",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -23,10 +29,16 @@
       "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Named after Sandy Watson",
+      "source": "https://en.wikipedia.org/wiki/Watsons_Creek,_Victoria",
+      "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Post office closed 1923",
+      "source": "https://en.wikipedia.org/wiki/Watsons_Creek,_Victoria",
+      "date": "2026-12-29"
     }
   }
 }

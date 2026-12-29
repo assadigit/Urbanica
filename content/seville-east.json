@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Town of 837 residents",
+      "source": "https://en.wikipedia.org/wiki/Seville_East",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -29,7 +32,10 @@
       "status": "placeholder"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Post office closed 1969",
+      "source": "https://en.wikipedia.org/wiki/Seville_East",
+      "date": "2026-12-29"
     }
   }
 }
