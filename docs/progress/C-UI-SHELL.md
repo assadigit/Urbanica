@@ -101,3 +101,65 @@ Merge `origin/integration/geographic-integrity` into `agent/c-ui-shell`; re-capt
 **REQUESTs (added):** (1) A / B / E — bring the budget gate back under 6000 ms on the integration branch (opening-file size, preload order or parse cost of the 930 KB `suburbs.geojson`); C's scope files are off that path. (2) Agent B — give `.map-shell` its own stacking context (e.g. `isolation: isolate` / a z-index) so MapLibre's attribution can never paint over the chrome; alternatively C can lower the compact panel cap by ~24 px. (3) Orchestrator — decide the one-line summary: keep it as is (Vicmap covers the © State of Victoria attribution) or let the phone peek grow to two lines.
 
 **Next:** when PR #37 merges, merge again, confirm a council or centre pick moves the map, re-capture the evidence on the metropolitan overview, and re-run the Chromium projects and the budget gate.
+
+## Session 3 (2026-12-29) — round 2: visual fidelity (shell)
+
+### AGENT C — DONE
+
+**Base / branch / worktree.** Base `0c6a432` (`main`, = `origin/integration/visual-fidelity`; includes the round-2 brief). Branch `agent/c-ui-fidelity`, worktree `worktrees/c3-shell`. PR against `integration/visual-fidelity` (§8).
+
+### Files (all inside the C row of the ownership manifest)
+
+Created: `src/design/LogoMark.tsx` (the teal mark), `src/design/Skyline.tsx` (decorative strip), `src/design/Pin.tsx` (pill icon), `src/design/brand.ts` (brand-teal bridge), `src/design/brand.test.tsx`, `docs/progress/evidence/C-UI-SHELL/r2/*.png` (10).
+Modified: `src/design/tokens.css`, `src/design/ui.css`, `src/features/Home.tsx`, `src/features/ScopeCard.tsx`, `src/features/SuburbPage.tsx` (the same mark on the page's wordmark), `src/features/scopeCard.test.tsx`, `src/i18n/en.ts`, `src/i18n/index.test.ts`, this file.
+
+### What changed and why (VISUAL-FIDELITY-ROUND.md §3 "Agent C")
+
+1. **Header.** A small inline-SVG mark before the wordmark: two stroked peaks in the brand teal (the far peak at half opacity), 26×26 px, `aria-hidden`, `focusable="false"` — the link's accessible name stays "Urbanica". The brand dot uses the same teal (was the blue accent). Wordmark and search are unchanged. The suburb page's wordmark carries the same mark.
+2. **Scope card.** The open card now opens with a **skyline band**: an abstract city in four tints of the brand teal on a soft-white rounded band, inline SVG, `aria-hidden`, no text, no `<title>`/`<desc>`, 52 px tall (brief: ≤ 72) at every container width. The SVG is a 760×72 drawing, bottom-anchored and cropped to the band's width (`xMidYMax slice`), so the 310 px desktop panel, the 350 px phone sheet and a 728 px tablet sheet all show one height of the same street. The **"{count} council areas" pill** (location-pin icon, pale-teal fill, teal ink) is laid over the band's lower-left, so strip + pill cost the panel one row. The pill renders **only while `scope.covered`** (the council index holds exactly 31 entries — the existing flag from `loadScopeData`); with 30, 32 or 0 councils there is no pill and the legend keeps its neutral copy "Metropolitan Melbourne (active coverage)". Then the existing legend (swatches still import `theme`), council index, key centres and methodology. **No Urban Growth Boundary entry.** The band sits inside the collapsible body, so the "Map key & coverage" toggle never moves when the card opens or closes, and a selected suburb's collapsed card gains no height.
+3. **Spacing.** To keep the open card inside the compact panel's height cap at 1280×800 with the band added, the card's own spacing was tightened by 22 px (above the divider 12→8, below it 4→2, body gap 8→6, legend row gap 2→0 and trailing padding 4→0). Row padding and every 44 px target are unchanged.
+4. **i18n.** New keys: `scope.pillCount` ("{count} council areas"), and the two keys Agent B's map will read — `map.resetView` ("Metropolitan view"), `map.lockOutsideCoverage` ("Outside MVP coverage"). The completeness test pins both by exact text and exempts them from the usage check (B consumes them), and declares the `pillCount` placeholder.
+
+**The `accentTeal` token (REQUEST, see §9).** `theme.accentTeal` is not on this branch, so `tokens.css` defines `--u-map-teal: #1f7a8c` (the palette amendment's value, same as the perimeter) plus `--u-teal-soft: #e7f1f3` and `--u-teal-ink: #14505c` for the pill. `src/design/brand.ts` reads the theme by key: while the token is absent the CSS literal applies (verified here); once Agent B's `theme.accentTeal` lands, `Home` copies it onto `:root` as `--u-map-teal`, so the mark, the dot, the pill and the skyline follow the map's calibrated value with no follow-up edit. The token path is verified only against a mocked theme in a unit test — the real token is not on this branch.
+
+**Surfaces, targets, focus (measured in Chromium at 1280×800 / 1024×768 / 390×844, DPR 1, `getComputedStyle` + `getBoundingClientRect`; E's `uiContrast` algorithm).**
+- Pill: 132×24 px, text 12 px semibold, `rgb(20,80,92)` on `rgb(231,241,243)` = **7.84:1** (the raw teal `#1f7a8c` would be 4.33:1 on that fill, hence the darker ink; on white the teal is 4.98:1).
+- Text contrast in the card and lists: minimum **5.07:1** (the muted `#6e6e73` eyebrow / hint / toggle text), body text 16.83:1; every value ≥ 4.5:1. The skyline and the mark are decoration (WCAG 1.4.11 exempts pure decoration and logotypes) and are hidden from assistive technology.
+- Targets: scope-card, council and key-centres toggles 44 px tall; council and centre rows 54.6 px; council filter 44 px; logo link 119.6×44; sheet toggle 390×53; map zoom buttons 44×44 (B's, unchanged). Nothing below 44 px.
+- Focus: the global `:focus-visible` ring (2 px solid `rgb(26,92,255)`, offset 2 px) shows on the scope toggle when reached from the keyboard (`r2-1280x800-legend-open.png`).
+- Logical CSS properties only; no new transition or animation (the reduced-motion kill-switch is untouched); white / soft-white surfaces, existing hairlines and the existing two-layer shadow — no new border or shadow token.
+- Panel height: at **1280×800** the opening panel is 708 px of content in a 708 px cap — fits, no scroll. At **1024×768** the content is 708 px in a 680 px cap: the panel scrolls by 28 px and "Data & methodology" is the row below the fold (before this round the same panel had 12 px of headroom; the band + pill account for the rest). The phone sheet scrolls by design.
+
+### Commands run and results (final tree `f018ef6`)
+
+- `npm run lint` — 152 files, **0 errors, 0 warnings**, exit 0.
+- `npm test` — **45 files, 413 passed, 1 skipped**, exit 0 (this PR adds 10 tests: `brand.test.tsx` ×5, `scopeCard.test.tsx` ×5).
+- `npm run build` — ok (`index` 400.42 kB / 122.46 kB gzip; `MapCanvas` 1,088.81 kB / 289.56 kB gzip).
+- `E2E_PORT=4187 npx playwright test --project=chromium-desktop --project=chromium-phone` (Playwright's own server on 4187): **54 passed, 3 skipped, 1 failed** (6.8 min). The same command on the base commit `0c6a432`: **54 passed, 3 skipped, 1 failed** (5.6 min). The one failure is the same test on both — `budget.e2e.ts` "main content is within 6 s" on `chromium-phone` (branch 15456 ms, base 8324 ms in the full runs). **Regression: none. Superseded / known: 1** — the budget gate that already fails on `main` (session 2, REQUEST 1). Because the two full-run numbers differ, the gate was re-run alone, alternating branch and base, twice each: branch **7012 / 7984 ms**, base **7509 / 8557 ms** — the branch is not slower than the base; the full-run spread is sandbox load (load average ≈ 3.6 on 2 CPUs while other lanes ran). Skips are by design: the desktop budget gate, the desktop copy of the phone-only target gate, the phone station gate.
+- Evidence capture (`node /tmp/c3/evidence.mjs`, a scratch Playwright script against `serve.mjs --port 4187`): 0 uncaught page errors. Console: 6 errors per page, identical on the base — MapLibre `layers[8]/[9]: source "water" not found`, `layers[10]: source "parks" not found` (the regression Agent B fixes this round) and 404s for the optional `/data/central-city-context.geojson` and `/data/central-precincts.geojson` (absent on `main`, fail-closed by design).
+
+### Evidence (`docs/progress/evidence/C-UI-SHELL/r2/`, Chromium 1.66.1, DPR 1, commit `f018ef6`, each < 400 KB, largest 302.7 KB)
+
+`r2-1280x800-opening` (the scope card is open at the opening view, so this is also "legend open"), `r2-1280x800-legend-open` (after a keyboard collapse / re-open: focus ring on the toggle), `r2-1280x800-council-index`, `r2-1280x800-key-centres`, `r2-1024x768-opening`, `r2-1024x768-key-centres` (the panel at its cap), `r2-390x844-opening` (collapsed peek), `r2-390x844-legend-open` (sheet expanded), `r2-390x844-council-index`, `r2-390x844-key-centres`. The round's set lives in the `r2/` subfolder so the folder keeps AGENT-RULES §4's limit of 10 files per folder; the session-2 `real-*.png` set (the before state) stays beside it. The 1024×768 "legend open" and "council index" captures were taken and left out for the same limit — they match the 1280×800 ones apart from the cap.
+
+No geographic claim is made from any screenshot; the skyline is an abstract illustration with no landmark, label or data.
+
+### Commits and pull request
+
+`0922622` ui: teal logo mark, brand dot, skyline band and council-areas pill · `f018ef6` tests: brand teal bridge, logo mark, skyline band and pill; pin map.resetView and map.lockOutsideCoverage · evidence + this report: see the PR. PR: `gh pr create --base integration/visual-fidelity --head agent/c-ui-fidelity` — URL in the final report.
+
+### REQUESTs
+
+- **REQUEST orchestrator (merge check):** after Agent B's PR lands, confirm `theme.accentTeal` exists in `src/map/theme.ts`; `src/design/brand.ts` then publishes it as `--u-map-teal` on `:root` automatically. If B's value is not `#1f7a8c`, the pill's `--u-teal-soft` / `--u-teal-ink` tints in `tokens.css` should be re-derived to keep ≥ 4.5:1.
+- **REQUEST Agent B:** `map.resetView` and `map.lockOutsideCoverage` are in `src/i18n/en.ts` for `t()`; nothing else in the shell needs to change for them.
+- **REQUEST orchestrator (optional, panel cap at 1024×768):** the opening panel now scrolls by 28 px at 1024×768. If that is unwanted, the band can drop to 44 px (`ui.css .u-skyband`) at the cost of a shorter strip; I kept 52 px for legibility of the silhouette.
+
+### Risks and follow-up
+
+- The pill appears ~1.5 s after load with the rest of the scope data (deferred load, unchanged); the band is drawn from first paint.
+- The `brandTeal` token path is unit-tested with a mocked theme only (see above).
+- Browser coverage: all measurements and screenshots are Chromium only (WebKit / Firefox projects not run this session).
+
+### Next step once upstream PRs merge
+
+Merge `origin/integration/visual-fidelity` into `agent/c-ui-fidelity`; confirm in Chromium that `--u-map-teal` on `:root` equals `theme.accentTeal`; re-run lint, test, build and the two Chromium projects; re-capture the `r2/` set on the merged tree (the map behind the shell will have changed).
