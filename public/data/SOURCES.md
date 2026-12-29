@@ -15,6 +15,7 @@ Licence summaries; the licence text governs.
 | streets/ | OpenStreetMap contributors | Ways with a highway tag in the CBD and Southbank | ODbL 1.0 | https://api.openstreetmap.org/api/0.6/map |
 | stations.geojson | OpenStreetMap contributors | Railway stations in the CBD and Southbank (railway=station nodes and ways) | ODbL 1.0 | https://api.openstreetmap.org/api/0.6/map |
 | landmarks.geojson | OpenStreetMap contributors | Landmarks in the CBD and Southbank (attractions, museums, galleries, markets, monuments, places of worship; up to 80 best-known places) | ODbL 1.0 | https://api.openstreetmap.org/api/0.6/map |
+| rent.json | Homes Victoria, Victorian Government (Department of Families, Fairness and Housing) | Moving annual median rent by suburb and town, June quarter 2026 (sheet "All properties"); the report groups suburbs, so each of the 110 Melbourne rows is matched to the map's suburbIds by one table — the suburb is named in the row, shares its postcode, or is adjacent (an estimate) — recorded in the PR that ships the file | CC BY 4.0 | https://www.dffh.vic.gov.au/moving-annual-median-rent-suburb-and-town-june-quarter-2026 |
 
 Attribution requested by the licences, shown in the app footer:
 
@@ -22,6 +23,7 @@ Attribution requested by the licences, shown in the app footer:
 - "Metropolitan Activity Centre markers: © The State of Victoria, Department of Transport and Planning 2026 (Vicmap Planning — activity centre zones), CC BY 4.0; centre names and status from Plan for Victoria (Victorian Government, 2025)"
 - "Melbourne central city marker: interior point of the bounded locality Melbourne, © The State of Victoria, Department of Energy, Environment and Climate Action 2026 (Vicmap Admin), CC BY 4.0 — a label anchor, not a central-city boundary"
 - "Water and parks: Vicmap (© The State of Victoria, Department of Energy, Environment and Climate Action 2026), CC BY 4.0"
+- "Median rent: Homes Victoria, Victorian Government (Moving annual median rent by suburb and town, June quarter 2026), CC BY 4.0"
 - "Streets, stations, landmarks and bays: © OpenStreetMap contributors, ODbL"
 - "CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary"
 

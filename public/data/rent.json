@@ -1,0 +1,2178 @@
+{
+  "date": "2026-06-30",
+  "measure": "all-dwellings",
+  "source": "https://www.dffh.vic.gov.au/moving-annual-median-rent-suburb-and-town-june-quarter-2026",
+  "publisher": "Homes Victoria, Victorian Government",
+  "licence": "CC BY 4.0",
+  "generated": "2026-12-29T05:18:46.000Z",
+  "suburbs": {
+    "abbotsford": {
+      "median": 650,
+      "count": 1525
+    },
+    "aberfeldie": {
+      "median": 585,
+      "count": 1444
+    },
+    "aintree": {
+      "median": 440,
+      "count": 3864
+    },
+    "airport-west": {
+      "median": 575,
+      "count": 1097
+    },
+    "albanvale": {
+      "median": 480,
+      "count": 1500
+    },
+    "albert-park": {
+      "median": 695,
+      "count": 546
+    },
+    "albion": {
+      "median": 490,
+      "count": 1467
+    },
+    "alphington": {
+      "median": 585,
+      "count": 693
+    },
+    "altona": {
+      "median": 560,
+      "count": 4196
+    },
+    "altona-meadows": {
+      "median": 560,
+      "count": 4196
+    },
+    "altona-north": {
+      "median": 560,
+      "count": 4196
+    },
+    "ardeer": {
+      "median": 480,
+      "count": 1500
+    },
+    "armadale": {
+      "median": 650,
+      "count": 550
+    },
+    "arthurs-creek": {
+      "median": 663,
+      "count": 454
+    },
+    "arthurs-seat": {
+      "median": 600,
+      "count": 1501
+    },
+    "ascot-vale": {
+      "median": 585,
+      "count": 1444
+    },
+    "ashburton": {
+      "median": 700,
+      "count": 819
+    },
+    "ashwood": {
+      "median": 700,
+      "count": 819
+    },
+    "aspendale": {
+      "median": 630,
+      "count": 960
+    },
+    "aspendale-gardens": {
+      "median": 630,
+      "count": 960
+    },
+    "attwood": {
+      "median": 550,
+      "count": 497
+    },
+    "avondale-heights": {
+      "median": 575,
+      "count": 1097
+    },
+    "avonsleigh": {
+      "median": 550,
+      "count": 1969
+    },
+    "badger-creek": {
+      "median": 600,
+      "count": 619
+    },
+    "balaclava": {
+      "median": 575,
+      "count": 1325
+    },
+    "balnarring": {
+      "median": 600,
+      "count": 1501
+    },
+    "balnarring-beach": {
+      "median": 600,
+      "count": 1501
+    },
+    "balwyn": {
+      "median": 750,
+      "count": 781
+    },
+    "balwyn-north": {
+      "median": 750,
+      "count": 781
+    },
+    "bangholme": {
+      "median": 530,
+      "count": 1552
+    },
+    "baxter": {
+      "median": 730,
+      "count": 842
+    },
+    "bayles": {
+      "median": 550,
+      "count": 1969
+    },
+    "bayswater": {
+      "median": 590,
+      "count": 432
+    },
+    "bayswater-north": {
+      "median": 590,
+      "count": 432
+    },
+    "beaconsfield": {
+      "median": 600,
+      "count": 2376
+    },
+    "beaconsfield-upper": {
+      "median": 600,
+      "count": 2376
+    },
+    "beaumaris": {
+      "median": 800,
+      "count": 896
+    },
+    "beenak": {
+      "median": 600,
+      "count": 619
+    },
+    "belgrave": {
+      "median": 600,
+      "count": 619
+    },
+    "belgrave-heights": {
+      "median": 600,
+      "count": 619
+    },
+    "belgrave-south": {
+      "median": 600,
+      "count": 619
+    },
+    "bellfield-greater-melbourne": {
+      "median": 600,
+      "count": 1349
+    },
+    "bend-of-islands": {
+      "median": 663,
+      "count": 454
+    },
+    "bentleigh": {
+      "median": 720,
+      "count": 1847
+    },
+    "bentleigh-east": {
+      "median": 720,
+      "count": 1847
+    },
+    "berwick": {
+      "median": 600,
+      "count": 2376
+    },
+    "beveridge": {
+      "median": 520,
+      "count": 3731
+    },
+    "big-pats-creek": {
+      "median": 600,
+      "count": 619
+    },
+    "bittern": {
+      "median": 600,
+      "count": 523
+    },
+    "black-rock": {
+      "median": 800,
+      "count": 896
+    },
+    "blackburn": {
+      "median": 640,
+      "count": 757
+    },
+    "blackburn-north": {
+      "median": 640,
+      "count": 757
+    },
+    "blackburn-south": {
+      "median": 640,
+      "count": 757
+    },
+    "blairgowrie": {
+      "median": 600,
+      "count": 1501
+    },
+    "blind-bight": {
+      "median": 590,
+      "count": 5190
+    },
+    "bonbeach": {
+      "median": 630,
+      "count": 960
+    },
+    "boneo": {
+      "median": 600,
+      "count": 1501
+    },
+    "bonnie-brook": {
+      "median": 440,
+      "count": 3864
+    },
+    "boronia": {
+      "median": 580,
+      "count": 555
+    },
+    "botanic-ridge": {
+      "median": 590,
+      "count": 5190
+    },
+    "box-hill": {
+      "median": 630,
+      "count": 2546
+    },
+    "box-hill-north": {
+      "median": 630,
+      "count": 2546
+    },
+    "box-hill-south": {
+      "median": 630,
+      "count": 2546
+    },
+    "braybrook": {
+      "median": 560,
+      "count": 1203
+    },
+    "briar-hill": {
+      "median": 575,
+      "count": 2156
+    },
+    "brighton": {
+      "median": 893,
+      "count": 738
+    },
+    "brighton-east": {
+      "median": 900,
+      "count": 337
+    },
+    "broadmeadows": {
+      "median": 530,
+      "count": 1863
+    },
+    "brookfield": {
+      "median": 440,
+      "count": 3864
+    },
+    "brooklyn": {
+      "median": 560,
+      "count": 1203
+    },
+    "brunswick": {
+      "median": 640,
+      "count": 1820
+    },
+    "brunswick-east": {
+      "median": 620,
+      "count": 903
+    },
+    "brunswick-west": {
+      "median": 525,
+      "count": 916
+    },
+    "bulla": {
+      "median": 530,
+      "count": 1270
+    },
+    "bulleen": {
+      "median": 700,
+      "count": 1651
+    },
+    "bundoora": {
+      "median": 575,
+      "count": 2156
+    },
+    "bunyip": {
+      "median": 550,
+      "count": 1969
+    },
+    "bunyip-north": {
+      "median": 550,
+      "count": 1969
+    },
+    "burnley": {
+      "median": 670,
+      "count": 2368
+    },
+    "burnside": {
+      "median": 440,
+      "count": 3864
+    },
+    "burnside-heights": {
+      "median": 440,
+      "count": 3864
+    },
+    "burwood": {
+      "median": 700,
+      "count": 819
+    },
+    "burwood-east": {
+      "median": 680,
+      "count": 881
+    },
+    "cairnlea": {
+      "median": 480,
+      "count": 1500
+    },
+    "caldermeade": {
+      "median": 550,
+      "count": 1969
+    },
+    "cambarville": {
+      "median": 600,
+      "count": 619
+    },
+    "camberwell": {
+      "median": 680,
+      "count": 1331
+    },
+    "campbellfield": {
+      "median": 530,
+      "count": 1863
+    },
+    "cannons-creek": {
+      "median": 590,
+      "count": 5190
+    },
+    "canterbury": {
+      "median": 680,
+      "count": 533
+    },
+    "cape-schanck": {
+      "median": 600,
+      "count": 1501
+    },
+    "capel-sound": {
+      "median": 600,
+      "count": 1501
+    },
+    "cardinia": {
+      "median": 550,
+      "count": 1969
+    },
+    "carlton": {
+      "median": 649,
+      "count": 2461
+    },
+    "carlton-north": {
+      "median": 763,
+      "count": 348
+    },
+    "carnegie": {
+      "median": 590,
+      "count": 1004
+    },
+    "caroline-springs": {
+      "median": 440,
+      "count": 3864
+    },
+    "carrum": {
+      "median": 630,
+      "count": 960
+    },
+    "carrum-downs": {
+      "median": 580,
+      "count": 1468
+    },
+    "catani": {
+      "median": 550,
+      "count": 1969
+    },
+    "caulfield": {
+      "median": 690,
+      "count": 2278
+    },
+    "caulfield-east": {
+      "median": 690,
+      "count": 2278
+    },
+    "caulfield-north": {
+      "median": 690,
+      "count": 2278
+    },
+    "caulfield-south": {
+      "median": 690,
+      "count": 2278
+    },
+    "chadstone": {
+      "median": 640,
+      "count": 935
+    },
+    "chelsea": {
+      "median": 630,
+      "count": 960
+    },
+    "chelsea-heights": {
+      "median": 630,
+      "count": 960
+    },
+    "cheltenham": {
+      "median": 650,
+      "count": 1504
+    },
+    "chirnside-park": {
+      "median": 625,
+      "count": 1625
+    },
+    "christmas-hills": {
+      "median": 663,
+      "count": 454
+    },
+    "chum-creek": {
+      "median": 600,
+      "count": 619
+    },
+    "clarinda": {
+      "median": 599,
+      "count": 1451
+    },
+    "clarkefield": {
+      "median": 530,
+      "count": 1270
+    },
+    "clayton": {
+      "median": 630,
+      "count": 1999
+    },
+    "clayton-south": {
+      "median": 599,
+      "count": 1451
+    },
+    "clematis": {
+      "median": 550,
+      "count": 1969
+    },
+    "clifton-hill": {
+      "median": 750,
+      "count": 787
+    },
+    "clyde": {
+      "median": 590,
+      "count": 5190
+    },
+    "clyde-north": {
+      "median": 590,
+      "count": 5190
+    },
+    "cobblebank": {
+      "median": 440,
+      "count": 3864
+    },
+    "coburg": {
+      "median": 620,
+      "count": 1125
+    },
+    "coburg-north": {
+      "median": 560,
+      "count": 938
+    },
+    "cockatoo": {
+      "median": 550,
+      "count": 1969
+    },
+    "cocoroc": {
+      "median": 485,
+      "count": 11627
+    },
+    "coldstream": {
+      "median": 625,
+      "count": 1625
+    },
+    "collingwood": {
+      "median": 650,
+      "count": 1525
+    },
+    "coolaroo": {
+      "median": 530,
+      "count": 1863
+    },
+    "cora-lynn": {
+      "median": 550,
+      "count": 1969
+    },
+    "cottles-bridge": {
+      "median": 663,
+      "count": 454
+    },
+    "craigieburn": {
+      "median": 520,
+      "count": 3731
+    },
+    "cranbourne": {
+      "median": 590,
+      "count": 5190
+    },
+    "cranbourne-east": {
+      "median": 590,
+      "count": 5190
+    },
+    "cranbourne-north": {
+      "median": 590,
+      "count": 5190
+    },
+    "cranbourne-south": {
+      "median": 590,
+      "count": 5190
+    },
+    "cranbourne-west": {
+      "median": 590,
+      "count": 5190
+    },
+    "cremorne": {
+      "median": 670,
+      "count": 2368
+    },
+    "crib-point": {
+      "median": 600,
+      "count": 523
+    },
+    "croydon": {
+      "median": 625,
+      "count": 1625
+    },
+    "croydon-hills": {
+      "median": 625,
+      "count": 1625
+    },
+    "croydon-north": {
+      "median": 625,
+      "count": 1625
+    },
+    "croydon-south": {
+      "median": 625,
+      "count": 1625
+    },
+    "dallas": {
+      "median": 530,
+      "count": 1863
+    },
+    "dalmore": {
+      "median": 590,
+      "count": 5190
+    },
+    "dandenong": {
+      "median": 530,
+      "count": 1552
+    },
+    "dandenong-north": {
+      "median": 550,
+      "count": 1017
+    },
+    "dandenong-south": {
+      "median": 530,
+      "count": 1552
+    },
+    "deanside": {
+      "median": 440,
+      "count": 3864
+    },
+    "deepdene": {
+      "median": 750,
+      "count": 781
+    },
+    "deer-park": {
+      "median": 480,
+      "count": 1500
+    },
+    "delahey": {
+      "median": 500,
+      "count": 4590
+    },
+    "derrimut": {
+      "median": 480,
+      "count": 1500
+    },
+    "devon-meadows": {
+      "median": 590,
+      "count": 5190
+    },
+    "dewhurst": {
+      "median": 550,
+      "count": 1969
+    },
+    "diamond-creek": {
+      "median": 663,
+      "count": 454
+    },
+    "diggers-rest": {
+      "median": 530,
+      "count": 1270
+    },
+    "dingley-village": {
+      "median": 600,
+      "count": 961
+    },
+    "dixons-creek": {
+      "median": 600,
+      "count": 619
+    },
+    "docklands": {
+      "median": 730,
+      "count": 3032
+    },
+    "don-valley": {
+      "median": 625,
+      "count": 1625
+    },
+    "doncaster": {
+      "median": 700,
+      "count": 1651
+    },
+    "doncaster-east": {
+      "median": 750,
+      "count": 859
+    },
+    "donnybrook": {
+      "median": 520,
+      "count": 3731
+    },
+    "donvale": {
+      "median": 750,
+      "count": 859
+    },
+    "doreen": {
+      "median": 540,
+      "count": 1864
+    },
+    "doveton": {
+      "median": 599,
+      "count": 1451
+    },
+    "dromana": {
+      "median": 600,
+      "count": 1501
+    },
+    "eaglemont": {
+      "median": 600,
+      "count": 810
+    },
+    "east-melbourne": {
+      "median": 672,
+      "count": 430
+    },
+    "east-warburton": {
+      "median": 600,
+      "count": 619
+    },
+    "eden-park": {
+      "median": 530,
+      "count": 3044
+    },
+    "edithvale": {
+      "median": 630,
+      "count": 960
+    },
+    "elsternwick": {
+      "median": 615,
+      "count": 549
+    },
+    "eltham": {
+      "median": 663,
+      "count": 454
+    },
+    "eltham-north": {
+      "median": 663,
+      "count": 454
+    },
+    "elwood": {
+      "median": 615,
+      "count": 1112
+    },
+    "emerald": {
+      "median": 550,
+      "count": 1969
+    },
+    "endeavour-hills": {
+      "median": 550,
+      "count": 1017
+    },
+    "epping": {
+      "median": 540,
+      "count": 1864
+    },
+    "essendon": {
+      "median": 565,
+      "count": 1757
+    },
+    "essendon-fields": {
+      "median": 565,
+      "count": 1757
+    },
+    "essendon-north": {
+      "median": 565,
+      "count": 1757
+    },
+    "essendon-west": {
+      "median": 585,
+      "count": 1444
+    },
+    "eumemmerring": {
+      "median": 550,
+      "count": 1017
+    },
+    "exford": {
+      "median": 440,
+      "count": 3864
+    },
+    "eynesbury": {
+      "median": 440,
+      "count": 3864
+    },
+    "fairfield": {
+      "median": 585,
+      "count": 693
+    },
+    "fawkner": {
+      "median": 550,
+      "count": 1676
+    },
+    "fernshaw": {
+      "median": 600,
+      "count": 619
+    },
+    "ferntree-gully": {
+      "median": 615,
+      "count": 429
+    },
+    "ferny-creek": {
+      "median": 600,
+      "count": 619
+    },
+    "fieldstone": {
+      "median": 440,
+      "count": 3864
+    },
+    "fingal": {
+      "median": 600,
+      "count": 1501
+    },
+    "fitzroy": {
+      "median": 700,
+      "count": 566
+    },
+    "fitzroy-north": {
+      "median": 750,
+      "count": 787
+    },
+    "flemington": {
+      "median": 600,
+      "count": 1978
+    },
+    "flinders": {
+      "median": 600,
+      "count": 523
+    },
+    "footscray": {
+      "median": 545,
+      "count": 1708
+    },
+    "forest-hill": {
+      "median": 680,
+      "count": 881
+    },
+    "frankston": {
+      "median": 580,
+      "count": 1959
+    },
+    "frankston-north": {
+      "median": 580,
+      "count": 1959
+    },
+    "frankston-south": {
+      "median": 580,
+      "count": 1959
+    },
+    "fraser-rise": {
+      "median": 440,
+      "count": 3864
+    },
+    "gardenvale": {
+      "median": 615,
+      "count": 549
+    },
+    "garfield": {
+      "median": 550,
+      "count": 1969
+    },
+    "garfield-north": {
+      "median": 550,
+      "count": 1969
+    },
+    "gembrook": {
+      "median": 550,
+      "count": 1969
+    },
+    "gilderoy": {
+      "median": 600,
+      "count": 619
+    },
+    "gisborne": {
+      "median": 530,
+      "count": 1270
+    },
+    "gladstone-park": {
+      "median": 550,
+      "count": 497
+    },
+    "gladysdale": {
+      "median": 600,
+      "count": 619
+    },
+    "glen-huntly": {
+      "median": 590,
+      "count": 705
+    },
+    "glen-iris": {
+      "median": 680,
+      "count": 1331
+    },
+    "glen-waverley": {
+      "median": 730,
+      "count": 1843
+    },
+    "glenroy": {
+      "median": 550,
+      "count": 1676
+    },
+    "gowanbrae": {
+      "median": 550,
+      "count": 1676
+    },
+    "grangefields": {
+      "median": 440,
+      "count": 3864
+    },
+    "greensborough": {
+      "median": 575,
+      "count": 2156
+    },
+    "greenvale": {
+      "median": 520,
+      "count": 3731
+    },
+    "gruyere": {
+      "median": 600,
+      "count": 619
+    },
+    "guys-hill": {
+      "median": 600,
+      "count": 2376
+    },
+    "hadfield": {
+      "median": 560,
+      "count": 938
+    },
+    "hallam": {
+      "median": 550,
+      "count": 1017
+    },
+    "hampton": {
+      "median": 800,
+      "count": 896
+    },
+    "hampton-east": {
+      "median": 800,
+      "count": 896
+    },
+    "hampton-park": {
+      "median": 580,
+      "count": 1980
+    },
+    "harkaway": {
+      "median": 600,
+      "count": 2376
+    },
+    "harkness": {
+      "median": 440,
+      "count": 3864
+    },
+    "hastings": {
+      "median": 600,
+      "count": 523
+    },
+    "hawthorn": {
+      "median": 580,
+      "count": 1297
+    },
+    "hawthorn-east": {
+      "median": 625,
+      "count": 821
+    },
+    "healesville": {
+      "median": 600,
+      "count": 619
+    },
+    "heath-hill": {
+      "median": 550,
+      "count": 1969
+    },
+    "heatherton": {
+      "median": 650,
+      "count": 1504
+    },
+    "heathmont": {
+      "median": 590,
+      "count": 1113
+    },
+    "heidelberg": {
+      "median": 600,
+      "count": 1349
+    },
+    "heidelberg-heights": {
+      "median": 600,
+      "count": 1349
+    },
+    "heidelberg-west": {
+      "median": 600,
+      "count": 1349
+    },
+    "highett": {
+      "median": 650,
+      "count": 1504
+    },
+    "hillside-greater-melbourne": {
+      "median": 500,
+      "count": 4590
+    },
+    "hmas-cerberus": {
+      "median": 600,
+      "count": 523
+    },
+    "hoddles-creek": {
+      "median": 600,
+      "count": 619
+    },
+    "hoppers-crossing": {
+      "median": 485,
+      "count": 11627
+    },
+    "hughesdale": {
+      "median": 590,
+      "count": 705
+    },
+    "humevale": {
+      "median": 530,
+      "count": 3044
+    },
+    "huntingdale": {
+      "median": 640,
+      "count": 935
+    },
+    "hurstbridge": {
+      "median": 575,
+      "count": 2156
+    },
+    "iona": {
+      "median": 550,
+      "count": 1969
+    },
+    "ivanhoe": {
+      "median": 600,
+      "count": 810
+    },
+    "ivanhoe-east": {
+      "median": 600,
+      "count": 810
+    },
+    "jacana": {
+      "median": 550,
+      "count": 497
+    },
+    "junction-village": {
+      "median": 590,
+      "count": 5190
+    },
+    "kalkallo": {
+      "median": 520,
+      "count": 3731
+    },
+    "kallista": {
+      "median": 600,
+      "count": 619
+    },
+    "kalorama": {
+      "median": 600,
+      "count": 619
+    },
+    "kangaroo-ground": {
+      "median": 663,
+      "count": 454
+    },
+    "kealba": {
+      "median": 480,
+      "count": 1500
+    },
+    "keilor": {
+      "median": 650,
+      "count": 39
+    },
+    "keilor-downs": {
+      "median": 500,
+      "count": 4590
+    },
+    "keilor-east": {
+      "median": 575,
+      "count": 1097
+    },
+    "keilor-lodge": {
+      "median": 650,
+      "count": 39
+    },
+    "keilor-north": {
+      "median": 650,
+      "count": 39
+    },
+    "keilor-park": {
+      "median": 575,
+      "count": 1097
+    },
+    "kensington": {
+      "median": 600,
+      "count": 1978
+    },
+    "kew": {
+      "median": 700,
+      "count": 782
+    },
+    "kew-east": {
+      "median": 700,
+      "count": 782
+    },
+    "keysborough": {
+      "median": 530,
+      "count": 1031
+    },
+    "kilsyth": {
+      "median": 590,
+      "count": 432
+    },
+    "kilsyth-south": {
+      "median": 590,
+      "count": 432
+    },
+    "kinglake": {
+      "median": 530,
+      "count": 3044
+    },
+    "kinglake-west": {
+      "median": 530,
+      "count": 3044
+    },
+    "kings-park": {
+      "median": 480,
+      "count": 1500
+    },
+    "kingsbury": {
+      "median": 575,
+      "count": 2156
+    },
+    "kingsville": {
+      "median": 650,
+      "count": 1008
+    },
+    "knoxfield": {
+      "median": 660,
+      "count": 381
+    },
+    "koo-wee-rup": {
+      "median": 550,
+      "count": 1969
+    },
+    "koo-wee-rup-north": {
+      "median": 550,
+      "count": 1969
+    },
+    "kooyong": {
+      "median": 650,
+      "count": 421
+    },
+    "kurunjang": {
+      "median": 440,
+      "count": 3864
+    },
+    "lalor": {
+      "median": 510,
+      "count": 1028
+    },
+    "lang-lang": {
+      "median": 550,
+      "count": 1969
+    },
+    "lang-lang-east": {
+      "median": 550,
+      "count": 1969
+    },
+    "langwarrin": {
+      "median": 580,
+      "count": 1468
+    },
+    "langwarrin-south": {
+      "median": 580,
+      "count": 1468
+    },
+    "launching-place": {
+      "median": 600,
+      "count": 619
+    },
+    "laverton": {
+      "median": 560,
+      "count": 4196
+    },
+    "laverton-north": {
+      "median": 560,
+      "count": 4196
+    },
+    "lilydale": {
+      "median": 625,
+      "count": 1625
+    },
+    "little-river": {
+      "median": 485,
+      "count": 11627
+    },
+    "longwarry": {
+      "median": 550,
+      "count": 1969
+    },
+    "longwarry-north": {
+      "median": 550,
+      "count": 1969
+    },
+    "lower-plenty": {
+      "median": 575,
+      "count": 2156
+    },
+    "lynbrook": {
+      "median": 590,
+      "count": 5190
+    },
+    "lyndhurst": {
+      "median": 590,
+      "count": 5190
+    },
+    "lysterfield": {
+      "median": 615,
+      "count": 429
+    },
+    "lysterfield-south": {
+      "median": 615,
+      "count": 429
+    },
+    "macclesfield": {
+      "median": 550,
+      "count": 1969
+    },
+    "macleod": {
+      "median": 600,
+      "count": 1349
+    },
+    "maidstone": {
+      "median": 560,
+      "count": 1203
+    },
+    "main-ridge": {
+      "median": 600,
+      "count": 1501
+    },
+    "malvern": {
+      "median": 650,
+      "count": 421
+    },
+    "malvern-east": {
+      "median": 632,
+      "count": 829
+    },
+    "mambourin": {
+      "median": 485,
+      "count": 11627
+    },
+    "manor-lakes": {
+      "median": 485,
+      "count": 11627
+    },
+    "maribyrnong": {
+      "median": 600,
+      "count": 1978
+    },
+    "maryknoll": {
+      "median": 550,
+      "count": 1969
+    },
+    "matlock": {
+      "median": 600,
+      "count": 619
+    },
+    "mccrae": {
+      "median": 600,
+      "count": 1501
+    },
+    "mckinnon": {
+      "median": 720,
+      "count": 1847
+    },
+    "mcmahons-creek": {
+      "median": 600,
+      "count": 619
+    },
+    "meadow-heights": {
+      "median": 530,
+      "count": 1863
+    },
+    "melbourne": {
+      "median": 680,
+      "count": 13183
+    },
+    "melbourne-airport": {
+      "median": 550,
+      "count": 497
+    },
+    "melton": {
+      "median": 440,
+      "count": 3864
+    },
+    "melton-south": {
+      "median": 440,
+      "count": 3864
+    },
+    "melton-west": {
+      "median": 440,
+      "count": 3864
+    },
+    "mentone": {
+      "median": 600,
+      "count": 961
+    },
+    "menzies-creek": {
+      "median": 600,
+      "count": 619
+    },
+    "mernda": {
+      "median": 540,
+      "count": 1864
+    },
+    "merricks": {
+      "median": 600,
+      "count": 1501
+    },
+    "merricks-beach": {
+      "median": 600,
+      "count": 1501
+    },
+    "merricks-north": {
+      "median": 600,
+      "count": 1501
+    },
+    "mickleham": {
+      "median": 520,
+      "count": 3731
+    },
+    "middle-park": {
+      "median": 695,
+      "count": 546
+    },
+    "mill-park": {
+      "median": 540,
+      "count": 1864
+    },
+    "millgrove": {
+      "median": 600,
+      "count": 619
+    },
+    "mitcham": {
+      "median": 620,
+      "count": 696
+    },
+    "modella": {
+      "median": 550,
+      "count": 1969
+    },
+    "monbulk": {
+      "median": 625,
+      "count": 1625
+    },
+    "monomeith": {
+      "median": 550,
+      "count": 1969
+    },
+    "mont-albert": {
+      "median": 680,
+      "count": 533
+    },
+    "mont-albert-north": {
+      "median": 680,
+      "count": 533
+    },
+    "montmorency": {
+      "median": 663,
+      "count": 454
+    },
+    "montrose": {
+      "median": 600,
+      "count": 619
+    },
+    "moonee-ponds": {
+      "median": 585,
+      "count": 1444
+    },
+    "moorabbin": {
+      "median": 650,
+      "count": 1504
+    },
+    "moorabbin-airport": {
+      "median": 600,
+      "count": 961
+    },
+    "moorooduc": {
+      "median": 600,
+      "count": 1501
+    },
+    "mooroolbark": {
+      "median": 625,
+      "count": 1625
+    },
+    "mordialloc": {
+      "median": 600,
+      "count": 961
+    },
+    "mornington": {
+      "median": 730,
+      "count": 842
+    },
+    "mount-burnett": {
+      "median": 550,
+      "count": 1969
+    },
+    "mount-cottrell": {
+      "median": 440,
+      "count": 3864
+    },
+    "mount-dandenong": {
+      "median": 600,
+      "count": 619
+    },
+    "mount-eliza": {
+      "median": 730,
+      "count": 842
+    },
+    "mount-evelyn": {
+      "median": 625,
+      "count": 1625
+    },
+    "mount-martha": {
+      "median": 600,
+      "count": 1501
+    },
+    "mount-toolebewong": {
+      "median": 600,
+      "count": 619
+    },
+    "mount-waverley": {
+      "median": 730,
+      "count": 800
+    },
+    "mulgrave": {
+      "median": 730,
+      "count": 1843
+    },
+    "murrumbeena": {
+      "median": 590,
+      "count": 705
+    },
+    "nangana": {
+      "median": 550,
+      "count": 1969
+    },
+    "nar-nar-goon": {
+      "median": 550,
+      "count": 1969
+    },
+    "nar-nar-goon-north": {
+      "median": 550,
+      "count": 1969
+    },
+    "narre-warren": {
+      "median": 580,
+      "count": 1980
+    },
+    "narre-warren-east": {
+      "median": 580,
+      "count": 1980
+    },
+    "narre-warren-north": {
+      "median": 580,
+      "count": 1980
+    },
+    "narre-warren-south": {
+      "median": 580,
+      "count": 1980
+    },
+    "newport": {
+      "median": 650,
+      "count": 783
+    },
+    "niddrie": {
+      "median": 575,
+      "count": 1097
+    },
+    "noble-park": {
+      "median": 530,
+      "count": 1031
+    },
+    "noble-park-north": {
+      "median": 530,
+      "count": 1031
+    },
+    "north-melbourne": {
+      "median": 620,
+      "count": 2914
+    },
+    "north-warrandyte": {
+      "median": 590,
+      "count": 1113
+    },
+    "northcote": {
+      "median": 640,
+      "count": 957
+    },
+    "notting-hill": {
+      "median": 630,
+      "count": 1999
+    },
+    "nunawading": {
+      "median": 620,
+      "count": 696
+    },
+    "nutfield": {
+      "median": 663,
+      "count": 454
+    },
+    "nyora": {
+      "median": 550,
+      "count": 1969
+    },
+    "oak-park": {
+      "median": 550,
+      "count": 1676
+    },
+    "oakleigh": {
+      "median": 640,
+      "count": 935
+    },
+    "oakleigh-east": {
+      "median": 640,
+      "count": 935
+    },
+    "oakleigh-south": {
+      "median": 640,
+      "count": 935
+    },
+    "officer": {
+      "median": 550,
+      "count": 1969
+    },
+    "officer-south": {
+      "median": 550,
+      "count": 1969
+    },
+    "olinda": {
+      "median": 600,
+      "count": 619
+    },
+    "ormond": {
+      "median": 720,
+      "count": 1847
+    },
+    "pakenham": {
+      "median": 550,
+      "count": 1969
+    },
+    "pakenham-south": {
+      "median": 550,
+      "count": 1969
+    },
+    "pakenham-upper": {
+      "median": 550,
+      "count": 1969
+    },
+    "panton-hill": {
+      "median": 663,
+      "count": 454
+    },
+    "park-orchards": {
+      "median": 590,
+      "count": 1113
+    },
+    "parkdale": {
+      "median": 600,
+      "count": 961
+    },
+    "parkville": {
+      "median": 649,
+      "count": 2461
+    },
+    "parwan": {
+      "median": 440,
+      "count": 3864
+    },
+    "pascoe-vale": {
+      "median": 560,
+      "count": 938
+    },
+    "pascoe-vale-south": {
+      "median": 620,
+      "count": 1125
+    },
+    "patterson-lakes": {
+      "median": 630,
+      "count": 960
+    },
+    "pearcedale": {
+      "median": 590,
+      "count": 5190
+    },
+    "plenty": {
+      "median": 530,
+      "count": 3044
+    },
+    "plumpton": {
+      "median": 440,
+      "count": 3864
+    },
+    "point-cook": {
+      "median": 485,
+      "count": 11627
+    },
+    "point-leo": {
+      "median": 600,
+      "count": 523
+    },
+    "port-melbourne": {
+      "median": 800,
+      "count": 1079
+    },
+    "portsea": {
+      "median": 600,
+      "count": 1501
+    },
+    "powelltown": {
+      "median": 600,
+      "count": 619
+    },
+    "prahran": {
+      "median": 610,
+      "count": 1815
+    },
+    "preston": {
+      "median": 600,
+      "count": 1350
+    },
+    "princes-hill": {
+      "median": 763,
+      "count": 348
+    },
+    "quandong": {
+      "median": 485,
+      "count": 11627
+    },
+    "ravenhall": {
+      "median": 500,
+      "count": 4590
+    },
+    "red-hill": {
+      "median": 600,
+      "count": 1501
+    },
+    "red-hill-south": {
+      "median": 600,
+      "count": 1501
+    },
+    "reefton": {
+      "median": 600,
+      "count": 619
+    },
+    "research": {
+      "median": 663,
+      "count": 454
+    },
+    "reservoir": {
+      "median": 550,
+      "count": 1727
+    },
+    "richmond": {
+      "median": 670,
+      "count": 2368
+    },
+    "ringwood": {
+      "median": 590,
+      "count": 1113
+    },
+    "ringwood-east": {
+      "median": 590,
+      "count": 1113
+    },
+    "ringwood-north": {
+      "median": 590,
+      "count": 1113
+    },
+    "ripponlea": {
+      "median": 615,
+      "count": 549
+    },
+    "rockbank": {
+      "median": 440,
+      "count": 3864
+    },
+    "rosanna": {
+      "median": 600,
+      "count": 1349
+    },
+    "rosebud": {
+      "median": 600,
+      "count": 1501
+    },
+    "rowville": {
+      "median": 660,
+      "count": 381
+    },
+    "roxburgh-park": {
+      "median": 530,
+      "count": 1863
+    },
+    "rye": {
+      "median": 600,
+      "count": 1501
+    },
+    "rythdale": {
+      "median": 550,
+      "count": 1969
+    },
+    "safety-beach": {
+      "median": 600,
+      "count": 1501
+    },
+    "sandhurst": {
+      "median": 580,
+      "count": 1468
+    },
+    "sandringham": {
+      "median": 800,
+      "count": 896
+    },
+    "sassafras": {
+      "median": 600,
+      "count": 619
+    },
+    "scoresby": {
+      "median": 650,
+      "count": 848
+    },
+    "seabrook": {
+      "median": 560,
+      "count": 4196
+    },
+    "seaford": {
+      "median": 580,
+      "count": 1468
+    },
+    "seaholme": {
+      "median": 560,
+      "count": 4196
+    },
+    "seddon": {
+      "median": 650,
+      "count": 1008
+    },
+    "selby": {
+      "median": 600,
+      "count": 619
+    },
+    "seville": {
+      "median": 625,
+      "count": 1625
+    },
+    "seville-east": {
+      "median": 625,
+      "count": 1625
+    },
+    "sherbrooke": {
+      "median": 600,
+      "count": 619
+    },
+    "shoreham": {
+      "median": 600,
+      "count": 523
+    },
+    "silvan": {
+      "median": 625,
+      "count": 1625
+    },
+    "skye": {
+      "median": 590,
+      "count": 5190
+    },
+    "smiths-gully": {
+      "median": 663,
+      "count": 454
+    },
+    "somers": {
+      "median": 600,
+      "count": 523
+    },
+    "somerton": {
+      "median": 530,
+      "count": 1863
+    },
+    "somerville": {
+      "median": 600,
+      "count": 523
+    },
+    "sorrento": {
+      "median": 600,
+      "count": 1501
+    },
+    "south-kingsville": {
+      "median": 650,
+      "count": 783
+    },
+    "south-melbourne": {
+      "median": 695,
+      "count": 1315
+    },
+    "south-morang": {
+      "median": 540,
+      "count": 1864
+    },
+    "south-wharf": {
+      "median": 700,
+      "count": 4524
+    },
+    "south-yarra": {
+      "median": 650,
+      "count": 3195
+    },
+    "southbank": {
+      "median": 700,
+      "count": 4524
+    },
+    "spotswood": {
+      "median": 650,
+      "count": 783
+    },
+    "springvale": {
+      "median": 599,
+      "count": 1451
+    },
+    "springvale-south": {
+      "median": 599,
+      "count": 1451
+    },
+    "st-albans": {
+      "median": 480,
+      "count": 1500
+    },
+    "st-andrews": {
+      "median": 663,
+      "count": 454
+    },
+    "st-andrews-beach": {
+      "median": 600,
+      "count": 1501
+    },
+    "st-helena": {
+      "median": 575,
+      "count": 2156
+    },
+    "st-kilda": {
+      "median": 580,
+      "count": 2524
+    },
+    "st-kilda-east": {
+      "median": 575,
+      "count": 1325
+    },
+    "st-kilda-west": {
+      "median": 695,
+      "count": 546
+    },
+    "steels-creek": {
+      "median": 600,
+      "count": 619
+    },
+    "strathewen": {
+      "median": 663,
+      "count": 454
+    },
+    "strathmore": {
+      "median": 565,
+      "count": 1757
+    },
+    "strathmore-heights": {
+      "median": 565,
+      "count": 1757
+    },
+    "strathtulloh": {
+      "median": 440,
+      "count": 3864
+    },
+    "sunbury": {
+      "median": 530,
+      "count": 1270
+    },
+    "sunshine": {
+      "median": 490,
+      "count": 1467
+    },
+    "sunshine-north": {
+      "median": 490,
+      "count": 1467
+    },
+    "sunshine-west": {
+      "median": 490,
+      "count": 1467
+    },
+    "surrey-hills": {
+      "median": 680,
+      "count": 533
+    },
+    "sydenham": {
+      "median": 500,
+      "count": 4590
+    },
+    "tarneit": {
+      "median": 485,
+      "count": 11627
+    },
+    "tarrawarra": {
+      "median": 600,
+      "count": 619
+    },
+    "taylors-hill": {
+      "median": 500,
+      "count": 4590
+    },
+    "taylors-lakes": {
+      "median": 500,
+      "count": 4590
+    },
+    "tecoma": {
+      "median": 600,
+      "count": 619
+    },
+    "templestowe": {
+      "median": 700,
+      "count": 1651
+    },
+    "templestowe-lower": {
+      "median": 700,
+      "count": 1651
+    },
+    "the-basin": {
+      "median": 580,
+      "count": 555
+    },
+    "the-patch": {
+      "median": 600,
+      "count": 619
+    },
+    "thomastown": {
+      "median": 510,
+      "count": 1028
+    },
+    "thornbury": {
+      "median": 560,
+      "count": 763
+    },
+    "thornhill-park": {
+      "median": 440,
+      "count": 3864
+    },
+    "three-bridges": {
+      "median": 600,
+      "count": 619
+    },
+    "tonimbuk": {
+      "median": 550,
+      "count": 1969
+    },
+    "toolangi": {
+      "median": 600,
+      "count": 619
+    },
+    "toolern-vale": {
+      "median": 440,
+      "count": 3864
+    },
+    "tooradin": {
+      "median": 590,
+      "count": 5190
+    },
+    "toorak": {
+      "median": 695,
+      "count": 528
+    },
+    "toorongo": {
+      "median": 600,
+      "count": 619
+    },
+    "tootgarook": {
+      "median": 600,
+      "count": 1501
+    },
+    "tottenham": {
+      "median": 560,
+      "count": 1203
+    },
+    "travancore": {
+      "median": 600,
+      "count": 1978
+    },
+    "tremont": {
+      "median": 600,
+      "count": 619
+    },
+    "truganina": {
+      "median": 485,
+      "count": 11627
+    },
+    "tuerong": {
+      "median": 730,
+      "count": 842
+    },
+    "tullamarine": {
+      "median": 550,
+      "count": 497
+    },
+    "tyabb": {
+      "median": 600,
+      "count": 523
+    },
+    "tynong": {
+      "median": 550,
+      "count": 1969
+    },
+    "tynong-north": {
+      "median": 550,
+      "count": 1969
+    },
+    "upper-ferntree-gully": {
+      "median": 615,
+      "count": 429
+    },
+    "upwey": {
+      "median": 600,
+      "count": 619
+    },
+    "vermont": {
+      "median": 680,
+      "count": 881
+    },
+    "vermont-south": {
+      "median": 680,
+      "count": 881
+    },
+    "vervale": {
+      "median": 550,
+      "count": 1969
+    },
+    "viewbank": {
+      "median": 575,
+      "count": 2156
+    },
+    "wandin-east": {
+      "median": 625,
+      "count": 1625
+    },
+    "wandin-north": {
+      "median": 625,
+      "count": 1625
+    },
+    "wantirna": {
+      "median": 650,
+      "count": 848
+    },
+    "wantirna-south": {
+      "median": 650,
+      "count": 848
+    },
+    "warburton": {
+      "median": 600,
+      "count": 619
+    },
+    "warneet": {
+      "median": 590,
+      "count": 5190
+    },
+    "warrandyte": {
+      "median": 590,
+      "count": 1113
+    },
+    "warrandyte-south": {
+      "median": 590,
+      "count": 1113
+    },
+    "warranwood": {
+      "median": 590,
+      "count": 1113
+    },
+    "waterways": {
+      "median": 530,
+      "count": 1552
+    },
+    "watsonia": {
+      "median": 575,
+      "count": 2156
+    },
+    "watsonia-north": {
+      "median": 575,
+      "count": 2156
+    },
+    "watsons-creek": {
+      "median": 663,
+      "count": 454
+    },
+    "wattle-glen": {
+      "median": 663,
+      "count": 454
+    },
+    "weir-views": {
+      "median": 440,
+      "count": 3864
+    },
+    "werribee": {
+      "median": 485,
+      "count": 11627
+    },
+    "werribee-south": {
+      "median": 485,
+      "count": 11627
+    },
+    "wesburn": {
+      "median": 600,
+      "count": 619
+    },
+    "west-footscray": {
+      "median": 560,
+      "count": 1203
+    },
+    "west-melbourne": {
+      "median": 620,
+      "count": 2914
+    },
+    "westmeadows": {
+      "median": 550,
+      "count": 497
+    },
+    "wheelers-hill": {
+      "median": 730,
+      "count": 1843
+    },
+    "whittlesea": {
+      "median": 530,
+      "count": 3044
+    },
+    "wildwood": {
+      "median": 530,
+      "count": 1270
+    },
+    "williams-landing": {
+      "median": 485,
+      "count": 11627
+    },
+    "williamstown": {
+      "median": 700,
+      "count": 396
+    },
+    "williamstown-north": {
+      "median": 700,
+      "count": 396
+    },
+    "windsor": {
+      "median": 610,
+      "count": 1815
+    },
+    "wollert": {
+      "median": 540,
+      "count": 1864
+    },
+    "wonga-park": {
+      "median": 590,
+      "count": 1113
+    },
+    "woori-yallock": {
+      "median": 600,
+      "count": 619
+    },
+    "wyndham-vale": {
+      "median": 485,
+      "count": 11627
+    },
+    "yallambie": {
+      "median": 575,
+      "count": 2156
+    },
+    "yan-yean": {
+      "median": 530,
+      "count": 3044
+    },
+    "yannathan": {
+      "median": 550,
+      "count": 1969
+    },
+    "yarra-glen": {
+      "median": 600,
+      "count": 619
+    },
+    "yarra-junction": {
+      "median": 600,
+      "count": 619
+    },
+    "yarrambat": {
+      "median": 575,
+      "count": 2156
+    },
+    "yarraville": {
+      "median": 650,
+      "count": 1008
+    },
+    "yellingbo": {
+      "median": 600,
+      "count": 619
+    },
+    "yering": {
+      "median": 625,
+      "count": 1625
+    },
+    "yuroke": {
+      "median": 530,
+      "count": 1863
+    }
+  }
+}
