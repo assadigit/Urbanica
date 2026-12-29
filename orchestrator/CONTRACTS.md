@@ -119,7 +119,9 @@ Context products never alter the metropolitan perimeter, the LGAs or the localit
 
 ### 4.1 `central-city-context.geojson` (TS: `CentralCityContextProps`)
 
-One or more Polygon features. `contextId` (slug), `name` (**the callout text**, e.g. `"Hoddle Grid (CBD core)"` when the geometry is the Melbourne Planning Scheme Hoddle Grid Plan local-area boundary; `"Melbourne Central City (indicative extent)"` for a broader or derived extent), `sourceName`, `publisher`, `sourceUrl`, optional `schemeClause` and `mapVersion`, `retrievedOn` (YYYY-MM-DD), `geometryStatus` (`official_source` | `indicative_derived`), and for derived geometry `derivationMethod` and `positionalUncertaintyM`. The whole City of Melbourne LGA is never a CBD proxy.
+One or more Polygon features. `contextId` (slug), `name` (**the callout text**; `"Hoddle Grid (CBD core)"` only when the geometry is the Melbourne Planning Scheme Hoddle Grid Plan local-area boundary — the phrase "Hoddle Grid" in a name means `official_source` and is gated in `tests/context-data.test.ts`), `sourceName`, `publisher`, `sourceUrl`, optional `schemeClause` and `mapVersion`, `retrievedOn` (YYYY-MM-DD), `geometryStatus` (`official_source` | `indicative_derived`), and for derived geometry `derivationMethod` and `positionalUncertaintyM`. The whole City of Melbourne LGA is never a CBD proxy.
+
+**Amendment 2026-12-29 (owner direction).** The callout label of a derived extent may be the short name map applications use — the published feature is `name: "CBD"` for the Hoddle Grid extent derived from street centrelines (`docs/CONTEXT-SOURCES.md` §4). The honesty spec §8.6 requires is then carried by the other fields and the surfaces that read them: `sourceName` starts with "Indicative", `geometryStatus: "indicative_derived"` (the legend renders "Indicative derived extent"), `schemeClause` says the extent is not the Hoddle Grid Plan boundary, and `derivationMethod` ends with "not a statutory, planning-scheme or gazetted boundary". A derived feature's `name` must not contain official / statutory / gazetted.
 
 ### 4.2 `strategic-centres.geojson` (TS: `StrategicCentreProps`)
 
