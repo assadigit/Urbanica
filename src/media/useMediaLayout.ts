@@ -13,10 +13,10 @@ export type MediaLayout = "banner" | "desktop";
 
 /**
  * The four faces of the media block: "compact" (short desktop windows),
- * "thumb" (the desktop panel), "banner" (the phone sheet) and "page" (the
+ * "panel" (the desktop panel), "banner" (the phone sheet) and "page" (the
  * suburb full page).
  */
-export type MediaVariant = "compact" | "thumb" | "banner" | "page";
+export type MediaVariant = "compact" | "panel" | "banner" | "page";
 
 const matchesPhone = () =>
 	typeof window !== "undefined" &&
