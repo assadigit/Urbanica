@@ -3,8 +3,7 @@
  * vertical + / − pair and the "Metropolitan view" reset at the map's
  * bottom-right, above the attribution — round white buttons with a soft
  * shadow. 44 px targets per WCAG 2.2 AA; the accessible names come from
- * src/i18n (map.zoomIn / map.zoomOut; the reset's key is requested from
- * Agent C and falls back to its literal, see mapStrings.ts). Camera moves
+ * src/i18n (map.zoomIn / map.zoomOut / map.resetView). Camera moves
  * honour `prefers-reduced-motion` (a jump instead of a flight).
  *
  * The reset fits the derived metropolitan boundary into the padded
@@ -17,7 +16,7 @@ import { useMap } from "react-map-gl/maplibre";
 import { t } from "../i18n";
 import { metroOpeningCamera } from "./bounds";
 import { moveCamera } from "./cameraMove";
-import { tRequested } from "./mapStrings";
+import { metropolitanViewLabel } from "./mapStrings";
 import { isPhone, prefersReducedMotion } from "./motion";
 
 const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
@@ -26,7 +25,7 @@ const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
 function FitIcon() {
 	return (
 		<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-			<title>{tRequested("map.metropolitanView")}</title>
+			<title>{metropolitanViewLabel()}</title>
 			<g
 				fill="none"
 				stroke="currentColor"
@@ -77,7 +76,7 @@ export function ZoomButtons({
 		if (camera) moveCamera(map, camera);
 	}, [map, metro, suburbs]);
 
-	const resetLabel = useMemo(() => tRequested("map.metropolitanView"), []);
+	const resetLabel = useMemo(() => metropolitanViewLabel(), []);
 
 	return (
 		<div className="zoom-buttons">

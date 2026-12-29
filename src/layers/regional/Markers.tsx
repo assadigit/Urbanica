@@ -19,7 +19,7 @@ import type { FeatureCollection } from "geojson";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useMap } from "react-map-gl/maplibre";
 import { measureLabel, rectAround } from "../../map/labelPlacement";
-import { tRequested } from "../../map/mapStrings";
+import { lockCaption, tRequested } from "../../map/mapStrings";
 import { isPhone } from "../../map/motion";
 import {
 	clearOwnLabels,
@@ -112,7 +112,7 @@ export default function RegionalLocks({
 	}, [metro, regional]);
 	const elements = useRef(new Map<string, HTMLDivElement>());
 	const sizes = useRef(new Map<string, { w: number; h: number }>());
-	const caption = useMemo(() => tRequested("map.lockLabel"), []);
+	const caption = useMemo(() => lockCaption(), []);
 	const ariaLabel = useMemo(() => tRequested("map.lockAriaLabel"), []);
 
 	const update = useCallback(() => {
