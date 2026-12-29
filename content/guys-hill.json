@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Rural locality, 388 people",
+      "source": "https://en.wikipedia.org/wiki/Guys_Hill",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "placeholder"

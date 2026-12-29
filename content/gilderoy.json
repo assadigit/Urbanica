@@ -1,0 +1,38 @@
+{
+  "suburbId": "gilderoy",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality west of Powelltown on the Yarra Junction Noojee Road",
+    "source": "https://en.wikipedia.org/wiki/Gilderoy,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1890s berry-fruit farms",
+      "source": "https://www.victorianplaces.com.au/powelltown",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Yarra Junction-Noojee Road",
+      "source": "https://en.wikipedia.org/wiki/Gilderoy,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Lake Muratore; Gilderoy Falls",
+      "source": "https://www.openstreetmap.org/relation/11692711",
+      "date": "2026-12-29"
+    }
+  }
+}

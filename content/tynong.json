@@ -1,0 +1,44 @@
+{
+  "suburbId": "tynong",
+  "guideLine": {
+    "status": "draft",
+    "value": "Gippsland town 66 km south-east of Melbourne with the Gumbuya World theme park",
+    "source": "https://en.wikipedia.org/wiki/Tynong,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "General store, public hall",
+      "source": "https://www.victorianplaces.com.au/tynong",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Town",
+      "source": "https://en.wikipedia.org/wiki/Tynong,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Tynong railway station",
+      "source": "https://en.wikipedia.org/wiki/Tynong,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Gumbuya World, Shrine granodiorite",
+      "source": "https://en.wikipedia.org/wiki/Tynong,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Gumbuya World theme park",
+      "source": "https://en.wikipedia.org/wiki/Tynong,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

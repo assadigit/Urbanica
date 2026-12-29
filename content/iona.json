@@ -1,0 +1,38 @@
+{
+  "suburbId": "iona",
+  "guideLine": {
+    "status": "draft",
+    "value": "Farmland locality 73 km south-east of Melbourne with a landmark Catholic church",
+    "source": "https://en.wikipedia.org/wiki/Iona,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Mostly farm land",
+      "source": "https://en.wikipedia.org/wiki/Iona,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "St Joseph's Catholic church",
+      "source": "https://en.wikipedia.org/wiki/Iona,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Romanesque tower, 24 m",
+      "source": "https://en.wikipedia.org/wiki/Bunyip,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

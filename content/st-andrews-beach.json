@@ -1,0 +1,41 @@
+{
+  "suburbId": "st-andrews-beach",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town south of Rye on the Bass Strait beach stretch from Cape Schanck to Portsea",
+    "source": "https://en.wikipedia.org/wiki/St_Andrews_Beach",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Local shop; recreation centre",
+      "source": "https://www.victorianplaces.com.au/st-andrews-beach",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Holiday homes, substantial homes",
+      "source": "https://en.wikipedia.org/wiki/St_Andrews_Beach",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Surf breaks, Cups Country",
+      "source": "https://en.wikipedia.org/wiki/St_Andrews_Beach",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Several golf courses nearby",
+      "source": "https://en.wikipedia.org/wiki/St_Andrews_Beach",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Templestowe Village shopping centre",
+      "source": "https://www.openstreetmap.org/relation/2386802",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

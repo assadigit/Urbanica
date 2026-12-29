@@ -1,0 +1,38 @@
+{
+  "suburbId": "three-bridges",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality on Yarra Junction Noojee Road in the Yarra Ranges",
+    "source": "https://en.wikipedia.org/wiki/Three_Bridges,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Yarra State Forest locality",
+      "source": "https://www.openstreetmap.org/relation/2454060",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Yarra Junction-Noojee Road",
+      "source": "https://en.wikipedia.org/wiki/Three_Bridges,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Kurth Kiln Regional Park",
+      "source": "https://www.openstreetmap.org/relation/2454060",
+      "date": "2026-12-29"
+    }
+  }
+}

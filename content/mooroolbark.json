@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Postwar housing, dairy-farm subdivisions",
+      "source": "https://www.victorianplaces.com.au/mooroolbark",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

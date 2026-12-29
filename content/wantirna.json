@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Orchards to post-1963 suburb",
+      "source": "https://www.victorianplaces.com.au/wantirna-and-wantirna-south",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

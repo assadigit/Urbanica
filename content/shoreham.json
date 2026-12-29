@@ -1,0 +1,44 @@
+{
+  "suburbId": "shoreham",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small coastal town on Western Port, notable for pine-covered cliffs and its artistic history",
+    "source": "https://en.wikipedia.org/wiki/Shoreham,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Picnics, barbecues, B&Bs",
+      "source": "https://en.wikipedia.org/wiki/Shoreham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Private homes, farms, B&Bs",
+      "source": "https://en.wikipedia.org/wiki/Shoreham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "782 bus, Frankston-Flinders",
+      "source": "https://en.wikipedia.org/wiki/Shoreham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Honeysuckle Beach, The Pines",
+      "source": "https://en.wikipedia.org/wiki/Shoreham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Honeysuckle Beach boat launch",
+      "source": "https://en.wikipedia.org/wiki/Shoreham,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

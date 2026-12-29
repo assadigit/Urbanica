@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Small township amid farms",
+      "source": "https://www.victorianplaces.com.au/gembrook",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

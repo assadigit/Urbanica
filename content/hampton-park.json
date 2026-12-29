@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Housing Commission, 1980s–90s estates",
+      "source": "https://www.victorianplaces.com.au/hampton-park",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -29,7 +32,10 @@
       "status": "placeholder"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Reserves along eastern waterways",
+      "source": "https://www.victorianplaces.com.au/hampton-park",
+      "date": "2026-12-29"
     }
   }
 }

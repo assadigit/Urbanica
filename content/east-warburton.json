@@ -1,0 +1,35 @@
+{
+  "suburbId": "east-warburton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town east of Warburton, home to the Warburton Redwoods conifer plantation",
+    "source": "https://en.wikipedia.org/wiki/East_Warburton",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Cement Creek Plantation, redwoods",
+      "source": "https://en.wikipedia.org/wiki/East_Warburton",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Heritage-listed redwood conifer forest",
+      "source": "https://en.wikipedia.org/wiki/East_Warburton",
+      "date": "2026-12-29"
+    }
+  }
+}

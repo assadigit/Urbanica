@@ -1,0 +1,44 @@
+{
+  "suburbId": "gladysdale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural locality on Yarra Junction Noojee Road, once a timber tramway stop",
+    "source": "https://en.wikipedia.org/wiki/Gladysdale",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Apple and wine festival",
+      "source": "https://www.victorianplaces.com.au/gladysdale",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Hilly farms, timber-cutting history",
+      "source": "https://www.victorianplaces.com.au/gladysdale",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Yarra Junction-Noojee Road",
+      "source": "https://en.wikipedia.org/wiki/Gladysdale",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Powelltown-Yarra Junction tramway",
+      "source": "https://en.wikipedia.org/wiki/Gladysdale",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Picnic reserve, community hall",
+      "source": "https://www.victorianplaces.com.au/gladysdale",
+      "date": "2026-12-29"
+    }
+  }
+}

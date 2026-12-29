@@ -8,16 +8,25 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Centre Road shopping strip",
+      "source": "https://www.victorianplaces.com.au/bentleigh-and-bentleigh-east",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "1950s housing, grid streets",
+      "source": "https://www.victorianplaces.com.au/bentleigh-and-bentleigh-east",
+      "date": "2026-12-29"
     },
     "transport": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Bus 627; Chadstone, Moorabbin",
+      "source": "https://en.wikipedia.org/wiki/List_of_bus_routes_in_Melbourne",
+      "date": "2026-12-29"
     },
     "knownFor": {
       "status": "draft",

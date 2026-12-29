@@ -1,0 +1,41 @@
+{
+  "suburbId": "kinglake",
+  "guideLine": {
+    "status": "draft",
+    "value": "Ranges town bordering Kinglake National Park, among Black Saturday's worst-hit places",
+    "source": "https://en.wikipedia.org/wiki/Kinglake,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Forest and farmland town",
+      "source": "https://en.wikipedia.org/wiki/Kinglake,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 384, Whittlesea–Kinglake",
+      "source": "https://en.wikipedia.org/wiki/List_of_Melbourne_bus_routes",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Black Saturday 2009 fires",
+      "source": "https://en.wikipedia.org/wiki/Kinglake,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Melbourne and bay views",
+      "source": "https://en.wikipedia.org/wiki/Kinglake,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "millgrove",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town on the Warburton Highway beneath Donna Buang, near the Yarra River",
+    "source": "https://en.wikipedia.org/wiki/Millgrove,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Bakery, fish and chips",
+      "source": "https://en.wikipedia.org/wiki/Millgrove,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Small shopping strip, sawmill",
+      "source": "https://en.wikipedia.org/wiki/Millgrove,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No rail; cycling track",
+      "source": "https://en.wikipedia.org/wiki/Millgrove,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Melbourne High school camps",
+      "source": "https://en.wikipedia.org/wiki/Millgrove,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Cycling, canoeing and bushwalking",
+      "source": "https://en.wikipedia.org/wiki/Millgrove,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

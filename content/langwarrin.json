@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "1960s–90s housing, partly rural",
+      "source": "https://www.victorianplaces.com.au/langwarrin",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

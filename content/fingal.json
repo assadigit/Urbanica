@@ -1,0 +1,35 @@
+{
+  "suburbId": "fingal",
+  "guideLine": {
+    "status": "draft",
+    "value": "Coastal locality on Bass Strait between Rye and St Andrews Beach, along Gunnamatta Beach",
+    "source": "https://en.wikipedia.org/wiki/Fingal,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Peninsula Hot Springs",
+      "source": "https://en.wikipedia.org/wiki/Fingal,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Moonah Links golf course",
+      "source": "https://en.wikipedia.org/wiki/Fingal,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

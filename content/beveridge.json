@@ -1,0 +1,44 @@
+{
+  "suburbId": "beveridge",
+  "guideLine": {
+    "status": "draft",
+    "value": "Ned Kelly's birthplace town 37 km north of Melbourne, near Mount Fraser",
+    "source": "https://en.wikipedia.org/wiki/Beveridge,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Hunters' Tryst Inn hotel",
+      "source": "https://en.wikipedia.org/wiki/Beveridge,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Kelly cottage, bluestone school",
+      "source": "https://en.wikipedia.org/wiki/Beveridge,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 511, Craigieburn station",
+      "source": "https://en.wikipedia.org/wiki/Beveridge,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Ned Kelly's birthplace",
+      "source": "https://en.wikipedia.org/wiki/Beveridge,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Mount Fraser, Eureka flag",
+      "source": "https://en.wikipedia.org/wiki/Beveridge,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

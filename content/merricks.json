@@ -1,0 +1,44 @@
+{
+  "suburbId": "merricks",
+  "guideLine": {
+    "status": "draft",
+    "value": "Tiny rural settlement between Hastings and Flinders, with a general store and vineyards",
+    "source": "https://en.wikipedia.org/wiki/Merricks",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "General store, chocolate factory",
+      "source": "https://en.wikipedia.org/wiki/Merricks",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural settlement, settler houses",
+      "source": "https://en.wikipedia.org/wiki/Merricks",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "782 bus, Frankston-Flinders route",
+      "source": "https://en.wikipedia.org/wiki/Merricks",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Stoniers Winery, Koonoona",
+      "source": "https://en.wikipedia.org/wiki/Merricks",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "6.3 km horse trail",
+      "source": "https://en.wikipedia.org/wiki/Merricks",
+      "date": "2026-12-29"
+    }
+  }
+}

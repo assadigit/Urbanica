@@ -1,0 +1,38 @@
+{
+  "suburbId": "kinglake-west",
+  "guideLine": {
+    "status": "draft",
+    "value": "Kinglake Ranges town on former timber and potato country, hit by Black Saturday fires",
+    "source": "https://en.wikipedia.org/wiki/Kinglake_West,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "placeholder"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Timber, potato-farming town",
+      "source": "https://en.wikipedia.org/wiki/Kinglake_West,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Dysons bus 384, Whittlesea",
+      "source": "https://en.wikipedia.org/wiki/Kinglake_West,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Black Saturday fire damage",
+      "source": "https://en.wikipedia.org/wiki/Kinglake_West,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

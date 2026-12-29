@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Village general store, hall",
+      "source": "https://www.victorianplaces.com.au/narre-warren-north",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Rural-residential lots around village",
+      "source": "https://www.victorianplaces.com.au/narre-warren-north",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -29,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Village Avenue of Honour",
+      "source": "https://www.victorianplaces.com.au/narre-warren-north",
+      "date": "2026-12-29"
     }
   }
 }

@@ -1,0 +1,32 @@
+{
+  "suburbId": "red-hill-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town referred to as the peninsula's 'hinterland', with several wineries",
+    "source": "https://en.wikipedia.org/wiki/Red_Hill_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Wineries",
+      "source": "https://en.wikipedia.org/wiki/Red_Hill_South",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "placeholder"
+    },
+    "transport": {
+      "status": "placeholder"
+    },
+    "knownFor": {
+      "status": "placeholder"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}
