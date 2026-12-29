@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TILES, rentData, suburbContent } from "./contracts";
+import { TILES, detailTilesMeta, rentData, shoppingIndex, suburbContent, transitMeta } from "./contracts";
 
 const placeholder = { status: "placeholder" } as const;
 const placeholderTiles = () =>
@@ -137,6 +137,107 @@ describe("rentData contract", () => {
       const broken = { ...rentFixture } as Record<string, unknown>;
       delete broken[key];
       expect(rentData.safeParse(broken).success).toBe(false);
+    }
+  });
+});
+
+/** The shape of orchestrator/CONTRACTS-DETAIL.md §1 — the example mirrors the
+ * fixture copy in tests/fixtures/detail-tiles/detail.json. */
+const detailFixture = {
+  bounds: [144.444, -38.5, 146.193, -37.402],
+  minzoom: 14,
+  maxzoom: 15,
+  layers: ["roads", "pois", "water", "landuse"],
+  tiles: 24,
+  bytes: 262144,
+  largestTileBytes: 40960,
+  generated: "2026-12-29T12:00:00.000Z",
+  source: {
+    name: "OpenStreetMap via the Protomaps daily build",
+    url: "https://build.protomaps.com/20261228.pmtiles",
+    dataDate: "2026-12-28",
+    licence: "Open Database Licence 1.0",
+  },
+  buildScript: "scripts/data/build-detail-tiles.mjs",
+} as const;
+
+describe("detailTilesMeta contract (map-detail round)", () => {
+  it("accepts the contract's example", () => {
+    expect(detailTilesMeta.safeParse(detailFixture).success).toBe(true);
+  });
+
+  it("rejects any zoom other than 14 and 15", () => {
+    expect(detailTilesMeta.safeParse({ ...detailFixture, minzoom: 13 }).success).toBe(false);
+    expect(detailTilesMeta.safeParse({ ...detailFixture, maxzoom: 16 }).success).toBe(false);
+  });
+
+  it("rejects a four-number bounds, a missing buildScript and a non-ISO stamp", () => {
+    expect(detailTilesMeta.safeParse({ ...detailFixture, bounds: [144.4, -38.5, 146.1] }).success).toBe(false);
+    const noScript = { ...detailFixture } as Record<string, unknown>;
+    delete noScript.buildScript;
+    expect(detailTilesMeta.safeParse(noScript).success).toBe(false);
+    expect(detailTilesMeta.safeParse({ ...detailFixture, generated: "29 December 2026" }).success).toBe(false);
+  });
+
+  it("rejects source metadata without name, url, dataDate or licence", () => {
+    for (const key of ["name", "url", "dataDate", "licence"] as const) {
+      const source = { ...detailFixture.source } as Record<string, unknown>;
+      delete source[key];
+      expect(detailTilesMeta.safeParse({ ...detailFixture, source }).success).toBe(false);
+    }
+  });
+});
+
+describe("transitMeta contract (map-detail round)", () => {
+  const transitFixture = {
+    generated: "2026-12-29T12:00:00.000Z",
+    gtfsRelease: "14 November 2026",
+    licence: "CC BY 4.0",
+    counts: { train: 18, tram: 24, bus: 540 },
+  } as const;
+
+  it("accepts the contract's example", () => {
+    expect(transitMeta.safeParse(transitFixture).success).toBe(true);
+  });
+
+  it("rejects a missing release, licence or mode count", () => {
+    for (const key of ["gtfsRelease", "licence", "counts"] as const) {
+      const broken = { ...transitFixture } as Record<string, unknown>;
+      delete broken[key];
+      expect(transitMeta.safeParse(broken).success).toBe(false);
+    }
+    expect(transitMeta.safeParse({ ...transitFixture, counts: { train: 18, tram: 24 } }).success).toBe(false);
+  });
+});
+
+describe("shoppingIndex contract (map-detail round)", () => {
+  const indexFixture = {
+    generated: "2026-12-29T12:00:00.000Z",
+    categories: ["market", "major supermarket"],
+    stores: [
+      { category: "market", chain: null, name: "Footscray Market", kind: "market", lng: 144.90208, lat: -37.80059, suburb: "FOOTSCRAY" },
+      { category: "major supermarket", chain: "Coles", name: "Coles", kind: "supermarket", lng: 144.56576, lat: -37.68568, suburb: "MELTON WEST" },
+    ],
+  } as const;
+
+  it("accepts the contract's example, with a null chain for independents", () => {
+    expect(shoppingIndex.safeParse(indexFixture).success).toBe(true);
+  });
+
+  it("rejects a store without coordinates or a name", () => {
+    const noLng = indexFixture.stores.map((s) => ({ ...s })) as Array<Record<string, unknown>>;
+    delete noLng[0].lng;
+    expect(shoppingIndex.safeParse({ ...indexFixture, stores: noLng }).success).toBe(false);
+    const noName = indexFixture.stores.map((s) => ({ ...s })) as Array<Record<string, unknown>>;
+    delete noName[1].name;
+    expect(shoppingIndex.safeParse({ ...indexFixture, stores: noName }).success).toBe(false);
+  });
+
+  it("rejects an index without categories or the generated stamp", () => {
+    for (const key of ["generated", "categories", "stores"] as const) {
+      const broken = { ...indexFixture } as Record<string, unknown>;
+      delete broken[key];
+      expect(shoppingIndex.safeParse(broken).success).toBe(false);
     }
   });
 });

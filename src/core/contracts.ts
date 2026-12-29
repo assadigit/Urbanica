@@ -135,6 +135,59 @@ export type BuildMetadata = {
   qa: { status: "pass" | "fail"; [key: string]: unknown };
   [key: string]: unknown;
 };
+/** `public/data/detail.json` — metadata of the zoom 14–15 detail tile set
+ * (orchestrator/CONTRACTS-DETAIL.md §1), written by `scripts/data/build-detail-tiles.mjs`.
+ * `tiles` is the number of `.pbf` files under `public/data/detail/`, `bytes` their
+ * total and `largestTileBytes` the largest of them. The fixture copy under
+ * `tests/fixtures/detail-tiles/detail.json` describes the fixture's tiles with
+ * the same shape. */
+export const detailTilesMeta = z.object({
+  bounds: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+  minzoom: z.literal(14),
+  maxzoom: z.literal(15),
+  layers: z.array(z.string()),
+  tiles: z.number().int().positive(),
+  bytes: z.number().int().positive(),
+  largestTileBytes: z.number().int().positive(),
+  generated: z.iso.datetime(),
+  source: z.object({
+    name: z.string(),
+    url: z.url(),
+    dataDate: z.iso.date(),
+    licence: z.string(),
+  }),
+  buildScript: z.string(),
+});
+export type DetailTilesMeta = z.infer<typeof detailTilesMeta>;
+/** `public/data/transit/transit.json` — the GTFS build record (CONTRACTS-DETAIL §3):
+ * when the line files were built and from which GTFS release. */
+export const transitMeta = z.object({
+  generated: z.iso.datetime(),
+  /** the GTFS release the line files were built from (date or version string) */
+  gtfsRelease: z.string(),
+  licence: z.string(),
+  counts: z.object({ train: z.number().int(), tram: z.number().int(), bus: z.number().int() }),
+});
+export type TransitMeta = z.infer<typeof transitMeta>;
+/** one store of `public/data/shopping.json` (CONTRACTS-DETAIL §2): the
+ * affordable-shopping index written by the tile build. `chain` is null for
+ * independents; the owner-named chains and the pinned markets are ordinary
+ * entries whose presence the data tests require. */
+export const shoppingStore = z.object({
+  category: z.string(),
+  chain: z.string().nullable(),
+  name: z.string(),
+  kind: z.string(),
+  lng: z.number(),
+  lat: z.number(),
+  suburb: z.string(),
+});
+export const shoppingIndex = z.object({
+  generated: z.iso.datetime(),
+  categories: z.array(z.string()),
+  stores: z.array(shoppingStore),
+});
+export type ShoppingIndex = z.infer<typeof shoppingIndex>;
 export const DATA = {
   suburbs: "/data/suburbs.geojson",
   lgas: "/data/lgas.geojson",
@@ -149,4 +202,16 @@ export const DATA = {
   streets: "/data/streets",
   stations: "/data/stations.geojson",
   rent: "/data/rent.json",
+  /** detail tiles root; tiles live at `${detail}/{z}/{x}/{y}.pbf`, fetched through
+   * the `urbanica-tiles` protocol (CONTRACTS-DETAIL §4) */
+  detail: "/data/detail",
+  detailJson: "/data/detail.json",
+  transitTrain: "/data/transit/train-lines.geojson",
+  transitTram: "/data/transit/tram-lines.geojson",
+  transitBus: "/data/transit/bus-lines.geojson",
+  transitJson: "/data/transit/transit.json",
+  shopping: "/data/shopping.json",
+  /** MapLibre sprite base for the shopping brand logos: `shopping.json` + `shopping.png`
+   * and `shopping@2x.{json,png}` (CONTRACTS-DETAIL §9); MapLibre appends the extensions */
+  shoppingSprite: "/sprites/shopping",
 } as const;
