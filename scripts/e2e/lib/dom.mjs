@@ -447,6 +447,18 @@ export function transitionDurations(selector) {
  *   roadWhite — ≥ 248 in every channel (road lines #ffffff, arterial #fff)
  *   roadGrey  — 200…247 and fairly neutral: casings (#d9d4c9, #dedad2,
  *               #e3e1dc) and the lane fill (#e8e6e2)
+ *   shoppingOwner — owner purple #7a3ea1 (r122 g62 b161 ±40, b > g + 30)
+ *   shoppingOther — class lilac #b58ac9 (±45; the anti-aliased dot edge)
+ *   shoppingLogo  — the shipped brand-logo sprite's palette (Agent A's
+ *               Session-4 rebuild, measured from public/sprites/
+ *               shopping.png): the chain pins draw their logo icon (14×14
+ *               at icon-size 0.7 from zoom 15) OVER the class dot, so the
+ *               pin ink is the LOGO's colours, not the dot's. The windows
+ *               are ordered BEFORE the transit tests and each excludes
+ *               every §7 colour the gates sample (the margins are in the
+ *               tests/e2e gate record); the logo whites/greys (Costco's
+ *               white square, Woolworths' wordmark) fall to roadWhite/
+ *               roadGrey and stay excluded from the pin-ink check.
  *   trainBlue — the PTV train line family: blue and DARK (#0b5cab
  *               r11 g92 b171; excludes water #cfe2f5 which is light)
  *   vlinePurple — #8d4b9e r141 g75 b158 (dark purple-magenta)
@@ -485,6 +497,32 @@ export async function sampleDetailPatches({ b64, patches }) {
     // shopping window: |r−122| = 111)
     if (Math.abs(r - 122) <= 40 && Math.abs(g - 62) <= 40 && Math.abs(b - 161) <= 40 && b > g + 30) return "shoppingOwner";
     if (Math.abs(r - 181) <= 45 && Math.abs(g - 138) <= 45 && Math.abs(b - 201) <= 45) return "shoppingOther";
+    // shoppingLogo: the brand-logo palette of public/sprites/shopping.png,
+    // measured per icon — before the transit tests so a chain logo never
+    // reads as train/bus/taxi/water/park ink in any sampled patch
+    // (logo reds: Coles 245,2,8 · Costco 226,29,57 · IGA 229,51,34 ·
+    // Savers 218,40,27 · Target 167,28,33 · The Reject Shop 237,28,36;
+    // the PTV red line #be1014 also matches — unsampled, recorded)
+    if (r >= 160 && g < 90 && b < 90) return "shoppingLogo";
+    // Aldi blue 0,0,96 (the sampled train #152c6b g=44: outside by 9)
+    if (r < 25 && g < 35 && b >= 80 && b <= 115) return "shoppingLogo";
+    // Big W blue 36,59,225 (water #cfe2f5 r=207: outside by 147; PTV
+    // bright blues #0072ce/#34ace1: g above the window)
+    if (r >= 20 && r <= 60 && g >= 40 && g <= 80 && b >= 200) return "shoppingLogo";
+    // Chemist Warehouse blue 0,69,136 (the sampled train #152c6b 21,44,107:
+    // g below 50 AND b below 110 — excluded twice)
+    if (r < 30 && g >= 50 && g <= 95 && b >= 110 && b <= 155) return "shoppingLogo";
+    // Aldi yellow 255,204,1 (taxi #f2b705 242,183,5: r below 250, g below 195)
+    if (r > 250 && g >= 195 && g <= 215 && b < 30) return "shoppingLogo";
+    // Aldi orange 255,84,0 (bus #e87722 232,119,34: r and g both outside)
+    if (r > 250 && g >= 60 && g <= 100 && b < 30) return "shoppingLogo";
+    // Daiso pink 245,0,127
+    if (r > 230 && g < 40 && b >= 100 && b <= 150) return "shoppingLogo";
+    // Kmart pink 228,89,156 (V/Line purple #8d4b9e r=141: outside by 59)
+    if (r >= 200 && r <= 245 && g >= 70 && g <= 100 && b >= 130 && b <= 175) return "shoppingLogo";
+    // Panda Mart teal 53,212,151 (park #cfe6c4 r=207: g − r fails; tram
+    // #00754a g=117: below 190) — the documented placeholder logo
+    if (g >= 190 && g > r + 100 && b >= 100 && b <= 180) return "shoppingLogo";
     if (b > r + 30 && b > g + 10 && b < 200) return "trainBlue";
     if (near(r, g, b, 26, 141, 75, 158) && Math.abs(r - b) < 40 && r > 100 && r < 190) return "vlinePurple";
     if (g > r + 30 && g > b + 20 && g < 180) return "tramGreen";
