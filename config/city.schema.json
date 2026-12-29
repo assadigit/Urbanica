@@ -5,64 +5,158 @@
   "description": "Every knob of the data pipeline in scripts/data/. The build scripts contain pipeline logic only; source URLs, licences, thresholds and zooms live here. Semantic invariants that plain JSON Schema cannot express (bbox ordering, tileZooms[0] <= tileZooms[1], the 31 metro names being unique) are checked by scripts/data/data.test.mjs. The retired coverage knobs (metro.extraLgasInsideUrbanGrowthBoundary, metro.bboxWgs84, dropBelowAreaM2, sources.urbanGrowthArea) are rejected: the active coverage is the dissolve of the 31 complete LGA polygons (docs/GEOGRAPHIC-SCOPE.md).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["city", "metro", "geography", "inner", "streets", "stations", "landmarks", "water", "parks", "userAgent", "simplify", "sources"],
+  "required": [
+    "city",
+    "metro",
+    "geography",
+    "inner",
+    "streets",
+    "stations",
+    "landmarks",
+    "water",
+    "parks",
+    "userAgent",
+    "simplify",
+    "sources"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
-    "city": { "type": "string", "minLength": 1 },
+    "$schema": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string",
+      "minLength": 1
+    },
     "metro": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["lgaNames"],
+      "required": [
+        "lgaNames"
+      ],
       "properties": {
         "lgaNames": {
           "type": "array",
           "minItems": 31,
           "maxItems": 31,
           "uniqueItems": true,
-          "items": { "enum": ["BANYULE", "BAYSIDE", "BOROONDARA", "BRIMBANK", "CARDINIA", "CASEY", "DAREBIN", "FRANKSTON", "GLEN EIRA", "GREATER DANDENONG", "HOBSONS BAY", "HUME", "KINGSTON", "KNOX", "MANNINGHAM", "MARIBYRNONG", "MAROONDAH", "MELBOURNE", "MELTON", "MERRI-BEK", "MONASH", "MOONEE VALLEY", "MORNINGTON PENINSULA", "NILLUMBIK", "PORT PHILLIP", "STONNINGTON", "WHITEHORSE", "WHITTLESEA", "WYNDHAM", "YARRA", "YARRA RANGES"] },
-          "description": "The canonical 31 metropolitan LGAs (Vicmap lga_name, upper case) — the only definition of active coverage. No query envelope and no extra LGA list lives here any more: coverage is the dissolve of these complete polygons, and locality query bounds are derived from it at build time."
+          "items": {
+            "enum": [
+              "BANYULE",
+              "BAYSIDE",
+              "BOROONDARA",
+              "BRIMBANK",
+              "CARDINIA",
+              "CASEY",
+              "DAREBIN",
+              "FRANKSTON",
+              "GLEN EIRA",
+              "GREATER DANDENONG",
+              "HOBSONS BAY",
+              "HUME",
+              "KINGSTON",
+              "KNOX",
+              "MANNINGHAM",
+              "MARIBYRNONG",
+              "MAROONDAH",
+              "MELBOURNE",
+              "MELTON",
+              "MERRI-BEK",
+              "MONASH",
+              "MOONEE VALLEY",
+              "MORNINGTON PENINSULA",
+              "NILLUMBIK",
+              "PORT PHILLIP",
+              "STONNINGTON",
+              "WHITEHORSE",
+              "WHITTLESEA",
+              "WYNDHAM",
+              "YARRA",
+              "YARRA RANGES"
+            ]
+          },
+          "description": "The canonical 31 metropolitan LGAs (Vicmap lga_name, upper case) \u2014 the only definition of active coverage. No query envelope and no extra LGA list lives here any more: coverage is the dissolve of these complete polygons, and locality query bounds are derived from it at build time."
         }
       }
     },
     "geography": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["boundaryDefinitionId", "coverageLabel", "regionalMarginDeg", "sliverMinWidthM", "crs"],
+      "required": [
+        "boundaryDefinitionId",
+        "coverageLabel",
+        "regionalMarginDeg",
+        "sliverMinWidthM",
+        "crs"
+      ],
       "properties": {
-        "boundaryDefinitionId": { "type": "string", "pattern": "^metro-31-lga-v[0-9]+$", "description": "Stable id of the coverage definition, written to public/data/metadata.json." },
-        "coverageLabel": { "type": "string", "minLength": 1, "description": "The label of the derived perimeter (spec.md §2.2 wording)." },
+        "boundaryDefinitionId": {
+          "type": "string",
+          "pattern": "^metro-31-lga-v[0-9]+$",
+          "description": "Stable id of the coverage definition, written to public/data/metadata.json."
+        },
+        "coverageLabel": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The label of the derived perimeter (spec.md \u00a72.2 wording)."
+        },
         "regionalMarginDeg": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["lon", "lat"],
+          "required": [
+            "lon",
+            "lat"
+          ],
           "properties": {
-            "lon": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
-            "lat": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+            "lon": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "lat": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
           },
-          "description": "Regional context selection: every non-metro LGA intersecting the coverage bbox expanded by this margin (degrees) is published as subdued context (CONTRACTS §3.4)."
+          "description": "Regional context selection: every non-metro LGA intersecting the coverage bbox expanded by this margin (degrees) is published as subdued context (CONTRACTS \u00a73.4)."
         },
         "sliverMinWidthM": {
           "type": "number",
           "exclusiveMinimum": 0,
           "maximum": 10,
-          "description": "Numerical-sliver tolerance in metres: a clipped locality part whose effective width (2 × area ÷ perimeter, measured in the projected CRS) is below this is a sub-resolution hairline along a shared border; it is logged one by one in qa-report.json instead of published. There is no blanket minimum area."
+          "description": "Numerical-sliver tolerance in metres: a clipped locality part whose effective width (2 \u00d7 area \u00f7 perimeter, measured in the projected CRS) is below this is a sub-resolution hairline along a shared border; it is logged one by one in qa-report.json instead of published. There is no blanket minimum area."
         },
-        "crs": { "type": "string", "enum": ["EPSG:7855"], "description": "Projected CRS (metres) for every measurement and overlay in the geographic build: GDA2020 / MGA zone 55." }
+        "crs": {
+          "type": "string",
+          "enum": [
+            "EPSG:7855"
+          ],
+          "description": "Projected CRS (metres) for every measurement and overlay in the geographic build: GDA2020 / MGA zone 55."
+        }
       }
     },
     "inner": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["lgaNames", "extraSuburbNames"],
+      "required": [
+        "lgaNames",
+        "extraSuburbNames"
+      ],
       "properties": {
         "lgaNames": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "extraSuburbNames": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "description": "Suburbs inside the opening view even though their LGA is not inner (upper case locality names)."
         }
       }
@@ -70,33 +164,67 @@
     "streets": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["label", "bboxWgs84", "osmGrid", "osmApi", "tileZooms", "sourceLayer", "highwayValues"],
+      "required": [
+        "label",
+        "bboxWgs84",
+        "osmGrid",
+        "osmApi",
+        "tileZooms",
+        "sourceLayer",
+        "highwayValues"
+      ],
       "properties": {
-        "label": { "type": "string", "minLength": 1 },
-        "bboxWgs84": { "$ref": "#/$defs/bboxWgs84" },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bboxWgs84": {
+          "$ref": "#/$defs/bboxWgs84"
+        },
         "osmGrid": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["cols", "rows"],
+          "required": [
+            "cols",
+            "rows"
+          ],
           "properties": {
-            "cols": { "type": "integer", "minimum": 1 },
-            "rows": { "type": "integer", "minimum": 1 }
+            "cols": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 1
+            }
           },
           "description": "The OSM /map fetch grid over the bbox; keep each cell well under the 50k-node API limit."
         },
-        "osmApi": { "$ref": "#/$defs/httpUrl" },
+        "osmApi": {
+          "$ref": "#/$defs/httpUrl"
+        },
         "tileZooms": {
           "type": "array",
           "minItems": 2,
           "maxItems": 2,
-          "items": { "type": "integer", "minimum": 0, "maximum": 22 },
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 22
+          },
           "description": "[minZoom, maxZoom]; minZoom <= maxZoom is checked in scripts/data/data.test.mjs."
         },
-        "sourceLayer": { "type": "string", "pattern": "^[A-Za-z0-9_]+$" },
+        "sourceLayer": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_]+$"
+        },
         "highwayValues": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "description": "OSM highway tag values kept as streets."
         }
       }
@@ -104,25 +232,50 @@
     "stations": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["label", "bboxWgs84", "osmGrid", "osmApi", "railwayValues"],
+      "required": [
+        "label",
+        "bboxWgs84",
+        "osmGrid",
+        "osmApi",
+        "railwayValues"
+      ],
       "properties": {
-        "label": { "type": "string", "minLength": 1 },
-        "bboxWgs84": { "$ref": "#/$defs/bboxWgs84" },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bboxWgs84": {
+          "$ref": "#/$defs/bboxWgs84"
+        },
         "osmGrid": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["cols", "rows"],
+          "required": [
+            "cols",
+            "rows"
+          ],
           "properties": {
-            "cols": { "type": "integer", "minimum": 1 },
-            "rows": { "type": "integer", "minimum": 1 }
+            "cols": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 1
+            }
           },
           "description": "The OSM /map fetch grid over the bbox (same shape as streets); keep each cell well under the 50k-node API limit."
         },
-        "osmApi": { "$ref": "#/$defs/httpUrl" },
+        "osmApi": {
+          "$ref": "#/$defs/httpUrl"
+        },
         "railwayValues": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "description": "OSM railway tag values kept as stations (nodes or way centroids). public_transport=station without a railway tag is excluded (bus terminals)."
         }
       }
@@ -130,21 +283,49 @@
     "landmarks": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["label", "bboxWgs84", "osmGrid", "osmApi", "maxFeatures", "dedupRadiusM", "minNodesPerWay", "rankTags", "promoteNames", "classRules", "excludeTags"],
+      "required": [
+        "label",
+        "bboxWgs84",
+        "osmGrid",
+        "osmApi",
+        "maxFeatures",
+        "dedupRadiusM",
+        "minNodesPerWay",
+        "rankTags",
+        "promoteNames",
+        "classRules",
+        "excludeTags"
+      ],
       "properties": {
-        "label": { "type": "string", "minLength": 1 },
-        "bboxWgs84": { "$ref": "#/$defs/bboxWgs84" },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bboxWgs84": {
+          "$ref": "#/$defs/bboxWgs84"
+        },
         "osmGrid": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["cols", "rows"],
+          "required": [
+            "cols",
+            "rows"
+          ],
           "properties": {
-            "cols": { "type": "integer", "minimum": 1 },
-            "rows": { "type": "integer", "minimum": 1 }
+            "cols": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 1
+            }
           },
           "description": "The OSM /map fetch grid over the bbox (same shape as streets and stations); keep each cell well under the 50k-node API limit."
         },
-        "osmApi": { "$ref": "#/$defs/httpUrl" },
+        "osmApi": {
+          "$ref": "#/$defs/httpUrl"
+        },
         "maxFeatures": {
           "type": "integer",
           "minimum": 1,
@@ -164,12 +345,18 @@
         "rankTags": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "string", "minLength": 1 },
-          "description": "Ordered OSM tag names whose presence ranks a feature for the cap, strongest first (wikidata, then wikipedia — a linked article is the same notability signal)."
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Ordered OSM tag names whose presence ranks a feature for the cap, strongest first (wikidata, then wikipedia \u2014 a linked article is the same notability signal)."
         },
         "promoteNames": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "description": "Headliner names ranked above the tag signals because OSM carries no wikidata for them (the plan's pinned landmarks plus famous places the wikidata proxy misses). The build fails if a promoted name is absent from the fetched data, so renames surface instead of silently dropping the place."
         },
         "classRules": {
@@ -179,10 +366,20 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["class", "tags"],
+            "required": [
+              "class",
+              "tags"
+            ],
             "properties": {
               "class": {
-                "enum": ["attraction", "museum", "gallery", "market", "monument", "place-of-worship"],
+                "enum": [
+                  "attraction",
+                  "museum",
+                  "gallery",
+                  "market",
+                  "monument",
+                  "place-of-worship"
+                ],
                 "description": "The landmark classes the plan fixes for public/data/landmarks.geojson."
               },
               "tags": {
@@ -191,7 +388,10 @@
                 "additionalProperties": {
                   "type": "array",
                   "minItems": 1,
-                  "items": { "type": "string", "minLength": 1 }
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
                 },
                 "description": "OSM tag name to accepted values; a feature matches when its value for the tag is in the list."
               }
@@ -203,7 +403,10 @@
           "additionalProperties": {
             "type": "array",
             "minItems": 1,
-            "items": { "type": "string", "minLength": 1 }
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           },
           "description": "Features carrying any of these tag values are excluded (railway=station already has its own layer)."
         }
@@ -212,38 +415,315 @@
     "water": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["bboxWgs84", "minAreaM2", "minNamedAreaM2", "bays", "nominatim"],
+      "required": [
+        "bboxWgs84",
+        "minAreaM2",
+        "minNamedAreaM2",
+        "bays",
+        "nominatim"
+      ],
       "properties": {
-        "bboxWgs84": { "$ref": "#/$defs/bboxWgs84" },
-        "minAreaM2": { "type": "number", "exclusiveMinimum": 0, "description": "Water polygons smaller than this are dropped (display threshold for the water layer, not a coverage rule)." },
-        "minNamedAreaM2": { "type": "number", "exclusiveMinimum": 0, "description": "Named water (rivers, lakes) is kept down to this area." },
+        "bboxWgs84": {
+          "$ref": "#/$defs/bboxWgs84"
+        },
+        "minAreaM2": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Water polygons smaller than this are dropped (display threshold for the water layer, not a coverage rule)."
+        },
+        "minNamedAreaM2": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Named water (rivers, lakes) is kept down to this area."
+        },
         "bays": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["query", "name"],
+            "required": [
+              "query",
+              "name"
+            ],
             "properties": {
-              "query": { "type": "string", "minLength": 1 },
-              "name": { "type": "string", "minLength": 1 }
+              "query": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              }
             }
           },
           "description": "Open marine water (Vicmap Hydro is land water only): natural=bay relations fetched via Nominatim."
         },
-        "nominatim": { "$ref": "#/$defs/httpUrl" }
+        "nominatim": {
+          "$ref": "#/$defs/httpUrl"
+        }
       }
     },
     "parks": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["label", "bboxWgs84", "minAreaM2", "minNamedAreaM2"],
+      "required": [
+        "label",
+        "bboxWgs84",
+        "minAreaM2",
+        "minNamedAreaM2"
+      ],
       "properties": {
-        "label": { "type": "string", "minLength": 1 },
-        "bboxWgs84": { "$ref": "#/$defs/bboxWgs84" },
-        "minAreaM2": { "type": "number", "exclusiveMinimum": 0, "description": "Park polygons smaller than this are dropped (display threshold for the parks layer, not a coverage rule)." },
-        "minNamedAreaM2": { "type": "number", "exclusiveMinimum": 0, "description": "Named reserves are kept down to this area." }
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bboxWgs84": {
+          "$ref": "#/$defs/bboxWgs84"
+        },
+        "minAreaM2": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Park polygons smaller than this are dropped (display threshold for the parks layer, not a coverage rule)."
+        },
+        "minNamedAreaM2": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Named reserves are kept down to this area."
+        }
       },
       "description": "Park fetch envelope and display thresholds; parks are clipped to the 31-LGA coverage built by build-geography.mjs."
+    },
+    "detail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "bboxWgs84",
+        "tileZooms",
+        "metroBoundary",
+        "clipGrid",
+        "concurrency",
+        "protomapsBuild",
+        "protomapsUrl"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bboxWgs84": {
+          "$ref": "#/$defs/bboxWgs84"
+        },
+        "tileZooms": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 22
+          }
+        },
+        "metroBoundary": {
+          "type": "string",
+          "pattern": "^public/data/"
+        },
+        "clipGrid": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 16
+        },
+        "concurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "protomapsBuild": {
+          "type": "string",
+          "pattern": "^[0-9]{8}$"
+        },
+        "protomapsUrl": {
+          "$ref": "#/$defs/httpUrl"
+        }
+      }
+    },
+    "transit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "bboxWgs84",
+        "feeds",
+        "simplifyM",
+        "precision"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bboxWgs84": {
+          "$ref": "#/$defs/bboxWgs84"
+        },
+        "feeds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "train",
+            "tram",
+            "bus"
+          ],
+          "properties": {
+            "train": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "integer"
+              }
+            },
+            "tram": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "integer"
+              }
+            },
+            "bus": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "simplifyM": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "train",
+            "tram",
+            "bus"
+          ],
+          "properties": {
+            "train": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 200
+            },
+            "tram": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 200
+            },
+            "bus": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 200
+            }
+          }
+        },
+        "precision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "train",
+            "tram",
+            "bus"
+          ],
+          "properties": {
+            "train": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 6
+            },
+            "tram": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 6
+            },
+            "bus": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 6
+            }
+          }
+        }
+      }
+    },
+    "shopping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chains",
+        "pinned",
+        "required"
+      ],
+      "properties": {
+        "chains": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "pinned": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "kind",
+              "lng",
+              "lat"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "market",
+                  "discount_chain"
+                ]
+              },
+              "lng": {
+                "type": "number",
+                "minimum": 140,
+                "maximum": 150
+              },
+              "lat": {
+                "type": "number",
+                "minimum": -40,
+                "maximum": -35
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     },
     "userAgent": {
       "type": "string",
@@ -253,15 +733,38 @@
     "simplify": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["suburbsIntervalM", "lgasIntervalM", "metroIntervalM", "regionalIntervalM", "waterPercent", "parksPercent", "streetsPercent", "precision"],
+      "required": [
+        "suburbsIntervalM",
+        "lgasIntervalM",
+        "metroIntervalM",
+        "regionalIntervalM",
+        "waterPercent",
+        "parksPercent",
+        "streetsPercent",
+        "precision"
+      ],
       "properties": {
-        "suburbsIntervalM": { "$ref": "#/$defs/dpIntervalM" },
-        "lgasIntervalM": { "$ref": "#/$defs/dpIntervalM" },
-        "metroIntervalM": { "$ref": "#/$defs/dpIntervalM" },
-        "regionalIntervalM": { "$ref": "#/$defs/dpIntervalM" },
-        "waterPercent": { "$ref": "#/$defs/percent" },
-        "parksPercent": { "$ref": "#/$defs/percent" },
-        "streetsPercent": { "$ref": "#/$defs/percent" },
+        "suburbsIntervalM": {
+          "$ref": "#/$defs/dpIntervalM"
+        },
+        "lgasIntervalM": {
+          "$ref": "#/$defs/dpIntervalM"
+        },
+        "metroIntervalM": {
+          "$ref": "#/$defs/dpIntervalM"
+        },
+        "regionalIntervalM": {
+          "$ref": "#/$defs/dpIntervalM"
+        },
+        "waterPercent": {
+          "$ref": "#/$defs/percent"
+        },
+        "parksPercent": {
+          "$ref": "#/$defs/percent"
+        },
+        "streetsPercent": {
+          "$ref": "#/$defs/percent"
+        },
         "precision": {
           "type": "number",
           "exclusiveMinimum": 0,
@@ -272,15 +775,45 @@
     "sources": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["suburbs", "lga", "water", "parks", "streets", "stations", "landmarks"],
+      "required": [
+        "suburbs",
+        "lga",
+        "water",
+        "parks",
+        "streets",
+        "stations",
+        "landmarks",
+        "detail",
+        "gtfs"
+      ],
       "properties": {
-        "suburbs": { "$ref": "#/$defs/source" },
-        "lga": { "$ref": "#/$defs/source" },
-        "water": { "$ref": "#/$defs/source" },
-        "parks": { "$ref": "#/$defs/source" },
-        "streets": { "$ref": "#/$defs/source" },
-        "stations": { "$ref": "#/$defs/source" },
-        "landmarks": { "$ref": "#/$defs/source" }
+        "suburbs": {
+          "$ref": "#/$defs/source"
+        },
+        "lga": {
+          "$ref": "#/$defs/source"
+        },
+        "water": {
+          "$ref": "#/$defs/source"
+        },
+        "parks": {
+          "$ref": "#/$defs/source"
+        },
+        "streets": {
+          "$ref": "#/$defs/source"
+        },
+        "stations": {
+          "$ref": "#/$defs/source"
+        },
+        "landmarks": {
+          "$ref": "#/$defs/source"
+        },
+        "detail": {
+          "$ref": "#/$defs/source"
+        },
+        "gtfs": {
+          "$ref": "#/$defs/source"
+        }
       }
     }
   },
@@ -289,30 +822,67 @@
       "type": "array",
       "minItems": 4,
       "maxItems": 4,
-      "items": { "type": "number" },
+      "items": {
+        "type": "number"
+      },
       "description": "[xmin, ymin, xmax, ymax] in WGS84 degrees; ordering is checked in scripts/data/data.test.mjs."
     },
-    "percent": { "type": "number", "minimum": 0, "maximum": 100 },
+    "percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
     "dpIntervalM": {
       "type": "number",
       "exclusiveMinimum": 0,
       "maximum": 500,
       "description": "Douglas-Peucker tolerance in metres for display simplification, applied to coordinates projected to geography.crs in one mapshaper pass per layer (shared borders stay identical). The build measures the maximum boundary displacement and relative area change and fails if the displacement exceeds this interval plus the 1 m output rounding."
     },
-    "httpUrl": { "type": "string", "pattern": "^https?://" },
+    "httpUrl": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "publisher", "title", "url", "catalog", "licence", "licenceUrl"],
+      "required": [
+        "id",
+        "publisher",
+        "title",
+        "url",
+        "catalog",
+        "licence",
+        "licenceUrl"
+      ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "publisher": { "type": "string", "minLength": 1 },
-        "title": { "type": "string", "minLength": 1 },
-        "url": { "$ref": "#/$defs/httpUrl" },
-        "catalog": { "$ref": "#/$defs/httpUrl" },
-        "datasetCatalog": { "$ref": "#/$defs/httpUrl" },
-        "licence": { "type": "string", "minLength": 1 },
-        "licenceUrl": { "$ref": "#/$defs/httpUrl" }
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "$ref": "#/$defs/httpUrl"
+        },
+        "catalog": {
+          "$ref": "#/$defs/httpUrl"
+        },
+        "datasetCatalog": {
+          "$ref": "#/$defs/httpUrl"
+        },
+        "licence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "licenceUrl": {
+          "$ref": "#/$defs/httpUrl"
+        }
       },
       "description": "One open-data source; mirrored in public/data/SOURCES.md."
     }

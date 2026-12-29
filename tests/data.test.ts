@@ -101,7 +101,9 @@ describe("rent", () => {
 	});
 });
 
-describe("street tiles", () => {
+// The CBD-only street tiles are retired by the map-detail round once the
+// metropolitan detail set is published (orchestrator/CONTRACTS-DETAIL.md §1).
+describe.skipIf(!existsSync(file(`${DATA.streets}/metadata.json`)))("street tiles", () => {
 	const metadata = read(`${DATA.streets}/metadata.json`) as {
 		layer: string;
 		bounds: number[];

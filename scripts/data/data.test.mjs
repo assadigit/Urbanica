@@ -205,12 +205,16 @@ describe("asset sizes (SPEC: files under 25 MiB)", () => {
     });
   const files = walk(DATA);
 
-  it("keeps every file under 5 MiB and the whole data directory under 25 MiB", () => {
+  // Map detail round (orchestrator/CONTRACTS-DETAIL.md §12): the tile set and
+  // the transit files have their own budgets; everything else stays under the
+  // original limits.
+  const isRoundData = (file) => /\/public\/data\/(detail|transit)\//.test(file);
+  it("keeps every file under 5 MiB and the data directory outside the tile and transit sets under 25 MiB", () => {
     for (const file of files) {
       expect(statSync(file).size, `${file} under 5 MiB`).toBeLessThan(5 * 1024 * 1024);
     }
-    const total = files.reduce((sum, file) => sum + statSync(file).size, 0);
-    expect(total, "public/data total under 25 MiB").toBeLessThan(25 * 1024 * 1024);
+    const total = files.filter((file) => !isRoundData(file)).reduce((sum, file) => sum + statSync(file).size, 0);
+    expect(total, "public/data (excluding detail/ and transit/) under 25 MiB").toBeLessThan(25 * 1024 * 1024);
   });
 });
 

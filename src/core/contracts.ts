@@ -135,7 +135,61 @@ export type BuildMetadata = {
   qa: { status: "pass" | "fail"; [key: string]: unknown };
   [key: string]: unknown;
 };
+/**
+ * Map detail everywhere (orchestrator/CONTRACTS-DETAIL.md). `bounds` is
+ * [west, south, east, north] from public/data/detail.json; the source's
+ * tiles are 14 and 15 only and zoom 16 overzooms them.
+ */
+export type DetailTiles = {
+	/** URL template through the urbanica-tiles protocol, e.g. urbanica-tiles://detail/{z}/{x}/{y}.pbf */
+	template: string;
+	bounds: [number, number, number, number];
+	minzoom: number;
+	maxzoom: number;
+	/** the source layers the set carries (detail.json layers) */
+	layers: string[];
+};
+/** public/data/detail.json — only the keys the map and the gates read are typed */
+export type DetailMeta = {
+	bounds: [number, number, number, number];
+	minzoom: number;
+	maxzoom: number;
+	layers: string[];
+	tiles: number;
+	bytes: number;
+	largestTileBytes: number;
+	counts: Record<string, number>;
+	/** ISO 8601 UTC */
+	generated: string;
+	source: Record<string, unknown>;
+	fixture: boolean;
+};
+export type TransitMode = "train" | "tram" | "bus";
+/** properties of each feature in public/data/transit/{train,tram,bus}-lines.geojson (CONTRACTS-DETAIL §3.2) */
+export type TransitLineProps = {
+	id: string;
+	name: string;
+	mode: TransitMode;
+	/** "vline" lines are drawn dashed */
+	operator: "metro" | "vline" | "ptv";
+	routes: string[];
+};
+/** one entry of public/data/shopping.json places (CONTRACTS-DETAIL §4) */
+export type ShoppingPlace = {
+	id: string;
+	kind: "market" | "fruit_veg" | "discount_chain" | "op_shop" | "chemist" | "supermarket";
+	name: string;
+	brand: string | null;
+	lng: number;
+	lat: number;
+	pinned: boolean;
+};
 export const DATA = {
+	detail: "/data/detail",
+	detailMeta: "/data/detail.json",
+	transit: "/data/transit",
+	transitMeta: "/data/transit/transit.json",
+	shopping: "/data/shopping.json",
   suburbs: "/data/suburbs.geojson",
   lgas: "/data/lgas.geojson",
   metroBoundary: "/data/metro-boundary.geojson",
