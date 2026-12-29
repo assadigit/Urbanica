@@ -186,6 +186,13 @@ describe("MapLegend header: skyline band and count pill", () => {
 });
 
 describe("MapLegend disclosure (spec §5.3)", () => {
+	it("carries the former card's heading and names the list for assistive technology (§5.1)", () => {
+		const { container, getByRole } = legend(full);
+		/* the heading moved with the legend; the list keeps its own label */
+		expect(getByRole("button", { name: "Map key & coverage" })).toBeTruthy();
+		expect(container.querySelector(".u-legend")?.getAttribute("aria-label")).toBe("Map key");
+	});
+
 	it("is open by default where it fits (desktop) and collapses to its title row", () => {
 		const { container, getByRole } = legend(full);
 		const toggle = getByRole("button", { name: /Map key/ });

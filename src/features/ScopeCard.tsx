@@ -38,7 +38,7 @@ export function ScopeCard({
 				aria-controls={bodyId}
 				onClick={() => setOpen(!open)}
 			>
-				<span className="u-eyebrow">{t("scope.title")}</span>
+				<span className="u-eyebrow">{t("scope.toolsTitle")}</span>
 				<Chevron className="u-chevron" />
 			</button>
 			<div id={bodyId} className="u-scope-body" hidden={!open}>

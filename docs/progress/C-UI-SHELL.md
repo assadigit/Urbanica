@@ -172,12 +172,12 @@ Scope: `docs/MAP-INTERACTION-AND-LEGEND-SPEC.md` §5. Agent B's zoom and council
 - Base `origin/main` @ `e798472` (PR #48 merged before any edit; the no-race protocol of spec §6 was checked first). Branch `agent/c-ui-legend`, lane-checked against `integration/map-interaction-legend`.
 
 ### 2. Files changed (all in Agent C's paths)
-- `src/features/MapLegend.tsx` (new) — the legend: skyline band with the "{count} council areas" pill, a "Map key" disclosure, the entry list. Open by default where it fits (desktop), a collapsed trigger on phones.
+- `src/features/MapLegend.tsx` (new) — the legend: skyline band with the "{count} council areas" pill, a "Map key & coverage" disclosure (the former card's heading, per spec §5.1; the list itself stays labelled "Map key"), the entry list. Open by default where it fits (desktop), a collapsed trigger on phones.
 - `src/design/Swatch.tsx` (new) — `Swatch` moved here from ScopeCard (KeyCentres and MapLegend both draw it).
 - `src/features/ScopeCard.tsx` — the legend, pill and band removed; keeps Councils, Key Centres and Methodology in order under a retitled toggle.
 - `src/features/KeyCentres.tsx` — imports `Swatch` from `src/design`.
 - `src/features/Home.tsx` — renders `<MapLegend>` once, beside the panel and the sheet (never inside them).
-- `src/i18n/en.ts` — `scope.title` now "Councils, centres & methodology" (the card no longer holds the key); no other string changed, no key added or removed.
+- `src/i18n/en.ts` — `scope.title` keeps its text "Map key & coverage" and now names the floating legend's trigger; new key `scope.toolsTitle` = "Councils, centres & methodology" names the left-panel card (it no longer holds the key). No other string changed.
 - `src/design/ui.css` — `.u-legend-card` (bottom-right card; phone trigger above the sheet). Nothing in `src/map/MapView.css` was touched: the map shell fills the viewport, so a fixed card is anchored to the map.
 - Tests: `mapLegend.test.tsx` (new; every former legend assertion moved here unchanged), `scopeCard.test.tsx`, `home.test.tsx`, `preview.test.tsx`.
 - Evidence: `docs/progress/evidence/C-UI-SHELL/r3/` (6 PNG: legend, toggled, phone open, both viewports; Chromium 1.66.1, DPR 1).
@@ -185,7 +185,7 @@ Scope: `docs/MAP-INTERACTION-AND-LEGEND-SPEC.md` §5. Agent B's zoom and council
 ### 3. Placement (measured, CSS px)
 | | 1280×800 | 390×844 |
 |---|---|---|
-| Legend | x 912–1212, y 438–756 (300 × 318; the entry list scrolls inside under a fixed header) | trigger x 12–122, y 680–734; open x 12–322, y 444–734 |
+| Legend | x 912–1212, y 438–756 (300 × 318; the entry list scrolls inside under a fixed header) | trigger x 12–213, y 680–734 (201 × 54 with the full heading); open x 12–322, y 464–734 |
 | Zoom column | x 1224–1268, y 602–756 | x 334–378, y 580–734 |
 | Attribution | x 1236–1280, y 756–800 | x 346–390, y 528–572 |
 | Left panel / sheet | x 16–360 | sheet from y 742 |
@@ -218,3 +218,6 @@ Every entry and condition of the old legend: active coverage (count only with ex
 
 ### 8. Next step
 After Agent E's gate update and Agent B's PR #55, integrated QA on the integration branch (legend vs zoom column at both viewports is already measured clean on both branches).
+
+### 9. QA follow-up (read-only review of `5b76075`)
+The reviewer found no blocking defect in this lane and one low-severity copy finding, fixed in the follow-up commit: spec §5.1 moves the "Map Key & Coverage" heading with the legend, but the floating card's trigger read "Map key". The trigger now carries `scope.title` ("Map key & coverage") and the left-panel card's three lists are titled by the new `scope.toolsTitle` ("Councils, centres & methodology"); the entry list keeps its `aria-label` "Map key". A test pins the heading. On the phone the collapsed trigger grows from 110 to 201 px wide — still clear of the zoom column (x 334–378) and above the sheet.

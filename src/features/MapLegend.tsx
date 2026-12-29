@@ -58,7 +58,7 @@ export function MapLegend({ scope }: { scope: ScopeData }) {
 				aria-controls={bodyId}
 				onClick={() => setOpen(!open)}
 			>
-				<span className="u-eyebrow">{t("scope.legendLabel")}</span>
+				<span className="u-eyebrow">{t("scope.title")}</span>
 				<Chevron className="u-chevron" />
 			</button>
 			{/* role="list" is deliberate: the global `ul { list-style: none }`
