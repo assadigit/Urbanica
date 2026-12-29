@@ -111,8 +111,8 @@ const photos = {
 			width: 4000,
 			height: 1800,
 			variants: {
-				"480": "/photos/melbourne-480.jpg",
-				"1280": "/photos/melbourne-1280.jpg",
+				"480": "/photos/melbourne-500.webp",
+				"1280": "/photos/melbourne-960.webp",
 			},
 		},
 		carlton: {
@@ -125,10 +125,10 @@ const photos = {
 			width: 3000,
 			height: 1000,
 			variants: {
-				"480": "/photos/carlton-480.jpg",
-				"1280": "/photos/carlton-1280.jpg",
+				"480": "/photos/carlton-500.webp",
+				"1280": "/photos/carlton-960.webp",
 			},
-			/* A tier-3 photo: the large file is 960 px. */
+			/* The large file is 960 px, as every photo's is since 29 December 2026. */
 			variantWidths: { "480": 500, "1280": 960 },
 		},
 		spare: {
@@ -138,12 +138,12 @@ const photos = {
 			licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
 			artist: "A Third Artist",
 			description: "The reserve at Spare",
-			/* An original narrower than 1280 px: the large file is the original. */
+			/* An original narrower than 960 px: the large file is the original. */
 			width: 840,
 			height: 472,
 			variants: {
-				"480": "/photos/spare-480.jpg",
-				"1280": "/photos/spare-1280.jpg",
+				"480": "/photos/spare-500.webp",
+				"1280": "/photos/spare-960.webp",
 			},
 			variantWidths: { "480": 500, "1280": 840 },
 		},
@@ -153,5 +153,5 @@ const photos = {
 /** public/media/facts.json as the pipeline writes it. */
 export const factsFixture: FactsFile = factsFile.parse(facts);
 
-/** public/media/photos.json as the pipeline writes it (tier 1–2 sizes 500/1280 without variantWidths, a tier-3 photo at 500/960, an original narrower than 1280 px). */
+/** public/media/photos.json as the pipeline writes it (an entry without variantWidths — the fallback widths 500/960 apply — one with them, and an original narrower than 960 px). */
 export const photosFixture: PhotosFile = photosFile.parse(photos);

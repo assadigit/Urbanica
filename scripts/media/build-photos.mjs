@@ -16,19 +16,23 @@
 // on Commons: graphics (logos, seals, maps, SVG) and licences other than CC
 // BY, CC BY-SA, CC0 or public domain are skipped and recorded. Each photo is
 // two thumbnails — the large one and the "480" variant, which Wikimedia
-// serves at 500 px — converted to WebP within byte targets:
-//   tiers 1–2: 500 px ≤ 45 KB, large (1280 px) ≤ 240 KB and never below WebP
-//   q 30 (PHOTO_TARGETS / PHOTO_FLOORS in lib/images.mjs);
-//   tier 3: the large variant is Wikimedia's 960 px thumbnail (40 MB cannot
-//   hold ~460 more photos at 1280 px with usable quality); per photo =
+// serves at 500 px — converted to WebP within byte targets (VARIANT_WIDTHS,
+// PHOTO_TARGETS / PHOTO_FLOORS in lib/images.mjs):
+//   every tier: the large variant is Wikimedia's 960 px thumbnail (the photo
+//   box is 740 px wide on the page, 390 px on the phone; decision of
+//   29 December 2026 — session 1 shipped tiers 1–2 at 1280 px), 500 px ≤ 16 KB
+//   and 960 px ≤ 50 KB, never below WebP q 40;
+//   tier 3 is budgeted as the safety net of the cap: per photo =
 //   (38.5 MB − the bytes of tiers 1–2) / the tier-3 suburbs with a candidate,
-//   500 px ≤ 20 KB first (floor q 30) and the 960 px variant the rest (floor
-//   q 20); a floor is dropped only when it would break a hard cap
-//   ("cap-driven", recorded); the run goes in population order and stops only
-//   when the actual directory size passes 38.5 MB (the projection is
-//   reported, not stopped on).
-// Hard caps for every tier (the product test): 500 px ≤ 60 KB, large ≤ 240 KB,
+//   500 px ≤ 16 KB first and the 960 px variant the rest; a floor is dropped
+//   only when it would break a hard cap ("cap-driven", recorded); the run
+//   goes in population order and stops only when the actual directory size
+//   passes 38.5 MB (the projection is reported, not stopped on).
+// Hard caps for every tier (the product test): 500 px ≤ 40 KB, large ≤ 120 KB,
 // the directory under 40,000,000 bytes. A suburb whose photo cannot be built whole gets none.
+// Files are named after their widths: <suburbId>-500.webp and <suburbId>-960.webp
+// (the "480" / "1280" keys of photos.json are historical; each entry's
+// variantWidths states the real width of its files).
 // Idempotent and resumable: a suburb whose files and entry exist within the
 // hard caps is skipped unless it is in the override list. Raw downloads go to
 // /tmp/urbanica-media-cache/raw/ and are deleted after the conversion. Every
@@ -54,6 +58,7 @@ import {
 	PHOTO_FLOORS,
 	TIER3_BUDGET,
 	UNKNOWN_AUTHOR,
+	VARIANT_WIDTHS,
 	cleanArtist,
 	cleanDescription,
 	classifyLicence,
@@ -285,17 +290,18 @@ async function waitForFacts() {
 
 /** Project-relative path of a raw download: the wiki client writes under the project root, so a /tmp path is expressed relative to it. */
 const rawRel = (abs) => path.relative(lanePath("."), abs);
-const isVariantFile = (file) =>
-	/^[a-z0-9-]+-(480|1280)\.(webp|jpg|png)$/.test(file);
+/** Variant files on disk: today's `-500` / `-960` names and session 1's `-480` / `-1280` ones (recognised so a rebuild removes them as orphans). */
+const VARIANT_FILE = /^[a-z0-9-]+-(480|500|960|1280)\.(webp|jpg|png)$/;
+const isVariantFile = (file) => VARIANT_FILE.test(file);
 const fileBytes = (sitePath) => {
 	const abs = lanePath(`public${sitePath}`);
 	return existsSync(abs) ? statSync(abs).size : null;
 };
 
-/** Removes every variant file of a suburb (any extension) under public/photos/. */
+/** Removes every variant file of a suburb (any width name or extension) under public/photos/. */
 function deleteVariantFiles(suburbId) {
 	const prefix = new RegExp(
-		`^${suburbId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-(480|1280)\\.[a-z]+$`,
+		`^${suburbId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-(480|500|960|1280)\\.[a-z]+$`,
 	);
 	for (const file of readdirSync(lanePath(PHOTOS_DIR))) {
 		if (prefix.test(file)) unlinkSync(lanePath(`${PHOTOS_DIR}/${file}`));
@@ -331,8 +337,9 @@ function otherPlaceNamed(text, suburbId, suburbs) {
 /**
  * What one photo may take, in bytes. Tiers 1–2: the fixed targets. Tier 3:
  * `perPhoto` is the budget share; the 500 px variant takes up to
- * TIER3_BUDGET.narrowMax of it first, the 1280 variant the rest; neither
- * goes below its floor quality.
+ * TIER3_BUDGET.narrowMax of it first, the large variant the rest; neither
+ * goes below its floor quality. The large variant is Wikimedia's 960 px
+ * thumbnail for every tier (VARIANT_WIDTHS).
  */
 /** What one variant may take: the byte target searched for, and the hard cap a floor may not break. */
 function budgetOf(id, tierOf, tier3) {
@@ -341,7 +348,7 @@ function budgetOf(id, tierOf, tier3) {
 			narrow: { target: PHOTO_TARGETS[480], hardCap: PHOTO_CAPS[480] },
 			wide: { target: PHOTO_TARGETS[1280], hardCap: PHOTO_CAPS[1280] },
 			perPhoto: null,
-			wideWidth: 1280,
+			wideWidth: VARIANT_WIDTHS[1280],
 			floor: PHOTO_FLOORS,
 		};
 	return {
@@ -403,7 +410,7 @@ function overTargetOf(photos, qualityById, tierOf, tier3) {
 
 /**
  * Downloads both thumbnails of a file into the raw cache and converts them
- * into public/photos/ (the 500 px variant first, so a budgeted 1280 variant
+ * into public/photos/ (the 500 px variant first, so a budgeted large variant
  * knows what is left). `state.narrowViaApi` remembers that a constructed
  * 500 px URL is not served so later photos ask the API straight away.
  * Resolves { ok: true, entry, notes, overTarget } or { ok: false, reason, detail }.
@@ -415,8 +422,8 @@ async function buildPhoto(
 	suburbs,
 ) {
 	const meta = info.extmetadata ?? {};
-	const rawWide = path.join(RAW_DIR, `${id}-1280.jpg`);
-	const rawNarrow = path.join(RAW_DIR, `${id}-480.jpg`);
+	const rawWide = path.join(RAW_DIR, `${id}-large.jpg`);
+	const rawNarrow = path.join(RAW_DIR, `${id}-small.jpg`);
 	const notes = [];
 	const overTarget = [];
 	const cleanup = () => {
@@ -444,7 +451,7 @@ async function buildPhoto(
 		}
 	};
 
-	// thumbAt() snaps to the served widths (480 → 500; 960, 1280 and 1920 are served) and derives the thumbnail directory from the original URL
+	// thumbAt() snaps to the served widths (480 → 500; 960, 1280 and 1920 are served) and derives the thumbnail directory from the original URL; the large variant asks for 960 px
 	// an original narrower than a requested width is taken as the original: Wikimedia would else upscale it
 	const thumbFor = (width) =>
 		Number(info.width) <= width ? cleanUrl(info.url) : thumbAt(info, width);
@@ -508,7 +515,8 @@ async function buildPhoto(
 			};
 		}
 		outputs[key] = {
-			path: `/photos/${id}-${key}${ext}`,
+			// the file is named after the variant's width ("-500", "-960"), whatever the real width of a narrow original
+			path: `/photos/${id}-${VARIANT_WIDTHS[key]}${ext}`,
 			quality: result.quality,
 			bytes: result.bytes,
 			width: widths[key],
@@ -544,7 +552,7 @@ async function buildPhoto(
 
 	// notes for the review list
 	const originalWidth = Number(info.width);
-	if (originalWidth < 1280)
+	if (originalWidth < VARIANT_WIDTHS[1280])
 		notes.push(`original is only ${originalWidth} px wide`);
 	if (source === "override") notes.push("override chosen by the coordinator");
 	const fileBase = info.title.replace(/\.[a-z0-9]+$/i, "");
@@ -688,7 +696,7 @@ function renderSources({
 	const table = [
 		"| File | Publisher | Dataset | Licence | Download |",
 		"|---|---|---|---|---|",
-		`| photos.json, ../photos/*.${converter === "none" ? "jpg" : "webp"} (${stats.photos} photos; ${tierCounts}) | Wikimedia Foundation (Wikimedia Commons); each file under its own licence by its uploader | One photo per Melbourne suburb: the Wikipedia article's page image, checked file by file on Commons (graphics and licences outside the allowed set are skipped), or the coordinator's manual choice (see Manual choices). Two thumbnails per photo: the "480" variant is the ${narrowServedWidth} px file; the large variant ("1280" in the contract) is 1280 px for tiers 1–2 and Wikimedia's 960 px thumbnail for tier 3 (decided 2026-12-29: 40 MB cannot hold ~460 more photos at 1280 px with usable quality); an original narrower than the requested width is served at its own width — the actual widths are in each entry's \`variantWidths\`. Fetched through the Commons API (\`imageinfo\`) from thumb.wikimedia.org (upload.wikimedia.org for an original), converted to ${converter === "none" ? "unchanged JPEG" : "WebP"} | Per file as Commons states it: ${licences.join(", ")} — artist, licence, licence URL and file page are recorded per photo in photos.json | https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url&#124;size&#124;mime&#124;extmetadata&iiurlwidth=1280, https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=name |`,
+		`| photos.json, ../photos/*.${converter === "none" ? "jpg" : "webp"} (${stats.photos} photos; ${tierCounts}) | Wikimedia Foundation (Wikimedia Commons); each file under its own licence by its uploader | One photo per Melbourne suburb: the Wikipedia article's page image, checked file by file on Commons (graphics and licences outside the allowed set are skipped), or the coordinator's manual choice (see Manual choices). Two thumbnails per photo, 960 px and the ${narrowServedWidth} px one, converted to ${converter === "none" ? "unchanged JPEG" : "WebP"} (decision 29 December 2026: the photo box is 740 px wide on the page and 390 px on the phone, so no 1280 px file is shipped); an original narrower than a requested width is served at its own width — the actual widths are in each entry's \`variantWidths\`. Fetched through the Commons API (\`imageinfo\`) from thumb.wikimedia.org (upload.wikimedia.org for an original) | Per file as Commons states it: ${licences.join(", ")} — artist, licence, licence URL and file page are recorded per photo in photos.json | https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url&#124;size&#124;mime&#124;extmetadata&iiurlwidth=960, https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=name |`,
 		"| facts.json | Wikimedia Foundation (Wikipedia); built by `scripts/media/build-facts.mjs` | Suburb facts from each article's infobox | CC BY-SA 4.0 (article text); the article URL is in each entry's `source` | https://en.wikipedia.org/w/api.php?action=parse |",
 	].join("\n");
 	const manual = Object.entries(overrides.replaceDetails ?? {});
@@ -712,8 +720,8 @@ ${table}
 
 ## Sizes
 
-- Tiers 1–2: 500 px variant ≤ 45 KB, large (1280 px) variant ≤ 240 KB and never below WebP q 30 (${tiers[1].photos + tiers[2].photos} photos, ${kb(tiers[1].bytes + tiers[2].bytes)}).
-- Tier 3: budgeted from what tiers 1–2 leave of the 38.5 MB line (${kb(tier3.remainingBytes)} for ${tier3.photoCount} candidate photos, ${kb(tier3.perPhoto)} per photo): 500 px variant ≤ ${kb(tier3.narrowMax)} first, the 960 px variant the rest, never below WebP q ${tier3.floor[480]} / q ${tier3.floor[1280]} unless the floor breaks a hard cap (then it is dropped for that file) (${tiers[3].photos} photos, ${kb(tiers[3].bytes)}). ${tier3Line}${droppedLine}
+- Every tier: 500 px variant ≤ ${kb(PHOTO_TARGETS[480])}, large (960 px) variant ≤ ${kb(PHOTO_TARGETS[1280])}, neither below WebP q ${PHOTO_FLOORS[1280]} (tiers 1–2: ${tiers[1].photos + tiers[2].photos} photos, ${kb(tiers[1].bytes + tiers[2].bytes)}). The files are named \`<suburbId>-500.webp\` and \`<suburbId>-960.webp\`; the keys of photos.json ("480", "1280") are historical.
+- Tier 3 is budgeted as the safety net of the cap: what tiers 1–2 leave of the 38.5 MB line (${kb(tier3.remainingBytes)} for ${tier3.photoCount} candidate photos, ${kb(tier3.perPhoto)} per photo) — 500 px ≤ ${kb(tier3.narrowMax)} first, the 960 px variant the rest, floors dropped only to meet a hard cap (then it is dropped for that file) (${tiers[3].photos} photos, ${kb(tiers[3].bytes)}). ${tier3Line}${droppedLine}
 - Hard caps for every tier (checked by the product test): 500 px ≤ ${kb(PHOTO_CAPS[480])}, large variant ≤ ${kb(PHOTO_CAPS[1280])}, the directory under ${PHOTO_CAPS.total.toLocaleString("en-AU")} bytes (40 MB read strictly; the sum is kept under ${kb(TIER3_BUDGET.trimBytes)}) — tier-3 photos beyond it are dropped from the end of the population order ("dropped for the 40 MB cap").
 
 ## Manual choices (\`scripts/media/photo-overrides.json\`)
@@ -723,8 +731,8 @@ ${manualLines.join("\n")}
 ## API endpoints used (all through \`scripts/media/lib/wiki.mjs\`)
 
 - Page images: \`https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=name&pilimit=50&redirects=1&format=json&formatversion=2&maxlag=5\` with \`titles\` = the suburbs' article titles ("<Name>, Victoria" or the title in \`scripts/media/titles.json\`), 50 per request.
-- File information and licence: \`https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280\` (and \`iiurlwidth=480\` when a constructed thumbnail URL is not served) with \`titles\` = "File:<name>" for ≤ 50 files per request. \`extmetadata\` gives LicenseShortName, License, UsageTerms, LicenseUrl, Copyrighted, Artist and ImageDescription.
-- Thumbnails: \`thumburl\` values and the served widths (500, 960, 1280, 1920 px — Wikimedia renders no others) under thumb.wikimedia.org/wikipedia/commons/thumb/, or upload.wikimedia.org for an original narrower than the requested width. The "480" variant is the ${narrowServedWidth} px file; tier-3 photos use the 960 px one as their large variant.
+- File information and licence: \`https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=960\` (and \`iiurlwidth=480\` when a constructed thumbnail URL is not served) with \`titles\` = "File:<name>" for ≤ 50 files per request. \`extmetadata\` gives LicenseShortName, License, UsageTerms, LicenseUrl, Copyrighted, Artist and ImageDescription.
+- Thumbnails: \`thumburl\` values and the served widths (500, 960, 1280, 1920 px — Wikimedia renders no others) under thumb.wikimedia.org/wikipedia/commons/thumb/, or upload.wikimedia.org for an original narrower than the requested width. The "480" variant is the ${narrowServedWidth} px file; every tier uses the 960 px one as its large variant (decision 29 December 2026: the photo box is 740 px wide on the page, 390 px on the phone).
 
 ## Fetch rules
 
@@ -752,7 +760,7 @@ const qualityRange = ({ minQuality, medianQuality, maxQuality }) =>
 
 function renderReportMarkdown(report) {
 	const tierLine = (tier, t) =>
-		`- Tier ${tier}: ${t.photos} photos, ${t.files} files, ${kb(t.bytes)}; 500 px variant ${kb(t.variants[480].medianBytes)} median, WebP q ${qualityRange(t.variants[480])}; 1280 variant ${kb(t.variants[1280].medianBytes)} median, q ${qualityRange(t.variants[1280])}`;
+		`- Tier ${tier}: ${t.photos} photos, ${t.files} files, ${kb(t.bytes)}; 500 px variant ${kb(t.variants[480].medianBytes)} median, WebP q ${qualityRange(t.variants[480])}; 960 px variant ${kb(t.variants[1280].medianBytes)} median, q ${qualityRange(t.variants[1280])}`;
 	const lines = [
 		"# Photos build report",
 		"",
@@ -765,7 +773,7 @@ function renderReportMarkdown(report) {
 		"Per-tier totals and WebP quality (min / median / max per variant):",
 		...[1, 2, 3].map((t) => tierLine(t, report.tiers[t])),
 		"",
-		`Byte targets: tiers 1–2 — 500 px ≤ ${kb(PHOTO_TARGETS[480])}, large ≤ ${kb(PHOTO_TARGETS[1280])} (floors q ${PHOTO_FLOORS[480]} / q ${PHOTO_FLOORS[1280]}). Tier 3 — the large variant is Wikimedia's 960 px thumbnail (40 MB cannot hold ~460 more photos at 1280 px with usable quality); ${kb(report.targets.tier3.perPhoto)} per photo (${kb(report.targets.tier3.remainingBytes)} of the ${kb(report.targets.tier3.stopBytes)} line for ${report.targets.tier3.photoCount} candidates), 500 px ≤ ${kb(report.targets.tier3.narrowMax)} first, the 960 px variant the rest, floors q ${report.targets.tier3.floor[480]} / q ${report.targets.tier3.floor[1280]} dropped only to meet a hard cap; the run stops when the actual directory size passes the line (the projection is reported, not stopped on).`,
+		`Byte targets (every tier): the large variant is Wikimedia's 960 px thumbnail (decision 29 December 2026: the photo box is 740 px wide on the page, 390 px on the phone; session 1 shipped tiers 1–2 at 1280 px) — tiers 1–2: 500 px ≤ ${kb(PHOTO_TARGETS[480])}, large ≤ ${kb(PHOTO_TARGETS[1280])} (floors q ${PHOTO_FLOORS[480]} / q ${PHOTO_FLOORS[1280]}). Tier 3 — budgeted as the safety net of the cap: ${kb(report.targets.tier3.perPhoto)} per photo (${kb(report.targets.tier3.remainingBytes)} of the ${kb(report.targets.tier3.stopBytes)} line for ${report.targets.tier3.photoCount} candidates), 500 px ≤ ${kb(report.targets.tier3.narrowMax)} first, the 960 px variant the rest, floors q ${report.targets.tier3.floor[480]} / q ${report.targets.tier3.floor[1280]} dropped only to meet a hard cap; the run stops when the actual directory size passes the line (the projection is reported, not stopped on).`,
 		report.tier3Outcome?.stopped
 			? `Tier 3 stopped before ${report.tier3Outcome.stopped.before} (run of ${report.tier3Outcome.run}); ${report.tier3Outcome.built} of ${report.tier3Outcome.planned} candidate photos are in place: directory ${kb(report.tier3Outcome.stopped.used)} when it passed the line, projected total ${kb(report.tier3Outcome.stopped.projected)}; the rest have no photo ("stopped at the 38.5 MB budget").${report.tier3Outcome.reached?.lastBuilt ? ` The run got through rank ${report.tier3Outcome.reached.rank} of ${report.tier3Outcome.reached.of} tier-3 suburbs in population order (last photo built: ${report.tier3Outcome.reached.lastBuilt}).` : ""}`
 			: report.tier3Outcome
@@ -1046,7 +1054,7 @@ async function main() {
 		[...new Set(work.map(fileOf).filter(Boolean))],
 		API_BATCH,
 	)) {
-		for (const [name, info] of await imageInfo(batch, 1280))
+		for (const [name, info] of await imageInfo(batch, VARIANT_WIDTHS[1280]))
 			infos.set(name, info);
 	}
 	const infoOf = (file) =>

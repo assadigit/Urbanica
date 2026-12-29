@@ -85,7 +85,8 @@ const linksOf = (container: HTMLElement) =>
 
 describe("the photo in each face", () => {
 	/* melbourne's entry has no variantWidths, so these also cover the
-	   fallback widths (500 and 1280). */
+	   fallback widths (500 and 960 — the large variant of every tier since
+	   29 December 2026). */
 	it("thumb: a 52 px thumbnail from the small variant, with the entry's size and alt text", async () => {
 		const { container } = await show("melbourne");
 		const img = container.querySelector<HTMLImageElement>("img.u-media-thumb");
@@ -105,7 +106,7 @@ describe("the photo in each face", () => {
 		const img = container.querySelector<HTMLImageElement>("img.u-media-image");
 		expect(img?.getAttribute("src")).toBe(melbourne?.variants["1280"]);
 		expect(img?.getAttribute("srcset")).toBe(
-			`${melbourne?.variants["480"]} 500w, ${melbourne?.variants["1280"]} 1280w`,
+			`${melbourne?.variants["480"]} 500w, ${melbourne?.variants["1280"]} 960w`,
 		);
 		expect(img?.getAttribute("sizes")).toBe("(max-width: 768px) 100vw, 350px");
 		expect(img?.getAttribute("loading")).toBe("lazy");
@@ -118,17 +119,17 @@ describe("the photo in each face", () => {
 		const { container } = await show("melbourne", { page: true });
 		const img = container.querySelector<HTMLImageElement>("img.u-media-image");
 		expect(img?.getAttribute("srcset")).toBe(
-			`${melbourne?.variants["480"]} 500w, ${melbourne?.variants["1280"]} 1280w`,
+			`${melbourne?.variants["480"]} 500w, ${melbourne?.variants["1280"]} 960w`,
 		);
 		expect(img?.getAttribute("sizes")).toBe("(max-width: 900px) 100vw, 740px");
 		expect(img?.getAttribute("loading")).toBe("eager");
 		expect(img?.getAttribute("alt")).toBe(melbourne?.description);
 	});
 
-	it("srcSet descriptors state the real widths from variantWidths: a tier-3 photo at 960 px", async () => {
-		/* Wikimedia renders only certain widths: tier-3 photos ship at 500 and
-		   960 px, so a "1280" descriptor would make the browser pick the wrong
-		   candidate. */
+	it("srcSet descriptors state the real widths from variantWidths", async () => {
+		/* Wikimedia renders only certain widths: the files ship at 500 and
+		   960 px, so a "1280" descriptor would make the browser pick the
+		   wrong candidate. */
 		expect(carlton?.variantWidths).toEqual({ "480": 500, "1280": 960 });
 		const { container } = await show("carlton", { page: true });
 		expect(

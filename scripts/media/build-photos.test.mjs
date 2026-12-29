@@ -29,6 +29,7 @@ import {
 	PHOTO_CAPS,
 	QUALITY_LADDER,
 	UNKNOWN_AUTHOR,
+	VARIANT_WIDTHS,
 	classifyLicence,
 	cleanArtist,
 	cleanDescription,
@@ -607,27 +608,34 @@ describe("variants and caps", () => {
 		rmSync(dir, { recursive: true, force: true });
 	});
 
-	it("shares the caps: 500 px ≤ 60 KB, large ≤ 240 KB, the directory under 40,000,000 bytes; tier 1–2 targets 45 KB / 240 KB, tier 3 budget", () => {
-		expect(PHOTO_CAPS["480"]).toBe(60 * 1024);
-		expect(PHOTO_CAPS["1280"]).toBe(240 * 1024);
+	it("shares the caps: 500 px ≤ 40 KB, large ≤ 120 KB, the directory under 40,000,000 bytes; targets 16 KB / 50 KB, floors q 40, the large variant 960 px for every tier", () => {
+		expect(PHOTO_CAPS["480"]).toBe(40 * 1024);
+		expect(PHOTO_CAPS["1280"]).toBe(120 * 1024);
 		expect(PHOTO_CAPS.total).toBe(40_000_000);
 		expect(TIER3_BUDGET.trimBytes).toBe(38 * 1024 * 1024);
 		expect(TIER3_BUDGET.trimBytes).toBeLessThan(PHOTO_CAPS.total);
 		expect(TIER3_BUDGET.trimBytes).toBeLessThan(TIER3_BUDGET.stopBytes);
-		expect(PHOTO_TARGETS["480"]).toBe(45 * 1024);
-		expect(PHOTO_TARGETS["1280"]).toBe(240 * 1024);
-		expect(PHOTO_FLOORS).toEqual({ 480: 8, 1280: 30 });
+		// decision 29 December 2026 (session 2): small, light pictures for a 740 px box
+		expect(PHOTO_TARGETS["480"]).toBe(16 * 1024);
+		expect(PHOTO_TARGETS["1280"]).toBe(50 * 1024);
+		expect(PHOTO_FLOORS).toEqual({ 480: 40, 1280: 40 });
 		expect(PHOTO_TARGETS["480"]).toBeLessThanOrEqual(PHOTO_CAPS["480"]);
 		expect(PHOTO_TARGETS["1280"]).toBeLessThanOrEqual(PHOTO_CAPS["1280"]);
-		expect(TIER3_BUDGET.narrowMax).toBe(20 * 1024);
-		expect(TIER3_BUDGET.floor).toEqual({ 480: 30, 1280: 20 });
+		expect(TIER3_BUDGET.narrowMax).toBe(16 * 1024);
+		expect(TIER3_BUDGET.floor).toEqual({ 480: 40, 1280: 40 });
 		expect(TIER3_BUDGET.wideWidth).toBe(960);
 		expect(THUMB_WIDTHS).toContain(TIER3_BUDGET.wideWidth);
+		// the large variant is 960 px for every tier, and the files carry the real widths in their names
+		expect(VARIANT_WIDTHS).toEqual({ 480: 500, 1280: 960 });
+		expect(VARIANT_WIDTHS[1280]).toBe(TIER3_BUDGET.wideWidth);
+		expect(THUMB_WIDTHS).toContain(VARIANT_WIDTHS[480]);
+		expect(VARIANT_WIDTHS[1280]).toBeLessThan(1280);
 		expect(TIER3_BUDGET.stopBytes).toBeLessThan(40 * 1024 * 1024);
 		expect(TIER3_BUDGET.trimBytes).toBeLessThan(PHOTO_CAPS.total);
 		expect(QUALITY_LADDER).toContain(TIER3_BUDGET.floor[480]);
 		expect(QUALITY_LADDER).toContain(TIER3_BUDGET.floor[1280]);
 		expect(QUALITY_LADDER).toContain(PHOTO_FLOORS[1280]);
+		expect(QUALITY_LADDER).toContain(PHOTO_FLOORS[480]);
 		expect([...QUALITY_LADDER].sort((a, b) => a - b)).toEqual([
 			...QUALITY_LADDER,
 		]);
@@ -802,7 +810,7 @@ describe("public/media/photos.json", () => {
 		for (const [id, photo] of Object.entries(photos)) {
 			for (const [key, max] of [
 				["480", 500],
-				["1280", 1280],
+				["1280", VARIANT_WIDTHS[1280]],
 			]) {
 				const width = photo.variantWidths?.[key];
 				expect(Number.isInteger(width) && width > 0, `${id} ${key}`).toBe(true);
