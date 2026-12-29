@@ -28,7 +28,10 @@ import {
  * The map-detail round (Round 3) appends the overlay layer control's group
  * icons (orchestrator/CONTRACTS-DETAIL.md §9). The first ten entries are
  * byte-identical to the `agent/c-icon-system` branch's registry so the two
- * branches merge cleanly.
+ * branches merge cleanly. The Bus routes sub-row reuses `transport` (the
+ * bus glyph) rather than carrying its own key: one glyph, two meanings —
+ * the Transport tile and the Bus routes row — which keeps the registry at
+ * the icon system's size cap (registry.test.tsx).
  *
  * Substitutions recorded against the pinned @tabler/icons-react 3.63.0
  * (docs/ICON-SYSTEM-SPEC.md §4: use the closest accurate Tabler glyph, never
@@ -53,7 +56,6 @@ export const registry = {
 	/* ---- overlay layer control (map-detail round, CONTRACTS-DETAIL §9) ---- */
 	roads: IconRoad,
 	publicTransport: IconTrain,
-	busRoute: IconBus,
 	affordableShopping: IconShoppingBag,
 	landmark: IconStar,
 	parks: IconTrees,

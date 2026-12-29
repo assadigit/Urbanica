@@ -36,7 +36,7 @@ export const en = {
 	/* The one-line summary (compact panel, the sheet's collapsed peek): the
 	   round-3 sources join it — every licence the map draws must be named
 	   even in the short form. */
-	"credits.summary": "Vicmap (CC BY 4.0) · Public transport lines: DTP GTFS (CC BY 4.0) · © OpenStreetMap contributors (ODbL)",
+	"credits.summary": "Vicmap (CC BY 4.0) · Train, tram and bus lines: DTP GTFS (CC BY 4.0) · © OpenStreetMap contributors (ODbL)",
 	"content.placeholder": "Coming later",
 	"content.draftNote": "Not yet checked",
 	"content.sourceLabel": "Source",
@@ -49,9 +49,16 @@ export const en = {
 	/* Map-detail round (CONTRACTS-DETAIL §3): the transit lines are the
 	   GTFS-derived route shapes, so the feed is credited by name; the
 	   detail tiles' OSM content (stops, roads, parks, shops, landmarks)
-	   replaces the earlier CBD-only wording. */
-	"credits.transit": "Public transport lines: Department of Transport and Planning (GTFS Schedule), CC BY 4.0",
-	"credits.osm": "Stops, roads, parks, shops and landmarks: © OpenStreetMap contributors, Open Database Licence (ODbL)",
+	   replaces the earlier CBD-only wording. Session 2 harmonised the
+	   wording with B's attribution line in src/map/MapView.tsx (their
+	   REQUEST 3): "Train, tram and bus lines: GTFS Schedule, © Department
+	   of Transport and Planning (CC BY 4.0)" is theirs verbatim; the OSM
+	   coverage list extends theirs ("roads, railway lines, tram tracks,
+	   stops, rivers, small parks") with the landmark and shopping layers
+	   the round's contract adds, so the panel names the round's whole
+	   scope. B should mirror this line when those layers land. */
+	"credits.transit": "Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning (CC BY 4.0)",
+	"credits.osm": "Detail map (roads, railway lines, tram tracks, stops, rivers, small parks, landmarks and shops): © OpenStreetMap contributors, Open Database Licence (ODbL)",
 	/* Round 3 (2026-12-29): the indicative CBD extent, verbatim from scripts/context/SOURCES-rows.md. */
 	"credits.cbdExtent":
 		"CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary",

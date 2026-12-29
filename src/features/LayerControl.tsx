@@ -131,7 +131,10 @@ function BusRow() {
 					disabled={!transitOn}
 					onChange={(event) => setOverlay("bus", event.target.checked)}
 				/>
-				<Icon name="busRoute" size="lg" />
+				{/* the bus glyph the registry already ships for the Transport
+				 * tile — one key, two rows, so the registry stays at the icon
+				 * system's size cap */}
+				<Icon name="transport" size="lg" />
 				<span className="u-layer-name">{t("layers.bus")}</span>
 				<span className="u-layer-symbol">
 					<BusLineSwatch />

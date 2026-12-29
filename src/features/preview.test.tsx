@@ -174,8 +174,8 @@ describe("PreviewPanel", () => {
 		expect(container.querySelectorAll(".u-credits p")).toHaveLength(7);
 		expect(container.textContent).toContain("derived by dissolving the boundaries of the 31 metropolitan councils");
 		expect(container.textContent).toContain("Plan for Victoria (Victorian Government, 2025)");
-		expect(container.textContent).toContain("Public transport lines: Department of Transport and Planning (GTFS Schedule), CC BY 4.0");
-		expect(container.textContent).toContain("Stops, roads, parks, shops and landmarks: © OpenStreetMap contributors");
+		expect(container.textContent).toContain("Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning (CC BY 4.0)");
+		expect(container.textContent).toContain("Detail map (roads, railway lines, tram tracks, stops, rivers, small parks, landmarks and shops): © OpenStreetMap contributors");
 		expect(container.textContent).toContain("CBD extent: derived by Urbanica from OpenStreetMap street centrelines");
 		expect(container.textContent).toContain("an indicative extent, not a planning-scheme or gazetted boundary");
 	});
