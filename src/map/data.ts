@@ -12,10 +12,13 @@
  *     opening camera comes from the metro boundary and falls back to the
  *     suburb bbox only when the boundary is absent.
  *  3. `loadDetail()` — the background scenery once the canvas module and the
- *     suburbs have landed: regional context (the fade's canvas), water, parks,
- *     the detail tile set's metadata (detail.json — the tiles themselves are
- *     fetched by the `urbanica-tiles` protocol only once the camera reaches
- *     zoom 14, so the opening view loads no tiles) and stations.
+ *     suburbs have landed: regional context (the fade's canvas), water and
+ *     parks. Nothing of the detail SET loads here: the tile-set metadata
+ *     (detail.json), the three transit line files and the shopping index
+ *     load lazily from the camera (src/map/DetailLoader.tsx and
+ *     src/map/TransitLoader.tsx), so the opening view downloads no detail
+ *     bytes at all (spec §7.4 — the tiles themselves are fetched by the
+ *     `urbanica-tiles` protocol only once the camera reaches zoom 14).
  *
  *  Everything after phase 1 applies through a diffed setStyle (react-map-gl
  *  maps a changed mapStyle prop onto map.setStyle with diff:true).
@@ -31,16 +34,24 @@
  * no layers.
  */
 import type { FeatureCollection } from "geojson";
-import { DATA, detailTilesMeta } from "../core/contracts";
+import {
+	DATA,
+	detailTilesMeta,
+	shoppingIndex,
+	type ShoppingIndex,
+} from "../core/contracts";
 import { fetchDataJson as fetchJson } from "../core/loader";
+import { toShoppingCollection } from "../layers/shopping";
 import { sampleParks, sampleSuburbs, sampleWater } from "./sample";
 
 /**
  * The detail tile set (orchestrator/CONTRACTS-DETAIL.md §1), read from
- * `public/data/detail.json`. `bounds` stays on the source so MapLibre never
- * requests tiles outside the set — a tile that is still absent inside the
- * box is answered by the SPA fallback, which the protocol handler turns
- * into an empty tile (src/map/tileProtocol.ts).
+ * `public/data/detail.json` LAZILY — from zoom 13, one zoom before the
+ * first tile is needed (src/map/DetailLoader.tsx), so the opening view
+ * downloads nothing of the detail set (spec §7.4). `bounds` stays on the
+ * source so MapLibre never requests tiles outside the set — a tile that
+ * is still absent inside the box is answered by the SPA fallback, which
+ * the protocol handler turns into an empty tile (src/map/tileProtocol.ts).
  */
 export type DetailTiles = {
 	/** [west, south, east, north] */
@@ -99,18 +110,18 @@ export type MapData = HierarchyData & {
 	regionalContext: FeatureCollection | null;
 	water: FeatureCollection | null;
 	parks: FeatureCollection | null;
-	/** the detail tile set's metadata; null until detail.json validates */
+	/**
+	 * the detail tile set's metadata; null until detail.json validates.
+	 * Loaded lazily from the camera (zoom ≥ 13, src/map/DetailLoader.tsx),
+	 * never at the opening view (spec §7.4: the opening view loads no
+	 * detail tiles, no line files, no shopping index and no sprite).
+	 */
 	detailTiles: DetailTiles | null;
-	/** CBD+Southbank railway stations (B's stations.geojson); null until loaded.
-	 *  The station DOTS now come from the detail tiles' pois layer; this file
-	 *  feeds the DOM station names until the native labels land (Session 2). */
-	stations: FeatureCollection | null;
 	/** true when the real file for a dataset is absent or unusable */
 	standIn: {
 		suburbs: boolean;
 		water: boolean;
 		parks: boolean;
-		stations: boolean;
 	};
 };
 
@@ -126,13 +137,9 @@ export type DetailData = {
 	regionalContext: FeatureCollection | null;
 	water: FeatureCollection;
 	parks: FeatureCollection;
-	/** the detail tile set (nullable: no stand-in exists, contract §4) */
-	detailTiles: DetailTiles | null;
-	stations: FeatureCollection;
 	standIn: {
 		water: boolean;
 		parks: boolean;
-		stations: boolean;
 	};
 };
 
@@ -146,15 +153,12 @@ export const emptyHierarchy = (): HierarchyData => ({
 });
 
 /**
- * B's stations file, now in src/core/contracts.ts `DATA` (A granted the
- * REQUEST from PR #18). Like every DATA path it is site-root-absolute.
- */
-
-/**
  * The detail tile set: detail.json through the `detailTilesMeta` Zod
  * schema (src/core/contracts.ts, the contract's own shape). Fail-closed —
  * a missing file (the SPA fallback's HTML does not parse), a malformed
- * one or a metadata disagreement omits every detail layer.
+ * one or a metadata disagreement omits every detail layer. Called by
+ * DetailLoader from zoom 13 (DETAIL_ZOOMS.meta), so the source exists
+ * before the first zoom-14 tile is needed.
  */
 export async function loadDetailTiles(): Promise<DetailTiles | null> {
 	const json = await fetchJson(DATA.detailJson);
@@ -228,6 +232,22 @@ export const loadTransitTram = (): Promise<FeatureCollection | null> =>
 export const loadTransitBus = (): Promise<FeatureCollection | null> =>
 	loadTransitLines(DATA.transitBus);
 
+/**
+ * The affordable-shopping index (contract §2): shopping.json through the
+ * `shoppingIndex` Zod schema, flattened into the GeoJSON the `shopping`
+ * source draws (one point per store, its class and chain slug on board —
+ * src/layers/shopping). Fail-closed like the tile set and the line files:
+ * a missing or malformed file keeps every shopping layer off. Loaded
+ * lazily from the camera (zoom ≥ 14.6 while the shopping overlay is on,
+ * src/map/DetailLoader.tsx).
+ */
+export async function loadShopping(): Promise<FeatureCollection | null> {
+	const json = await fetchJson(DATA.shopping);
+	const parsed = shoppingIndex.safeParse(json);
+	if (!parsed.success) return null;
+	return toShoppingCollection(parsed.data as ShoppingIndex);
+}
+
 const isCollection = (value: unknown): value is FeatureCollection =>
 	typeof value === "object" &&
 	value !== null &&
@@ -285,15 +305,6 @@ const usableSuburbs = (value: unknown): value is FeatureCollection => {
 			typeof f.properties?.name === "string",
 	);
 };
-
-/** Stations are Points named per B's stations.geojson contract. */
-const usableStations = (value: unknown): value is FeatureCollection =>
-	isCollection(value) &&
-	value.features.every(
-		(f) =>
-			f.geometry?.type === "Point" &&
-			typeof f.properties?.name === "string",
-	);
 
 /**
  * LgaProps (CONTRACTS §3.2): the full property set, on polygons, with
@@ -449,11 +460,6 @@ export async function loadOpening(): Promise<OpeningData> {
 	return { suburbs: suburbs.data, standIn: suburbs.standIn };
 }
 
-const emptyCollection = (): FeatureCollection => ({
-	type: "FeatureCollection",
-	features: [],
-});
-
 /**
  * Phase 2 — the overview hierarchy, fetched in parallel: small files that
  * together make the opening view legible (council labels, perimeter, CBD
@@ -482,39 +488,32 @@ export async function loadHierarchy(): Promise<HierarchyData> {
  * Phase 3 — the scenery, fetched in parallel with each other: by the time
  * this runs the opening and hierarchy fetches are done, so there is no pipe
  * left to protect, and sequential awaits would leave ~1 s idle gaps between
- * datasets. The regional context (the fade's canvas) and the detail tile
- * set's metadata have no stand-in; the transit line files load later, from
- * the zoom watcher (src/map/TransitLoader.tsx), not here.
+ * datasets. The regional context (the fade's canvas) has no stand-in. The
+ * detail set is NOT here: the tile metadata, the transit line files and the
+ * shopping index load from the camera watchers (src/map/DetailLoader.tsx,
+ * src/map/TransitLoader.tsx), so the opening view downloads no detail
+ * bytes (spec §7.4).
  */
 export async function loadDetail(): Promise<DetailData> {
-	const [regionalContext, water, parks, detailTiles, stations] =
-		await Promise.all([
-			loadValidated(DATA.regionalContextLgas, usableLgaCollection),
-			loadOr(async () => {
-				const json = await fetchJson(DATA.water);
-				return isCollection(json) ? json : null;
-			}, sampleWater),
-			loadOr(async () => {
-				const json = await fetchJson(DATA.parks);
-				return isCollection(json) ? json : null;
-			}, sampleParks),
-			loadDetailTiles(),
-			loadOr(async () => {
-				const json = await fetchJson(DATA.stations);
-				return usableStations(json) ? json : null;
-			}, emptyCollection()),
-		]);
+	const [regionalContext, water, parks] = await Promise.all([
+		loadValidated(DATA.regionalContextLgas, usableLgaCollection),
+		loadOr(async () => {
+			const json = await fetchJson(DATA.water);
+			return isCollection(json) ? json : null;
+		}, sampleWater),
+		loadOr(async () => {
+			const json = await fetchJson(DATA.parks);
+			return isCollection(json) ? json : null;
+		}, sampleParks),
+	]);
 
 	return {
 		regionalContext,
 		water: water.data,
 		parks: parks.data,
-		detailTiles,
-		stations: stations.data,
 		standIn: {
 			water: water.standIn,
 			parks: parks.standIn,
-			stations: stations.standIn,
 		},
 	};
 }
@@ -522,7 +521,9 @@ export async function loadDetail(): Promise<DetailData> {
 /**
  * The whole bundle in one await (tests, and any consumer that wants
  * everything at once). The map itself opens on `loadOpening()` instead and
- * streams the other phases in behind.
+ * streams the other phases in behind. The detail set's metadata stays null
+ * here — it loads from the camera (loadDetailTiles), like the line files
+ * and the shopping index.
  */
 export async function loadMapData(): Promise<MapData> {
 	const [opening, hierarchy, detail] = await Promise.all([
@@ -536,8 +537,7 @@ export async function loadMapData(): Promise<MapData> {
 		regionalContext: detail.regionalContext,
 		water: detail.water,
 		parks: detail.parks,
-		detailTiles: detail.detailTiles,
-		stations: detail.stations,
+		detailTiles: null,
 		standIn: {
 			suburbs: opening.standIn,
 			...detail.standIn,

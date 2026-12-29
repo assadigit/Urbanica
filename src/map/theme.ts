@@ -152,6 +152,28 @@ export const theme = {
 	transitBus: "#e87722",
 	/** train line casing — white, under the PTV line colours */
 	transitTrainCasing: "#ffffff",
+	/** taxi-rank dot (contract §7) */
+	detailTaxi: "#f2b705",
+	/** taxi-rank dot outline — dark, keeps the yellow readable on white */
+	detailTaxiOutline: "#1d1d1f",
+	/** taxi-rank name label */
+	detailTaxiLabel: "#3f4247",
+	/** arterial road name (along the line) */
+	detailRoadNameMajor: "#7a7a78",
+	/** street name (along the line) */
+	detailRoadNameMinor: "#8b8b89",
+	/** landmark dot */
+	detailLandmarkDot: "#5b6b7a",
+	/** landmark name label */
+	detailLandmarkLabel: "#3f4247",
+	/** tram-stop name label — the tram green, white halo */
+	detailTramStopLabel: "#00754a",
+	/** shopping dot, owner-named places (purple, white ring) */
+	detailShoppingOwner: "#7a3ea1",
+	/** shopping dot, every other class */
+	detailShoppingOther: "#b58ac9",
+	/** shopping name label */
+	detailShoppingLabel: "#3f4247",
 } as const;
 
 export const mapTypography = {

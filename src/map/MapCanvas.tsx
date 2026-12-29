@@ -8,13 +8,17 @@
  *
  * Overlay mount order = collision registry order (src/map/overlay.ts):
  * point symbols → CBD callout → council names → centre names → locality
- * names → water → stations → parks → precincts → streets → the sparse
- * "Outside MVP coverage" lock markers (last: they yield to everything).
+ * names → water → parks → precincts → the sparse "Outside MVP coverage"
+ * lock markers (last: they yield to everything). Street, station,
+ * tram-stop, landmark and shopping names are NATIVE MapLibre symbols now
+ * (src/layers/detail, src/layers/shopping) — they collide on the canvas,
+ * not in this registry.
  * Round 4 exception, in CentreLabels only: a SELECTED locality's bold
  * label (the user's locked focus) is blocked against centre names, which
  * then move to another slot of their marker or hide under it.
  */
 import "maplibre-gl/dist/maplibre-gl.css";
+import type { FeatureCollection } from "geojson";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
@@ -26,13 +30,17 @@ import LgaLabels from "../layers/lgas/Labels";
 import ParkLabels from "../layers/parks/Labels";
 import PrecinctLabels from "../layers/precincts/Labels";
 import RegionalLocks from "../layers/regional/Markers";
-import StationLabels from "../layers/stations/Labels";
-import StreetLabels from "../layers/streets/Labels";
 import { suburbsFillLayerId, suburbsSourceId } from "../layers/suburbs";
 import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
 import type { Camera } from "./bounds";
-import { emptyTransit, type MapData, type TransitData } from "./data";
+import {
+	emptyTransit,
+	type DetailTiles,
+	type MapData,
+	type TransitData,
+} from "./data";
+import DetailLoader from "./DetailLoader";
 import FeatureStateSync from "./FeatureStateSync";
 import FlyToSelection from "./FlyToSelection";
 import { mapLib } from "./mapLib";
@@ -57,6 +65,12 @@ const featureSuburbId = (
 		? feature.properties.suburbId
 		: null;
 
+/** The lazily loaded detail-set slots before anything loads. */
+const emptyDetailLazy = (): { detailTiles: DetailTiles | null; shopping: FeatureCollection | null } => ({
+	detailTiles: null,
+	shopping: null,
+});
+
 const suburbIdOf = (event: MapLayerMouseEvent): string | null =>
 	featureSuburbId(event.features?.[0]);
 
@@ -79,15 +93,28 @@ export default function MapCanvas({
 	/** the overlay flags drive the group layers' visibility (contract §9) */
 	const overlays = useOverlays((s) => s.overlays);
 	const [transit, setTransit] = useState<TransitData>(emptyTransit);
+	/** the detail set's lazy slots: tile metadata (zoom 13) and shopping (14.6) */
+	const [lazy, setLazy] = useState(emptyDetailLazy);
 	const mapRef = useRef<MapRef | null>(null);
 	/** last pointer position on the canvas, for the hover re-query below */
 	const lastPointer = useRef<{ x: number; y: number } | null>(null);
 
-	const style = buildStyle(data, { transit, overlays });
+	const style = buildStyle(
+		// the lazy tile metadata joins the phased data here — whichever
+		// arrived, the style shows the source once detail.json validates
+		{ ...data, detailTiles: lazy.detailTiles ?? data.detailTiles },
+		{ transit, shopping: lazy.shopping, overlays },
+	);
 
 	/** the lazy transit loads merge into the state behind the diffed style */
 	const onTransit = useCallback((loaded: Partial<TransitData>) => {
 		setTransit((previous) => ({ ...previous, ...loaded }));
+	}, []);
+	const onDetailTiles = useCallback((detailTiles: DetailTiles | null) => {
+		setLazy((previous) => ({ ...previous, detailTiles }));
+	}, []);
+	const onShopping = useCallback((shopping: FeatureCollection | null) => {
+		setLazy((previous) => ({ ...previous, shopping }));
 	}, []);
 
 	const setCursor = (id: string | null): void => {
@@ -151,6 +178,13 @@ export default function MapCanvas({
 			{/* the transit line files, fetched only when their zoom and
 			    overlay group ask for them (src/map/TransitLoader.tsx) */}
 			<TransitLoader onLoad={onTransit} />
+			{/* the detail set's own files: tile metadata from zoom 13, the
+			    shopping index (and its sprite) from 14.6 while the group is
+			    on (src/map/DetailLoader.tsx) */}
+			<DetailLoader
+				onDetailTiles={onDetailTiles}
+				onShopping={onShopping}
+			/>
 			{/* registry order — point symbols first so no name covers a marker */}
 			{data.strategicCentres || data.centralCity ? (
 				<CentreMarkers
@@ -172,12 +206,10 @@ export default function MapCanvas({
 			) : null}
 			{data.suburbs ? <SuburbLabels suburbs={data.suburbs} /> : null}
 			{data.water ? <WaterLabels /> : null}
-			{data.stations ? <StationLabels stations={data.stations} /> : null}
 			{data.parks ? <ParkLabels parks={data.parks} /> : null}
 			{data.centralPrecincts ? (
 				<PrecinctLabels precincts={data.centralPrecincts} />
 			) : null}
-			<StreetLabels />
 			{data.regionalContext ? (
 				<RegionalLocks
 					metro={data.metroBoundary}

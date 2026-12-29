@@ -19,9 +19,12 @@
  *   tram track kind rail, kind_detail tram
  *
  * Anything else in `roads` (ferries, disused tracks, …) draws nothing.
- * The names (road, stop, landmark, shopping labels) are native MapLibre
- * symbol layers with the browser's fonts — the style has no `glyphs` URL
- * — and arrive with Session 2 of the round.
+ * The names (road, stop, landmark labels — the shopping labels live in
+ * src/layers/shopping) are native MapLibre symbol layers drawn with the
+ * BROWSER's fonts: the style declares no `glyphs` URL, so MapLibre's
+ * GlyphManager rasterises each grapheme locally through TinySDF with the
+ * `text-font` array as a CSS font-family fallback list (maplibre-gl
+ * 6.23, `_getTinySDF`; the stack string is the array joined with ",").
  */
 import type {
 	FilterSpecification,
@@ -62,16 +65,33 @@ export const DETAIL_SOURCE_LAYERS = {
  * popping in at the integer step.
  */
 export const DETAIL_ZOOMS = {
+	/** the camera zoom the tile-set metadata loads at (DetailLoader) — one zoom ahead of the first tile request */
+	meta: 13,
 	/** parks, water, roads, railways, tram tracks */
 	base: 14,
+	/** the camera zoom shopping.json and its sprite load at (DetailLoader) — the first pin draws at 14.6 */
+	shopping: 14.6,
 	/** station dots (headliner treatment, contract §2) */
 	station: 14.6,
+	/** headliner landmark dots; owner-named shopping dots draw at the same zoom */
+	landmarkHeadliner: 14.6,
 	/** lanes and alleys, footpaths, tram-stop dots */
 	lane: 15,
 	footpath: 15,
 	tramStop: 15,
+	/** arterial road names, headliner landmark labels, station labels */
+	roadNameMajor: 15,
+	stationLabel: 15,
+	landmarkHeadlinerLabel: 15,
+	/** minor road names, civic landmarks, tram-stop names, taxi ranks */
+	roadNameMinor: 15.6,
+	tramStopLabel: 15.6,
+	taxi: 15.6,
+	landmarkCivic: 15.6,
 	/** bus-stop dots */
 	busStop: 16,
+	/** station labels on the network view (min_zoom ≤ 13 stations only) */
+	networkStationLabel: 12,
 } as const;
 
 /* ------------------------------------------------------------------ *
@@ -369,20 +389,271 @@ export const detailRoadLayers: LayerSpecification[] = [
 ];
 
 /* ------------------------------------------------------------------ *
- * Stop dots (contract §2, §7): stations headliner-dark with a white  *
- * ring, tram stops green, bus stops orange — each at its zoom.       *
- * Labels are Session 2 (native symbols, the browser's fonts).        *
+ * Stop dots, taxi ranks and native labels (contract §2, §4, §7).     *
+ * Stations are headliner-dark with a white ring, tram stops green,   *
+ * bus stops orange, taxi ranks yellow with a dark outline — each at  *
+ * its zoom. Station labels show on the network view from zoom 12 for *
+ * stations with min_zoom ≤ 13 and for every station from zoom 15.    *
  * ------------------------------------------------------------------ */
 
 /** kind filters for the pois source layer. */
 export const stationFilter = is("kind", "station");
 export const tramStopFilter = is("kind", "tram_stop");
 export const busStopFilter = is("kind", "bus_stop");
+export const taxiFilter = is("kind", "taxi");
+
+/**
+ * The browser's font stack as a `text-font` fallback list (contract §7).
+ * MapLibre joins the array into one CSS font-family string for the local
+ * glyph rasteriser — no `glyphs` URL exists, so this is the whole type
+ * mechanism.
+ */
+export const DETAIL_FONT_STACK = [
+	"-apple-system",
+	"BlinkMacSystemFont",
+	"Inter",
+	"sans-serif",
+] as const;
+
+/**
+ * The station label stack: the leading "bold " is not a family but a
+ * weight marker — MapLibre sniffs `bold` in the first entry to weight 700
+ * (`GlyphManager._fontWeight`) while the browser falls through the
+ * remaining families, exactly like the CSS `bold` keyword the DOM labels
+ * used (contract §7: "label 12 px bold").
+ */
+const BOLD_FONT_STACK = [
+	"bold -apple-system",
+	"BlinkMacSystemFont",
+	"Inter",
+	"sans-serif",
+] as const;
 
 /** The station dot grows a little with zoom, like the road widths do. */
 const stationRadius = ramp(DETAIL_ZOOMS.station, 2.5, 16, 3.5);
 const stationRing = ramp(DETAIL_ZOOMS.station, 1.5, 16, 2);
 
+/** A label that only exists on features that carry a name. */
+const hasName = ["has", "name"] as unknown as FilterSpecification;
+
+/** Shared symbol paint: dark ink on a white halo. */
+const haloPaint = (colour: string) =>
+	({ "text-color": colour, "text-halo-color": "#ffffff", "text-halo-width": 1.5 }) as const;
+
+/**
+ * The taxi rank: a 4 px yellow dot with a dark outline from zoom 15.6,
+ * named when the tile carries a name (§2: 21 of 73 are). The label layer
+ * id `detail-taxi-label` is a REQUEST addition to the contract's §4 list
+ * (a circle layer cannot carry text) — see docs/progress/B-MAP-LAYERS.md.
+ */
+const taxiLayers: LayerSpecification[] = [
+	{
+		id: "detail-taxi",
+		type: "circle",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.pois,
+		filter: taxiFilter,
+		minzoom: DETAIL_ZOOMS.taxi,
+		paint: {
+			"circle-color": theme.detailTaxi,
+			"circle-stroke-color": theme.detailTaxiOutline,
+			"circle-stroke-width": 1,
+			"circle-radius": 2,
+		},
+	},
+	{
+		id: "detail-taxi-label",
+		type: "symbol",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.pois,
+		filter: ["all", taxiFilter, hasName] as unknown as FilterSpecification,
+		minzoom: DETAIL_ZOOMS.taxi,
+		layout: {
+			"text-field": ["get", "name"],
+			"text-font": [...DETAIL_FONT_STACK],
+			"text-size": 10,
+			"text-anchor": "top",
+			"text-offset": [0, 0.8],
+		},
+		paint: haloPaint(theme.detailTaxiLabel),
+	},
+];
+
+/**
+ * Tram-stop names from zoom 15.6 (the dot draws from 15): the PTV tram
+ * green with a white halo, 10.5 px.
+ */
+const tramStopLabelLayer: LayerSpecification = {
+	id: "detail-stop-tram-label",
+	type: "symbol",
+	source: detailSourceId,
+	"source-layer": DETAIL_SOURCE_LAYERS.pois,
+	filter: ["all", tramStopFilter, hasName] as unknown as FilterSpecification,
+	minzoom: DETAIL_ZOOMS.tramStopLabel,
+	layout: {
+		"text-field": ["get", "name"],
+		"text-font": [...DETAIL_FONT_STACK],
+		"text-size": 10.5,
+		"text-anchor": "top",
+		"text-offset": [0, 0.7],
+	},
+	paint: haloPaint(theme.detailTramStopLabel),
+};
+
+/**
+ * Station names: every station from zoom 15, and from zoom 12 — the
+ * network view, where the train lines draw — for stations the tiles mark
+ * `min_zoom` ≤ 13 (the major stations, contract §2). One layer holds both
+ * rules: the `minzoom` is the earliest either needs and the filter carries
+ * the zoom test.
+ */
+export const stationLabelFilter = [
+	"all",
+	stationFilter,
+	["any", ["<=", ["get", "min_zoom"], 13], [">=", ["zoom"], DETAIL_ZOOMS.stationLabel]],
+] as unknown as FilterSpecification;
+
+const stationLabelLayer: LayerSpecification = {
+	id: "transit-station-label",
+	type: "symbol",
+	source: detailSourceId,
+	"source-layer": DETAIL_SOURCE_LAYERS.pois,
+	filter: stationLabelFilter,
+	minzoom: DETAIL_ZOOMS.networkStationLabel,
+	layout: {
+		"text-field": ["get", "name"],
+		"text-font": [...BOLD_FONT_STACK],
+		"text-size": 12,
+		"text-anchor": "top",
+		"text-offset": [0, 0.9],
+	},
+	paint: haloPaint(theme.stationDot),
+};
+
+/* -------------------------- landmarks ----------------------------- */
+
+/** Headliner landmark kinds (contract §2): the dot arrives at 14.6. */
+export const HEADLINER_LANDMARK_KINDS = [
+	"stadium",
+	"museum",
+	"arts_centre",
+	"casino",
+	"conference_centre",
+	"exhibition_centre",
+	"market",
+	"zoo",
+	"aquarium",
+] as const;
+
+/**
+ * Civic landmark kinds (contract §2): dots and labels from 15.6. An
+ * `attraction` outside the headliner rule draws nothing.
+ */
+export const CIVIC_LANDMARK_KINDS = [
+	"gallery",
+	"theatre",
+	"monument",
+	"memorial",
+	"library",
+	"university",
+	"college",
+	"hospital",
+	"townhall",
+	"bus_station",
+	"ferry_terminal",
+	"aerodrome",
+	"winery",
+	"landmark",
+	"lighthouse",
+	"botanical_garden",
+] as const;
+
+const isHeadliner = [
+	"any",
+	["match", ["get", "kind"], [...HEADLINER_LANDMARK_KINDS], true, false],
+	[
+		"all",
+		is("kind", "attraction"),
+		["<=", ["get", "min_zoom"], 14],
+	],
+] as unknown as FilterSpecification;
+
+const isCivic = [
+	"match",
+	["get", "kind"],
+	[...CIVIC_LANDMARK_KINDS],
+	true,
+	false,
+] as unknown as FilterSpecification;
+
+/**
+ * The landmark filter of the dot layer: headliners from 14.6, civic
+ * landmarks from 15.6 — one layer, the class threshold inside the filter
+ * (a `minzoom` cannot be per-feature).
+ */
+export const landmarkDotFilter = [
+	"any",
+	isHeadliner,
+	["all", [">=", ["zoom"], DETAIL_ZOOMS.landmarkCivic], isCivic],
+] as unknown as FilterSpecification;
+
+/** The same two-step rule for the labels (15.0 headliner / 15.6 civic). */
+export const landmarkLabelFilter = [
+	"all",
+	hasName,
+	[
+		"any",
+		["all", [">=", ["zoom"], DETAIL_ZOOMS.landmarkHeadlinerLabel], isHeadliner],
+		["all", [">=", ["zoom"], DETAIL_ZOOMS.landmarkCivic], isCivic],
+	],
+] as unknown as FilterSpecification;
+
+/** 12 px for headliners, 11 px for civic landmarks (contract §7: 11–12 px). */
+const landmarkTextSize = [
+	"match",
+	["get", "kind"],
+	[...HEADLINER_LANDMARK_KINDS],
+	12,
+	11,
+] as unknown;
+
+const landmarkLayers: LayerSpecification[] = [
+	{
+		id: "detail-landmark-dot",
+		type: "circle",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.pois,
+		filter: landmarkDotFilter,
+		minzoom: DETAIL_ZOOMS.landmarkHeadliner,
+		paint: {
+			"circle-color": theme.detailLandmarkDot,
+			"circle-radius": 2.5,
+		},
+	},
+	{
+		id: "detail-landmark-label",
+		type: "symbol",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.pois,
+		filter: landmarkLabelFilter,
+		minzoom: DETAIL_ZOOMS.landmarkHeadlinerLabel,
+		layout: {
+			"text-field": ["get", "name"],
+			"text-font": [...DETAIL_FONT_STACK],
+			"text-size": landmarkTextSize as number,
+			"text-anchor": "top",
+			"text-offset": [0, 0.7],
+		},
+		paint: haloPaint(theme.detailLandmarkLabel),
+	},
+];
+
+/**
+ * Every stop, taxi and landmark layer, bottom-up in the contract §4 order
+ * (the shopping layers of src/layers/shopping follow them):
+ * bus-stop, tram-stop, taxi, tram-stop-label, station, station-label,
+ * landmark-dot, landmark-label.
+ */
 export const detailStopLayers: LayerSpecification[] = [
 	{
 		id: "detail-stop-bus",
@@ -408,6 +679,8 @@ export const detailStopLayers: LayerSpecification[] = [
 			"circle-radius": 1.5,
 		},
 	},
+	...taxiLayers,
+	tramStopLabelLayer,
 	{
 		id: "detail-stop-station",
 		type: "circle",
@@ -422,15 +695,58 @@ export const detailStopLayers: LayerSpecification[] = [
 			"circle-radius": stationRadius as number,
 		},
 	},
+	stationLabelLayer,
+	...landmarkLayers,
+];
+
+/* --------------------- native road names -------------------------- */
+
+/**
+ * Road names along the lines (contract §4/§7): arterials from zoom 15,
+ * streets from 15.6, `symbol-placement: line` so the name follows the
+ * street's own bearing. Lanes, alleys and footpaths stay nameless.
+ */
+export const detailRoadNameLayers: LayerSpecification[] = [
+	{
+		id: "detail-road-name-major",
+		type: "symbol",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.roads,
+		filter: ["all", arterialFilter, hasName] as unknown as FilterSpecification,
+		minzoom: DETAIL_ZOOMS.roadNameMajor,
+		layout: {
+			"symbol-placement": "line",
+			"text-field": ["get", "name"],
+			"text-font": [...DETAIL_FONT_STACK],
+			"text-size": 11,
+		},
+		paint: haloPaint(theme.detailRoadNameMajor),
+	},
+	{
+		id: "detail-road-name-minor",
+		type: "symbol",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.roads,
+		filter: ["all", streetFilter, hasName] as unknown as FilterSpecification,
+		minzoom: DETAIL_ZOOMS.roadNameMinor,
+		layout: {
+			"symbol-placement": "line",
+			"text-field": ["get", "name"],
+			"text-font": [...DETAIL_FONT_STACK],
+			"text-size": 10,
+		},
+		paint: haloPaint(theme.detailRoadNameMinor),
+	},
 ];
 
 /**
  * Every detail layer, bottom-up in the contract §4 order (transit line
- * layers slot between `detail-tram-track` and the stops — see
- * src/layers/transit — and the Session 2 label layers after them).
+ * layers slot between `detail-tram-track` and the road names — see
+ * src/layers/transit — and the shopping layers after the landmarks).
  */
 export const detailLayers: LayerSpecification[] = [
 	...detailSurfaceLayers,
 	...detailRoadLayers,
+	...detailRoadNameLayers,
 	...detailStopLayers,
 ];

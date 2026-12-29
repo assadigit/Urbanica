@@ -28,20 +28,13 @@ import {
 } from "../layers/transit";
 import { OVERLAY_LAYERS, hiddenLayerIds } from "./overlayGroups";
 import type { Overlays } from "../core/store";
-import { buildStyle, interactiveLayerIds, layerOrder } from "./style";
+import {
+	absoluteSpriteUrl,
+	buildStyle,
+	interactiveLayerIds,
+	layerOrder,
+} from "./style";
 import { theme } from "./theme";
-
-/** A synthetic station point (CONTRACTS §8: the note marks it as not geographic data). */
-const fixtureStations: FeatureCollection = {
-	type: "FeatureCollection",
-	features: [
-		{
-			type: "Feature",
-			properties: { name: "Fixture Station", note: FIXTURE_NOTE },
-			geometry: { type: "Point", coordinates: [144.95, -37.81] },
-		},
-	],
-};
 
 /** Synthetic detail-tile metadata: the bounds are a test rectangle, not the tile set's. */
 const fixtureDetailTiles: DetailTiles = {
@@ -94,13 +87,28 @@ const full: MapData = {
 	water: sampleWater,
 	parks: sampleParks,
 	detailTiles: fixtureDetailTiles,
-	stations: fixtureStations,
 	standIn: {
 		suburbs: true,
 		water: true,
 		parks: true,
-		stations: true,
 	},
+};
+
+/** One synthetic shopping store per class (CONTRACTS §8 note). */
+const fixtureShopping: FeatureCollection = {
+	type: "FeatureCollection",
+	features: [
+		{
+			type: "Feature",
+			properties: { name: "Fixture Costco", chain: "Costco", class: "owner", logo: "costco", note: FIXTURE_NOTE },
+			geometry: { type: "Point", coordinates: [144.95, -37.81] },
+		},
+		{
+			type: "Feature",
+			properties: { name: "Fixture Greengrocer", chain: null, class: "fruitVeg", note: FIXTURE_NOTE },
+			geometry: { type: "Point", coordinates: [144.951, -37.811] },
+		},
+	],
 };
 
 const allTransit = {
@@ -112,16 +120,28 @@ const ids = (data: MapData, transit: TransitData = emptyTransit()) =>
 
 describe("layer order (CONTRACTS §5.1, CONTRACTS-DETAIL §4)", () => {
 	it("follows the contract bottom-up with every dataset present", () => {
-		expect(ids(full, fixtureTransit)).toEqual(
+		const everything = (shopping: FeatureCollection | null) =>
+			buildStyle(full, { transit: fixtureTransit, shopping }).layers.map(
+				(l) => l.id,
+			);
+		expect(everything(null)).toEqual(
 			layerOrder({
 				detail: true,
 				transit: { train: true, tram: true, bus: true },
 			}),
 		); // no canvas in node: no fade layer
+		expect(everything(fixtureShopping)).toEqual(
+			layerOrder({
+				detail: true,
+				transit: { train: true, tram: true, bus: true },
+				shopping: true,
+			}),
+		);
 		const order = layerOrder({
 			fade: true,
 			detail: true,
 			transit: { train: true, tram: true, bus: true },
+			shopping: true,
 		});
 		const at = (id: string) => order.indexOf(id);
 		expect(order[0]).toBe("background");
@@ -144,12 +164,23 @@ describe("layer order (CONTRACTS §5.1, CONTRACTS-DETAIL §4)", () => {
 		expect(at("detail-lane")).toBeLessThan(at("detail-path"));
 		expect(at("detail-path")).toBeLessThan(at("detail-rail"));
 		expect(at("detail-tram-track")).toBeLessThan(at("transit-bus-line"));
-		// transit lines above the roads, below the metropolitan perimeter
-		expect(at("transit-train-line")).toBeLessThan(at("metro-perimeter"));
-		// stops above the perimeter, below the selected outline
+		// transit lines above the roads; road names above the lines they
+		// name; the perimeter between the names and the stops (contract §4)
+		expect(at("transit-train-line")).toBeLessThan(at("detail-road-name-major"));
+		expect(at("detail-road-name-major")).toBeLessThan(at("detail-road-name-minor"));
+		expect(at("detail-road-name-minor")).toBeLessThan(at("metro-perimeter"));
+		// stops, taxi, labels and landmarks above the perimeter, shopping
+		// above them, the selected outline last of all
 		expect(at("metro-perimeter")).toBeLessThan(at("detail-stop-bus"));
-		expect(at("detail-stop-tram")).toBeLessThan(at("detail-stop-station"));
-		expect(at("detail-stop-station")).toBeLessThan(
+		expect(at("detail-stop-bus")).toBeLessThan(at("detail-stop-tram"));
+		expect(at("detail-stop-tram")).toBeLessThan(at("detail-taxi"));
+		expect(at("detail-taxi")).toBeLessThan(at("detail-stop-tram-label"));
+		expect(at("detail-stop-tram-label")).toBeLessThan(at("detail-stop-station"));
+		expect(at("detail-stop-station")).toBeLessThan(at("transit-station-label"));
+		expect(at("transit-station-label")).toBeLessThan(at("detail-landmark-dot"));
+		expect(at("detail-landmark-label")).toBeLessThan(at("detail-shopping-dot"));
+		expect(at("detail-shopping-dot")).toBeLessThan(at("detail-shopping-label"));
+		expect(at("detail-shopping-label")).toBeLessThan(
 			at("suburbs-selected-outline"),
 		);
 		expect(order.at(-1)).toBe("suburbs-selected-outline");
@@ -173,7 +204,10 @@ describe("layer order (CONTRACTS §5.1, CONTRACTS-DETAIL §4)", () => {
 	});
 
 	it("has the contract source ids and no glyphs or third-party tiles", () => {
-		const style = buildStyle(full, allTransit);
+		const style = buildStyle(full, {
+			transit: fixtureTransit,
+			shopping: fixtureShopping,
+		});
 		const sources = style.sources ?? {};
 		for (const id of [
 			"lgas",
@@ -186,6 +220,7 @@ describe("layer order (CONTRACTS §5.1, CONTRACTS-DETAIL §4)", () => {
 			"transit-train",
 			"transit-tram",
 			"transit-bus",
+			"shopping",
 		])
 			expect(sources[id], id).toBeDefined();
 		expect(sources["regional-fade"]).toBeUndefined(); // no canvas in node
@@ -196,6 +231,17 @@ describe("layer order (CONTRACTS §5.1, CONTRACTS-DETAIL §4)", () => {
 		// the old CBD street source is gone, replaced by the detail set
 		expect(sources.streets).toBeUndefined();
 		expect(sources.stations).toBeUndefined();
+	});
+
+	it("declares the shopping sprite only when the shopping data is in (spec §7.4)", () => {
+		// without data: no sprite — the opening view must not fetch it
+		expect(buildStyle(full).sprite).toBeUndefined();
+		expect(buildStyle(full, { shopping: null }).sprite).toBeUndefined();
+		// with data: the sprite array, the shopping id over its base URL
+		// (Node has no origin — the browser absolutizes, see the helper)
+		const sprite = buildStyle(full, { shopping: fixtureShopping }).sprite;
+		expect(sprite).toEqual([{ id: "shopping", url: "/sprites/shopping" }]);
+		expect(absoluteSpriteUrl("/sprites/shopping")).toBe("/sprites/shopping");
 	});
 
 	it("only suburbs-fill is interactive", () => {
@@ -211,12 +257,10 @@ describe("fail-closed layers", () => {
 		water: null,
 		parks: null,
 		detailTiles: null,
-		stations: null,
 		standIn: {
 			suburbs: false,
 			water: false,
 			parks: false,
-			stations: false,
 		},
 	};
 
@@ -399,6 +443,7 @@ describe("overlay groups (CONTRACTS-DETAIL §9)", () => {
 		(group) => {
 			const style = buildStyle(full, {
 				...allTransit,
+				shopping: fixtureShopping,
 				overlays: overlays({ [group]: false }),
 			});
 			const hidden = hiddenLayerIds(overlays({ [group]: false }));
@@ -409,11 +454,8 @@ describe("overlay groups (CONTRACTS-DETAIL §9)", () => {
 				);
 			}
 			// the layers still exist with their sources — hidden, not removed
-			for (const id of OVERLAY_LAYERS[group]) {
-				if (["detail-road-name-major", "detail-road-name-minor", "detail-stop-tram-label", "transit-station-label", "detail-landmark-dot", "detail-landmark-label", "detail-shopping-dot", "detail-shopping-label", "detail-taxi"].includes(id))
-					continue; // Session 2 layers, not in the style yet
+			for (const id of OVERLAY_LAYERS[group])
 				expect(style.layers.map((l) => l.id), id).toContain(id);
-			}
 		},
 	);
 
@@ -452,7 +494,7 @@ describe("the overview renders before the localities stream in", () => {
 		expect(style.sources?.suburbs).toBeUndefined();
 		for (const id of ["lgas-fill", "metro-perimeter", "regional-context-fill"])
 			expect(names).toContain(id);
-		expect(names.at(-1)).toBe("detail-stop-station");
+		expect(names.at(-1)).toBe("detail-landmark-label");
 	});
 });
 
@@ -470,8 +512,12 @@ describe("every layer references a registered source (regression: PR #37)", () =
 	/** layers whose `source` is not in the style's sources */
 	const sourceOf = (layer: LayerSpecification): string | undefined =>
 		"source" in layer ? layer.source : undefined;
-	const orphanLayers = (data: MapData, transit: TransitData = emptyTransit()) => {
-		const style = buildStyle(data, { transit });
+	const orphanLayers = (
+		data: MapData,
+		transit: TransitData = emptyTransit(),
+		shopping: FeatureCollection | null = null,
+	) => {
+		const style = buildStyle(data, { transit, shopping });
 		const sources = new Set(Object.keys(style.sources ?? {}));
 		return style.layers
 			.filter(
@@ -485,8 +531,8 @@ describe("every layer references a registered source (regression: PR #37)", () =
 		expect(full.water).not.toBeNull();
 		expect(full.parks?.features.length).toBeGreaterThan(0);
 		expect(full.regionalContext?.features.length).toBeGreaterThan(0);
-		expect(full.stations?.features.length).toBeGreaterThan(0);
 		expect(orphanLayers(full, fixtureTransit)).toEqual([]);
+		expect(orphanLayers(full, fixtureTransit, fixtureShopping)).toEqual([]);
 		const sources = Object.keys(buildStyle(full, allTransit).sources ?? {}).sort();
 		expect(sources).toEqual(
 			[
@@ -546,12 +592,10 @@ describe("every layer references a registered source (regression: PR #37)", () =
 				water: null,
 				parks: null,
 				detailTiles: null,
-				stations: null,
 				standIn: {
 					suburbs: false,
 					water: false,
 					parks: false,
-					stations: false,
 				},
 				[key]: full[key],
 			};
@@ -597,15 +641,19 @@ describe("every layer references a registered source (regression: PR #37)", () =
 				`datasets present: ${keys.filter((_, bit) => mask & (1 << bit)).join(", ") || "none"}`,
 			).toEqual([]);
 		}
-		// the same sweep across the three transit files (data and layers
-		// appear together, but the sweep proves it)
-		for (let mask = 0; mask < 8; mask++) {
+		// the same sweep across the three transit files and the shopping
+		// index (data and layers appear together, but the sweep proves it)
+		for (let mask = 0; mask < 16; mask++) {
 			const transit: TransitData = {
 				train: mask & 1 ? fixtureTransit.train : null,
 				tram: mask & 2 ? fixtureTransit.tram : null,
 				bus: mask & 4 ? fixtureTransit.bus : null,
 			};
-			expect(orphanLayers(full, transit), `transit mask ${mask}`).toEqual([]);
+			const shopping = mask & 8 ? fixtureShopping : null;
+			expect(
+				orphanLayers(full, transit, shopping),
+				`transit/shopping mask ${mask}`,
+			).toEqual([]);
 		}
 	});
 

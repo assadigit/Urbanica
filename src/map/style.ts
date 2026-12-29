@@ -1,16 +1,19 @@
 /**
  * Assembles the full MapLibre style from the layer modules in src/layers.
- * There is no glyph server and no third-party source — geometry is GeoJSON
- * plus the self-hosted detail tiles through the `urbanica-tiles` protocol,
- * per docs/SPEC.md ("No third-party map tiles"). Drawing order, bottom-up
+ * There is no glyph server and no third-party source — text draws with the
+ * browser's fonts (maplibre-gl rasterises locally when the style carries
+ * no `glyphs` URL) and geometry is GeoJSON plus the self-hosted detail
+ * tiles through the `urbanica-tiles` protocol, per docs/SPEC.md ("No
+ * third-party map tiles"). Drawing order, bottom-up
  * (orchestrator/CONTRACTS.md §5.1, CONTRACTS-DETAIL.md §4):
  *
  *   background → regional context → regional fade → active councils (land
  *   + internal edges) → locality outlines/fill → detail parks and water
  *   → water → parks → hover/selected tints → precincts → central city →
  *   detail roads (freeway…tram track) → transit lines (bus, tram, train)
- *   → metro perimeter → detail stops (bus, tram, station; the Session 2
- *   labels, landmarks, taxi and shopping follow here) → selected outline.
+ *   → road names (arterial, street) → metro perimeter → detail stops,
+ *   taxi ranks, stop and station labels, landmarks → shopping (dot,
+ *   label) → selected outline.
  *
  * The metro perimeter sits above the fade, the regional context and the
  * roads, so it stays continuous and crisp wherever the surroundings
@@ -21,15 +24,17 @@
  * source and layers, and the next style adds them through react-map-gl's
  * diffed setStyle. A missing or malformed geographic file therefore omits
  * exactly its own layers (fail-closed) and nothing is ever substituted —
- * the detail tile set (no detail.json, no layers) and the transit line
- * files (loaded lazily by zoom and overlay flag, one source per network)
- * follow the same rule.
+ * the detail tile set (no detail.json, no layers), the transit line files
+ * and the shopping index (loaded lazily by zoom and overlay flag) follow
+ * the same rule. The shopping SPRITE rides with the shopping data, so the
+ * opening view never fetches it either (spec §7.4).
  *
  * Overlay groups (CONTRACTS-DETAIL §9): every layer of a legend group
  * takes its `layout.visibility` from the store's `overlays` flags here —
  * baked into the style rather than set imperatively, so a style rebuild
  * can never revert a toggle (see src/map/overlayGroups.ts).
  */
+import type { FeatureCollection } from "geojson";
 import type { LayerSpecification, StyleSpecification } from "maplibre-gl";
 import type { Overlays } from "../core/store";
 import {
@@ -39,6 +44,7 @@ import {
 } from "../layers/central-city";
 import {
 	detailRoadLayers,
+	detailRoadNameLayers,
 	detailSource,
 	detailSourceId,
 	detailStopLayers,
@@ -66,6 +72,13 @@ import {
 	regionalSourceId,
 } from "../layers/regional";
 import {
+	shoppingLayers,
+	shoppingSource,
+	shoppingSourceId,
+	shoppingSprite,
+	SHOPPING_SPRITE_ID,
+} from "../layers/shopping";
+import {
 	suburbsBaseLayers,
 	suburbsFillLayerId,
 	suburbsHighlightLayers,
@@ -88,10 +101,23 @@ import { theme } from "./theme";
 /** The only interactive layers: hover, click and selection of localities. */
 export const interactiveLayerIds = [suburbsFillLayerId] as const;
 
+/**
+ * Absolute URL for the shopping sprite: MapLibre rejects a relative sprite
+ * URL ("Invalid sprite URL … must be absolute"), the same rule the tile
+ * protocol follows (src/map/tileProtocol.ts `absoluteUrl`). Node (the
+ * unit tests) has no origin and keeps the path as built.
+ */
+export const absoluteSpriteUrl = (path: string): string =>
+	typeof window === "undefined"
+		? path
+		: `${new URL(window.location.href).origin}${path}`;
+
 /** Extra runtime inputs of the style beyond the phased datasets. */
 export type StyleInputs = {
 	/** the lazily loaded transit line files (empty until their zoom) */
 	transit?: TransitData;
+	/** the lazily loaded shopping index (null until zoom 14.6 with the group on) */
+	shopping?: FeatureCollection | null;
 	/** the overlay flags; a group's layers draw only while it is on */
 	overlays?: Overlays;
 };
@@ -100,6 +126,7 @@ export type StyleInputs = {
 const sources = (
 	data: MapData,
 	transit: TransitData,
+	shopping: FeatureCollection | null,
 ): StyleSpecification["sources"] => {
 	const result: StyleSpecification["sources"] = {};
 	if (data.suburbs) result[suburbsSourceId] = suburbsSource(data.suburbs);
@@ -122,6 +149,10 @@ const sources = (
 		result[transitTrainSourceId] = transitSource(transit.train);
 	if (transit.tram) result[transitTramSourceId] = transitSource(transit.tram);
 	if (transit.bus) result[transitBusSourceId] = transitSource(transit.bus);
+	// the shopping index: one source, only once loaded (its sprite follows
+	// in buildStyle — a sprite without its layers would be bytes for
+	// nothing at the opening view)
+	if (shopping) result[shoppingSourceId] = shoppingSource(shopping);
 	// the scenery: water and parks paint above the land (and the fade) as soon
 	// as each collection arrives. Both sources must be registered in the same
 	// style as their layers — a layer whose source is missing makes MapLibre
@@ -137,7 +168,8 @@ export function buildStyle(
 	inputs: StyleInputs = {},
 ): StyleSpecification {
 	const transit = inputs.transit ?? { train: null, tram: null, bus: null };
-	const builtSources = sources(data, transit);
+	const shopping = inputs.shopping ?? null;
+	const builtSources = sources(data, transit, shopping);
 	const layers: LayerSpecification[] = [
 		{
 			id: "background",
@@ -163,14 +195,29 @@ export function buildStyle(
 		...(data.detailTiles ? detailRoadLayers : []),
 		// transit lines above the roads, below the metropolitan perimeter
 		...transitLayers(transit),
+		// road names above the coloured lines they name (contract §4 order)
+		...(data.detailTiles ? detailRoadNameLayers : []),
 		...(data.metroBoundary ? [metroPerimeterLayer] : []),
-		// stops above the perimeter (contract §4); the Session 2 label,
-		// landmark, taxi and shopping layers slot in after them
+		// stops, taxi ranks, stop and station labels and landmarks above
+		// the perimeter (contract §4); the shopping pair follows them
 		...(data.detailTiles ? detailStopLayers : []),
+		// shopping last of the detail overlays, under the selected outline
+		...(shopping ? shoppingLayers : []),
 		...(data.suburbs ? [suburbsSelectedOutlineLayer] : []),
 	];
 	return {
 		version: 8,
+		// the shopping sprite, declared only when its data is — MapLibre
+		// would otherwise fetch it for the opening view, where no shopping
+		// layer exists (spec §7.4). The diffed setStyle applies the change
+		// as a `setSprite` command when the index lands.
+		...(shopping
+			? {
+					sprite: [
+						{ id: SHOPPING_SPRITE_ID, url: absoluteSpriteUrl(shoppingSprite) },
+					],
+				}
+			: {}),
 		sources: builtSources,
 		layers: withOverlayVisibility(layers, inputs.overlays),
 	};
@@ -206,6 +253,7 @@ export type LayerOrderOptions = {
 	fade?: boolean;
 	detail?: boolean;
 	transit?: { train?: boolean; tram?: boolean; bus?: boolean };
+	shopping?: boolean;
 };
 
 /**
@@ -239,8 +287,12 @@ export const layerOrder = (options: LayerOrderOptions = {}): string[] => {
 					"transit-train-line-vline",
 				]
 			: []),
+		...(options.detail
+			? detailRoadNameLayers.map((layer) => layer.id)
+			: []),
 		metroPerimeterLayer.id,
 		...(options.detail ? detailStopLayers.map((layer) => layer.id) : []),
+		...(options.shopping ? shoppingLayers.map((layer) => layer.id) : []),
 		suburbsSelectedOutlineLayer.id,
 	];
 };
