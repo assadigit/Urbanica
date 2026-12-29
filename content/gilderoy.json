@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "62 residents, Yarra Ranges",
+      "source": "https://en.wikipedia.org/wiki/Gilderoy,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -26,7 +29,10 @@
       "date": "2026-12-29"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "West of Powelltown",
+      "source": "https://en.wikipedia.org/wiki/Gilderoy,_Victoria",
+      "date": "2026-12-29"
     },
     "essentials": {
       "status": "draft",

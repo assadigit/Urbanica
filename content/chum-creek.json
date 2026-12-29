@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Primary school, environmental education",
+      "source": "https://en.wikipedia.org/wiki/Chum_Creek",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -32,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "General store closed 2014",
+      "source": "https://en.wikipedia.org/wiki/Chum_Creek",
+      "date": "2026-12-29"
     }
   }
 }
