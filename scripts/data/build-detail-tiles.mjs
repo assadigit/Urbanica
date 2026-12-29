@@ -108,7 +108,6 @@ const STOP_KINDS = new Set(detail.stopKinds);
 const SHOP_KINDS = new Set(detail.shopKinds);
 const WATER_KINDS = new Set(detail.waterKinds);
 const LANDUSE_KINDS = new Set(detail.landuseKinds);
-const NAME_OPTIONAL = new Set(detail.nameOptionalKinds);
 const LAYER_PROPS = detail.properties;
 
 const pick = (props, keys) => {
@@ -192,7 +191,7 @@ const perimeter =
   metroGeometry.type === "Polygon"
     ? [metroGeometry]
     : metroGeometry.coordinates.map((p) => ({ type: "Polygon", coordinates: p }));
-let bounds = [Infinity, Infinity, -Infinity, -Infinity];
+const bounds = [Infinity, Infinity, -Infinity, -Infinity];
 const walkCoords = (coords) => {
   for (const c of coords) {
     if (typeof c[0] === "number") {
@@ -248,7 +247,7 @@ for (const [z, x, y] of tiles) {
   const layers = {};
   for (const name of detail.layers) {
     const source = vt.layers[name];
-    if (!source || !source.length) continue;
+    if (!source?.length) continue;
     const keep = name === "roads" ? keepRoad : name === "water" ? keepWater : name === "landuse" ? keepLanduse : keepPoi;
     const curated = curatedLayer(name, source, keep);
     if (curated.length) layers[name] = curated;

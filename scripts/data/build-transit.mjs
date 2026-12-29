@@ -24,7 +24,7 @@ const transit = CONFIG.transit;
 const GTFS = CONFIG.sources.gtfs;
 const [B_WEST, B_SOUTH, B_EAST, B_NORTH] = (() => {
   const metro = JSON.parse(readFileSync(path.join(ROOT, transit.metroBoundary), "utf8")).features[0].geometry;
-  let b = [Infinity, Infinity, -Infinity, -Infinity];
+  const b = [Infinity, Infinity, -Infinity, -Infinity];
   const walk = (coords) => {
     for (const c of coords) {
       if (typeof c[0] === "number") {

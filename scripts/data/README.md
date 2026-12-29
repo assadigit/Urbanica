@@ -22,6 +22,9 @@ node scripts/data/build-parks.mjs
 node scripts/data/build-streets.mjs     # OSM grid fetch; ~40 s; be gentle, it sleeps
 node scripts/data/build-stations.mjs   # same OSM grid, railway stations only
 node scripts/data/build-landmarks.mjs  # same OSM grid, landmark points only
+node scripts/data/build-detail-tiles.mjs  # detail tiles + shopping index; ~11 s from the cached extract
+node scripts/data/build-transit.mjs       # GTFS line files; ~40 s from the cached zip
+node scripts/data/build-shopping-sprite.mjs  # brand-logo sprite from assets/shopping-logos/
 # or all at once:
 node scripts/data/build-all.mjs
 ```
@@ -45,6 +48,14 @@ go to `/tmp`, nothing large lands in the repo.
 | `public/data/streets/metadata.json` | bounds, zooms, tile count, bytes, date | — |
 | `public/data/stations.geojson` | 9 railway stations (Point, properties `{name, class}`): the five CBD classics plus the Metro Tunnel stations (State Library, Town Hall, Anzac, North Melbourne) | 1.4 KB |
 | `public/data/landmarks.geojson` | 80 landmark points (Point, properties `{name, class, wikidata?}`): the best-known attractions, museums, galleries, markets, monuments and places of worship in the box | 13 KB raw / 2.2 KB gzipped |
+| `public/data/detail/{z}/{x}/{y}.pbf` | 12,446 MVT version 2 tiles at zooms 14 and 15, layers `roads` (with `kind_detail`), `pois` (26 landmark kinds, `station`/`tram_stop`/`bus_stop`/`taxi`, 16 shop kinds), `water`, `landuse` — every tile whose square touches the 31-council perimeter | 42.2 MB total, largest 75,823 B |
+| `public/data/detail.json` | tile-set metadata (bounds, zooms, layers, tiles, bytes, largestTileBytes, source, stop counts) in the `detailTilesMeta` shape (`src/core/contracts.ts`) | 2.6 KB |
+| `public/data/shopping.json` | the affordable-shopping index: `{generated, categories, stores: [{category, chain, name, kind, lng, lat, suburb}]}` — 1,889 places matched by the rules in `config/city.json` → `shopping`, plus the pinned markets and owner-named chain safeguards | 362 KB |
+| `public/data/transit/train-lines.geojson` | 31 train lines: the 18 metropolitan lines (PTV line colours from GTFS `route_color`, operator `Metro`) and the V/Line routes inside the metropolis (operator `V/Line`); properties `{id, name, colour, operator}` | 90 KB |
+| `public/data/transit/tram-lines.geojson` | the 24 tram routes, properties `{id, name, colour}` | 47 KB |
+| `public/data/transit/bus-lines.geojson` | 540 metropolitan bus routes, properties `{id, name, colour}` | 836 KB |
+| `public/data/transit/transit.json` | GTFS build record: release date, licence, line counts, stop counts inside the metropolitan box, file sizes | 1.2 KB |
+| `public/sprites/shopping{,@2x}.{json,png}` | the shopping brand-logo sprite (one icon per chain in `config/city.json` → `shopping.chains`, id = the lower-cased chain name with hyphens); placeholder squares until `assets/shopping-logos/<chainId>.png` files arrive | 3.8 KB |
 
 ## How the metro area is defined
 
@@ -208,6 +219,62 @@ where OSM carries one. Fetch it from `/data/landmarks.geojson`; every point
 sits inside the streets `metadata.json` bounds box (the same CBD and
 Southbank detail area), and there are at most
 `config.landmarks.maxFeatures` (80) features.
+
+## Detail tiles, shopping index and transit lines (map-detail round)
+
+`build-detail-tiles.mjs` (knobs: `config/city.json` → `detail` and `shopping`;
+contract: `orchestrator/CONTRACTS-DETAIL.md` sections 1–2):
+
+1. Cut the Protomaps daily build (`detail.protomapsBuild`, ODbL) to the
+   metropolitan region with `pmtiles extract --region=public/data/metro-boundary.geojson
+   --minzoom=12 --maxzoom=15`. The go-pmtiles binary is resolved from
+   `$URBANICA_PMTILES_CLI`, the cache dir, `/tmp/pmtiles` or `PATH`, and
+   downloaded from the pinned release when none is found; the extract is cached
+   under `detail.cacheDir` (`--extract <path>` overrides it). If the Protomaps
+   build is unavailable, generate the archive with planetiler from the BBBike
+   Melbourne extract instead and pass it with `--extract` — the curation step
+   reads any PMTiles archive with the Protomaps `roads`/`pois`/`water`/`landuse`
+   layers.
+2. Curate each zoom 14–15 tile the extract holds into the contract's four
+   layers, keeping only the contract's kinds and properties (roads need
+   `kind_detail`; shops and landmarks need a name; bus stops and taxi ranks may
+   go unnamed; swimming pools, fountains and reefs are dropped from water).
+   Empty tiles are never written — the `urbanica-tiles` protocol handler turns
+   the SPA fallback's HTML into an empty tile.
+3. Inject the pinned places (`shopping.pinned`) into their zoom-15 tiles,
+   replacing same-name points nearby (1300 of 4096 tile units ≈ 325 m).
+4. Write `detail.json` (the `detailTilesMeta` shape, plus `counts`, `perZoom`
+   and `stopCounts` for the data gates) and `shopping.json` — every named
+   affordable place matched by the `shopping.categories` rules from the
+   zoom-15 pois, clipped to the metropolitan perimeter, with the locality from
+   `suburbs.geojson`. The build fails if a required place or chain is missing
+   or below the 1,800 floor.
+
+Measured 29 December 2026 (Protomaps 20261228): 12,446 tiles, 42,154,203
+bytes, largest 75,823, in 11 seconds from the cached extract. Stops at zoom
+15: 279 stations, 1,825 tram stops, 19,913 bus stops (19,589 named), 73 taxi
+ranks.
+
+`build-transit.mjs` (knobs: `transit`; contract section 3): downloads the GTFS
+Schedule zip once into `transit.cacheDir`, reads routes/trips/shapes/stops of
+the configured feeds (1 V/Line train, 2 metropolitan train, 3 tram, 4
+metropolitan bus), drops rail-replacement routes by name, merges metropolitan
+train routes that share a long name into one line, keeps every V/Line route
+its own feature, simplifies each shape (Douglas-Peucker in metres), clips to
+the metropolitan box and de-duplicates segments on a grid of `precision`
+decimals. Train colours are the GTFS `route_color` values; tram and bus carry
+the contract section 7 tokens. `transit.json` records the GTFS release and the
+stop counts the tile gate compares against. Measured 29 December 2026 (feed of
+26 December 2026): 31 train / 24 tram / 540 bus lines, 995,561 bytes, 39
+seconds.
+
+`build-shopping-sprite.mjs` (contract section 9): packs
+`assets/shopping-logos/<chainId>.png` (one per chain, unaltered — placement
+and scale only) into `public/sprites/shopping{,@2x}.{json,png}`. Chains
+without a logo file get a neutral placeholder square in the chain's stable
+slug colour — never a fabricated trademark — and the log names the gap. SVG
+logos need a rasteriser dependency that is not approved yet (REQUEST in
+`docs/progress/A-TILES.md`); supply PNG files.
 
 ## Rent refresh (owner, each quarter — pipeline pending)
 
