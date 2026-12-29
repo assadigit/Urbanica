@@ -1,5 +1,14 @@
 # QA Report — Geographic Integrity & Map Experience pack (Agent E)
 
+## Round 3 — live (2026-12-30): merge commit `3d77d2a` on `main`, https://urbanica.urbanica.workers.dev
+
+| Check | Result |
+|---|---|
+| `main` push workflows | lint, test, build, lane check: success · deploy to Cloudflare: success · Chromium, WebKit, Firefox (two sizes each): success |
+| Main-content budget on `main` (Lighthouse mid-range phone profile, 6 s bar) | **5521 ms** |
+| Live files | `/data/detail.json` 200 (8,223 tiles, 20,139,481 bytes), a zoom-15 tile 200, `/data/transit/*` 200, `/data/shopping.json` 200, the retired `/data/streets/metadata.json` answers the SPA fallback (200 `text/html`) |
+| Live browser scenarios (Chromium, 1280×800 and 390×844) | opening view: no tile, no transit file; zoom 12: train lines drawn, no tile; zoom 14 CBD: freeway, arterial and street fills and station dots; zoom 15 Footscray: tram stops, bus stops, shopping pins (bus file requested on desktop only); zoom 16: taxi ranks, supermarkets, "Southern Cross" and shopping and street names; coastal screen: nothing but water; **no console or page errors** |
+
 ## Round 3 — release branch (2026-12-30): `integration/map-detail-release`, pull request #66
 
 The completed implementation on its own branch with `main` `0c76a5c` merged in (CBD extent, rent data, content gap-fill, media lane, research pack, rent-index tile). CI now runs the six browser projects on three parallel runners.
