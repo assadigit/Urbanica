@@ -1,5 +1,23 @@
 # QA Report — Geographic Integrity & Map Experience pack (Agent E)
 
+## Round 3 — integration and release candidate (2026-12-29): `integration/map-detail` `eb01f11`, pull request #61
+
+Orchestrator's record of Session 3 on the integrated branch, after merging `main` `4c9a672` (CBD extent, rent data, content gap-fill) into the round.
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | `Checked 174 files`, no errors |
+| `npm test` | `Test Files 52 passed (52)`, `Tests 571 passed \| 1 skipped (572)` |
+| `npm run build` | OK |
+| Chromium suite, local sandbox (chromium-desktop + chromium-phone) | `166 passed`, `0 failed` (14.8 min) |
+| Budget (`budget.e2e.ts`, chromium-phone, 6 s bar), local sandbox | **5679 ms** and **5615 ms** (two runs; the sandbox is slower than a GitHub runner — the main push measures again) |
+| GitHub CI on #61 (lint, test, build, lane check) | success (`CI` run 52488345374) |
+| GitHub E2E on #61 — Chromium, WebKit, Firefox × desktop, phone | **395 passed, 0 failed, 103 skipped** (23.8 min; run 52488345263). The skips are the six-place matrix's cross-browser smoke subset: Chromium runs all 60 screens, WebKit and Firefox run 5 each |
+
+Decisions taken at integration (CONTRACTS-DETAIL updated): train and tram lines fade out between zoom 13.5 and 15 and bus lines do not; `highway=trunk` roads are arterials (Melbourne's freeways are motorways); `highway=pedestrian` ways are lanes and stay nameless; landmark and shopping label colours are theme tokens; the label passes recompute when the detail source loads (a camera jump's `moveend` precedes the tiles).
+
+Open after merge: the main-content budget on the `main` push (CI measures it); a quarterly refresh of both builds.
+
 ## Round 3 — map detail everywhere, session 2 (2026-12-29): the published set on `integration/map-detail` `7839af6`
 
 Measured in this session on the tree at `7839af6` plus the gate commits on `agent/e-detail`; nothing below is claimed that was not run. Chromium 143 (Playwright 1.66.1), Node v24.24.0, 2 CPUs.
