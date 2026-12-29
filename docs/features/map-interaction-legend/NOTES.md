@@ -2,14 +2,14 @@
 
 Spec: `docs/MAP-INTERACTION-AND-LEGEND-SPEC.md`. This file is the lead's record: the gate, the audits, the two lane PRs, the measurements and what remains. Lane details are in `docs/progress/B-MAP-LAYERS.md` (session 5) and `docs/progress/C-UI-SHELL.md` (session 4) on the lane branches.
 
-## Status (29 December 2026): implemented, two PRs open, not merged, not deployed
+## Status (29 December 2026, session 2): integrated on `integration/map-interaction-legend`; PR open into `main`; not merged, not deployed
 
 | Item | Where |
 |---|---|
-| Integration branch for this round | `integration/map-interaction-legend` (created from `main` @ `e798472`; the orchestrator may retarget) |
-| Agent B — zoom, streets, council highlight | `agent/b-map-corrective` @ `167bc5a` → PR #55 https://github.com/assadigit/Urbanica/pull/55 |
-| Agent C — floating legend | `agent/c-ui-legend` @ `4bac0e0` → PR #56 https://github.com/assadigit/Urbanica/pull/56 |
-| Combined check | both branches merged locally at `167bc5a` + `4bac0e0` (no shared files, clean merge): lint clean, build ok, 501 tests passed / 1 skipped, browser checks 60/60 (38 map + 22 legend); desktop floor measured at 0.51 levels |
+| Integration branch | `integration/map-interaction-legend`: `main` @ `95c411b` (fast-forward) → merge of PR #55 (`e568981`) → merge of PR #56 (`77801f7`) → Agent E's documented gate fix `6ce4f92` |
+| Agent B — zoom, streets, council highlight | `agent/b-map-corrective` @ `167bc5a` → PR #55 https://github.com/assadigit/Urbanica/pull/55 (merged into the integration branch by the lead) |
+| Agent C — floating legend | `agent/c-ui-legend` @ `4bac0e0` → PR #56 https://github.com/assadigit/Urbanica/pull/56 (merged into the integration branch by the lead) |
+| Integration PR | open into `main` (see §7) — not merged, not deployed |
 
 ## 1. Integration gate
 
@@ -51,3 +51,34 @@ A separate reviewer audited both lane branches against the spec (no blocking def
 1. Wait for Agent E's gate update and the orchestrator's CONTRACTS edit; merge #55 then #56 into `integration/map-interaction-legend`; run lint, unit, build, lane check and all six Playwright projects on the integration branch.
 2. Capture the integrated evidence at 1280×800 and 390×844 (legend vs zoom column; council highlight at the overview, transition and locality bands).
 3. Open the integration PR into `main`; the orchestrator merges and deploys.
+
+## 7. Session 2 (29 December 2026) — integration
+
+The owner directed the lead to proceed without waiting for Agent E's gate update: both lane PRs had been open and unchanged, `main` had advanced (PRs #49–#52: content phases, rent data, the round-3 CBD name, lane F media) and no lane branch carried the test fix.
+
+**Pre-merge checks.** PR #55 and #56 both open at their session-1 heads (`167bc5a`, `4bac0e0`); `integration/map-interaction-legend` still at `e798472`; the e2e fix of open item 1 on no branch (verified by grepping every remote branch head for `map-legend` in `tests/e2e/overview.e2e.ts`); the orchestrator's CONTRACTS rows also absent (only the round-3 CBD-name amendment had landed). File-level overlap between main's advance and the two PRs: none with B; two files with C (`src/i18n/en.ts`, `src/features/preview.test.tsx`), both in disjoint hunks.
+
+**Merges (merges only, no force-push, no rebase).**
+- `main` @ `95c411b` merged first — a fast-forward, since the integration branch sat at the round's base `e798472`.
+- PR #55 merged second (`e568981`): no conflicts.
+- PR #56 merged third (`77801f7`): no conflicts.
+- `6ce4f92` — Agent E's documented fix applied by the lead on the integration branch, because no lane branch carried it: `tests/e2e/overview.e2e.ts:247` now reads the coverage entries from `[data-testid="map-legend"]` and opens the collapsed trigger first on the phone projects. Test-only; the assertions are unchanged. This closes open item 1's first half (the §7 gates remain unwritten).
+
+**Gates on `integration/map-interaction-legend` (all run, nothing reported that was not run).**
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | clean (211 files) |
+| `npm test` | 59 files, **743 passed, 2 skipped**, 0 failed |
+| `npm run build` | ok (`tsc --noEmit` + vite) |
+| `node scripts/ci/lane-check.mjs` | exit 0 |
+| `npx playwright test` — all six projects | **222 passed, 12 skipped (all by design), 0 failed** (22.8 min; skips: the budget gate runs only on chromium-phone, the station-label gate only on the trusted-canvas projects, the 44 px touch-target gate only on phone sizes) |
+
+WebKit and Firefox ran locally for the first time this round: the sandbox has no `/dev/dri`, so headless EGL (WebKit WPE, Firefox headless WebGL) never initialises. They were run **headed against Xvfb with software EGL** (Mesa llvmpipe via a local, non-system library prefix; the WebKit bundle's own wrapper resets `LD_LIBRARY_PATH`, so the libraries were copied into the bundle's own lib dir, and Playwright's host validation was skipped because the dynamic linker resolves everything it checks). Chromium ran exactly as the repository config specifies. The local headed config (`pw-local.config.ts`, kept out of the repository) is otherwise the repository config: same projects, viewports, webServer and timeouts, one worker.
+
+**Evidence** at 1280×800 and 390×844 in `docs/progress/evidence/LEAD-MAP-INTERACTION-LEGEND/` (on the integration branch, ten PNG each under 400 KB + `evidence-report.json`): the opening view with the legend vs the zoom column (both viewports, measured no-overlap), the phone legend opened above the sheet, Greater Dandenong selected in the locality/transition/overview bands (accent wash and name pill in each; 15–50% of pixels carry the accent tint, measured), the z19 CBD ceiling with the street/laneway labels, and the floor/ceiling button states asserted (`aria-disabled`). 29/29 checks, no page errors. Captured by a one-off Playwright script (kept out of the repository) driving only public interfaces; the desktop zoom-floor and phone ceiling shots were left to Agent B's r3 evidence to stay within the ten-file budget.
+
+**The integration PR into `main`** — opened by the lead per the owner's direction; **not merged, not deployed** (the orchestrator's move). The two lane PRs #55 and #56 are absorbed by it.
+
+**Open items after this session:** §5 items 2–5 (CONTRACTS rows, the two owner decisions, the residual stale-highlight path, street coverage) unchanged; item 4 (WebKit/Firefox local runs) closed by this session's Xvfb method; item 1's remaining half (the §7 Playwright gates) still with Agent E; the PR adds one more: GitHub credentials for this session were rejected by the API (`401 Bad credentials`), so the branch was pushed and the PR opened only after the owner reissued a token.
+
