@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Caulfield Park, heritage mansions",
+      "source": "https://en.wikipedia.org/wiki/Caulfield_North",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Parks, ovals, walking tracks",
+      "source": "https://en.wikipedia.org/wiki/Caulfield_South",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
