@@ -4,6 +4,74 @@ Progress file for the map-detail round (spec `docs/map-detail-round/map-detail-p
 
 ---
 
+## Session 2 — taxi ranks, shopping pins, native labels, overlay wiring, calibration (30 December 2026)
+
+**AGENT B — DONE.**
+
+### 1. Status
+
+Session 2 delivered and verified: taxi ranks (dot + name), shopping pins (class dots, sprite logos, names), native station/tram-stop/road/landmark labels with the browser's fonts (no glyphs URL), the overlay-group toggles wired to layer visibility, the DOM street and station labels retired, and calibration screenshots at 1280×800 and 390×844 across the zoom ladder. One scope note: this session ran against the *fixture* data (the production tile set is Agent A's PR #70, unmerged when this branch started), so the calibration covers the CBD + Footscray fixture area rather than the six test places — the six-place capture belongs to the round's Session 3/4 QA over the merged integration branch.
+
+### 2. Base commit, branch, worktree
+
+- Base: `b46c6d3` (Session 0 tip); the branch now carries a merge of the pushed Session 1 (`5c9bb2a`) plus this session's work.
+- Branch `agent/b-map-layers`; worktree `worktrees/b-map-layers`.
+- Commits: `8fcaca1` (Session 1, superseded by the merge) · `5a71490` (merge: Session 1 layout + Session 2 layers) · `967224f`/`de09c4c` (cleanup).
+
+### 3. Files created / modified (Agent B paths only)
+
+Created: `src/layers/shopping/index.ts` (+ test) — the §2 classes, the sprite key rule, the class-dot/logo/label layers; `src/map/ShoppingLoader.tsx` — the lazy shopping load; evidence `docs/progress/evidence/B-MAP-LAYERS/s2-*` (7 files, each < 400 KB).
+Modified: `src/layers/detail/index.ts` (+ test) — the native label layers (road names, station, tram-stop, taxi, landmarks), `LABEL_FONT`/`LABEL_FONT_BOLD`; `src/map/style.ts` (+ test) — the §4 order extended with names/stops/taxi/landmarks/shopping and the sprite declaration; `src/map/data.ts` (+ test) — `ShoppingData`, `loadShoppingSprite` (the probe), `loadShopping` (fail-closed); `src/map/MapCanvas.tsx` — ShoppingLoader mount, the DOM street/station labels unmounted; `src/map/MapView.tsx` — the shopping state flows into the style rebuild.
+
+### 4. Summary and decisions
+
+- **Native labels, browser fonts**: every name is a MapLibre symbol layer with `text-font` as the project stack; the style has no `glyphs` URL, so maplibre-gl 6.23.1 rasterizes locally (glyph_manager: no URL ⇒ TinySDF for every glyph). Verified in the browser — street names along roads, bold station labels, tram-stop names and landmark names all render (evidence below). The bold station stack leads with "Inter bold" because the local rasterizer sniffs the weight from the first family name.
+- **Station labels' network-view half (§2 "from zoom 12 when min_zoom ≤ 13")**: the tile source only serves zooms 14–15, so the tile-backed label cannot appear at zoom 12. The layer's `text-opacity` step implements the rule for the data it has; the zoom-12 half needs a station data source on the train network view — REQUEST B-4 below.
+- **Shopping classes (§2)**: owner-named (Costco, Panda Mart, the pinned markets) dot 14.6/label 15.0; markets the same; fruit-and-vegetable and discount chains 15.0/15.6; supermarkets and op shops 15.6/15.6 — one dot layer with a stepped opacity per class, one logo symbol layer for chains whose key exists in the sprite, one label layer with the same steps. The sprite is *probed* (`/sprites/shopping.json`) before the index loads: a missing sprite keeps the style sprite-less (no 404 error event) and every chain falls back to the class dot.
+- **The lazy loads**: transit (Session 1) and shopping each have their own loader child mounted inside the map (useMap, a stable listener). Shopping fires within half a zoom of 14.6 while its group is on; each source loads at most once per page.
+- **Overlay visibility** stays Session 1's design: the flags are baked into the rebuilt style (the contract's §9 wording as amended by the orchestrator's `4d05725`). Agent C's control (PR #69) writes the same flags — once both merge, the loop closes. The toggle behaviour could not be exercised in this worktree (C's `LayerControl` is not merged here); it is unit-tested through `overlayGroups` and awaits the integration merge for the in-browser pass.
+- **DOM street and station labels retired**: `StreetLabels`/`StationLabels` no longer mount in MapCanvas; `stations.geojson` still loads through phase 3 (Agent A removes the file in its follow-up, and the loader is already null-tolerant).
+- **Calibration (fixture area)**: the zoom ladder was driven with the app's own controls — search + zoom buttons. Because MapLibre's camera zoom is not exposed to the page, the ladder is evidenced by the tile zooms actually fetched (z14 → z15 tiles as the camera climbs; z16 is the overzoom of the z15 set — the source's `maxzoom: 15`, unit-tested) and by the screenshots at both viewports.
+
+### 5. Commands run and results
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — 220 files, 0 errors |
+| `npm test` | exit 0 — **59 files, 821 passed, 2 skipped** (Session 1: 802; net +19: the native-label, taxi, landmark, shopping and loader tests) |
+| `npm run build` | exit 0 — `tsc --noEmit && vite build` green |
+| `GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs` | exit 0 — no out-of-lane path touched |
+| Browser probe (`s2-calibration-probe.mjs`, evidence) | the fixture mounted under `dist/data`; **zero JS console errors** across the ladder (the only 4xx are the fixture-absent tiles outside the 24-tile set and `central-precincts.geojson`, both handled by the fail-closed loaders); the shopping index and sprite both fetch at the ladder's z15 step; the network view draws train lines at the locality band; pixel cluster counts at the deep zoom: tram-stop dots **21** over Footscray, station dots **808 px** over the CBD, a taxi-rank dot present after panning onto one of the fixture's two CBD ranks, shopping-class purple present |
+
+### 6. Evidence (docs/progress/evidence/B-MAP-LAYERS/)
+
+- `s2-desktop-network-z11.png` / `s2-phone-network-z11.png` — the network view in the locality band: train lines drawn (vision check: "colored lines … forming a rail network view"), no tram lines yet, no station labels (they wait for a data source, REQUEST B-4)
+- `s2-desktop-footscray-z15.png` / `s2-phone-footscray-z15.png` — the detail band over Footscray: roads, rail, tram track, parks
+- `s2-desktop-footscray-z16.png` / `s2-phone-footscray-z16.png` — the z16 overzoom: dense street grid with road names along the lines, a bold station label ("Middle Footscray"), tram-stop dots
+- `s2-desktop-cbd-taxi-z15.png` — panned onto a CBD taxi rank: the yellow dot with its dark outline
+- `s2-calibration-probe.mjs` — the probe (reproducible; serves the same flow the report describes)
+
+### 7. REQUESTs
+
+1. **(C — already answered as C-1.)** The theme's §7 colours are the tokens to mirror as CSS variables; C's `--u-detail-*` set matches. The one value to reconcile: the small-park green — Session 1 used `theme.detailPark #d5e9cb`, C's starting value `--u-detail-park-small #d9edcf`; mine calibrated no screenshot reason to move it, so **final: `#d9edcf`** — B will align `theme.detailPark` to it at the integration merge (a one-line change inside B's paths).
+2. **REQUEST B-4 (orchestrator).** Contract §2's "station labels … from zoom 12.0 as a label on the network view when `min_zoom` ≤ 13" cannot be met from the tile set alone (it serves zooms 14–15). Options: (a) Agent A writes a `stations.geojson` of the ≤ 13 stations into `public/data/transit/` (a ~20-point file, cut from the GTFS or the tiles) and B adds a `transit-station-network-label` layer on it from zoom 12; or (b) the rule is dropped for this round. I propose (a) — it is a small, well-bounded data addition.
+3. **REQUEST B-5 (orchestrator, §4 list).** Two layer ids need blessing as additions to §4's id list: `detail-taxi-label` (the taxi-rank name, §2 "15.6 when a name exists") and `detail-shopping-logo` (the brand-logo symbol layer §9 itself requires). Pure additions; both already sit in the correct overlay groups (`taxi`, `shopping`).
+4. **(E.)** The station e2e (`tests/e2e/stations.e2e.ts`) reads the DOM `.station-label` elements that this session retired. E's lane owns the file; B's evidence and unit tests cover the native label, and E should re-point the gate at the GL layer (e.g. a screenshot pixel check or the fixture's known station positions) — or run it against the tile-backed layer ids `transit-station-label` / `detail-stop-station`.
+
+### 8. Risks and follow-ups
+
+- The six-place, six-zoom calibration of the round's acceptance list (CBD, Footscray, St Kilda, Box Hill, Frankston, a coastal screen) needs Agent A's published tile set (PR #70) merged — the fixture only carries the CBD and Footscray. The zoom ladder itself is verified here.
+- The label overlap measurement (§7's Labels gate) needs the same full set; MapLibre's own collision handles native-vs-native, and the HTML overlays (suburb/council/water names) are the only cross-system overlaps left to measure.
+- `transit-station-label` at zoom 12 currently draws only when tiles exist (≥ 14) — harmless in production (the rule it implements is for zoom 12–13 station data that does not exist yet) but worth revisiting with REQUEST B-4's answer.
+
+### 9. Next step (Session 3 / the round's merge session)
+
+Merge `origin/integration/map-detail` (Agent A's data and the orchestrator's REQUEST answers) into this branch; align `theme.detailPark` to `#d9edcf` (REQUEST 1); re-run the calibration against the published set — the six places at zoom 11, 12.5, 14, 15, 16, both viewports — and file the six-place screenshots; re-check the overlay toggles in the browser once Agent C's control merges; then hand the lane to the orchestrator's merge order (A → B → C → E).
+
+### Ready-to-paste prompt for the next session
+
+> You are Agent B (map layers) for Round 3 "map detail" of github.com/assadigit/Urbanica, Session 3 (the round's merge/tune session). First read `docs/map-detail-round/map-detail-pack/agents/AGENT-B-MAP-LAYERS.md` and `docs/progress/B-MAP-LAYERS.md` (Sessions 1–2 are reported there, including the REQUESTs: the small-park green alignment to `#d9edcf`, the network-view station-label data source, and the two layer-id additions). Work in `worktrees/b-map-layers` on `agent/b-map-layers`; merge `origin/integration/map-detail` (never rebase, never force-push, never run npm install). Your work: (1) merge and re-run the gates (lint, test, build) on the combined tree; (2) calibrate against Agent A's published tile set — screenshots at 1280×800 and 390×844 at zoom 11, 12.5, 14, 15, 16 for the six test places (CBD, Footscray, St Kilda, Box Hill, Frankston, a coastal screen), filing them under `docs/progress/evidence/B-MAP-LAYERS/` (≤10 files, <400 KB each) and reporting the final threshold values (any that moved); (3) check the overlay toggles in the browser if Agent C's layer control has merged (unit-level the groups are already wired); (4) measure label overlaps between the native labels and the HTML overlay labels per the round's Labels gate. Change only Agent B paths (`src/map/**`, `src/layers/**`, the progress file, its evidence). Open the pull request against `integration/map-detail` with the GitHub API (the `gh` CLI is not installed; the token is in the chat — never print or commit it). End with the AGENT-RULES §6 session report in this file and as your final message, and print the next session's prompt — or say "Agent B is finished" if the lane has nothing left.
+
 ## Session 1 — foundations: protocol handler, detail source, road hierarchy, transit, stop dots (30 December 2026)
 
 **AGENT B — DONE.**
