@@ -1,0 +1,63 @@
+# Agent C — legend, switch and credits (Round 3 "Map detail everywhere", Session 1)
+
+Report format: the lane brief (`docs/prompts/C-DETAIL.md` §8). This file belongs to Agent C only.
+
+## AGENT C — DONE
+
+### 1. Base, branch, worktree
+- Base: contract commit `1a557fc` (`map-detail/1.0`; the branch also carries `8da1df9`, the orchestrator's prompts commit). Branch `agent/c-detail`, worktree `/home/z/projects/draft-67b4d1a9-93f4-44b0-849f-d01ac4aaa847/worktrees/c-detail`.
+- Commits on the branch: see `git log agent/c-detail` (the code commit `ui: grouped map key …` and this report). Not pushed, no pull request (per brief).
+
+### 2. Files created / modified (all inside the C paths of `scripts/ci/lane-check.mjs`)
+Created: `src/features/legendDetail.test.tsx`, `src/features/busRoutesSwitch.test.tsx`, `src/features/credits.test.tsx`, `docs/progress/evidence/C-DETAIL/*.png` (8), this file.
+Modified: `src/features/ScopeCard.tsx`, `src/design/Pin.tsx`, `src/design/ui.css`, `src/features/Credits.tsx`, `src/i18n/en.ts`, `src/features/scopeCard.test.tsx`, `src/features/preview.test.tsx`.
+
+### 3. Summary and decisions
+- **Grouped key** (`ScopeCard`): the key is one `role="group"` named "Map key" holding five titled groups — *Coverage and centres* (the existing rows, unchanged), *Roads*, *Public transport*, *Stops*, *Places*. 22 new rows, one per contract symbol of CONTRACTS-DETAIL §6: freeway, arterial road, street, lane or alley, footpath; railway line, tram track, train line, V/Line train, tram line, bus routes; railway station, tram stop, bus stop, taxi rank; landmark, market, discount store, op shop, chemist, fruit and vegetable shop, supermarket. Each group is a `role="group"` named by an `h3`; the lists keep the deliberate `role="list"`.
+- **Swatches** import every colour from `src/map/theme.ts` (§7 tokens; casing tokens `freewayCasing`, `arterialCasing`, `streetCasing`; the dots' halo `stationDotCasing`). New shapes: `line` (thickness via a `weight` prop, casing via the second colour), `line-dashed` (footpath, V/Line), `railway` (grey with a white dash down the middle), `dot` (10 px, halo when a second colour is given), `pin` (the shell's location-pin path filled with the layer colour — `Pin.tsx` now takes `className`, `size`, `style`). Nothing depends on colour alone where the contract gives a pattern (dashed, railway, pin vs dot); the plain dots (taxi rank, fruit and vegetable shop, supermarket) differ by colour and text only.
+- **Bus-route switch**: the bus-line row *is* the switch row — swatch, then a `<label>` holding a native `<input type="checkbox" data-testid="bus-routes-switch">` and the text `t("legend.busRoutes")` ("Bus routes"). One row for one concept, so the key never says "Bus route" and "Bus routes" twice. Accessible name = label text; bound to `useTransit` (`busRoutes`, `setBusRoutes`); rendered unconditionally (every zoom).
+- **Credits** (§11 wording, verbatim): `credits.summary` and `credits.osm` replaced; `credits.gtfs` added and rendered as the sixth paragraph of the full list (after the OpenStreetMap line). The compact line (`Credits compact`) and the phone sheet's collapsed peek both use `credits.summary`.
+- **Phone peek** (`ui.css` `.u-sheet-credit`): the fixed summary (110 characters) no longer fits one 350 px line; the peek now wraps to at most two lines (`-webkit-line-clamp: 2`) instead of ellipsising the GTFS credit away. Measured collapsed sheet: **124 px** (the map camera keeps 120 px free, CONTRACTS §5.3). See REQUEST 4.
+- **Strings**: 29 new keys in `src/i18n/en.ts` (`legend.group.*` ×5, `legend.*` row labels ×23, `legend.busRoutes`, `legend.supermarketNote`), none hard-coded in components; `src/i18n/index.test.ts` (completeness rules) passes unchanged.
+- **Pre-existing tests changed, and why** (nothing weakened): `scopeCard.test.tsx` — the `rows()` helper reads the coverage group only, because the key now holds five groups (every assertion on the five coverage entries is unchanged); `preview.test.tsx` — the full credits count 5 → 6 plus an assertion on the GTFS line.
+- **Not done on purpose**: no row for the internal council (LGA) boundary — it is not a new symbol this round and the key has never had one (the brief's "councils" is the council index below the key, which is unchanged). Possible follow-up.
+
+### 4. Commands run (final tree, verbatim numbers)
+- `npm run lint` — `Checked 165 files in 278ms. No fixes applied.` (0 errors, 0 warnings; baseline 162 files).
+- `npm test` — `Test Files 50 passed (50)`, `Tests 484 passed | 1 skipped (485)` (baseline 47 files / 466 passed; +3 files, +18 tests, all in C paths).
+- `npm run build` — ok: `index` 445.09 kB / 133.39 kB gzip, `MapCanvas` 1,094.96 kB / 291.58 kB gzip, `✓ built in 774ms`.
+- `npx tsc --noEmit` — exit 0.
+- Visual check: `npm run build`, `node scripts/e2e/serve.mjs --port 4183`, then a scratch Playwright Chromium script (`/tmp/c-detail/capture.mjs`, not committed) at 1280×800 and 390×844, DPR 1. Server killed afterwards (`pkill -f "serve.mjs --port 4183"`, 0 left).
+- `E2E_PORT=4183 npx playwright test tests/e2e/a11y.e2e.ts tests/e2e/overview.e2e.ts --project=chromium-desktop --project=chromium-phone -g "scope card|UI text|targets|accessible names|focus|interface contract|sheets|phone"` — `30 passed, 1 skipped (2.8m)`; the skip is the phone-only target test on the desktop project. Playwright built and served on 4183 itself.
+
+### 5. Measurements (Playwright Chromium, `getComputedStyle` / `getBoundingClientRect`)
+- Switch, desktop: input 44×26 px; the label (the target) **272×44 px**. Track on `rgb(26, 92, 255)` = **5.23:1** on white; knob white on it **5.23:1**; track off `rgb(110, 110, 115)` = **5.07:1** on white, knob on it **5.07:1**. Keyboard: Tab from the card toggle lands on the switch with `:focus-visible` true, outline `2px solid rgb(26, 92, 255)`, offset 2 px (**5.23:1** on white); Space flips it (checked → unchecked). Accessible name "Bus routes" (the input's label). Opening state: checked at 1280 px, unchecked at 390 px (unit tests also cover 768 → checked, 767 → unchecked).
+- Text: rows `rgb(29, 29, 31)` 14 px = **16.83:1** on white; group headings and the note `rgb(110, 110, 115)` 12 px = **5.07:1**.
+- Key on desktop: coverage 238 px, roads 160 px, public transport 212 px, stops 132 px, places 233 px tall (panel scrolls, as before).
+- Phone sheet, expanded: `scrollWidth 390 = clientWidth 390`, `documentElement.scrollWidth 390 = innerWidth 390` → **no horizontal scrolling**; the five groups hold 5 / 5 / 6 / 4 / 7 rows; the widest row ends at x = 370 (inside the 390 px sheet); full credits list 6 paragraphs, naming the Department of Transport and Planning.
+- Phone peek: sheet 124 px collapsed; the credit line is two lines (36 px + 10 px padding).
+- Console during the capture: six `Failed to load resource: 404` messages. The URLs were not identified (`serve.mjs` logs no requests); the new code requests nothing, and the e2e suites above passed. Not attributed — see risk 3.
+
+### 6. Tests, screenshots, evidence
+- Unit: `legendDetail.test.tsx` (structure; every §6 symbol once with its label; every swatch's `--u-swatch`/`--u-swatch-2` equals the token read from `theme.ts`; line/dot/pin/dashed shapes; the supermarket note), `busRoutesSwitch.test.tsx` (opening state by viewport, set before the store is imported; control, name, group; click and store sync; focus and Space activation), `credits.test.tsx` (§11 phrases, paragraph order, compact summary).
+- Screenshots (`docs/progress/evidence/C-DETAIL/`, Chromium, DPR 1, all < 400 KB, largest 391 KB): `legend-1280x800-key-top.png`, `legend-1280x800-transit-switch.png`, `legend-1280x800-stops-places.png`, `switch-1280x800-focus-ring.png`, `legend-390x844-sheet-key-top.png`, `legend-390x844-sheet-transit-switch.png`, `legend-390x844-sheet-stops-places.png`, `peek-390x844-credit-line.png`. The desktop captures were taken on the opening view with the real `public/data` files (no injection). They show the shell only: Agent B's layers are not on this branch, so no claim is made about the drawn map symbols.
+
+### 7. REQUESTs
+1. **`src/map/MapView.tsx` (Agent B / orchestrator).** The map's attribution control still reads the hard-coded `credits.live` literal (line 61), not `t("credits.summary")` as the brief states, so the compact line on the map does not yet name the Department of Transport and Planning. Proposed diff: `import { t } from "../i18n";` and in `creditsLine` return `t("credits.summary")` instead of `credits.live` (keep `credits.standIn`); delete the `live` literal. Agent E's `tests/e2e/overview.e2e.ts:321` ("the map attribution names the Vicmap Admin LGA boundaries") asserts the long literal and will need its expectation changed to the summary when this lands.
+2. **Agent E — `toggleBusRoutes(page)`.** `data-testid="bus-routes-switch"` is in the DOM twice (the desktop panel and the phone sheet, one hidden by CSS), exactly like `scope-card`; an unscoped `page.getByTestId("bus-routes-switch")` fails Playwright's strict mode (observed). Scope it to the visible surface, e.g. `surface(page, "scope-card").getByTestId("bus-routes-switch")`.
+3. **`tests/e2e/app.e2e.ts:216`** ("attributions mention the data sources") still passes (`/Vicmap|stand-in/i`); no change needed — listed for completeness.
+4. **Orchestrator decision — phone peek height.** With the §11 summary the collapsed sheet is 124 px against the 120 px the camera keeps free (CONTRACTS §5.3). Options: accept the 4 px (the perimeter itself sits above the padding, so no geometry is covered), have the camera's bottom padding follow, or restore the one-line ellipsis (which hides the GTFS credit on phones). I kept the two-line wrap because the brief requires the compact line to name all three sources.
+5. `public/data/SOURCES.md` is the orchestrator's (§11); not touched or checked by me.
+
+### 8. Risks and follow-ups
+1. Swatch shapes are my reading of §7 while Agent B draws the real symbols in parallel: the pin glyph, the railway dash pattern, the dot sizes and the line thicknesses may need reconciling with what lands. The map's line opacities (train 0.55, tram 0.6, bus 0.45) are **not** applied to the swatches (they are not `theme.ts` tokens); the swatches show the full-strength colour.
+2. The switch's knob animates through `inset-inline-start`; browsers that do not transition logical properties simply snap (reduced motion is honoured by the global rule).
+3. The six 404s above: pre-existing or not, they should be identified by whoever runs the console-error gate (`tests/e2e/detail.e2e.ts` fails on any console error).
+4. An internal council-boundary row (theme `lgaOutline`) would complete the key; not in this round's brief.
+5. No LGA/"councils" legend row exists or was added (see §3).
+
+### 9. Next step for this lane
+Once Agent B's branch and the orchestrator's decision on REQUEST 4 land on `integration/map-detail`: merge, compare each swatch with the drawn symbol at zoom 14–16 (playwright, `window.__urbanicaMap`), adjust shapes/weights, re-run the three gates and the two e2e suites on 4183, and update `switch-1280x800-focus-ring.png` if the control changes. Session 2 is otherwise verification only.
+
+### 10. Prompt for the next session
+Read docs/SPEC.md, orchestrator/CONTRACTS-DETAIL.md and docs/progress/C-DETAIL.md. You are Agent C (interface) for the Urbanica "Map detail everywhere" round, Session 2, in the worktree `/home/z/projects/draft-67b4d1a9-93f4-44b0-849f-d01ac4aaa847/worktrees/c-detail` on branch `agent/c-detail`. First merge `origin/integration/map-detail` (never rebase, never force-push). Then: (1) settle REQUEST 4 of the report (phone peek 124 px vs the 120 px budget) as the orchestrator decided and adjust `src/design/ui.css` `.u-sheet-credit` accordingly; (2) with Agent B's layers on the branch, build, serve on port 4183 and compare every legend swatch in `src/features/ScopeCard.tsx` with the symbol actually drawn at zoom 14, 15 and 16 (use `window.__urbanicaMap`; say what you measured), then align shapes, weights and dot sizes — colours stay the `theme.ts` tokens; (3) if `src/map/MapView.tsx` still hard-codes `credits.live`, keep REQUEST 1 open; (4) run `npm run lint`, `npm test`, `npm run build`, then `E2E_PORT=4183 npx playwright test tests/e2e/a11y.e2e.ts tests/e2e/overview.e2e.ts --project=chromium-desktop --project=chromium-phone`; (5) refresh the evidence under `docs/progress/evidence/C-DETAIL/` (at most 10 files, each under 400 KB), update `docs/progress/C-DETAIL.md` with a Session 2 section, commit (`ui: …`, `docs(progress): …`), do not push, do not open a pull request, kill the server, and return the report in ≤ 60 lines.
