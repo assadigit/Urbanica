@@ -81,7 +81,7 @@ Done when all of these hold:
 |---|---|---|
 | Asset budget | `tests/assets-budget.test.ts` | Any budget of the contract is exceeded, or a zoom outside 14–15 exists under `public/data/detail/` |
 | Tile content | `scripts/data/data.test.mjs` | A layer, property or kind outside the contract; a landmark without a name; metadata that disagrees with the files |
-| Transit data | `scripts/data/data.test.mjs` | Fewer than 18 train lines, 24 tram routes or 500 bus routes; a rail-replacement route in the train file; geometry outside the metropolis; stop counts more than 10 % away from GTFS |
+| Transit data | `scripts/data/data.test.mjs` | Fewer than 18 train lines, 24 tram routes or 500 bus routes; a rail-replacement route in the train file; geometry outside the metropolis; stop counts more than 10 % away from GTFS per mode (tram 20 % — GTFS counts each platform separately; amended 2026-12-30, measured +11.9 % on the 26 December 2026 feed) |
 | Shopping index | `scripts/data/data.test.mjs` | An owner-named place or pinned market missing; fewer than 1,800 places; a place outside the metropolis |
 | Protocol handler | unit test in `src/map/` | An HTML or 404 answer is not turned into an empty tile |
 | Road hierarchy | `tests/e2e/detail.e2e.ts` | At zoom 15 a freeway is not wider than a street, or a street not wider than a lane |

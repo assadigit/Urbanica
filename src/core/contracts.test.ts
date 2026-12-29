@@ -179,6 +179,11 @@ describe("detailTilesMeta contract (map-detail round)", () => {
     expect(detailTilesMeta.safeParse({ ...detailFixture, generated: "29 December 2026" }).success).toBe(false);
   });
 
+  it("rejects disordered bounds — west must be less than east, south less than north (B REQUEST §7.4)", () => {
+    expect(detailTilesMeta.safeParse({ ...detailFixture, bounds: [146.1, -38.5, 144.4, -37.4] }).success).toBe(false);
+    expect(detailTilesMeta.safeParse({ ...detailFixture, bounds: [144.4, -37.4, 146.1, -38.5] }).success).toBe(false);
+  });
+
   it("rejects source metadata without name, url, dataDate or licence", () => {
     for (const key of ["name", "url", "dataDate", "licence"] as const) {
       const source = { ...detailFixture.source } as Record<string, unknown>;

@@ -146,7 +146,12 @@ export type BuildMetadata = {
  * `tests/fixtures/detail-tiles/detail.json` describes the fixture's tiles with
  * the same shape. */
 export const detailTilesMeta = z.object({
-  bounds: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+  bounds: z
+    .tuple([z.number(), z.number(), z.number(), z.number()])
+    .refine(
+      ([west, south, east, north]) => west < east && south < north,
+      "bounds must be [west, south, east, north] with west < east and south < north",
+    ),
   minzoom: z.literal(14),
   maxzoom: z.literal(15),
   layers: z.array(z.string()),

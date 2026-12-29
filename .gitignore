@@ -2,6 +2,9 @@ node_modules/
 dist/
 .env*
 
+# agent worktrees of this round (each carries its own .git; never commit them)
+worktrees/
+
 # playwright
 test-results/
 playwright-report/
