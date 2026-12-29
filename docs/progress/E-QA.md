@@ -4,6 +4,61 @@ Round 1: branch `agent/e-qa` · worktree `worktrees/e-qa` · base: contract comm
 
 Report format: `orchestrator/AGENT-RULES.md` §6. This file belongs to this agent only.
 
+## Round 2 — Session 2 (2026-12-29): integrated pass on `integration/visual-fidelity` `98ae54f`
+
+### 1. Status
+
+**AGENT E — DONE (session 2).** Every gate of this lane is green on the integrated tree except the budget gate, which sits at this sandbox's noise floor (1 of 3 standalone runs under 6 s). Firefox and WebKit were not run locally (no Firefox build after the sandbox reset). No open product defect from this lane; two REQUESTs for the orchestrator (budget authority, evidence limit).
+
+### 2. Base / branch / worktree
+
+`main` `ed4de8e` + `0c6a432` + `origin/integration/visual-fidelity` `98ae54f` (B #47, C #44, lane-check join), merged without rebase (`1a9d8c1`) · branch `agent/e-qa-fidelity` · worktree `worktrees/e3-qa`.
+
+### 3. Files created / modified (session 2)
+
+Modified: `tests/e2e/helpers.ts` (Mercator inverse `atan(sinh(y))` — B's REQUEST 4), `tests/e2e/a11y.e2e.ts` (callout contrast against the pill's own background — B's note 5; the reset button in the 44 px gate), `docs/SPEC-COMPLIANCE.md` (re-scored from this run), `docs/QA-REPORT.md` (§R2 session 2), `docs/qa/*` (refreshed on the merged tree), `docs/progress/E-QA.md`. Evidence: `docs/progress/evidence/E-QA/98ae54f-after-overview-{canvas-1280x800,390x844}.png` (replacing two round-1 overview captures that showed the same product state as the `0c6a432-before-*` pair; the folder stays at 10 files).
+
+### 4. Summary and decisions
+
+- The two harness corrections from Agent B's review were applied before the run. With the corrected inverse the lock-marker gate unprojects Mitchell to inside Mitchell Shire, 4.8 km outside the perimeter.
+- The R3 finding (phone pill over the Box Hill / Ringwood dots) **does not reproduce** on the merged tree: 32 overlays / 0 overlapping pairs at 390×844.
+- The compliance matrix was re-scored row by row from this run; 9 `fail` rows and 20 `partial` rows moved to `pass`; the central-city outline rows stay `blocked`.
+- A tally slip in session 1's report is corrected: the base-tree audit was 157 rows — 100 pass / 39 partial / 9 fail / 9 blocked (it said 158 / 40).
+- The regional tone's "levels below white" is now quoted as the lowest channel of the median pixel (15 for `#f0f2f5`, the manifest's `belowWhite`); session 1 quoted the blue channel alone (10). The tolerance (≥ 4) is unchanged.
+
+### 5. Commands run and results (verbatim, integrated tree)
+
+`npm run lint` exit 0 — 159 files, 0 errors, 0 warnings · `npm test` exit 0 — 47 files, 466 passed, 1 skipped · `npm run build` exit 0 — `index-D0fMLvNt.js` 400,438 bytes, `MapCanvas-DfdTKUVK.js` 1,094,960 bytes · Chromium both projects (`E2E_PORT=4180`) — **74 passed, 3 skipped, 1 failed** (8.2 min; the failure is the budget gate at 6120 ms inside the parallel suite) · budget ×3 alone — **5757 (pass) / 6263 / 7187 ms** against 6000, load averages 0.61 / 0.86 / 1.04 before the runs · `node scripts/e2e/visual.mjs --port 4180` — 28 captured, 0 unavailable, 0 errors, 31 files, 8.34 MB, one evidence-budget failure (`transition-390x844.png` 416,626 bytes > 409,600) · Firefox / WebKit — not run (no Firefox build cached).
+
+### 6. Tests, screenshots and evidence
+
+`docs/QA-REPORT.md` §R2-S2 (integrated numbers, pixel samples, contrast table, budget runs, controls, open items) · `docs/SPEC-COMPLIANCE.md` (157 rows: 129 pass / 19 partial / 0 fail / 9 blocked) · `docs/qa/manifest.json` (`scenery`: bay `#cfe2f5` 100 % blue, park 49 / 51 / 37 % green, regional `#f0f2f5`, land `#f5f4ec`) · evidence before/after pair `0c6a432-before-*` / `98ae54f-after-*`.
+
+### 7. Sources, retrieval dates, limitations
+
+No new geographic claim. Limitations: Chromium 143.0.7499.4 only; Firefox and WebKit not run locally; the budget gate is not decidable in this sandbox; the Hoddle Grid outline stays blocked (`docs/CONTEXT-SOURCES.md` §4).
+
+### 8. Commits and PR
+
+`1a9d8c1` (merge), the harness-correction commit and this report's commit (see the PR). PR https://github.com/assadigit/Urbanica/pull/45.
+
+### 9. REQUESTs and findings for the orchestrator
+
+1. **Budget gate:** decide on CI's number — this sandbox spans the 6 s bar for the same build (E 5757 / 6263 / 7187 ms; B 5669–6292 ms; previous round on an idle sandbox 5467–5600 ms).
+2. **Evidence limit (`orchestrator/AGENT-RULES.md` §4):** `docs/qa/transition-390x844.png` is 416,626 bytes against 409,600 — raise the limit for the 2× phone captures or ask for 1× phone captures. A lossless recompression saves only 1 % (tried), so the file is kept as captured and the harness reports the failure.
+3. **Browser gates:** Firefox and WebKit are CI-only this round.
+4. Closed from session 1: R1 (sources registered — `scenery.e2e.ts` green), R3 (callout pass order — overlap gate green on the phone), R4 (lock markers and the reset — palette gates green), the lane-check REQUEST (joined in `98ae54f`).
+
+### 10. Risks and follow-up
+
+The park window at the phone overview is 12×16 device px; the residual check (≤ 1 px) will flag a changed marker anchoring or opening fit rather than sample silently. The budget and the browser gates need CI.
+
+### 11. Exact next step
+
+None for this lane once the orchestrator merges PR #45 and rules on the two REQUESTs. If any lane lands further map changes: re-run lint / test / build, Chromium both projects, the budget ×3 and the visual harness, and refresh `docs/QA-REPORT.md` §R2-S2 and the matrix.
+
+---
+
 ## Round 2 — Session 1 (2026-12-29): regression gates and the compliance audit on the base tree
 
 ### 1. Status
@@ -33,7 +88,7 @@ Modified: `scripts/e2e/lib/dom.mjs` (marker anchors, canvas-only capture, in-pag
 
 ### 6. Tests, screenshots and evidence
 
-`docs/QA-REPORT.md` §R2 (readings table, gates, findings, tolerances) · `docs/SPEC-COMPLIANCE.md` (158 rows: 100 pass / 40 partial / 9 fail / 9 blocked) · `docs/qa/manifest.json` (`scenery` per overview capture: bay white 1.0, park green 0, regional `#ffffff`) · `docs/progress/evidence/E-QA/0c6a432-before-overview-canvas-1280x800.png` (no bay, no parks, no regional context) and `0c6a432-before-overview-390x844.png` (R3).
+`docs/QA-REPORT.md` §R2 (readings table, gates, findings, tolerances) · `docs/SPEC-COMPLIANCE.md` (157 rows: 100 pass / 39 partial / 9 fail / 9 blocked; the first report said 158 / 40 — a tally slip) · `docs/qa/manifest.json` (`scenery` per overview capture: bay white 1.0, park green 0, regional `#ffffff`) · `docs/progress/evidence/E-QA/0c6a432-before-overview-canvas-1280x800.png` (no bay, no parks, no regional context) and `0c6a432-before-overview-390x844.png` (R3).
 
 ### 7. Sources, retrieval dates, limitations
 

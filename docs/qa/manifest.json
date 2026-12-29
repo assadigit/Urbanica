@@ -1,7 +1,7 @@
 {
   "schema": "urbanica/qa-visual/1",
-  "generatedAt": "2026-12-29T01:19:03.013Z",
-  "commit": "0c6a432440f156e50deab694fe54d4c67da9e2ce",
+  "generatedAt": "2026-12-29T02:10:16.112Z",
+  "commit": "1a9d8c1e288b06e4370eaba125c2a85dcba68cf0",
   "branch": "agent/e-qa-fidelity",
   "baseURL": "http://127.0.0.1:4180",
   "environment": {
@@ -42,10 +42,10 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 297964,
+      "bytes": 403049,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 27,
+        "lgaLabels": 31,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
@@ -54,44 +54,44 @@
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 7,
+        "centreLabels": 5,
         "precinctLabels": 0
       },
       "scenery": {
         "status": "captured",
         "canvasOnlyFile": "overview-canvas-1280x800.png",
-        "canvasOnlyBytes": 241802,
+        "canvasOnlyBytes": 335279,
         "zoom": 9.33682816145374,
         "markers": 11,
         "maxResidualPx": 0.000023664702894166112,
         "patches": {
           "bay": {
-            "median": "#ffffff",
-            "blue": 0,
+            "median": "#cfe2f5",
+            "blue": 1,
             "green": 0,
-            "white": 1,
-            "belowWhite": 0
+            "white": 0,
+            "belowWhite": 48
           },
           "park-window": {
-            "median": "#f4f6f8",
-            "blue": 0.125,
-            "green": 0,
+            "median": "#d2e6e3",
+            "blue": 0.071,
+            "green": 0.494,
             "white": 0,
-            "belowWhite": 11
+            "belowWhite": 45
           },
           "regional": {
-            "median": "#ffffff",
-            "blue": 0,
-            "green": 0,
-            "white": 1,
-            "belowWhite": 0
-          },
-          "land": {
-            "median": "#f4f6f8",
+            "median": "#f0f2f5",
             "blue": 0,
             "green": 0,
             "white": 0,
-            "belowWhite": 11
+            "belowWhite": 15
+          },
+          "land": {
+            "median": "#f5f4ec",
+            "blue": 0.086,
+            "green": 0.037,
+            "white": 0,
+            "belowWhite": 19
           }
         }
       }
@@ -106,7 +106,7 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 318955,
+      "bytes": 384760,
       "hooks": {
         "band": "transition",
         "lgaLabels": 17,
@@ -118,7 +118,7 @@
         },
         "centresExisting": 7,
         "centresFuture": 0,
-        "centreLabels": 5,
+        "centreLabels": 6,
         "precinctLabels": 0
       }
     },
@@ -132,7 +132,7 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 172920,
+      "bytes": 210880,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
@@ -160,7 +160,7 @@
         "locality": "Warburton"
       },
       "pageErrors": [],
-      "bytes": 129300,
+      "bytes": 138122,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
@@ -183,7 +183,7 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 94924,
+      "bytes": 299469,
       "hooks": {
         "band": "detail",
         "lgaLabels": 0,
@@ -206,10 +206,10 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 297964,
+      "bytes": 403049,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 27,
+        "lgaLabels": 31,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
@@ -218,7 +218,7 @@
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 7,
+        "centreLabels": 5,
         "precinctLabels": 0
       }
     },
@@ -232,10 +232,10 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 297875,
+      "bytes": 401339,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 27,
+        "lgaLabels": 31,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
@@ -244,7 +244,7 @@
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 7,
+        "centreLabels": 5,
         "precinctLabels": 0
       }
     },
@@ -258,10 +258,10 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 299761,
+      "bytes": 401955,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 27,
+        "lgaLabels": 31,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
@@ -270,7 +270,7 @@
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 7,
+        "centreLabels": 5,
         "precinctLabels": 0
       }
     },
@@ -284,10 +284,10 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 297964,
+      "bytes": 403049,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 27,
+        "lgaLabels": 31,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
@@ -296,7 +296,7 @@
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 7,
+        "centreLabels": 5,
         "precinctLabels": 0
       }
     },
@@ -310,7 +310,7 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 173389,
+      "bytes": 211188,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
@@ -336,10 +336,10 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 212040,
+      "bytes": 294750,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 18,
+        "lgaLabels": 24,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
@@ -348,44 +348,44 @@
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       },
       "scenery": {
         "status": "captured",
         "canvasOnlyFile": "overview-canvas-1024x768.png",
-        "canvasOnlyBytes": 178243,
+        "canvasOnlyBytes": 241409,
         "zoom": 8.783808536750518,
         "markers": 11,
         "maxResidualPx": 0.00003572680725483224,
         "patches": {
           "bay": {
-            "median": "#ffffff",
-            "blue": 0,
+            "median": "#cfe2f5",
+            "blue": 1,
             "green": 0,
-            "white": 1,
-            "belowWhite": 0
+            "white": 0,
+            "belowWhite": 48
           },
           "park-window": {
-            "median": "#e5e8ed",
-            "blue": 0.267,
-            "green": 0,
+            "median": "#d1e6d6",
+            "blue": 0.167,
+            "green": 0.511,
             "white": 0,
-            "belowWhite": 26
+            "belowWhite": 46
           },
           "regional": {
-            "median": "#ffffff",
-            "blue": 0,
-            "green": 0,
-            "white": 1,
-            "belowWhite": 0
-          },
-          "land": {
-            "median": "#f4f6f8",
-            "blue": 0,
+            "median": "#f0f2f5",
+            "blue": 0.037,
             "green": 0,
             "white": 0,
-            "belowWhite": 11
+            "belowWhite": 15
+          },
+          "land": {
+            "median": "#f5f4ec",
+            "blue": 0.062,
+            "green": 0.099,
+            "white": 0,
+            "belowWhite": 19
           }
         }
       }
@@ -400,11 +400,11 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 264766,
+      "bytes": 317068,
       "hooks": {
         "band": "transition",
-        "lgaLabels": 22,
-        "dimLgaLabels": 22,
+        "lgaLabels": 25,
+        "dimLgaLabels": 25,
         "suburbLabels": 26,
         "callout": {
           "text": "Melbourne central city",
@@ -412,7 +412,7 @@
         },
         "centresExisting": 9,
         "centresFuture": 1,
-        "centreLabels": 7,
+        "centreLabels": 6,
         "precinctLabels": 0
       }
     },
@@ -426,12 +426,12 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 149395,
+      "bytes": 176816,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
-        "suburbLabels": 23,
+        "suburbLabels": 22,
         "callout": {
           "text": "Melbourne central city",
           "status": "official_source"
@@ -454,7 +454,7 @@
         "locality": "Warburton"
       },
       "pageErrors": [],
-      "bytes": 106177,
+      "bytes": 116134,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
@@ -477,7 +477,7 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 89930,
+      "bytes": 245399,
       "hooks": {
         "band": "detail",
         "lgaLabels": 0,
@@ -500,10 +500,10 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 212040,
+      "bytes": 294750,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 18,
+        "lgaLabels": 24,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
@@ -512,7 +512,7 @@
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -526,10 +526,10 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 210692,
+      "bytes": 292503,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 18,
+        "lgaLabels": 24,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
@@ -538,7 +538,7 @@
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -552,10 +552,10 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 211057,
+      "bytes": 292833,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 18,
+        "lgaLabels": 24,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
@@ -564,7 +564,7 @@
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -578,10 +578,10 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 280459,
+      "bytes": 395562,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 13,
+        "lgaLabels": 18,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
@@ -590,44 +590,44 @@
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       },
       "scenery": {
         "status": "captured",
         "canvasOnlyFile": "overview-canvas-390x844.png",
-        "canvasOnlyBytes": 203792,
+        "canvasOnlyBytes": 284023,
         "zoom": 8.201476439422045,
         "markers": 11,
         "maxResidualPx": 0.000013479015251505189,
         "patches": {
           "bay": {
-            "median": "#ffffff",
-            "blue": 0,
+            "median": "#cfe2f5",
+            "blue": 1,
             "green": 0,
-            "white": 1,
-            "belowWhite": 0
+            "white": 0,
+            "belowWhite": 48
           },
           "park-window": {
-            "median": "#dee1e7",
-            "blue": 0.438,
-            "green": 0,
+            "median": "#d8e6e3",
+            "blue": 0.302,
+            "green": 0.37,
             "white": 0,
-            "belowWhite": 33
+            "belowWhite": 39
           },
           "regional": {
-            "median": "#ffffff",
-            "blue": 0,
-            "green": 0,
-            "white": 1,
-            "belowWhite": 0
-          },
-          "land": {
-            "median": "#f4f6f8",
-            "blue": 0.04,
+            "median": "#f0f2f5",
+            "blue": 0.034,
             "green": 0,
             "white": 0,
-            "belowWhite": 11
+            "belowWhite": 15
+          },
+          "land": {
+            "median": "#f5f4ec",
+            "blue": 0.108,
+            "green": 0.034,
+            "white": 0,
+            "belowWhite": 19
           }
         }
       }
@@ -642,11 +642,11 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 324199,
+      "bytes": 416626,
       "hooks": {
         "band": "transition",
-        "lgaLabels": 3,
-        "dimLgaLabels": 3,
+        "lgaLabels": 4,
+        "dimLgaLabels": 4,
         "suburbLabels": 27,
         "callout": null,
         "centresExisting": 3,
@@ -665,7 +665,7 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 127373,
+      "bytes": 160915,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
@@ -693,7 +693,7 @@
         "locality": "Warburton"
       },
       "pageErrors": [],
-      "bytes": 119691,
+      "bytes": 135152,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
@@ -716,7 +716,7 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 79804,
+      "bytes": 99914,
       "hooks": {
         "band": "detail",
         "lgaLabels": 0,
@@ -742,10 +742,10 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 146386,
+      "bytes": 142492,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 13,
+        "lgaLabels": 18,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
@@ -754,7 +754,7 @@
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -768,10 +768,10 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 132814,
+      "bytes": 141788,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 13,
+        "lgaLabels": 18,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
@@ -780,7 +780,7 @@
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -794,10 +794,10 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 137951,
+      "bytes": 146137,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 13,
+        "lgaLabels": 18,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
@@ -806,7 +806,7 @@
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -820,10 +820,10 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 280459,
+      "bytes": 395562,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 13,
+        "lgaLabels": 18,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
@@ -832,7 +832,7 @@
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -846,7 +846,7 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 127373,
+      "bytes": 160915,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
@@ -865,7 +865,7 @@
   ],
   "totals": {
     "files": 31,
-    "bytes": 6217459,
+    "bytes": 8342887,
     "captured": 28,
     "unavailable": 0,
     "errors": 0
