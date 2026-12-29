@@ -15,7 +15,11 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, type RefObject } from "react";
 import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
-import { useSelection } from "../core/store";
+import type { FeatureCollection } from "geojson";
+import { useSelection, useTransit } from "../core/store";
+import type { TransitMode } from "../core/contracts";
+import { LandmarkLabels, ShoppingLabels, StationLabels, StreetLabels } from "../layers/detail/Labels";
+import TransitLoader from "../layers/transit/Loader";
 import CbdCallout from "../layers/central-city/Callout";
 import CentreLabels from "../layers/centres/Labels";
 import CentreMarkers from "../layers/centres/Markers";
@@ -23,8 +27,6 @@ import LgaLabels from "../layers/lgas/Labels";
 import ParkLabels from "../layers/parks/Labels";
 import PrecinctLabels from "../layers/precincts/Labels";
 import RegionalLocks from "../layers/regional/Markers";
-import StationLabels from "../layers/stations/Labels";
-import StreetLabels from "../layers/streets/Labels";
 import { suburbsFillLayerId, suburbsSourceId } from "../layers/suburbs";
 import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
@@ -62,6 +64,8 @@ export type MapCanvasProps = {
 	/** the precise metropolitan fit once the boundary arrives (null: keep the opening) */
 	refinedOpening: Camera | null;
 	credits: string;
+	/** a transit line file has landed (or failed: null) — the style adds its layers */
+	onTransitLoaded: (mode: TransitMode, lines: FeatureCollection | null) => void;
 };
 
 export default function MapCanvas({
@@ -69,14 +73,16 @@ export default function MapCanvas({
 	opening,
 	refinedOpening,
 	credits,
+	onTransitLoaded,
 }: MapCanvasProps) {
 	const hover = useSelection((s) => s.hover);
+	const busRoutes = useTransit((s) => s.busRoutes);
 	const select = useSelection((s) => s.select);
 	const mapRef = useRef<MapRef | null>(null);
 	/** last pointer position on the canvas, for the hover re-query below */
 	const lastPointer = useRef<{ x: number; y: number } | null>(null);
 
-	const style = buildStyle(data);
+	const style = buildStyle(data, { busRoutes });
 
 	const setCursor = (id: string | null): void => {
 		const canvas = mapRef.current?.getCanvas();
@@ -129,6 +135,8 @@ export default function MapCanvas({
 			onClick={onClick}
 		>
 			<FeatureStateSync />
+			<TestHook />
+			<TransitLoader onLoaded={onTransitLoaded} />
 			{data.suburbs ? <FlyToSelection suburbs={data.suburbs} /> : null}
 			<HoverAtPointer lastPointer={lastPointer} />
 			<AttributionCollapsed />
@@ -157,12 +165,14 @@ export default function MapCanvas({
 			) : null}
 			{data.suburbs ? <SuburbLabels suburbs={data.suburbs} /> : null}
 			{data.water ? <WaterLabels /> : null}
-			{data.stations ? <StationLabels stations={data.stations} /> : null}
+			{data.detailTiles ? <StationLabels /> : null}
+			{data.detailTiles ? <LandmarkLabels /> : null}
 			{data.parks ? <ParkLabels parks={data.parks} /> : null}
 			{data.centralPrecincts ? (
 				<PrecinctLabels precincts={data.centralPrecincts} />
 			) : null}
-			<StreetLabels />
+			{data.detailTiles ? <ShoppingLabels /> : null}
+			{data.detailTiles ? <StreetLabels /> : null}
 			{data.regionalContext ? (
 				<RegionalLocks
 					metro={data.metroBoundary}
@@ -171,6 +181,24 @@ export default function MapCanvas({
 			) : null}
 		</MapCanvasGL>
 	);
+}
+
+/**
+ * The contract's test hook (CONTRACTS-DETAIL §6.1): the MapLibre instance
+ * on `window.__urbanicaMap` once the map has loaded. Nothing reads it.
+ */
+function TestHook() {
+	const { current: map } = useMap();
+	useEffect(() => {
+		if (!map) return;
+		const publish = () => {
+			window.__urbanicaMap = map.getMap() as unknown as typeof window.__urbanicaMap;
+		};
+		if (map.loaded()) publish();
+		else map.once("load", publish);
+		return () => { map.off("load", publish); };
+	}, [map]);
+	return null;
 }
 
 function HoverAtPointer({

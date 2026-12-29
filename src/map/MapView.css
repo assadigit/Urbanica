@@ -62,6 +62,8 @@
 .suburb-labels,
 .water-labels,
 .station-labels,
+.landmark-labels,
+.shopping-labels,
 .park-labels,
 .street-labels {
 	position: absolute;
@@ -130,6 +132,33 @@
 		0 0 4px #ffffff,
 		0 1px 2px #ffffff;
 	will-change: transform;
+}
+
+/* Landmark and shopping names beside their symbols: navy for landmarks,
+ * a dark tone for shopping, both with the station halo. */
+.landmark-label,
+.shopping-label {
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: 1px 2px;
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
+	text-shadow:
+		0 0 2px #ffffff,
+		0 0 4px #ffffff,
+		0 1px 2px #ffffff;
+	will-change: transform;
+}
+
+.landmark-label {
+	color: #1f3a5f;
+}
+
+.shopping-label {
+	color: #3b4250;
 }
 
 /* Street names sit on the street lines, rotated to their bearing:

@@ -37,7 +37,7 @@ import type {
 	VectorSourceSpecification,
 } from "maplibre-gl";
 import type { DetailTiles } from "../../core/contracts";
-import { DETAIL_TILE_LAYERS, type DetailTileLayer } from "../../map/data";
+import type { DetailTileLayer } from "../../map/data";
 import { zoomInterp } from "../../map/expressions";
 import { theme } from "../../map/theme";
 
@@ -61,21 +61,22 @@ export const detailSource = (tiles: DetailTiles): VectorSourceSpecification => (
 const has = (tiles: DetailTiles, layer: DetailTileLayer): boolean =>
 	tiles.layers.includes(layer);
 
+/** A detail line layer; every line of the set draws from zoom 14 unless `minzoom` says later. */
 const line = (
 	id: string,
 	layer: DetailTileLayer,
 	filter: FilterSpecification,
 	paint: LineLayerSpecification["paint"],
-	extra: Partial<Pick<LineLayerSpecification, "minzoom">> = {},
+	minzoom: number = DETAIL_MIN_ZOOM,
 ): LineLayerSpecification => ({
 	id,
 	type: "line",
 	source: detailSourceId,
 	"source-layer": layer,
 	filter,
+	minzoom,
 	layout: { "line-cap": "round", "line-join": "round" },
 	paint,
-	...extra,
 });
 
 const circle = (
@@ -122,29 +123,30 @@ export const detailWaterLayers = (tiles: DetailTiles): FillLayerSpecification[] 
 
 export const detailParkLayers = (
 	tiles: DetailTiles,
-): (FillLayerSpecification | LineLayerSpecification)[] => [
-	...(has(tiles, "parks")
-		? [
-				{
-					id: "detail-parks-fill",
-					type: "fill",
-					source: detailSourceId,
-					"source-layer": "parks",
-					minzoom: DETAIL_MIN_ZOOM,
-					paint: { "fill-color": theme.park, "fill-antialias": false },
-				},
-			]
-		: []),
+): (FillLayerSpecification | LineLayerSpecification)[] => {
+	const layers: (FillLayerSpecification | LineLayerSpecification)[] = [];
+	if (has(tiles, "parks")) {
+		const fill: FillLayerSpecification = {
+			id: "detail-parks-fill",
+			type: "fill",
+			source: detailSourceId,
+			"source-layer": "parks",
+			minzoom: DETAIL_MIN_ZOOM,
+			paint: { "fill-color": theme.park, "fill-antialias": false },
+		};
+		layers.push(fill);
+	}
 	// above every fill: a creek through a park stays a creek
-	...(has(tiles, "waterway")
-		? [
-				line("detail-waterway-line", "waterway", true, {
-					"line-color": theme.waterLine,
-					"line-width": zoomInterp(DETAIL_MIN_ZOOM, 1, ROAD_WIDTH_MAX_ZOOM, 2),
-				}),
-			]
-		: []),
-];
+	if (has(tiles, "waterway")) {
+		layers.push(
+			line("detail-waterway-line", "waterway", true, {
+				"line-color": theme.waterLine,
+				"line-width": zoomInterp(DETAIL_MIN_ZOOM, 1, ROAD_WIDTH_MAX_ZOOM, 2),
+			}),
+		);
+	}
+	return layers;
+};
 
 /* ---- roads (§7.2 widths) ---------------------------------------------- */
 
@@ -225,7 +227,7 @@ export const detailRoadLayers = (tiles: DetailTiles): LineLayerSpecification[] =
 						"line-width": zoomInterp(FOOTPATH_MIN_ZOOM, 0.6, ROAD_WIDTH_MAX_ZOOM, 1.2),
 						"line-dasharray": [3, 2],
 					},
-					{ minzoom: FOOTPATH_MIN_ZOOM },
+					FOOTPATH_MIN_ZOOM,
 				),
 			]
 		: [];
@@ -380,7 +382,7 @@ export const detailPointLayers = (tiles: DetailTiles): CircleLayerSpecification[
 					"detail-shopping-pin",
 					[
 						"all",
-						isKind(...SHOPPING_PIN_KINDS),
+						["match", ["get", "kind"], [...SHOPPING_PIN_KINDS], true, false],
 						["has", "name"],
 					],
 					[
@@ -456,3 +458,12 @@ export const detailLayerIds = {
 export const detailSourceEntry = (
 	tiles: DetailTiles,
 ): Record<string, SourceSpecification> => ({ [detailSourceId]: detailSource(tiles) });
+
+/** The layers of one group, or none while the tile layer they read is absent from the set. */
+export const detailLayers = {
+	water: detailWaterLayers,
+	parks: detailParkLayers,
+	roads: detailRoadLayers,
+	rail: detailRailLayers,
+	points: detailPointLayers,
+};

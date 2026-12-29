@@ -378,11 +378,6 @@ export async function loadOpening(): Promise<OpeningData> {
 	return { suburbs: suburbs.data, standIn: suburbs.standIn };
 }
 
-const emptyCollection = (): FeatureCollection => ({
-	type: "FeatureCollection",
-	features: [],
-});
-
 /**
  * Phase 2 — the overview hierarchy, fetched in parallel: small files that
  * together make the opening view legible (council labels, perimeter, CBD
