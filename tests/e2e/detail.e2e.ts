@@ -14,9 +14,9 @@
  *     stops, taxi ranks, parks, landmarks, shopping pins, bus switch,
  *     overlay control, coast). Seven are EXPECTED-RED on the integrated
  *     tip 07e499b2 (B's layers and C's control are merged in #68/#69):
- *     B's eager loadDetail fetch at the opening view (:96) and B's detail
+ *     B's eager loadDetail fetch at the opening view (:100) and B's detail
  *     tile layers rendering zero pixels at zoom 15 in the built app
- *     (:171/:198/:236/:274/:299/:356 — pixel classes show only the base
+ *     (:175/:202/:240/:278/:302/:359 — pixel classes show only the base
  *     map). Each failure message names the contract layer or behaviour it
  *     waits for. They are never skipped: a merged regression must turn
  *     them red, not hide behind a skip.
