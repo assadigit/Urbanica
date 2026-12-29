@@ -51,6 +51,14 @@ const PLACES: { id: string; name: string; at: [number, number] }[] = [
 ];
 const ZOOMS = [11, 12.5, 14, 15, 16];
 const OVERLAP_ZOOMS = [14, 15, 16];
+/**
+ * WebKit and Firefox run this subset (the full 60-screen matrix plus the
+ * captures runs on the two Chromium projects): the detail band with and
+ * without labels, the network view, and the coast — enough to catch an
+ * engine-specific console error without pushing the six-project suite past
+ * its 20-minute job limit (PR #61's first run timed out at 60 × 6 screens).
+ */
+const CROSS_BROWSER_SMOKE = new Set(["cbd@12.5", "cbd@14", "cbd@16", "coastal@14", "coastal@16"]);
 const MAX_FILE_BYTES = 400 * 1024;
 const QA_DIR = path.join(process.cwd(), "docs", "qa");
 
@@ -131,6 +139,7 @@ test.describe("map detail at the six places (CONTRACTS-DETAIL §12)", () => {
   for (const place of PLACES) {
     for (const zoom of ZOOMS) {
       test(`${place.name} at zoom ${zoom}: no console or page error${OVERLAP_ZOOMS.includes(zoom) ? "; labels never overlap" : ""}`, async ({ page }, testInfo) => {
+        test.skip(!testInfo.project.name.startsWith("chromium") && !CROSS_BROWSER_SMOKE.has(`${place.id}@${zoom}`), "the full matrix runs on Chromium; WebKit and Firefox run the cross-browser smoke subset");
         await openDetailMap(page);
         await setView(page, { lng: place.at[0], lat: place.at[1], zoom });
         await settleLabels(page);
