@@ -84,7 +84,7 @@ async function show(
 }
 
 describe("QuickFacts on its own", () => {
-	it.each(["thumb", "banner", "page"] as const)(
+	it.each(["panel", "banner", "page"] as const)(
 		"%s: the two lines",
 		(variant) => {
 			const { container } = render(
@@ -118,7 +118,7 @@ describe("QuickFacts on its own", () => {
 	});
 
 	it("never renders a heading", () => {
-		for (const variant of ["compact", "thumb", "banner", "page"] as const) {
+		for (const variant of ["compact", "panel", "banner", "page"] as const) {
 			const { container } = render(
 				<QuickFacts facts={fact("brighton")} variant={variant} />,
 			);
@@ -128,9 +128,9 @@ describe("QuickFacts on its own", () => {
 });
 
 describe("the facts lines in each face of SuburbMedia", () => {
-	it("thumb (desktop panel): both lines, exactly", async () => {
+	it("panel (desktop panel): both lines, exactly", async () => {
 		const { container } = await show("brighton");
-		expect(block(container)?.dataset.variant).toBe("thumb");
+		expect(block(container)?.dataset.variant).toBe("panel");
 		expect(line(container, ".u-media-facts")).toBe(EXAMPLE_LINE_1);
 		expect(line(container, ".u-media-facts-small")).toBe(EXAMPLE_LINE_2);
 	});
@@ -331,7 +331,7 @@ describe("the lazy wrapper (SuburbMedia.tsx)", () => {
 		await waitFor(() => {
 			expect(line(container, ".u-media-facts")).toBe(EXAMPLE_LINE_1);
 		});
-		expect(block(container)?.dataset.variant).toBe("thumb");
+		expect(block(container)?.dataset.variant).toBe("panel");
 		expect(fetchMock).toHaveBeenCalledTimes(2);
 	});
 
