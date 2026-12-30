@@ -827,9 +827,10 @@ export async function sampleDetailPatches({ b64, patches }) {
     if (r > 230 && g < 40 && b >= 100 && b <= 150) return "shoppingLogo";
     // Kmart pink 228,89,156 (V/Line purple #8d4b9e r=141: outside by 59)
     if (r >= 200 && r <= 245 && g >= 70 && g <= 100 && b >= 130 && b <= 175) return "shoppingLogo";
-    // Panda Mart teal 53,212,151 (park #cfe6c4 r=207: g − r fails; tram
-    // #00754a g=117: below 190) — the documented placeholder logo
-    if (g >= 190 && g > r + 100 && b >= 100 && b <= 180) return "shoppingLogo";
+    // Panda Mart's official mark (owner-supplied logo-extractpics.svg,
+    // rasterised 2026-12-30): black lettering + brand red 203,30,43 — the
+    // red sits in the logo-reds window above; the black reads "dark" (no
+    // gate samples black over the roads' grey at the shopping zooms)
     if (b > r + 30 && b > g + 10 && b < 200) return "trainBlue";
     if (near(r, g, b, 26, 141, 75, 158) && Math.abs(r - b) < 40 && r > 100 && r < 190) return "vlinePurple";
     if (g > r + 30 && g > b + 20 && g < 180) return "tramGreen";

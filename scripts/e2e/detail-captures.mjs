@@ -108,7 +108,7 @@ const manifest = {
 	places: PLACES.map((p) => p.slug),
 	zooms: ZOOMS,
 	sizes: SIZES.map((s) => s.name),
-	note: "Release-candidate set (spec §7.9): the overlay control OPEN in every frame (the disclosure defaults collapsed on the compact panel and phone; opened through its 'Map layers' button before the shot), the drag-centre camera (scripts/e2e/lib/camera.mjs — the place stays on the canvas centre at every zoom), the real published detail set — Box Hill, Frankston and the coast carry their real tiles, which the 24-tile fixture cannot show. The Session-1 'before' set (commit b26a9bef, the base map at the drifted landing views, control absent) is preserved in git history; this set replaces those files in place.",
+	note: "Release-candidate set (spec §7.9): the overlay control OPEN in every frame (the disclosure defaults collapsed on the compact panel and phone; opened through its 'Map key' button before the shot), the drag-centre camera (scripts/e2e/lib/camera.mjs — the place stays on the canvas centre at every zoom), the real published detail set — Box Hill, Frankston and the coast carry their real tiles, which the 24-tile fixture cannot show. The Session-1 'before' set (commit b26a9bef, the base map at the drifted landing views, control absent) is preserved in git history; this set replaces those files in place.",
 	captures: [],
 };
 
