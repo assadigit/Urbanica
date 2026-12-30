@@ -44,6 +44,7 @@ export const toolkitStrings = {
 	"tk.elevationHelp":
 		"Tap the map to add points. Tap the last point again or press Done to finish.",
 	"tk.terrain": "Terrain: Mapzen terrarium tiles via AWS Open Data",
+	"tk.loading": "Fetching elevation profile…",
 	"tk.unavailable": "Elevation data unavailable",
 	"tk.retry": "Retry",
 	"tk.tooLong": "Line too long for the profile",

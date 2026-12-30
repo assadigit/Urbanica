@@ -106,6 +106,22 @@ Tests beside the code: 16 new (scene 11: labels gathered/hidden-skipped/all-sele
 
 **Gates:** `npm run lint` clean; `npm test` 86 files / 1,234 passed + 2 skipped (+16); `npm run build` OK — MapCanvas chunk unchanged at 303.12 KB gzip (the integration has not happened). The phase's e2e (download events with the right names, `emulateMedia print`, both viewports by hand) is deferred to the integration round.
 
+## Phase 5 — the elevation profile — built (30 December 2026, hybrid part 1)
+
+All new code in `src/toolkit/elevation/` plus ToolkitBar/toolkit.css growth; no existing file touched.
+
+| File | What it is |
+|---|---|
+| `elevation/tiles.ts` | The terrarium client: `profileZoom` (z13 under 20 km, z12 at/above), `tilesForLine` (the line's bbox, deduplicated, row-major, capped at MAX_TILES = 24), `decodeTerrarium` (R·256 + G + B/256 − 32768, pure — the §6 vectors are tests), `fetchTile`/`fetchTiles` (fetch → createImageBitmap → canvas 2D → decode, through the session `Map` cache). Browser-only plumbing; jsdom tests cover the decode and the tile maths. `tileOf` puts the CBD in the spec's verified tiles 12/3697/2513 and 13/7394/5026. |
+| `elevation/profile.ts` | `sampleStep` (min(30 m, length/200)), `elevationAt` (bilinear between tile pixels, clamped at tile edges — the seam is under a metre at a 30 m step), `pointAtDistance` (linear along the path by great-circle distance), `sampleProfile` (every step plus the line's end; samples no tile covers are dropped — an empty set is "unavailable", never partial), `profileStats` (distance, min, max, ascent, descent; bathymetry stays negative), and `buildProfile` (the pipeline: zoom → cap check → fetch → sample → stats; every failure is "unavailable"). |
+| `elevation/Chart.tsx` | The profile card: the drawing controls (help, Undo, Done, ×) while unfinished, then the fetched state — the SVG chart (viewBox 280×120, X cumulative distance, Y elevation, min/max gridlines with labels, the navy polyline), the stats row, the attribution "Terrain: Mapzen terrarium tiles via AWS Open Data", "Elevation data unavailable" + Retry, or "Line too long for the profile". `describeProfile` feeds the live region. |
+| `ToolkitBar.tsx` (grown) | The elevation button (`ElevationGlyph`), the card, and the fetch effect: a finished line with status "drawing" fires `buildProfile` once; the staleness guard is the **points array's identity** (the status updates replace the state object but keep the array — the first draft guarded on the object and dropped every result of its own fetch, and a cleanup `live` flag cancelled the fetch on the effect's own "loading" re-run; both caught by the component tests). Retry returns the status to "drawing" and the effect refires. |
+| `toolkit.css` (grown) | The chart (full-width ≤280 px on cards), gridlines, labels, the stats row with tabular numerals, the attribution line. |
+
+Tests beside the code: 33 new (tiles 12: the three §6 decode vectors, the CBD tile rows, the bbox gathering and the >24-tile refusal; profile 11: the step rule, bilinear reads, the path interpolation, sampling with the end, the coverage gap, the stats incl. bathymetry; Chart component 10: the drawing phase, the ready chart with recomputed stats, unavailable + Retry landing on the second fetch, tooLong, the stale-fetch drop, and that a failure never touches the map or the other tools). The fetch pipeline is mocked at `buildProfile`; the live endpoint behaviour is the e2e's business (chart or the honest message, no hang, no page error — deferred to the integration round with the other mounted gates).
+
+**Gates:** `npm run lint` clean; `npm test` 89 files / 1,262 passed + 2 skipped (+28 over Phases 4+5's own count, 123 of them in `src/toolkit/`); `tsc --noEmit` OK; `npm run build` OK — MapCanvas chunk unchanged at 303.12 KB gzip.
+
 ## How to resume (for a fresh session)
 
 1. `git fetch --prune`; re-check the open pull requests against the file list in spec §5. Proceed only when none touches those files (or record and wait — never force).

@@ -476,6 +476,45 @@
 	justify-content: center;
 }
 
+/* ---- the elevation chart (§4.4) -------------------------------------- */
+
+.toolkit-chart {
+	display: block;
+	inline-size: 100%;
+	max-inline-size: 280px;
+	margin-block: 8px;
+}
+
+.toolkit-chart-grid {
+	stroke: var(--u-border);
+	stroke-width: 1;
+}
+
+.toolkit-chart-label {
+	font-size: 9px;
+	fill: var(--u-label);
+}
+
+.toolkit-chart-line {
+	fill: none;
+	stroke: var(--u-water);
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+}
+
+.toolkit-stats {
+	margin-block: 2px 6px;
+	font-size: 12px;
+	color: var(--u-label);
+	font-variant-numeric: tabular-nums;
+}
+
+.toolkit-attribution {
+	margin-block: 0 2px;
+	font-size: 10px;
+	color: var(--u-label);
+}
+
 /* The print header block: hidden on screen, filled at print time by the
    Print action, shown by the @media print rules below. */
 .toolkit-print-header {

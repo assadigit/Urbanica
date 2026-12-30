@@ -21,6 +21,8 @@ import { formatCircleLabel } from "../measure/format";
 import { corridorRing } from "./corridor";
 import { CorridorTool, describeCorridor } from "./CorridorTool";
 import { buildFooter, collectScene } from "./export/scene";
+import { ElevationCard, describeProfile } from "./elevation/Chart";
+import { buildProfile } from "./elevation/profile";
 import { composePng } from "./export/compose-png";
 import { composeSvg } from "./export/compose-svg";
 import { classifyTarget, decideToolkitKey } from "./keyboard";
@@ -177,7 +179,7 @@ const coarsePointer = (): boolean =>
 /** The result line for the live region, per tool. */
 const describeActive = (state: ToolkitState): { announce: string } =>
 	state.activeTool === "profile"
-		? { announce: "" } // the profile's description lands with Phase 5's chart
+		? describeProfile(state.profile)
 		: describeCorridor(state.corridor);
 
 /**
@@ -301,6 +303,7 @@ export default function MapToolkit(props: MapToolkitProps) {
 	const activeTool = useToolkit((s) => s.activeTool);
 	const announcement = useToolkit((s) => s.announcement);
 	const exportOpen = useToolkit((s) => s.exportOpen);
+	const profileState = useToolkit((s) => s.profile);
 	const [mapFocused, setMapFocused] = useState(false);
 	const printLine = useRef<HTMLParagraphElement>(null);
 	const printCredits = useRef<HTMLParagraphElement>(null);
@@ -434,6 +437,36 @@ export default function MapToolkit(props: MapToolkitProps) {
 		};
 	}, [activeTool, map]);
 
+	/* ---- the elevation fetch (§4.4): a finished line, sampled once ------ */
+
+	useEffect(() => {
+		const state = useToolkit.getState();
+		const line = state.profile;
+		if (!line || !line.finished || line.status !== "drawing") return;
+		// the fetch owns this exact line: a redraw replaces the points array
+		// and the stale result is dropped. The guard is the array's identity —
+		// the status updates below replace the state object but keep the
+		// points, so they must not read as a redraw (and no cleanup flag:
+		// this effect's own "loading" write re-runs it, which would cancel
+		// the fetch it started).
+		const points = line.points;
+		state.setProfileStatus("loading");
+		buildProfile(points).then((result) => {
+			const current = useToolkit.getState();
+			if (current.profile?.points !== points) return;
+			if (result.kind === "ready") {
+				current.setProfileStatus("ready", result.samples);
+				current.announce(tk("tk.announceReady"));
+			} else if (result.kind === "tooLong") {
+				current.setProfileStatus("tooLong");
+				current.announce(tk("tk.announceTooLong"));
+			} else {
+				current.setProfileStatus("unavailable");
+				current.announce(tk("tk.announceUnavailable"));
+			}
+		});
+	}, [profileState?.finished, profileState?.status, profileState?.points]);
+
 	/** A toolbar press: turn the tool on, or off if it is already active. */
 	const press = (tool: ToolkitTool) => (): void => {
 		const state = useToolkit.getState();
@@ -526,6 +559,9 @@ export default function MapToolkit(props: MapToolkitProps) {
 				{activeTool === "corridor" ? (
 					<CorridorTool onTurnOff={turnOff} />
 				) : null}
+				{activeTool === "profile" ? (
+					<ElevationCard onTurnOff={turnOff} />
+				) : null}
 				{exportOpen ? (
 					<section
 						className="toolkit-card"
@@ -570,6 +606,17 @@ export default function MapToolkit(props: MapToolkitProps) {
 							onClick={press("corridor")}
 						>
 							<CorridorGlyph />
+						</button>
+						<button
+							type="button"
+							className="toolkit-button"
+							aria-pressed={activeTool === "profile"}
+							aria-label={tk("tk.elevation")}
+							title={tk("tk.elevation")}
+							data-toolkit-tool="profile"
+							onClick={press("profile")}
+						>
+							<ElevationGlyph />
 						</button>
 						<button
 							type="button"
@@ -623,6 +670,16 @@ function CorridorGlyph() {
 				stroke="none"
 			/>
 			<path d="M4 10h12" strokeDasharray="2.5 2.5" />
+		</svg>
+	);
+}
+
+/** A mountain skyline: the elevation profile's horizon. */
+function ElevationGlyph() {
+	return (
+		<svg {...iconProps} aria-hidden="true">
+			<path d="M3 15.5 8 8l3 4 2.5-4L17 15.5" />
+			<path d="M3 15.5h14" />
 		</svg>
 	);
 }
