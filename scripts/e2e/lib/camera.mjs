@@ -202,33 +202,21 @@ export const afterSteps = (base, steps) => ({
 });
 
 /**
- * Opens the overlay layer control's disclosure (Agent C's LayerControl
- * defaults collapsed on the compact panel and on phones; its checkbox
- * rows are `hidden` until expanded — CONTRACTS-DETAIL §9). Public
- * interfaces only: the button's accessible name "Map layers"; on the
- * phone the control lives inside the collapsed bottom sheet, so the
- * sheet's own toggle (its first button[aria-expanded], the
- * tests/e2e/helpers.ts expandSheet path) is opened first. Idempotent.
+ * Opens the floating map key's disclosure (CONTRACTS-DETAIL §9: the
+ * legend defaults collapsed on phones and short windows; its checkbox
+ * rows are `hidden` until expanded). Public interfaces only: the
+ * map-legend testid and the toggle's accessible name "Map key" — the
+ * same selector tests/e2e/detail.ts's expandLayerControl uses (the
+ * release's e2e-copy reconciliation, 323dfd67), so the wording cannot
+ * drift apart between the harnesses. The legend is position:fixed, so
+ * no bottom-sheet dance is needed. Idempotent.
  */
 export const expandLayerControl = async (page) => {
-	let toggle = page.getByRole("button", { name: "Map layers" });
-	if ((await toggle.count()) === 0) {
-		// the phone: the control is inside the bottom sheet's body — open
-		// the sheet first, through its own public toggle
-		const sheet = page.getByTestId("bottom-sheet");
-		if (await sheet.isVisible().catch(() => false)) {
-			const sheetToggle = sheet.locator("button[aria-expanded]").first();
-			if ((await sheetToggle.getAttribute("aria-expanded")) === "false") {
-				await sheetToggle.click();
-				await page.waitForTimeout(500);
-			}
-		}
-		toggle = page.getByRole("button", { name: "Map layers" });
-	}
+	const toggle = page.getByTestId("map-legend").getByRole("button", { name: /Map key/ });
 	const count = await toggle.count();
 	if (count !== 1)
 		throw new Error(
-			"the overlay layer control button (accessible name 'Map layers') is missing",
+			"the map legend toggle (testid 'map-legend', accessible name 'Map key') is missing",
 		);
 	if ((await toggle.getAttribute("aria-expanded")) === "false") {
 		await toggle.click();
