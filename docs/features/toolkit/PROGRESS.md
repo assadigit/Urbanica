@@ -32,6 +32,30 @@ Facts about #61 for the decision: the Round 3 "map detail everywhere" release (r
 
 Per SPEC §7 ("if one is not, record it in PROGRESS.md and wait: do not force the merge") and the owner's instruction ("a PR starts touching MapCanvas.tsx → record it in PROGRESS.md and ask the owner"), no phase is started. The owner was asked on 30 December 2026; the answer and the resulting plan are recorded below when they come.
 
+**Owner decision (30 December 2026): the hybrid.** Build everything that cannot conflict with any open pull request now — all of `src/toolkit/**` (new files) and the `src/measure/**` bearing edits (§5's list minus `src/map/MapCanvas.tsx`; verified no open PR touches them) — with the full unit gates per phase. Defer only the single `MapCanvas.tsx` integration (render `<MapToolkit>` after `MeasureTools` + widen the `onClick`/`onMouseMove`/`HoverAtPointer` early returns) and the e2e gates that need the bar mounted, until PR #61 merges; then `git merge origin/main`, re-verify against the post-#61 `MapCanvas.tsx`, add `tests/e2e/toolkit.e2e.ts`, and release per §7 step 6. Two integration-time consequences of #61 to re-check after the merge: (1) #61 replaces the station/landmark/shopping/street DOM label overlays with native MapLibre symbols, so `collectScene`'s OVERLAY_LABELS set must be re-verified against the merged DOM (labels that became canvas-painted are already inside the PNG capture; missing DOM classes simply contribute nothing); (2) the corridor/profile drawings and the bar must be smoke-tested against the restructured render tree.
+
+**Baseline before any build (this session):** `npm run lint` clean; `npm test` 77 files / 1,124 passed + 2 skipped; `npm run build` OK — MapCanvas JS 302.89 KB gzip, MapCanvas CSS 11,449 B gzip (77,067 B raw). The chunk-delta budget (≤20 KB gzip) is measured against these numbers at integration time, when the toolkit actually joins the map chunk; per-phase source sizes are recorded below meanwhile.
+
+## Phase 1 — the bar, readout and scale — built (30 December 2026, hybrid part 1)
+
+All new code in `src/toolkit/`; **no existing file touched** (`git diff --stat origin/main...HEAD` lists only `src/toolkit/` and this file). The MapCanvas render is deferred per the owner's hybrid decision above.
+
+| File | What it is |
+|---|---|
+| `mg94.ts` | Snyder's transverse Mercator forward on GRS80 (k0 0.9996, CM per zone, FE 500 000, FN 10 000 000), `mgaZone` = floor((lng+180)/6)+1, `formatMga94` with the measure grouping. Hits the §6 vectors within 0.5 m (they are whole-metre roundings). |
+| `scale.ts` | The 1-2-5 bar chooser (largest distance ≤140 px; the ≥56 px minimum is structural — no ladder gap exceeds the 140/56 = 2.5 window ratio, proven by test across z8–z16 at Melbourne's latitude) and the RF `N = m_per_px × 96 / 0.0254`, two significant figures. |
+| `store.ts` | `useToolkit` (zustand, memory only): activeTool, coordinateFormat, corridor/profile line state (drawings persist across tool switches, §3.2), exportOpen, announcements. `toggleTool` calls `useMeasure.getState().turnOff()` per §3.2's letter. |
+| `strings.ts` | `tk()` with all phases' keys (corridor/export/elevation strings land with their phases). |
+| `keyboard.ts` | `decideToolkitKey` in the measure `decideKey` pattern; reuses `classifyTarget`/`isFocusVisible` from measure (imported, not copied). No Space binding → no focus-visible rule. |
+| `readout.tsx` | `CoordinateReadout` + `formatDd`/`formatPosition`: rAF-gated single DOM write per frame, cursor on fine pointers / centre on coarse, mouseout → centre, immediate rewrite on format change, no aria-live. |
+| `ScaleBar.tsx` | Two-segment 1-2-5 bar + label; `metresPerPixel` = haversine(unproject([0,0]), unproject([100,0]))/100; DOM writes through `useOverlayUpdate` (move is already frame-aligned — the same one-write-per-frame gate). |
+| `ToolkitBar.tsx` | `MapToolkit` (default export, the §5 props signature): the `.toolkit-ui` wrapper (pointer-events none, z-index 3), the `<fieldset>` bar with visually-hidden legend, the measure-store subscription that deactivates the toolkit's tool when a measure tool activates (drawing kept). Tool buttons and cards come with phases 3–5. |
+| `toolkit.css` | The bar (bottom 12px desktop / 110px phones, two rows on phones), readout, format toggle, scale bar; the phone rule `body:has(.u-sheet[data-expanded="true"]) .toolkit-ui { display:none }` hides the bar while the sheet is expanded — the sheet's state lives in Home's React state, so CSS `:has()` is the one route that needs no prop plumbing across the tree (scoped to ≤768px so a stale expanded flag can never hide the desktop bar). |
+
+Tests beside the code: 34 so far (mg94 §6 vectors incl. CM easting = 500 000 exactly and the zone-boundary rows; scale §6 worked rows incl. the 56–140 px window across the whole zoom range and the 1-2-5-only invariant; readout rAF/cursor/centre/coarse/toggle/no-live-region; ScaleBar wiring).
+
+**Gates:** `npm run lint` clean; `npm test` 81 files / 1,158 passed + 2 skipped (was 77/1,124); `npm run build` OK; lane-check OK. **Chunk delta: 0** — the MapCanvas chunk hash is byte-identical to baseline (the toolkit joins the bundle only at the MapCanvas integration). Phase-1 source: ~12.9 KB gzip raw (mg94 1.6 + scale 1.2 + store 2.6 + strings 1.3 + keyboard 0.9 + readout 1.8 + ScaleBar 1.0 + ToolkitBar 0.9 + css 1.6), which minifies well under that before tree-shaking — the real delta is measured at integration. The phase's e2e (bar visible at both viewports, no overlap) waits for the MapCanvas render with the other e2e gates.
+
 ## How to resume (for a fresh session)
 
 1. `git fetch --prune`; re-check the open pull requests against the file list in spec §5. Proceed only when none touches those files (or record and wait — never force).

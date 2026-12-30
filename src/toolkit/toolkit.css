@@ -1,0 +1,179 @@
+/*
+ * The GIS toolkit (docs/features/toolkit/SPEC.md §3): the bottom-centre
+ * floating bar (readout, scale, tool buttons) and the cards above it.
+ * The measure round's visual language: map tokens, white surfaces,
+ * teal/navy accents, quiet borders, reduced motion honoured.
+ *
+ * Clearances (from the live CSS, verified in the spec): the zoom buttons
+ * sit bottom-right (inset-inline-end 12px, bottom 44px), the floating
+ * legend bottom-right (inset-inline-end 68px, 198px wide, bottom 44px),
+ * the attribution bottom-right. The bar is centred and never reaches them
+ * at ≥1024px; it shrinks before it would (§3.1).
+ */
+
+.toolkit-ui {
+	position: absolute;
+	inset: 0;
+	/* above the measure overlay's drawings (§3.1) */
+	z-index: 3;
+	pointer-events: none;
+	color: var(--u-text);
+	font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+}
+
+/* The bar: centred, floating, one row on desktop. */
+.toolkit-bar {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	bottom: 12px;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	justify-content: center;
+	column-gap: 14px;
+	row-gap: 6px;
+	margin: 0;
+	padding: 6px 12px;
+	border: 1px solid var(--u-border);
+	border-radius: 12px;
+	background-color: var(--u-panel);
+	box-shadow: var(--u-shadow);
+	font-size: 12px;
+	min-inline-size: 0;
+	/* shrink before overlapping the zoom buttons or the legend (§3.1) */
+	max-inline-size: calc(100% - 24px);
+	pointer-events: auto;
+}
+
+/* Screen readers only: the legend (§3.1). */
+.toolkit-legend {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---- the coordinate readout (§3.3) ---------------------------------- */
+
+.toolkit-readout-block {
+	display: flex;
+	align-items: center;
+	column-gap: 10px;
+	min-inline-size: 0;
+}
+
+.toolkit-readout {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.toolkit-format {
+	display: flex;
+	border: 1px solid var(--u-border);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.toolkit-format-button {
+	min-inline-size: 44px;
+	block-size: 28px;
+	padding-inline: 8px;
+	border: 0;
+	background-color: #ffffff;
+	color: var(--u-text);
+	font-size: 11px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.toolkit-format-button + .toolkit-format-button {
+	border-inline-start: 1px solid var(--u-border);
+}
+
+.toolkit-format-button[aria-pressed="true"] {
+	background-color: var(--u-accent);
+	color: #ffffff;
+}
+
+.toolkit-format-button:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: -2px;
+}
+
+/* ---- the scale bar (§3.4) ------------------------------------------- */
+
+.toolkit-scale {
+	display: flex;
+	align-items: center;
+	column-gap: 8px;
+}
+
+.toolkit-scale-bar {
+	display: flex;
+	block-size: 4px;
+	box-sizing: content-box;
+	border: 1px solid var(--u-text);
+	/* the width is written by the component on every move */
+	min-inline-size: 56px;
+}
+
+.toolkit-scale-segment {
+	inline-size: 50%;
+	block-size: 100%;
+}
+
+.toolkit-scale-segment.is-dark {
+	background-color: var(--u-text);
+}
+
+.toolkit-scale-segment.is-light {
+	background-color: #ffffff;
+}
+
+.toolkit-scale-label {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+/* ---- phones (§3.1): two rows, above the collapsed sheet ------------- */
+
+@media (max-width: 768px) {
+	.toolkit-bar {
+		bottom: 110px;
+		/* two rows: the readout block, then the scale and the tools */
+		display: grid;
+		grid-template-columns: auto auto;
+		justify-content: center;
+		align-items: center;
+		column-gap: 14px;
+		row-gap: 6px;
+	}
+
+	.toolkit-readout-block {
+		grid-column: 1 / -1;
+		justify-content: center;
+	}
+
+	/* The bar hides while the phone sheet is expanded — the sheet is a
+	   focus surface and yields to nothing (§3.1). Agent D's sheet carries
+	   data-expanded on .u-sheet; :has() reaches it across the app tree
+	   (Home renders the sheet, MapView the bar — siblings). */
+	body:has(.u-sheet[data-expanded="true"]) .toolkit-ui {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toolkit-format-button,
+	.toolkit-scale-bar {
+		transition: none;
+	}
+}
