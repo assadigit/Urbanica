@@ -25,6 +25,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { FeatureCollection } from "geojson";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { loadLandUse, useLandUseLayer, type LandUseData } from "../features/landUse";
+import { loadWalkability, useWalkabilityLayer, type WalkabilityData } from "../features/walkability";
 import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
 import { useOverlays, useSelection } from "../core/store";
@@ -163,6 +164,21 @@ export default function MapCanvas({
 		};
 	}, [landUseOn, landUse]);
 
+	/* Walkability choropleth: likewise off by default and mutually
+	   exclusive with the other area-character layers. */
+	const walkabilityOn = useWalkabilityLayer((s) => s.on);
+	const [walkability, setWalkability] = useState<WalkabilityData | null>(null);
+	useEffect(() => {
+		if (!walkabilityOn || walkability !== null) return;
+		let live = true;
+		loadWalkability().then((file) => {
+			if (live) setWalkability(file);
+		});
+		return () => {
+			live = false;
+		};
+	}, [walkabilityOn, walkability]);
+
 	const style = buildStyle(
 		// the lazy tile metadata joins the phased data here — whichever
 		// arrived, the style shows the source once detail.json validates
@@ -173,6 +189,7 @@ export default function MapCanvas({
 			overlays,
 			seifa: seifaOn ? seifa : null,
 			landUse: landUseOn ? landUse : null,
+			walkability: walkabilityOn ? walkability : null,
 			// main's council-selection round: the picked council's stroke
 			// widths step down on narrow screens
 			phone: isPhone(),

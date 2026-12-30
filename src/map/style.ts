@@ -96,8 +96,10 @@ import {
 	suburbsSourceId,
 } from "../layers/suburbs";
 import { landUseLayer } from "../layers/land-use";
+import { walkabilityLayer } from "../layers/walkability";
 import { seifaLayer } from "../layers/socio-economic";
 import type { LandUseData } from "../features/landUse";
+import type { WalkabilityData } from "../features/walkability";
 import type { SeifaData } from "../features/seifa";
 import {
 	transitLayers,
@@ -138,6 +140,8 @@ export type StyleInputs = {
 	seifa?: SeifaData | null;
 	/** the land-use character choropleth: likewise null until its switch loads the file */
 	landUse?: LandUseData | null;
+	/** the walkability choropleth: likewise null until its switch loads the file */
+	walkability?: WalkabilityData | null;
 	/** main's council-selection round: the picked council's stroke widths
 	 * step down on narrow screens */
 	phone?: boolean;
@@ -217,6 +221,8 @@ export function buildStyle(
 		...(data.suburbs && inputs.seifa ? [seifaLayer(inputs.seifa)] : []),
 		// the land-use character choropleth, in the same slot (one at a time)
 		...(data.suburbs && inputs.landUse ? [landUseLayer(inputs.landUse)] : []),
+		// the walkability choropleth, in the same slot (one at a time)
+		...(data.suburbs && inputs.walkability ? [walkabilityLayer(inputs.walkability)] : []),
 		...(data.suburbs ? suburbsHighlightLayers : []),
 		// a picked council's highlight (owner request, PR #86): the fill
 		// sits with the other emphasis fills, the outline above the
