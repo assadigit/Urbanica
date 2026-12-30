@@ -48,6 +48,20 @@ export function selectionPadding(phone: boolean): Padding {
 		: { top: 70, right: 0, bottom: 0, left: 380 };
 }
 
+/**
+ * Room around a SELECTED COUNCIL (the council index / finder): the same
+ * interface-free area a selected suburb gets, plus a comfortable context
+ * margin on the open sides so the framed boundary never touches the
+ * viewport edge and the neighbouring councils stay readable around it.
+ * The camera still fits the complete outline — never a crop for a closer
+ * zoom — and the margins shrink only the map's slack, not the polygon.
+ */
+export function councilSelectionPadding(phone: boolean): Padding {
+	return phone
+		? { top: 110, right: 12, bottom: 120, left: 12 }
+		: { top: 70, right: 56, bottom: 56, left: 380 };
+}
+
 const worldSize = (zoom: number): number => 512 * 2 ** zoom;
 
 /** x of a longitude on the canvas of `view`, in CSS pixels. */

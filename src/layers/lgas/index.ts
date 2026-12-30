@@ -20,11 +20,21 @@ export const lgasSource = (
 	data,
 });
 export const lgasSelectedFillLayerId = "lgas-selected-fill" as const;
+export const lgasSelectedCasingLayerId = "lgas-selected-casing" as const;
 export const lgasSelectedOutlineLayerId = "lgas-selected-outline" as const;
 const selectedOpacity=(on:number)=>["case",["boolean",["feature-state","selected"],false],on,0] as unknown as number;
-/** Picked council: teal tint (above scenery) + strong outline (above transit). */
-export const lgasSelectedFillLayer: LayerSpecification={id:lgasSelectedFillLayerId,type:"fill",source:lgasSourceId,paint:{"fill-color":theme.perimeter,"fill-opacity":selectedOpacity(0.14)}};
-export const lgasSelectedOutlineLayer: LayerSpecification={id:lgasSelectedOutlineLayerId,type:"line",source:lgasSourceId,layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":theme.perimeter,"line-width":["interpolate",["linear"],["zoom"],8,2.5,12,3.5],"line-opacity":selectedOpacity(1)}};
+/* ---- the picked council (the council index / finder, spec round 5) ----
+   The whole council is highlighted in BLUE the moment it is chosen: a
+   soft blue tint over its exact polygon and a confident blue outline
+   with a light casing, driven by feature-state on the lgas source
+   (promoteId above). Multipart polygons and holes render natively — the
+   real geometry is highlighted, never an approximation. */
+/** The picked council's fill: a translucent blue tint over the whole polygon. */
+export const lgasSelectedFillLayer: LayerSpecification={id:lgasSelectedFillLayerId,type:"fill",source:lgasSourceId,paint:{"fill-color":theme.accent,"fill-opacity":selectedOpacity(0.14)}};
+/** The blue outline's light casing (1 px each side): keeps the selection edge legible where the boundary crosses water, parks or busy detail. */
+export const lgasSelectedCasingLayer=(phone:boolean):LayerSpecification=>({id:lgasSelectedCasingLayerId,type:"line",source:lgasSourceId,layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":theme.selectionCasing,"line-width":phone?4.5:5.5,"line-opacity":selectedOpacity(0.9)}});
+/** The picked council's boundary: the strongest geographic outline on the map. */
+export const lgasSelectedOutlineLayer=(phone:boolean):LayerSpecification=>({id:lgasSelectedOutlineLayerId,type:"line",source:lgasSourceId,layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":theme.accent,"line-width":phone?2.75:3.5,"line-opacity":selectedOpacity(1)}});
 
 /**
  * Active land, painted over the fade so nothing inside the perimeter is

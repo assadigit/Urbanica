@@ -3,6 +3,7 @@ import { mercatorY, unmercatorY } from "./bounds";
 import { sampleSuburbs } from "./sample";
 import {
 	SELECTION_MAX_ZOOM,
+	councilSelectionPadding,
 	selectionCamera,
 	selectionInView,
 	selectionPadding,
@@ -59,6 +60,26 @@ describe("selectionPadding", () => {
 			right: 0,
 			bottom: 120,
 			left: 0,
+		});
+	});
+});
+
+describe("councilSelectionPadding", () => {
+	it("keeps the desktop panel and header free with a context margin on the open sides", () => {
+		expect(councilSelectionPadding(false)).toEqual({
+			top: 70,
+			right: 56,
+			bottom: 56,
+			left: 380,
+		});
+	});
+
+	it("keeps the phone header and sheet free with side breathing room", () => {
+		expect(councilSelectionPadding(true)).toEqual({
+			top: 110,
+			right: 12,
+			bottom: 120,
+			left: 12,
 		});
 	});
 });

@@ -42,9 +42,11 @@ import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
 import type { Camera } from "./bounds";
 import type { MapData } from "./data";
+import CouncilSelection from "./CouncilSelection";
 import FeatureStateSync from "./FeatureStateSync";
 import FlyToSelection from "./FlyToSelection";
 import { mapLib } from "./mapLib";
+import { isPhone } from "./motion";
 import {
 	FlyToEvents,
 	RefineOpening,
@@ -115,7 +117,12 @@ export default function MapCanvas({
 		};
 	}, [seifaOn, seifa]);
 
-	const style = buildStyle(data, { busRoutes, seifa: seifaOn ? seifa : null });
+	const style = buildStyle(data, {
+		busRoutes,
+		// the picked council's stroke widths step down on narrow screens
+		phone: isPhone(),
+		seifa: seifaOn ? seifa : null,
+	});
 
 	const setCursor = (id: string | null): void => {
 		const canvas = mapRef.current?.getCanvas();
@@ -180,6 +187,11 @@ export default function MapCanvas({
 			<TestHook />
 			<TransitLoader onLoaded={onTransitLoaded} />
 			{data.suburbs ? <FlyToSelection suburbs={data.suburbs} /> : null}
+			<CouncilSelection
+				lgas={data.lgas}
+				metro={data.metroBoundary}
+				suburbs={data.suburbs ?? { type: "FeatureCollection", features: [] }}
+			/>
 			<HoverAtPointer lastPointer={lastPointer} />
 			<AttributionCollapsed />
 			<MinZoomSync minZoom={minZoom} />

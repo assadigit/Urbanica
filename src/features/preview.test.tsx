@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SuburbContent } from "../core/contracts";
-import { useSelection } from "../core/store";
+import { useCouncilSelection, useSelection } from "../core/store";
 import { BottomSheet } from "./BottomSheet";
 import { placeholderContent } from "./content";
 import { PreviewPanel } from "./PreviewPanel";
@@ -38,6 +38,7 @@ afterEach(() => {
 	cleanup();
 	vi.unstubAllGlobals();
 	useSelection.setState({ hoveredId: null, selectedId: null });
+	useCouncilSelection.setState({ selectedLgaId: null });
 });
 
 describe("SuburbPreview", () => {
@@ -279,33 +280,27 @@ describe("BottomSheet", () => {
 
 	it("carries the scope card in its empty body and collapses after a council is chosen", async () => {
 		/* CONTRACTS §6: the phone's legend lives in the sheet's empty state.
-		   Choosing a council flies the map there, so the expanded sheet must
-		   get out of the way and hand focus to its toggle (the pressed row
-		   is inside the now-hidden body). */
-		const seen: string[] = [];
-		const listener = (event: Event) => seen.push((event as CustomEvent<{ lgaId: string }>).detail.lgaId);
-		window.addEventListener("urbanica:fly-to-lga", listener);
+		   Choosing a council selects it — the map frames and highlights it —
+		   so the expanded sheet must get out of the way and hand focus to
+		   its toggle (the pressed row is inside the now-hidden body). */
 		const onToggle = vi.fn();
 		const scope = {
 			...EMPTY_SCOPE,
 			councils: [{ lgaId: "lga-343", name: "Melbourne", officialName: "Melbourne City" }],
 			covered: false,
 		};
-		try {
-			const { container, getByRole, getAllByRole } = render(
-				<MemoryRouter>
-					<BottomSheet scope={scope} suburbs={metas} expanded onToggle={onToggle} />
-				</MemoryRouter>,
-			);
-			expect(container.querySelector('[data-testid="scope-card"]')).not.toBeNull();
-			expect(container.textContent).toContain("Councils & centres");
-			fireEvent.click(getByRole("button", { name: "Councils (1)" }));
-			fireEvent.click(getAllByRole("button", { name: /^Show / })[0] as HTMLElement);
-			expect(document.activeElement).toBe(container.querySelector(".u-sheet-toggle"));
-		} finally {
-			window.removeEventListener("urbanica:fly-to-lga", listener);
-		}
-		expect(seen).toEqual(["lga-343"]);
+		const { container, getByRole, getAllByRole } = render(
+			<MemoryRouter>
+				<BottomSheet scope={scope} suburbs={metas} expanded onToggle={onToggle} />
+			</MemoryRouter>,
+		);
+		expect(container.querySelector('[data-testid="scope-card"]')).not.toBeNull();
+		expect(container.textContent).toContain("Councils & centres");
+		fireEvent.click(getByRole("button", { name: "Councils (1)" }));
+		fireEvent.click(getAllByRole("button", { name: /^Show / })[0] as HTMLElement);
+		expect(document.activeElement).toBe(container.querySelector(".u-sheet-toggle"));
+		expect(useCouncilSelection.getState().selectedLgaId).toBe("lga-343");
+		useCouncilSelection.getState().selectLga(null);
 		expect(onToggle).toHaveBeenCalledWith(false);
 	});
 
