@@ -20,13 +20,21 @@
 //           -> parks (parks.geojson) and the water names the tiles lack
 //              (water.geojson): one entry per name, the largest polygon kept
 //           -> near: the suburb each anchor lies in (suburbs.geojson)
-//           -> public/data/search-index.json (kinds, near names, entries)
+//           -> street: the nearest labelled street of every place (its
+//              address line, "street, suburb VIC" — Australian form), found
+//              through a 0.01° grid of every labelled street segment
+//           -> public/data/search-index.json (kinds, near names, street
+//              names, entries)
 //
 // Run after build-detail-tiles.mjs: the index is derived from the tiles that
 // build wrote. Coordinates are rounded to 4 decimals (about 10 m) — coarser
 // than the pipeline's usual 1e-5 degrees, because an anchor only centres a
 // search result. The 10,000-entry floor holds the metropolitan set only: the
 // committed fixture tiles yield about 3,000 entries and must still build.
+//
+// Entry shape (v2): [name, kindIndex, lng, lat, nearIndex] for streets;
+// places add a sixth field, the street-name index (-1 when no labelled
+// street lies within 500 m), and shopping places a seventh, the brand.
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { VectorTile } from "@mapbox/vector-tile";
@@ -125,6 +133,66 @@ const streets = new Map(); // norm name -> { points: [{lng, lat, w, kind, name}]
 const places = new Map(); // kind|norm|cell -> { name, kind, lng, lat, brand? }
 const tileWater = new Map(); // norm name -> { area, kind, lng, lat, name } (largest polygon wins)
 
+// ---- the street-segment grid (a place's address line) -------------------------
+// Every labelled street segment, in a 0.01° grid (about 1.1 km), so a place
+// finds its nearest street by probing the home cell and its eight neighbours.
+const CELL = 0.01;
+const grid = new Map(); // `${cellX}:${cellY}` -> [street, [ax, ay, bx, by, nameId]]
+const nameIds = new Map(); // norm name -> small int (a nameId IS a streets key)
+let nextNameId = 0;
+const addStreetSegment = (a, b, street) => {
+  let nameId = nameIds.get(street);
+  if (nameId === undefined) {
+    nameId = nextNameId++;
+    nameIds.set(street, nameId);
+  }
+  const segment = [a, b, nameId];
+  const x1 = Math.floor(a[0] / CELL);
+  const y1 = Math.floor(a[1] / CELL);
+  const x2 = Math.floor(b[0] / CELL);
+  const y2 = Math.floor(b[1] / CELL);
+  for (let cx = Math.min(x1, x2); cx <= Math.max(x1, x2); cx++) {
+    for (let cy = Math.min(y1, y2); cy <= Math.max(y1, y2); cy++) {
+      const key = `${cx}:${cy}`;
+      let cell = grid.get(key);
+      if (!cell) {
+        cell = [];
+        grid.set(key, cell);
+      }
+      cell.push(segment);
+    }
+  }
+};
+/** The nearest labelled street (a streets key) within `maxM` metres of the point, or null. */
+const nearestStreet = (lng, lat, maxM) => {
+  const cellX = Math.floor(lng / CELL);
+  const cellY = Math.floor(lat / CELL);
+  const cosLat = Math.cos((lat * Math.PI) / 180);
+  let best = null;
+  let bestDistance = maxM;
+  for (let cx = cellX - 1; cx <= cellX + 1; cx++) {
+    for (let cy = cellY - 1; cy <= cellY + 1; cy++) {
+      for (const [a, b, nameId] of grid.get(`${cx}:${cy}`) ?? []) {
+        // point-to-segment distance, in metres, at the place's latitude
+        const ax = (a[0] - lng) * 111000 * cosLat;
+        const ay = (a[1] - lat) * 111000;
+        const bx = (b[0] - lng) * 111000 * cosLat;
+        const by = (b[1] - lat) * 111000;
+        const dx = bx - ax;
+        const dy = by - ay;
+        const lengthSquared = dx * dx + dy * dy;
+        const t = lengthSquared === 0 ? 0 : Math.max(0, Math.min(1, -(ax * dx + ay * dy) / lengthSquared));
+        const distance = Math.hypot(ax + t * dx, ay + t * dy);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = nameId;
+        }
+      }
+    }
+  }
+  return best;
+};
+
 const seePlace = (kind, name, lng, lat, brand) => {
   const key = `${kind}|${norm(name)}|${lng.toFixed(3)}|${lat.toFixed(3)}`;
   if (!places.has(key)) places.set(key, { name, kind, lng, lat, brand: brand || undefined });
@@ -135,7 +203,8 @@ for (const file of tileFiles) {
   const [z, x, y] = [zs, xs, ys].map(Number);
   const tile = new VectorTile(new Pbf(readFileSync(file)));
 
-  // streets: the longest labelled way of every name in this tile
+  // streets: the longest labelled way of every name in this tile, and every
+  // labelled segment for the address grid
   const roads = tile.layers.roads;
   if (roads) {
     const perTile = new Map(); // raw name -> { w, kind, lng, lat }
@@ -174,6 +243,22 @@ for (const file of tileFiles) {
       if (way.w > street.maxW) {
         street.maxW = way.w;
         street.name = name; // the longest stretch names the street
+      }
+    }
+    for (let i = 0; i < roads.length; i++) {
+      const p = roads.feature(i).properties;
+      if (!p.name || !STREET_KINDS.includes(p.kind)) continue;
+      const lines = roads.feature(i).loadGeometry();
+      const street = streets.get(norm(p.name));
+      if (!street) continue;
+      let prevPoint = null;
+      for (const line of lines) {
+        for (const v of line) {
+          const point = tileToLngLat(z, x, y, v.x, v.y, roads.extent);
+          if (prevPoint !== null) addStreetSegment(prevPoint, point, street);
+          prevPoint = point;
+        }
+        prevPoint = null; // rings of a MultiLineString never join
       }
     }
   }
@@ -331,6 +416,10 @@ const nearOf = (lng, lat) => {
 };
 
 // ---- assemble -----------------------------------------------------------------
+// Street entries carry no street of their own; every place carries the nearest
+// labelled street within 500 m (the address line's street, Australian form:
+// "shop, street, suburb VIC").
+const idToStreet = new Map([...nameIds.entries()].map(([street, id]) => [id, street.name])); // display name
 const prepared = [
   ...streetEntries,
   ...places.values(),
@@ -340,14 +429,28 @@ const prepared = [
 ].map((entry) => {
   const lng = round4(entry.lng);
   const lat = round4(entry.lat);
-  return { name: entry.name, kind: entry.kind, lng, lat, brand: entry.brand, near: nearOf(lng, lat) };
+  const isStreet = STREET_KINDS.includes(entry.kind);
+  const streetId = isStreet ? null : nearestStreet(lng, lat, 500);
+  return {
+    name: entry.name,
+    kind: entry.kind,
+    lng,
+    lat,
+    brand: entry.brand,
+    near: nearOf(lng, lat),
+    street: isStreet || streetId === null ? null : idToStreet.get(streetId),
+  };
 });
 
 const nearNames = [...new Set(prepared.map((entry) => entry.near).filter(Boolean))].sort((a, b) => a.localeCompare(b));
 const nearIndex = new Map(nearNames.map((name, i) => [name, i]));
+const streetNames = [...new Set(prepared.map((entry) => entry.street).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+const streetIndex = new Map(streetNames.map((name, i) => [name, i]));
 prepared.sort((a, b) => KIND_INDEX.get(a.kind) - KIND_INDEX.get(b.kind) || a.name.localeCompare(b.name));
 const entries = prepared.map((entry) => {
   const item = [entry.name, KIND_INDEX.get(entry.kind), entry.lng, entry.lat, entry.near ? nearIndex.get(entry.near) : -1];
+  const isStreet = STREET_KINDS.includes(entry.kind);
+  if (!isStreet) item.push(entry.street ? streetIndex.get(entry.street) : -1);
   if (entry.brand) item.push(entry.brand);
   return item;
 });
@@ -356,10 +459,11 @@ const byKind = {};
 for (const [, kindIndex] of entries) byKind[KINDS[kindIndex]] = (byKind[KINDS[kindIndex]] ?? 0) + 1;
 log(`entries: ${entries.length} by kind: ${JSON.stringify(byKind)}`);
 log(`near suburbs: ${nearNames.length}; anchors outside every suburb: ${entries.filter((e) => e[4] === -1).length}`);
+log(`street names for places: ${streetNames.length}; places without a street within 500 m: ${entries.filter((e) => e.length > 5 && e[5] === -1).length}`);
 if (!fixture && entries.length < 10000) throw new Error(`search index has only ${entries.length} entries — expected at least 10,000 for the metropolitan set; check the detail tiles and config.search`);
 
 const out = writeJson("public/data/search-index.json", {
-  v: 1,
+  v: 2,
   generated: new Date().toISOString(),
   source: {
     id: "urbanica-search-index",
@@ -369,6 +473,7 @@ const out = writeJson("public/data/search-index.json", {
   },
   kinds: KINDS,
   near: nearNames,
+  streets: streetNames,
   entries,
 });
 log(`wrote ${out} (${entries.length} entries)`);

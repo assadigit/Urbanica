@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { __resetDataLoaderForTests } from "../core/loader";
 import { useSelection } from "../core/store";
+import { theme } from "../map/theme";
 import { __resetSearchIndexForTests } from "./searchIndex";
 import { SearchBox } from "./SearchBox";
 import type { SuburbMeta } from "./suburbs";
@@ -38,6 +39,13 @@ afterEach(() => {
 
 const input = () => document.querySelector<HTMLInputElement>("#u-search");
 const options = () => [...document.querySelectorAll('[role="option"]')];
+
+/** jsdom stores inline colours in rgb() form; the theme's tokens are hex. */
+const asRgb = (hex: string): string => {
+	const digits = hex.replace("#", "");
+	const [r, g, b] = [0, 2, 4].map((at) => Number.parseInt(digits.slice(at, at + 2), 16));
+	return `rgb(${r}, ${g}, ${b})`;
+};
 
 describe("SearchBox", () => {
 	it("lists every suburb while the query is empty (keyboard list alternative)", () => {
@@ -116,16 +124,17 @@ describe("SearchBox", () => {
 /* ---- the search-everything round: places from search-index.json ---- */
 
 const INDEX = {
-	v: 1,
+	v: 2,
 	generated: "2026-12-30T00:00:00.000Z",
 	kinds: ["street", "station", "park", "discount_chain"],
 	near: ["Melbourne", "Docklands", "Moorabbin"],
+	streets: ["Flinders Street", "Esmond Street", "Rathdowne Street"],
 	entries: [
 		["Collins Street", 0, 144.9612, -37.8167, 0],
-		["Flinders Street", 1, 144.9671, -37.8183, 0],
-		["Carlton Gardens", 2, 144.9646, -37.8016, 0],
-		["Costco", 3, 144.799, -37.7697, 1, "Costco"],
-		["Costco Moorabbin", 3, 145.0, -37.95, 2, "Costco"],
+		["Flinders Street", 1, 144.9671, -37.8183, 0, 0],
+		["Carlton Gardens", 2, 144.9646, -37.8016, 0, 2],
+		["Costco", 3, 144.799, -37.7697, 1, 1, "Costco"],
+		["Costco Moorabbin", 3, 145.0, -37.95, 2, -1, "Costco"],
 	],
 };
 
@@ -167,10 +176,18 @@ describe("SearchBox (search everything)", () => {
 		}
 		expect(options()[0].querySelector(".u-option-context")?.textContent).toBe("Docklands");
 		expect(options()[1].querySelector(".u-option-context")?.textContent).toBe("Moorabbin");
-		// the shopping kind dot is painted with the theme's discount colour
-		expect((options()[0].querySelector(".u-option-icon") as HTMLElement | null)?.style.backgroundColor).not.toBe("");
-		// no brand icon ships yet: the img errors on decode and the dot stays
+		// the kind glyph replaces the old dot: the option icon slot renders
+		// the kind's Tabler svg, tinted with the theme's discount colour
+		expect(options()[0].querySelector(".u-option-icon svg")).not.toBeNull();
+		expect((options()[0].querySelector(".u-option-icon") as HTMLElement | null)?.style.color).toBe(asRgb(theme.discountPin));
+		// the brand logo overlays the glyph when its png ships; until then
+		// the img sits under a failing decode and the glyph stays
 		expect(options()[0].querySelector("img")?.getAttribute("src")).toBe("/brand-icons/costco.png");
+		// a failed brand decode (no icon shipped yet) hides the img and
+		// leaves the kind glyph — the golden rule's fallback
+		fireEvent.error(options()[0].querySelector("img") as HTMLImageElement);
+		expect((options()[0].querySelector("img") as HTMLImageElement).style.display).toBe("none");
+		expect(options()[0].querySelector(".u-option-icon svg")).not.toBeNull();
 	});
 
 	it("picking a place dispatches the fly-to event, clears the selection and keeps the query", async () => {
@@ -185,10 +202,12 @@ describe("SearchBox (search everything)", () => {
 		});
 		const dispatch = vi.spyOn(window, "dispatchEvent");
 		fireEvent.click(options()[0]);
-		const event = dispatch.mock.calls.at(-1)?.[0] as CustomEvent<{ lng: number; lat: number }>;
+		const event = dispatch.mock.calls.at(-1)?.[0] as CustomEvent<{ lng: number; lat: number; name: string; kind: string; brand: string | null; street: string | null; near: string | null }>;
 		expect(dispatch).toHaveBeenCalled();
 		expect(event.type).toBe("urbanica:fly-to-place");
-		expect(event.detail).toEqual({ lng: 144.799, lat: -37.7697 });
+		// the whole place travels with the event: the map's pin card reads
+		// the name and the address parts back from it
+		expect(event.detail).toEqual({ lng: 144.799, lat: -37.7697, name: "Costco", kind: "discount_chain", brand: "Costco", street: "Esmond Street", near: "Docklands" });
 		// the store stays suburb-only: the place cleared the selection
 		expect(useSelection.getState().selectedId).toBeNull();
 		// the query and the list stay open for the next Costco of the search
@@ -207,6 +226,22 @@ describe("SearchBox (search everything)", () => {
 			expect(options().length).toBe(1);
 		});
 		expect(options()[0].textContent).toContain("Collins Street");
+		// a street row shows the street kind's glyph too (no brand, no dot)
+		expect(options()[0].querySelector(".u-option-icon svg")).not.toBeNull();
+		expect(options()[0].querySelector("img")).toBeNull();
+		expect((options()[0].querySelector(".u-option-icon") as HTMLElement | null)?.style.color).toBe(asRgb(theme.streetLabel));
+	});
+
+	it("gives a suburb row a map-pin glyph in the same slot", () => {
+		/* The golden rule's second half: "for others, show icons" — the
+		   suburb rows are not blank either. */
+		vi.stubGlobal("fetch", serveIndex(INDEX));
+		renderBox();
+		fireEvent.focus(input() as HTMLInputElement);
+		const suburbRow = options()[0];
+		expect(suburbRow.textContent).toContain("Carlton");
+		expect(suburbRow.querySelector(".u-option-icon svg")).not.toBeNull();
+		expect(suburbRow.querySelector("img")).toBeNull();
 	});
 
 	it("keeps the suburb first for a suburb query once the index has landed", async () => {
@@ -262,9 +297,10 @@ describe("SearchBox (search everything)", () => {
 
 	it("caps the list and shows the '+n more' footer", async () => {
 		const big = {
-			v: 1,
+			v: 2,
 			kinds: ["tram_stop"],
 			near: ["Melbourne"],
+			streets: ["Swanston Street"],
 			entries: Array.from({ length: 32 }, (_, i) => [`Stop ${String(i).padStart(2, "0")}`, 0, 144.9 + i / 100, -37.8 - i / 100, 0]),
 		};
 		vi.stubGlobal("fetch", serveIndex(big));

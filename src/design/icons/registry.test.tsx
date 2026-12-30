@@ -25,6 +25,10 @@ describe("icon registry", () => {
 	});
 
 	it("is small: the interface ships only the icons it uses", () => {
-		expect(Object.keys(registry).length).toBeLessThanOrEqual(16);
+		/* The six tile glyphs, the nine chrome glyphs and the search round's
+		   kind set (one per data-contract kind, plus placeFallback and suburb
+		   — src/features/searchIndex.ts kindIconName) — every name is read by a
+		   render call, none is spare. */
+		expect(Object.keys(registry).length).toBeLessThanOrEqual(45);
 	});
 });

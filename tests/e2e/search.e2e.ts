@@ -1,11 +1,12 @@
 /**
  * Search-everything gates (the search-index round): the combobox finds
  * every place on the map — shops, stops, streets, landmarks, parks —
- * besides the suburbs, and picking one flies there and pins the focus
- * dot. All through public interfaces: the search box, the option rows,
- * the contract's test hook (window.__urbanicaMap, CONTRACTS-DETAIL §6.1)
- * and the shipped /data/search-index.json (read the same bytes the app
- * fetches).
+ * besides the suburbs, and picking one flies there and pins the red
+ * teardrop with the place's info card (the search-polish round: the
+ * Australian address form, brand logos or kind glyphs). All through
+ * public interfaces: the search box, the option rows, the contract's
+ * test hook (window.__urbanicaMap, CONTRACTS-DETAIL §6.1) and the
+ * shipped /data/search-index.json (read the same bytes the app fetches).
  */
 import { expect, test, type Page } from "@playwright/test";
 import {
@@ -26,7 +27,8 @@ test.beforeEach(async ({ page }) => {
 type SearchIndexFile = {
 	kinds: string[];
 	near: string[];
-	entries: [string, number, number, number, number, string?][];
+	streets: string[];
+	entries: [string, number, number, number, number, number?, string?][];
 };
 
 /** The live camera through the hook: centre + zoom. */
@@ -84,7 +86,7 @@ test("the opening view requests no search index; focusing the box loads it once"
 		.toBe(1);
 });
 
-test("picking a Costco flies there, pins the focus dot and leaves no suburb selected", async ({ page }) => {
+test("picking a Costco flies there, pins the focus and leaves no suburb selected", async ({ page }) => {
 	await openMap(page);
 	const index = await fetchData<SearchIndexFile>(page, "/data/search-index.json");
 	const costcos = index.entries
@@ -103,10 +105,28 @@ test("picking a Costco flies there, pins the focus dot and leaves no suburb sele
 
 	await options.first().click();
 	await landsOn(page, costcos);
+	// the pin and its card: the first Costco of the list is the Ardeer store
+	// (its street is Esmond Street), so the card reads the Australian form
+	// — street, suburb VIC
 	await expect(page.getByTestId("search-focus")).toBeVisible();
+	await expect(page.locator(".u-focus-card-name")).toHaveText("Costco");
+	const context = page.locator(".u-focus-card-context");
+	await expect(context).toHaveText(/, .* VIC$/);
+	await expect(context).toContainText("Ardeer");
+	// the golden rule: the brand logo where the PNG has shipped, else the
+	// kind's Tabler glyph (the slot is never empty)
+	const brandPng = await page.evaluate(async () => {
+		const response = await fetch("/brand-icons/costco.png");
+		return response.ok && (response.headers.get("content-type") ?? "").startsWith("image/");
+	});
+	if (brandPng) {
+		await expect(page.locator(".u-focus-card-icon img")).toBeVisible();
+	} else {
+		await expect(page.locator(".u-focus-card-icon svg")).toHaveCount(1);
+	}
 	await expect(page.locator(".suburb-label.is-selected")).toHaveCount(0);
 
-	// SPEC: "Escape clears" — the focus dot too
+	// SPEC: "Escape clears" — the pin and its card too
 	await page.keyboard.press("Escape");
 	await expect(page.getByTestId("search-focus")).toHaveCount(0);
 });
@@ -129,6 +149,11 @@ test("picking Collins Street flies to the CBD at street level", async ({ page })
 			{ timeout: 20_000, message: "the camera lands on Collins Street in the CBD at zoom ≥ 15" },
 		)
 		.toBe(true);
+	// a street pick names the street, so the card's second line is the
+	// suburb alone in the Australian form
+	await expect(page.getByTestId("search-focus")).toBeVisible();
+	await expect(page.locator(".u-focus-card-name")).toHaveText("Collins Street");
+	await expect(page.locator(".u-focus-card-context")).toHaveText("Melbourne VIC");
 });
 
 test("an empty query still lists the suburbs (the keyboard list alternative)", async ({ page }) => {

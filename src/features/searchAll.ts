@@ -104,7 +104,7 @@ export function searchAll(
 			let matched = startsWith || name.includes(needle);
 			if (!matched) {
 				// a shopping brand can stand in for the name, in the contains tier only
-				const brand = entry.length === 6 && isShoppingKind(index.kinds[entry[1]]) ? entry[5]?.toLowerCase() : undefined;
+				const brand = entry.length === 7 && isShoppingKind(index.kinds[entry[1]]) ? entry[6]?.toLowerCase() : undefined;
 				matched = brand?.includes(needle) ?? false;
 			}
 			if (!matched) continue;

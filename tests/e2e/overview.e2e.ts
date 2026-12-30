@@ -248,8 +248,9 @@ test.describe("zoom bands (CONTRACTS §5.3)", () => {
     await page.keyboard.type("carlton");
     await expect(page.getByRole("listbox")).toBeVisible();
     // move the active option to Carlton itself ("Carlton North" also matches)
-    // (the option's text is the name plus its optional "Inner Melbourne" badge)
-    const activeName = page.getByRole("option", { selected: true }).locator("span").first();
+    // (the option's name span — the search-polish round put an icon slot
+    // before it, so "the first span" is no longer the name)
+    const activeName = page.getByRole("option", { selected: true }).locator(".u-option-name");
     for (let step = 0; step < 6; step++) {
       if ((await activeName.textContent())?.trim() === "Carlton") break;
       await page.keyboard.press("ArrowDown");

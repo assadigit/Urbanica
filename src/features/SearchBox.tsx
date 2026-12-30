@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useSelection } from "../core/store";
 import { Icon } from "../design/icons/Icon";
 import { t } from "../i18n";
-import { brandIconUrl, flyToPlace, kindDotColor, loadSearchIndex, type SearchIndex } from "./searchIndex";
+import { brandIconUrl, flyToPlace, kindDotColor, kindIconName, loadSearchIndex, type SearchIndex } from "./searchIndex";
 import { searchAll } from "./searchAll";
 import type { SuburbMeta } from "./suburbs";
 
@@ -103,7 +103,7 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 		// a place: clear the suburb selection (the store stays suburb-only),
 		// fly there, and keep the query and the list open for the next match
 		select(null);
-		flyToPlace({ lng: hit.place.lng, lat: hit.place.lat });
+		flyToPlace(hit.place);
 		setActive(optionIndex);
 	};
 
@@ -190,14 +190,21 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 									>
 										{hit.type === "suburb" ? (
 											<>
-												<span>{hit.meta.name}</span>
+												<span className="u-option-icon">
+													<Icon name="suburb" size="sm" tone="accent" />
+												</span>
+												<span className="u-option-name">{hit.meta.name}</span>
 												<span className="u-option-badge">
 													{hit.meta.inner ? t("preview.inner") : t("search.type.suburb")}
 												</span>
 											</>
 										) : (
 											<>
-												<span className="u-option-icon" style={{ backgroundColor: kindDotColor(hit.place.kind) }}>
+												{/* The golden rule: the brand logo where one ships, else the kind's
+												    glyph — the tint is the kind's map-theme tone (inline: no
+												    per-kind CSS class), and a failed brand decode leaves the glyph. */}
+												<span className="u-option-icon" style={{ color: kindDotColor(hit.place.kind) }}>
+													<Icon name={kindIconName(hit.place.kind)} size="sm" className="u-option-glyph" />
 													{icon !== null && (
 														<img
 															src={icon}
