@@ -95,8 +95,8 @@ import {
 	suburbsSource,
 	suburbsSourceId,
 } from "../layers/suburbs";
-import { landUseLayer } from "../layers/land-use";
 import { seifaLayer } from "../layers/socio-economic";
+import { landUseLayer } from "../layers/land-use";
 import type { LandUseData } from "../features/landUse";
 import type { SeifaData } from "../features/seifa";
 import {
@@ -136,11 +136,12 @@ export type StyleInputs = {
 	/** the socio-economic choropleth (main's SEIFA round, kept whole by
 	 * the release merge): null until its legend switch loads the file */
 	seifa?: SeifaData | null;
-	/** the land-use character choropleth: likewise null until its switch loads the file */
-	landUse?: LandUseData | null;
-	/** main's council-selection round: the picked council's stroke widths
-	 * step down on narrow screens */
+	/** the picked council's stroke widths step down on narrow screens
+	 * (the council-selection round on main) */
 	phone?: boolean;
+	/** the land-use character choropleth (main's round): likewise null
+	 * until its switch loads the file */
+	landUse?: LandUseData | null;
 };
 /** Sources of the style: only those whose data has arrived. */
 const sources = (

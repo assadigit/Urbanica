@@ -440,3 +440,204 @@ None assigned. **This session's record rides PR #99** (https://github.com/assadi
 > Your work: nothing is assigned. Check the owner's Panda Mart decision (REQUEST 4): if assets/shopping-logos/panda-mart.png (official mark) was supplied or main's recreated badge was accepted for the map sprite, rerun node scripts/data/build-shopping-sprite.mjs and commit public/sprites/. Otherwise verify the merged state (pinned flag consumed by the layer, stations/landmarks artifacts gone), run npm run lint, npm test, npm run build and GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs only if you changed anything, and say "Agent A is finished".
 >
 > Ending a session: update docs/progress/A-TILES.md (done, next, blockers, counts and bytes, REQUESTs) and print a ready-to-paste prompt for your next session (it must tell the next session to read agents/AGENT-A-TILES.md and your progress file).
+
+---
+
+## Session 6 finalization audit (30 December 2026, UTC)
+
+Mandatory finalization and preservation audit for Agent A's Session 6 (the main-merge session above).
+
+### Identity
+
+Agent A (tiles), Round 3 "map detail" (pack v1.3), Session 6. Spec: `docs/map-detail-round/map-detail-pack/spec-map-detail.md` · contracts: `orchestrator/CONTRACTS-DETAIL.md` · brief: `agents/AGENT-A-TILES.md` (in the pack) · trackers: this file, `orchestrator/FINALIZATION-DETAIL.md`. Environment: an isolated session sandbox holding a fresh clone (`urbanica/`, untouched, on `main` @ `a9f4621e`) plus this lane's worktree (`a-tiles/`, branch `agent/a-tiles`); no other agent works in this sandbox; the four lanes share only the remote.
+
+### Session result
+
+**Session's assigned work: COMPLETE.** The session merged `origin/integration/map-detail` into the lane branch as prescribed (the four-file conflict of main's search-everything wave over this lane's stations/landmarks retirement, resolved with the §14 search gates kept and the retirement intact), recorded Session 6, pushed, and — as the state moved during the session — verified PR #89's merge (`e1339759`) and the orchestrator's application of REQUESTs 1–3 (`7499a8c5`, `036a6143`), fast-forwarded to the tip, re-ran every gate, and carried the record on **PR #99 (merged, `1091b024`)**. Lane verdict: **Agent A is finished**; the only lane-conditional work left is REQUEST 4 (the owner's Panda Mart decision).
+
+### Requirement status (lane A scope → round)
+
+| Requirement (brief / FINALIZATION §1) | Status |
+|---|---|
+| Detail tiles z14–15, self-hosted (12,446 files, 42.15 MB) | Complete, merged (#70, #73) |
+| GTFS transit lines (31/24/540, 996,811 B, real PTV colours) | Complete, merged (#70) |
+| Shopping index with `pinned` per store (1,889 places, 2 owner-pinned), consumed by B's layer via the flag | Complete, **merged** (#89 → `e1339759`; REQUESTs 1–2 applied after) |
+| Sprite (14 icons, 35,043 B; 13 official marks) | Complete; panda-mart placeholder — REQUEST 4 open (owner) |
+| Old CBD set retired (streets #73; stations/landmarks #89) | Complete, **merged** |
+| `search-index.json` SOURCES/README rows (completeness gap the merge exposed) | Complete, merged (#99) |
+| Data gates (`scripts/data/data.test.mjs`) | Green — 34 passed (34) on the final tree |
+| Round Sessions 4–5 (release verification, merge #61 → main, deploy) | Not done — orchestrator's; PR #61 still open |
+| REQUEST residuals | §2 store-shape text amendment (orchestrator's file); REQUEST 4 Panda Mart (owner) |
+
+**Current session: COMPLETE. Overall program (Round 3): INCOMPLETE** — Sessions 4–5 and the two residuals above remain; Round 4 lanes are already opening (PR #101 `feature/round4-a-retail` → main observed).
+
+### Incident record (observed this session, resolved — previously only in the session log)
+
+The first CI run of the WebKit project on head `3d1c925c` (PR #99, docs-only diff) failed `tests/e2e/app.e2e.ts:215 › attributions mention the data sources` — `.maplibregl-ctrl-attrib` evaluated hidden (the phone variant flaked and passed on retry in the same run; 95 passed / 19 skipped). The orchestrator's **PR #90** ("the attribution is never gated on the map load event", merged to `main` 30 December 2026) targets exactly this defect — the same test had needed a #91 fix on main earlier. Re-running the failed job produced **green**; all four substantive jobs then success. Verdict: environment/timing flake, not a regression of this branch (the prior head `4aaa2009` was green with a one-line-smaller docs diff). Lane A's continuation prompt should not treat a single WebKit attribution failure as its own regression while #90's fix is not yet in `integration/map-detail`.
+
+### Deliverables and verification
+
+Files changed this session: `docs/progress/A-TILES.md` (Session 6 record + this audit), `public/data/SOURCES.md` + `scripts/data/README.md` (the `search-index.json` rows — inside the #89/#99 merge), the four conflict resolutions (`scripts/data/data.test.mjs`, `config/city.schema.json`, `scripts/data/build-all.mjs`, `scripts/data/README.md` — inside the #89 merge). Commits: `84e18f3c`, `62307160` (the two integration merges), `0e687bc1`, `1185284b`, `d7c58158`, `4aaa2009`, `3d1c925c` (docs). No data, source or test file changed by the lane this session; no rebuild ran.
+
+Checks (final tree, verbatim): data gates **34 passed (34)** · `npm run lint` **243 files, 0 warnings** · `npm test` **69 files, 967 passed | 2 skipped** · `npm run build` exit 0 (dist: 1,889 stores / 2 pinned, no stations/landmarks, search-index shipped) · lane-check exit 0 · CI green on `4aaa2009` (all four substantive jobs) and on `3d1c925c` after the one WebKit re-run.
+
+### Preservation evidence
+
+- Branch `agent/a-tiles`; remote `origin` = github.com/assadigit/Urbanica; full HEAD SHA **`3d1c925c3c482c1c4b0203d27a3b533401f71975`** (`3d1c925c`).
+- `git rev-parse origin/agent/a-tiles` == local HEAD (compared after the final push); `git log origin/agent/a-tiles..HEAD` empty.
+- `git merge-base --is-ancestor 3d1c925c origin/integration/map-detail` → true: **everything the session produced is merged** (PR #89 `e1339759`, PR #99 `1091b024`).
+- Working tree clean; no staged/unstaged/untracked non-ignored files; no stashes; no detached HEADs; no nested repos; the clone's `main` untouched (`a9f4621e`).
+- Ignored, not deliverables: `node_modules/` (985 MB, `npm ci`), `dist/` (123 MB, `npm run build`). `/tmp` holds only API-response and log scratch; **no credentials were ever written to any file** (tokens passed inline); no data caches to preserve (no rebuild ran).
+- Session-held credentials (GitHub PAT, Cloudflare token) live only in the ephemeral sandbox and the chat; the clone's remote URL embeds the PAT and dies with the sandbox.
+- Nothing of value exists only in this sandbox.
+
+### Remaining tasks, dependencies, blockers
+
+1. **Owner** decides Panda Mart (REQUEST 4): official `assets/shopping-logos/panda-mart.png`, or accepts main's recreated badge → then this lane reruns `node scripts/data/build-shopping-sprite.mjs` and commits `public/sprites/`. **Blocker: owner decision, none recorded.**
+2. **Orchestrator**: amend CONTRACTS-DETAIL §2's store-shape text to include `pinned` (their file; the zod contract, fixture and consumer are all in).
+3. **Orchestrator**: Round 3 Session 4 (release verification) and Session 5 (merge PR #61 → main, deploy to Cloudflare, live checks); PR #61 open; token rotation before Session 5. Housekeeping: PRs #88, #62; Round 4 lanes (#101, #102) to sequence.
+
+### Continuation decision
+
+**NEXT SESSION REQUIRED** (program-level): items 1–3 above are concrete, assigned work that remains. Lane A's own next session is **conditional** (item 1 fires, or a change request arrives on lane-A work); its self-contained continuation prompt is the "Ready-to-paste prompt" in the Session 6 section above.
+
+### Final verdict
+
+**PRESERVED — SAFE TO CLOSE.** Every durable artifact of this session is committed and pushed on `agent/a-tiles` and — beyond that — merged into `integration/map-detail` (PRs #89 and #99, both CI-green). Nothing of value remains only in this sandbox.
+
+---
+
+## Session 7 — REQUEST 4 re-checked, merged state verified (30 December 2026, UTC)
+
+**AGENT A — DONE** (verification session; nothing was assigned). Branch `agent/a-tiles`; `origin/integration/map-detail` merged as prescribed — twice: `fb72c4ee` (clean; integration's advance since the Session-6 push was the release-preparation wave: the second main re-merge `10a868cc` carrying the measure-tools, socio-economic and map-interaction-legend rounds, the orchestrator's Session-4 release sign-off `77aeed44`, and the e2e helpers fix `bf0efe7d`), then `f17bc9b2` after the orchestrator **force-rewrote the tip** mid-session (`bf0efe7d` → `ac8452f8`, same message — see "Post-push developments" below). This session changed only this progress file — no data, source, test, sprite or config file was touched, and no rebuild ran.
+
+### REQUEST 4 (Panda Mart) — re-checked fresh, still the owner's, no sprite rebuild
+
+- `assets/shopping-logos/` on the merged tree: **13 chain PNGs + README, no `panda-mart.png`** — the last commit touching the directory is still `ca2742b2`.
+- No acceptance of main's recreated badge recorded anywhere: `docs/DECISIONS.md` has no new logo decision, `docs/PROGRESS.md` still reads "the Panda Mart logo owner decision (placeholder stands)", the logos README documents the placeholder, and **no comments exist on PR #99 or PR #103** (checked via the API).
+- `main` advanced `5a441bcb → 8d7c253b` since Session 6 (PRs #90, #100 merged) — neither touches the logos or the sprite; no commit under `assets/shopping-logos/` or `public/sprites/` exists after `ca2742b2`.
+- **The sprite is unchanged: 35,043 B of the 153,600 budget** (shopping.json 1,251 + shopping.png 7,427 + shopping@2x.json 1,253 + shopping@2x.png 25,112), 14 icons, panda-mart on the documented neutral placeholder. Nothing to rebuild.
+
+### The merged state verified (the two Session-4 items + the Session-6 residual)
+
+- **Pinned flag, data side**: `public/data/shopping.json` — 1,889 stores, 400,093 B of the 500 KB budget; an explicit boolean `pinned` on every store (programmatically re-verified); **exactly 2 `pinned === true`** (Footscray Market 144.90208, −37.80059; Prahran Market 144.99259, −37.84602; both chain-less).
+- **Pinned flag, consumed by the layer**: `shoppingClass` reads `if (store.pinned === true) return "owner";` (`src/layers/shopping/index.ts:114`); `PINNED_MARKET_NAMES` is gone (grep-verified); `shoppingStore` carries `pinned: z.boolean().optional()` (`src/core/contracts.ts:196`).
+- **Pinned flag, fixture**: `tests/fixtures/detail-tiles/shopping.json` — 281 stores, every one with an explicit `pinned` key, exactly 2 true (Footscray Market, Prahran Market).
+- **Retirement complete**: `public/data/stations.geojson`, `public/data/landmarks.geojson`, `scripts/data/build-stations.mjs`, `scripts/data/build-landmarks.mjs` all absent; no `stations`/`landmarks` blocks or sources in `config/city.json` (the schema rejects both — the negative gates green inside the 34); both absent from `dist/` after the build.
+- **Session-6 residual resolved by the orchestrator**: CONTRACTS-DETAIL §2's store-shape text now reads `stores: [{ category, chain, name, kind, lng, lat, suburb, pinned }]` — applied in `77aeed44` ("CONTRACTS-DETAIL §2 amended: the store shape carries the pinned boolean (Agent A's REQUEST residual, noted in #99)"). All three pieces of Session-4 REQUEST 1 are now in: the zod field, the refreshed fixture, and the contract text. **No lane-A REQUEST remains except REQUEST 4 (the owner's).**
+
+### Commands run (verbatim results — run three times: on the merged tree, on the tree with this record's edit, and on the second merged tree after the integration rewrite; identical every time)
+
+- `npm run lint` → `Checked 269 files. No fixes applied.` — **0 warnings, 0 errors**.
+- `npx vitest run scripts/data/data.test.mjs` → **34 passed (34)**, 10.42 s.
+- `npm test` → Test Files **80 passed (80)**, Tests **1194 passed | 2 skipped (1196)**, 61.35 s / 56.81 s / third run same. (Session 6's tip measured 69 files / 967; the growth is the parallel rounds' additions riding the integration merges, all green.)
+- `npm run build` → exit 0 (`✓ built in 4.44s`, `3.60s`, `3.71s`); `dist/data/shopping.json` carries the 1,889 stores with exactly 2 pinned; `stations.geojson`/`landmarks.geojson` absent from `dist/`; `dist/sprites/` shipped; `dist/data/search-index.json` 2,609,040 B.
+- `GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs` → exit 0 (all three runs).
+- `esbuild` module-load smoke on the merged `tests/e2e/helpers.ts` → parses and builds clean, no duplicate-export error (the failure mode of the rewritten-away `bf0efe7d`).
+
+### Counts and bytes (merged tree; data dates unchanged — Protomaps 20261228, GTFS 2026-12-26)
+
+`public/data/` **12,467 files** of the 15,000 budget — **+1 since Session 6: `public/data/seifa.json`**, main's socio-economic round (PRs #96/#100) arriving through the release-preparation main merges; not lane-A work, untouched. Detail set 12,446 tiles / 42,154,203 B of 70 MB / largest 75,823 B (unchanged) · `shopping.json` 1,889 places / 400,093 B of 500 KB / 2 pinned · `search-index.json` 57,592 entries / 2,609,040 B within its §6 3 MB exception · transit 31/24/540 lines (unchanged) · sprite 35,043 B of 153,600 (unchanged).
+
+### Remote activity observed, untouched (parallel lanes and rounds)
+
+PR **#103** (this lane's docs-only Session-6 audit) is **open** against `integration/map-detail` — this session's record rides it (title and body updated to cover both commits; it is the continuation of this branch's docs line, not a new PR, exactly as Sessions 4–6 continued open lane PRs). C's #102 (the §9 recheck wave) still open into integration. Round 4 has opened on its own branches: #101 (`feature/round4-a-retail` → main), #105 (`feature/round4-b-services` → #101), #104 (sidebar fix → main). #61 (the Round-3 release vehicle, integration → main) and #88 remain open; #62 closed superseded per the sign-off commit. `main` advanced `5a441bcb → 8d7c253b`. The round is **not yet in main** (verified: integration's tip is not an ancestor of main's).
+
+### REQUESTs
+
+1. **REQUEST (informational, to lane E / the orchestrator): `tests/e2e/map-ui.e2e.ts:45 › socio-economic profile` flaked on every phone project under CI load this session** — 45 s timeout at `map-legend`'s "Map key" button, attempt + retry, on all three browsers at once (`0babc2e6`, run 52687780536), and on the integration tip `ac8452f8`'s own run the same window (52686678878, webkit-phone); the same tree re-run on a quieter runner (`53fac002`, run 52690331894) passed everywhere — Chromium 120, WebKit 111, Firefox 111. The test arrived with main's socio-economic round (PRs #96/#100); the phone-legend area is under repair in the open PR #104. Ask: raise the phone project's timeout for this test or make the legend-button wait more robust, so a loaded matrix cannot turn it red; until then, re-run a red run before reading it as a regression.
+2. **REQUEST 4 (Panda Mart) remains the only open lane-A work item — the owner's decision**: supply the official `assets/shopping-logos/panda-mart.png`, or accept main's recreated badge for the map sprite; then this lane reruns `node scripts/data/build-shopping-sprite.mjs` and commits `public/sprites/`. Until then the documented placeholder stands; the "official marks only" standard is the owner's to change, not this lane's.
+
+### Post-push developments: the orchestrator force-rewrote the integration tip mid-session
+
+After this session's first push (`f48f2b80`: the merge `fb72c4ee` + the Session-7 record, PR #103's head), GitHub reported the PR `mergeable_state: dirty`. The cause: the orchestrator **rewrote the tip commit** — `bf0efe7d` ("fix(e2e): restore the helpers re-exports…") became `ac8452f8` with the same message and force-updated the branch. Why: the E2E workflow on `bf0efe7d` **failed at module load** — its restoration of the dom.mjs observer re-exports at the end of `tests/e2e/helpers.ts` **duplicated the mid-file re-export block** that the #95/#90 merge resolutions had already restored at line 192 (the block there also carries `zoomBand`), and a module with two `export { contrastRatio, … }` blocks fails every Playwright project at import. `ac8452f8` deletes the duplicate (−16 lines, `tests/e2e/helpers.ts` only; verified by `git diff bf0efe7d ac8452f8`).
+
+The lane's prescribed response was applied: **merge the new tip, never rebase, never force-push** — `git merge origin/integration/map-detail` produced exactly one conflict (`tests/e2e/helpers.ts`, the only file both sides touch), resolved by taking integration's side verbatim (`git checkout --theirs`; verified `git diff origin/integration/map-detail HEAD -- tests/e2e/helpers.ts` is empty; the only remaining diff vs integration is this progress file, +179/−0). The new merge commit: **`f17bc9b2`**. No lane-A file changed in it; `tests/e2e/**` is outside this lane's ownership (lane E / orchestrator) and the resolution is their content byte-for-byte.
+
+Gates re-run on the second merged tree (identical to the first): lint **269 files, 0 warnings** · data gates **34 passed (34)** · `npm test` **80 files, 1194 passed | 2 skipped** · build exit 0 (`✓ built in 3.71s`) · lane-check exit 0 · plus a local module-load smoke check: `esbuild` parses and builds `tests/e2e/helpers.ts` with no duplicate-export error (the exact failure mode that killed `bf0efe7d`'s E2E run). The authoritative check is the E2E workflow on the pushed head — polled below.
+
+A note for the record: this session's first merge `fb72c4ee` carries `bf0efe7d` in its history (now off-integration). It stays in the branch's history by design — no rebase, no force-push; the second merge supersedes its content exactly as git intends.
+
+### CI and E2E on this session's heads (pushed and polled to completion)
+
+- **Head `0babc2e6`** — CI: **"lint, test, build, lane check" success** (run 52687780523); the deploy job skipped as designed for lane PRs. E2E (run 52687780536): **Chromium 119 passed / 1 failed · Firefox 110 passed / 1 failed · WebKit 110 passed / 1 failed** — every failure the *same single test*, `tests/e2e/map-ui.e2e.ts:45 › socio-economic profile: stars row, layer off by default, legend bands when on`, **phone variant only** (all three browsers), a 45 s timeout waiting for `getByTestId('map-legend').getByRole('button', { name: /Map key/ })`, attempt and retry both. **The failure is not lane A's, proven two ways:** (a) the **integration tip `ac8452f8`'s own E2E run (52686678878, no lane-A content) failed the same test in the same window** (`webkit-phone`, same locator, attempt + retry); (b) this lane's diff is `docs/progress/A-TILES.md` only — the test reads no docs.
+- **Head `53fac002` (the final tree)** — CI: **success** (run 52690332002; lane check green, deploy skipped). **E2E: completed, success — all three browser projects green** (run 52690331894): Chromium **120 passed / 10 skipped** (9.9 m) · WebKit **111 passed / 19 skipped** (13.5 m) · Firefox **111 passed / 19 skipped** (8.0 m) — including the socio-economic phone test that had failed on `0babc2e6`, on a tree that differs only by this file's record edits.
+- **Verdict on the red: load-window flakiness, not a regression.** The `0babc2e6` and `ac8452f8` runs shared a window in which several lanes' E2E matrices ran in parallel (runs for `2df7b817`, `ce660d9b`, `7241e5f7`, `8da2123d`, `0d04fe10`, `323dfd67` all in flight); under that load the test exceeds its 45 s timeout on the phone project, in every browser, and passes once the runner is quieter. The test came with main's socio-economic round (PRs #96/#100); the phone-legend area it exercises is under repair in the open PR #104. REQUEST below stands as a stabilization ask, not a defect report against any lane.
+- For comparison, the earlier head `f48f2b80` never got its CI runs (GitHub reported the PR `dirty` the moment integration rewrote its tip; the runs were superseded by the second push's — its tree differs from `0babc2e6` only by this file's postscript).
+
+### Next step for the lane
+
+None assigned. **Agent A is finished** unless REQUEST 4 is decided (sprite rebuild + a new PR), a change request arrives on PR #103 or earlier lane-A work, or the orchestrator assigns new work. The E2E is fully green on this session's final head (`53fac002`); when the socio-economic phone test turns red under matrix load (the REQUEST above), re-run before reading it as a regression — it is E's/orchestrator's, not lane A's. Round 3 Session 5 (merge PR #61 → main, deploy, live checks) remains the orchestrator's; Session 4 exited green on the orchestrator's sign-off `77aeed44`.
+
+### Ready-to-paste prompt for the next session
+
+> You are Agent A (tiles) for Round 3 "map detail" of github.com/assadigit/Urbanica.
+> Read AGENTS.md (if present), spec-map-detail.md (docs/map-detail-round/map-detail-pack/), agents/AGENT-A-TILES.md, orchestrator/AGENT-RULES.md, orchestrator/CONTRACTS-DETAIL.md, orchestrator/FINALIZATION-DETAIL.md and your progress file docs/progress/A-TILES.md — the "Session 7" section holds the verified state (nothing assigned; REQUEST 4 — Panda Mart — the owner's, still open; every lane-A REQUEST residual closed by the orchestrator in `77aeed44`) and the "Session 4" section the shipped work. Check you can clone, run, push and open pull requests; if not, say so and stop. Never claim work you did not run.
+>
+> Other agents work at the same time; the round's order is E → B → A → C. Their branches and commits are expected: leave them alone. Use your own worktree and branch agent/a-tiles (merge origin/integration/map-detail first — git merge, never rebase, never force-push; PRs #70, #73, #87, #89 and #99 come from this branch and are all MERGED — never reopen them; PR #103 (docs-only: the Session-6 audit + the Session-7 record) is the branch's open PR — continue committing on it if it is still open, retitle/rebody as needed; only open a NEW pull request for substantive new lane-A work). Change only what the ownership manifest lists for Agent A. Never weaken a test. Work autonomously; ask only when blocked, in simple English with your suggestion.
+>
+> Your work: nothing is assigned. Check the owner's Panda Mart decision (REQUEST 4): if assets/shopping-logos/panda-mart.png (official mark) was supplied or main's recreated badge was accepted for the map sprite, rerun node scripts/data/build-shopping-sprite.mjs and commit public/sprites/. Otherwise verify the merged state (pinned flag consumed by the layer, stations/landmarks artifacts gone), run npm run lint, npm test, npm run build and GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs only if you changed anything, and say "Agent A is finished".
+>
+> Ending a session: update docs/progress/A-TILES.md (done, next, blockers, counts and bytes, REQUESTs) and print a ready-to-paste prompt for your next session (it must tell the next session to read agents/AGENT-A-TILES.md and your progress file).
+>
+> Note: the E2E matrix is green on this session's final head (53fac002: Chromium 120, WebKit 111, Firefox 111 passed). One test — tests/e2e/map-ui.e2e.ts:45 "socio-economic profile", phone variant — can turn red under parallel-matrix load (seen on 0babc2e6 and on the integration tip ac8452f8's own run, passing on the quieter 53fac002 run; Session 7's REQUEST 1): re-run before treating it as a regression; it is not lane A's. If integration's tip has been force-moved again, the PR will report dirty: merge the new tip, resolve non-lane conflicts to integration's side, re-run the gates.
+
+---
+
+## Session 7 finalization audit (30 December 2026, UTC)
+
+Mandatory finalization and preservation audit for Agent A's Session 7 (the verification session above).
+
+### Identity
+
+Agent A (tiles), Round 3 "map detail" (pack v1.3), Session 7. Spec: `docs/map-detail-round/map-detail-pack/spec-map-detail.md` · contracts: `orchestrator/CONTRACTS-DETAIL.md` · brief: `docs/map-detail-round/map-detail-pack/agents/AGENT-A-TILES.md` · trackers: this file, `orchestrator/FINALIZATION-DETAIL.md`. Environment: an isolated session sandbox holding a fresh clone (`repo/`, untouched, on `main` @ `8d7c253b`) plus this lane's worktree (`wt-a/`, branch `agent/a-tiles`); no other agent works in this sandbox; the lanes share only the remote.
+
+### Session result
+
+Nothing was assigned and nothing blocked the lane: REQUEST 4 remains undecided (no file, no comment, no docs record), and the Session-6 residual (the §2 store-shape text) turned out resolved by the orchestrator in `77aeed44`. The session merged `origin/integration/map-detail` as prescribed (twice — the second after the orchestrator force-rewrote the tip `bf0efe7d` → `ac8452f8`, the duplicate-re-export fix; the one conflict, `tests/e2e/helpers.ts`, resolved to integration's side byte-for-byte), verified the merged state end to end — the pinned flag through data, zod schema, fixture and B's consumer; the retirement; the unchanged sprite; the budgets — ran every gate green on every tree, recorded Session 7, pushed, and updated PR #103 (open, docs-only, carrying the Session-6 audit and the Session-7 record). **On the final head `53fac002`: CI success and the full E2E matrix success** (Chromium 120, WebKit 111, Firefox 111 passed); one socio-economic phone test flaked red on the earlier head `0babc2e6` under parallel-matrix load — proven not lane A's (it failed the integration tip's own run too and passed on the re-run; REQUEST filed as evidence). Lane verdict: **Agent A is finished**.
+
+### Requirement status (lane A scope → round)
+
+| Requirement (brief / FINALIZATION §1) | Status |
+|---|---|
+| Detail tiles z14–15, self-hosted (12,446 files, 42.15 MB) | Complete, merged (#70, #73); verified unchanged this session |
+| GTFS transit lines (31/24/540, 996,811 B, real PTV colours) | Complete, merged (#70); verified unchanged this session |
+| Shopping index with `pinned` per store (1,889 places, 2 owner-pinned), consumed by B's layer via the flag | Complete, merged (#89 → `e1339759`); data, schema, fixture and consumer all verified green this session |
+| Sprite (14 icons, 35,043 B; 13 official marks) | Complete; panda-mart on the documented placeholder — REQUEST 4 still open (owner) |
+| Old CBD set retired (streets #73; stations/landmarks #89) | Complete, merged; all four artifacts and all four config/schema blocks verified absent this session |
+| Data gates (`scripts/data/data.test.mjs`) | Green — 34 passed (34) |
+| Round 3 Session 4 (release verification) | Done by the orchestrator — sign-off `77aeed44` ("Session 4 exit, the §7 gate table green") |
+| Round 3 Session 5 (merge PR #61 → main, deploy) | Not done — orchestrator's; #61 open; the round verified not yet in main |
+| REQUEST residuals | None left lane-A's except REQUEST 4 (owner decision) |
+
+**Current session: COMPLETE. Overall program (Round 3): INCOMPLETE** — Session 5 (merge #61 → main, deploy, live checks) remains, plus the owner's REQUEST 4; Round 4 lanes (#101, #104, #105) are running in parallel.
+
+### Deliverables and verification
+
+Files changed this session: `docs/progress/A-TILES.md` only (the Session 7 record + this audit). Commits: `fb72c4ee` and `f17bc9b2` (the two prescribed integration merges — the second resolved the orchestrator's mid-session tip rewrite to integration's side, `tests/e2e/helpers.ts` byte-identical to `ac8452f8`, a non-lane file) plus the progress commits on top. No data, source, test, sprite or config file changed by the lane; no rebuild ran.
+
+Checks (run three times this session — merged tree, post-edit tree, second merged tree — verbatim numbers in the Session 7 section above): `npm run lint` (269 files, 0 warnings, 0 errors) · `npx vitest run scripts/data/data.test.mjs` (34 passed) · `npm test` (80 files, 1194 passed | 2 skipped) · `npm run build` (exit 0; dist verified: 1,889 stores / 2 pinned, no stations/landmarks, sprites and search-index shipped) · lane-check (exit 0) · programmatic verification of `shopping.json`, the fixture and the sprite bytes (all matching the recorded numbers) · the esbuild module-load smoke on the merged `tests/e2e/helpers.ts`. Remote, final head `53fac002`: **CI success** (lint/test/build/lane check, deploy skipped) and **E2E success** (Chromium 120 passed / 10 skipped · WebKit 111 / 19 · Firefox 111 / 19).
+
+### Preservation evidence
+
+- Branch `agent/a-tiles`; remote `origin` = github.com/assadigit/Urbanica; PR #103 → `integration/map-detail` (open, carrying this branch's docs line).
+- Local HEAD == `origin/agent/a-tiles` after the push (SHAs compared; `git log origin/agent/a-tiles..HEAD` empty).
+- Everything of lane A from Sessions 1–6 is merged into `integration/map-detail` (PRs #70, #73, #87, #89, #99; verified `git merge-base --is-ancestor` on the remote tips); the only unmerged lane-A commits are the branch's docs line riding PR #103.
+- Working tree clean; no staged/unstaged/untracked non-ignored files; no stashes; no detached HEADs; no nested repos; the clone's `main` untouched (`8d7c253b`).
+- Ignored, not deliverables: `node_modules/` (`npm ci`) and `dist/` (`npm run build`). `/tmp` holds no data caches this session (no rebuild ran). **No credentials were ever written to any file** (tokens passed inline); the clone's remote URL embeds the PAT and dies with the sandbox.
+- Nothing of value exists only in this sandbox.
+
+### Remaining tasks, dependencies, blockers
+
+1. **Owner** decides Panda Mart (REQUEST 4): official `assets/shopping-logos/panda-mart.png`, or accepts main's recreated badge → then this lane reruns `node scripts/data/build-shopping-sprite.mjs` and commits `public/sprites/`. **Blocker: owner decision, none recorded.**
+2. **Lane E / orchestrator**: harden `tests/e2e/map-ui.e2e.ts:45` on the phone projects against CI-load flakiness (Session 7's REQUEST 1: red under parallel-matrix load on `0babc2e6` and the integration tip `ac8452f8`'s own run, green on the quieter `53fac002` re-run) — raise the timeout or make the wait more robust, or land PR #104's phone-legend fix and re-merge main.
+3. **Orchestrator**: Round 3 Session 5 — merge PR #61 → main, deploy to Cloudflare, live checks (Cloudflare token rotation first); reconcile #65, #88, #102 at release; sequence Round 4 (#101, #104, #105).
+4. Housekeeping: GitHub token rotation after the round merges (owner; both tokens were pasted in chat).
+
+### Continuation decision
+
+**NEXT SESSION REQUIRED** (program-level): items 1–4 above are concrete work that remains. Lane A's own next session is **conditional** (item 1 fires, or a change request arrives on PR #103 or earlier lane-A work); its self-contained continuation prompt is the "Ready-to-paste prompt" in the Session 7 section above.
+
+### Final verdict
+
+**PRESERVED — SAFE TO CLOSE.** Every durable artifact of this session is committed and pushed on `agent/a-tiles`; all substantive lane-A work is merged into `integration/map-detail`; the branch's docs line rides the open, CI-checked PR #103. Nothing of value remains only in this sandbox.
