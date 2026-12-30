@@ -942,10 +942,11 @@ No source, test or config file changed.
 | `git merge origin/integration/map-detail` | local | fast-forward `4bad6c0` → `3b52d62` (the tip already contains the branch; no conflicts, no rebase, no force) |
 | `git push origin agent/c-ui-shell` | local → remote | the fast-forward push; no object transfer (the tip is the remote's own merge commit) |
 | The progress/evidence commit | GitHub contents API | docs + the 4 s7 PNGs on the branch (local loose-object writes fail in this sandbox, §2) |
+| `GITHUB_BASE_REF=origin/integration/map-detail node scripts/ci/lane-check.mjs` | local (node + git only; the one gate this sandbox can run) | **exit 0** — no out-of-lane path touched (diff `522fefcb...446fd17d`: this file + the four s7 PNGs only; re-verified after every API commit) |
 | The C-8 production probe (both viewports, fresh contexts) + a diagnostic variant + a +30 s re-capture | `https://urbanica.urbanica.workers.dev/` | the numbers of §4; 0 console/page errors on every context |
 | Pixel verification of every committed frame | sharp (the sandbox's shared install) | §6's counts, measured on the committed files |
 
-**CI on the pushed head** (the gate record for this session; the branch also carries no source change, so any CI delta vs the base is environmental): `<filled in §5 after the run>`
+**CI on the pushed head `446fd17d`** (the gate record for this session; the branch carries no source change — docs and evidence only — so any CI delta vs the base is environmental): workflow **`CI`** (lint · test · build · lane-check) — **success** (run 52708856759). Workflow **`E2E`** — **success** (run 52708856909): **Chromium ✓ · WebKit ✓ · Firefox ✓** (all three browser projects at desktop and phone sizes; the fourth job, the main-content budget, is the documented main-push-only skip on PR branches). Both completed in ~13 minutes. The closing tip `522fefcb`'s own CI carries the same gates for the round's release line.
 
 ### 6. Evidence (`docs/progress/evidence/C-UI-SHELL/s7/`, Chromium 1260 with software WebGL, DPR 1, the production deploy of the released tree, each < 400 KB, each pixel-verified on the committed file)
 
@@ -957,7 +958,7 @@ Interface lane — no geographic claim. The live repro used the production deplo
 
 ### 8. Commits and pull request
 
-The branch fast-forwarded to `3b52d62` (pushed; PR #102's merge commit), then this session's docs + evidence commit on top via the contents API: `<commit sha>`. **PR `<number>`** (the successor of #102) against `integration/map-detail`: `<url>` — the session report is commented there; CI on the PR head is this session's gate record (§5).
+The branch fast-forwarded to `3b52d620` (pushed; no object transfer — PR #102's own merge commit), then five commits via the contents API (local loose-object writes fail in this sandbox, §2): `4b2dbbf` (this report) and the four `s7/` evidence files (`ae454e4`, `7693e37`, `1b6eaf4`, `446fd17`). **PR #111** (the successor of #102) against `integration/map-detail`: https://github.com/assadigit/Urbanica/pull/111 — the session report is commented there; CI on the PR head is this session's gate record (§5).
 
 ### 9. REQUESTs
 
