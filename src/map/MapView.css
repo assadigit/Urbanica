@@ -54,10 +54,13 @@
 @keyframes map-spin { to { transform:rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .map-spinner { animation:none; } }
 .map-loading-text { color:var(--u-label); font-size:14px; margin:0; }
-/* Attribution never spills: hidden until the map is ready, then a compact
-   capped control (the long credit line scrolls inside its own box). */
+/* Attribution never spills: a compact capped control from the first mount
+   (the long credit line scrolls inside its own box). It is never gated on
+   the map's `load` event — WebKit fires it 9–12 s late in CI, which hid
+   the credits past the e2e gate on main b22c8945 (QA-REPORT round 5); the
+   loading veil covers it visually until then, and AttributionCollapsed
+   keeps it collapsed, so no credit text flashes. */
 .map-shell .maplibregl-ctrl-attrib { max-inline-size:min(420px, calc(100vw - 24px)); max-block-size:40dvh; overflow:auto; font-size:11px; line-height:1.45; }
-.map-shell[data-map-ready="false"] .maplibregl-ctrl-attrib { display:none; }
 
 /* ---- name overlays -------------------------------------------------- */
 
