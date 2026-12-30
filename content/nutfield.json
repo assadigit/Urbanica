@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "158 residents, Nillumbik locality",
+      "source": "https://en.wikipedia.org/wiki/Nutfield,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Locality of 158 residents",
+      "source": "https://en.wikipedia.org/wiki/Nutfield,_Victoria",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -23,10 +29,16 @@
       "date": "2026-12-29"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Poplar Cottage",
+      "source": "https://vhd-dr.heritage.vic.gov.au/places/64137",
+      "date": "2026-12-30"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Post office closed 1964",
+      "source": "https://en.wikipedia.org/wiki/Nutfield,_Victoria",
+      "date": "2026-12-29"
     }
   }
 }

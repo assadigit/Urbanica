@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "60 residents, Yarra Ranges",
+      "source": "https://en.wikipedia.org/wiki/Big_Pats_Creek",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Locality beyond Warburton",
+      "source": "https://en.wikipedia.org/wiki/Big_Pats_Creek",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -23,10 +29,16 @@
       "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Woods Point Road south",
+      "source": "https://en.wikipedia.org/wiki/Big_Pats_Creek",
+      "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Post office closed 1965",
+      "source": "https://en.wikipedia.org/wiki/Big_Pats_Creek",
+      "date": "2026-12-29"
     }
   }
 }

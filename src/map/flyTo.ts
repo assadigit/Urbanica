@@ -4,10 +4,14 @@
  * `urbanica:fly-to-lga` ({ lgaId }) or `urbanica:fly-to-centre` ({ centreId })
  * on window; this module resolves the id against the loaded data into a
  * camera and moves the map. Neither event touches the selection store.
+ * The search box dispatches the third, `urbanica:fly-to-place`
+ * ({ lng, lat } — src/features/searchIndex.ts flyToPlace); SearchFocus
+ * (src/map/SearchFocus.tsx) resolves it directly, no id lookup needed.
  *
  * The cameras are pure functions of the data and the current view (tested
  * without a map): an LGA is fitted into the interface-free area like a
- * selected suburb; a centre is centred in that area at z13.
+ * selected suburb; a centre is centred in that area at z13; a search
+ * result is centred in that area at z16.
  */
 import type { FeatureCollection } from "geojson";
 import { CENTRE_FLY_ZOOM, toCentrePoints } from "../layers/centres";
@@ -16,9 +20,17 @@ import { selectionPadding, type CameraView } from "./selection";
 
 export const FLY_TO_LGA_EVENT = "urbanica:fly-to-lga";
 export const FLY_TO_CENTRE_EVENT = "urbanica:fly-to-centre";
+export const FLY_TO_PLACE_EVENT = "urbanica:fly-to-place";
 
 /** An LGA is shown whole, never magnified past this. */
 export const LGA_FLY_MAX_ZOOM = 12.5;
+
+/**
+ * A search result is shown at street level: the MapCanvas maxZoom is 16
+ * and the detail labels start at 15.5, so the camera never goes beyond
+ * 16 (the search focus must land where the streets are named).
+ */
+export const PLACE_FLY_ZOOM = 16;
 
 export type FlyToTarget =
 	| { type: "lga"; lgaId: string }
@@ -82,6 +94,30 @@ export function flyToCentreCamera(
 		view,
 		selectionPadding(phone),
 		CENTRE_FLY_ZOOM,
+	);
+}
+
+/**
+ * Camera centring a search result (the `urbanica:fly-to-place` event,
+ * dispatched by the search box) in the interface-free area at the street
+ * zoom — the same flyToCentreCamera trick: a 1e-6-degree box around the
+ * point, so the fit clamps to PLACE_FLY_ZOOM and the point lands in the
+ * free area (left of the desktop panel / above the phone sheet).
+ */
+export function placeCamera(
+	point: { lng: number; lat: number },
+	view: CameraView,
+	phone: boolean,
+): Camera {
+	const e = 1e-6; // a box around the point: the fit clamps to the target zoom
+	return fitBoundsCamera(
+		[
+			[point.lng - e, point.lat - e],
+			[point.lng + e, point.lat + e],
+		],
+		view,
+		selectionPadding(phone),
+		PLACE_FLY_ZOOM,
 	);
 }
 

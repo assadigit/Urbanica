@@ -57,8 +57,8 @@ import {
 type Geometry = { type: string; coordinates: unknown };
 type File = { features: { type: string; geometry: Geometry; properties: Record<string, unknown> }[] };
 
-const LOCK_NAME = "Outside current MVP coverage";
-const LOCK_TEXT = "Outside MVP coverage";
+const LOCK_NAME = "Outside metropolitan Melbourne";
+const LOCK_TEXT = "Outside metropolitan Melbourne";
 const LOCK_SELECTOR = `[aria-label="${LOCK_NAME}"]`;
 const RESET_NAME = "Metropolitan view";
 const AA = 4.5;
@@ -77,6 +77,8 @@ const hexToRgb = (hex: string): number[] => [1, 3, 5].map((i) => Number.parseInt
 
 /** "#rrggbb" from a computed CSS colour (alpha flattened onto white). */
 const toHex = (cssColour: string): string => {
+  const trimmed = cssColour.trim().toLowerCase();
+  if (/^#[0-9a-f]{6}$/.test(trimmed)) return trimmed;
   const match = /rgba?\(([^)]+)\)/.exec(cssColour);
   if (!match) throw new Error(`not an rgb() colour: ${cssColour}`);
   const [r, g, b, a = 1] = match[1].split(/[ ,/]+/).filter(Boolean).map(Number);
@@ -152,7 +154,7 @@ test.describe("palette amendment (VISUAL-FIDELITY-ROUND §2): label contrast aga
     // the legend swatch imports the theme token; the painted regional tone is
     // the fade-blended one — the darker of the two (the higher contrast
     // against white) is the worst case for dark text
-    const regionalSwatch = toHex(await page.locator(".u-swatch-regional").first().evaluate((element) => getComputedStyle(element).backgroundColor));
+    const regionalSwatch = toHex(await page.locator(".map-shell").first().evaluate((element) => getComputedStyle(element).getPropertyValue("--u-regional-land")));
     const regionalWorst = contrastRatio(regionalSwatch, "#ffffff") > contrastRatio(fills.regional, "#ffffff") ? regionalSwatch : fills.regional;
     const surfaces: Record<string, string> = { land: fills.land, water: fills.water, park: fills.park, regional: regionalWorst };
     const results: string[] = [];
@@ -186,12 +188,12 @@ test.describe("palette amendment (VISUAL-FIDELITY-ROUND §2): label contrast aga
     testInfo.annotations.push({ type: "contrast", description: results.join("; ") });
   });
 
-  test("the perimeter is painted in the legend's perimeter tone at vertices of the shipped boundary", async ({ page }) => {
+  test("the perimeter is painted in the perimeter tone at vertices of the shipped boundary", async ({ page }) => {
     await openOverview(page, 1_500);
     const metro = await fetchData<File>(page, "/data/metro-boundary.geojson");
     await waitForPaintedCanvas(page, { point: POINTS.land, label: "the land sample [144.75, −37.55]" });
     const projection = await fitProjection(page);
-    const swatch = toHex(await page.locator(".u-swatch-perimeter").first().evaluate((element) => getComputedStyle(element).borderTopColor));
+    const swatch = toHex(await page.locator(".map-shell").first().evaluate((element) => getComputedStyle(element).getPropertyValue("--u-perimeter")));
     const free = freeCanvas(page);
     // outer-ring vertices lie on the line; several are tried so that one under
     // a label or a zoom control does not decide the gate
@@ -214,7 +216,7 @@ test.describe("palette amendment (VISUAL-FIDELITY-ROUND §2): label contrast aga
 });
 
 test.describe("lock markers (VISUAL-FIDELITY-ROUND §2 lockLabel; spec §10 accessible names)", () => {
-  test("at most three, named \"Outside current MVP coverage\", outside active coverage, legible on white and on the regional tone", async ({ page }, testInfo) => {
+  test("at most three, named \"Outside metropolitan Melbourne\", outside active coverage, legible on white and on the regional tone", async ({ page }, testInfo) => {
     await openOverview(page, 1_500);
     const [regional, metro] = await Promise.all([fetchData<File>(page, "/data/regional-context-lgas.geojson"), fetchData<File>(page, "/data/metro-boundary.geojson")]);
     const locks = await listVisible(page, LOCK_SELECTOR, ["aria-label"]);

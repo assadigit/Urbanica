@@ -7,10 +7,10 @@
  * In-page observers come from scripts/e2e/lib/dom.mjs (self-contained
  * functions Playwright serialises into the page).
  */
-import { expect, type Page } from "@playwright/test";
 import {
-  contrastRatio,
+  expect,
   focusIsVisible,
+  hasMapHook,
   mapReady,
   markerAnchors,
   minContrastAgainst,
@@ -20,6 +20,9 @@ import {
   setCanvasOnly,
   shellColor,
   transitionDurations,
+  type Page } from "@playwright/test";
+import {
+  contrastRatio,
   uiContrast,
   visibleCount,
   visibleElements,
@@ -428,4 +431,54 @@ export const stableProjection = async (page: Page, options: { reads?: number; ti
     await page.waitForTimeout(500);
   }
   throw new Error(`${browserOf(page)}: the camera did not settle within ${options.timeout ?? 30_000} ms — scales seen (px/°): ${scales.map((s) => s.toFixed(3)).join(", ")}`);
+};
+
+
+/* ---- the contract's test hook (CONTRACTS-DETAIL §6.1) ---- */
+
+/** The message every hook-dependent helper gives when the hook is missing. */
+export const MAP_HOOK_MISSING = "window.__urbanicaMap is not on the page — Agent B's test hook (CONTRACTS-DETAIL §6.1) is not in this build";
+
+/** Whether the hook is on the page. */
+export const mapHookPresent = (page: Page) => page.evaluate(hasMapHook);
+
+/** Skips the running test with the contract reference when the hook is not on the page. */
+export const skipWithoutMapHook = async (page: Page) => {
+  test.skip(!(await page.evaluate(hasMapHook)), MAP_HOOK_MISSING);
+};
+
+/* ---- the request log (the search round's gates) ---- */
+
+export type RequestEntry = { url: string; path: string; type: string; method: string; status: number | null; failed: string | null };
+
+const requestLogs = new WeakMap<Page, Map<import("@playwright/test").Request, RequestEntry>>();
+
+/**
+ * Starts logging every request the page makes — the request, its response
+ * status and, for a failed one, the browser's reason. Call it before the
+ * page navigates. Installing twice is a no-op.
+ */
+export const trackRequests = (page: Page) => {
+  if (requestLogs.has(page)) return requests(page);
+  const entries = new Map<import("@playwright/test").Request, RequestEntry>();
+  requestLogs.set(page, entries);
+  page.on("request", (request) => {
+    entries.set(request, { url: request.url(), path: new URL(request.url()).pathname, type: request.resourceType(), method: request.method(), status: null, failed: null });
+  });
+  page.on("response", (response) => {
+    const entry = entries.get(response.request());
+    if (entry) entry.status = response.status();
+  });
+  page.on("requestfailed", (request) => {
+    const entry = entries.get(request);
+    if (entry) entry.failed = request.failure()?.errorText ?? "failed";
+  });
+  return requests(page);
+};
+
+/** Every logged request so far, in order. */
+export const requests = (page: Page): RequestEntry[] => {
+  const entries = requestLogs.get(page);
+  if (!entries) throw new Error("no request log for this page — call trackRequests(page) before it navigates");
+  return [...entries.values()];
 };

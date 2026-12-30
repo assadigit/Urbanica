@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "244 residents, Hume locality",
+      "source": "https://en.wikipedia.org/wiki/Wildwood,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Between Emu, Deep Creeks",
+      "source": "https://en.wikipedia.org/wiki/Wildwood,_Victoria",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -23,10 +29,16 @@
       "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Creek confluence locality",
+      "source": "https://en.wikipedia.org/wiki/Wildwood,_Victoria",
+      "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Martin Dillon Reserve",
+      "source": "https://www.hume.vic.gov.au/files/sharedassets/public/v/1/residents/health-waste-and-environment/2013_fauna_survey_final_report_-_biosis.pdf",
+      "date": "2026-12-30"
     }
   }
 }

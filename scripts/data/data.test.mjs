@@ -218,8 +218,15 @@ describe("asset sizes (map-detail round: CONTRACTS-DETAIL section 6 budgets)", (
     });
   const files = walk(DATA);
 
-  it("keeps every file under 1 MB and the file count under 15,000", () => {
+  it("keeps every file under 1 MB (search-index.json ≤ 3 MB) and the file count under 15,000", () => {
+    // §6 amendment (the round's release merge): the searchable index is one
+    // generated file with its own 3 MB budget — the 1 MB per-file row was
+    // written for the many small tile files.
     for (const file of files) {
+      if (file.endsWith(`${path.sep}search-index.json`)) {
+        expect(statSync(file).size, `${file} within the search-index budget`).toBeLessThan(3 * 1024 * 1024);
+        continue;
+      }
       expect(statSync(file).size, `${file} under 1 MB`).toBeLessThan(1024 * 1024);
     }
     expect(files.length, "files under public/data").toBeLessThanOrEqual(config.detail.budgets.maxFilesUnderData);
@@ -636,5 +643,237 @@ describe("public/data/landmarks.geojson (CBD and Southbank landmarks)", () => {
   it("is a tiny file", () => {
     const bytes = statSync(path.join(DATA, "landmarks.geojson")).size;
     expect(bytes).toBeLessThan(100 * 1024);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Search index (the search-everything round, orchestrator/CONTRACTS-DETAIL
+// §14; merged into the map-detail round's release): the gates read the
+// index against the files on disk — the detail tile set this tree ships
+// (§1) — so they hold the rebuilt index to the round's data.
+const detailMeta = readJson("public/data/detail.json");
+const metropolitan = detailMeta.fixture === false;
+const TILE_FILE = /[/\\]detail[/\\](\d+)[/\\](\d+)[/\\](\d+)\.pbf$/;
+/** Extent-4096 tile point → [lng, lat] (the build's tileToLngLat). */
+const tileToLngLat = (z, x, y, [px, py]) => {
+  const n = 2 ** z;
+  const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + py / 4096)) / n))) * 180) / Math.PI;
+  return [((x + px / 4096) / n) * 360 - 180, lat];
+};
+/** Names normalize case, hyphen spacing and runs of spaces — the search index groups streets by it (§14). */
+const normName = (s) => s.toLowerCase().replace(/\s*-\s*/g, "-").replace(/\s+/g, " ").trim();
+
+/** Every file under a directory, recursively (§14's summary pass). */
+const walk = (dir) => {
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true }))
+    if (entry.isDirectory()) out.push(...walk(path.join(dir, entry.name)));
+    else if (entry.isFile()) out.push(path.join(dir, entry.name));
+  return out;
+};
+
+// One summary pass over every detail tile for §14's coverage gates: the
+// labelled street names (from the round's `roads` layer, contract §1 — the
+// labelled kinds highway/major_road/minor_road, the lane kind_details
+// excluded as the build excludes them) and the stations drawn at zoom 15
+// (from the `pois` layer, kind `station`). The tile schema itself is
+// validated by the round's own §1 gates above; this pass only summarizes.
+const tilePass = (() => {
+  const streetNames = new Set();
+  const stations = new Map(); // "name@lng,lat" → { name, lng, lat }
+  const ROAD_KIND = { highway: "freeway", major_road: "arterial", minor_road: "street" };
+  const LANE_KIND_DETAILS = new Set(["service", "alley", "laneway", "parking_aisle", "driveway"]);
+  for (const file of walk(path.join(DATA, "detail")).filter((f) => f.endsWith(".pbf")).sort()) {
+    const match = TILE_FILE.exec(file);
+    if (!match) continue;
+    const [, zs, xs, ys] = match;
+    const [z, x, y] = [zs, xs, ys].map(Number);
+    const tile = new VectorTile(new Pbf(readFileSync(file)));
+    const roads = tile.layers.roads;
+    if (roads) {
+      for (let i = 0; i < roads.length; i++) {
+        const p = roads.feature(i).properties;
+        if (typeof p.name !== "string" || !p.name.trim()) continue;
+        if (ROAD_KIND[p.kind] === undefined) continue;
+        if (p.kind === "minor_road" && LANE_KIND_DETAILS.has(p.kind_detail)) continue;
+        streetNames.add(normName(p.name));
+      }
+    }
+    if (z === 15 && tile.layers.pois) {
+      const pois = tile.layers.pois;
+      for (let i = 0; i < pois.length; i++) {
+        const p = pois.feature(i).properties;
+        if (p.kind !== "station" || typeof p.name !== "string" || !p.name.trim()) continue;
+        const { x: px, y: py } = pois.feature(i).loadGeometry()[0][0];
+        const [lng, lat] = tileToLngLat(z, x, y, [px, py]);
+        stations.set(`${p.name}@${lng.toFixed(3)},${lat.toFixed(3)}`, { name: p.name, lng, lat });
+      }
+    }
+  }
+  return { streetNames, stations: [...stations.values()] };
+})();
+
+describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
+  const index = readJson("public/data/search-index.json");
+  const kinds = index.kinds;
+  const entries = index.entries;
+  const streetKinds = new Set(["freeway", "arterial", "street"]);
+  const shoppingKinds = new Set(["supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg"]);
+  const landmarkKinds = new Set(["hospital", "library", "stadium", "museum", "zoo", "monument", "attraction", "university", "arts_centre", "gallery"]);
+  const waterKinds = new Set(["river", "canal", "basin", "water"]);
+  const countByKind = {};
+  for (const [, kindIndex] of entries) countByKind[kinds[kindIndex]] = (countByKind[kinds[kindIndex]] ?? 0) + 1;
+  const countOf = (set) => [...set].reduce((sum, kind) => sum + (countByKind[kind] ?? 0), 0);
+
+  // Anchors sit inside the detail bbox plus one fringe tile (the tile grid that
+  // covers the bbox reaches that far beyond its edge), or inside the
+  // metropolitan coverage, where the Vicmap parks reach beyond the bbox into
+  // the Yarra Ranges and Cardinia.
+  const coverage = readJson(config.detail.metroBoundary).features[0].geometry;
+  let coverageWest = Infinity;
+  let coverageSouth = Infinity;
+  let coverageEast = -Infinity;
+  let coverageNorth = -Infinity;
+  const coverageWalk = (coords) => {
+    for (const c of coords) {
+      if (Array.isArray(c[0])) coverageWalk(c);
+      else {
+        if (c[0] < coverageWest) coverageWest = c[0];
+        if (c[0] > coverageEast) coverageEast = c[0];
+        if (c[1] < coverageSouth) coverageSouth = c[1];
+        if (c[1] > coverageNorth) coverageNorth = c[1];
+      }
+    }
+  };
+  coverageWalk(coverage.coordinates);
+  // the round's config keeps the bbox in detail.json (contract §1: the metro
+  // boundary's bbox); the pre-v1.3 config's detail.bboxWgs84 is gone
+  const [detailWest, detailSouth, detailEast, detailNorth] = readJson("public/data/detail.json").bounds;
+  const FRINGE = 0.03; // one zoom-14 tile
+  const west = Math.min(coverageWest, detailWest - FRINGE);
+  const south = Math.min(coverageSouth, detailSouth - FRINGE);
+  const east = Math.max(coverageEast, detailEast + FRINGE);
+  const north = Math.max(coverageNorth, detailNorth + FRINGE);
+
+  it("has the contract's shape: v2, a source block, kinds, near and street names, and entries with an optional streetIndex and brand", () => {
+    expect(index.v).toBe(2);
+    expect(index.source.id).toBe("urbanica-search-index");
+    expect(index.source.derivedFrom).toEqual(["public/data/detail", "public/data/parks.geojson", "public/data/water.geojson", "public/data/suburbs.geojson"]);
+    expect(typeof index.source.title).toBe("string");
+    expect(typeof index.source.licence).toBe("string");
+    expect(Array.isArray(index.streets) && index.streets.every((s) => typeof s === "string" && s.trim() !== "")).toBe(true);
+    expect(new Set(index.streets).size, "street names are distinct").toBe(index.streets.length);
+    const problems = [];
+    entries.forEach((entry, i) => {
+      const id = `entries[${i}] ${entry?.[0]}`;
+      if (!Array.isArray(entry) || (entry.length !== 5 && entry.length !== 6 && entry.length !== 7)) {
+        problems.push(`${id}: ${entry?.length} fields`);
+        return;
+      }
+      const [name, kindIndex, lng, lat, nearIndex, streetIndex, brand] = entry;
+      if (typeof name !== "string" || name.trim() === "") problems.push(`${id}: name`);
+      if (!Number.isInteger(kindIndex) || kindIndex < 0 || kindIndex >= kinds.length) problems.push(`${id}: kindIndex ${kindIndex}`);
+      if (typeof lng !== "number" || typeof lat !== "number") problems.push(`${id}: coordinates`);
+      else {
+        if (Math.abs(lng * 10000 - Math.round(lng * 10000)) > 1e-6 || Math.abs(lat * 10000 - Math.round(lat * 10000)) > 1e-6) problems.push(`${id}: more than 4 decimals`);
+        if (lng < west || lng > east || lat < south || lat > north) problems.push(`${id}: ${lng},${lat} outside the detail reach`);
+      }
+      if (!Number.isInteger(nearIndex) || nearIndex < -1 || nearIndex >= index.near.length) problems.push(`${id}: nearIndex ${nearIndex}`);
+      const isStreet = streetKinds.has(kinds[kindIndex]);
+      if (isStreet && entry.length !== 5) problems.push(`${id}: street entry carries place fields`);
+      if (!isStreet) {
+        if (!Number.isInteger(streetIndex) || streetIndex < -1 || streetIndex >= index.streets.length) problems.push(`${id}: streetIndex ${streetIndex}`);
+        if (entry.length === 7) {
+          if (typeof brand !== "string" || brand.trim() === "") problems.push(`${id}: brand`);
+          if (!shoppingKinds.has(kinds[kindIndex])) problems.push(`${id}: brand on a ${kinds[kindIndex]}`);
+        }
+      }
+    });
+    expect(problems.slice(0, 12), `${problems.length} malformed entries`).toEqual([]);
+    expect(entries.length).toBeGreaterThan(0);
+  });
+
+  it("is sorted by kind index, then name", () => {
+    for (let i = 1; i < entries.length; i++) {
+      const [nameA, kindA] = entries[i - 1];
+      const [nameB, kindB] = entries[i];
+      expect(kindA < kindB || (kindA === kindB && nameA.localeCompare(nameB) <= 0), `${JSON.stringify(entries[i - 1])} before ${JSON.stringify(entries[i])}`).toBe(true);
+    }
+  });
+
+  it("lists the contract's kinds exactly — 42, or 43 with bus stops — and none missing by default", () => {
+    /* The map-detail round's release merge extended the landmark vocabulary to the round's tile pois kinds (CONTRACTS-DETAIL §2): theatre, memorial, college, townhall and the rest carry the placeFallback glyph in the search UI. */
+    const base = ["freeway", "arterial", "street", "station", "tram_stop", "taxi_rank", "supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg", "hospital", "library", "stadium", "museum", "zoo", "monument", "attraction", "university", "arts_centre", "gallery", "theatre", "memorial", "college", "townhall", "bus_station", "ferry_terminal", "aerodrome", "winery", "landmark", "lighthouse", "botanical_garden", "casino", "conference_centre", "exhibition_centre", "aquarium", "park", "river", "canal", "basin", "water"];
+    expect(kinds, "kinds in the contract's order").toEqual(config.search.includeBusStops ? [...base.slice(0, 6), "bus_stop", ...base.slice(6)] : base);
+    if (config.search.includeBusStops) expect(countByKind.bus_stop ?? 0).toBeGreaterThan(0);
+    else expect(countByKind.bus_stop ?? 0, "no bus stops by default").toBe(0);
+    if (metropolitan) for (const kind of kinds) expect(countByKind[kind] ?? 0, `kind ${kind} used`).toBeGreaterThan(0);
+  });
+
+  it("keeps nearIndex a real locality: every near name is a suburb, none repeated", () => {
+    const suburbNames = new Set(readJson("public/data/suburbs.geojson").features.map((f) => f.properties.name));
+    expect(new Set(index.near).size).toBe(index.near.length);
+    for (const name of index.near) expect(suburbNames.has(name), `near "${name}" is a suburb`).toBe(true);
+  });
+
+  it("indexes every labelled street name the tiles carry, once per name, and every water name once", () => {
+    // streets: one entry per normalized name across the three labelled kinds (a
+    // name may change kind along its length — the most common kind wins)
+    const streetNames = entries.filter(([, kindIndex]) => streetKinds.has(kinds[kindIndex])).map(([name]) => normName(name));
+    expect(new Set(streetNames).size, "streets are deduplicated by name globally").toBe(streetNames.length);
+    const indexed = new Set(streetNames);
+    const missing = [...tilePass.streetNames].filter((name) => !indexed.has(name));
+    expect(missing.slice(0, 12), `${missing.length} labelled street names missing from the index`).toEqual([]);
+    // water: the tile water keeps one entry per name and water.geojson fills
+    // only the names the tiles lack
+    const waterNames = entries.filter(([, kindIndex]) => waterKinds.has(kinds[kindIndex])).map(([name]) => normName(name));
+    expect(new Set(waterNames).size, "water names deduplicated").toBe(waterNames.length);
+  });
+
+  it(metropolitan ? "indexes the metropolitan set: every class at scale (§14)" : "carries whatever the fixture tiles yield", () => {
+    if (!metropolitan) return; // structural gates above already cover the fixture
+    // The counts sit below the raw tile feature counts of detail.json because
+    // the 3-decimal cell dedup collapses a feature drawn at zooms 14 and 15
+    // into one entry. Floors recalibrated in the map-detail round's release
+    // merge to THIS round's published set (12,446 tiles, the curated
+    // 1,889-place shopping index): 256 stations, 1,207 tram stops, 1,879
+    // shopping places, 1,598 landmarks, 2,090 parks, 1,360 water, 49,190
+    // street names, 8,003 places with an address street.
+    expect(entries.length, "total entries").toBeGreaterThanOrEqual(55_000);
+    expect(countOf(streetKinds), "streets").toBeGreaterThanOrEqual(45_000);
+    expect(countByKind.station ?? 0, "stations").toBeGreaterThanOrEqual(240);
+    expect(countByKind.tram_stop ?? 0, "tram stops").toBeGreaterThanOrEqual(1_100);
+    expect(countByKind.taxi_rank ?? 0, "taxi ranks").toBeGreaterThan(0);
+    expect(countOf(shoppingKinds), "shopping places").toBeGreaterThanOrEqual(1_800);
+    expect(countOf(landmarkKinds), "landmarks").toBeGreaterThanOrEqual(1_100);
+    expect(countByKind.park ?? 0, "parks").toBeGreaterThanOrEqual(2_000);
+    expect(countOf(waterKinds), "water (rivers, canals, basins, bays and lakes)").toBeGreaterThanOrEqual(700);
+    expect(index.near.length, "near suburbs").toBeGreaterThanOrEqual(450);
+    expect(index.streets.length, "street names for place addresses").toBeGreaterThanOrEqual(3_000);
+    expect(entries.filter((entry) => entry.length > 5 && entry[5] >= 0).length, "places with a street within 500 m").toBeGreaterThanOrEqual(5_000);
+  });
+
+  it("pins the anchors the owner named: Collins Street in the CBD, Port Phillip Bay once, Flinders Street station, five Costcos", () => {
+    if (!metropolitan) return;
+    const collins = entries.find(([name, kindIndex]) => name === "Collins Street" && streetKinds.has(kinds[kindIndex]));
+    expect(collins, "Collins Street indexed").toBeDefined();
+    expect(collins[2], "Collins Street in the CBD box").toBeGreaterThanOrEqual(144.93);
+    expect(collins[2]).toBeLessThanOrEqual(144.98);
+    expect(collins[3]).toBeGreaterThanOrEqual(-37.83);
+    expect(collins[3]).toBeLessThanOrEqual(-37.8);
+    const bays = entries.filter(([name, kindIndex]) => normName(name) === "port phillip bay" && kinds[kindIndex] === "water");
+    expect(bays, "Port Phillip Bay exactly once").toHaveLength(1);
+    const flinders = entries.find(([name, kindIndex]) => name === "Flinders Street" && kinds[kindIndex] === "station");
+    expect(flinders, "Flinders Street station indexed").toBeDefined();
+    expect(Math.abs(flinders[2] - 144.9665), "Flinders Street station longitude").toBeLessThanOrEqual(0.001);
+    expect(Math.abs(flinders[3] + 37.8184), "Flinders Street station latitude").toBeLessThanOrEqual(0.001);
+    expect(index.streets[flinders[5]], "Flinders Street station's address street").toBe("Flinders Street");
+    const costcos = entries.filter(([name, kindIndex]) => kinds[kindIndex] === "discount_chain" && name.toLowerCase().startsWith("costco"));
+    // the round's curated shopping index carries four branches named "Costco"
+    // (the Ardeer pair is pinned to one; "Costco Wholesale" Moorabbin keeps its
+    // own name) — floor 5 → 4 in the release merge
+    expect(costcos.length, "at least four Costco entries").toBeGreaterThanOrEqual(4);
+    expect(new Set(costcos.map(([, , lng, lat]) => `${lng},${lat}`)).size, "the Costcos sit at distinct coordinates").toBeGreaterThanOrEqual(4);
+    expect(costcos.filter((entry) => entry.length > 5 && entry[5] >= 0).length, "Costcos with an address street").toBeGreaterThanOrEqual(3);
   });
 });

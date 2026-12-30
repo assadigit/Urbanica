@@ -494,7 +494,10 @@ describe("the overview renders before the localities stream in", () => {
 		expect(style.sources?.suburbs).toBeUndefined();
 		for (const id of ["lgas-fill", "metro-perimeter", "regional-context-fill"])
 			expect(names).toContain(id);
-		expect(names.at(-1)).toBe("detail-landmark-label");
+		/* with localities absent, the last layer is the picked council's
+		   outline (owner request, PR #86) — the suburbs' selected outline needs
+		   suburbs */
+		expect(names.at(-1)).toBe("lgas-selected-outline");
 	});
 });
 

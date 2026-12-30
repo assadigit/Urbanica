@@ -57,8 +57,8 @@ test.describe("accessible names (CONTRACTS §6, spec §10)", () => {
     await openOverview(page);
     await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Zoom out" })).toBeVisible();
-    await expect(page.getByRole("combobox", { name: "Search suburbs" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Skip to suburb search" })).toHaveCount(1);
+    await expect(page.getByRole("combobox", { name: "Search the map" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Skip to search" })).toHaveCount(1);
     const sheet = page.getByTestId("bottom-sheet");
     if (await sheet.isVisible().catch(() => false)) {
       const toggle = sheet.locator("button[aria-expanded]").first();

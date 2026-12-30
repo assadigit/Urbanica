@@ -8,6 +8,7 @@ import { useSelection } from "../core/store";
 import { t } from "../i18n";
 import { BottomSheet } from "./BottomSheet";
 import { PreviewPanel } from "./PreviewPanel";
+import { MapLegend } from "./ScopeCard";
 import { SearchBox } from "./SearchBox";
 import { useScopeData } from "./scope";
 import { loadSuburbIndex, type SuburbMeta } from "./suburbs";
@@ -73,6 +74,7 @@ export default function Home() {
 				<SearchBox suburbs={suburbs} inputId="u-search" />
 			</header>
 			<PreviewPanel suburbs={suburbs} scope={scope} />
+			<MapLegend />
 			<BottomSheet suburbs={suburbs} scope={scope} expanded={sheetExpanded} onToggle={setSheetExpanded} />
 		</div>
 	);

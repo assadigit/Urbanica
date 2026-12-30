@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Ranges town, 1,305 residents",
+      "source": "https://en.wikipedia.org/wiki/Kinglake_West",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -32,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Post office destroyed 2009",
+      "source": "https://en.wikipedia.org/wiki/Kinglake_West",
+      "date": "2026-12-29"
     }
   }
 }

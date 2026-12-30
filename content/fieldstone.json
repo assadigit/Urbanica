@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Gazetted suburb since 2017",
+      "source": "https://en.wikipedia.org/wiki/Fieldstone,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Former Mount Cottrell area",
+      "source": "https://en.wikipedia.org/wiki/Fieldstone,_Victoria",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -23,7 +29,10 @@
       "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Beam Wireless station",
+      "source": "https://www.melton.vic.gov.au/files/assets/public/v/1/services/building-planning-amp-transport/strategic-planning/planning-scheme-amendments/c231/witness-statement-adam-mornement-c231melt.pdf",
+      "date": "2026-12-30"
     },
     "essentials": {
       "status": "placeholder"

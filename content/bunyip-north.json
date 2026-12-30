@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "95 residents, Cardinia locality",
+      "source": "https://en.wikipedia.org/wiki/Bunyip_North",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -26,10 +29,16 @@
       "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Near Bunyip State Park",
+      "source": "https://www.planningpanels.vic.gov.au/panels-and-committees/projects/bunyip-north-quarry-inquiry-and-advisory-committee",
+      "date": "2026-12-30"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Mount Cannibal Reserve nearby",
+      "source": "https://www.planningpanels.vic.gov.au/panels-and-committees/projects/bunyip-north-quarry-inquiry-and-advisory-committee",
+      "date": "2026-12-30"
     }
   }
 }

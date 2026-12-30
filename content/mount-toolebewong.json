@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Intentional community, mountain locality",
+      "source": "https://en.wikipedia.org/wiki/Mount_Toolebewong",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Mountain locality, 119 residents",
+      "source": "https://en.wikipedia.org/wiki/Mount_Toolebewong",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -29,7 +35,10 @@
       "date": "2026-12-29"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Summit 750 metres high",
+      "source": "https://en.wikipedia.org/wiki/Mount_Toolebewong",
+      "date": "2026-12-29"
     }
   }
 }

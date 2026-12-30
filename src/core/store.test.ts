@@ -6,6 +6,7 @@ import {
   defaultOverlays,
   readStoredOverlays,
   useOverlays,
+  useCouncilSelection,
   useSelection,
 } from "./store";
 
@@ -100,5 +101,17 @@ describe("overlay store (contract §9, map-detail round)", () => {
     expect(readStoredOverlays()).toEqual(defaultOverlays());
     localStorage.removeItem(OVERLAY_STORAGE_KEY);
     expect(readStoredOverlays()).toEqual(defaultOverlays());
+  });
+});
+
+describe("council selection", () => {
+  it("selecting a suburb or clearing clears the council highlight", () => {
+    useCouncilSelection.getState().selectLga("lga-1");
+    expect(useCouncilSelection.getState().selectedLgaId).toBe("lga-1");
+    useSelection.getState().select("carlton");
+    expect(useCouncilSelection.getState().selectedLgaId).toBeNull();
+    useCouncilSelection.getState().selectLga("lga-2");
+    useSelection.getState().select(null);
+    expect(useCouncilSelection.getState().selectedLgaId).toBeNull();
   });
 });

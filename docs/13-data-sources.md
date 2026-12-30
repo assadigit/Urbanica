@@ -15,6 +15,14 @@ Trust order: 1 government, 2 research or foundation, 3 community. Commercial scr
 | Facts, landmarks, photos | Wikipedia, Wikidata, Wikimedia Commons | per item | continuous | 3 | check each credit |
 | Address search | Photon | OSM data | live | 3 | no guarantee |
 
+The search box's `public/data/search-index.json` is a derived product, not a new
+source: `scripts/data/build-search-index.mjs` builds it from the files above —
+the detail tiles (OpenStreetMap via the Protomaps daily build, ODbL 1.0), the
+Vicmap parks and water polygons and the locality boundaries (CC BY 4.0) — so
+its source block credits both. Only the labelled street kinds (freeway,
+arterial, street) are indexed: lanes and footpaths are never labelled on the
+map, so their names are not visibly present to search.
+
 ## Later layers
 | Layer | Source | Licence | Refresh | Trust | Caveat |
 |---|---|---|---|---|---|

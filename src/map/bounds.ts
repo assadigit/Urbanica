@@ -25,7 +25,7 @@ export type Padding = {
 /** A camera: centre plus zoom (react-map-gl wants longitude/latitude; callers convert). */
 export type Camera = { center: [number, number]; zoom: number };
 
-/** The map's zoom floor (MapCanvas minZoom): the phone overview needs it. */
+/** Absolute floor before geometry arrives; the live minZoom is the metro fit (metroFitZoom). */
 export const MIN_ZOOM = 7;
 /**
  * The overview never opens tighter than this. The real fit lands around
@@ -210,7 +210,24 @@ export function metroOpeningCamera(
 		viewport,
 		openingPadding(phone),
 		OPENING_MAX_ZOOM,
+		0,
 	);
+}
+
+/**
+ * The minimum zoom: exactly the opening metropolitan fit for this
+ * viewport (owner: the full-metro view is as far out as the map goes).
+ * Derived from the fit, not a fixed number, so a phone portrait — where
+ * the same extent fits at a lower zoom — is never cropped, and a wide
+ * desktop cannot zoom out past the framed overview either.
+ */
+export function metroFitZoom(
+	metro: FeatureCollection | null,
+	suburbs: FeatureCollection,
+	viewport: { width: number; height: number },
+	phone: boolean,
+): number {
+	return metroOpeningCamera(metro, suburbs, viewport, phone)?.zoom ?? MIN_ZOOM;
 }
 
 /**

@@ -8,11 +8,15 @@
  *
  * Overlay mount order = collision registry order (src/map/overlay.ts):
  * point symbols → CBD callout → council names → centre names → locality
- * names → water → parks → precincts → the sparse "Outside MVP coverage"
- * lock markers (last: they yield to everything). Street, station,
- * tram-stop, landmark and shopping names are NATIVE MapLibre symbols now
- * (src/layers/detail, src/layers/shopping) — they collide on the canvas,
- * not in this registry.
+ * names → water → parks → precincts → the sparse "Outside metropolitan
+ * Melbourne" lock markers (last: they yield to everything). Street,
+ * station, tram-stop, landmark and shopping names are NATIVE MapLibre
+ * symbols now (src/layers/detail, src/layers/shopping) — they collide on
+ * the canvas, not in this registry.
+ *
+ * SearchFocus (the search-result highlight dot) mounts right after
+ * FlyToEvents, before every label pass: it renders no label and joins no
+ * collision pass — its overlay z-index keeps the dot above the labels.
  * Round 4 exception, in CentreLabels only: a SELECTED locality's bold
  * label (the user's locked focus) is blocked against centre names, which
  * then move to another slot of their marker or hide under it.
@@ -41,6 +45,7 @@ import {
 	type TransitData,
 } from "./data";
 import DetailLoader from "./DetailLoader";
+import SearchFocus from "./SearchFocus";
 import FeatureStateSync from "./FeatureStateSync";
 import FlyToSelection from "./FlyToSelection";
 import { mapLib } from "./mapLib";
@@ -76,6 +81,12 @@ const suburbIdOf = (event: MapLayerMouseEvent): string | null =>
 
 export type MapCanvasProps = {
 	data: MapData;
+	/** the map's zoom floor (owner request, PR #86): the metropolitan fit */
+	minZoom: number;
+	/** the map has loaded (the loading state's spinner turns off) */
+	onReady?: () => void;
+	/** the map failed to load */
+	onError?: () => void;
 	opening: OpeningView;
 	/** the precise metropolitan fit once the boundary arrives (null: keep the opening) */
 	refinedOpening: Camera | null;
@@ -84,6 +95,9 @@ export type MapCanvasProps = {
 
 export default function MapCanvas({
 	data,
+	minZoom,
+	onReady,
+	onError,
 	opening,
 	refinedOpening,
 	credits,
@@ -156,7 +170,12 @@ export default function MapCanvas({
 			mapLib={mapLib}
 			mapStyle={style}
 			initialViewState={opening}
-			minZoom={7}
+			minZoom={minZoom}
+			onLoad={(event) => {
+				event.target.getContainer().closest(".map-shell")?.setAttribute("data-map-ready", "true");
+				onReady?.();
+			}}
+			onError={() => onError?.()}
 			maxZoom={16}
 			interactiveLayerIds={[...interactiveLayerIds]}
 			attributionControl={{
@@ -175,6 +194,13 @@ export default function MapCanvas({
 			<RefineOpening initial={opening} target={refinedOpening} />
 			<FlyToEvents lgas={data.lgas} strategicCentres={data.strategicCentres} />
 			<ZoomButtons metro={data.metroBoundary} suburbs={data.suburbs} />
+			{/* the contract's test hook (CONTRACTS-DETAIL §6.1): the MapLibre
+			    instance on `window.__urbanicaMap` once the map has loaded.
+			    Nothing in the product reads it. */}
+			<TestHook />
+			<MinZoomSync minZoom={minZoom} />
+			{/* the search-result highlight dot (the search-everything round) */}
+			<SearchFocus />
 			{/* the transit line files, fetched only when their zoom and
 			    overlay group ask for them (src/map/TransitLoader.tsx) */}
 			<TransitLoader onLoad={onTransit} />
@@ -271,11 +297,47 @@ function AttributionCollapsed() {
 
 	useEffect(() => {
 		if (!map) return;
-		map
-			.getContainer()
-			.querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")
-			?.classList.remove("maplibregl-compact-show");
+		const collapse = () =>
+			map.getContainer().querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")?.classList.remove("maplibregl-compact-show");
+		collapse();
+		map.once("load", collapse);
+		const observer = new MutationObserver(collapse);
+		observer.observe(map.getContainer(), { subtree: true, attributes: true, attributeFilter: ["class"] });
+		const timer = window.setTimeout(() => observer.disconnect(), 10000);
+		return () => { observer.disconnect(); window.clearTimeout(timer); map.off("load", collapse); };
 	}, [map]);
 
+	return null;
+}
+
+
+/**
+ * The contract's test hook (CONTRACTS-DETAIL §6.1): the MapLibre instance
+ * on `window.__urbanicaMap` once the map has loaded. Nothing reads it.
+ */
+function TestHook() {
+	const { current: map } = useMap();
+	useEffect(() => {
+		if (!map) return;
+		const publish = () => {
+			window.__urbanicaMap = map.getMap() as unknown as (typeof window)["__urbanicaMap"];
+		};
+		if (map.loaded()) publish();
+		else map.once("load", publish);
+		return () => { map.off("load", publish); };
+	}, [map]);
+	return null;
+}
+
+/** Keeps MapLibre's own minimum zoom at the metropolitan fit (owner
+ * request, PR #86): the zoom-out control disables at the floor, and a
+ * camera that lands below it (a deep link, a resize) is lifted. */
+function MinZoomSync({ minZoom }: { minZoom: number }) {
+	const { current: map } = useMap();
+	useEffect(() => {
+		if (!map) return;
+		map.getMap().setMinZoom(minZoom);
+		if (map.getZoom() < minZoom) map.setZoom(minZoom);
+	}, [map, minZoom]);
 	return null;
 }

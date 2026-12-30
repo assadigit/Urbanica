@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Unpopulated locality, two shires",
+      "source": "https://en.wikipedia.org/wiki/Toorongo",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
