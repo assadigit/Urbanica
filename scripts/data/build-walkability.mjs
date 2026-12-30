@@ -10,7 +10,9 @@
  *
  * Method in one paragraph: the score is measured where people live,
  * not at a suburb centroid. Each ABS Statistical Area Level 1 (SA1,
- * 2021 Census usual-resident population) inside the 31 councils is a
+ * 2021 Census usual-resident population) in the metropolitan region
+ * (the 31 councils plus a buffer, which also covers Gisborne's
+ * published boundary-discrepancy parts in Macedon Ranges) is a
  * sample point at its polygon centroid, snapped to the pedestrian
  * street network. From each sample point a Dijkstra search over
  * OpenStreetMap pedestrian ways (motorways and rail excluded,
@@ -212,6 +214,41 @@ const LAT0 = -37.95;
 const KX = (Math.PI / 180) * 6371008.8 * Math.cos((LAT0 * Math.PI) / 180);
 const KY = (Math.PI / 180) * 6371008.8;
 const toM = (lng, lat) => [lng * KX, lat * KY];
+
+/** Polygon area in m² (local projection; holes subtracted). */
+export function polygonAreaM2(geometry) {
+  const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+  let total = 0;
+  for (const polygon of polygons) {
+    polygon.forEach((ring, index) => {
+      let sum = 0;
+      for (let i = 0; i < ring.length - 1; i++) {
+        const [x1, y1] = toM(ring[i][0], ring[i][1]);
+        const [x2, y2] = toM(ring[i + 1][0], ring[i + 1][1]);
+        sum += x1 * y2 - x2 * y1;
+      }
+      total += (index === 0 ? 1 : -1) * (Math.abs(sum) / 2);
+    });
+  }
+  return total;
+}
+
+/**
+ * Area share of an SA1 belonging to a sliver suburb wholly inside
+ * it. The sampled area split (12x12 over the SA1 bbox) cannot see a
+ * suburb of a hectare or two inside a rural SA1 of many km² — the
+ * grid steps over it and assigns exactly nobody (Gisborne's
+ * published polygon is 1.06 ha inside a 16.77 km² SA1 of 435
+ * people, a true share of about 0.3 residents). The exact area
+ * ratio is the same area-share method without the sampling error;
+ * it never rates such a suburb, it just stops claiming a measured
+ * zero where the source assigns a fraction of a person.
+ */
+export const SLIVER_SUBURB_MAX_M2 = 50_000;
+export function sliverShare(suburbAreaM2, sa1AreaSqKm) {
+  if (!(suburbAreaM2 > 0) || !(sa1AreaSqKm > 0)) return 0;
+  return Math.min(1, suburbAreaM2 / (sa1AreaSqKm * 1e6));
+}
 
 const metro = readJson("public/data/metro-boundary.geojson");
 const metroBbox = (() => {
@@ -1299,7 +1336,7 @@ async function main() {
     };
     walk(feature.geometry.coordinates);
     return { id: feature.properties.suburbId, name: feature.properties.name,
-      geometry: feature.geometry, bbox };
+      geometry: feature.geometry, bbox, areaM2: polygonAreaM2(feature.geometry) };
   });
   const bySuburb = new Map(suburbList.map((s) => [s.id, {
     ...s, population: 0, sa1Count: 0,
@@ -1347,7 +1384,24 @@ async function main() {
       }
     }
     if (inside === 0) return home ? new Map([[home.id, 1]]) : new Map();
-    return new Map([...counts].map(([id, count]) => [id, count / inside]));
+    const shares = new Map([...counts].map(([id, count]) => [id, count / inside]));
+    // Sliver suburbs the sampling grid stepped over: a suburb under
+    // SLIVER_SUBURB_MAX_M2 lying wholly inside this SA1 (every ring
+    // vertex in it) gets its exact area share instead of a sampled
+    // zero. Only where the grid assigned it nothing, so no suburb
+    // the grid did see changes.
+    for (const suburb of candidates) {
+      if (shares.has(suburb.id) || suburb.areaM2 >= SLIVER_SUBURB_MAX_M2) continue;
+      const suburbRings = suburb.geometry.type === "Polygon"
+        ? suburb.geometry.coordinates
+        : suburb.geometry.coordinates.flat();
+      const whollyInside = suburbRings.every((ring) =>
+        ring.every(([lng, lat]) => pointInPolygons([lng, lat], [sa1.geometry])));
+      if (!whollyInside) continue;
+      const share = sliverShare(suburb.areaM2, sa1.areaSqKm);
+      if (share > 0) shares.set(suburb.id, share);
+    }
+    return shares;
   };
 
   let unassignedPopulation = 0;

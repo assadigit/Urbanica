@@ -14,7 +14,12 @@
  * the Port of Melbourne planning scheme (lga_code 998 — the port land
  * inside Melbourne/Hobsons Bay localities is zoned under that scheme,
  * not a council scheme, so including it fills the port gap from the
- * same authoritative source; no OSM fill is needed). Each zone code
+ * same authoritative source; no OSM fill is needed) and Macedon
+ * Ranges (lga_code 339 — Gisborne's published polygon is only the
+ * 0.02% boundary-discrepancy part of that locality, and those parts
+ * lie in Macedon Ranges, zoned RCZ3; fetching only the 31 councils
+ * left Gisborne with no zone at all, reading "Mostly other" 100%).
+ * Each zone code
  * is mapped to a character category (ZONE_CATEGORIES below; the
  * script fails on any unmapped code rather than dropping it).
  * Mixed-use and precinct zones (MUZ, PDZ, PRZ) are split 50/50
@@ -49,10 +54,18 @@ const CACHE_DIR = path.join(ROOT, "node_modules", ".cache", "urbanica-land-use")
 const USE_CACHE = process.argv.includes("--use-cache");
 
 /**
+ * Planning schemes fetched beyond the 31 metropolitan councils:
+ * 998 Port of Melbourne, 339 Macedon Ranges (Gisborne's published
+ * boundary-discrepancy parts). The fetch scope must cover every
+ * published suburb polygon part, not only the 31 councils.
+ */
+export const EXTRA_LGA_CODES = ["998", "339"];
+
+/**
  * Zone-code base (schedule number stripped, e.g. GRZ1 -> GRZ) to
  * character category. Every code the service returns for the 31
- * LGAs + Port of Melbourne must appear here; anything else fails
- * the build. "mixed" is split 50/50 residential/commercial.
+ * LGAs + the extra schemes above must appear here; anything else
+ * fails the build. "mixed" is split 50/50 residential/commercial.
  */
 export const ZONE_CATEGORIES = {
 	// Residential
@@ -192,8 +205,11 @@ async function fetchZones(lgaCodes) {
 async function main() {
 	const suburbs = readJson("public/data/suburbs.geojson");
 	const lgas = readJson("public/data/lgas.geojson");
-	// The 31 metropolitan councils plus the Port of Melbourne scheme.
-	const lgaCodes = [...lgas.features.map((feature) => feature.properties.lgaCode), "998"];
+	// The 31 metropolitan councils plus the extra schemes above.
+	const lgaCodes = [
+		...lgas.features.map((feature) => feature.properties.lgaCode),
+		...EXTRA_LGA_CODES,
+	];
 
 	mkdirSync(CACHE_DIR, { recursive: true });
 	const cacheFile = path.join(CACHE_DIR, "zones.geojson");
@@ -379,7 +395,7 @@ async function main() {
 		sourceLastEdit: download.sourceLastEdit,
 		generated: new Date().toISOString(),
 		method:
-			"Area shares of planning-scheme zones (Vicmap Planning PLAN_ZONE, 31 metropolitan LGAs plus the Port of Melbourne scheme) intersected with the published suburb polygons in EPSG:7855. Mixed-use, precinct and comprehensive-development zones (MUZ, PDZ, PRZ, CDZ) split 50/50 residential/commercial. Unzoned land (roads, water) counts as other. Zones are permitted use, not observed use.",
+			"Area shares of planning-scheme zones (Vicmap Planning PLAN_ZONE, 31 metropolitan LGAs plus the Port of Melbourne scheme and Macedon Ranges, whose zones cover Gisborne's published boundary-discrepancy parts) intersected with the published suburb polygons in EPSG:7855. Mixed-use, precinct and comprehensive-development zones (MUZ, PDZ, PRZ, CDZ) split 50/50 residential/commercial. Unzoned land (roads, water) counts as other. Zones are permitted use, not observed use.",
 		zoneCategories: ZONE_CATEGORIES,
 		zoneCodesEncountered: Object.fromEntries(
 			Object.entries(codeCounts).sort(([a], [b]) => a.localeCompare(b)),
@@ -410,6 +426,7 @@ async function main() {
 		"cranbourne",
 		"port-melbourne",
 		"west-melbourne",
+		"gisborne",
 	]) {
 		const entry = sorted[id];
 		if (entry) log(`spot ${id}: ${entry.label} ${JSON.stringify(entry.shares)}`);

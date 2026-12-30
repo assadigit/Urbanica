@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import {
   BANDS,
+  SLIVER_SUBURB_MAX_M2,
   WEIGHTS,
   categoryScore,
   connectivityScore,
@@ -11,6 +12,8 @@ import {
   destinationsScore,
   gradeForScore,
   parkScore,
+  polygonAreaM2,
+  sliverShare,
   starsForScore,
   totalScore,
   transportStopScore,
@@ -133,6 +136,32 @@ describe("walkability component scoring", () => {
     expect(parkScore(800)).toBe(40);
     expect(parkScore(1400)).toBe(0);
     expect(parkScore(Infinity)).toBe(0);
+  });
+
+  it("sliver suburbs get their exact SA1 area share, not a sampled zero", () => {
+    // Gisborne's published polygon: 1.06 ha inside SA1 21002123220
+    // (16.7727 km², 435 residents in 2021). The 12x12 sampling grid
+    // steps over it; the exact share assigns about 0.3 residents —
+    // honestly not rated, but not a measured zero either.
+    const share = sliverShare(10_682, 16.7727);
+    expect(share * 435).toBeGreaterThan(0);
+    expect(share * 435).toBeLessThan(1);
+    expect(sliverShare(0, 16.7727)).toBe(0);
+    expect(sliverShare(10_682, 0)).toBe(0);
+    expect(SLIVER_SUBURB_MAX_M2).toBeGreaterThan(10_682);
+    // A 100 m x 100 m square near Gisborne measures about 1 ha.
+    const dLat = 100 / 110_540;
+    const dLng = 100 / 88_000;
+    const square = {
+      type: "Polygon",
+      coordinates: [[
+        [144.565, -37.553], [144.565 + dLng, -37.553],
+        [144.565 + dLng, -37.553 + dLat], [144.565, -37.553 + dLat],
+        [144.565, -37.553],
+      ]],
+    };
+    expect(polygonAreaM2(square)).toBeGreaterThan(9_000);
+    expect(polygonAreaM2(square)).toBeLessThan(11_000);
   });
 
   it("total is the weighted mean of the components", () => {

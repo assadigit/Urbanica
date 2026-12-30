@@ -178,6 +178,14 @@ describe("the real data file", () => {
 		expect(data.suburbs.gembrook.label).toBe("Mostly green");
 		expect(data.suburbs.cranbourne.label).toBe("Largely residential");
 		expect(data.suburbs["west-melbourne"].label).toBe("Mostly industrial");
+		// Gisborne's published polygon is only its 0.02%
+		// boundary-discrepancy part, lying in Macedon Ranges zoned
+		// RCZ3. Fetching only the 31 councils gave it no zone at all
+		// ("Mostly other" 100%); with Macedon Ranges fetched it reads
+		// its real zone. Regression pin for that fetch-scope bug.
+		expect(data.suburbs.gisborne.label).toBe("Mostly rural");
+		expect(data.suburbs.gisborne.shares.rural).toBe(100);
+		expect(data.suburbs.gisborne.shares.other).toBe(0);
 	});
 });
 

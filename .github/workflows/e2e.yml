@@ -28,10 +28,13 @@ jobs:
       matrix:
         include:
           - name: Chromium
+            browser: chromium
             projects: --project=chromium-desktop --project=chromium-phone
           - name: WebKit
+            browser: webkit
             projects: --project=webkit-desktop --project=webkit-phone
           - name: Firefox
+            browser: firefox
             projects: --project=firefox-desktop --project=firefox-phone
     steps:
       - uses: actions/checkout@v7
@@ -40,8 +43,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Install browsers with system dependencies
-        run: npx playwright install --with-deps chromium webkit firefox
+      - name: Install browser with system dependencies
+        # Only this runner's engine: installing all three on every runner
+        # tripled the install time (and Actions minutes) for no coverage gain.
+        run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Run the functional suite (${{ matrix.name }})
         # Firefox needs a real X display for GLX (its software GL cannot
         # create contexts in plain headless; "AllowWebgl2:false restricts
