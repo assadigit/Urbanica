@@ -37,6 +37,7 @@ export const toolkitStrings = {
 	"tk.print": "Print",
 	"tk.exportFailed": "Export failed",
 	"tk.fallbackTitle": "Metropolitan Melbourne",
+	"tk.osm": "Map data © OpenStreetMap contributors",
 	/* ---- elevation profile (§4.4) ---- */
 	"tk.elevation": "Elevation profile",
 	"tk.elevationTurnOff": "Turn off the elevation tool",

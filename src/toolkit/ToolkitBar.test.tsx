@@ -344,3 +344,102 @@ describe("buildToolkitScene", () => {
 		expect(unfocused.crosshair).toBeNull();
 	});
 });
+
+describe("the export card (§4.3)", () => {
+	const exportButton = () =>
+		screen.getByRole("button", { name: "Export map" }) as HTMLButtonElement;
+
+	it("opens and closes the card; the three actions are one-shot buttons", () => {
+		render(<MapToolkit credits="C" suburbs={null} />);
+		const button = exportButton();
+		expect(button.getAttribute("aria-expanded")).toBe("false");
+		fireEvent.click(button);
+		expect(button.getAttribute("aria-expanded")).toBe("true");
+		const card = document.querySelector('[data-toolkit-card="export"]');
+		expect(card).not.toBeNull();
+		for (const name of ["Download PNG", "Download SVG", "Print"]) {
+			expect(
+				within(card as HTMLElement).getByRole("button", { name }),
+			).not.toBeNull();
+		}
+		// none of them is a toggle
+		for (const action of within(card as HTMLElement).getAllByRole("button")) {
+			expect(action.getAttribute("aria-pressed")).toBeNull();
+		}
+		fireEvent.click(button);
+		expect(document.querySelector('[data-toolkit-card="export"]')).toBeNull();
+	});
+
+	it("the × closes the card", () => {
+		render(<MapToolkit credits="C" suburbs={null} />);
+		fireEvent.click(exportButton());
+		const close = within(
+			document.querySelector('[data-toolkit-card="export"]') as HTMLElement,
+		).getByRole("button", { name: "Close export" });
+		fireEvent.click(close);
+		expect(document.querySelector('[data-toolkit-card="export"]')).toBeNull();
+	});
+
+	it("SVG: captures the canvas, composes and downloads the .svg", async () => {
+		// the jsdom canvas cannot toDataURL: stub the capture
+		map.getCanvas().toDataURL = () => "data:image/png;base64,QUJD";
+		const originalGetMap = map.getMap.bind(map);
+		(map as unknown as { getMap: () => unknown }).getMap = () => ({
+			...originalGetMap(),
+			triggerRepaint: () => {},
+			once: (_type: string, listener: () => void) => listener(),
+		});
+		const createObjectURL = vi
+			.spyOn(URL, "createObjectURL")
+			.mockReturnValue("blob:fake");
+		render(<MapToolkit credits="C" suburbs={null} />);
+		fireEvent.click(exportButton());
+		fireEvent.click(
+			within(
+				document.querySelector('[data-toolkit-card="export"]') as HTMLElement,
+			).getByRole("button", { name: "Download SVG" }),
+		);
+		await act(async () => {
+			await Promise.resolve();
+		});
+		expect(createObjectURL).toHaveBeenCalled();
+		expect(useToolkit.getState().announcement?.text).toBe("Export started");
+		createObjectURL.mockRestore();
+	});
+
+	it("a failed capture announces the honest failure", async () => {
+		render(<MapToolkit credits="C" suburbs={null} />);
+		fireEvent.click(exportButton());
+		fireEvent.click(
+			within(
+				document.querySelector('[data-toolkit-card="export"]') as HTMLElement,
+			).getByRole("button", { name: "Download PNG" }),
+		);
+		await act(async () => {
+			await Promise.resolve();
+		});
+		expect(useToolkit.getState().announcement?.text).toBe("Export failed");
+	});
+
+	it("Print fills the header block and calls window.print", () => {
+		const print = vi.spyOn(window, "print").mockImplementation(() => {});
+		render(<MapToolkit credits="C" suburbs={null} />);
+		fireEvent.click(exportButton());
+		fireEvent.click(
+			within(
+				document.querySelector('[data-toolkit-card="export"]') as HTMLElement,
+			).getByRole("button", { name: "Print" }),
+		);
+		expect(print).toHaveBeenCalled();
+		const line = document.querySelector(".toolkit-print-line");
+		expect(line?.textContent).toContain("Metropolitan Melbourne");
+		expect(line?.textContent).toContain("30 December");
+		expect(line?.textContent).toMatch(/≈ 1:\d[\d,]*/);
+		// the view centre closes the line (the fake map's centre)
+		expect(line?.textContent).toContain("0.3000°S 0.4000°E");
+		expect(
+			document.querySelector(".toolkit-print-credits")?.textContent,
+		).toContain("Map data © OpenStreetMap contributors");
+		print.mockRestore();
+	});
+});

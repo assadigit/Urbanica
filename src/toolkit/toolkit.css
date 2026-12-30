@@ -469,3 +469,72 @@
 		animation: none;
 	}
 }
+
+/* ---- the export card and print (§4.3) -------------------------------- */
+
+.toolkit-export-actions {
+	justify-content: center;
+}
+
+/* The print header block: hidden on screen, filled at print time by the
+   Print action, shown by the @media print rules below. */
+.toolkit-print-header {
+	display: none;
+}
+
+.toolkit-print-line {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 700;
+	color: #1d1d1f;
+}
+
+.toolkit-print-credits {
+	margin-block: 4px 0;
+	font-size: 9px;
+	line-height: 1.35;
+	color: #585e6a;
+}
+
+/* Print (§4.3): the chrome hides — header, search, panel, sheet, legend,
+   zoom buttons, both toolbars' buttons, the attribution control — and the
+   map prints with the same footer text as a header block. The drawings
+   (both overlays) are map content and stay. */
+@media print {
+	body {
+		background: #ffffff;
+	}
+
+	.u-header,
+	.u-panel,
+	.map-legend,
+	.u-sheet,
+	.zoom-buttons,
+	.measure-toolbar,
+	.measure-card,
+	.measure-live,
+	.toolkit-stack,
+	.maplibregl-ctrl-attrib,
+	.map-loading-overlay {
+		/* biome-ignore lint/complexity/noImportantStyles: the print rules must beat the lazily-loaded canvas stylesheet and MapLibre's own control styles, which arrive with higher specificity than this block. */
+		display: none !important;
+	}
+
+	.map-shell {
+		block-size: auto;
+	}
+
+	/* the header block sits over the map's top edge, where the screen
+	   chrome was: the canvas keeps its screen size and the browser scales
+	   the page, so a static block above it would not move the map down */
+	.toolkit-print-header {
+		display: block;
+		position: absolute;
+		inset-inline: 0;
+		top: 0;
+		z-index: 10;
+		padding: 8px 12px 6px;
+		background: #ffffff;
+		border-block-end: 1px solid #e2e6ec;
+	}
+}

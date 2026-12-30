@@ -88,6 +88,24 @@ Tests beside the code: 45 new (corridor §6 closed form incl. the 250 m row and 
 
 **Gates:** `npm run lint` clean; `npm test` 85 files / 1,218 passed + 2 skipped (+45); `npm run build` OK — MapCanvas chunk unchanged at 303.12 KB gzip (still awaiting the MapCanvas integration); lane-check OK. The phase's e2e (draw, change width, area text, Esc leaves nothing) is deferred to the integration round with the other mounted-bar gates.
 
+## Phase 4 — export: PNG, SVG and print — built (30 December 2026, hybrid part 1)
+
+All new code in `src/toolkit/export/` plus ToolkitBar/toolkit.css growth; no existing file touched.
+
+| File | What it is |
+|---|---|
+| `export/scene.ts` | `collectScene` (pure, jsdom-tested): the captured canvas data URL + every visible label from the OVERLAY_LABELS selectors (rect relative to the canvas, computed font/weight/colour, text; display:none / visibility:hidden / opacity < 0.1 / empty-box labels skipped) + the drawings rebuilt from the stores — `buildScene` from MeasureOverlay (rings, fill, line, dots, segment pills with bearings via `segmentLabelText`, the total) and the corridor ring/profile line — with explicit hex attributes (the CSS tokens' values: teal `#1f7a8c`, navy `#4a5f73`) + the footer. `buildFooter` is shared with the print header: title (the selected suburb's name, else "Metropolitan Melbourne"), the date, `≈ 1:N` two significant figures from the honest m/px, the view centre in the current format, the `credits` prop verbatim + "Map data © OpenStreetMap contributors". |
+| `export/compose-png.ts` | The offscreen-canvas composer at device-pixel resolution (labels' rects scaled by DPR, each with its own computed font, drawing texts with the white halo via strokeText); `footerHeight`/`wrapText` handle the credits paragraph verbatim — the band grows past the ~56 px minimum to fit every line (the live credits line is ~1 500 chars; clipping it would break "verbatim"). |
+| `export/compose-svg.ts` | The same scene as an SVG document in CSS pixels: the PNG in `<image>`, labels as `<text>` with their fonts, drawings as `<path>` with explicit stroke/fill, XML-escaped text, the footer band. Pure string building. |
+| `ToolkitBar.tsx` (grown) | `captureCanvas` (§4.3's `triggerRepaint` → `once("render")` → `toDataURL`, through `getMap()`), `downloadBlob` (the blob anchor), `exportFilename` (`urbanica-<suburb\|map>-YYYYMMDD.ext`, slugged), the Export button (aria-expanded disclosure — the card's three actions are one-shot buttons, no aria-pressed anywhere in it) and the print header block, filled imperatively at print time (the component re-renders on nothing per move, so the header must be written when Print is pressed). A failed capture or compose announces "Export failed" honestly. |
+| `toolkit.css` (grown) | The print block (§4.3): `@media print` hides the chrome — header (with search), panel, sheet, legend, zoom buttons, both toolbars' buttons (`.measure-toolbar`/`.measure-card` and the whole `.toolkit-stack`), the attribution control (one `!important`, ignored with justification: it must beat the lazily-loaded MapLibre stylesheet) — and shows the print header over the map's top edge, where the screen chrome sat. The drawings print (both overlays stay). |
+
+The preserveDrawingBuffer fallback (§4.3's CI contingency) is NOT added: the capture path is exactly the spec's letter, and whether any CI engine needs the fallback is only knowable from the PR's six-engine run — add it then if required, per the spec.
+
+Tests beside the code: 16 new (scene 11: labels gathered/hidden-skipped/all-selectors, drawings from both stores, the footer's every field incl. the RF's honest 1:420,000 on the fake projection and the fallback title; composeSvg's document shape, escaping, explicit attributes, size; exportFilename's slug and fallback; the component's export card 5: open/close, one-shot-ness, the SVG path end-to-end with a stubbed capture, the honest failure announcement, print filling the header and calling window.print). jsdom cannot run canvas 2D or Image.decode, so the PNG composer itself is e2e-only, per the spec's "unit tests on collectScene and the SVG string".
+
+**Gates:** `npm run lint` clean; `npm test` 86 files / 1,234 passed + 2 skipped (+16); `npm run build` OK — MapCanvas chunk unchanged at 303.12 KB gzip (the integration has not happened). The phase's e2e (download events with the right names, `emulateMedia print`, both viewports by hand) is deferred to the integration round.
+
 ## How to resume (for a fresh session)
 
 1. `git fetch --prune`; re-check the open pull requests against the file list in spec §5. Proceed only when none touches those files (or record and wait — never force).

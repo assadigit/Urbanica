@@ -11,7 +11,7 @@
  * Rendered by MapCanvas inside <MapCanvasGL> after MeasureTools (§5).
  */
 import type { FeatureCollection } from "geojson";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useMap, type MapRef } from "react-map-gl/maplibre";
 import type { LngLat } from "../map/geometry";
 import { useOverlayUpdate } from "../map/overlay";
@@ -20,6 +20,9 @@ import { useMeasure } from "../measure/store";
 import { formatCircleLabel } from "../measure/format";
 import { corridorRing } from "./corridor";
 import { CorridorTool, describeCorridor } from "./CorridorTool";
+import { buildFooter, collectScene } from "./export/scene";
+import { composePng } from "./export/compose-png";
+import { composeSvg } from "./export/compose-svg";
 import { classifyTarget, decideToolkitKey } from "./keyboard";
 import { useToolkit, type ToolkitState, type ToolkitTool } from "./store";
 import { tk } from "./strings";
@@ -232,14 +235,75 @@ const TOOL_KEY: Record<ToolkitTool, "tk.corridor" | "tk.elevation"> = {
 	profile: "tk.elevation",
 };
 
-export default function MapToolkit(_props: MapToolkitProps) {
+/* ---- the export glue (§4.3) ------------------------------------------ */
+
+/**
+ * The canvas captured without preserveDrawingBuffer (§4.3):
+ * triggerRepaint, then once("render"), then toDataURL inside the callback.
+ * The handler lives on the MapLibre Map through getMap() — the ref copies
+ * function methods only.
+ */
+export function captureCanvas(map: MapRef): Promise<string> {
+	return new Promise((resolve, reject) => {
+		try {
+			const target = map.getMap() as unknown as {
+				triggerRepaint: () => void;
+				once: (type: string, listener: () => void) => void;
+			};
+			target.triggerRepaint();
+			target.once("render", () => {
+				try {
+					resolve(map.getCanvas().toDataURL("image/png"));
+				} catch (error) {
+					reject(error as Error);
+				}
+			});
+		} catch (error) {
+			reject(error as Error);
+		}
+	});
+}
+
+/** Trigger a browser download of `blob` as `filename` (§4.3's blob anchor). */
+export function downloadBlob(blob: Blob, filename: string): void {
+	const url = URL.createObjectURL(blob);
+	const anchor = document.createElement("a");
+	anchor.href = url;
+	anchor.download = filename;
+	anchor.rel = "noopener";
+	document.body.appendChild(anchor);
+	anchor.click();
+	anchor.remove();
+	window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+const slug = (name: string): string =>
+	name
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-+|-+$/g, "");
+
+/** `urbanica-<suburb|map>-YYYYMMDD.png` (§4.3). */
+export function exportFilename(title: string, ext: "png" | "svg"): string {
+	const now = new Date();
+	const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(
+		now.getDate(),
+	).padStart(2, "0")}`;
+	return `urbanica-${slug(title) || "map"}-${stamp}.${ext}`;
+}
+
+export default function MapToolkit(props: MapToolkitProps) {
 	const { current: map } = useMap();
+	const { credits, suburbs } = props;
 	// a measure tool activating takes the pointer back: the toolkit's tool
 	// deactivates, its drawing stays (§3.2)
 	const measureTool = useMeasure((s) => s.activeTool);
 	const activeTool = useToolkit((s) => s.activeTool);
 	const announcement = useToolkit((s) => s.announcement);
+	const exportOpen = useToolkit((s) => s.exportOpen);
 	const [mapFocused, setMapFocused] = useState(false);
+	const printLine = useRef<HTMLParagraphElement>(null);
+	const printCredits = useRef<HTMLParagraphElement>(null);
 
 	useEffect(() => {
 		if (measureTool) useToolkit.getState().deactivate();
@@ -388,12 +452,108 @@ export default function MapToolkit(_props: MapToolkitProps) {
 		state.announce(tk("tk.announceCleared"));
 	};
 
+	/* ---- the export actions (§4.3): one-shot, never toggles ------------- */
+
+	const gatherScene = async (): Promise<
+		Awaited<ReturnType<typeof collectScene>>
+	> => {
+		if (!map) throw new Error("no map");
+		const canvasDataUrl = await captureCanvas(map);
+		return collectScene({
+			map,
+			canvasDataUrl,
+			credits,
+			suburbs,
+			format: useToolkit.getState().coordinateFormat,
+		});
+	};
+
+	const exportPng = async (): Promise<void> => {
+		try {
+			const scene = await gatherScene();
+			const composed = await composePng(scene, window.devicePixelRatio || 1);
+			const blob = await new Promise<Blob | null>((resolve) =>
+				composed.toBlob(resolve, "image/png"),
+			);
+			if (!blob) throw new Error("toBlob returned nothing");
+			downloadBlob(blob, exportFilename(scene.footer.title, "png"));
+			useToolkit.getState().announce(tk("tk.announceExported"));
+		} catch {
+			useToolkit.getState().announce(tk("tk.exportFailed"));
+		}
+	};
+
+	const exportSvg = async (): Promise<void> => {
+		try {
+			const scene = await gatherScene();
+			const svg = composeSvg(scene);
+			downloadBlob(
+				new Blob([svg], { type: "image/svg+xml" }),
+				exportFilename(scene.footer.title, "svg"),
+			);
+			useToolkit.getState().announce(tk("tk.announceExported"));
+		} catch {
+			useToolkit.getState().announce(tk("tk.exportFailed"));
+		}
+	};
+
+	/** Print: the same footer text as a header block above the map (§4.3). */
+	const printMap = (): void => {
+		if (map) {
+			const footer = buildFooter({
+				map,
+				credits,
+				suburbs,
+				format: useToolkit.getState().coordinateFormat,
+			});
+			if (printLine.current)
+				printLine.current.textContent = `${footer.title}  ·  ${footer.date}  ·  ${footer.rf}  ·  ${footer.centre}`;
+			if (printCredits.current)
+				printCredits.current.textContent = footer.credits;
+		}
+		window.print();
+	};
+
 	return (
 		<div className="toolkit-ui">
 			<ToolkitDrawing mapFocused={mapFocused} />
+			{/* the print header block: filled at print time, hidden on screen */}
+			<div className="toolkit-print-header" aria-hidden="true">
+				<p className="toolkit-print-line" ref={printLine} />
+				<p className="toolkit-print-credits" ref={printCredits} />
+			</div>
 			<div className="toolkit-stack">
 				{activeTool === "corridor" ? (
 					<CorridorTool onTurnOff={turnOff} />
+				) : null}
+				{exportOpen ? (
+					<section
+						className="toolkit-card"
+						aria-label={tk("tk.export")}
+						data-toolkit-card="export"
+					>
+						<button
+							type="button"
+							className="toolkit-card-close"
+							aria-label={tk("tk.exportClose")}
+							title={tk("tk.exportClose")}
+							onClick={() => useToolkit.getState().setExportOpen(false)}
+						>
+							<span aria-hidden="true">×</span>
+						</button>
+						<div className="toolkit-result">{tk("tk.export")}</div>
+						<div className="toolkit-controls toolkit-export-actions">
+							<button type="button" onClick={() => void exportPng()}>
+								{tk("tk.downloadPng")}
+							</button>
+							<button type="button" onClick={() => void exportSvg()}>
+								{tk("tk.downloadSvg")}
+							</button>
+							<button type="button" onClick={printMap}>
+								{tk("tk.print")}
+							</button>
+						</div>
+					</section>
 				) : null}
 				<fieldset className="toolkit-bar">
 					<legend className="toolkit-legend">{tk("tk.legend")}</legend>
@@ -410,6 +570,17 @@ export default function MapToolkit(_props: MapToolkitProps) {
 							onClick={press("corridor")}
 						>
 							<CorridorGlyph />
+						</button>
+						<button
+							type="button"
+							className="toolkit-button"
+							aria-expanded={exportOpen}
+							aria-label={tk("tk.export")}
+							title={tk("tk.export")}
+							data-toolkit-tool="export"
+							onClick={() => useToolkit.getState().setExportOpen(!exportOpen)}
+						>
+							<ExportGlyph />
 						</button>
 					</div>
 				</fieldset>
@@ -452,6 +623,16 @@ function CorridorGlyph() {
 				stroke="none"
 			/>
 			<path d="M4 10h12" strokeDasharray="2.5 2.5" />
+		</svg>
+	);
+}
+
+/** A download out of a tray (the export card's one-shot actions). */
+function ExportGlyph() {
+	return (
+		<svg {...iconProps} aria-hidden="true">
+			<path d="M10 3.5v8m0 0 3-3m-3 3-3-3" />
+			<path d="M4 13.5v1.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1.5" />
 		</svg>
 	);
 }
