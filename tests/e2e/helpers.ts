@@ -767,19 +767,3 @@ export const detailLabelOverlaps = (all: LabelOverlap[]) => all.filter((pair) =>
 /** Overlaps in which one side is a street name and the other any other overlay label. */
 export const streetLabelOverlaps = (all: LabelOverlap[]) => all.filter((pair) => (pair.a.cls === "street-label") !== (pair.b.cls === "street-label"));
 
-/**
- * Re-exports of the dom.mjs observers the e2e bodies import through this
- * module (the 2026-12-30 release merges lost this block when the #95/#90
- * helpers-import resolutions were trimmed to the body's own usage —
- * measure.e2e.ts's `findRenderedPixel` and the a11y/palette observer
- * imports then failed at module load and took every e2e project down).
- */
-export {
-  contrastRatio,
-  focusIsVisible,
-  minContrastAgainst,
-  runningOverlayAnimations,
-  shellColor,
-  transitionDurations,
-  uiContrast,
-};
