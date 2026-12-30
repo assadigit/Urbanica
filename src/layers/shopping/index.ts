@@ -95,14 +95,6 @@ const DISCOUNT_CHAINS = [
 /** The categories of each remaining class (config/city.json → shopping). */
 const MARKET_CATEGORIES = ["market"] as const;
 const FRUIT_VEG_CATEGORIES = ["fruit and vegetable shop"] as const;
-const SUPERMARKET_CATEGORIES = [
-	"major supermarket",
-	"discount supermarket",
-	"other supermarket",
-	"other supermarket chain",
-	"ethnic supermarket",
-	"wholesale club",
-] as const;
 const OP_SHOP_CATEGORIES = ["op shop / second-hand"] as const;
 
 /** chain slug: lower-cased chain name, non-alphanumerics → hyphens. */
