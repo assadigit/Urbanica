@@ -431,7 +431,7 @@
             "properties": {
               "name": { "type": "string", "minLength": 1 },
               "category": { "type": "string", "minLength": 1 },
-              "chain": { "type": ["string", "null"] },
+              "chain": { "type": ["string", "null"], "description": "null for the owner-pinned places (pinned: true in shopping.json); the owner-named chain for safeguard pins (ordinary entries, owner-named via chain)." },
               "kind": { "type": "string", "minLength": 1, "description": "A contract pois kind; the pin is injected into its zoom-15 tile." },
               "lng": { "type": "number", "minimum": 144, "maximum": 147 },
               "lat": { "type": "number", "minimum": -39, "maximum": -37 },
@@ -440,7 +440,7 @@
               "note": { "type": "string" }
             }
           },
-          "description": "Places OpenStreetMap does not carry as the right point: the pinned markets and owner-named chain safeguards (contract section 2)."
+          "description": "Places OpenStreetMap does not carry as the right point (contract section 2). A pin without a chain is an owner-pinned place (the pinned markets: Footscray Market, Prahran Market, any the owner adds) and its shopping.json store carries pinned: true; a pin with a chain is an owner-named chain safeguard (Costco, Panda Mart) and stays an ordinary entry (pinned: false) whose owner-naming flows through the chain field, so every branch of the chain is treated alike."
         },
         "requiredPlaces": { "$ref": "#/$defs/kindList", "description": "The build fails if any is missing from the index." },
         "requiredChains": { "$ref": "#/$defs/kindList", "description": "The build fails if any chain has no place." },

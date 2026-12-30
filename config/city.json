@@ -99,7 +99,7 @@
     "extractZooms": [12, 15],
     "cacheDir": "/tmp/urbanica-detail",
     "pmtilesCli": "auto",
-    "pmtilesReleaseUrl": "https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_linux_x86_64.tar.gz",
+    "pmtilesReleaseUrl": "https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Linux_x86_64.tar.gz",
     "concurrency": 8,
     "clipGrid": 4,
     "layers": ["roads", "pois", "water", "landuse"],

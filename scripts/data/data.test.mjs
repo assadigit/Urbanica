@@ -417,11 +417,12 @@ describe("public/data/shopping.json (affordable-shopping index, CONTRACTS-DETAIL
     const categories = new Set(shopping.categories.map((c) => c.category));
     const kinds = new Set(shopping.categories.flatMap((c) => c.rules.flatMap((r) => r.kinds)).concat(shopping.pinned.map((p) => p.kind)));
     for (const store of index.stores) {
-      expect(Object.keys(store).sort()).toEqual(["category", "chain", "kind", "lat", "lng", "name", "suburb"]);
+      expect(Object.keys(store).sort()).toEqual(["category", "chain", "kind", "lat", "lng", "name", "pinned", "suburb"]);
       expect(categories.has(store.category), `${store.name}: category ${store.category}`).toBe(true);
       expect(kinds.has(store.kind), `${store.name}: kind ${store.kind}`).toBe(true);
       expect(typeof store.name, `${store.name}: name`).toBe("string");
       expect(typeof store.suburb, `${store.name}: suburb`).toBe("string");
+      expect(typeof store.pinned, `${store.name}: pinned is an explicit boolean`).toBe("boolean");
       expect(store.suburb.length, `${store.name}: suburb not empty`).toBeGreaterThan(0);
     }
     expect(index.categories).toEqual([...new Set(index.stores.map((s) => s.category))].sort());
@@ -443,6 +444,27 @@ describe("public/data/shopping.json (affordable-shopping index, CONTRACTS-DETAIL
       expect(index.stores.some((s) => s.chain === chain), `${chain} branch present`).toBe(true);
     }
   });
+  it("flags exactly the owner-pinned places as pinned === true, at their checked coordinates", () => {
+    // FINALIZATION-DETAIL §6 item 4: the pinned flag replaces B's
+    // PINNED_MARKET_NAMES name-list stand-in. The owner-pinned places are the
+    // config pins without a chain — the pinned markets (spec decision:
+    // Footscray Market, Prahran Market, "any the owner adds"). Chain pins
+    // (Costco, Panda Mart) are owner-named chain safeguards: ordinary entries
+    // whose owner-naming flows through `chain`, so every branch of the chain
+    // is treated alike, not just the pinned one.
+    const ownerPins = shopping.pinned.filter((p) => p.chain === null);
+    expect(ownerPins.length, "at least the two pinned markets").toBeGreaterThanOrEqual(2);
+    const pinnedStores = index.stores.filter((s) => s.pinned === true);
+    expect(pinnedStores.length, "no store beyond the owner-pinned places carries pinned === true").toBe(ownerPins.length);
+    for (const pin of ownerPins) {
+      const hits = pinnedStores.filter((s) => s.name === pin.name);
+      expect(hits.length, `${pin.name} pinned exactly once`).toBe(1);
+      expect(Math.abs(hits[0].lng - pin.lng), `${pin.name} at its checked lng`).toBeLessThan(1e-4);
+      expect(Math.abs(hits[0].lat - pin.lat), `${pin.name} at its checked lat`).toBeLessThan(1e-4);
+      expect(hits[0].chain, `${pin.name} is a chain-less place`).toBeNull();
+    }
+  });
+
 
   it("is a small file", () => {
     expect(statSync(path.join(DATA, "shopping.json")).size).toBeLessThanOrEqual(shopping.maxBytes);
