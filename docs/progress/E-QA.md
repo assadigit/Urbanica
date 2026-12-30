@@ -489,3 +489,42 @@ No geographic claims from pictures: the identity checks cite `orchestrator/BASEL
 > 5. **Coast demonstration**: the pending deliberate-failure demo for the coast gate (detail geometry over the bay) is possible once B's layers render — e.g. serve a doctored fixture tile at the coastal slot and show the gate fails, or document why the zero-byte tile makes it structurally unbreakable.
 > 6. **Retire `tests/e2e/stations.e2e.ts` exactly when B's native station labels replace the DOM ones** (B's Session 2 does this — verify in the merged tree first: if `stations.geojson` is still fetched and DOM station labels still render, KEEP the gate and note it for A's follow-up retirement of stations/landmarks data).
 > 7. **Finish the round**: `docs/QA-REPORT.md` final section, `docs/SPEC-COMPLIANCE.md` re-score for the round's spec rows, full `npm run lint && npm test && npm run build`, the CI follow-up notes (30-min E2E limit; smoke-subset split proposal if the six-project matrix overruns), the AGENT-RULES §6 session report as your FINAL MESSAGE with the ready-to-paste prompt for a possible Session 4, or "Agent E is finished" if the lane is done.
+
+
+---
+
+## Finalization audit — 2026-12-30 (this session's close-out)
+
+**Audited session:** the Session-3 instance that produced commit `9e97b2cbcd4165d7ce79bf91725e0f4b4147d2b4` (`9e97b2cb`). Audit performed after the sandbox was recycled (the session's local clone no longer exists — every claim below is verified against the GitHub remote, not the local tree).
+
+### Preservation verification (remote evidence, not push-output trust)
+
+| Check | Evidence |
+|---|---|
+| The remote branch exists | `git ls-remote` → `refs/heads/agent/e-qa` = `b3686039a30dbf860d5d32ba7656cc26145cebb5` (2026-12-30) |
+| The audited commit is reachable from it | `git merge-base --is-ancestor 9e97b2cb origin/agent/e-qa` → **YES** — the continuation sessions built directly on it |
+| The commit's content is intact in the evolved tree | `tests/e2e/detail.ts` (the drag-centre camera + `centreOn` + `clusteredRoadSamples`, 5 occurrences of `dragBy`/`centreOn`), `tests/e2e/detail.e2e.ts`, `scripts/e2e/lib/dom.mjs`, `docs/QA-REPORT.md`, `docs/progress/E-QA.md` all present; `tests/e2e/stations.e2e.ts` retired as intended |
+| The PR exists | **PR #81** (`agent/e-qa` → `integration/map-detail`), open — opened by the continuation session after the orchestrator re-sent a working token (this session's own token could push but not create PRs; the blocker was reported, not hidden) |
+| Nothing unpreserved in the sandbox | The recycled sandbox held no deliverables: the session's work was pushed before recycling; the session workspace (`download/`) is empty; `upload/` is read-only and untouched |
+
+### What the audited session did (and did not do)
+
+**Did:** found the remote lane had already delivered the briefed Session-1/2 work (merged in #72/#76) — an independently built Session-1 gate set was therefore discarded rather than pushed as a conflicting duplicate; pivoted to the closing record's Agent E items and delivered them as `9e97b2cb`: the drag-centre camera model (fixing the off-screen-sample finding, validated ≤ 2 px against the app's own marker placement), the post-B rerun (13/13 detail gates green), the `stations.e2e.ts` retirement (verified red first), the budget re-measure, the QA-report and progress records. Full verification: lint 0 errors, 922 unit tests, build green, 92/10/0 Chromium regression, lane-check exit 0.
+
+**Did not (and honestly so):** open the pull request — the session's fine-grained token lacks pull-requests write (`POST /pulls` → 404, GitHub's documented response for a missing permission). Resolved afterwards by the continuation sessions via the orchestrator's re-sent token (PR #81).
+
+**Not this session's work (recorded to keep attribution straight):** everything after `9e97b2cb` — the integration merge `75a35702`, the brand-logo classifier calibration `68461647`, the release-capture harness `732b16d9`, the 60-frame capture set `7968339f`, and the round's QA/SPEC-COMPLIANCE close `b3686039` are the continuation sessions' commits, built on this session's base.
+
+### Specification status (spec-map-detail §7 gates / AGENT-E-QA.md items 1–9)
+
+All nine required gates exist, pass on the release candidate, and carry deliberate-failure demonstrations (asset budget: 7 planted breaches; deploy config: 4; coast: doctored-tile red states; label-overlap: the `--demo` real-box failure; the transit-off and zoom-12 negative controls). The label-overlap threshold is RED on 2 marginal CBD grazes — an unweakened gate with the defect filed to lane B (the pack's own rule for product defects). Agent E's definition of done is met; the round's release is not.
+
+### Remaining work (the round's close — not new gate work)
+
+1. The orchestrator merges **PR #81**; then **PR #61** (`integration/map-detail` → `main`) carries the round into main — as of this audit both are open, and main still carries the pre-v1.3 attempt via #66.
+2. Agent E's one owed item: **verify the round is actually in main** once #61 merges (the opening-view/budget gates on the main push, the detail gates on the merged tree).
+3. Open REQUESTs: the fixture-sprite refresh (orchestrator), the two CBD label-overlap rulings (lane B).
+
+**Decision: a next session IS required** — the post-main-merge verification (item 2) and the REQUEST follow-ups remain, contingent on the merges. The ready-to-paste prompt is in the Session-4 record above.
+
+**Preservation verdict: PRESERVED — SAFE TO CLOSE.** The audited session's work is on the remote, carried by open PR #81, intact in the evolved tree; nothing of value existed only in the recycled sandbox.
