@@ -13,7 +13,7 @@
  * docs/progress notes.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { failOnPageError, waitForMap, zoomToBand } from "./helpers";
+import { failOnPageError, settleCamera, waitForMap, zoomToBand } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
 	// any uncaught page error fails the test that was running
@@ -192,15 +192,33 @@ test("zoom buttons zoom the map and thin the labels", async ({ page }) => {
 	// only "some names" (a phone shows far fewer than a desktop)
 	await expect.poll(visibleLabels, { timeout: 15_000 }).toBeGreaterThan(2);
 	const before = await visibleLabels();
-	await page.getByRole("button", { name: "Zoom in" }).click();
-	await page.getByRole("button", { name: "Zoom in" }).click();
+
+	// Each zoom click eases the camera ~300 ms, and the second click of a
+	// pair must not land mid-ease: MapLibre re-targets an interrupted ease
+	// from the camera's current zoom, so a mid-flight pair advances less
+	// than a whole step each and the camera ends the test a step short of
+	// where it began — exactly the four webkit-phone failures of QA round 5
+	// (the zoom-out pair fell short and the labels could not recover; a
+	// locally throttled reproduction measured +1.65 steps for a "twice"
+	// clicked pair). zoomToBand already settles between clicks; the same
+	// recipe here keeps the pairs deterministic on every engine and under
+	// load.
+	const zoomStep = async (name: "Zoom in" | "Zoom out") => {
+		await page.getByRole("button", { name }).click();
+		// the camera animates ~300 ms; the band is read again once it settled
+		await page.waitForTimeout(400);
+		await settleCamera(page, 5_000);
+	};
+
+	await zoomStep("Zoom in");
+	await zoomStep("Zoom in");
 	// zooming in makes polygons bigger on screen, so the fits-on-screen
 	// check hides names that leave the viewport — the count must drop
 	await expect.poll(visibleLabels, { timeout: 15_000 }).toBeLessThan(before);
 	const dropped = await visibleLabels();
 
-	await page.getByRole("button", { name: "Zoom out" }).click();
-	await page.getByRole("button", { name: "Zoom out" }).click();
+	await zoomStep("Zoom out");
+	await zoomStep("Zoom out");
 	await expect.poll(visibleLabels, { timeout: 15_000 }).toBeGreaterThan(dropped);
 });
 
