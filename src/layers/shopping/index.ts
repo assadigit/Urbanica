@@ -70,16 +70,6 @@ export type ShoppingClass =
  */
 export const OWNER_NAMED_CHAINS = ["Costco", "Panda Mart"] as const;
 
-/**
- * The pinned markets by name (contract §2: Footscray Market, Prahran
- * Market, "any the owner adds" — config/city.json → shopping.pinned,
- * which the published shopping.json does not yet surface per store).
- */
-export const PINNED_MARKET_NAMES = [
-	"Footscray Market",
-	"Prahran Market",
-] as const;
-
 /** The discount chains of contract §2 (Savers is a chain, not an op shop). */
 const DISCOUNT_CHAINS = [
 	"Aldi",
@@ -95,14 +85,6 @@ const DISCOUNT_CHAINS = [
 /** The categories of each remaining class (config/city.json → shopping). */
 const MARKET_CATEGORIES = ["market"] as const;
 const FRUIT_VEG_CATEGORIES = ["fruit and vegetable shop"] as const;
-const SUPERMARKET_CATEGORIES = [
-	"major supermarket",
-	"discount supermarket",
-	"other supermarket",
-	"other supermarket chain",
-	"ethnic supermarket",
-	"wholesale club",
-] as const;
 const OP_SHOP_CATEGORIES = ["op shop / second-hand"] as const;
 
 /** chain slug: lower-cased chain name, non-alphanumerics → hyphens. */
@@ -122,11 +104,14 @@ export const shoppingClass = (store: {
 	category: string;
 	chain: string | null;
 	name: string;
+	/** the owner-pinned places (contract §2: the build injects
+	 * `shopping.pinned` — A's Session-4 flag, true on the pinned markets);
+	 * false/absent on every other store. */
+	pinned?: boolean;
 }): ShoppingClass => {
 	if ((OWNER_NAMED_CHAINS as readonly string[]).includes(store.chain ?? ""))
 		return "owner";
-	if ((PINNED_MARKET_NAMES as readonly string[]).includes(store.name))
-		return "owner";
+	if (store.pinned === true) return "owner";
 	if ((DISCOUNT_CHAINS as readonly string[]).includes(store.chain ?? ""))
 		return "discount";
 	if ((MARKET_CATEGORIES as readonly string[]).includes(store.category))

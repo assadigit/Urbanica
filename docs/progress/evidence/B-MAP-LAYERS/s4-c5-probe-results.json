@@ -1,0 +1,90 @@
+{
+  "base": "http://127.0.0.1:4175",
+  "phases": {
+    "A": {
+      "bus stored on before the untick": {
+        "ok": true,
+        "detail": "{\"streets\":true,\"transit\":true,\"bus\":true,\"shopping\":true,\"landmarks\":true,\"parks\":true,\"taxi\":true}"
+      },
+      "bus row disabled with data-parent-off": {
+        "ok": true,
+        "detail": "data-parent-off=true"
+      },
+      "bus checkbox disabled and unchecked (effective state)": {
+        "ok": true,
+        "detail": "input[disabled], not checked"
+      },
+      "stored bus flag survives the transit untick": {
+        "ok": true,
+        "detail": "{\"streets\":true,\"transit\":false,\"bus\":true,\"shopping\":true,\"landmarks\":true,\"parks\":true,\"taxi\":true}"
+      },
+      "(a) zero requests for bus-lines.geojson": {
+        "ok": true,
+        "detail": "0 request(s)"
+      },
+      "no transit line file fetched at all while the parent is off": {
+        "ok": true,
+        "detail": "none"
+      },
+      "(b) detail-stop-bus visibility is none": {
+        "ok": true,
+        "detail": "getLayoutProperty → none"
+      },
+      "detail-stop-station hidden by the transit group": {
+        "ok": true,
+        "detail": "getLayoutProperty → none"
+      },
+      "(b) transit-bus-line never entered the style (never loaded)": {
+        "ok": true,
+        "detail": "in style: false"
+      },
+      "the streets group still draws (sanity)": {
+        "ok": true,
+        "detail": "getLayoutProperty → null"
+      },
+      "(c) stored bus flag still true at the detail band": {
+        "ok": true,
+        "detail": "{\"streets\":true,\"transit\":false,\"bus\":true,\"shopping\":true,\"landmarks\":true,\"parks\":true,\"taxi\":true}"
+      },
+      "(c) stored transit flag is false": {
+        "ok": true,
+        "detail": "{\"streets\":true,\"transit\":false,\"bus\":true,\"shopping\":true,\"landmarks\":true,\"parks\":true,\"taxi\":true}"
+      },
+      "camera in the detail band over Footscray": {
+        "ok": true,
+        "detail": "{\"lng\":144.8884,\"lat\":-37.7994,\"zoom\":15.77}"
+      },
+      "screenshot": "s4-1280x800-footscray-detail-transit-off.png"
+    },
+    "B": {
+      "the bus file loaded exactly once with both flags on": {
+        "ok": true,
+        "detail": "1 request(s)"
+      },
+      "the loaded bus layers draw before the untick": {
+        "ok": true,
+        "detail": "line null, stops null"
+      },
+      "the untick hides the loaded bus line (C-5's keep-drawing repro)": {
+        "ok": true,
+        "detail": "getLayoutProperty → none"
+      },
+      "the untick hides the bus stops too": {
+        "ok": true,
+        "detail": "getLayoutProperty → none"
+      },
+      "no second fetch after the untick": {
+        "ok": true,
+        "detail": "1 request(s) total"
+      },
+      "stored bus flag survives the untick": {
+        "ok": true,
+        "detail": "{\"streets\":true,\"transit\":false,\"bus\":true,\"shopping\":true,\"landmarks\":true,\"parks\":true,\"taxi\":true}"
+      },
+      "camera in the detail band": {
+        "ok": true,
+        "detail": "{\"lng\":144.8884,\"lat\":-37.7994,\"zoom\":15.77}"
+      }
+    }
+  }
+}

@@ -20,6 +20,14 @@
 // (config.shopping.pinned) are injected into their zoom-15 tiles and replace
 // same-name points nearby.
 //
+// Every store in shopping.json carries `pinned` (boolean, explicit on every
+// entry): true exactly on the owner-pinned places — the config pins without a
+// chain, i.e. the pinned markets (spec decision: Footscray Market, Prahran
+// Market, "any the owner adds"). Config pins WITH a chain (Costco, Panda Mart)
+// are safeguards for the owner-named chains: ordinary entries (pinned false)
+// whose owner-naming flows through `chain`, so every branch of the chain is
+// treated alike, not just the pinned one.
+//
 // Run: node scripts/data/build-detail-tiles.mjs [--out <dir>] [--extract <pmtiles>]
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -229,6 +237,10 @@ log(`candidate tiles: ${tiles.length} (extract header ${header.minLon.toFixed(4)
 const suburbs = loadSuburbs();
 const pins = shopping.pinned.map((pin) => ({ ...pin, tile: tileOf(pin.lng, pin.lat, 15) }));
 const pinTileKey = (t) => `${t[0]}/${t[1]}/${t[2]}`;
+// the owner-pinned places: config pins without a chain (the pinned markets).
+// Chain pins (Costco, Panda Mart) are owner-named through `chain`, so they
+// stay ordinary entries — see the header comment.
+const isOwnerPinned = (pin) => pin.chain === null;
 
 rmSync(outDir, { recursive: true, force: true });
 let fileCount = 0;
@@ -321,10 +333,11 @@ for (const [z, x, y] of tiles) {
   largest = Math.max(largest, pbf.length);
 }
 
-// the pinned places are index entries too (their category comes from the config)
+// the pinned places are index entries too (their category comes from the
+// config); only the owner-pinned places (no chain) carry pinned === true
 for (const pin of pins) {
   const key = `${pin.name}|${pin.lat.toFixed(shopping.dedupeDecimals)}|${pin.lng.toFixed(shopping.dedupeDecimals)}`;
-  indexPlaces.set(key, { category: pin.category, chain: pin.chain, name: pin.name, kind: pin.kind, lng: pin.lng, lat: pin.lat, suburb: suburbOf(suburbs, pin.lng, pin.lat), pinned: true });
+  indexPlaces.set(key, { category: pin.category, chain: pin.chain, name: pin.name, kind: pin.kind, lng: pin.lng, lat: pin.lat, suburb: suburbOf(suburbs, pin.lng, pin.lat), pinned: isOwnerPinned(pin) });
 }
 const stores = [...indexPlaces.values()].sort((a, b) => a.name.localeCompare(b.name) || a.lng - b.lng);
 
@@ -359,7 +372,7 @@ mkdirSync(outDir, { recursive: true });
 writeFileSync(path.join(dataDir, "detail.json"), `${JSON.stringify(metadata, null, 1)}\n`);
 
 const categories = [...new Set(shopping.categories.map((c) => c.category))].sort();
-const shoppingJson = { generated, categories, stores: stores.map(({ pinned, ...store }) => store) };
+const shoppingJson = { generated, categories, stores }; // `pinned` rides along on every store
 const shoppingText = `${JSON.stringify(shoppingJson, null, 1)}\n`;
 writeFileSync(path.join(dataDir, "shopping.json"), shoppingText);
 
@@ -380,5 +393,5 @@ if (stores.length < shopping.minPlaces) throw new Error(`${stores.length} shoppi
 
 log(`tiles written: ${fileCount} of ${tiles.length} candidates; ${totalBytes} bytes; largest ${largest} bytes; ${((Date.now() - started) / 1000).toFixed(1)}s`);
 log(`stops at z${shopping.indexZoom}: ${JSON.stringify(stopCounts)}`);
-log(`shopping.json: ${stores.length} places, ${Buffer.byteLength(shoppingText)} bytes; categories: ${categories.join(", ")}`);
+log(`shopping.json: ${stores.length} places, ${Buffer.byteLength(shoppingText)} bytes; pinned: ${stores.filter((s) => s.pinned).length}; categories: ${categories.join(", ")}`);
 log(`counts: ${JSON.stringify(counts)}`);

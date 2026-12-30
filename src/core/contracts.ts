@@ -212,8 +212,6 @@ export const DATA = {
   metadata: "/data/metadata.json",
   water: "/data/water.geojson",
   parks: "/data/parks.geojson",
-  streets: "/data/streets",
-  stations: "/data/stations.geojson",
   rent: "/data/rent.json",
   /** detail tiles root; tiles live at `${detail}/{z}/{x}/{y}.pbf`, fetched through
    * the `urbanica-tiles` protocol (CONTRACTS-DETAIL §4) */

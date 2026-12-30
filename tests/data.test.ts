@@ -6,9 +6,7 @@
  * (src/core/contracts.ts `DATA`, docs/SPEC.md "Data" and "Technology":
  * files under 25 MiB, credited sources).
  */
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import Pbf from "pbf";
-import { VectorTile } from "@mapbox/vector-tile";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { DATA, rentData } from "../src/core/contracts";
 
@@ -113,80 +111,16 @@ describe("rent", () => {
 	});
 });
 
-describe("street tiles (retired by the detail set — both states asserted, never skipped)", () => {
+describe("street tiles (retired by the detail set)", () => {
 	/**
-	 * Two acceptable states, both asserted in full; neither is a skip (the
-	 * central-city-context pattern). The `read()` must stay inside the
-	 * tests: a describe-scope read throws ENOENT during collection once
-	 * the set retires, failing every other gate in this file.
-	 *  - Shipped (until PR #73 retires the set): the CBD street tiles with
-	 *    their metadata contract — every tile decodes with the streets
-	 *    source layer and a class property.
-	 *  - Retired (PR #73: `src/map` reads the published detail set since
-	 *    B's #68, so the CBD street set is dead weight): the retirement
-	 *    must be clean — the whole `public/data/streets/` tree is gone,
-	 *    not half-deleted. Street-detail coverage belongs to the detail
-	 *    gates of tests/e2e/detail.e2e.ts (CONTRACTS-DETAIL §1/§7).
+	 * The CBD-only street set retired with the detail tiles (PR #73); the
+	 * retirement must stay clean — the whole `public/data/streets/` tree is
+	 * gone, not half-deleted — and the constant itself retired with A's
+	 * Session-4 REQUEST (tests/data/ has no reader left). Street-detail
+	 * coverage lives in the detail gates of tests/e2e/detail.e2e.ts
+	 * (CONTRACTS-DETAIL §1/§7).
 	 */
-	const streetsDir = file(`${DATA.streets}`);
-	const shipped = existsSync(`${streetsDir}/metadata.json`);
-	const metadata = () =>
-		read(`${DATA.streets}/metadata.json`) as {
-			layer: string;
-			bounds: number[];
-			minzoom: number;
-			maxzoom: number;
-			tiles: number;
-		};
-
-	it("metadata describes the tiles on disk (or the set is fully retired)", () => {
-		if (!shipped) {
-			expect(
-				existsSync(streetsDir),
-				"public/data/streets/ is retired with the detail set (PR #73) — no half-deleted tree may ship",
-			).toBe(false);
-			return;
-		}
-		const meta = metadata();
-		expect(meta.layer).toBe("streets");
-		expect(meta.bounds).toHaveLength(4);
-		expect(meta.minzoom).toBeLessThanOrEqual(meta.maxzoom);
-		let files = 0;
-		for (let z = meta.minzoom; z <= meta.maxzoom; z++) {
-			for (const x of readdirSync(file(`${DATA.streets}/${z}`)).filter((d) =>
-				/^\d+$/.test(d),
-			)) {
-				files += readdirSync(file(`${DATA.streets}/${z}/${x}`)).filter((f) =>
-					f.endsWith(".pbf"),
-				).length;
-			}
-		}
-		expect(files).toBe(meta.tiles);
-	});
-
-	it("every tile decodes with the streets source layer and class property", () => {
-		if (!shipped) return; // the retirement is gated above
-		const meta = metadata();
-		for (let z = meta.minzoom; z <= meta.maxzoom; z++) {
-			for (const x of readdirSync(file(`${DATA.streets}/${z}`)).filter((d) =>
-				/^\d+$/.test(d),
-			)) {
-				for (const y of readdirSync(file(`${DATA.streets}/${z}/${x}`)).filter((f) =>
-					f.endsWith(".pbf"),
-				)) {
-					const tile = new VectorTile(
-						new Pbf(readFileSync(file(`${DATA.streets}/${z}/${x}/${y}`))),
-					);
-					const layer = tile.layers[meta.layer];
-					expect(layer).toBeDefined();
-					expect(layer.length).toBeGreaterThan(0);
-					for (let i = 0; i < layer.length; i++) {
-						expect(
-							typeof layer.feature(i).properties.class,
-						).toBe("string");
-					}
-				}
-			}
-		}
+	it("the retired set stays fully retired", () => {
+		expect(existsSync(file("public/data/streets")), "no half-deleted streets tree may ship").toBe(false);
 	});
 });
