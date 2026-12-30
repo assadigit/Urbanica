@@ -17,6 +17,14 @@ import { describe, expect, it } from "vitest";
  * that exist on both sides; Agent B's Session-2 constants (taxi, shopping,
  * landmark, road names) extend it when they land — a new detail* constant
  * in theme.ts gets its row here in the same change as its token.
+ *
+ * Session 3 (2026-12-30) added the Session-2 rows: taxi, landmark (dot and
+ * label), shopping (both dot classes) and the road names — every constant
+ * that has a --u-detail-* twin. The Session-2 constants WITHOUT a twin
+ * (detailTaxiOutline, detailTaxiLabel, detailShoppingLabel,
+ * detailTramStopLabel, and the earlier transitTrainCasing) are REQUESTs,
+ * not rows: no DOM swatch reads them, and the mirror must not invent
+ * variables (see docs/progress/C-UI-SHELL.md session 3, REQUEST C-7).
  */
 
 const css = readFileSync(new URL("./tokens.css", import.meta.url), "utf8") as string;
@@ -86,6 +94,16 @@ describe("the legend swatches mirror Agent B's GL paint (theme.ts)", () => {
 		["detailBusStop", "--u-detail-bus-stop"],
 		["transitTram", "--u-detail-tram-line"],
 		["transitBus", "--u-detail-bus-line"],
+		/* Agent B's Session-2 constants (session-3 rows): taxi, landmark,
+		   shopping and the road names — each pairs with the session-1 CSS
+		   variable of the same contract §7 value */
+		["detailTaxi", "--u-detail-taxi"],
+		["detailLandmarkDot", "--u-detail-landmark"],
+		["detailLandmarkLabel", "--u-detail-landmark-label"],
+		["detailShoppingOwner", "--u-detail-shopping-owner"],
+		["detailShoppingOther", "--u-detail-shopping-other"],
+		["detailRoadNameMajor", "--u-detail-road-name-major"],
+		["detailRoadNameMinor", "--u-detail-road-name-minor"],
 	] as const;
 
 	it.each(MIRROR)("%s paints what the legend swatch shows", (constant, cssVariable) => {
