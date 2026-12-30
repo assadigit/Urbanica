@@ -25,8 +25,27 @@ export const landmarkRank = (cls: unknown): number => {
 	return index === -1 ? LANDMARK_CLASS_RANK.length : index;
 };
 
-/** Shopping kinds that are named, by priority; `supermarket` is absent on purpose. */
-export const NAMED_SHOPPING = ["market", "discount_chain", "op_shop", "chemist", "fruit_veg"] as const;
+/**
+ * Shopping kinds that are named, by priority; `supermarket` is absent on
+ * purpose. Round 4: the Iranian and Middle-Eastern grocers lead right after
+ * markets (the owner's priority — a curated, high-value handful), cheap eats
+ * sit after the chemists and before the fruit shops, and the rest of the
+ * newcomer retail kinds follow (CONTRACTS-DETAIL §6).
+ */
+export const NAMED_SHOPPING = [
+	"market",
+	"iranian_grocer",
+	"middle_east_grocer",
+	"discount_chain",
+	"op_shop",
+	"chemist",
+	"cheap_eats",
+	"fruit_veg",
+	"budget_supermarket",
+	"discount_chemist",
+	"printing",
+	"bicycle_shop",
+] as const;
 export const shoppingRank = (kind: unknown): number => (NAMED_SHOPPING as readonly string[]).indexOf(kind as string);
 
 export type StreetCandidate = {

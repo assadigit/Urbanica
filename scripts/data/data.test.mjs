@@ -438,7 +438,14 @@ const namedAs = (place, name) => {
 // metropolitan set carries about two million features): violations, counts
 // per layer, kind and zoom, the stations drawn at zoom 15 for the transit
 // gate below, and the labelled street names for the search-index gate.
-const chainNames = config.shopping.chains.map((c) => c.name);
+// A shopping brand is a configured chain of any of the three brand lists
+// (CONTRACTS-DETAIL §2.8: discount chains, budget supermarkets, discount
+// chemists — the Round 4 kinds carry their matched brand too).
+const allowedBrands = [
+  ...config.shopping.chains.map((c) => c.name),
+  ...(config.shopping.budgetSupermarkets ?? []),
+  ...(config.shopping.discountChemists ?? []),
+];
 const tilePass = (() => {
   const bad = { decode: [], layer: [], zoom14: [], property: [], value: [], kind: [], geometry: [], name: [], brand: [], empty: [], file: [] };
   const counts = {};
@@ -488,7 +495,7 @@ const tilePass = (() => {
         bump(perZoom, `${z}:${name}.${kind}`);
         if ((name === "landmarks" || name === "shopping" || kind === "station") && (typeof properties.name !== "string" || properties.name.trim() === "")) bad.name.push(`${id}: no name`);
         if (name === "roads" && ["freeway", "arterial", "street"].includes(kind) && typeof properties.name === "string") streetNames.add(normName(properties.name));
-        if (name === "shopping" && "brand" in properties && !chainNames.includes(properties.brand)) bad.brand.push(`${id}: brand ${JSON.stringify(properties.brand)}`);
+        if (name === "shopping" && "brand" in properties && !allowedBrands.includes(properties.brand)) bad.brand.push(`${id}: brand ${JSON.stringify(properties.brand)}`);
         if (name === "shopping" && "pinned" in properties && properties.pinned !== "true") bad.value.push(`${id}: pinned = ${properties.pinned}`);
         if (z === 14 && name === "stops" && kind !== "station") bad.zoom14.push(`${id}: stop at zoom 14`);
         if (z === 15 && name === "stops" && kind === "station" && typeof properties.name === "string") {
@@ -670,9 +677,11 @@ describe("public/data/shopping.json (CONTRACTS-DETAIL §4)", () => {
       if (!place.id.startsWith(`shop-${place.kind}-`)) problems.push(`${id}: id/kind`);
       if (typeof place?.name !== "string" || place.name.trim() === "") problems.push(`${id}: name`);
       if (place?.brand !== null && typeof place.brand !== "string") problems.push(`${id}: brand`);
-      // a brand is always a configured chain (CONTRACTS-DETAIL §2.7); a variety store that is not a
-      // configured chain is a discount_chain without a brand (§2.8) — see REQUEST in docs/progress/A-DETAIL.md
-      if (place?.brand !== null && !chainNames.includes(place.brand)) problems.push(`${id}: brand ${place.brand}`);
+      // a brand is always a configured chain — discount chains, budget
+      // supermarkets or discount chemists (CONTRACTS-DETAIL §2.8); a variety
+      // store that is not a configured chain is a discount_chain without a
+      // brand — see REQUEST in docs/progress/A-DETAIL.md
+      if (place?.brand !== null && !allowedBrands.includes(place.brand)) problems.push(`${id}: brand ${place.brand}`);
       if (typeof place?.lng !== "number" || typeof place?.lat !== "number") problems.push(`${id}: coordinates`);
       if (typeof place?.pinned !== "boolean") problems.push(`${id}: pinned`);
     });
@@ -700,6 +709,28 @@ describe("public/data/shopping.json (CONTRACTS-DETAIL §4)", () => {
     const outside = places.filter((p) => !pointInPolygons([p.lng, p.lat], metroPolygons)).map((p) => `${p.name} ${p.lng},${p.lat}`);
     expect(outside).toEqual([]);
   });
+
+  it("carries the Round 4 newcomer retail kinds at scale (CONTRACTS-DETAIL §12; metropolitan only)", () => {
+    if (!metropolitan) return;
+    // counted on the shopping index (unique places), not detail.json's raw
+    // feature counts — a place on a tile edge is a feature twice
+    const byKind = {};
+    for (const p of places) byKind[p.kind] = (byKind[p.kind] ?? 0) + 1;
+    // Gates from the measured 30 December 2026 build, each a floor under the
+    // verified yield — not the recon's raw Overpass element counts, which
+    // double-count a POI mapped as both node and way (the recon's own
+    // caveat): the tile pipeline's 165 budget supermarkets are the true
+    // unique count (every ALDI/Foodworks-named supermarket poi in the tiles
+    // matches; ALDI's recon low end, 114, is exactly our 115).
+    expect(byKind.cheap_eats ?? 0, "cheap eats (fast food, food courts)").toBeGreaterThan(2700);
+    expect(byKind.budget_supermarket ?? 0, "budget supermarkets (ALDI, Foodworks)").toBeGreaterThan(150);
+    expect(byKind.discount_chemist ?? 0, "discount chemists").toBeGreaterThan(190);
+    expect(byKind.middle_east_grocer ?? 0, "Middle-Eastern grocers (reviewed matches)").toBeGreaterThan(35);
+    expect(byKind.iranian_grocer ?? 0, "Iranian grocers (pipeline; the curated list lands with the curation PR)").toBeGreaterThan(0);
+    expect(byKind.printing ?? 0, "printing and copy shops").toBeGreaterThan(100);
+    expect(byKind.bicycle_shop ?? 0, "bicycle shops").toBeGreaterThan(150);
+    expect(byKind.op_shop ?? 0, "op shops incl. the chain-list recoveries").toBeGreaterThan(250);
+  });
 });
 
 describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
@@ -707,7 +738,7 @@ describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
   const kinds = index.kinds;
   const entries = index.entries;
   const streetKinds = new Set(["freeway", "arterial", "street"]);
-  const shoppingKinds = new Set(["supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg"]);
+  const shoppingKinds = new Set(["supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg", "cheap_eats", "budget_supermarket", "discount_chemist", "middle_east_grocer", "iranian_grocer", "printing", "bicycle_shop"]);
   const landmarkKinds = new Set(["hospital", "library", "stadium", "museum", "zoo", "monument", "attraction", "university", "arts_centre", "gallery"]);
   const waterKinds = new Set(["river", "canal", "basin", "water"]);
   const countByKind = {};
@@ -788,8 +819,8 @@ describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
     }
   });
 
-  it("lists the contract's kinds exactly — 27, or 28 with bus stops — and none missing by default", () => {
-    const base = ["freeway", "arterial", "street", "station", "tram_stop", "taxi_rank", "supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg", "hospital", "library", "stadium", "museum", "zoo", "monument", "attraction", "university", "arts_centre", "gallery", "park", "river", "canal", "basin", "water"];
+  it("lists the contract's kinds exactly — 34, or 35 with bus stops — and none missing by default", () => {
+    const base = ["freeway", "arterial", "street", "station", "tram_stop", "taxi_rank", "supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg", "cheap_eats", "budget_supermarket", "discount_chemist", "middle_east_grocer", "iranian_grocer", "printing", "bicycle_shop", "hospital", "library", "stadium", "museum", "zoo", "monument", "attraction", "university", "arts_centre", "gallery", "park", "river", "canal", "basin", "water"];
     expect(kinds, "kinds in the contract's order").toEqual(config.search.includeBusStops ? [...base.slice(0, 6), "bus_stop", ...base.slice(6)] : base);
     if (config.search.includeBusStops) expect(countByKind.bus_stop ?? 0).toBeGreaterThan(0);
     else expect(countByKind.bus_stop ?? 0, "no bus stops by default").toBe(0);

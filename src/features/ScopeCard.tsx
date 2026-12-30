@@ -310,6 +310,33 @@ export function MapLegend() {
 					<LegendRow entry="supermarket" swatch={<Swatch kind="dot" color={theme.supermarketDot} />} note={t("legend.supermarketNote")}>
 						{t("legend.supermarket")}
 					</LegendRow>
+
+					{/* Round 4 — the newcomer retail rows (CONTRACTS-DETAIL §6–§7):
+					    practical, money-saving places. The curated grocers keep
+					    pin shapes (a handful each); the high-count kinds are
+					    dots, and every note says what the kind means for a
+					    newcomer. */}
+					<LegendRow entry="cheap-eats" swatch={<Swatch kind="dot" color={theme.cheapEatsDot} second={halo} />} note={t("legend.cheapEatsNote")}>
+						{t("legend.cheapEats")}
+					</LegendRow>
+					<LegendRow entry="budget-supermarket" swatch={<Swatch kind="dot" color={theme.budgetSupermarketDot} second={halo} />} note={t("legend.budgetSupermarketNote")}>
+						{t("legend.budgetSupermarket")}
+					</LegendRow>
+					<LegendRow entry="discount-chemist" swatch={<Swatch kind="pin" color={theme.discountChemistPin} />} note={t("legend.discountChemistNote")}>
+						{t("legend.discountChemist")}
+					</LegendRow>
+					<LegendRow entry="middle-east-grocer" swatch={<Swatch kind="pin" color={theme.middleEastGrocerPin} />} note={t("legend.middleEastGrocerNote")}>
+						{t("legend.middleEastGrocer")}
+					</LegendRow>
+					<LegendRow entry="iranian-grocer" swatch={<Swatch kind="pin" color={theme.iranianGrocerPin} />} note={t("legend.iranianGrocerNote")}>
+						{t("legend.iranianGrocer")}
+					</LegendRow>
+					<LegendRow entry="printing" swatch={<Swatch kind="pin" color={theme.printingPin} />} note={t("legend.printingNote")}>
+						{t("legend.printing")}
+					</LegendRow>
+					<LegendRow entry="bicycle-shop" swatch={<Swatch kind="pin" color={theme.bicycleShopPin} />}>
+						{t("legend.bicycleShop")}
+					</LegendRow>
 				</LegendGroup>
 			</div>
 			</div>

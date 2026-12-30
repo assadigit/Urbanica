@@ -152,6 +152,21 @@ export const theme = {
 	/** supermarkets: plain dots, never named */
 	supermarketDot: "#585e6a",
 	/**
+	 * Round 4 — the newcomer retail kinds (CONTRACTS-DETAIL §7.1). The
+	 * high-count kinds are dots named from zoom 15.5 (the fruit_veg pattern,
+	 * never pins — 2,800 pins would end the calm map); the curated, low-count,
+	 * high-value kinds are pins: the Middle-Eastern grocers in a muted crimson
+	 * and the Iranian grocers in saffron (the owner's priority, visibly its
+	 * own colour).
+	 */
+	cheapEatsDot: "#d97706",
+	budgetSupermarketDot: "#3a6b9c",
+	discountChemistPin: "#6b4fa0",
+	middleEastGrocerPin: "#9f3b3b",
+	iranianGrocerPin: "#c79127",
+	printingPin: "#756a58",
+	bicycleShopPin: "#3d7a68",
+	/**
 	 * "Outside metropolitan Melbourne" lock marker and text — 6.11:1 on the white pill
 	 * it sits on and 5.35:1 on the regional fill beneath (the amendment's
 	 * #6b7280 measured 4.83 on white but 4.23 on the regional tone); sparse,

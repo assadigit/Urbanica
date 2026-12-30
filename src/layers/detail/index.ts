@@ -273,15 +273,28 @@ export const STOP_MIN_ZOOM = {
 export const LANDMARK_MIN_ZOOM = 14;
 /** Shopping: pins from 15, fruit-vegetable shops and supermarkets from 16 (§6). */
 export const SHOPPING_MIN_ZOOM = { pin: 15, dot: 16 } as const;
+/**
+ * The Round 4 high-count retail kinds draw as coloured dots from zoom 15.5
+ * and are named from 15.5 (the fruit_veg pattern — never pins: 2,800 cheap
+ * eats as pins would end the calm map).
+ */
+export const SHOPPING_NEWCOMER_DOT_MIN_ZOOM = 15.5;
 /** The kinds drawn as pins (named from 15.5). */
 export const SHOPPING_PIN_KINDS = [
 	"market",
 	"discount_chain",
 	"op_shop",
 	"chemist",
+	"discount_chemist",
+	"middle_east_grocer",
+	"iranian_grocer",
+	"printing",
+	"bicycle_shop",
 ] as const;
 /** The kinds drawn as dots from zoom 16: fruit_veg is named, supermarket never is. */
 export const SHOPPING_DOT_KINDS = ["fruit_veg", "supermarket"] as const;
+/** The Round 4 kinds drawn as named dots from zoom 15.5 (§6). */
+export const SHOPPING_NEWCOMER_DOT_KINDS = ["cheap_eats", "budget_supermarket"] as const;
 
 /** A dot with a white halo, growing with zoom between `z` and `z + 2`. */
 const halo = (
@@ -394,7 +407,17 @@ export const detailPointLayers = (tiles: DetailTiles): CircleLayerSpecification[
 						theme.discountPin,
 						"op_shop",
 						theme.opShopPin,
+						"chemist",
 						theme.chemistPin,
+						"discount_chemist",
+						theme.discountChemistPin,
+						"middle_east_grocer",
+						theme.middleEastGrocerPin,
+						"iranian_grocer",
+						theme.iranianGrocerPin,
+						"printing",
+						theme.printingPin,
+						theme.bicycleShopPin,
 					],
 					SHOPPING_MIN_ZOOM.pin,
 				),
@@ -420,6 +443,34 @@ export const detailPointLayers = (tiles: DetailTiles): CircleLayerSpecification[
 						"circle-radius": zoomInterp(SHOPPING_MIN_ZOOM.dot, 2.5, SHOPPING_MIN_ZOOM.dot + 1, 3),
 					},
 					SHOPPING_MIN_ZOOM.dot,
+				),
+				// Round 4: the high-count newcomer kinds — cheap eats and
+				// budget supermarkets — are named dots from zoom 15.5 (the
+				// fruit_veg pattern, a lighter threshold: newcomers look for
+				// these on every street)
+				circle(
+					"detail-cheap-eats-dot",
+					"shopping",
+					isKind("cheap_eats"),
+					{
+						"circle-color": theme.cheapEatsDot,
+						"circle-stroke-color": theme.stationDotCasing,
+						"circle-stroke-width": 1,
+						"circle-radius": zoomInterp(SHOPPING_NEWCOMER_DOT_MIN_ZOOM, 2, SHOPPING_NEWCOMER_DOT_MIN_ZOOM + 1, 2.5),
+					},
+					SHOPPING_NEWCOMER_DOT_MIN_ZOOM,
+				),
+				circle(
+					"detail-budget-supermarket-dot",
+					"shopping",
+					isKind("budget_supermarket"),
+					{
+						"circle-color": theme.budgetSupermarketDot,
+						"circle-stroke-color": theme.stationDotCasing,
+						"circle-stroke-width": 1,
+						"circle-radius": zoomInterp(SHOPPING_NEWCOMER_DOT_MIN_ZOOM, 2.5, SHOPPING_NEWCOMER_DOT_MIN_ZOOM + 1, 3),
+					},
+					SHOPPING_NEWCOMER_DOT_MIN_ZOOM,
 				),
 			]
 		: []),
@@ -451,6 +502,8 @@ export const detailLayerIds = {
 		"detail-shopping-pin-core",
 		"detail-fruit-veg-dot",
 		"detail-supermarket-dot",
+		"detail-cheap-eats-dot",
+		"detail-budget-supermarket-dot",
 	],
 } as const;
 

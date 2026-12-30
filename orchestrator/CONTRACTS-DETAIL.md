@@ -71,13 +71,13 @@ The browser draws stops other than stations, and the whole `shopping` layer, fro
 | `parks` | Polygon | `kind`, `name`? | `park` · `garden` · `playground` · `recreation_ground` · `golf_course` · `nature_reserve` · `wood` |
 | `stops` | Point | `kind`, `name`? | `station` · `tram_stop` · `bus_stop` · `taxi_rank` |
 | `landmarks` | Point | `class`, `name` | `museum` · `stadium` · `gallery` · `attraction` · `arts_centre` · `monument` · `university` · `hospital` · `library` · `zoo` |
-| `shopping` | Point | `kind`, `name`, `brand`?, `pinned`? | `market` · `fruit_veg` · `discount_chain` · `op_shop` · `chemist` · `supermarket` |
+| `shopping` | Point | `kind`, `name`, `brand`?, `pinned`? | `market` · `fruit_veg` · `discount_chain` · `op_shop` · `chemist` · `supermarket` · **Round 4:** `cheap_eats` · `budget_supermarket` · `discount_chemist` · `middle_east_grocer` · `iranian_grocer` · `printing` · `bicycle_shop` |
 
 Rules the data gate enforces (`scripts/data/data.test.mjs`):
 
 - A feature with a layer, property or kind outside the tables above fails the gate. The tables live in `scripts/data/lib/detail-kinds.mjs`; this document and that file are changed together.
 - A `landmarks` feature without a non-empty `name` fails the gate. A `shopping` feature without a `name` fails the gate. Stops may be nameless (most bus stops are); a `station` always has a name.
-- `shopping.brand` is present on a `discount_chain` feature only when a configured chain (`config.city.json` → `shopping.chains`) matched by name (§2.8), and then equals the chain name; a variety store or wholesaler that matched no chain is a `discount_chain` without `brand`. `shopping.pinned` is `"true"` on the injected places of §2.7.
+- `shopping.brand` is present on a `discount_chain` feature only when a configured chain (`config.city.json` → `shopping.chains`) matched by name (§2.8), and then equals the chain name; a variety store or wholesaler that matched no chain is a `discount_chain` without `brand`. **Round 4:** a `budget_supermarket` carries the matched `budgetSupermarkets` brand and a `discount_chemist` the matched `discountChemists` brand; every other kind is brandless. `shopping.pinned` is `"true"` on the injected places of §2.7.
 - Road kinds come from OpenStreetMap's `highway` value through `ROAD_KIND_BY_HIGHWAY`: motorway and its links are `freeway`; trunk, primary, secondary, tertiary and their links are `arterial` (in Australian tagging `trunk` marks major arterials such as King Street and Kings Way, not freeways); residential, unclassified, living_street, pedestrian and road are `street`; service roads and alleys are `lane`; footway, cycleway, path, sidewalk, steps, crossing, track, corridor, pier and bridleway are `footpath`.
 - Rail yards are not drawn: a rail feature with a `service` value (spur, siding, crossover, yard) is dropped.
 - Water polygons keep `water`, `river`, `lake`, `pond`, `reservoir`, `basin` and `canal`; swimming pools are dropped.
@@ -100,11 +100,23 @@ Every `railway=station` point OpenStreetMap carries, deduplicated by name within
 
 ### 2.7 Pinned places
 
-OpenStreetMap does not carry every owner-named place as a point: Footscray Market is a bare building, Prahran Market is an attraction, Costco is a `shop=wholesale` polygon. `config/city.json` → `shopping.pinned` lists them with a `kind` (`market` or `discount_chain`), coordinates and the source of the coordinates. The build injects each pinned place into its zoom-15 tile and removes the OpenStreetMap feature of the same name within 300 m, so a pinned place appears once. The gate fails when a pinned place is missing from `shopping.json` within 300 m of its coordinates, and when any name in `shopping.required` (Costco, Panda Mart, Kmart) has no place in the index.
+OpenStreetMap does not carry every owner-named place as a point: Footscray Market is a bare building, Prahran Market is an attraction, Costco is a `shop=wholesale` polygon. `config/city.json` → `shopping.pinned` lists them with a `kind` (`market`, `discount_chain` or — Round 4 — `iranian_grocer`, the curated Iranian directory of workstream C), coordinates and the source of the coordinates. The build injects each pinned place into its zoom-15 tile and removes the OpenStreetMap feature of the same name within 300 m, so a pinned place appears once. The gate fails when a pinned place is missing from `shopping.json` within 300 m of its coordinates, and when any name in `shopping.required` (Costco, Panda Mart, Kmart) has no place in the index.
 
-### 2.8 Chain matching
+### 2.8 Chain matching and the Round 4 retail kinds
 
-A shopping point whose `name` equals a configured chain name (case-insensitive), or starts with the chain name followed by a qualifier (`Kmart Chadstone`), is a `discount_chain` with that `brand`, whatever its shop tag — Panda Mart is tagged as a hardware store and Kmart as a department store. A chain's fuel, pharmacy, optical or hearing outlet (`Costco Gasoline`) is not shopping. Without a chain match: `marketplace` → `market`, `greengrocer` → `fruit_veg`, `variety_store` and `wholesale` → `discount_chain`, `charity` and `second_hand` → `op_shop`, `pharmacy` → `chemist`, `supermarket` → `supermarket`. Department stores that are not a configured chain are not affordable shopping and are dropped.
+A shopping point whose `name` equals a configured chain name (case-insensitive), or starts with the chain name followed by a qualifier (`Kmart Chadstone`), is a `discount_chain` with that `brand`, whatever its shop tag — Panda Mart is tagged as a hardware store and Kmart as a department store. A chain's fuel, pharmacy, optical or hearing outlet (`Costco Gasoline`) is not shopping. An op-shop chain (`shopping.opShopChains`: Vinnies, St Vincent de Paul, Salvos, Salvation Army, Savers, Red Cross, Australian Red Cross, RSPCA, Uniquely) matched the same way is an `op_shop` — the round's fix for the Vinnies and Salvos outlets the `variety_store` tag read as discount chains.
+
+The Round 4 retail kinds are matched in `shoppingKind()` in this order, before the table below:
+
+1. `iranian_grocer` — a poi of a grocer kind (`shopping.meGrocers.poiKinds`) whose name matches an `shopping.iranian.keywords` word with boundaries (`\b(persian|iranian|iran|tehran|…)\b`, case-insensitive; "Saffron" is deliberately absent — Thai Saffron and Golden Saffron Indian are real shops — and lives only in the curated list of §2.7). Wins over the Middle-Eastern rule.
+2. `middle_east_grocer` — a poi of a grocer kind whose name contains a `shopping.meGrocers.keywords` word (`middle east`, `halal`, `arab`, `lebanese`, …, `kebab`) and no `negatives` word (`kosher`, `indian`, …, `liquor`). A review pass over the matches is recorded in the round's progress file.
+3. `budget_supermarket` — a `supermarket` named for `shopping.budgetSupermarkets` (ALDI, Foodworks); carries that brand.
+4. `discount_chemist` — a `pharmacy` named for `shopping.discountChemists` (Chemist Warehouse, PharmaSave, Direct Chemist Outlet, Pharmacy 4 Less, Discount Drug Stores, My Chemist); carries that brand.
+5. `cheap_eats` — a poi of kind `fast_food` or `food_court` (named only, like every shopping feature).
+6. `printing` — a poi of kind `copyshop` or `print_shop`, or any poi named for `shopping.printing.brands` (Officeworks).
+7. `bicycle_shop` — a poi of kind `bicycle`.
+
+Without a name or kind match: `marketplace` → `market`, `greengrocer` → `fruit_veg`, `variety_store` and `wholesale` → `discount_chain`, `charity` and `second_hand` → `op_shop`, `pharmacy` → `chemist`, `supermarket` → `supermarket`. Department stores that are not a configured chain are not affordable shopping and are dropped.
 
 ## 3. Transit line files
 
@@ -170,6 +182,8 @@ Thresholds are lower bounds, inclusive. Fractional zooms are allowed (`minzoom` 
 | `landmarks` | 14 | dot; name label from 15.5 |
 | `shopping` market, discount_chain, op_shop, chemist | 15 | pins with names from 15.5 |
 | `shopping` fruit_veg, supermarket | 16 | fruit and vegetable shops are named dots; supermarkets are **plain dots, never named** |
+| `shopping` discount_chemist, middle_east_grocer, iranian_grocer, printing, bicycle_shop | 15 | **Round 4:** pins with names from 15.5 — the curated, low-count, high-value kinds |
+| `shopping` cheap_eats, budget_supermarket | **15.5** | **Round 4:** named dots (the fruit_veg pattern, never pins — 2,800 cheap eats as pins would end the calm map) |
 
 Zoom 16 is overzoom: the zoom-15 tiles are scaled up, nothing else is fetched.
 
@@ -179,7 +193,7 @@ From zoom 15 only the tile `rail` layer (railway, tram) and the stop dots are dr
 
 | Source | id | Layers |
 |---|---|---|
-| detail tiles | `detail` | `detail-freeway-casing` / `-fill`, `detail-arterial-casing` / `-fill`, `detail-street-casing` / `-fill`, `detail-lane-casing` / `-fill`, `detail-footpath-line`, `detail-railway-line`, `detail-railway-break`, `detail-tram-line`, `detail-water-fill`, `detail-waterway-line`, `detail-parks-fill`, `detail-station-dot`, `detail-tram-stop-dot`, `detail-bus-stop-dot`, `detail-taxi-rank-dot`, `detail-landmark-dot`, `detail-shopping-pin`, `detail-shopping-pin-core`, `detail-fruit-veg-dot`, `detail-supermarket-dot` |
+| detail tiles | `detail` | `detail-freeway-casing` / `-fill`, `detail-arterial-casing` / `-fill`, `detail-street-casing` / `-fill`, `detail-lane-casing` / `-fill`, `detail-footpath-line`, `detail-railway-line`, `detail-railway-break`, `detail-tram-line`, `detail-water-fill`, `detail-waterway-line`, `detail-parks-fill`, `detail-station-dot`, `detail-tram-stop-dot`, `detail-bus-stop-dot`, `detail-taxi-rank-dot`, `detail-landmark-dot`, `detail-shopping-pin`, `detail-shopping-pin-core`, `detail-fruit-veg-dot`, `detail-supermarket-dot`, `detail-cheap-eats-dot`, `detail-budget-supermarket-dot` |
 | train lines | `transit-train` | `transit-train-metro`, `transit-train-vline` (dashed) |
 | tram lines | `transit-tram` | `transit-tram-line` |
 | bus lines | `transit-bus` | `transit-bus-line` (only while the switch is on) |
@@ -220,6 +234,13 @@ These tokens live in `src/map/theme.ts` (committed with this contract). C's lege
 | `chemistPin` | `#0e7490` | chemist pin |
 | `fruitVegDot` | `#5c8f3e` | fruit and vegetable shop dot |
 | `supermarketDot` | `#585e6a` | supermarket plain dot |
+| `cheapEatsDot` | `#d97706` | **Round 4** cheap eats dot (fast food, food courts), named from 15.5 |
+| `budgetSupermarketDot` | `#3a6b9c` | **Round 4** budget supermarket dot (ALDI, Foodworks), named from 15.5 |
+| `discountChemistPin` | `#6b4fa0` | **Round 4** discount chemist pin |
+| `middleEastGrocerPin` | `#9f3b3b` | **Round 4** Middle-Eastern grocer pin |
+| `iranianGrocerPin` | `#c79127` | **Round 4** Iranian grocer pin (saffron) |
+| `printingPin` | `#756a58` | **Round 4** printing / Officeworks pin |
+| `bicycleShopPin` | `#3d7a68` | **Round 4** bicycle shop pin |
 
 Line opacities: train 0.55, tram 0.6, bus 0.45; the train and tram opacities are multiplied by a fade that is 1 up to zoom 13.5 and 0 at 15 (§6), the bus opacity is not. Line widths at zoom 12 → 14: train 1.5 → 3, tram 1 → 2, bus 0.8 → 1.5.
 
@@ -286,7 +307,7 @@ Loading (Agent B, `src/map/data.ts`):
 | Asset budget | `tests/assets-budget.test.ts` | more than 15,000 files under `public/data/`; `public/data/detail/**` over 70 MB or any file over 1 MB; `public/data/transit/**` over 3 MB or any file over 1 MB; a zoom outside 14–15 under `public/data/detail/`; `detail.json.tiles` or `.bytes` disagreeing with the files |
 | Tile content | `scripts/data/data.test.mjs` | a layer, property or kind outside §2; a landmark or shopping feature without a name; metadata disagreeing with the files |
 | Transit data | `scripts/data/data.test.mjs` | fewer than 18 train lines, 24 tram routes or 500 bus routes; a rail-replacement route in the train file; geometry outside `transit.json.bounds`; stop counts more than 10 % away from the GTFS feed |
-| Shopping index | `scripts/data/data.test.mjs` | a pinned place or a name in `shopping.required` missing (§2.7); fewer than 1,800 places for the metropolitan build; a place outside the metropolis |
+| Shopping index | `scripts/data/data.test.mjs` | a pinned place or a name in `shopping.required` missing (§2.7); fewer than 1,800 places for the metropolitan build; a place outside the metropolis; **Round 4 (metropolitan only, counted on the index's unique places):** fewer than 2,700 `cheap_eats`, 150 `budget_supermarket`, 190 `discount_chemist`, 35 `middle_east_grocer`, 1 `iranian_grocer` (the pipeline's own; the curated directory raises this), 100 `printing`, 150 `bicycle_shop` or 250 `op_shop` places — floors under the measured 30 December 2026 yields (2,819 · 165 · 213 · 39 · 4 · 111 · 166 · 275), which sit below the recon's raw Overpass element counts because a POI mapped as both node and way counts twice there and once here |
 | Protocol handler | `src/map/protocol.test.ts` | an HTML or 404 answer is not turned into an empty tile |
 | Road hierarchy | `tests/e2e/detail.e2e.ts` | at zoom 15 a freeway is not wider than a street, or a street not wider than a lane |
 | Transit rendering | `tests/e2e/detail.e2e.ts` | no train line at zoom 12; a missing station label, tram-stop or bus-stop dot at the contract zooms; bus routes drawn with the switch off; any console error |
@@ -314,17 +335,17 @@ Fixture facts the lanes may test against: Southern Cross Station (`station`, nam
 The search-everything round: the search box offers every named feature on the map, not just suburbs. `scripts/data/build-search-index.mjs` derives the index from the files on disk — the detail tile set of §2, `parks.geojson`, `water.geojson` and `suburbs.geojson` — so it runs after the detail build (`build-all.mjs` orders it there) and needs no network. Its knob is `config/city.json` → `search` (`includeBusStops`, off by default; the `--bus-stops` flag turns bus stops on for one run). The browser fetches it through `fetchDataJson(DATA.searchIndex)` on the **first search focus only** — never on the opening view, which the budget and e2e gates hold to no extra requests — and fails closed to suburb-only search when the file is missing or malformed.
 
 ```json
-{"v":2,"generated":"<iso>","source":{"id":"urbanica-search-index","title":"Searchable index of every named feature on the Urbanica map — streets, shops, stops, landmarks, parks and water — derived from the detail tile set, parks and water geography products","derivedFrom":["public/data/detail","public/data/parks.geojson","public/data/water.geojson","public/data/suburbs.geojson"],"licence":"ODbL 1.0 (OpenStreetMap contributors) and Vicmap (parks, water, localities)"},"kinds":["freeway","arterial","street","station","tram_stop","taxi_rank","supermarket","discount_chain","market","op_shop","chemist","fruit_veg","hospital","library","stadium","museum","zoo","monument","attraction","university","arts_centre","gallery","park","river","canal","basin","water"],"near":["Ardeer","Epping",…],"streets":["Esmond Street","Flinders Street",…],"entries":[["Collins Street",2,144.9612,-37.8167,195],["Costco",7,144.799,-37.7697,284,0,"Costco"]]}
+{"v":2,"generated":"<iso>","source":{"id":"urbanica-search-index","title":"Searchable index of every named feature on the Urbanica map — streets, shops, stops, landmarks, parks and water — derived from the detail tile set, parks and water geography products","derivedFrom":["public/data/detail","public/data/parks.geojson","public/data/water.geojson","public/data/suburbs.geojson"],"licence":"ODbL 1.0 (OpenStreetMap contributors) and Vicmap (parks, water, localities)"},"kinds":["freeway","arterial","street","station","tram_stop","taxi_rank","supermarket","discount_chain","market","op_shop","chemist","fruit_veg","cheap_eats","budget_supermarket","discount_chemist","middle_east_grocer","iranian_grocer","printing","bicycle_shop","hospital","library","stadium","museum","zoo","monument","attraction","university","arts_centre","gallery","park","river","canal","basin","water"],"near":["Ardeer","Epping",…],"streets":["Esmond Street","Flinders Street",…],"entries":[["Collins Street",2,144.9612,-37.8167,195],["Costco",7,144.799,-37.7697,284,0,"Costco"]]}
 ```
 
-- An entry is `[name, kindIndex, lng, lat, nearIndex]` for streets, `[name, kindIndex, lng, lat, nearIndex, streetIndex]` for places, and one field longer (`brand`) for shopping places that carry one: `kinds[kindIndex]` is the entry's kind (the 27 listed; 28 with `bus_stop` after `taxi_rank` when the build includes them), `lng`/`lat` the anchor rounded to 4 decimals, `near[nearIndex]` the suburb the anchor lies in (`-1` outside every suburb), `streets[streetIndex]` the nearest labelled street within 500 m of the anchor (`-1` when none — the address line falls back to the suburb alone), and `brand` present only on shopping entries that carry one. Entries sort by `kindIndex`, then `name`.
+- An entry is `[name, kindIndex, lng, lat, nearIndex]` for streets, `[name, kindIndex, lng, lat, nearIndex, streetIndex]` for places, and one field longer (`brand`) for shopping places that carry one: `kinds[kindIndex]` is the entry's kind (the 34 listed — 27 plus the seven Round 4 retail kinds `cheap_eats`, `budget_supermarket`, `discount_chemist`, `middle_east_grocer`, `iranian_grocer`, `printing`, `bicycle_shop` after `fruit_veg`; 35 with `bus_stop` after `taxi_rank` when the build includes them), `lng`/`lat` the anchor rounded to 4 decimals, `near[nearIndex]` the suburb the anchor lies in (`-1` outside every suburb), `streets[streetIndex]` the nearest labelled street within 500 m of the anchor (`-1` when none — the address line falls back to the suburb alone), and `brand` present only on shopping entries that carry one. Entries sort by `kindIndex`, then `name`.
 - Every labelled street segment goes into a 0.01° grid (about 1.1 km); a place's `streetIndex` is the nearest segment's street within 500 m — the address line reads in the Australian form, "shop, street, suburb VIC" (Flinders Street station sits on Flinders Street; Royal Botanic Gardens on Alexandra Avenue).
 - Streets are the labelled road kinds only — `freeway`, `arterial`, `street` (lanes and footpaths are never labelled on the map, so their names are not visibly present and not searchable). A street name, normalized for case, hyphen spacing and runs of spaces, is one entry: every tile contributes the midpoint of the longest way of that name weighted by its in-tile metres, the points are greedily clustered at 2 km, and the heaviest cluster's weighted centroid is the anchor (so "Collins Street" lands in the CBD, not beside a namesake lane in a suburb).
 - Places (stops, landmarks, shopping) deduplicate by kind, normalized name and a 3-decimal cell, so a feature drawn at zooms 14 and 15 is one entry — the index counts therefore sit below `detail.json`'s raw feature counts (246 stations, 1,120 landmarks, 2,456 shopping places against 341, 1,783 and 2,775 on 30 December 2026). Water and parks keep one entry per name — a river spans hundreds of tiles — with the largest polygon carrying the anchor, and `water.geojson` fills only the names absent from the tile water (Port Phillip Bay and Western Port Bay come from there).
 
 The gate (`scripts/data/data.test.mjs`) fails when:
 
-- `v` is not 2, `streets` is not a distinct array of non-empty names, or `kinds` is not exactly the list above (28 with `bus_stop` in the stops group when the build includes them);
+- `v` is not 2, `streets` is not a distinct array of non-empty names, or `kinds` is not exactly the list above (34 kinds, 35 with `bus_stop` in the stops group when the build includes them);
 - an entry is not 5, 6 or 7 fields with the shape above: a non-string name, a `kindIndex` outside `kinds`, coordinates finer than 4 decimals, coordinates outside the detail bbox plus one fringe tile or outside the metropolitan coverage (the Vicmap parks reach beyond the bbox into the Yarra Ranges), a `nearIndex` that is neither `-1` nor an index into `near`, a `streetIndex` on a street entry, a `streetIndex` that is neither `-1` nor an index into `streets` on a place entry, or an empty `brand` or a `brand` on a non-shopping kind;
 - a `near` name is not a locality of `suburbs.geojson`, or a name appears twice in `near`;
 - a labelled street name the tiles carry is missing from the index, a street name appears twice (streets are deduplicated by name globally), or a water name appears twice;

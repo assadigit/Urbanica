@@ -178,10 +178,23 @@ export type TransitLineProps = {
 	operator: "metro" | "vline" | "ptv";
 	routes: string[];
 };
-/** one entry of public/data/shopping.json places (CONTRACTS-DETAIL §4) */
+/** one entry of public/data/shopping.json places (CONTRACTS-DETAIL §4; the Round 4 retail kinds extend the union) */
 export type ShoppingPlace = {
 	id: string;
-	kind: "market" | "fruit_veg" | "discount_chain" | "op_shop" | "chemist" | "supermarket";
+	kind:
+		| "market"
+		| "fruit_veg"
+		| "discount_chain"
+		| "op_shop"
+		| "chemist"
+		| "supermarket"
+		| "cheap_eats"
+		| "budget_supermarket"
+		| "discount_chemist"
+		| "middle_east_grocer"
+		| "iranian_grocer"
+		| "printing"
+		| "bicycle_shop";
 	name: string;
 	brand: string | null;
 	lng: number;

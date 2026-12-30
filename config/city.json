@@ -268,8 +268,134 @@
       },
       {
         "name": "Dimmeys"
+      },
+      {
+        "name": "Best & Less"
+      },
+      {
+        "name": "Daiso"
+      },
+      {
+        "name": "Miniso"
+      },
+      {
+        "name": "Typo"
       }
     ],
+    "opShopChains": [
+      "Vinnies",
+      "St Vincent de Paul",
+      "Salvos",
+      "Salvation Army",
+      "Savers",
+      "Red Cross",
+      "Australian Red Cross",
+      "RSPCA",
+      "Uniquely"
+    ],
+    "budgetSupermarkets": [
+      "ALDI",
+      "Foodworks"
+    ],
+    "discountChemists": [
+      "Chemist Warehouse",
+      "PharmaSave",
+      "Direct Chemist Outlet",
+      "Pharmacy 4 Less",
+      "Discount Drug Stores",
+      "My Chemist"
+    ],
+    "cheapEats": {
+      "poiKinds": [
+        "fast_food",
+        "food_court"
+      ]
+    },
+    "meGrocers": {
+      "poiKinds": [
+        "supermarket",
+        "convenience",
+        "grocery",
+        "deli",
+        "butcher",
+        "bakery",
+        "greengrocer",
+        "seafood",
+        "frozen_food"
+      ],
+      "keywords": [
+        "middle east",
+        "halal",
+        "arab",
+        "lebanese",
+        "syrian",
+        "palestin",
+        "jordan",
+        "iraqi",
+        "yemen",
+        "qatar",
+        "kuwait",
+        "bahrain",
+        "oman",
+        "egypt",
+        "moroc",
+        "afghan",
+        "turkish",
+        "kebab"
+      ],
+      "negatives": [
+        "kosher",
+        "indian",
+        "pakistani",
+        "bengali",
+        "chinese",
+        "vietnamese",
+        "thai",
+        "indonesian",
+        "malaysian",
+        "wine",
+        "liquor"
+      ]
+    },
+    "iranian": {
+      "keywords": [
+        "persian",
+        "iranian",
+        "iran",
+        "tehran",
+        "shiraz",
+        "isfahan",
+        "esfahan",
+        "mashhad",
+        "tabriz",
+        "persepolis",
+        "cyrus",
+        "darius",
+        "zereshk",
+        "barbari",
+        "sangak",
+        "lavash",
+        "ghormeh",
+        "fesenjan",
+        "koobideh",
+        "joojeh",
+        "parsi"
+      ]
+    },
+    "printing": {
+      "poiKinds": [
+        "copyshop",
+        "print_shop"
+      ],
+      "brands": [
+        "Officeworks"
+      ]
+    },
+    "bicycle": {
+      "poiKinds": [
+        "bicycle"
+      ]
+    },
     "pinned": [
       {
         "name": "Footscray Market",

@@ -127,7 +127,12 @@ export function PointLabels({ owner, layers, rank, className, max = MAX_POINTS, 
 const STATION_LAYERS = ["detail-station-dot"];
 const LANDMARK_LAYERS = ["detail-landmark-dot"];
 /** Supermarkets are never named: the pass reads only the pin and fruit-vegetable layers, never detail-supermarket-dot. */
-const SHOPPING_LAYERS = ["detail-shopping-pin", "detail-fruit-veg-dot"];
+const SHOPPING_LAYERS = [
+	"detail-shopping-pin",
+	"detail-fruit-veg-dot",
+	"detail-cheap-eats-dot",
+	"detail-budget-supermarket-dot",
+];
 const stationRank = () => 0;
 const landmarkPriority = (p: Record<string, unknown>) => landmarkRank(p.class);
 const shoppingPriority = (p: Record<string, unknown>) => shoppingRank(p.kind);

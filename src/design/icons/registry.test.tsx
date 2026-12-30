@@ -29,6 +29,6 @@ describe("icon registry", () => {
 		   kind set (one per data-contract kind, plus placeFallback and suburb
 		   — src/features/searchIndex.ts kindIconName) — every name is read by a
 		   render call, none is spare. */
-		expect(Object.keys(registry).length).toBeLessThanOrEqual(45);
+		expect(Object.keys(registry).length).toBeLessThanOrEqual(52);
 	});
 });

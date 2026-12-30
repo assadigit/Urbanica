@@ -39,6 +39,14 @@ export const en = {
 	"search.type.opShop": "Op shop",
 	"search.type.chemist": "Chemist",
 	"search.type.fruitVeg": "Fruit and vegetable shop",
+	/* Round 4 — the newcomer retail kinds (CONTRACTS-DETAIL §2.2). */
+	"search.type.cheapEats": "Cheap eats",
+	"search.type.budgetSupermarket": "Budget supermarket",
+	"search.type.discountChemist": "Discount chemist",
+	"search.type.middleEastGrocer": "Middle Eastern grocer",
+	"search.type.iranianGrocer": "Iranian grocer",
+	"search.type.printing": "Printing and stationery",
+	"search.type.bicycleShop": "Bicycle shop",
 	"search.type.hospital": "Hospital",
 	"search.type.library": "Library",
 	"search.type.stadium": "Stadium",
@@ -184,6 +192,21 @@ export const en = {
 	"legend.supermarket": "Supermarket",
 	/* CONTRACTS-DETAIL §6: supermarkets are plain dots, never named. */
 	"legend.supermarketNote": "Shown without a name",
+	/* Round 4 — the newcomer retail rows (CONTRACTS-DETAIL §6–§7). The
+	   notes carry the practical newcomer framing, not marketing copy. */
+	"legend.cheapEats": "Cheap eats",
+	"legend.cheapEatsNote": "Fast food and food courts",
+	"legend.budgetSupermarket": "Budget supermarket",
+	"legend.budgetSupermarketNote": "ALDI, Foodworks",
+	"legend.discountChemist": "Discount chemist",
+	"legend.discountChemistNote": "Chemist Warehouse, PharmaSave and similar",
+	"legend.middleEastGrocer": "Middle Eastern grocer",
+	"legend.middleEastGrocerNote": "Halal butchers, bakers and grocers",
+	"legend.iranianGrocer": "Iranian grocer",
+	"legend.iranianGrocerNote": "Persian groceries, sweets and bakeries",
+	"legend.printing": "Printing and stationery",
+	"legend.printingNote": "Officeworks, copy shops",
+	"legend.bicycleShop": "Bicycle shop",
 
 	/* ---- Council index (CONTRACTS §6): read from lgas.geojson ---- */
 	"councils.titleCount": "Councils ({count})",

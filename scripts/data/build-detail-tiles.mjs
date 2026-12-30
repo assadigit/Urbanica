@@ -159,7 +159,6 @@ export function curateTile(mvt) {
     }
   }
   const pois = mvt.layers.pois;
-  const chainNames = shopping.chains.map((c) => c.name);
   if (pois) {
     /**
      * Protomaps emits a poi and its polygon label for the same place, and a
@@ -180,7 +179,7 @@ export function curateTile(mvt) {
     const marketNames = new Set();
     // pass 1 — affordable shopping, markets first
     for (const { p, pt, x, y } of features) {
-      const shop = shoppingKind(p, chainNames);
+      const shop = shoppingKind(p, shopping);
       if (!shop) continue;
       const name = cleanName(p.name);
       if (!name) continue;

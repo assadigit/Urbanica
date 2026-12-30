@@ -49,8 +49,8 @@ export type SearchPlace = {
 	street: string | null;
 };
 
-/** The shopping kinds of the data contract (CONTRACTS-DETAIL §4): the only kinds that carry a brand icon. */
-const SHOPPING_KINDS = new Set(["market", "fruit_veg", "discount_chain", "op_shop", "chemist", "supermarket"]);
+/** The shopping kinds of the data contract (CONTRACTS-DETAIL §4, extended by Round 4): the only kinds that carry a brand icon. */
+const SHOPPING_KINDS = new Set(["market", "fruit_veg", "discount_chain", "op_shop", "chemist", "supermarket", "cheap_eats", "budget_supermarket", "discount_chemist", "middle_east_grocer", "iranian_grocer", "printing", "bicycle_shop"]);
 
 /** True for the kinds that name a place to buy things (a brand can stand in for the name). */
 export function isShoppingKind(kind: string): boolean {
@@ -194,6 +194,13 @@ const KIND_ICONS: Record<string, IconName> = {
 	op_shop: "kindOpShop",
 	chemist: "kindChemist",
 	fruit_veg: "kindFruitVeg",
+	cheap_eats: "kindCheapEats",
+	budget_supermarket: "kindBudgetSupermarket",
+	discount_chemist: "kindDiscountChemist",
+	middle_east_grocer: "kindMiddleEastGrocer",
+	iranian_grocer: "kindIranianGrocer",
+	printing: "kindPrinting",
+	bicycle_shop: "kindBicycleShop",
 	hospital: "kindHospital",
 	library: "kindLibrary",
 	stadium: "kindStadium",
@@ -241,6 +248,13 @@ const KIND_DOTS: Record<string, string> = {
 	op_shop: theme.opShopPin,
 	chemist: theme.chemistPin,
 	fruit_veg: theme.fruitVegDot,
+	cheap_eats: theme.cheapEatsDot,
+	budget_supermarket: theme.budgetSupermarketDot,
+	discount_chemist: theme.discountChemistPin,
+	middle_east_grocer: theme.middleEastGrocerPin,
+	iranian_grocer: theme.iranianGrocerPin,
+	printing: theme.printingPin,
+	bicycle_shop: theme.bicycleShopPin,
 	hospital: theme.landmarkDot,
 	library: theme.landmarkDot,
 	stadium: theme.landmarkDot,

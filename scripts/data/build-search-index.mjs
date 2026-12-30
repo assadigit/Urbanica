@@ -44,7 +44,7 @@ import { CONFIG, ROOT, log, pointInPolygons, readJson, writeJson } from "./lib/s
 const fixture = readJson("public/data/detail.json").fixture === true;
 const includeBusStops = process.argv.includes("--bus-stops") || CONFIG.search.includeBusStops;
 
-/** The kinds of the index, in order (CONTRACTS-DETAIL §14): streets, stops, shopping, landmarks, park, water. */
+/** The kinds of the index, in order (CONTRACTS-DETAIL §14): streets, stops, shopping (the six original kinds plus the Round 4 retail kinds), landmarks, park, water. */
 const KINDS = [
   "freeway",
   "arterial",
@@ -59,6 +59,13 @@ const KINDS = [
   "op_shop",
   "chemist",
   "fruit_veg",
+  "cheap_eats",
+  "budget_supermarket",
+  "discount_chemist",
+  "middle_east_grocer",
+  "iranian_grocer",
+  "printing",
+  "bicycle_shop",
   "hospital",
   "library",
   "stadium",

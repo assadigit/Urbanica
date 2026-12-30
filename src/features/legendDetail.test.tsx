@@ -48,6 +48,14 @@ const SYMBOLS = {
 		["chemist", "chemistPin"],
 		["fruit-veg", "fruitVegDot", "stationDotCasing"],
 		["supermarket", "supermarketDot"],
+		// Round 4 — the newcomer retail kinds (CONTRACTS-DETAIL §2.2, §7.1)
+		["cheap-eats", "cheapEatsDot", "stationDotCasing"],
+		["budget-supermarket", "budgetSupermarketDot", "stationDotCasing"],
+		["discount-chemist", "discountChemistPin"],
+		["middle-east-grocer", "middleEastGrocerPin"],
+		["iranian-grocer", "iranianGrocerPin"],
+		["printing", "printingPin"],
+		["bicycle-shop", "bicycleShopPin"],
 	],
 } as const satisfies Record<string, readonly (readonly [entry: string, token: ThemeToken, second?: ThemeToken])[]>;
 
@@ -75,6 +83,13 @@ const LABELS: Record<string, string> = {
 	chemist: "Chemist",
 	"fruit-veg": "Fruit and vegetable shop",
 	supermarket: "Supermarket",
+	"cheap-eats": "Cheap eats",
+	"budget-supermarket": "Budget supermarket",
+	"discount-chemist": "Discount chemist",
+	"middle-east-grocer": "Middle Eastern grocer",
+	"iranian-grocer": "Iranian grocer",
+	printing: "Printing and stationery",
+	"bicycle-shop": "Bicycle shop",
 };
 
 /** A line symbol is a line swatch, a point a dot or a pin (brief §1; §3.2 V/Line dashed, §6 footpath dashed). */
@@ -101,6 +116,13 @@ const SHAPE: Record<string, string> = {
 	chemist: "pin",
 	"fruit-veg": "dot",
 	supermarket: "dot",
+	"cheap-eats": "dot",
+	"budget-supermarket": "dot",
+	"discount-chemist": "pin",
+	"middle-east-grocer": "pin",
+	"iranian-grocer": "pin",
+	printing: "pin",
+	"bicycle-shop": "pin",
 };
 
 const TITLES: Record<string, string> = {

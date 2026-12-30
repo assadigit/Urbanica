@@ -368,6 +368,66 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
     expect(consoleErrors(page)).toEqual([]);
   });
 
+  // Round 4 (CONTRACTS-DETAIL §2.8, §6): the newcomer retail kinds draw at
+  // the contract's zooms — pins from 15, the high-count dots from 15.5 —
+  // addressed through the places the shipped shopping index actually
+  // carries, so the gate holds wherever the data lives.
+  const shoppingIndex = JSON.parse(readFileSync(new URL("../../public/data/shopping.json", import.meta.url), "utf8")) as {
+    places: { kind: string; name: string; lng: number; lat: number }[];
+  };
+  /** A well-separated place of the kind, so the 300 m box holds one clear answer. */
+  const oneOf = (kind: string) => shoppingIndex.places.find((p) => p.kind === kind);
+  const NEWCOMER_PINS = [
+    ["discount_chemist", "Discount chemist"],
+    ["middle_east_grocer", "Middle Eastern grocer"],
+    ["iranian_grocer", "Iranian grocer"],
+    ["printing", "Printing"],
+    ["bicycle_shop", "Bicycle shop"],
+  ] as const;
+  const NEWCOMER_DOTS = [
+    ["cheap_eats", "Cheap eats"],
+    ["budget_supermarket", "Budget supermarket"],
+  ] as const;
+
+  for (const [kind, label] of NEWCOMER_PINS) {
+    const place = oneOf(kind);
+    // a kind with no place in the shipped index produces no test here; the
+    // data gates (scripts/data/data.test.mjs, §12) enforce the kind's scale
+    if (place) {
+      test(`(i+) a ${label.toLowerCase()} pin named at zoom 15.6`, async ({ page }) => {
+        await openDetailMap(page);
+        const source = (await detailSourceIds(page)).detail ?? "";
+        await setView(page, { lng: place.lng, lat: place.lat, zoom: 15.6 });
+        const found = await waitForRendered(page, { source, sourceLayer: "shopping", kind });
+        expect(found.every((f) => f.layerType === "circle"), `${label} draws as circles`).toBe(true);
+        expect(found.some((f) => f.properties.name === place.name), `${label} "${place.name}" of the index is on screen`).toBe(true);
+        await waitForLabel(page, ".shopping-label", place.name);
+        expect(consoleErrors(page)).toEqual([]);
+      });
+    }
+  }
+
+  for (const [kind, label] of NEWCOMER_DOTS) {
+    const place = oneOf(kind);
+    if (place) {
+      test(`(i+) a ${label.toLowerCase()} dot below its threshold is absent, named above it`, async ({ page }) => {
+        await openDetailMap(page);
+        const source = (await detailSourceIds(page)).detail ?? "";
+        // below 15.5 the newcomer dots do not draw (§6)
+        await setView(page, { lng: place.lng, lat: place.lat, zoom: 15.4 });
+        const box = await boxAround(page, [place.lng, place.lat], 100, 15.4);
+        expect(await rendered(page, { source, sourceLayer: "shopping", kind, box }), `${label} dot below zoom 15.5`).toEqual([]);
+        // from 15.5 the dot draws and the name follows
+        await setView(page, { lng: place.lng, lat: place.lat, zoom: 15.6 });
+        const found = await waitForRendered(page, { source, sourceLayer: "shopping", kind });
+        expect(found.every((f) => f.layerType === "circle"), `${label} draws as a plain dot`).toBe(true);
+        expect(found.some((f) => f.properties.name === place.name), `${label} "${place.name}" of the index is on screen`).toBe(true);
+        await waitForLabel(page, ".shopping-label", place.name);
+        expect(consoleErrors(page)).toEqual([]);
+      });
+    }
+  }
+
   test("(j) a screen over the bay logs no error and draws no geometry", async ({ page }) => {
     await openDetailMap(page);
     await setView(page, { lng: BAY[0], lat: BAY[1], zoom: 15 });

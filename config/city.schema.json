@@ -626,6 +626,138 @@
             }
           }
         },
+        "opShopChains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "budgetSupermarkets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "discountChemists": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "cheapEats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "poiKinds"
+          ],
+          "properties": {
+            "poiKinds": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "meGrocers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "poiKinds",
+            "keywords",
+            "negatives"
+          ],
+          "properties": {
+            "poiKinds": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "keywords": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "negatives": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "iranian": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "keywords"
+          ],
+          "properties": {
+            "keywords": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "printing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "poiKinds",
+            "brands"
+          ],
+          "properties": {
+            "poiKinds": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "brands": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "bicycle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "poiKinds"
+          ],
+          "properties": {
+            "poiKinds": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
         "pinned": {
           "type": "array",
           "items": {
@@ -645,7 +777,8 @@
               "kind": {
                 "enum": [
                   "market",
-                  "discount_chain"
+                  "discount_chain",
+                  "iranian_grocer"
                 ]
               },
               "lng": {

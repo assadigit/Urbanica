@@ -24,7 +24,12 @@ export const DETAIL_KINDS = {
   rail: ["railway", "tram"],
   stops: ["station", "tram_stop", "bus_stop", "taxi_rank"],
   landmarks: ["museum", "stadium", "gallery", "attraction", "arts_centre", "monument", "university", "hospital", "library", "zoo"],
-  shopping: ["market", "fruit_veg", "discount_chain", "op_shop", "chemist", "supermarket"],
+  shopping: [
+    "market", "fruit_veg", "discount_chain", "op_shop", "chemist", "supermarket",
+    // Round 4 (the newcomer round): practical, money-saving retail
+    "cheap_eats", "budget_supermarket", "discount_chemist", "middle_east_grocer",
+    "iranian_grocer", "printing", "bicycle_shop",
+  ],
 };
 
 /** Properties per layer (CONTRACTS-DETAIL §2.2): required ones always, optional ones only when the feature has them. Every value is a string. */
@@ -75,6 +80,16 @@ export const STOP_KIND_BY_POI = {
 };
 
 const NOT_SHOP_SUFFIX = /gasoline|fuel|petrol|oil|tire|tyre|pharmacy|optical|hearing|travel|insurance|car wash/i;
+/**
+ * Op-shop chains are religious and community organisations whose name also
+ * heads schools, churches and parishes — "St Vincent de Paul Primary School"
+ * and "Salvation Army Church" are real false positives of the 30 December
+ * 2026 build. A chain match on a name that names a place of worship or a
+ * school is not a shop. (A genuine church-run thrift store — "Hills Church
+ * Op Shop" — reaches the layer through its shop=charity tag, not the chain
+ * list, so the guard costs nothing.)
+ */
+const NOT_OP_SHOP_PLACE = /school|college|kindergarten|childcare|parish|cathedral|chapel|church/i;
 /** Protomaps `pois.kind` → shopping kind before chain names are applied (§2.6). */
 export const SHOP_KIND_BY_POI = {
   marketplace: "market", greengrocer: "fruit_veg",
@@ -83,6 +98,31 @@ export const SHOP_KIND_BY_POI = {
   pharmacy: "chemist",
   supermarket: "supermarket",
 };
+
+/**
+ * A name is named for a chain when it equals the chain, or the chain is
+ * followed by a qualifier ("Kmart Chadstone"); a chain's fuel, pharmacy or
+ * optical outlet is not shopping (§2.8). The same helper serves the discount
+ * chains, the op-shop chains (§2.8, the Round 4 list — Vinnies and Salvos
+ * outlets are tagged variety_store and would otherwise read as discount
+ * chains) and the budget-supermarket and discount-chemist brands.
+ */
+export const namedForChain = (name, chain) => {
+  const lower = name.toLowerCase();
+  const c = chain.toLowerCase();
+  if (lower === c) return true;
+  return lower.startsWith(`${c} `) && !NOT_SHOP_SUFFIX.test(lower.slice(c.length));
+};
+
+/**
+ * The Iranian name pattern (Round 4 workstream C): every keyword matched with
+ * word boundaries, so "Iran" never matches "Ironman 4x4", "Flatiron" or
+ * "Clothing And Ironing" (all real false positives from the 30 December 2026
+ * scan). "Saffron" is deliberately absent — Thai Saffron and Golden Saffron
+ * Indian are real shops — it lives only in the curated list.
+ */
+export const iranianNamePattern = (keywords) =>
+  new RegExp(`\\b(${keywords.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "i");
 
 /** Protomaps `landuse.kind` values that are small parks for this round (§2.3). */
 export const PARK_LANDUSE_KINDS=[
@@ -113,28 +153,62 @@ export function railKind(properties) {
 }
 
 /**
- * The shopping kind of a Protomaps poi. A name that matches a configured
- * chain wins over the shop tag (Panda Mart is tagged as a hardware store,
- * Kmart as a department store), otherwise the table decides; a
- * `department_store` that is not a configured chain is not affordable
- * shopping and returns null.
+ * The shopping kind of a Protomaps poi (Round 4: the full newcomer order).
+ * Name matches always win over the shop tag — Panda Mart is tagged a hardware
+ * store, Kmart a department store, a Vinnies outlet a variety store — and the
+ * curated kinds come before the generic table so an ALDI is a budget
+ * supermarket, never a plain one:
+ *
+ *   1. a configured discount chain (§2.8)          → discount_chain + brand
+ *   2. a configured op-shop chain (Vinnies, Salvos…) → op_shop
+ *   3. an Iranian name on a grocer-kind poi          → iranian_grocer (workstream C:
+ *      word-boundary pattern; wins over the Middle-Eastern rule)
+ *   4. a Middle-Eastern keyword on a grocer-kind poi → middle_east_grocer
+ *   5. a budget-supermarket brand on a supermarket   → budget_supermarket + brand
+ *   6. a discount-chemist brand on a pharmacy        → discount_chemist + brand
+ *   7. fast food and food courts                     → cheap_eats
+ *   8. copy shops, print shops, or any poi named for
+ *      a printing brand (Officeworks)                → printing
+ *   9. bicycle shops                                 → bicycle_shop
+ *  10. the §2.8 table (market, fruit_veg, …)
+ *
+ * A `department_store` that is not a configured chain is not affordable
+ * shopping and returns null, as before.
  */
-export function shoppingKind(
-  properties,
-  chainNames,
-) {
+export function shoppingKind(properties, shopping = {}) {
   const name = String(properties.name ?? "").trim();
   const lower = name.toLowerCase();
-  // exact name, or the chain followed by a qualifier ("Kmart Chadstone"); a
-  // chain's fuel, pharmacy or optical outlet is not discount shopping
-  const brand =
-    chainNames.find((chain) => {
-      const c = chain.toLowerCase();
-      if (lower === c) return true;
-      return lower.startsWith(`${c} `) && !NOT_SHOP_SUFFIX.test(lower.slice(c.length));
-    }) ?? null;
+  const chains = (shopping.chains ?? []).map((c) => (typeof c === "string" ? c : c.name));
+  const brand = chains.find((chain) => namedForChain(lower, chain)) ?? null;
   if (brand) return { kind: "discount_chain", brand };
-  const kind = SHOP_KIND_BY_POI[String(properties.kind)];
+  const opShop = NOT_OP_SHOP_PLACE.test(name)
+    ? null
+    : (shopping.opShopChains ?? []).find((chain) => namedForChain(lower, chain)) ?? null;
+  if (opShop) return { kind: "op_shop", brand: null };
+  const poiKind = String(properties.kind);
+  const grocerKinds = shopping.meGrocers?.poiKinds ?? [];
+  if (name && grocerKinds.includes(poiKind) && shopping.iranian?.keywords?.length) {
+    if (iranianNamePattern(shopping.iranian.keywords).test(name)) return { kind: "iranian_grocer", brand: null };
+  }
+  if (name && grocerKinds.includes(poiKind) && shopping.meGrocers) {
+    const keywords = shopping.meGrocers.keywords ?? [];
+    const negatives = shopping.meGrocers.negatives ?? [];
+    if (keywords.some((k) => lower.includes(k.toLowerCase())) && !negatives.some((n) => lower.includes(n.toLowerCase()))) {
+      return { kind: "middle_east_grocer", brand: null };
+    }
+  }
+  const budget = (shopping.budgetSupermarkets ?? []).find((chain) => namedForChain(lower, chain)) ?? null;
+  if (budget && poiKind === "supermarket") return { kind: "budget_supermarket", brand: budget };
+  const chemist = (shopping.discountChemists ?? []).find((chain) => namedForChain(lower, chain)) ?? null;
+  if (chemist && poiKind === "pharmacy") return { kind: "discount_chemist", brand: chemist };
+  if ((shopping.cheapEats?.poiKinds ?? []).includes(poiKind)) return { kind: "cheap_eats", brand: null };
+  const printingKinds = shopping.printing?.poiKinds ?? [];
+  const printingBrands = shopping.printing?.brands ?? [];
+  if (printingKinds.includes(poiKind) || printingBrands.some((b) => namedForChain(lower, b))) {
+    return { kind: "printing", brand: null };
+  }
+  if ((shopping.bicycle?.poiKinds ?? []).includes(poiKind)) return { kind: "bicycle_shop", brand: null };
+  const kind = SHOP_KIND_BY_POI[poiKind];
   if (kind) return { kind, brand: null };
   return null;
 }
