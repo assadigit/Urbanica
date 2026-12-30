@@ -7,7 +7,7 @@ Round 3 "map detail". Branch `agent/e-qa` · worktree `worktrees/e-qa` · base: 
 
 ### 1. Status
 
-**AGENT E — DONE (Session 4 addendum; the round's closing QA).** The orchestrator ruled on Session-4 finding #1 (the Labels gate's two CBD named overlaps), the instrument was refined to the ruling, the 48 screens were re-measured on the release-candidate tree (`origin/integration/map-detail` `2b8d26e9` + the refinement), and **MD-8 is GREEN: 0 named overlaps and 0 street-name overlaps on every screen** — both Session-4 findings were bounding-box grazes of merged clusters with no ink pixel inside the DOM label's rectangle. No threshold tuned, no gate weakened; the two CBD screens' pixel-level verdicts are recorded below and in `docs/QA-REPORT.md`'s addendum. PR #81's successor (this session's PR) carries it to `integration/map-detail`.
+**AGENT E — DONE (Session 4 addendum; the round's closing QA).** The orchestrator ruled on Session-4 finding #1 (the Labels gate's two CBD named overlaps), the instrument was refined to the ruling, the 48 screens were re-measured on the release-candidate tree (`origin/integration/map-detail` `2b8d26e9` + the refinement), and **MD-8 is GREEN: 0 named overlaps and 0 street-name overlaps on every screen** — both Session-4 findings were bounding-box grazes of merged clusters with no ink pixel inside the DOM label's rectangle. No threshold tuned, no gate weakened; the two CBD screens' pixel-level verdicts are recorded below and in `docs/QA-REPORT.md`'s addendum. **PR #98** (agent/e-qa → integration/map-detail, https://github.com/assadigit/Urbanica/pull/98) carries it.
 
 ### 2. Base / branch / worktree
 
@@ -50,7 +50,7 @@ Note: Session 4 measured 175 ink boxes, this run 153 — the only per-screen del
 - **Limitations:** unchanged from Session 4 — the instrument under-counts where names do not anti-alias into one run (Box Hill z15; recorded in the header); the z15 settle race (above) can vary the ink-box counts on screens with no DOM labels (never the overlap verdicts); WebKit/Firefox remain CI-only.
 - **REQUESTs:** none this session. (Session-4's lane-B REQUEST on the two CBD overlaps is CLOSED by the ruling and this re-measurement; the fixture-sprite refresh REQUEST to the orchestrator stands.)
 - **Risks:** the pixel-centre convention is the instrument's reading of "pixels entering" (the ruling's own evidence had 90+ px of clearance, far from the half-pixel convention boundary); any future font or placement change should re-run the measurement.
-- **Next step (the round's close, unchanged):** the orchestrator merges this PR into `integration/map-detail`; PR #61 carries the round to main — **when it merges, verify the round is actually in main** (the opening-view/budget gates on the main push, the detail gates on the merged tree, the manifest refreshed if anything the captures show changed). That verification remains the one item this lane still owes.
+- **Next step (the round's close, unchanged):** the orchestrator merges PR #98 into `integration/map-detail`; PR #61 carries the round to main — **when it merges, verify the round is actually in main** (the opening-view/budget gates on the main push, the detail gates on the merged tree, the manifest refreshed if anything the captures show changed). That verification remains the one item this lane still owes.
 
 ## Round 3 — Session 4 (2026-12-30): the release-candidate capture round — the PR, the logo sprite, the thresholds, the coast demonstration
 
