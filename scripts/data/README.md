@@ -251,6 +251,13 @@ https://www.dffh.vic.gov.au/ (the sandbox gets HTTP 403 from that site) and
 suburb, no zero medians, at least 350 suburbs, five pinned suburbs read
 independently) so a bad quarter's file fails `npm test` before it ships.
 
+## Socio-economic profile (SEIFA)
+
+`node scripts/data/build-seifa.mjs` builds `public/data/seifa.json` from the
+ABS SEIFA 2021 IRSAD web service (Suburbs and Localities): Victorian SAL rows
+joined to suburbIds by normalised name, two council-suffix overrides, suburbs
+with no ABS score listed as `missing` (533 of 546 covered at build time).
+
 ## Tests
 
 Data gates are split by lane, both run with `npm test` (vitest; no network,

@@ -27,6 +27,9 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
 import { useOverlays, useSelection } from "../core/store";
+import { loadSeifa, useSeifaLayer, type SeifaData } from "../features/seifa";
+import MeasureTools from "../measure/MeasureTools";
+import { useMeasure } from "../measure/store";
 import CbdCallout from "../layers/central-city/Callout";
 import CentreLabels from "../layers/centres/Labels";
 import CentreMarkers from "../layers/centres/Markers";
@@ -109,16 +112,11 @@ export default function MapCanvas({
 	const [transit, setTransit] = useState<TransitData>(emptyTransit);
 	/** the detail set's lazy slots: tile metadata (zoom 13) and shopping (14.6) */
 	const [lazy, setLazy] = useState(emptyDetailLazy);
+	/** a measuring tool is active: taps belong to it, not to selection */
+	const activeTool = useMeasure((s) => s.activeTool);
 	const mapRef = useRef<MapRef | null>(null);
 	/** last pointer position on the canvas, for the hover re-query below */
 	const lastPointer = useRef<{ x: number; y: number } | null>(null);
-
-	const style = buildStyle(
-		// the lazy tile metadata joins the phased data here — whichever
-		// arrived, the style shows the source once detail.json validates
-		{ ...data, detailTiles: lazy.detailTiles ?? data.detailTiles },
-		{ transit, shopping: lazy.shopping, overlays },
-	);
 
 	/** the lazy transit loads merge into the state behind the diffed style */
 	const onTransit = useCallback((loaded: Partial<TransitData>) => {
@@ -131,12 +129,37 @@ export default function MapCanvas({
 		setLazy((previous) => ({ ...previous, shopping }));
 	}, []);
 
+	/* Socio-economic profile choropleth (main's SEIFA round, kept whole by
+	   the release merge): off by default; its data file loads only when
+	   the legend switch first turns it on. */
+	const seifaOn = useSeifaLayer((s) => s.on);
+	const [seifa, setSeifa] = useState<SeifaData | null>(null);
+	useEffect(() => {
+		if (!seifaOn || seifa !== null) return;
+		let live = true;
+		loadSeifa().then((file) => {
+			if (live) setSeifa(file);
+		});
+		return () => {
+			live = false;
+		};
+	}, [seifaOn, seifa]);
+
+	const style = buildStyle(
+		// the lazy tile metadata joins the phased data here — whichever
+		// arrived, the style shows the source once detail.json validates
+		{ ...data, detailTiles: lazy.detailTiles ?? data.detailTiles },
+		{ transit, shopping: lazy.shopping, overlays, seifa: seifaOn ? seifa : null },
+	);
+
 	const setCursor = (id: string | null): void => {
 		const canvas = mapRef.current?.getCanvas();
 		if (canvas) canvas.style.cursor = id ? "pointer" : "";
 	};
 
 	const onMouseMove = (event: MapLayerMouseEvent) => {
+		// a measure tool owns the pointer: no hover highlight, no cursor change
+		if (activeTool) return;
 		lastPointer.current = { x: event.point.x, y: event.point.y };
 		const id = suburbIdOf(event);
 		hover(id);
@@ -155,6 +178,8 @@ export default function MapCanvas({
 	};
 
 	const onClick = (event: MapLayerMouseEvent) => {
+		// a measure tool owns the tap: it never selects or clears a suburb
+		if (activeTool) return;
 		const id = suburbIdOf(event);
 		// clicking a suburb locks it; clicking bare map (water, background) clears
 		if (id) select(id);
@@ -242,6 +267,9 @@ export default function MapCanvas({
 					regional={data.regionalContext}
 				/>
 			) : null}
+			{/* the measure tools mount last so their overlay sits above every
+			    name; they join no collision pass (docs/features/measure/SPEC.md §5) */}
+			<MeasureTools suburbs={data.suburbs} />
 		</MapCanvasGL>
 	);
 }
@@ -253,9 +281,11 @@ function HoverAtPointer({
 }) {
 	const { current: map } = useMap();
 	const hover = useSelection((s) => s.hover);
+	/** a measure tool is active: the re-query must not restore the hover */
+	const activeTool = useMeasure((s) => s.activeTool);
 
 	useEffect(() => {
-		if (!map) return;
+		if (!map || activeTool) return;
 		const hoverAtPointer = (): void => {
 			const point = lastPointer.current;
 			if (!point) return;
@@ -281,7 +311,7 @@ function HoverAtPointer({
 			map.off("sourcedata", onSourceData);
 			map.off("idle", hoverAtPointer);
 		};
-	}, [map, hover, lastPointer]);
+	}, [map, hover, lastPointer, activeTool]);
 
 	return null;
 }

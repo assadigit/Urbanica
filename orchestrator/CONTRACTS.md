@@ -154,10 +154,12 @@ Layer ids (MapLibre) — paint-only unless marked interactive:
 | `suburbs-outline` | line | 5 (existing locality outlines, faint) |
 | `water*`, `parks*` | — | 6 (existing) |
 | `suburbs-hover`, `suburbs-selected` | fill | 7 (existing) |
+| `lgas-selected-fill` | fill | 7.5 — the chosen council's teal tint (`theme.perimeter`, opacity 0.14 via feature-state `selected`); above water/parks and the suburb tints, below street detail so it never hides it *(map-interaction-legend round, owner direction)* |
 | `central-precincts-fill`, `central-precincts-outline` | fill, line | 8 |
 | `central-city-fill`, `central-city-outline` | fill, line | 9 |
 | `streets*` | — | 10 (existing) |
 | `metro-perimeter` | line | 11 — always above the fade and regional context |
+| `lgas-selected-outline` | line | 12.5 — the chosen council's outline (`theme.perimeter`, 2.5 px at z8 → 3.5 px at z12, opacity 1), above the perimeter and the detail points, just under the top *(map-interaction-legend round)* |
 | `lgas-label-halo` *(optional DOM support)* | — | — |
 | `stations*` | — | 12 (existing) |
 | `suburbs-selected-outline` | line | 13 (existing, top) |
@@ -171,6 +173,7 @@ Labels, callouts and markers are DOM overlays (no glyph server), `aria-hidden="t
 | Selector | Meaning |
 |---|---|
 | `.lga-label[data-lga-id="lga-343"]` | council label; text is `LgaProps.name`; `is-dim` class when faded in the transition band *(agent-calibrated)* |
+| `.lga-label[data-lga-id].is-selected` | the chosen council's name, every zoom: 17 px / weight 800 on a white pill (`rgba(255,255,255,0.88)`), while the area carries the teal wash and outline of §5.1's selected layers *(map-interaction-legend round)* |
 | `.suburb-label` | locality label (existing selector, unchanged) |
 | `.cbd-callout` | the central-city callout; text equals the displayed feature's `name`; `data-geometry-status="official_source" \| "indicative_derived"`; `data-geometry-kind="polygon"` when `central-city-context.geojson` is present, else `"point"` anchored to the strategic-centres feature with `placeType: "central_city"` (a sourced locality anchor, never a boundary claim) |
 | `.centre-marker[data-centre-id][data-status="existing" \| "future"]` | strategic-centre marker; ≥ 44 px tap target on phone |
@@ -193,7 +196,9 @@ Collision priority in the registry (`src/map/overlay.ts`, pass order, visual-fid
 
 ### 5.4 Opening view
 
-The map opens on the **full metropolitan overview**: the `metro-boundary` geometry fitted into the padded viewport (desktop: left 380 px panel + 96 px margin, top 70 px header, bottom 32 px; phone: bottom sheet 120 px and top 110 px free), so that the whole perimeter is visible. Expected zoom ≈ 8.3–9.3 on desktop 1280×800 and ≈ 7.2–7.8 on a 390×844 phone; B may lower `minZoom` from 8 to 7 to make the phone fit. A deep link to a selected suburb (`/suburbs/<id>`) still opens on that suburb through the existing selection camera.
+The map opens on the **full metropolitan overview**: the `metro-boundary` geometry fitted into the padded viewport (desktop: left 380 px panel + 96 px margin, top 70 px header, bottom 32 px; phone: bottom sheet 120 px and top 110 px free), so that the whole perimeter is visible. Expected zoom ≈ 8.3–9.3 on desktop 1280×800 and ≈ 7.2–7.8 on a 390×844 phone. A deep link to a selected suburb (`/suburbs/<id>`) still opens on that suburb through the existing selection camera.
+
+**Zoom limits (map-interaction-legend round, owner direction 2026-12-30).** The overview fit *is* the minimum zoom: `metroFitZoom` (src/map/bounds.ts) returns exactly the opening metropolitan fit for the current viewport, `MIN_ZOOM = 7` only guards the pre-geometry phase, and `MinZoomSync` applies the floor to the live camera (clamping without a jump) whenever the viewport refits. The zoom-out button is disabled at the floor; the ceiling stays `maxZoom = 16` — the detail set is z14–15 urbanica-tiles and zoom 16 already overzooms them (docs/SPEC.md), so a higher camera ceiling is a data question (a z16+ tile set), not a camera one. The "Metropolitan view" reset restores the overview and never touches the selection stores.
 
 ### 5.5 The white fade (regional context only)
 
@@ -224,13 +229,13 @@ B extends the map attribution line in `src/map/MapView.tsx` to name Vicmap Admin
 
 ## 6. Interface contract (Agent C implements; E tests)
 
-- **Scope card / legend** (desktop, in or beside the existing left panel; phone, inside the bottom sheet's empty state): entries for *Metropolitan Melbourne — 31 council areas (active coverage)*, *Outside MVP coverage — regional context*, *Hoddle Grid (CBD core) / central-city overlay* (stating official vs indicative from the data's `geometryStatus`), *Metropolitan Activity Centre — strategic place marker, not a boundary*, and *Future centre* only when the data contains `status: "future"` features. Swatches come from `theme` (§5.6). No Urban Growth Boundary entry.
-- **Council index**: a searchable list of the 31 councils read from `/data/lgas.geojson` through `fetchDataJson(DATA.lgas)` (no second download). Choosing an entry asks the map to fly to that LGA by dispatching `window.dispatchEvent(new CustomEvent("urbanica:fly-to-lga", { detail: { lgaId } }))`; B listens and fits the LGA polygon (no store change). Hidden or reduced on phones to a compact, accessible list.
+- **Map key — floating legend** *(map-interaction-legend round, owner direction 2026-12-30)*: the map key floats as a compact card at the map's bottom-right (`.u-map-legend`, `data-testid="map-legend"`, 68 px clear of the right edge and 44 px of the bottom on desktop; above the bottom sheet at 112 px on phone, collapsed to its trigger by default there). It carries the four map-detail groups only — roads, public transport, stops, places (CONTRACTS-DETAIL §6–§8) — with no coverage/centres group; swatches come from `theme` (§5.6) and the switch/state hooks are CONTRACTS-DETAIL's. The left panel's scope card is titled "Councils & centres" and keeps the Council index, Key Centres and Data & Methodology in place; nothing is rendered twice. No Urban Growth Boundary entry exists anywhere.
+- **Council index**: a searchable list of the 31 councils read from `/data/lgas.geojson` through `fetchDataJson(DATA.lgas)` (no second download). Choosing an entry sets `useCouncilSelection.selectedLgaId` (src/core/store.ts) *and* asks the map to fly to that LGA by dispatching `window.dispatchEvent(new CustomEvent("urbanica:fly-to-lga", { detail: { lgaId } }))`; B listens, fits the LGA polygon and paints §5.1's selected layers through `promoteId: "lgaId"` feature-state (reapplied on style/source updates by `FeatureStateSync`). **Clearing rule:** another council replaces the highlight; a suburb selection (or its clear — `useSelection.select()`, including re-picking the already-selected suburb from search or a map click) clears it; key-centre selection, the Metropolitan-view reset, pan and zoom preserve it. Hidden or reduced on phones to a compact, accessible list.
 - **Key centres list**: an accessible list of strategic centres (existing and future marked distinctly) from `/data/strategic-centres.geojson`, used on narrow viewports where labels are decluttered. Choosing an entry dispatches `urbanica:fly-to-centre` with `{ centreId }`; B fits the view around the centre point (zoom ≈ 12 — the published points carry ±1.3–3 km uncertainty; reduced motion honoured).
 - **Cross-lane events (no shared file edits):** `urbanica:fly-to-lga` (`detail.lgaId`, a `LgaProps.lgaId`) and `urbanica:fly-to-centre` (`detail.centreId`). Both are dispatched on `window` by C and consumed by B. Neither changes the selection store.
 - **Surfaces**: headings, cards, search and the legend sit on white / soft-white (`--u-surface`, `--u-panel`) with the existing borders and shadows. No full-map overlay gradients in `src/design`/`src/features` — the fade belongs to the map (B).
 - **i18n**: all new strings in `src/i18n/en.ts` (English), consumed through `t()`.
-- **Copy rules**: "locality" in methodology/attribution; "suburb" allowed in search copy; "31 council areas" only with the data present; "Outside MVP coverage" rather than "locked".
+- **Copy rules**: "locality" in methodology/attribution; "suburb" allowed in search copy; "31 council areas" only with the data present; the out-of-coverage lock markers read "Outside metropolitan Melbourne" *(map-interaction-legend round; the earlier "Outside MVP coverage" wording is retired)*; the rent tile is labelled "Rent" and the full data credits sit behind the "Data sources & credits" disclosure.
 - **Targets**: ≥ 44 px for every control and list entry on phone; WCAG 2.2 AA contrast; visible focus; `prefers-reduced-motion` honoured.
 
 ---

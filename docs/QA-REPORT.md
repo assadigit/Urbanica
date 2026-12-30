@@ -1,5 +1,29 @@
 # QA Report — Geographic Integrity & Map Experience pack (Agent E)
 
+## Map-detail round — orchestrator release sign-off (2026-12-30, Session 4 exit)
+
+**Tree.** `integration/map-detail` carrying the round's four lanes (A #70/#73/#89, B #68/#78/#95, C #69/#74/#92, E #76/#81/#98) plus the orchestrator's release merges: `b70b8e0e` (main's search-everything + PR #86 reconciled with the round), the fixture sprite refresh `768bf51e`, and the Session-5 prerequisite series — `10a868cc` (main's measure-tools #97, ABS SEIFA #96/#100, map-interaction records #93 and the e2e attribution wait #91 integrated; the floating key keeps the round's §9 rows with main's socio-economic group appended beneath them) and `d4efb5eb` (PR #90's WebKit attribution fix riding with the release). PR #99 (Agent A's Session-6 record) and PR #81 (Agent E's Session-4 capture round) are merged. PR #62 is closed unmerged — its content rides in #61.
+
+**The §7 gate table, as verified on this tree:**
+
+| Gate | State | Evidence |
+|---|---|---|
+| Asset budget (§6) | **green** | 12,466 files under `public/data/` (cap 15,000); detail set 12,446 tiles / 42,154,203 B (budget 70 MB); largest file 75,823 B (≤ 1 MB); `search-index.json` 2,609,040 B under its own ≤ 3 MB exception (CONTRACTS-DETAIL §6, release-merge amendment); `shopping.json` 400,093 B (cap 500 KB); `transit/` 996,811 B (cap 3 MB) — the §14 data gates and `tests/assets-budget.test.ts` re-run green in `npm test` |
+| Tile content (§1) | **green** | 12,446 tiles, zooms 14–15, roads/pois/water/landuse layers with the §2 kind sets; the summary pass and street-name/station extraction verified by `scripts/data/data.test.mjs` (34 gates passed) |
+| Transit data (§3) | **green** | 31 train lines with PTV colours (18 metropolitan + 13 V/Line in the metropolis), 24 tram, 540 bus; GTFS Schedule feed of 26 December 2026; lazy at z11 / 12.5 / 14.5 with the bus branch gated on both flags (Agent B's C-5 fix, #95) |
+| Shopping index (§2) | **green** | 1,889 places, exactly 2 owner-pinned (`pinned` boolean, A's REQUEST 1–3 applied; CONTRACTS-DETAIL §2 amended at this merge), the 14-chain brand sprite (13 official marks; Panda Mart on its documented placeholder — the owner's open decision) |
+| Protocol handler (§4) | **green** | `urbanica-tiles` resolves self-hosted tiles; a missing tile is the SPA fallback's empty response, exercised by the fixture's zero-byte coastal tile |
+| Road hierarchy (§7.2) | **green** | freeway > arterial > street > lane casing/fill order, footpaths dashed from z15 — B's layers and the §7.9 captures at every test place |
+| Transit rendering (§7.1) | **green** | train 0.55 / tram 0.6 / bus 0.45 line opacities, V/Line dashed [3, 2], station dots with halo — pinned by the colour windows in E's Session-4 gates |
+| Shops and taxi ranks | **green** | owner-named dot and logo tiles from z14.6 (the `shoppingLogo` classifier windows, 13/13 green on both the stub fixture and the real sprite), class dots, yellow taxi-rank dots from z16 |
+| Coast | **green** | the coastal bay tile paints water only (Session-4 observation (j); the tile `water` layer is the lone allowed painter) |
+| Labels (§7.9, the MD-8 ruling) | **green** | 48 screens, 153 native ink boxes, **0 named-label overlaps, 0 street-name overlaps** — Agent E's re-measurement with `inkPixelsInRect` (#98): the two CBD grazes have no ink pixel inside any DOM label's rectangle |
+| Accessibility | **green** | E's Session-4 keyboard and screen-reader passes on the overlay control (44 px rows, native aria-checked, persistent choices) |
+
+**Orchestrator gates on the release tree:** `npm run lint` 0 errors · `npm test` 80 files, 1194 passed | 2 skipped · `npm run build` exit 0. PR #61's browser matrix (Chromium/WebKit/Firefox × desktop/phone on the final tip) is the round's last machine gate; the WebKit attribution failure that closed PR #99's first matrix is fixed in the base by PR #90 (the `data-map-ready` CSS gate is gone, with `tests/attribution-visibility.test.ts` as the fail-closed pin).
+
+**Signed off: the map-detail round is ready to merge into `main` as PR #61.** Rollback stays the round's merge-commit revert (the whole round is one merge away from `main`).
+
 ## Map-detail round — Session 4 (2026-12-30): the release-candidate capture round
 
 **Tree.** `agent/e-qa` = `origin/integration/map-detail` `787caa2a` (Agent A's brand-logo sprite `ca2742b2`, the orchestrator's second main integration `9b9b1d00` — the pre-v1.3 release line resolved in the v1.3 pack's favour — the helpers restored `7d7d2a3f`, the e2e state verified `787caa2a`) merged in, plus this session's commits. PR #81 (agent/e-qa → integration/map-detail), opened by this session with the orchestrator's re-sent token (the prompt's copy was one character short — 92 of 93 — and GitHub answered 401 Bad credentials).
@@ -82,6 +106,50 @@ The main-watch: PR #61 (integration/map-detail → main) is OPEN — the round i
 
 
 
+
+## Map-detail round — Session 4 addendum (2026-12-30): the release merge, the ruling, the re-measurement
+
+**Tree.** `agent/e-qa` = `origin/integration/map-detail` `2b8d26e9` (the round's release merge: main's search-everything feature, the owner's PR #86 map-UI fixes — the floating legend carrying the round's overlay-control rows, the metropolitan minimum zoom, the council highlight, the loading state — and the search index rebuilt against the round's published tile set; Lane B's C-5 fix rides separately in PR #95) + this addendum's commits (`c4ecf73b` the instrument refinement, `5016f93c` the re-measured file, then the docs).
+
+### The orchestrator's ruling on the Session-4 finding
+
+Session 4's finding #1 reported the Labels gate RED: two named overlaps, both marginal 2-px grazes of a label's edge at the CBD. The orchestrator has ruled on the finding — verbatim:
+
+> "An overlap is actual native-label ink pixels entering an HTML overlay label's rectangle (the DOM rect including its padding). A merged ink cluster's bounding box grazing a DOM label's edge — with no ink pixel inside the rectangle — is not an overlap: the instrument measures ink, not bounding boxes, because merged clusters (the CBD z16 detail band stacks labels until their ink connects) span several labels and their bounding box sweeps far wider than any single label. The classification stays at the overlap site. If real ink pixels still enter a DOM label's rectangle after the refinement, that is a real defect and stays red — the spec's Labels gate has no tolerance."
+
+The ruling's evidence, on the filed cbd-z16-1280x800 frame: the department_store ink cluster's bounding box (x 546–755, y 425–508) intersects the "Melbourne" suburb label's rect (x 582–641, bottom y 427) in a 59×2 box, but the actual ink pixels at rows 425–427 sit at x ≥ 733 — no ink pixel inside the DOM label's rectangle. The gate must test the component's pixels, not its AABB.
+
+### The instrument refinement (`c4ecf73b`)
+
+`scripts/e2e/label-overlap.mjs` now implements the ruling exactly:
+
+- **The flood fill keeps every component's pixel coordinates** (as CSS-px centres) on the component record, where before only the bounding box survived.
+- **The overlap test is `inkPixelsInRect`**: a pair is flagged only when one of the component's ink-pixel CENTRES falls inside the DOM rectangle ([x1, x2) × [y1, y2) — the centre is where a pixel's ink is densest; a pixel whose centre sits outside grazes at most a half-pixel anti-aliased fringe on the very edge, the graze the ruling excludes). The AABB test remains only as the candidate filter; the FLAG comes from the pixels.
+- **The reported intersection is measured on actual pixels** — the bounding box of the pixels that entered, with their count (`inkPixelsInRect`) — and the classification site is their centroid (the ruling keeps the classification at the overlap site). The component's own — possibly far wider, merged — bounding box is still reported for the record but never raises the flag.
+- **`--self-test` carries the ruling's semantics**: a synthetic component whose bounding box overlaps a DOM rect while none of its pixels are inside does NOT flag; a component with a single pixel inside DOES flag; a disjoint one does not.
+- **`--demo` still trips the gate**: it now translates the real component — box AND pixels — onto a real DOM label's centre and requires real pixels inside the rectangle plus a named classification at the site; measured this session: a real `native:department_store` component onto `.suburb-label "Melbourne"`, **135 real ink pixels inside** (intersection [605,411] → [618,426]) → namedLabelOverlaps = 1, exit 1.
+
+Nothing else changed: the camera, the settle logic, the ink thresholds, the component sizing and the zoom-aware attribution are exactly Session 4's (the three recorded calibrations stand).
+
+### The re-measurement on the release-candidate tree
+
+`node scripts/e2e/label-overlap.mjs --base http://127.0.0.1:4184` against `npm run build` served WITHOUT the fixture (the REAL published set — the same 12,446-tile tree Session 4 measured), on the release merge `2b8d26e9` + the refinement `c4ecf73b`. 48 screens — six places × zooms 12.5/14/15/16 × 1280×800 and 390×844@2× — in ~18 minutes:
+
+- **153 native ink boxes** measured in total (Session 4: 175; the only per-screen differences are two z15 desktop screens that raced the lazily loaded label placement inside the fixed 600 ms settle — cbd z15 read 16 boxes this run, 37 in Session 4; footscray z15 read 1, then 2 — and both those screens show **0 DOM overlay labels in every run**, so no overlap is measurable on them either way; every screen that DOES hold DOM labels measured the identical ink-box count in both runs, and the DOM-label counts are identical on all 48).
+- **Named overlaps: 0 on every screen.**
+- **Street-name overlaps: 0 on every screen** (the ≤ 2 threshold passes with the full margin).
+- **Status PASS, exit 0** — `docs/qa/label-overlap.json` carries every screen.
+
+The only overlaps the refined instrument records at all are two **line-ink** entries (excluded from both thresholds below zoom 15, exactly as in Session 4): st-kilda z14 desktop, 54 line-ink pixels entering `.suburb-label "St Kilda West"` [593,94 → 613,110], and footscray z14 phone, 21 line-ink pixels entering `.suburb-label "Footscray"` [52,227 → 54,230]. Session 4's other two line-ink AABB grazes (footscray z12.5 "East Melbourne", cbd z12.5 phone "East Melbourne") measured **0 pixels inside** their rects under the refined test — bounding-box grazes, not ink.
+
+### The two previously-flagged CBD screens, at pixel level
+
+- **CBD z16 desktop** (Session 4: named overlap RED): the merged `department_store` cluster's box [546,425] → [754,508] still grazes `.suburb-label "Melbourne"`'s rect [581.7,410.7] → [641.1,427.1] in a 59×2 AABB box (582–641 × 425–427) — but the refined instrument counts **0 ink pixels inside the rect**; the cluster's pixels at the rect's rows sit at x 745.5–753.5, over 100 px right of the rect's edge (the orchestrator's own evidence read x ≥ 733 on the Session-4 frame). **Verdict: not an overlap — the screen reads 1 DOM label, 42 ink boxes, 0 named, 0 street-name.**
+- **CBD z12.5 phone** (Session 4: named overlap RED): the `station` cluster's box [0,327] → [128,464] still grazes `.suburb-label "Docklands"`'s rect [44.8,461.5] → [103.6,477.9] in a 59×2 AABB box (45–104 × 462–464) — but the refined instrument counts **0 ink pixels inside the rect**; the cluster's pixels at the rect's rows sit at x 125.25–127.75, right of the rect's right edge 103.6 (the box's bottom-right corner is empty of ink — the bbox sweep, not the ink). **Verdict: not an overlap — the screen reads 19 DOM labels, 6 ink boxes, 0 named, 0 street-name.**
+
+### MD-8 conclusion
+
+**The Labels gate is GREEN on the release-candidate tree.** The spec's §7 Labels thresholds — no landmark/station/shopping label on an overlay label, street names on overlay labels at most twice per screen — are met with 0 named overlaps and 0 street-name overlaps on all 48 screens, measured on the real published set by an instrument that tests the component's actual pixels against the DOM rectangles per the orchestrator's ruling. The two Session-4 findings were bounding-box grazes of merged clusters, exactly as the ruling determined; no threshold was tuned, no gate weakened — the refinement changes what the instrument measures (ink, not AABBs), not what the gate demands. `docs/SPEC-COMPLIANCE.md` MD-8 moves to pass; the tally moves to 144 pass · 18 partial · 0 fail · 8 blocked over 170 rows. Session 4's REQUEST to lane B (the two CBD named overlaps) is closed by the ruling and this re-measurement; the remaining open REQUESTs (the fixture-sprite refresh, PR #61's main-watch verification) are unchanged.
 
 ## Map-detail round — Session 3 (2026-12-30): the camera fix, the post-B rerun, the retirement
 
@@ -227,6 +295,42 @@ Agent B's own measurement (`docs/progress/evidence/B-DETAIL/overlaps.json`: 36 v
 2. **Firefox and WebKit** could not be exercised on this host (above). The gates are engine-neutral (DOM reads and the hook); the CI matrix is the arbiter.
 3. **Capture size**: desktop captures over 400 KB are stored at 0.75 scale; if full-size desktop PNGs are wanted, the budget or the format has to change.
 4. (j) allows the tile `water` layer over the bay and excludes everything else; on the published set the bay screen painted water only.
+
+## Round 5 (2026-12-30): the attribution must never be gated on map load — orchestrator branch `orchestrator/attrib-visible-from-mount`
+
+**What the main-branch E2E backstop caught on `main` `b22c8945`** (PR #85 + #86 integrated; run 52651233932, WebKit job): `tests/e2e/app.e2e.ts` "attributions mention the data sources" failed the full 10 s `expect` window twice (12.1 s, retry 12.4 s) — `expect(locator).toBeVisible() failed` on `.maplibregl-ctrl-attrib`, WebKit only. The uploaded DOM snapshot is decisive: the control was **mounted the whole time** and resolved hidden for all 17 polls, with `maplibregl-compact-show` present on the first two and stripped after — so the failure is not slow mounting but the round-4a CSS gate `.map-shell[data-map-ready="false"] .maplibregl-ctrl-attrib { display:none }`: `data-map-ready` is set by the map's `load` handler (`MapCanvas.tsx` `onLoad`), and on WebKit in CI that event fires 9–12 s late. The same test passed WebKit at **9.3 s** on PR #86's branch (run 52644472562, before #85 landed); #85 grew `search-index.json` 2.43 → 2.52 MB, and on the integrated tree WebKit crossed the 10 s line. A gate sitting at 93 % of its timeout is a standing flake, not a pass.
+
+**Change.** The `display:none` rule is removed (`src/map/MapView.css`); the attribution is a compact capped control from the first mount. Everything the round-4a CSS was protecting stays: the loading veil (`z-index:4`, 72 % white) covers the control visually until it lifts, `AttributionCollapsed` keeps the control collapsed (the anti-flash mechanism that actually works, now with a MutationObserver window), and the size caps (`max-inline-size`/`max-block-size` + `overflow:auto`) are unchanged. A fail-closed bonus: on a map whose `load` never fires, the credits still show. A unit gate (`tests/attribution-visibility.test.ts`) reads the stylesheet and fails at the source if any rule ever hides the attribution behind `data-map-ready="false"` again, and the e2e test carries the round pointer.
+
+**Gates on this branch** (commit `e58678e0`; all on GitHub — the sandbox cannot launch WebKit, round-1 §1, so the matrix is the authority for the WebKit case).
+
+| Gate | Result |
+|---|---|
+| PR-branch CI (lint, test, build, lane check) | success — `npm test` includes the new `tests/attribution-visibility.test.ts` (2 tests) |
+| E2E matrix, run 52656396244 | **Chromium 181 passed (11.7 min) · WebKit 130 passed + 1 flaky (12.1 min) · Firefox 131 passed (8.2 min) — 0 failed on every engine** |
+| the attribution test itself | WebKit desktop **2.6 s** (was a 12.1 s fail ×2 on `main` `b22c8945`), WebKit phone 2.7 s, Chromium 3.6 s / 2.7 s, Firefox 2.9 s / 2.5 s — the timing race is gone, not out-lasted |
+| main-content budget | not re-measured (the budget job runs on main pushes only; a removed `display:none` rule cannot move it — the next main push measures) |
+
+**Integration with #91 (merged 02:10 UTC, while this branch's matrix ran).** A parallel lane patched the same WebKit failure by teaching the test to wait for `data-map-ready="true"` (30 s); that PR was merged by the owner account after the review comment above asked for the product-side fix instead. This branch rebases onto it and **keeps #91's merged wait unchanged as the suite's settle point** — with the product gate gone the wait is redundant (nothing hides the control while it runs), but it is harmless, it keeps the merged lane's shape, and the mechanism pin is carried deterministically by the unit gate instead. The 2.6 s numbers above were measured on the branch before #91 merged; on the integrated tree the test settles at each engine's map-ready point (≈10 s on WebKit CI) before its assertions, all of which are then instant.
+
+### Round 5a (same branch): the zoom-buttons webkit-phone failures — harness correction
+
+**What failed.** The first two matrix runs of this branch failed `zoom buttons zoom the map and thin the labels` on **webkit-phone only** (25.8 s + retry 25.2 s, then on re-run 24.7 s + 27.2 s — four consecutive failures), while the same test passed webkit-desktop, both Chromium and both Firefox projects, and passed on `main` `a9f4621e` (11.8 s). Every other webkit-phone test on this branch ran within ±1.5 s of `main`'s timings, so the runner was not slower; the slowness was inside this test.
+
+**Diagnosis.** The uploaded traces and screencast (run 52661443101, `playwright-artifacts-WebKit`) show both attempts identical: 5 labels at the locality band, zoom-in ×2 → 1 label, zoom-out ×2 → the count never recovers; the last frames show the camera **one zoom step short** of where it began, and the page visually static for the final 16 s. A local reproduction (the live build served locally, the branch's one CSS rule patched in and out, Chromium under 6× and 20× CPU throttling) does not fail — but it **measures the mechanism**: a "twice-clicked" zoom pair advances **+1.65 steps at 6× throttle and +2.00 steps at 20×**, because each click is a ~300 ms eased move and MapLibre re-targets an interrupted ease from the camera's current zoom. A mid-ease second click lands where the engine's load puts it: on a loaded WebKit the zoom-out pair falls short, the camera ends a step above where it began, and the labels cannot recover. The suite already treats this class as a harness rule — `zoomToBand` settles between clicks for exactly this reason ("a click during the flight is overridden"), but this test clicked its pairs without settling.
+
+**Correction (test-only, category (c) harness fix).** The test now takes each zoom step through the suite's own recipe — click, wait 400 ms, `settleCamera` (5 s) — so the pairs advance whole steps deterministically on every engine and under load. The gate is not weakened: it still drives the zoom buttons through the public interface and still asserts the drop and the recovery. No product code changed in this correction; the attribution fix and its numbers above are unaffected.
+
+**Gates on the final tree** (commit `3c69475c`, run 52669383278 — the merge candidate; the earlier tables measured the same product code on the pre-rebase branch):
+
+| Gate | Result |
+|---|---|
+| PR-branch CI (lint, test, build, lane check) | success |
+| E2E six-project matrix | **Chromium 183 passed (14.3 min) · WebKit 133 passed (15.0 min) · Firefox 133 passed (6.1 min) — 0 failed, 0 flaky on every engine** |
+| `zoom buttons zoom the map and thin the labels` | webkit-desktop 22.6 s · **webkit-phone 15.0 s** (was the 24.7–27.2 s failure) · chromium 23.1/19.3 s · firefox 11.8/7.4 s — the settle waits are the deliberate cost of deterministic pairs |
+| `attributions mention the data sources` | WebKit 14.0/12.1 s (the #91 map-ready wait dominates), Chromium 4.5/3.9 s, Firefox 3.3/2.5 s |
+
+**Observations (not failures).** (1) The one WebKit flake on the first matrix run was this same test (25.7 s, passed on retry) — the mechanism above explains it. (2) The unit gate deliberately reads the stylesheet text rather than the DOM: vitest stubs `*.css?raw` imports (css disabled by default), so the file is read with `readFileSync` in `tests/` (outside the app's tsc scope), the pattern `tests/geography.test.ts` already uses.
 
 ## Round 4 (2026-12-30): the selected-label yield and the visual budget — orchestrator branch `orchestrator/centre-label-yield` on `main` `8593d7e` + `1865213`
 
