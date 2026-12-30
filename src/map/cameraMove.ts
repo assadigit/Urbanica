@@ -9,13 +9,17 @@ import type { CameraView } from "./selection";
 /** The subset of MapLibre's camera the map overlays use. */
 export type CameraMover = {
 	jumpTo: (camera: Camera) => unknown;
-	flyTo: (camera: Camera) => unknown;
+	flyTo: (camera: Camera & { duration?: number }) => unknown;
 };
 
 /** Moves to a camera: at once under reduced motion, otherwise a flight. */
-export function moveCamera(map: CameraMover, camera: Camera): void {
+export function moveCamera(
+	map: CameraMover,
+	camera: Camera,
+	flight: { duration?: number } = {},
+): void {
 	if (prefersReducedMotion()) map.jumpTo(camera);
-	else map.flyTo(camera);
+	else map.flyTo({ ...camera, ...flight });
 }
 
 /** The live camera and canvas size, for the pure camera functions. */

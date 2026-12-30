@@ -2,7 +2,7 @@ import { useId, useMemo, useState } from "react";
 import { Chevron } from "../design/Chevron";
 import { t } from "../i18n";
 import { useCouncilSelection } from "../core/store";
-import { filterCouncils, flyToLga, type CouncilEntry } from "./scope";
+import { filterCouncils, type CouncilEntry } from "./scope";
 
 /**
  * The council index (orchestrator/CONTRACTS.md §6): a searchable list of
@@ -32,8 +32,10 @@ export function CouncilIndex({
 	if (councils.length === 0) return null;
 
 	const pick = (lgaId: string) => {
+		// the pick selects the council; the map's focus camera and blue
+		// polygon highlight derive from the same store value
+		// (src/map/CouncilSelection.tsx, FeatureStateSync.tsx)
 		useCouncilSelection.getState().selectLga(lgaId);
-		flyToLga(lgaId);
 		onPick?.(lgaId);
 	};
 
@@ -77,7 +79,7 @@ export function CouncilIndex({
 								className="u-list-item"
 								data-lga-id={council.lgaId}
 								aria-label={t("councils.show", { name: council.name })}
-								aria-pressed={selectedLgaId === council.lgaId}
+								aria-current={selectedLgaId === council.lgaId ? "true" : undefined}
 								onClick={() => pick(council.lgaId)}
 							>
 								<span className="u-list-name">{council.name}</span>

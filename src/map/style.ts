@@ -27,7 +27,7 @@ import {
 	centralCitySourceId,
 } from "../layers/central-city";
 import { detailLayers, detailSourceEntry } from "../layers/detail";
-import { lgasLayers, lgasSelectedFillLayer, lgasSelectedOutlineLayer, lgasSource, lgasSourceId } from "../layers/lgas";
+import { lgasLayers, lgasSelectedCasingLayer, lgasSelectedFillLayer, lgasSelectedOutlineLayer, lgasSource, lgasSourceId } from "../layers/lgas";
 import { metroPerimeterLayer, metroSource, metroSourceId } from "../layers/metro";
 import { parksLayers, parksSource, parksSourceId } from "../layers/parks";
 import { precinctsLayers, precinctsSource, precinctsSourceId } from "../layers/precincts";
@@ -58,7 +58,7 @@ import { theme } from "./theme";
 /** The only interactive layers: hover, click and selection of localities. */
 export const interactiveLayerIds = [suburbsFillLayerId] as const;
 
-export type StyleOptions = { busRoutes?: boolean; seifa?: SeifaData | null };
+export type StyleOptions = { busRoutes?: boolean; phone?: boolean; seifa?: SeifaData | null };
 
 /** Sources of the style: only those whose data has arrived. */
 const sources = (data: MapData, busRoutes: boolean): StyleSpecification["sources"] => {
@@ -83,6 +83,8 @@ const sources = (data: MapData, busRoutes: boolean): StyleSpecification["sources
 
 export function buildStyle(data: MapData, options: StyleOptions = {}): StyleSpecification {
 	const busRoutes = options.busRoutes ?? false;
+	// the picked council's stroke widths step down on narrow screens
+	const phone = options.phone ?? false;
 	const tiles = data.detailTiles;
 	const builtSources = sources(data, busRoutes);
 	return {
@@ -99,8 +101,10 @@ export function buildStyle(data: MapData, options: StyleOptions = {}): StyleSpec
 			...(data.parks ? parksLayers : []),
 			...(tiles ? detailLayers.parks(tiles) : []),
 			...(data.suburbs && options.seifa ? [seifaLayer(options.seifa)] : []),
-			...(data.suburbs ? suburbsHighlightLayers : []),
+			// the picked council's tint joins the land stack — below the
+			// locality hover/selection passes so those stay readable on it
 			...(data.lgas ? [lgasSelectedFillLayer] : []),
+			...(data.suburbs ? suburbsHighlightLayers : []),
 			...(data.centralPrecincts ? precinctsLayers : []),
 			...(data.centralCity ? centralCityLayers : []),
 			...(tiles ? detailLayers.roads(tiles) : []),
@@ -108,7 +112,11 @@ export function buildStyle(data: MapData, options: StyleOptions = {}): StyleSpec
 			...transitLayers(data.transit, busRoutes),
 			...(data.metroBoundary ? [metroPerimeterLayer] : []),
 			...(tiles ? detailLayers.points(tiles) : []),
-			...(data.lgas ? [lgasSelectedOutlineLayer] : []),
+			// the picked council's blue outline is the strongest geographic
+			// outline; only a selected locality's outline sits above it
+			...(data.lgas
+				? [lgasSelectedCasingLayer(phone), lgasSelectedOutlineLayer(phone)]
+				: []),
 			...(data.suburbs ? [suburbsSelectedOutlineLayer] : []),
 		],
 	};

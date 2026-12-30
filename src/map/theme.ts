@@ -58,6 +58,8 @@ export const theme = {
 	park: "#cfe6c4",
 	/** street casing (halo) */
 	streetCasing: "#ffffff",
+	/** the selected council's outline casing (halo) — GL only, no DOM overlay */
+	selectionCasing: "#ffffff",
 	/** street centre line */
 	street: "#c3cbd8",
 	/** station dot, dark over the light streets */
