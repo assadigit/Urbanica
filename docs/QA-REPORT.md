@@ -83,6 +83,50 @@ The main-watch: PR #61 (integration/map-detail → main) is OPEN — the round i
 
 
 
+## Map-detail round — Session 4 addendum (2026-12-30): the release merge, the ruling, the re-measurement
+
+**Tree.** `agent/e-qa` = `origin/integration/map-detail` `2b8d26e9` (the round's release merge: main's search-everything feature, the owner's PR #86 map-UI fixes — the floating legend carrying the round's overlay-control rows, the metropolitan minimum zoom, the council highlight, the loading state — and the search index rebuilt against the round's published tile set; Lane B's C-5 fix rides separately in PR #95) + this addendum's commits (`c4ecf73b` the instrument refinement, `5016f93c` the re-measured file, then the docs).
+
+### The orchestrator's ruling on the Session-4 finding
+
+Session 4's finding #1 reported the Labels gate RED: two named overlaps, both marginal 2-px grazes of a label's edge at the CBD. The orchestrator has ruled on the finding — verbatim:
+
+> "An overlap is actual native-label ink pixels entering an HTML overlay label's rectangle (the DOM rect including its padding). A merged ink cluster's bounding box grazing a DOM label's edge — with no ink pixel inside the rectangle — is not an overlap: the instrument measures ink, not bounding boxes, because merged clusters (the CBD z16 detail band stacks labels until their ink connects) span several labels and their bounding box sweeps far wider than any single label. The classification stays at the overlap site. If real ink pixels still enter a DOM label's rectangle after the refinement, that is a real defect and stays red — the spec's Labels gate has no tolerance."
+
+The ruling's evidence, on the filed cbd-z16-1280x800 frame: the department_store ink cluster's bounding box (x 546–755, y 425–508) intersects the "Melbourne" suburb label's rect (x 582–641, bottom y 427) in a 59×2 box, but the actual ink pixels at rows 425–427 sit at x ≥ 733 — no ink pixel inside the DOM label's rectangle. The gate must test the component's pixels, not its AABB.
+
+### The instrument refinement (`c4ecf73b`)
+
+`scripts/e2e/label-overlap.mjs` now implements the ruling exactly:
+
+- **The flood fill keeps every component's pixel coordinates** (as CSS-px centres) on the component record, where before only the bounding box survived.
+- **The overlap test is `inkPixelsInRect`**: a pair is flagged only when one of the component's ink-pixel CENTRES falls inside the DOM rectangle ([x1, x2) × [y1, y2) — the centre is where a pixel's ink is densest; a pixel whose centre sits outside grazes at most a half-pixel anti-aliased fringe on the very edge, the graze the ruling excludes). The AABB test remains only as the candidate filter; the FLAG comes from the pixels.
+- **The reported intersection is measured on actual pixels** — the bounding box of the pixels that entered, with their count (`inkPixelsInRect`) — and the classification site is their centroid (the ruling keeps the classification at the overlap site). The component's own — possibly far wider, merged — bounding box is still reported for the record but never raises the flag.
+- **`--self-test` carries the ruling's semantics**: a synthetic component whose bounding box overlaps a DOM rect while none of its pixels are inside does NOT flag; a component with a single pixel inside DOES flag; a disjoint one does not.
+- **`--demo` still trips the gate**: it now translates the real component — box AND pixels — onto a real DOM label's centre and requires real pixels inside the rectangle plus a named classification at the site; measured this session: a real `native:department_store` component onto `.suburb-label "Melbourne"`, **135 real ink pixels inside** (intersection [605,411] → [618,426]) → namedLabelOverlaps = 1, exit 1.
+
+Nothing else changed: the camera, the settle logic, the ink thresholds, the component sizing and the zoom-aware attribution are exactly Session 4's (the three recorded calibrations stand).
+
+### The re-measurement on the release-candidate tree
+
+`node scripts/e2e/label-overlap.mjs --base http://127.0.0.1:4184` against `npm run build` served WITHOUT the fixture (the REAL published set — the same 12,446-tile tree Session 4 measured), on the release merge `2b8d26e9` + the refinement `c4ecf73b`. 48 screens — six places × zooms 12.5/14/15/16 × 1280×800 and 390×844@2× — in ~18 minutes:
+
+- **153 native ink boxes** measured in total (Session 4: 175; the only per-screen differences are two z15 desktop screens that raced the lazily loaded label placement inside the fixed 600 ms settle — cbd z15 read 16 boxes this run, 37 in Session 4; footscray z15 read 1, then 2 — and both those screens show **0 DOM overlay labels in every run**, so no overlap is measurable on them either way; every screen that DOES hold DOM labels measured the identical ink-box count in both runs, and the DOM-label counts are identical on all 48).
+- **Named overlaps: 0 on every screen.**
+- **Street-name overlaps: 0 on every screen** (the ≤ 2 threshold passes with the full margin).
+- **Status PASS, exit 0** — `docs/qa/label-overlap.json` carries every screen.
+
+The only overlaps the refined instrument records at all are two **line-ink** entries (excluded from both thresholds below zoom 15, exactly as in Session 4): st-kilda z14 desktop, 54 line-ink pixels entering `.suburb-label "St Kilda West"` [593,94 → 613,110], and footscray z14 phone, 21 line-ink pixels entering `.suburb-label "Footscray"` [52,227 → 54,230]. Session 4's other two line-ink AABB grazes (footscray z12.5 "East Melbourne", cbd z12.5 phone "East Melbourne") measured **0 pixels inside** their rects under the refined test — bounding-box grazes, not ink.
+
+### The two previously-flagged CBD screens, at pixel level
+
+- **CBD z16 desktop** (Session 4: named overlap RED): the merged `department_store` cluster's box [546,425] → [754,508] still grazes `.suburb-label "Melbourne"`'s rect [581.7,410.7] → [641.1,427.1] in a 59×2 AABB box (582–641 × 425–427) — but the refined instrument counts **0 ink pixels inside the rect**; the cluster's pixels at the rect's rows sit at x 745.5–753.5, over 100 px right of the rect's edge (the orchestrator's own evidence read x ≥ 733 on the Session-4 frame). **Verdict: not an overlap — the screen reads 1 DOM label, 42 ink boxes, 0 named, 0 street-name.**
+- **CBD z12.5 phone** (Session 4: named overlap RED): the `station` cluster's box [0,327] → [128,464] still grazes `.suburb-label "Docklands"`'s rect [44.8,461.5] → [103.6,477.9] in a 59×2 AABB box (45–104 × 462–464) — but the refined instrument counts **0 ink pixels inside the rect**; the cluster's pixels at the rect's rows sit at x 125.25–127.75, right of the rect's right edge 103.6 (the box's bottom-right corner is empty of ink — the bbox sweep, not the ink). **Verdict: not an overlap — the screen reads 19 DOM labels, 6 ink boxes, 0 named, 0 street-name.**
+
+### MD-8 conclusion
+
+**The Labels gate is GREEN on the release-candidate tree.** The spec's §7 Labels thresholds — no landmark/station/shopping label on an overlay label, street names on overlay labels at most twice per screen — are met with 0 named overlaps and 0 street-name overlaps on all 48 screens, measured on the real published set by an instrument that tests the component's actual pixels against the DOM rectangles per the orchestrator's ruling. The two Session-4 findings were bounding-box grazes of merged clusters, exactly as the ruling determined; no threshold was tuned, no gate weakened — the refinement changes what the instrument measures (ink, not AABBs), not what the gate demands. `docs/SPEC-COMPLIANCE.md` MD-8 moves to pass; the tally moves to 144 pass · 18 partial · 0 fail · 8 blocked over 170 rows. Session 4's REQUEST to lane B (the two CBD named overlaps) is closed by the ruling and this re-measurement; the remaining open REQUESTs (the fixture-sprite refresh, PR #61's main-watch verification) are unchanged.
+
 ## Map-detail round — Session 3 (2026-12-30): the camera fix, the post-B rerun, the retirement
 
 **Tree.** `agent/e-qa` = the Session-2 tip `80dc6cf5` + `origin/integration/map-detail` `c30adba3` merged (B's #78 fix, C's #74, A's #73, the closing record, the `detail-taxi-label` contract blessing) + this session's commits.

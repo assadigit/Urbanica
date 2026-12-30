@@ -47,21 +47,52 @@
  * Station dots are 5 px — smaller than a text cluster — and road lines are
  * light, so neither pollutes the ink set.
  *
+ * The orchestrator's ruling on the Session-4 CBD findings (2026-12-30,
+ * quoted verbatim — it defines what an overlap IS): "An overlap is actual
+ * native-label ink pixels entering an HTML overlay label's rectangle (the
+ * DOM rect including its padding). A merged ink cluster's bounding box
+ * grazing a DOM label's edge — with no ink pixel inside the rectangle —
+ * is not an overlap: the instrument measures ink, not bounding boxes,
+ * because merged clusters (the CBD z16 detail band stacks labels until
+ * their ink connects) span several labels and their bounding box sweeps
+ * far wider than any single label. The classification stays at the
+ * overlap site. If real ink pixels still enter a DOM label's rectangle
+ * after the refinement, that is a real defect and stays red — the spec's
+ * Labels gate has no tolerance." Implemented (inkPixelsInRect): the flood
+ * fill keeps every component's pixel coordinates, and a pair is flagged
+ * only when one of the component's ink-pixel CENTRES falls inside the
+ * DOM rectangle ([x1, x2) × [y1, y2) — the centre is where a pixel's ink
+ * is densest; a pixel whose centre sits outside grazes at most a
+ * half-pixel anti-aliased fringe on the very edge, the graze the ruling
+ * excludes. The ruling's own evidence: on the cbd-z16-1280x800 frame the
+ * department_store cluster's bounding box (x 546–755, y 425–508)
+ * intersects the "Melbourne" suburb label's rect (x 582–641, bottom y
+ * 427) in a 59×2 box, but the actual ink pixels at rows 425–427 sit at
+ * x ≥ 733 — no ink pixel inside the DOM label's rectangle). The reported
+ * intersection is the bounding box of the pixels that entered (with their
+ * count), the classification site their centroid; the component's own —
+ * possibly far wider, merged — bounding box is still reported for the
+ * record but never raises the flag.
+ *
  * Camera: the drag-centre model of scripts/e2e/lib/camera.mjs — the
  * Session-3 fix — so every place stays on-screen at every zoom; the six
  * test places of the round (the coastal screen and St Kilda reached by
  * the centreOn drag) at zooms 12.5, 14, 15 and 16, desktop and phone.
  *
- * --self-test: the mechanism (a synthetic overlapping pair must be
- * detected, a disjoint one must not), the threshold arithmetic (a named
+ * --self-test: the mechanism under the ruling's semantics (a synthetic
+ * component whose bounding box overlaps a DOM rect while none of its
+ * pixels are inside must NOT flag; a component with a single pixel inside
+ * must flag; a disjoint one must not), the threshold arithmetic (a named
  * overlap fails at 1; a street-name overlap passes at 2 and fails at 3)
  * and the anchor attribution (a box 20 px from a fixture station
  * classifies as that station's label, a far one as a street name).
  *
  * --demo: the failure demonstration on a REAL measured screen — one real
- * native ink box is translated onto one real DOM overlay label's centre
- * and the report must flag a NAMED overlap and exit 1. Run without the
- * flag for the real measurement (exit 0 while the thresholds hold).
+ * native ink component (box AND pixels) is translated onto one real DOM
+ * overlay label's centre, real ink pixels land inside the label's
+ * rectangle, and the report must flag a NAMED overlap and exit 1. Run
+ * without the flag for the real measurement (exit 0 while the thresholds
+ * hold).
  *
  * Usage: node scripts/e2e/label-overlap.mjs [--base http://127.0.0.1:4184] [--self-test] [--demo]
  */
@@ -95,8 +126,32 @@ const overlap = (a, b) =>
 	a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
 
 /**
+ * The ink pixels of a component that enter a DOM label's rectangle — the
+ * ruling's overlap: real ink, never a bounding box. The AABB test is only
+ * the candidate filter (a pixel can be inside only where the boxes
+ * overlap); the FLAG comes from the pixels. A component whose bounding
+ * box merely grazes the rectangle — no pixel centre inside — is not an
+ * overlap (merged clusters' boxes sweep far wider than any single label;
+ * see the ruling in the header). A pixel counts as inside when its centre
+ * is within the rect ([x1, x2) × [y1, y2)).
+ */
+const inkPixelsInRect = (ink, dom) => {
+	if (!overlap(ink, dom)) return null;
+	const hits = [];
+	for (let i = 0; i < ink.pixels.length; i += 2) {
+		const x = ink.pixels[i];
+		const y = ink.pixels[i + 1];
+		if (x >= dom.x1 && x < dom.x2 && y >= dom.y1 && y < dom.y2)
+			hits.push(x, y);
+	}
+	return hits.length > 0 ? hits : null;
+};
+
+/**
  * Clusters dark pixels of an RGBA buffer into ink boxes, keeping
- * text-sized components only. The size is measured along the component's
+ * text-sized components only, each carrying its own pixel coordinates
+ * (CSS-px centres — the ruling's overlap test measures the pixels, not
+ * the box). The size is measured along the component's
  * OWN principal axis (the covariance bearing), because native street
  * names follow the street (`symbol-placement: line`): a name on a
  * diagonal or vertical street has a tall bounding box that an AABB-height
@@ -226,6 +281,10 @@ const inkBoxes = (width, height, data, scale) => {
 				y1: y1 / scale,
 				x2: (x2 + 1) / scale,
 				y2: (y2 + 1) / scale,
+				// the component's own pixel coordinates, as CSS-px centres
+				// — the ruling's overlap test (inkPixelsInRect) measures
+				// these, never the bounding box
+				pixels: pixels.map((v) => (v + 0.5) / scale),
 			});
 	}
 	return boxes;
@@ -329,21 +388,48 @@ const classifyInkAt = (cx, cy, project, zoom) => {
 };
 
 const selfTest = () => {
-	// 1. the mechanism
+	// 1. the mechanism — the ruling's semantics: the flag comes from ink
+	// PIXELS inside a DOM label's rectangle, never from a bounding box
 	const dom = [{ id: "suburb", x1: 100, y1: 100, x2: 200, y2: 120 }];
 	const inks = [
-		{ x1: 150, y1: 105, x2: 260, y2: 118 }, // overlaps the DOM label
-		{ x1: 400, y1: 300, x2: 500, y2: 312 }, // disjoint
+		// a merged cluster whose bounding box sweeps across the label while
+		// none of its pixels enters the rectangle — the CBD z16 graze the
+		// ruling dismisses (the department_store cluster's box intersects
+		// "Melbourne" in a 59×2 box while its pixels sit at x ≥ 733)
+		{
+			x1: 150,
+			y1: 105,
+			x2: 260,
+			y2: 118,
+			pixels: [230.5, 107.5, 231.5, 108.5, 232.5, 110.5, 233.5, 112.5],
+		},
+		// a component with a single pixel inside the rectangle — the
+		// ruling's real defect: real ink entering, flagged
+		{
+			x1: 150,
+			y1: 105,
+			x2: 260,
+			y2: 118,
+			pixels: [150.5, 110.5],
+		},
+		// disjoint
+		{
+			x1: 400,
+			y1: 300,
+			x2: 500,
+			y2: 312,
+			pixels: [450.5, 306.5],
+		},
 	];
-	const hits = inks.filter((ink) => dom.some((d) => overlap(ink, d)));
-	if (hits.length !== 1 || hits[0] !== inks[0]) {
+	const flagged = inks.filter((ink) => dom.some((d) => inkPixelsInRect(ink, d)));
+	if (flagged.length !== 1 || flagged[0] !== inks[1]) {
 		console.error(
-			"self-test FAILED: the overlap detector did not flag exactly the overlapping pair",
+			"self-test FAILED: the overlap detector did not flag exactly the component with a pixel inside the rectangle",
 		);
 		process.exit(1);
 	}
 	console.log(
-		"self-test 1 OK: the overlap detector flags the overlapping native label and passes the disjoint one",
+		"self-test 1 OK: the ruling's overlap — a bounding-box graze with no ink pixel inside does not flag, a single pixel inside flags, a disjoint component does not",
 	);
 	// 2. the thresholds: a named overlap fails at 1; a street name passes at 2, fails at 3
 	const screenOf = (named, street) => ({
@@ -546,25 +632,41 @@ const measureScreen = async (browser, { place, zoom, size }) => {
 		const overlaps = [];
 		for (const ink of inks) {
 			for (const dom of domLabels) {
-				if (!overlap(ink, dom)) continue;
-				// classify at the OVERLAP SITE (see classifyInkAt's header)
-				const ix1 = Math.max(ink.x1, dom.x1);
-				const iy1 = Math.max(ink.y1, dom.y1);
-				const ix2 = Math.min(ink.x2, dom.x2);
-				const iy2 = Math.min(ink.y2, dom.y2);
+				// the ruling's overlap: this component's INK PIXELS inside
+				// this DOM label's rectangle (inkPixelsInRect) — a
+				// bounding-box graze with no pixel inside is not one
+				const hits = inkPixelsInRect(ink, dom);
+				if (!hits) continue;
+				let hx1 = Number.POSITIVE_INFINITY,
+					hy1 = Number.POSITIVE_INFINITY,
+					hx2 = Number.NEGATIVE_INFINITY,
+					hy2 = Number.NEGATIVE_INFINITY,
+					sx = 0,
+					sy = 0;
+				for (let i = 0; i < hits.length; i += 2) {
+					if (hits[i] < hx1) hx1 = hits[i];
+					if (hits[i] > hx2) hx2 = hits[i];
+					if (hits[i + 1] < hy1) hy1 = hits[i + 1];
+					if (hits[i + 1] > hy2) hy2 = hits[i + 1];
+					sx += hits[i];
+					sy += hits[i + 1];
+				}
+				// classify at the OVERLAP SITE (see classifyInkAt's
+				// header): the centroid of the pixels that entered
 				overlaps.push({
 					kind: classifyInkAt(
-						(ix1 + ix2) / 2,
-						(iy1 + iy2) / 2,
+						sx / (hits.length / 2),
+						sy / (hits.length / 2),
 						camera.project,
 						zoom,
 					),
 					domLabel: `${dom.selector} "${dom.text}"`,
+					inkPixelsInRect: hits.length / 2,
 					intersection: {
-						x1: Math.round(ix1),
-						y1: Math.round(iy1),
-						x2: Math.round(ix2),
-						y2: Math.round(iy2),
+						x1: Math.round(hx1),
+						y1: Math.round(hy1),
+						x2: Math.round(hx2),
+						y2: Math.round(hy2),
 					},
 					ink: {
 						x1: Math.round(ink.x1),
@@ -609,9 +711,11 @@ const report = {
 };
 
 if (args.includes("--demo")) {
-	// the failure demonstration on a real screen: find a screen with a named
-	// ink box and a DOM label, translate the box onto the label's centre —
-	// the report must flag a NAMED overlap
+	// the failure demonstration on a real screen: find a screen with a
+	// named ink component and a DOM label, translate the component — box
+	// AND pixels, the real ink — onto the label's centre; real pixels land
+	// inside the label's rectangle and the report must flag a NAMED
+	// overlap
 	let demoScreen = null;
 	for (const zoom of [15, 16, 14, 12.5]) {
 		const measured = await measureScreen(browser, {
@@ -638,32 +742,60 @@ if (args.includes("--demo")) {
 			const dom = measured.domLabels[0];
 			const cx = (dom.x1 + dom.x2) / 2;
 			const cy = (dom.y1 + dom.y2) / 2;
-			const w = namedInk.x2 - namedInk.x1;
-			const h = namedInk.y2 - namedInk.y1;
+			const dx = cx - (namedInk.x1 + namedInk.x2) / 2;
+			const dy = cy - (namedInk.y1 + namedInk.y2) / 2;
 			const doctored = {
-				x1: cx - w / 2,
-				y1: cy - h / 2,
-				x2: cx + w / 2,
-				y2: cy + h / 2,
+				x1: namedInk.x1 + dx,
+				y1: namedInk.y1 + dy,
+				x2: namedInk.x2 + dx,
+				y2: namedInk.y2 + dy,
+				pixels: namedInk.pixels.map((v, i) =>
+					i % 2 === 0 ? v + dx : v + dy,
+				),
 			};
-			const kind = classifyInkAt(cx, cy, measured.camera.project, zoom);
-			if (overlap(doctored, dom)) {
-				demoScreen = { zoom, dom, namedInk, doctored, kind };
-				break;
+			const hits = inkPixelsInRect(doctored, dom);
+			if (!hits) continue;
+			let sx = 0,
+				sy = 0;
+			for (let i = 0; i < hits.length; i += 2) {
+				sx += hits[i];
+				sy += hits[i + 1];
 			}
+			// the classification at the overlap site must itself be a NAMED
+			// label — the demo demonstrates the named-overlap failure
+			const kind = classifyInkAt(
+				sx / (hits.length / 2),
+				sy / (hits.length / 2),
+				measured.camera.project,
+				zoom,
+			);
+			if (kind === "street-name" || kind === "line-ink") continue;
+			demoScreen = { zoom, dom, namedInk, doctored, hits, kind };
+			break;
 		}
 	}
 	if (!demoScreen) {
 		console.error(
-			"demo FAILED: no measured screen held both a named native label and a DOM overlay label",
+			"demo FAILED: no measured screen held a named native label translatable onto a DOM overlay label with real pixels inside and a named classification at the site",
 		);
 		process.exit(1);
 	}
+	const demoHits = demoScreen.hits;
+	let dx1 = Number.POSITIVE_INFINITY,
+		dy1 = Number.POSITIVE_INFINITY,
+		dx2 = Number.NEGATIVE_INFINITY,
+		dy2 = Number.NEGATIVE_INFINITY;
+	for (let i = 0; i < demoHits.length; i += 2) {
+		if (demoHits[i] < dx1) dx1 = demoHits[i];
+		if (demoHits[i] > dx2) dx2 = demoHits[i];
+		if (demoHits[i + 1] < dy1) dy1 = demoHits[i + 1];
+		if (demoHits[i + 1] > dy2) dy2 = demoHits[i + 1];
+	}
 	console.log(
-		`\ndemo: CBD z${demoScreen.zoom} — a real native ${demoScreen.kind} ink box [${Math.round(demoScreen.namedInk.x1)},${Math.round(demoScreen.namedInk.y1)}] translated onto the real ${demoScreen.dom.selector} "${demoScreen.dom.text}" at [${Math.round(demoScreen.doctored.x1)},${Math.round(demoScreen.doctored.y1)}]`,
+		`\ndemo: CBD z${demoScreen.zoom} — a real ${demoScreen.kind} ink component [${Math.round(demoScreen.namedInk.x1)},${Math.round(demoScreen.namedInk.y1)}] translated onto the real ${demoScreen.dom.selector} "${demoScreen.dom.text}" at [${Math.round(demoScreen.doctored.x1)},${Math.round(demoScreen.doctored.y1)}]: ${demoHits.length / 2} real ink pixels enter the label's rectangle (intersection [${Math.round(dx1)},${Math.round(dy1)}] → [${Math.round(dx2)},${Math.round(dy2)}])`,
 	);
 	console.log(
-		`demo: the report flags namedLabelOverlaps = 1 → status FAIL (exit 1) — a named label on an overlay label cannot hide`,
+		`demo: the report flags namedLabelOverlaps = 1 → status FAIL (exit 1) — real ink pixels inside a named label's rectangle cannot hide`,
 	);
 	process.exit(1);
 }
