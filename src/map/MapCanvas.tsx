@@ -29,9 +29,7 @@ import { loadWalkability, useWalkabilityLayer, type WalkabilityData } from "../f
 import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
 import { useOverlays, useSelection } from "../core/store";
-import { loadSeifa, useSeifaLayer, type SeifaData } from "../features/seifa";
-import MeasureTools from "../measure/MeasureTools";
-import { useMeasure } from "../measure/store";
+import { loadSeifa, type SeifaData, useSeifaLayer } from "../features/seifa";
 import CbdCallout from "../layers/central-city/Callout";
 import CentreLabels from "../layers/centres/Labels";
 import CentreMarkers from "../layers/centres/Markers";
@@ -42,28 +40,30 @@ import RegionalLocks from "../layers/regional/Markers";
 import { suburbsFillLayerId, suburbsSourceId } from "../layers/suburbs";
 import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
+import MeasureTools from "../measure/MeasureTools";
+import { useMeasure } from "../measure/store";
 import type { Camera } from "./bounds";
+import CouncilSelection from "./CouncilSelection";
+import DetailLoader from "./DetailLoader";
 import {
-	emptyTransit,
 	type DetailTiles,
+	emptyTransit,
 	type MapData,
 	type TransitData,
 } from "./data";
-import DetailLoader from "./DetailLoader";
-import SearchFocus from "./SearchFocus";
 import FeatureStateSync from "./FeatureStateSync";
 import FlyToSelection from "./FlyToSelection";
-import { mapLib } from "./mapLib";
-import TransitLoader from "./TransitLoader";
-import CouncilSelection from "./CouncilSelection";
-import { isPhone } from "./motion";
 import {
 	FlyToEvents,
+	type OpeningView,
 	RefineOpening,
 	ZoomBandSync,
-	type OpeningView,
 } from "./MapSync";
+import { mapLib } from "./mapLib";
+import { isPhone } from "./motion";
+import SearchFocus from "./SearchFocus";
 import { buildStyle, interactiveLayerIds } from "./style";
+import TransitLoader from "./TransitLoader";
 import { setupMapLibreWorker } from "./worker";
 import { ZoomButtons } from "./ZoomButtons";
 
@@ -78,7 +78,10 @@ const featureSuburbId = (
 		: null;
 
 /** The lazily loaded detail-set slots before anything loads. */
-const emptyDetailLazy = (): { detailTiles: DetailTiles | null; shopping: FeatureCollection | null } => ({
+const emptyDetailLazy = (): {
+	detailTiles: DetailTiles | null;
+	shopping: FeatureCollection | null;
+} => ({
 	detailTiles: null,
 	shopping: null,
 });
@@ -149,8 +152,8 @@ export default function MapCanvas({
 		};
 	}, [seifaOn, seifa]);
 
-	/* Land-use character choropleth: likewise off by default and
-	   mutually exclusive with the socio-economic profile. */
+	/* Land-use character choropleth (main's round): likewise off by default
+	   and mutually exclusive with the socio-economic profile. */
 	const landUseOn = useLandUseLayer((s) => s.on);
 	const [landUse, setLandUse] = useState<LandUseData | null>(null);
 	useEffect(() => {
@@ -241,7 +244,10 @@ export default function MapCanvas({
 			initialViewState={opening}
 			minZoom={minZoom}
 			onLoad={(event) => {
-				event.target.getContainer().closest(".map-shell")?.setAttribute("data-map-ready", "true");
+				event.target
+					.getContainer()
+					.closest(".map-shell")
+					?.setAttribute("data-map-ready", "true");
 				onReady?.();
 			}}
 			onError={() => onError?.()}
@@ -281,10 +287,7 @@ export default function MapCanvas({
 			{/* the detail set's own files: tile metadata from zoom 13, the
 			    shopping index (and its sprite) from 14.6 while the group is
 			    on (src/map/DetailLoader.tsx) */}
-			<DetailLoader
-				onDetailTiles={onDetailTiles}
-				onShopping={onShopping}
-			/>
+			<DetailLoader onDetailTiles={onDetailTiles} onShopping={onShopping} />
 			{/* registry order — point symbols first so no name covers a marker */}
 			{data.strategicCentres || data.centralCity ? (
 				<CentreMarkers
@@ -377,18 +380,28 @@ function AttributionCollapsed() {
 	useEffect(() => {
 		if (!map) return;
 		const collapse = () =>
-			map.getContainer().querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")?.classList.remove("maplibregl-compact-show");
+			map
+				.getContainer()
+				.querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")
+				?.classList.remove("maplibregl-compact-show");
 		collapse();
 		map.once("load", collapse);
 		const observer = new MutationObserver(collapse);
-		observer.observe(map.getContainer(), { subtree: true, attributes: true, attributeFilter: ["class"] });
+		observer.observe(map.getContainer(), {
+			subtree: true,
+			attributes: true,
+			attributeFilter: ["class"],
+		});
 		const timer = window.setTimeout(() => observer.disconnect(), 10000);
-		return () => { observer.disconnect(); window.clearTimeout(timer); map.off("load", collapse); };
+		return () => {
+			observer.disconnect();
+			window.clearTimeout(timer);
+			map.off("load", collapse);
+		};
 	}, [map]);
 
 	return null;
 }
-
 
 /**
  * The contract's test hook (CONTRACTS-DETAIL §6.1): the MapLibre instance
@@ -399,11 +412,14 @@ function TestHook() {
 	useEffect(() => {
 		if (!map) return;
 		const publish = () => {
-			window.__urbanicaMap = map.getMap() as unknown as (typeof window)["__urbanicaMap"];
+			window.__urbanicaMap =
+				map.getMap() as unknown as (typeof window)["__urbanicaMap"];
 		};
 		if (map.loaded()) publish();
 		else map.once("load", publish);
-		return () => { map.off("load", publish); };
+		return () => {
+			map.off("load", publish);
+		};
 	}, [map]);
 	return null;
 }
