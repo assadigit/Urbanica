@@ -453,9 +453,10 @@
 	inset-block-start: 76px;
 	inset-inline-start: 16px;
 	z-index: 20;
-	inline-size: 344px;
+	inline-size: min(344px, calc(100vw - 32px));
 	max-block-size: calc(100dvh - 96px);
-	overflow: auto;
+	overflow-x: hidden;
+	overflow-y: auto;
 	border-radius: var(--u-radius);
 	background: var(--u-panel);
 	border: 1px solid var(--u-divider);
@@ -465,7 +466,13 @@
 
 .u-preview {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 12px;
+	min-inline-size: 0;
+}
+
+.u-preview > * {
+	min-inline-size: 0;
 }
 
 .u-preview-top {
@@ -484,7 +491,9 @@
 
 .u-intro {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 10px;
+	min-inline-size: 0;
 }
 
 .u-intro-title {
@@ -503,6 +512,8 @@
    skyline band added (visual-fidelity round). */
 .u-scope {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-inline-size: 0;
 	gap: 4px;
 	margin-block-start: 8px;
 	padding-block-start: 2px;
@@ -515,6 +526,8 @@
 
 .u-scope-body {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-inline-size: 0;
 	gap: 6px;
 }
 
@@ -602,12 +615,16 @@
    groups sit close together (6 px) so the key stays one block. */
 .u-legend {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-inline-size: 0;
 	gap: 6px;
 	padding-block-end: 0;
 }
 
 .u-legend-group {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-inline-size: 0;
 	gap: 0;
 }
 
@@ -1246,6 +1263,8 @@
 
 .u-tile {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-inline-size: 0;
 	gap: 5px;
 	border-radius: var(--u-radius);
 	border: 1px solid var(--u-divider);
@@ -1277,12 +1296,14 @@
 }
 
 .u-tile-value {
+	overflow-wrap: anywhere;
 	font-size: var(--u-size-body);
 	font-weight: 600;
 	line-height: 1.35;
 }
 
 .u-tile-meta {
+	overflow-wrap: anywhere;
 	display: flex;
 	align-items: center;
 	gap: 6px;
@@ -1422,7 +1443,8 @@
 		inset-inline: 0;
 		z-index: 40;
 		max-block-size: min(78dvh, 620px);
-		overflow: auto;
+		overflow-x: hidden;
+		overflow-y: auto;
 		background: var(--u-panel);
 		border-block-start: 1px solid var(--u-divider);
 		border-start-start-radius: var(--u-radius);
@@ -1484,6 +1506,8 @@
 
 .u-sheet-body {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-inline-size: 0;
 	gap: 8px;
 	padding: 0 20px 8px;
 }
@@ -1565,8 +1589,10 @@
 	color: var(--u-text-muted);
 }
 
-/* Floating compact legend (bottom-right, left of zoom controls) */
-.u-map-legend { position:fixed; inset-inline-end:68px; bottom:44px; z-index:25; inline-size:198px; max-block-size:calc(100dvh - 170px); overflow:auto; border-radius:14px; background:var(--u-panel); border:1px solid var(--u-divider); box-shadow:var(--u-shadow); padding:6px 12px 10px; }
+/* Floating compact legend (bottom-right, left of zoom controls).
+   Height capped so its top stays below the measure card (top:80px,
+   same right inset): a taller key covered the card's controls. */
+.u-map-legend { position:fixed; inset-inline-end:68px; bottom:44px; z-index:25; inline-size:236px; max-inline-size:calc(100vw - 84px); max-block-size:min(720px, calc(100dvh - 340px)); overflow:auto; border-radius:14px; background:var(--u-panel); border:1px solid var(--u-divider); box-shadow:var(--u-shadow); padding:6px 12px 10px; }
 .u-map-legend-toggle { display:flex; align-items:center; justify-content:space-between; gap:8px; inline-size:100%; min-block-size:44px; padding:4px 0; background:none; border:none; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--u-text); cursor:pointer; }
 .u-map-legend-toggle[aria-expanded="true"] .u-chevron { transform:rotate(180deg); }
 .u-map-legend .u-legend { gap:2px; }
@@ -1575,9 +1601,14 @@
 .u-map-legend .u-swatch { inline-size:20px; }
 .u-map-legend .u-swatch-dot { inline-size:10px; margin-inline-start:5px; }
 .u-map-legend .u-swatch-pin { inline-size:12px; margin-inline-start:4px; }
-.u-map-legend .u-switch-label { min-block-size:36px; }
+.u-map-legend .u-switch-label { min-block-size:36px; min-inline-size:0; gap:7px; }
+.u-map-legend .u-switch-label > span { white-space:nowrap; }
+.u-map-legend .u-switch { inline-size:38px; }
+.u-map-legend .u-switch::after { inline-size:18px; }
+.u-map-legend .u-switch:checked::after { inset-inline-start:17px; }
+.u-map-legend .u-legend-heading { white-space:nowrap; }
 @media (max-width:768px) {
-  .u-map-legend { inset-inline-end:68px; bottom:112px; inline-size:min(204px, calc(100vw - 92px)); max-block-size:48dvh; }
+  .u-map-legend { inset-inline-end:68px; bottom:112px; inline-size:min(236px, calc(100vw - 84px)); max-block-size:48dvh; }
   .u-map-legend[data-open="false"] { inline-size:auto; padding:2px 12px; }
 }
 /* Credits behind an information disclosure */
@@ -1587,20 +1618,24 @@
 .u-info-icon { display:inline-grid; place-items:center; inline-size:20px; block-size:20px; border:1.5px solid currentColor; border-radius:50%; font-size:12px; font-style:italic; font-weight:700; line-height:1; }
 .u-credits-info .u-credits { margin-block-start:4px; padding-block-start:6px; border-block-start:none; }
 
-/* Socio-economic profile row + stars (owner-approved Option A) */
-.u-seifa { border:1px solid var(--u-divider); border-radius:12px; padding:10px 12px; }
-.u-seifa-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+/* Socio-economic profile row + stars (owner-approved Option A).
+   The row is sized from its own container (cqw), never the viewport:
+   heading + stars + grade must fit the 344px panel / phone sheet
+   without widening it (owner screenshot, Mount Cottrell: the old
+   viewport-clamped sizes forced horizontal scroll). */
+.u-seifa { container-type:inline-size; min-inline-size:0; max-inline-size:100%; border:1px solid var(--u-divider); border-radius:12px; padding:9px 10px; }
+.u-seifa-row { display:flex; align-items:center; justify-content:space-between; gap:6px; min-inline-size:0; }
 .u-seifa-label { min-inline-size:0; flex:1 1 auto; }
-.u-seifa-title { display:inline-flex; align-items:center; gap:4px; font-weight:700; white-space:nowrap; font-size:clamp(13px, 3.9vw, 16px); }
-.u-seifa-info { display:inline-grid; place-items:center; min-inline-size:36px; min-block-size:36px; margin:-8px -6px; background:none; border:none; color:var(--u-text-muted); cursor:pointer; }
+.u-seifa-title { display:inline-flex; align-items:center; gap:2px; font-weight:700; white-space:nowrap; font-size:clamp(11.5px, 4.7cqw, 15px); letter-spacing:-0.01em; }
+.u-seifa-info { display:inline-grid; place-items:center; min-inline-size:32px; min-block-size:36px; margin:-8px -7px -8px -5px; background:none; border:none; color:var(--u-text-muted); cursor:pointer; flex:none; }
 .u-seifa-info:hover { color:var(--u-text); }
-.u-seifa-score { display:grid; justify-items:end; gap:1px; flex:none; }
-.u-stars { display:inline-flex; gap:2px; font-size:clamp(17px, 5vw, 20px); line-height:1; }
+.u-seifa-score { display:grid; justify-items:end; gap:1px; flex:none; min-inline-size:0; }
+.u-stars { display:inline-flex; gap:1px; font-size:clamp(14px, 5.6cqw, 19px); line-height:1; }
 .u-star { position:relative; display:inline-block; }
 .u-star-empty { color:var(--u-divider); }
 .u-star-fill { position:absolute; inset-inline-start:0; top:0; overflow:hidden; color:#d97706; }
-.u-seifa-grade { font-size:var(--u-size-small); font-weight:600; color:var(--u-text-muted); white-space:nowrap; text-align:end; }
+.u-seifa-grade { font-size:clamp(10.5px, 4cqw, 12.5px); font-weight:600; color:var(--u-text-muted); white-space:nowrap; text-align:end; }
 .u-seifa-missing { color:var(--u-text-muted); font-size:var(--u-size-small); white-space:nowrap; flex:none; }
-.u-seifa-howto { margin-block-start:8px; font-size:var(--u-size-small); color:var(--u-text-muted); line-height:1.5; }
+.u-seifa-howto { overflow-wrap:anywhere; margin-block-start:8px; font-size:var(--u-size-small); color:var(--u-text-muted); line-height:1.5; }
 .u-seifa-howto p { margin:4px 0; }
 .u-swatch-fill { block-size:12px; border-radius:3px; background:var(--u-swatch); border:1px solid var(--u-divider); }
