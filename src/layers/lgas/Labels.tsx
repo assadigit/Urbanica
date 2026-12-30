@@ -48,6 +48,7 @@ import {
 	labelsOf,
 	placeLabel,
 	useOverlayUpdate,
+	LANDMARKS_OWNER,
 } from "../../map/overlay";
 import {
 	areaSlots,
@@ -128,6 +129,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 		// since round 2: the pill must sit beside its target); never another label
 		const blocked = [
 			...labelsOf(MARKERS_OWNER),
+			...labelsOf(LANDMARKS_OWNER),
 			...labelsOf(CBD_CALLOUT_OWNER),
 		];
 		visibleCouncilNames.clear();

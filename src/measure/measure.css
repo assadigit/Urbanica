@@ -406,8 +406,11 @@
         cursor: crosshair !important;
 }
 
-/* Centre markers are buttons over the canvas: let the tap pass through. */
-.maplibregl-map.is-measuring .centre-marker {
+/* Centre markers are buttons over the canvas: let the tap pass through.
+   Landmark illustrations are buttons too, so they pass through as well —
+   a measuring tap on a landmark measures, it does not open the card. */
+.maplibregl-map.is-measuring .centre-marker,
+.maplibregl-map.is-measuring .landmark-marker {
         pointer-events: none;
 }
 

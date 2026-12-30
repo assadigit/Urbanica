@@ -93,3 +93,23 @@ export function LogoTileSwatch() {
 export function ParkSwatch() {
 	return <span className="u-lswatch-park" aria-hidden="true" />;
 }
+
+/**
+ * The Landmarks row's swatch: one of the curated illustrations itself
+ * (Flinders Street Station, public/landmarks/) at legend size, so the
+ * row shows what it toggles. Decorative like every swatch — the row's
+ * text carries the meaning. The detail landmark dots share the same
+ * flag, so one row still controls both.
+ */
+export function LandmarkSwatch() {
+	return (
+		<img
+			className="u-lswatch-landmark"
+			src="/landmarks/flinders-street-station.webp"
+			alt=""
+			aria-hidden="true"
+			loading="lazy"
+			draggable={false}
+		/>
+	);
+}

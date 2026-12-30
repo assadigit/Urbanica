@@ -47,6 +47,7 @@ import {
 import {
 	CBD_CALLOUT_OWNER,
 	clearOwnLabels,
+	LANDMARKS_OWNER,
 	labelsOf,
 	placeLabel,
 	useOverlayUpdate,
@@ -103,7 +104,7 @@ export default function CbdCallout({
 		// round 2: the callout precedes the council names (it is the second
 		// half of the central-city marker and must sit beside its target), so
 		// it yields to the point symbols only
-		const blocked = labelsOf(MARKERS_OWNER);
+		const blocked = [...labelsOf(MARKERS_OWNER), ...labelsOf(LANDMARKS_OWNER)];
 
 		const entries: {
 			id: string;

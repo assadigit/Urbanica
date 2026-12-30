@@ -24,7 +24,7 @@ describe("Credits (CONTRACTS-DETAIL §11)", () => {
 		/* The round's set (CONTRACTS-DETAIL §11): the transit-lines line, the
 		   OpenStreetMap line, then the GTFS licence line as its own paragraph */
 		const list = paragraphs(container);
-		expect(list).toHaveLength(11);
+		expect(list).toHaveLength(12);
 		expect(list[4]).toBe(en["credits.transit"]);
 		expect(list[5]).toBe(en["credits.osm"]);
 		expect(list[6]).toBe(en["credits.gtfs"]);
@@ -43,6 +43,9 @@ describe("Credits (CONTRACTS-DETAIL §11)", () => {
 		/* and the walkability paragraph (Urbanica's index, open data) */
 		expect(list[10]).toBe(en["credits.walkability"]);
 		expect(list[10]).toContain("Urbanica Walkability 2026");
+		/* and the landmarks paragraph (positions from OpenStreetMap, ODbL) */
+		expect(list[11]).toBe(en["credits.landmarks"]);
+		expect(list[11]).toContain("OpenStreetMap contributors");
 	});
 
 	it("compact form is the contract's one-line summary, naming all three sources", () => {
@@ -63,7 +66,7 @@ describe("Credits (CONTRACTS-DETAIL §11)", () => {
 		expect(container.querySelector("[hidden]")).not.toBeNull();
 		fireEvent.click(toggle);
 		expect(toggle.getAttribute("aria-expanded")).toBe("true");
-		/* SEIFA, land-use and walkability paragraphs appended by their rounds make eleven */
-		expect(paragraphs(container)).toHaveLength(11);
+		/* SEIFA, land-use, walkability and landmarks paragraphs appended by their rounds make twelve */
+		expect(paragraphs(container)).toHaveLength(12);
 	});
 });

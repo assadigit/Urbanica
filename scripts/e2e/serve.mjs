@@ -72,6 +72,7 @@ const types = {
   ".pbf": "application/x-protobuf",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".ico": "image/x-icon",
   ".map": "application/json",
   ".woff2": "font/woff2",

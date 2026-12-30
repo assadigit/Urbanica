@@ -587,20 +587,69 @@ const isCivic = [
 ] as unknown as FilterSpecification;
 
 /**
+ * The curated illustrated landmarks (public/data/landmarks.json,
+ * src/layers/landmarks) by their OpenStreetMap names: at street zoom
+ * the illustration and its one-line label already name the place, so
+ * the OSM dot and label for the same place would double-label it.
+ * Both landmark filters exclude these names. The same Landmarks
+ * overlay flag hides the illustrations and these layers together, so
+ * unticking Landmarks still hides every landmark marker. Keep in step
+ * with landmarks.json (the landmarks test checks the coverage).
+ */
+export const CURATED_LANDMARK_NAMES = [
+	"ACMI",
+	"Arts Centre Melbourne",
+	"Australian Centre for the Moving Image",
+	"Chinatown",
+	"Eureka Skydeck",
+	"Eureka Tower",
+	"Federation Square",
+	"Flinders Street Station",
+	"Hosier Lane",
+	"Luna Park",
+	"Melbourne Chinatown",
+	"Melbourne Cricket Ground",
+	"Melbourne Museum",
+	"Melbourne Park",
+	"Melbourne Skydeck",
+	"National Gallery of Victoria",
+	"NGV International",
+	"Queen Victoria Market",
+	"Regent Theatre",
+	"Rod Laver Arena",
+	"Royal Botanic Gardens Melbourne",
+	"Royal Botanic Gardens Victoria — Melbourne Gardens",
+	"Royal Exhibition Building",
+	"Royal Exhibition Building & Carlton Gardens",
+	"Shrine of Remembrance",
+	"State Library Victoria",
+] as const;
+
+const isNotCuratedLandmark = [
+	"!",
+	["match", ["get", "name"], [...CURATED_LANDMARK_NAMES], true, false],
+] as unknown as FilterSpecification;
+
+/**
  * The landmark filter of the dot layer: headliners from 14.6, civic
  * landmarks from 15.6 — one layer, the class threshold inside the filter
  * (a `minzoom` cannot be per-feature).
  */
 export const landmarkDotFilter = [
-	"any",
-	isHeadliner,
-	["all", [">=", ["zoom"], DETAIL_ZOOMS.landmarkCivic], isCivic],
+	"all",
+	isNotCuratedLandmark,
+	[
+		"any",
+		isHeadliner,
+		["all", [">=", ["zoom"], DETAIL_ZOOMS.landmarkCivic], isCivic],
+	],
 ] as unknown as FilterSpecification;
 
 /** The same two-step rule for the labels (15.0 headliner / 15.6 civic). */
 export const landmarkLabelFilter = [
 	"all",
 	hasName,
+	isNotCuratedLandmark,
 	[
 		"any",
 		["all", [">=", ["zoom"], DETAIL_ZOOMS.landmarkHeadlinerLabel], isHeadliner],
