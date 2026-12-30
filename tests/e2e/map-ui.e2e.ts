@@ -91,9 +91,12 @@ test("socio-economic profile: stars row, layer off by default, legend bands when
 });
 
 test("no horizontal scroll in suburb panel/sheet or legend (Mount Cottrell regression)", async ({ page }) => {
+  // Three suburbs on one page load: reloading + waiting for the map per
+  // suburb timed out on WebKit CI (45 s test budget).
+  test.setTimeout(120_000);
+  await page.goto("/");
+  await waitForMap(page);
   for (const suburb of ["mount cottrell", "toorak", "koo wee rup north"]) {
-    await page.goto("/");
-    await waitForMap(page);
     await searchSuburb(page, suburb);
     await expandSheet(page);
     const profile = page.getByTestId("socio-economic-profile").filter({ visible: true }).first();
