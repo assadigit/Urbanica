@@ -9,7 +9,8 @@ import { t } from "../i18n";
  * (public/data/seifa.json, built by scripts/data/build-seifa.mjs).
  * Owner-approved design: a labelled stars row in the suburb preview
  * and an off-by-default choropleth layer. The wording is measured and
- * neutral — "Socio-economic profile", never a class label (SPEC).
+ * neutral — "Socio-economic profile" with an income-grade shorthand
+ * (owner-approved; the ⓘ explains the full measure), never a class label.
  */
 export const SEIFA_DATA_PATH = "/data/seifa.json";
 
@@ -56,7 +57,16 @@ export const starsForDecile = (decile: number): number => decile / 2;
 export const formatStars = (stars: number): string =>
 	Number.isInteger(stars) ? String(stars) : stars.toFixed(1);
 
-/** Band wording, spelled out so the i18n completeness gate sees every key. */
+/** Income grade shown under the stars, spelled out for the i18n gate. */
+export function gradeForDecile(decile: number): string {
+	if (decile >= 9) return t("seifa.grade.highest");
+	if (decile >= 7) return t("seifa.grade.upperMiddle");
+	if (decile >= 5) return t("seifa.grade.middle");
+	if (decile >= 3) return t("seifa.grade.lowerMiddle");
+	return t("seifa.grade.lowest");
+}
+
+/** Band wording for the ⓘ detail, spelled out for the i18n gate. */
 export function bandLineForDecile(decile: number): string {
 	if (decile >= 9) return t("seifa.band.highest");
 	if (decile >= 7) return t("seifa.band.upperMiddle");
@@ -68,9 +78,11 @@ export function bandLineForDecile(decile: number): string {
 export type SeifaView = {
 	decile: number;
 	stars: number;
-	/** "4.5 / 5 · decile 9/10" */
+	/** "Upper-income" — the only wording beside the stars. */
+	grade: string;
+	/** "4.5 / 5 · decile 9/10" — ⓘ detail only. */
 	scoreLine: string;
-	/** "Highest fifth nationally" */
+	/** "Highest fifth nationally" — ⓘ detail only. */
 	bandLine: string;
 	ariaLabel: string;
 };
@@ -79,12 +91,14 @@ export function seifaView(data: SeifaData | null, suburbId: string): SeifaView |
 	const entry = data?.suburbs[suburbId];
 	if (!entry) return null;
 	const stars = starsForDecile(entry.decile);
+	const grade = gradeForDecile(entry.decile);
 	return {
 		decile: entry.decile,
 		stars,
+		grade,
 		scoreLine: t("seifa.score", { stars: formatStars(stars), decile: entry.decile }),
 		bandLine: bandLineForDecile(entry.decile),
-		ariaLabel: t("seifa.aria", { stars: formatStars(stars), decile: entry.decile }),
+		ariaLabel: t("seifa.aria", { grade, stars: formatStars(stars), decile: entry.decile }),
 	};
 }
 

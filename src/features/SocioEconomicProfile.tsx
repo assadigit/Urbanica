@@ -27,10 +27,10 @@ export function Stars({ stars }: { stars: number }) {
 }
 
 /**
- * The socio-economic profile row (owner-approved Option A): label and
- * subtitle on the left, stars on the right, directly under the suburb
+ * The socio-economic profile row: one-line heading + ⓘ on the left,
+ * stars and income grade on the right, directly under the suburb
  * name/guide line — never inside the Rent tile and never naked stars.
- * The ⓘ disclosure carries the how-to-read wording and source.
+ * The ⓘ disclosure carries the explanation, numbers and source.
  * Missing ABS score: an honest "Not available", no stars.
  */
 export function SocioEconomicProfile({ suburbId }: { suburbId: string }) {
@@ -57,24 +57,26 @@ export function SocioEconomicProfile({ suburbId }: { suburbId: string }) {
 							</span>
 						</button>
 					</span>
-					<span className="u-seifa-subtitle">{t("seifa.subtitle")}</span>
 				</div>
 				{view !== null ? (
 					<div className="u-seifa-score" role="img" aria-label={view.ariaLabel}>
 						<Stars stars={view.stars} />
-						<span className="u-seifa-score-line" aria-hidden="true">
-							{view.scoreLine}
-						</span>
-						<span className="u-seifa-band" aria-hidden="true">
-							{view.bandLine}
+						<span className="u-seifa-grade" aria-hidden="true">
+							{view.grade}
 						</span>
 					</div>
 				) : (
 					<span className="u-seifa-missing">{data === null ? "…" : t("seifa.notAvailable")}</span>
 				)}
 			</div>
-			<div id={bodyId} hidden={!open} className="u-seifa-howto">
+			{open && (
+			<div id={bodyId} className="u-seifa-howto">
 				<p>{t("seifa.howToRead")}</p>
+				{view !== null && (
+					<p>
+						{view.grade} · {view.scoreLine} · {view.bandLine}
+					</p>
+				)}
 				<p>
 					{data !== null ? (
 						<a href={data.source} rel="noreferrer" target="_blank">
@@ -85,6 +87,7 @@ export function SocioEconomicProfile({ suburbId }: { suburbId: string }) {
 					)}
 				</p>
 			</div>
+			)}
 		</div>
 	);
 }
