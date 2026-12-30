@@ -17,7 +17,7 @@ The chain logos of the affordable-shopping overlay (contract `orchestrator/CONTR
 | `target.png` | Target | "Target Australia" app artwork, by Target Australia Pty. Limited (App Store) | official brand asset |
 | `the-reject-shop.png` | The Reject Shop | the chain's official social card (`/images/ogImage.png`, rejectshop.com.au): the logo on its brand red, cropped to the mark | official brand asset |
 | `woolworths.png` | Woolworths | "Woolworths" app artwork, by Woolworths Group Limited (App Store) | official brand asset |
-| `panda-mart.png` | Panda Mart | the owner-supplied official mark (`logo-extractpics.svg`, committed on `main` 30 December 2026 — Adobe Illustrator export, black lettering + brand red #CB1E2B; rasterised to a 40 px 8-bit RGBA PNG at preparation) | official brand asset (owner-supplied) |
+| `panda-mart.png` | Panda Mart | the owner-supplied official mark (`logo-extractpics.svg`, uploaded to `main` 30 December 2026 and filed beside this README — Adobe Illustrator export, black lettering + brand red #CB1E2B; rasterised to a 40 px 8-bit RGBA PNG at preparation) | official brand asset (owner-supplied) |
 
 ## Preparation (no alteration of the marks)
 
