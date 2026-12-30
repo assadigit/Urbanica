@@ -214,8 +214,13 @@ test("a deep link straight to a suburb page loads the app (SPA fallback)", async
 
 test("attributions mention the data sources", async ({ page }) => {
 	await page.goto("/");
-	// attribution is hidden behind the loading spinner until the map is
-	// ready (owner request); WebKit CI can take >10s to reach load
+	// settle on the loaded map first (the map-ready wait is #91's merged
+	// form, kept as the suite's settle point; round 5 removed the product
+	// side of the timing coupling — the control is visible from mount and
+	// never gated on the map's `load` event, which WebKit fires 9–12 s
+	// late in CI. The mechanism pin lives in tests/attribution-visibility
+	// .test.ts, which fails if any stylesheet rule hides the attribution
+	// behind data-map-ready="false" again).
 	await expect(page.getByTestId("map")).toHaveAttribute(
 		"data-map-ready",
 		"true",
