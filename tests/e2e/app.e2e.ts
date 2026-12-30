@@ -214,6 +214,10 @@ test("a deep link straight to a suburb page loads the app (SPA fallback)", async
 
 test("attributions mention the data sources", async ({ page }) => {
 	await page.goto("/");
+	// the attribution control renders with the map; on loaded WebKit runners
+	// the map can boot slower than the 10 s expect timeout (the two main-push
+	// failures of 2026-12-30), so wait for it like every other gate
+	await waitForMap(page);
 	const attribution = page.locator(".maplibregl-ctrl-attrib");
 	await expect(attribution).toBeVisible();
 	// the exact wording switches between live and stand-in credits while
