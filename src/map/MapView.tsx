@@ -170,7 +170,9 @@ export default function MapView() {
 		};
 	}, [mapCanvas, openingData]);
 
-	/** docs/SPEC.md: "Escape clears" — works for hover and selection. */
+	/** docs/SPEC.md: "Escape clears" — hover, selection and the picked
+	 * council (the store's select() clears the council, and clearing the
+	 * council restores the metropolitan overview: CouncilSelection). */
 	useEffect(() => {
 		const onKey = (event: KeyboardEvent) => {
 			if (event.key === "Escape") {

@@ -53,6 +53,8 @@ import FeatureStateSync from "./FeatureStateSync";
 import FlyToSelection from "./FlyToSelection";
 import { mapLib } from "./mapLib";
 import TransitLoader from "./TransitLoader";
+import CouncilSelection from "./CouncilSelection";
+import { isPhone } from "./motion";
 import {
 	FlyToEvents,
 	RefineOpening,
@@ -149,7 +151,15 @@ export default function MapCanvas({
 		// the lazy tile metadata joins the phased data here — whichever
 		// arrived, the style shows the source once detail.json validates
 		{ ...data, detailTiles: lazy.detailTiles ?? data.detailTiles },
-		{ transit, shopping: lazy.shopping, overlays, seifa: seifaOn ? seifa : null },
+		{
+			transit,
+			shopping: lazy.shopping,
+			overlays,
+			seifa: seifaOn ? seifa : null,
+			// main's council-selection round: the picked council's stroke
+			// widths step down on narrow screens
+			phone: isPhone(),
+		},
 	);
 
 	const setCursor = (id: string | null): void => {
@@ -213,6 +223,11 @@ export default function MapCanvas({
 		>
 			<FeatureStateSync />
 			{data.suburbs ? <FlyToSelection suburbs={data.suburbs} /> : null}
+			<CouncilSelection
+				lgas={data.lgas}
+				metro={data.metroBoundary}
+				suburbs={data.suburbs ?? { type: "FeatureCollection", features: [] }}
+			/>
 			<HoverAtPointer lastPointer={lastPointer} />
 			<AttributionCollapsed />
 			<ZoomBandSync />

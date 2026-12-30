@@ -52,8 +52,11 @@ import {
 } from "../layers/detail";
 import {
 	lgasLayers,
+	lgasSelectedCasingLayer,
+	lgasSelectedCasingLayerId,
 	lgasSelectedFillLayer,
 	lgasSelectedOutlineLayer,
+	lgasSelectedOutlineLayerId,
 	lgasSource,
 	lgasSourceId,
 } from "../layers/lgas";
@@ -131,6 +134,9 @@ export type StyleInputs = {
 	/** the socio-economic choropleth (main's SEIFA round, kept whole by
 	 * the release merge): null until its legend switch loads the file */
 	seifa?: SeifaData | null;
+	/** main's council-selection round: the picked council's stroke widths
+	 * step down on narrow screens */
+	phone?: boolean;
 };
 
 /** Sources of the style: only those whose data has arrived. */
@@ -180,6 +186,9 @@ export function buildStyle(
 ): StyleSpecification {
 	const transit = inputs.transit ?? { train: null, tram: null, bus: null };
 	const shopping = inputs.shopping ?? null;
+	// main's council-selection round: the picked council's stroke widths
+	// step down on narrow screens
+	const phone = inputs.phone ?? false;
 	const builtSources = sources(data, transit, shopping);
 	const layers: LayerSpecification[] = [
 		{
@@ -221,7 +230,12 @@ export function buildStyle(
 		...(data.detailTiles ? detailStopLayers : []),
 		// shopping last of the detail overlays, under the selected outline
 		...(shopping ? shoppingLayers : []),
-		...(data.lgas ? [lgasSelectedOutlineLayer] : []),
+		// the picked council's blue outline is the strongest geographic
+		// outline (main's council-selection round); only a selected
+		// locality's outline sits above it
+		...(data.lgas
+			? [lgasSelectedCasingLayer(phone), lgasSelectedOutlineLayer(phone)]
+			: []),
 		...(data.suburbs ? [suburbsSelectedOutlineLayer] : []),
 	];
 	return {
@@ -314,7 +328,9 @@ export const layerOrder = (options: LayerOrderOptions = {}): string[] => {
 		metroPerimeterLayer.id,
 		...(options.detail ? detailStopLayers.map((layer) => layer.id) : []),
 		...(options.shopping ? shoppingLayers.map((layer) => layer.id) : []),
-		lgasSelectedOutlineLayer.id,
+		// main's council-selection pair (the casing under the outline)
+		lgasSelectedCasingLayerId,
+		lgasSelectedOutlineLayerId,
 		suburbsSelectedOutlineLayer.id,
 	];
 };
