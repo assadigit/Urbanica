@@ -104,9 +104,21 @@ export function PointLabels({ owner, layers, rank, className, max = MAX_POINTS, 
 	}, [map, owner, points, max, recompute]);
 
 	useLayoutEffect(() => {
+		// Measure every label the moment its element exists — including the
+		// ones still hidden, by showing them for the measurement and
+		// restoring (the street pass's own trick): measureLabel reads 0 px
+		// from a display:none element, and a zero-size rectangle places at
+		// the home slot colliding with nothing. Without this, the labels of
+		// the LAST recompute (a food court's cluster, say) place as
+		// zero-size rects and no later event ever fixes them — the CBD
+		// overlap gate caught exactly that in Firefox.
 		for (const point of points) {
 			const element = elements.current.get(point.key);
-			if (element) measureLabel(point.key, element, sizes.current);
+			if (!element) continue;
+			const was = element.style.display;
+			element.style.display = "";
+			measureLabel(point.key, element, sizes.current);
+			element.style.display = was;
 		}
 		update();
 	}, [points, update]);
