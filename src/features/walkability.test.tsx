@@ -250,6 +250,13 @@ describe("the real data file", () => {
 		expect(gradeOf("point-cook")).toBe("Limited walkability");
 		expect(gradeOf("beenak")).toBe("Not rated");
 		expect(gradeOf("toorongo")).toBe("Not rated");
+		// Gisborne's published polygon is a 1.06 ha
+		// boundary-discrepancy sliver in Macedon Ranges; its assigned
+		// 2021 population is under one resident, so Not rated is the
+		// honest grade for the polygon Urbanica publishes — the town
+		// itself is outside the 31-council coverage.
+		expect(gradeOf("gisborne")).toBe("Not rated");
+		expect(data.suburbs.gisborne).toEqual({ notRated: true, population: 0 });
 		const carlton = data.suburbs.carlton;
 		const pointCook = data.suburbs["point-cook"];
 		if ("notRated" in carlton || "notRated" in pointCook) throw new Error("spot suburb not rated");
