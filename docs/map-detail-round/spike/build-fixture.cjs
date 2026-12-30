@@ -266,10 +266,18 @@ const main = () => {
     `${JSON.stringify({ generated: GENERATED, categories, stores }, null, 1)}\n`,
   );
 
-  // ---- stub sprite (placeholder squares; the real sprite is Agent A's) ----
+  // ---- sprite: the published brand-logo sprite when --sprites is given (a
+  // byte copy of public/sprites — the fixture must measure what ships, E's
+  // PR #81 REQUEST, refreshed by the orchestrator in Session 4); otherwise
+  // the Session-0 stub squares (placeholder colours, no trademarks) ----
   const slug = (chain) => chain.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const icons = STUB_CHAINS.map((chain) => ({ name: slug(chain), rgb: slugColour(slug(chain)) }));
-  for (const ratio of [1, 2]) {
+  if (argv.sprites) {
+    fs.mkdirSync(path.join(OUT, "sprites"), { recursive: true });
+    for (const file of ["shopping.json", "shopping.png", "shopping@2x.json", "shopping@2x.png"])
+      fs.copyFileSync(path.join(argv.sprites, file), path.join(OUT, "sprites", file));
+  }
+  if (!argv.sprites) for (const ratio of [1, 2]) {
     const size = 20 * ratio;
     const width = icons.length * 22 * ratio;
     const height = 22 * ratio;

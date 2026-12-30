@@ -13,7 +13,7 @@ Orchestrator-owned test fixture (contract `orchestrator/CONTRACTS-DETAIL.md` §8
 | `transit/tram-lines.geojson` | All 24 tram routes, cut from the published file (`colour` `#00754a`). |
 | `transit/bus-lines.geojson` | 75 bus routes through the fixture area (`colour` `#e87722`). |
 | `shopping.json` | 281 stores cut from Agent A's published `public/data/shopping.json` (1,889 places) that fall in the fixture area, plus every Costco and Panda Mart branch and the pinned Footscray and Prahran markets. |
-| `sprites/shopping{,@2x}.{json,png}` | A **stub** sprite: 14 placeholder square icons keyed by chain slug (lower-cased chain name, non-alphanumerics → hyphens). Not the brand logos — Agent A builds the real sprite from `assets/shopping-logos/` with `scripts/data/build-shopping-sprite.mjs`; until the owner supplies the logo files, the published sprite is placeholder squares too. |
+| `sprites/shopping{,@2x}.{json,png}` | A **byte copy of the published brand-logo sprite** (Agent A's `public/sprites/`, built from `assets/shopping-logos/` — 13 of 14 chains' official marks, Panda Mart on its documented placeholder square), refreshed by the orchestrator in Session 4 answering E's PR #81 REQUEST: the committed e2e measures the shipped logos, not the Session-0 stub. The layout JSONs are identical either way (the same 14-slot grid); only the PNGs differ. `build-fixture.cjs --sprites public/sprites` reproduces the copy; without `--sprites` it writes the original stub squares. |
 
 Total: about 955 KB — larger than the contract's "about 400 KB" estimate because the CBD tiles are the densest in the metropolis (the estimate predates the build). No budget applies to the fixture; the budgets of contract §6 bind `public/data/` only.
 
@@ -22,7 +22,7 @@ Total: about 955 KB — larger than the contract's "about 400 KB" estimate becau
 - **Train and tram/bus colours are the published values** since the Session 3 rebuild (the Session 0 build documented `#0b5cab`/`#8d4b9e` train placeholders; `build-fixture.cjs` now passes the source `colour` through and falls back to those placeholders only when a source line file lacks one).
 - **Transit geometry source**: Agent A's published `public/data/transit/` (GTFS Schedule feed of 26 December 2026, route shapes de-duplicated per route). The Session 0 build had used the archived pre-v1.3 attempt's line files (feed of 14 November 2026) because A's build did not exist yet.
 - **Pinned coordinates** (Footscray Market 144.90208, −37.80059; Prahran Market 144.99259, −37.84602) were checked against each place's own site in the pre-v1.3 round and re-verified by Agent A via Nominatim (2026-12-30, within ~1 m).
-- The stub sprite icons are generated placeholder squares, not trademarks; the real sprite uses the chain logo files unaltered, for identification only.
+- The sprite was the stub square set until Session 4; since the refresh the PNGs are byte-copies of the published sprite (the logo files unaltered, for identification only; Panda Mart stays on its placeholder square until the owner supplies or blesses an official mark — the recorded open decision).
 
 ## Rebuilding
 
@@ -30,7 +30,8 @@ Total: about 955 KB — larger than the contract's "about 400 KB" estimate becau
 # from a checkout that has Agent A's published data (integration branch or later):
 node docs/map-detail-round/spike/build-fixture.cjs \
   --curated public/data/detail --transit public/data/transit \
-  --shopping public/data/shopping.json --out tests/fixtures/detail-tiles
+  --shopping public/data/shopping.json --sprites public/sprites \
+  --out tests/fixtures/detail-tiles
 
 # Session 0's original build (before A's data existed) used the proof of concept:
 #   /tmp/pmtiles extract https://build.protomaps.com/20261228.pmtiles /tmp/metro-z12-15.pmtiles \

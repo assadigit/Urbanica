@@ -111,12 +111,82 @@ export const flyToCentre = async (page: Page, centreId: string) => {
   }
 };
 
-/** The landing camera of a fly-to-centre (analytic; validated against the marker fit in the camera test). */
-export const centreCamera = async (page: Page, centreId: string, point: [number, number]): Promise<Composed> => {
+/**
+ * A drag pan by (dx, dy): a synthetic mousedown → mousemoves → mouseup
+ * sequence on the canvas, dispatched in-page with the buttons state
+ * (buttons: 1 while held — MapLibre's drag handler cancels a move whose
+ * buttons flag reads 0, measured) and the cursor at the points. The
+ * camera translates by exactly the pointer delta (validated: a +100 px
+ * drag moves a marker +100 px), which is what the camera model records.
+ * A Playwright `mouse` drag — real CDP events — is ignored by this
+ * MapLibre build's drag handler (the same way its wheel events are, both
+ * measured), so the DOM-event path is the one used.
+ */
+const dragBy = async (page: Page, dx: number, dy: number) => {
+  await page.evaluate(
+    ({ dx, dy }) => {
+      const canvas = document.querySelector(".maplibregl-canvas");
+      if (!(canvas instanceof HTMLCanvasElement)) throw new Error("no .maplibregl-canvas");
+      const rect = canvas.getBoundingClientRect();
+      const x0 = rect.x + rect.width / 2 - dx / 2;
+      const y0 = rect.y + rect.height / 2 - dy / 2;
+      const fire = (type: string, x: number, y: number, buttons: number) =>
+        canvas.dispatchEvent(
+          new MouseEvent(type, { clientX: x, clientY: y, bubbles: true, cancelable: true, button: 0, buttons }),
+        );
+      fire("mousedown", x0, y0, 1);
+      const steps = 8;
+      for (let i = 1; i <= steps; i++) {
+        fire("mousemove", x0 + (dx * i) / steps, y0 + (dy * i) / steps, 1);
+      }
+      fire("mouseup", x0 + dx, y0 + dy, 0);
+    },
+    { dx, dy },
+  );
+  await page.waitForTimeout(800); // the pan settles
+};
+
+/**
+ * The centred camera of a fly-to-centre: the landing, then a real drag
+ * that moves the target onto the CANVAS centre. The drag fixes the
+ * Session-2 finding (the closing record's E item): the landing centres
+ * the target at the FREE-area centre (desktop (830, 435)), so composing
+ * the ±1-zoom button steps about the canvas centre — geometrically
+ * correct, MapLibre eases around the map's own centre — pushed every
+ * sampled point off-screen (×8 after three steps: the CBD point at
+ * (830, 435) lands at (2160, 680)). With the target dragged onto the
+ * canvas centre, the zoom steps keep it there and the fixture samples
+ * around it stay on-screen — no `ZoomButtons zoomIn({around})` anchor
+ * needed in the app (B's matching option in the closing record), and no
+ * re-picking of samples. The model is the landing projection translated
+ * by the drag vector.
+ */
+export const centreCamera = async (
+  page: Page,
+  centreId: string,
+  point: [number, number],
+  centreOn: [number, number] = point,
+): Promise<Composed> => {
   await flyToCentre(page, centreId);
   const canvas = await canvasSize(page);
   const phone = (page.viewportSize()?.width ?? 1280) <= 480;
-  return landingProjection(point, canvas, phone);
+  // the landing model anchors on `point` (the centre's own coordinates —
+  // what the fly-to actually puts at the free centre)
+  const landing = landingProjection(point, canvas, phone);
+  // the drag then moves `centreOn` onto the canvas centre: the view is
+  // centred wherever the gate needs its samples, not only on the centre
+  const at = landing.project(centreOn);
+  const canvasCentre = { x: canvas.width / 2, y: canvas.height / 2 };
+  const dx = canvasCentre.x - at.x;
+  const dy = canvasCentre.y - at.y;
+  await dragBy(page, dx, dy);
+  return {
+    ...landing,
+    project: (lngLat: [number, number]) => {
+      const p = landing.project(lngLat);
+      return { x: p.x + dx, y: p.y + dy };
+    },
+  };
 };
 
 /** Steps the camera with the zoom buttons (each click = exactly ±1 MapLibre zoom). */
@@ -267,25 +337,104 @@ const isolatedRoadSample = (kind: "highway" | "street" | "lane", around: [number
   return best;
 };
 
-/** Road-hierarchy sample points in the CBD fixture tiles (used at zoom 15/16). */
+/**
+ * Road-hierarchy sample points in the CBD fixture tiles — the street probe
+ * of the overlay gate (within the zoom-15 view of the CBD anchor).
+ */
 export const cbdRoadSamples = () => ({
   highway: isolatedRoadSample("highway", [144.955, -37.81], 2.5),
-  street: isolatedRoadSample("street", [144.955, -37.81], 1.5),
+  street: isolatedRoadSample("street", [144.9643, -37.81329], 0.7),
   lane: isolatedRoadSample("lane", [144.955, -37.81], 1.5),
+});
+
+/**
+ * Road-hierarchy samples as a CLUSTER: the freeway/street/lane triple near
+ * `around` whose bounding box is smallest. Three independent
+ * most-isolated picks scatter across 1.5 km — farther than a zoom-15
+ * screen's ±750 m of latitude — while a cluster sits well inside the view
+ * wherever the fixture holds all three classes together.
+ */
+export const clusteredRoadSamples = (around: [number, number], maxKm: number) => {
+  const candidates = (kind: "highway" | "street" | "lane") => {
+    const out: RoadSample[] = [];
+    const roads = fixtureRoads().filter((r) => {
+      const any = r.lines.flat()[0];
+      return any && distanceM(any, around) < maxKm * 1000 * 1.5;
+    });
+    const othersGrid = gridOf(
+      roads.filter((r) => roadClassOf(r) !== kind).flatMap((r) => r.lines.flat() as [number, number][]),
+    );
+    for (const road of roads) {
+      if (roadClassOf(road) !== kind) continue;
+      for (const line of road.lines) {
+        if (line.length < 2) continue;
+        const mid = line[Math.floor(line.length / 2)] as [number, number];
+        if (distanceM(mid, around) > maxKm * 1000) continue;
+        const isolation = nearestInGrid(mid, othersGrid);
+        if (isolation < 8) continue;
+        out.push({ kind, lngLat: [mid[0], mid[1]], name: road.name ?? null, isolationM: isolation });
+      }
+    }
+    return out;
+  };
+  const byKind = {
+    highway: candidates("highway"),
+    street: candidates("street"),
+    lane: candidates("lane"),
+  };
+  const span = (triple: RoadSample[]) => {
+    const lats = triple.map((s) => s.lngLat[1]);
+    const lngs = triple.map((s) => s.lngLat[0]);
+    // latitude is the scarce axis (±0.0068° of a zoom-15 screen); weight it
+    return Math.max(...lats) - Math.min(...lats) + (Math.max(...lngs) - Math.min(...lngs)) / 2;
+  };
+  let best: { samples: { highway: RoadSample; street: RoadSample; lane: RoadSample }; span: number } | null = null;
+  for (const highway of byKind.highway) {
+    for (const street of byKind.street) {
+      for (const lane of byKind.lane) {
+        const triple = [highway, street, lane];
+        const s = span(triple);
+        if (!best || s < best.span) best = { samples: { highway, street, lane }, span: s };
+      }
+    }
+  }
+  expect(best, `the fixture holds freeway, street and lane samples together within ${maxKm} km of ${around.map((v) => v.toFixed(4)).join(",")}`).not.toBeNull();
+  return best.samples;
+};
+
+/**
+ * Road-hierarchy sample points around Footscray — the one fixture place
+ * whose zoom-15 view holds freeway, street AND lane together (the CBD
+ * view has no freeway: the nearest motorway runs 1.5 km south of the
+ * Hoddle Grid centre). All three classes sit within 1 km of the Footscray
+ * centre, well inside the ±1.2 km × ±750 m zoom-15 view.
+ */
+export const footscrayRoadSamples = () => ({
+  highway: isolatedRoadSample("highway", [144.90286, -37.80277], 1),
+  street: isolatedRoadSample("street", [144.90286, -37.80277], 1),
+  lane: isolatedRoadSample("lane", [144.90286, -37.80277], 1),
 });
 
 /** A station, tram stop, bus stop, taxi rank and landmark of the CBD fixture tiles. */
 export const cbdPoiSamples = () => {
   const pois = fixturePois();
-  const near = (p: { point: number[] }, km = 2) => distanceM([p.point[0], p.point[1]], [144.955, -37.81]) < km * 1000;
+  /** Inside the zoom-15 view of the CBD anchor: ±0.0136° lng (±640 px) ×
+ *  ±0.0068° lat (±400 px) — the box the samples must project into. */
+const inZ15View = (p: { point: number[] }) =>
+  Math.abs(p.point[0] - 144.9643) < 0.0136 && Math.abs(p.point[1] - (-37.81329)) < 0.0068;
+/** Inside the zoom-16 view of the CBD anchor: ±0.0069° lng (±640 px at
+ *  93,206 px/°) × ±0.0034° lat (±400 px at 118,000 px/°). */
+const inZ16View = (p: { point: number[] }) =>
+  Math.abs(p.point[0] - 144.9643) < 0.0069 && Math.abs(p.point[1] - (-37.81329)) < 0.0034;
   const landmarkKinds = ["museum", "library", "gallery", "theatre", "arts_centre", "stadium", "university", "college", "hospital", "townhall", "attraction", "memorial", "monument"];
   return {
-    station: pois.find((p) => p.kind === "station" && near(p) && (p.name === "Parliament" || p.name === "Southern Cross")) ?? null,
-    stationLabelled: pois.find((p) => p.kind === "station" && near(p, 2.5) && (p.minZoom ?? 99) <= 13) ?? null,
-    tramStop: pois.find((p) => p.kind === "tram_stop" && near(p)) ?? null,
-    busStop: pois.find((p) => p.kind === "bus_stop" && near(p)) ?? null,
-    taxi: pois.find((p) => p.kind === "taxi" && near(p)) ?? null,
-    landmark: pois.find((p) => near(p, 2) && p.name && landmarkKinds.includes(p.kind)) ?? null,
+    station: pois.find((p) => p.kind === "station" && inZ15View(p)) ?? null,
+    stationLabelled: pois.find((p) => p.kind === "station" && Math.abs(p.point[0] - 144.9643) < 0.02 && (p.minZoom ?? 99) <= 13) ?? null,
+    tramStop: pois.find((p) => p.kind === "tram_stop" && inZ15View(p)) ?? null,
+    busStop: pois.find((p) => p.kind === "bus_stop" && inZ16View(p)) ?? null,
+    // the taxi rank is sampled at zoom 16 (its contract threshold is 15.6): pick one inside the zoom-16 view
+    taxi: pois.find((p) => p.kind === "taxi" && inZ16View(p)) ?? null,
+    landmark: pois.find((p) => inZ15View(p) && p.name && landmarkKinds.includes(p.kind)) ?? null,
   };
 };
 
@@ -295,7 +444,7 @@ export const cbdParkSample = (): { lngLat: [number, number]; kind: string; name:
     const ring = area.rings.reduce((a, b) => (b.length > a.length ? b : a), []);
     if (ring.length < 4) continue;
     const centre = ring[Math.floor(ring.length / 2)];
-    if (distanceM(centre, [144.955, -37.81]) > 2000) continue;
+    if (Math.abs(centre[0] - 144.9643) > 0.0136 || Math.abs(centre[1] - (-37.81329)) > 0.0068) continue;
     if (pointInArea(centre, area)) return { lngLat: [centre[0], centre[1]], kind: area.kind, name: area.name ?? null };
   }
   return null;
@@ -303,14 +452,36 @@ export const cbdParkSample = (): { lngLat: [number, number]; kind: string; name:
 
 /** Owner-named and class stores of the fixture shopping index (pins render from the shopping source at their real coordinates). */
 export const shoppingPins = () => {
-  const inCbd = (s: { lng: number; lat: number }) => s.lng > 144.93 && s.lng < 144.98 && s.lat > -37.83 && s.lat < -37.78;
   const stores = fixtureShopping().stores;
+  // Costco: the Ringwood branch — the one inside the Ringwood camera's
+  // zoom-15 view (the index's first Costco is Ardeer, 40 km west)
+  const ringwood = [145.22369, -37.81387] as const;
+  const costco =
+    stores
+      .filter((s) => s.chain === "Costco")
+      .sort((a, b) => distanceM([a.lng, a.lat], [ringwood[0], ringwood[1]]) - distanceM([b.lng, b.lat], [ringwood[0], ringwood[1]]))[0] ?? null;
+  // the greengrocer and the independent supermarket of the FOOTSCRAY
+  // zoom-16 view — the CBD view holds no greengrocer (measured: the
+  // nearest sits 1.2 km north of the Hoddle Grid centre)
+  const inFootscrayZ16 = (s: { lng: number; lat: number }) =>
+    Math.abs(s.lng - 144.90286) < 0.0069 && Math.abs(s.lat - (-37.80277)) < 0.0034;
+  // the nearest in-view store: a dot at the view's edge is a fragile
+  // sample (its patch clips at the canvas edge) — pick the central one
+  const nearestInView = (kind: string) => {
+    const candidates = stores
+      .filter((s) => s.kind === kind && s.chain === null && inFootscrayZ16(s))
+      .sort(
+        (a, b) =>
+          distanceM([a.lng, a.lat], [144.90286, -37.80277]) - distanceM([b.lng, b.lat], [144.90286, -37.80277]),
+      );
+    return candidates[0] ?? null;
+  };
   return {
-    costco: stores.find((s) => s.chain === "Costco") ?? null,
+    costco,
     pandaMart: stores.find((s) => /panda/i.test(s.chain ?? "")) ?? null,
     footscrayMarket: stores.find((s) => s.name === "Footscray Market") ?? null,
-    greengrocer: stores.find((s) => s.kind === "greengrocer" && inCbd(s)) ?? null,
-    supermarket: stores.find((s) => s.kind === "supermarket" && s.chain === null && inCbd(s)) ?? null,
+    greengrocer: nearestInView("greengrocer"),
+    supermarket: nearestInView("supermarket"),
   };
 };
 
