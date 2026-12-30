@@ -48,6 +48,8 @@ import {
 	suburbsSource,
 	suburbsSourceId,
 } from "../layers/suburbs";
+import { seifaLayer } from "../layers/socio-economic";
+import type { SeifaData } from "../features/seifa";
 import { transitLayers, transitSources } from "../layers/transit";
 import { waterLayers, waterSource, waterSourceId } from "../layers/water";
 import type { MapData } from "./data";
@@ -56,7 +58,7 @@ import { theme } from "./theme";
 /** The only interactive layers: hover, click and selection of localities. */
 export const interactiveLayerIds = [suburbsFillLayerId] as const;
 
-export type StyleOptions = { busRoutes?: boolean };
+export type StyleOptions = { busRoutes?: boolean; seifa?: SeifaData | null };
 
 /** Sources of the style: only those whose data has arrived. */
 const sources = (data: MapData, busRoutes: boolean): StyleSpecification["sources"] => {
@@ -96,6 +98,7 @@ export function buildStyle(data: MapData, options: StyleOptions = {}): StyleSpec
 			...(tiles ? detailLayers.water(tiles) : []),
 			...(data.parks ? parksLayers : []),
 			...(tiles ? detailLayers.parks(tiles) : []),
+			...(data.suburbs && options.seifa ? [seifaLayer(options.seifa)] : []),
 			...(data.suburbs ? suburbsHighlightLayers : []),
 			...(data.lgas ? [lgasSelectedFillLayer] : []),
 			...(data.centralPrecincts ? precinctsLayers : []),

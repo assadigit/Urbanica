@@ -1299,3 +1299,23 @@
 .u-credits-info-toggle:hover { color:var(--u-text); }
 .u-info-icon { display:inline-grid; place-items:center; inline-size:20px; block-size:20px; border:1.5px solid currentColor; border-radius:50%; font-size:12px; font-style:italic; font-weight:700; line-height:1; }
 .u-credits-info .u-credits { margin-block-start:4px; padding-block-start:6px; border-block-start:none; }
+
+/* Socio-economic profile row + stars (owner-approved Option A) */
+.u-seifa { border:1px solid var(--u-divider); border-radius:12px; padding:10px 12px; }
+.u-seifa-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.u-seifa-label { display:grid; gap:2px; min-inline-size:0; flex:1; }
+.u-seifa-title { display:inline-flex; align-items:center; gap:6px; font-weight:700; }
+.u-seifa-subtitle { font-size:var(--u-size-small); color:var(--u-text-muted); }
+.u-seifa-info { display:inline-grid; place-items:center; min-inline-size:36px; min-block-size:36px; margin:-8px -6px; background:none; border:none; color:var(--u-text-muted); cursor:pointer; }
+.u-seifa-info:hover { color:var(--u-text); }
+.u-seifa-score { display:grid; justify-items:end; gap:1px; flex:none; }
+.u-stars { display:inline-flex; gap:2px; font-size:20px; line-height:1; }
+.u-star { position:relative; display:inline-block; }
+.u-star-empty { color:var(--u-divider); }
+.u-star-fill { position:absolute; inset-inline-start:0; top:0; overflow:hidden; color:#d97706; }
+.u-seifa-score-line { font-size:var(--u-size-small); font-weight:600; }
+.u-seifa-band { font-size:var(--u-size-small); color:var(--u-text-muted); }
+.u-seifa-missing { color:var(--u-text-muted); font-size:var(--u-size-small); }
+.u-seifa-howto { margin-block-start:8px; font-size:var(--u-size-small); color:var(--u-text-muted); line-height:1.5; }
+.u-seifa-howto p { margin:4px 0; }
+.u-swatch-fill { block-size:12px; border-radius:3px; background:var(--u-swatch); border:1px solid var(--u-divider); }

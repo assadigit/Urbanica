@@ -18,7 +18,8 @@
  * collision pass — its overlay z-index keeps the dot above the labels.
  */
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
+import { loadSeifa, useSeifaLayer, type SeifaData } from "../features/seifa";
 import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
 import type { FeatureCollection } from "geojson";
@@ -95,7 +96,22 @@ export default function MapCanvas({
 	/** last pointer position on the canvas, for the hover re-query below */
 	const lastPointer = useRef<{ x: number; y: number } | null>(null);
 
-	const style = buildStyle(data, { busRoutes });
+	/* Socio-economic profile choropleth: off by default; its data file
+	   loads only when the legend switch first turns it on. */
+	const seifaOn = useSeifaLayer((s) => s.on);
+	const [seifa, setSeifa] = useState<SeifaData | null>(null);
+	useEffect(() => {
+		if (!seifaOn || seifa !== null) return;
+		let live = true;
+		loadSeifa().then((file) => {
+			if (live) setSeifa(file);
+		});
+		return () => {
+			live = false;
+		};
+	}, [seifaOn, seifa]);
+
+	const style = buildStyle(data, { busRoutes, seifa: seifaOn ? seifa : null });
 
 	const setCursor = (id: string | null): void => {
 		const canvas = mapRef.current?.getCanvas();

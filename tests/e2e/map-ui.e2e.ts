@@ -41,3 +41,35 @@ test("rent tile label and credits behind information disclosure", async ({ page 
   await info.click();
   await expect(info).toHaveAttribute("aria-expanded", "true");
 });
+
+test("socio-economic profile: stars row, layer off by default, legend bands when on", async ({ page }) => {
+  await page.goto("/");
+  await waitForMap(page);
+  await searchSuburb(page, "toorak");
+  await expandSheet(page);
+  const profile = page.getByTestId("socio-economic-profile").filter({ visible: true }).first();
+  await expect(profile).toContainText("Socio-economic profile");
+  await expect(profile).toContainText("Income, education, occupation & housing · ABS 2021");
+  await expect(profile).toContainText("5 / 5 · decile 10/10");
+  await expect(profile).toContainText("Highest fifth nationally");
+  await expect(page.locator("body")).not.toContainText("old money");
+  const sheet = page.getByTestId("bottom-sheet");
+  if (await sheet.isVisible().catch(() => false)) {
+    const sheetToggle = sheet.locator("button[aria-expanded]").first();
+    if ((await sheetToggle.getAttribute("aria-expanded")) === "true") await sheetToggle.click();
+  }
+  const legend = page.getByTestId("map-legend");
+  if ((await legend.getAttribute("data-open")) !== "true") {
+    await legend.getByRole("button", { name: /Map key/ }).click();
+  }
+  const toggle = page.getByTestId("seifa-switch");
+  await expect(toggle).not.toBeChecked();
+  await expect(legend).not.toContainText("Highest fifth · deciles 9–10");
+  await toggle.check();
+  await expect(legend).toContainText("Highest fifth · deciles 9–10");
+  await expect(legend).toContainText("Relative to Australian suburbs · ABS SEIFA IRSAD");
+  await page.waitForFunction(() => {
+    const map = (window as unknown as { __urbanicaMap?: { getLayer(id: string): unknown } }).__urbanicaMap;
+    return Boolean(map?.getLayer("socio-economic-profile-fill"));
+  });
+});

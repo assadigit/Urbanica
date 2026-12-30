@@ -104,6 +104,7 @@ const SHAPE: Record<string, string> = {
 };
 
 const TITLES: Record<string, string> = {
+	seifa: "Socio-economic profile, 2021",
 	roads: "Roads",
 	transit: "Public transport",
 	stops: "Stops",
@@ -120,13 +121,13 @@ const custom = (el: HTMLElement | null | undefined, prop: string) => el?.style.g
 afterEach(cleanup);
 
 describe("grouped map key — structure (CONTRACTS-DETAIL §6)", () => {
-	it('is one group named "Map key" holding the four titled groups in order', () => {
+	it('is one group named "Map key" holding the five titled groups in order', () => {
 		const { container } = card();
 		const key = container.querySelector<HTMLElement>(".u-legend");
 		expect(key?.getAttribute("role")).toBe("group");
 		expect(key?.getAttribute("aria-label")).toBe("Map key");
 		const groups = [...container.querySelectorAll<HTMLElement>(".u-legend-group")];
-		expect(groups.map((group) => group.dataset.group)).toEqual(["roads", "transit", "stops", "places"]);
+		expect(groups.map((group) => group.dataset.group)).toEqual(["seifa", "roads", "transit", "stops", "places"]);
 		for (const group of groups) {
 			/* each group is named by its own heading */
 			const heading = group.querySelector<HTMLHeadingElement>("h3.u-legend-heading");
