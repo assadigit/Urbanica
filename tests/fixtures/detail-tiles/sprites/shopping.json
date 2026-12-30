@@ -1,0 +1,100 @@
+{
+ "aldi": {
+  "x": 1,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "big-w": {
+  "x": 23,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "chemist-warehouse": {
+  "x": 45,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "coles": {
+  "x": 67,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "costco": {
+  "x": 89,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "daiso": {
+  "x": 111,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "foodworks": {
+  "x": 133,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "iga": {
+  "x": 155,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "kmart": {
+  "x": 177,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "panda-mart": {
+  "x": 199,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "savers": {
+  "x": 221,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "target": {
+  "x": 243,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "the-reject-shop": {
+  "x": 265,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "woolworths": {
+  "x": 287,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ }
+}

@@ -1,36 +1,41 @@
-// Build public/data/detail/{z}/{x}/{y}.pbf: self-hosted OpenStreetMap detail
-// tiles for zooms 14 and 15 (orchestrator/CONTRACTS-DETAIL.md). Repeatable;
-// every knob is in config/city.json under "detail" and "shopping".
+// Build public/data/detail/{z}/{x}/{y}.pbf + public/data/detail.json +
+// public/data/shopping.json: the zoom 14-15 detail tile set for the 31
+// metropolitan councils and the affordable-shopping index
+// (orchestrator/CONTRACTS-DETAIL.md sections 1-2). Repeatable; every knob is
+// in config/city.json under "detail" and "shopping".
 //
-// Pipeline: Protomaps daily build (OpenStreetMap, ODbL; one HTTP range
-//           request per tile)
-//           -> curate into the contract's eight layers (lib/detail-kinds.mjs)
-//           -> re-encode with vt-pbf (only the contract's properties kept)
-//           -> public/data/detail/{z}/{x}/{y}.pbf + public/data/detail.json
-//           -> public/data/shopping.json (every named affordable place)
+// Pipeline: Protomaps daily build (OpenStreetMap, ODbL)
+//   -> pmtiles extract --region=public/data/metro-boundary.geojson
+//      --minzoom=12 --maxzoom=15   (cached; the go-pmtiles binary is resolved
+//      from $URBANICA_PMTILES_CLI, the cache dir, /tmp/pmtiles or PATH, and
+//      downloaded from the pinned release when none is found)
+//   -> curate into the contract's four layers, keeping only the contract's
+//      kinds and properties (roads with kind_detail, landmarks, every transit
+//      stop, taxi ranks, the shop kinds, water, small parks)
+//   -> re-encode as MVT version 2 with vt-pbf
+//   -> public/data/detail/{z}/{x}/{y}.pbf, detail.json, shopping.json.
 //
-// Run:  node scripts/data/build-detail-tiles.mjs                 metropolitan Melbourne, clipped to the 31 LGAs
-//       node scripts/data/build-detail-tiles.mjs --tiles 15/29581/20110,14/14790/10055
-//       node scripts/data/build-detail-tiles.mjs --out /tmp/detail   (anywhere else)
-// A missing or empty tile is simply not written: the browser's protocol
-// handler turns the SPA fallback's HTML into an empty tile.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+// A tile with no kept feature is not written: the browser's protocol handler
+// turns the SPA fallback's HTML into an empty tile. Pinned places
+// (config.shopping.pinned) are injected into their zoom-15 tiles and replace
+// same-name points nearby.
+//
+// Every store in shopping.json carries `pinned` (boolean, explicit on every
+// entry): true exactly on the owner-pinned places — the config pins without a
+// chain, i.e. the pinned markets (spec decision: Footscray Market, Prahran
+// Market, "any the owner adds"). Config pins WITH a chain (Costco, Panda Mart)
+// are safeguards for the owner-named chains: ordinary entries (pinned false)
+// whose owner-naming flows through `chain`, so every branch of the chain is
+// treated alike, not just the pinned one.
+//
+// Run: node scripts/data/build-detail-tiles.mjs [--out <dir>] [--extract <pmtiles>]
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { VectorTile } from "@mapbox/vector-tile";
 import Pbf from "pbf";
-import { PMTiles, FetchSource } from "pmtiles";
+import { PMTiles } from "pmtiles";
 import vtPbf from "vt-pbf";
-import {
-  DETAIL_LAYERS,
-  PARK_LANDUSE_KINDS,
-  WATER_KINDS,
-  WATERWAY_KINDS,
-  landmarkClass,
-  railKind,
-  roadKind,
-  shoppingKind,
-  stopKind,
-} from "./lib/detail-kinds.mjs";
 import { CONFIG, ROOT, log, pointInPolygons } from "./lib/shared.mjs";
 
 const detail = CONFIG.detail;
@@ -41,181 +46,62 @@ const arg = (name, fallback) => {
   return i === -1 ? fallback : argv[i + 1];
 };
 const outDir = path.resolve(arg("--out", path.join(ROOT, "public", "data", "detail")));
-const metroFile = path.join(ROOT, detail.metroBoundary);
+const dataDir = path.dirname(outDir);
 
-// ---- tile addressing -------------------------------------------------------
+// ---- source archive: cached extract, or cut it now --------------------------
+const cacheDir = path.resolve(ROOT, detail.cacheDir);
+const extractPath = arg("--extract", path.join(cacheDir, `metro-z${detail.extractZooms[0]}-${detail.extractZooms[1]}-${detail.protomapsBuild}.pmtiles`));
+
+/** Finds a go-pmtiles binary: env override, cache dir, /tmp, PATH. */
+const findPmtilesCli = () => {
+  const candidates = [
+    process.env.URBANICA_PMTILES_CLI,
+    detail.pmtilesCli === "auto" ? null : detail.pmtilesCli,
+    path.join(cacheDir, "pmtiles"),
+    "/tmp/pmtiles",
+  ].filter(Boolean);
+  for (const candidate of candidates) if (existsSync(candidate)) return candidate;
+  try {
+    return execFileSync("which", ["pmtiles"]).toString().trim() || null;
+  } catch {
+    return null;
+  }
+};
+
+if (!existsSync(extractPath)) {
+  mkdirSync(cacheDir, { recursive: true });
+  let cli = findPmtilesCli();
+  if (!cli) {
+    log(`no pmtiles CLI found; downloading ${detail.pmtilesReleaseUrl}`);
+    const tar = path.join(cacheDir, "go-pmtiles.tar.gz");
+    execFileSync("curl", ["-sSLf", "-o", tar, detail.pmtilesReleaseUrl], { stdio: "inherit" });
+    execFileSync("tar", ["-xzf", tar, "-C", cacheDir], { stdio: "inherit" });
+    cli = findPmtilesCli();
+    if (!cli) throw new Error("go-pmtiles binary not found after download");
+  }
+  const region = path.join(ROOT, detail.metroBoundary);
+  log(`extracting ${detail.protomapsUrl} -> ${extractPath} (region ${detail.metroBoundary})`);
+  execFileSync(
+    cli,
+    [
+      "extract", detail.protomapsUrl, extractPath,
+      `--region=${region}`,
+      `--minzoom=${detail.extractZooms[0]}`,
+      `--maxzoom=${detail.extractZooms[1]}`,
+      "--download-threads=16",
+    ],
+    { stdio: "inherit" },
+  );
+}
+
+// ---- tile addressing --------------------------------------------------------
 export const lonToX = (lon, z) => ((lon + 180) / 360) * 2 ** z;
 export const latToY = (lat, z) => {
   const r = (lat * Math.PI) / 180;
   return ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * 2 ** z;
 };
 export const tileOf = (lng, lat, z) => [Math.floor(lonToX(lng, z)), Math.floor(latToY(lat, z))];
-/** [west, south, east, north] of a tile. */
-export const tileBounds = (z, x, y) => {
-  const n = 2 ** z;
-  const yToLat = (yy) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * yy) / n))) * 180) / Math.PI;
-  return [(x / n) * 360 - 180, yToLat(y + 1), ((x + 1) / n) * 360 - 180, yToLat(y)];
-};
-
-/** The metropolitan perimeter as the Polygon list `pointInPolygons` reads. */
-export const metroPolygons = (geometry) =>
-  geometry.type === "Polygon" ? [geometry] : geometry.coordinates.map((p) => ({ type: "Polygon", coordinates: p }));
-
-/**
- * Every tile of the metropolitan bbox that touches the metropolitan
- * perimeter: a tile is kept when its centre or any point of a
- * `clipGrid` × `clipGrid` sample lies inside the metro polygon.
- */
-export function metroTiles(bbox, geometry, zooms, clipGrid = 4) {
-  const polygons = metroPolygons(geometry);
-  const [xmin, ymin, xmax, ymax] = bbox;
-  const tiles = [];
-  for (const z of zooms) {
-    const x0 = Math.floor(lonToX(xmin, z));
-    const x1 = Math.ceil(lonToX(xmax, z)) - 1;
-    const y0 = Math.floor(latToY(ymax, z));
-    const y1 = Math.ceil(latToY(ymin, z)) - 1;
-    for (let x = x0; x <= x1; x++) {
-      for (let y = y0; y <= y1; y++) {
-        const [w, s, e, n] = tileBounds(z, x, y);
-        let inside = false;
-        for (let i = 0; i < clipGrid && !inside; i++) {
-          for (let j = 0; j < clipGrid && !inside; j++) {
-            const lng = w + ((i + 0.5) * (e - w)) / clipGrid;
-            const lat = s + ((j + 0.5) * (n - s)) / clipGrid;
-            if (pointInPolygons([lng, lat], polygons)) inside = true;
-          }
-        }
-        if (inside) tiles.push([z, x, y]);
-      }
-    }
-  }
-  return tiles;
-}
-
-// ---- curation ----------------------------------------------------------------
-/** @mapbox/vector-tile geometry (arrays of {x, y}) → plain coordinates for vt-pbf. */
-const toCoords = (geometry, type) => {
-  const pt = (p) => [p.x, p.y];
-  if (type === 1) return [pt(geometry[0][0])];
-  if (type === 2) return [geometry[0].map(pt)];
-  return geometry.map((ring) => ring.map(pt));
-};
-const cleanName = (value) => (typeof value === "string" ? value.trim() : "");
-
-/**
- * Curates one Protomaps tile into the contract's layers. Returns
- * `{ layers: {name: [{type, geometry, tags}]} }` — the shape vt-pbf's
- * fromGeojsonVt reads. Counts are kept by the caller, from the layers as
- * written (after the zoom-14 filter, the perimeter clip and the pinned places).
- */
-export function curateTile(mvt) {
-  const layers = Object.fromEntries(DETAIL_LAYERS.map((name) => [name, []]));
-  const add = (layer, type, geometry, tags) => {
-    layers[layer].push({ type, geometry, tags });
-  };
-
-  const roads = mvt.layers.roads;
-  if (roads) {
-    for (let i = 0; i < roads.length; i++) {
-      const feature = roads.feature(i);
-      const p = feature.properties;
-      const rail = railKind(p);
-      if (rail) { add("rail", 2, toCoords(feature.loadGeometry(), 2), { kind: rail }); continue; }
-      const kind = roadKind(p);
-      if (!kind) continue;
-      const name = cleanName(p.name);
-      add("roads", 2, toCoords(feature.loadGeometry(), 2), name ? { kind, name } : { kind });
-    }
-  }
-  const water = mvt.layers.water;
-  if (water) {
-    for (let i = 0; i < water.length; i++) {
-      const feature = water.feature(i);
-      const kind = String(feature.properties.kind);
-      if (!WATER_KINDS.includes(kind)) continue;
-      const name = cleanName(feature.properties.name);
-      add("water", 3, toCoords(feature.loadGeometry(), 3), name ? { kind, name } : { kind });
-    }
-  }
-  const waterway = mvt.layers.waterway;
-  if (waterway) {
-    for (let i = 0; i < waterway.length; i++) {
-      const feature = waterway.feature(i);
-      const kind = String(feature.properties.kind);
-      if (!WATERWAY_KINDS.includes(kind)) continue;
-      const name = cleanName(feature.properties.name);
-      add("waterway", 2, toCoords(feature.loadGeometry(), 2), name ? { kind, name } : { kind });
-    }
-  }
-  const landuse = mvt.layers.landuse;
-  if (landuse) {
-    for (let i = 0; i < landuse.length; i++) {
-      const feature = landuse.feature(i);
-      const kind = String(feature.properties.kind);
-      if (!PARK_LANDUSE_KINDS.includes(kind)) continue;
-      const name = cleanName(feature.properties.name);
-      add("parks", 3, toCoords(feature.loadGeometry(), 3), name ? { kind, name } : { kind });
-    }
-  }
-  const pois = mvt.layers.pois;
-  const chainNames = shopping.chains.map((c) => c.name);
-  if (pois) {
-    /**
-     * Protomaps emits a poi and its polygon label for the same place, and a
-     * market can appear both as `marketplace` and as `attraction`: the same
-     * kind and name within ~120 tile units is one place, and a market wins
-     * over the landmark of the same name.
-     */
-    const seen = [];
-    const duplicate = (key, x, y) => seen.some((s) => s.key === key && Math.abs(s.x - x) < 120 && Math.abs(s.y - y) < 120);
-    const remember = (key, x, y) => seen.push({ key, x, y });
-    const features = [];
-    for (let i = 0; i < pois.length; i++) {
-      const feature = pois.feature(i);
-      // the geometry vt-pbf wants ([[x, y]]) and the plain point for the distance test
-      const [[x, y]] = toCoords(feature.loadGeometry(), 1);
-      features.push({ p: feature.properties, pt: [[x, y]], x, y });
-    }
-    const marketNames = new Set();
-    // pass 1 — affordable shopping, markets first
-    for (const { p, pt, x, y } of features) {
-      const shop = shoppingKind(p, chainNames);
-      if (!shop) continue;
-      const name = cleanName(p.name);
-      if (!name) continue;
-      const key = `shopping:${shop.kind}:${name}`;
-      if (shop.kind === "market" ? marketNames.has(name) : duplicate(key, x, y)) continue;
-      if (shop.kind === "market") marketNames.add(name);
-      add("shopping", 1, pt, shop.brand ? { kind: shop.kind, name, brand: shop.brand } : { kind: shop.kind, name });
-      remember(key, x, y);
-    }
-    // pass 2 — landmarks (a landmark that is a market yields to the market pin)
-    for (const { p, pt, x, y } of features) {
-      const landmark = landmarkClass(p);
-      if (!landmark) continue;
-      const name = cleanName(p.name);
-      if (!name || marketNames.has(name)) continue;
-      const key = `landmark:${landmark}:${name}`;
-      if (duplicate(key, x, y)) continue;
-      add("landmarks", 1, pt, { class: landmark, name });
-      remember(key, x, y);
-    }
-    // pass 3 — stops
-    for (const { p, pt, x, y } of features) {
-      const stop = stopKind(p);
-      if (!stop) continue;
-      const name = cleanName(p.name);
-      const key = `stop:${stop}:${name}`;
-      if (stop === "station" && (!name || duplicate(key, x, y))) continue;
-      add("stops", 1, pt, name ? { kind: stop, name } : { kind: stop });
-      if (name) remember(key, x, y);
-    }
-  }
-  return { layers };
-}
-
-/** Converts tile coordinates to [lng, lat]. */
+/** Converts a point in tile units (extent 4096) to [lng, lat]. */
 export const tileToLngLat = (z, x, y, [px, py]) => {
   const n = 2 ** z;
   const unit = 1 / n;
@@ -223,89 +109,222 @@ export const tileToLngLat = (z, x, y, [px, py]) => {
   return [(x + px / 4096) * unit * 360 - 180, lat];
 };
 
-// ---- pinned places -------------------------------------------------------------
-/** Pinned places (CONTRACTS-DETAIL §2.7): markets and chains OpenStreetMap does not carry as a point are injected into their zoom-15 tiles. */
-export const pinnedPlaces = (z, x, y) => {
-  if (!shopping.pinned || z !== 15) return [];
-  return shopping.pinned
-    .map((m) => ({ ...m, tile: tileOf(m.lng, m.lat, 15) }))
-    .filter((m) => m.tile[0] === x && m.tile[1] === y);
+// ---- classification tables (config-driven mirrors of CONTRACTS-DETAIL 1-2) --
+const ROAD_KINDS = new Set(detail.roadKinds);
+const LANDMARK_KINDS = new Set(detail.landmarkKinds);
+const STOP_KINDS = new Set(detail.stopKinds);
+const SHOP_KINDS = new Set(detail.shopKinds);
+const WATER_KINDS = new Set(detail.waterKinds);
+const LANDUSE_KINDS = new Set(detail.landuseKinds);
+const LAYER_PROPS = detail.properties;
+
+const pick = (props, keys) => {
+  const out = {};
+  for (const key of keys) if (props[key] !== undefined && props[key] !== null) out[key] = props[key];
+  return out;
 };
-const near = (f, px, py, radius = 120) => { const [fx, fy] = f.geometry[0]; return Math.abs(fx - px) < radius && Math.abs(fy - py) < radius; };
+const cleanName = (value) => (typeof value === "string" ? value.trim() : "");
 
-// ---- main -----------------------------------------------------------------------
-const metro = JSON.parse(readFileSync(metroFile, "utf8")).features[0].geometry;
-const perimeter = metroPolygons(metro);
-const requested = arg("--tiles", null);
-const tiles = requested
-  ? requested.split(",").map((t) => t.split("/").map(Number))
-  : metroTiles(detail.bboxWgs84, metro, detail.tileZooms, detail.clipGrid);
-log(`${requested ? "requested" : "metropolitan"} tiles: ${tiles.length}`);
-
-const pmtiles = new PMTiles(new FetchSource(detail.protomapsUrl));
-const results = new Map();
-let done = 0;
-const queue = [...tiles];
-const workers = Array.from({ length: detail.concurrency }, async () => {
-  while (queue.length) {
-    const [z, x, y] = queue.shift();
-    try {
-      const tile = await pmtiles.getZxy(z, x, y);
-      if (tile) results.set(`${z}/${x}/${y}`, new Uint8Array(tile.data));
-    } catch (error) {
-      log(`fetch failed ${z}/${x}/${y}: ${error.message}`);
-    }
-    if (++done % 500 === 0) log(`fetched ${done}/${tiles.length}`);
+/** A layer view holding the kept features with the kept properties (vt-pbf shape). */
+const curatedLayer = (name, layer, keepFeature) => {
+  const view = { name, version: 2, extent: layer.extent, length: 0, features: [], feature: (i) => view.features[i] };
+  for (let i = 0; i < layer.length; i++) {
+    const f = layer.feature(i);
+    if (!keepFeature(f.properties)) continue;
+    view.features.push({ id: f.id, type: f.type, properties: pick(f.properties, LAYER_PROPS[name]), loadGeometry: () => f.loadGeometry(), extent: f.extent });
   }
+  view.length = view.features.length;
+  return view;
+};
+
+const keepRoad = (p) => ROAD_KINDS.has(p.kind) && p.kind_detail !== undefined && p.kind_detail !== null;
+const keepWater = (p) => WATER_KINDS.has(p.kind);
+const keepLanduse = (p) => LANDUSE_KINDS.has(p.kind);
+const keepPoi = (p) => {
+  const kind = p.kind;
+  if (STOP_KINDS.has(kind)) return true; // name optional for bus_stop and taxi
+  if (SHOP_KINDS.has(kind) || LANDMARK_KINDS.has(kind)) return cleanName(p.name) !== "";
+  return false;
+};
+
+// ---- shopping index machinery ------------------------------------------------
+const EXCLUDE_NAME = new RegExp(shopping.excludeName, "i");
+const RULES = shopping.categories.flatMap(({ category, rules }) =>
+  rules.map((rule) => ({ category, chain: rule.chain ?? null, kinds: new Set(rule.kinds), name: new RegExp(rule.name, "i") })),
+);
+const matchStore = (kind, name) => {
+  if (EXCLUDE_NAME.test(name)) return null;
+  return RULES.find((rule) => rule.kinds.has(kind) && rule.name.test(name)) ?? null;
+};
+
+/** Locality lookup from suburbs.geojson (outer rings, bbox-prefiltered). */
+const loadSuburbs = () => {
+  const fc = JSON.parse(readFileSync(path.join(ROOT, shopping.suburbs), "utf8"));
+  return fc.features.map((f) => {
+    const g = f.geometry;
+    const rings = g.type === "Polygon" ? [g.coordinates[0]] : g.coordinates.map((p) => p[0]);
+    const name = f.properties.localityName ?? f.properties.name;
+    let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
+    for (const ring of rings)
+      for (const [x, y] of ring) {
+        if (x < minLon) minLon = x;
+        if (x > maxLon) maxLon = x;
+        if (y < minLat) minLat = y;
+        if (y > maxLat) maxLat = y;
+      }
+    return { name, rings, minLon, minLat, maxLon, maxLat };
+  });
+};
+const inRing = (ring, lon, lat) => {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+};
+const suburbOf = (suburbs, lon, lat) => {
+  for (const p of suburbs) {
+    if (lon < p.minLon || lon > p.maxLon || lat < p.minLat || lat > p.maxLat) continue;
+    for (const ring of p.rings) if (inRing(ring, lon, lat)) return p.name;
+  }
+  return null;
+};
+
+// ---- main ---------------------------------------------------------------------
+const metroFeature = JSON.parse(readFileSync(path.join(ROOT, detail.metroBoundary), "utf8")).features[0];
+const metroGeometry = metroFeature.geometry;
+const perimeter =
+  metroGeometry.type === "Polygon"
+    ? [metroGeometry]
+    : metroGeometry.coordinates.map((p) => ({ type: "Polygon", coordinates: p }));
+const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+const walkCoords = (coords) => {
+  for (const c of coords) {
+    if (typeof c[0] === "number") {
+      if (c[0] < bounds[0]) bounds[0] = c[0];
+      if (c[1] < bounds[1]) bounds[1] = c[1];
+      if (c[0] > bounds[2]) bounds[2] = c[0];
+      if (c[1] > bounds[3]) bounds[3] = c[1];
+    } else walkCoords(c);
+  }
+};
+walkCoords(metroGeometry.coordinates);
+
+log(`reading ${extractPath}`);
+const whole = readFileSync(extractPath);
+const archive = new PMTiles({
+  getKey: () => extractPath,
+  // the library constructs a DataView from `data`, so it must be an ArrayBuffer
+  getBytes: async (offset, length) => ({ data: whole.buffer.slice(whole.byteOffset + offset, whole.byteOffset + offset + length) }),
 });
-await Promise.all(workers);
+const header = await archive.getHeader();
+
+// the extract was cut with --region, so the tiles it holds at the detail
+// zooms are exactly the metropolitan tile set (every square touching the
+// dissolved 31-council boundary)
+const tiles = [];
+for (const z of detail.tileZooms) {
+  const x0 = Math.floor(lonToX(header.minLon, z));
+  const x1 = Math.floor(lonToX(header.maxLon, z));
+  const y0 = Math.floor(latToY(header.maxLat, z));
+  const y1 = Math.floor(latToY(header.minLat, z));
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) tiles.push([z, x, y]);
+}
+log(`candidate tiles: ${tiles.length} (extract header ${header.minLon.toFixed(4)},${header.minLat.toFixed(4)},${header.maxLon.toFixed(4)},${header.maxLat.toFixed(4)})`);
+
+const suburbs = loadSuburbs();
+const pins = shopping.pinned.map((pin) => ({ ...pin, tile: tileOf(pin.lng, pin.lat, 15) }));
+const pinTileKey = (t) => `${t[0]}/${t[1]}/${t[2]}`;
+// the owner-pinned places: config pins without a chain (the pinned markets).
+// Chain pins (Costco, Panda Mart) are owner-named through `chain`, so they
+// stay ordinary entries — see the header comment.
+const isOwnerPinned = (pin) => pin.chain === null;
 
 rmSync(outDir, { recursive: true, force: true });
 let fileCount = 0;
 let totalBytes = 0;
 let largest = 0;
 const counts = {};
-const shoppingPlaces = new Map();
 const perZoom = {};
+const stopCounts = { station: 0, tram_stop: 0, bus_stop: 0, taxi: 0 };
+const indexPlaces = new Map();
+const started = Date.now();
+
 for (const [z, x, y] of tiles) {
-  const raw = results.get(`${z}/${x}/${y}`);
-  const mvt = raw ? new VectorTile(new Pbf(raw)) : null;
-  const { layers } = mvt ? curateTile(mvt) : { layers: Object.fromEntries(DETAIL_LAYERS.map((n) => [n, []])) };
-  // a pinned place joins the tile's shopping layer and replaces the features of the same name nearby
-  for (const pin of pinnedPlaces(z, x, y)) {
-    const [px, py] = [(lonToX(pin.lng, z) - x) * 4096, (latToY(pin.lat, z) - y) * 4096];
-    layers.shopping = layers.shopping.filter((f) => !(f.tags.name === pin.name && near(f, px, py, 1300)));
-    layers.landmarks = layers.landmarks.filter((f) => !(f.tags.name === pin.name && near(f, px, py, 1300)));
-    layers.shopping.push({ type: 1, geometry: [[px, py]], tags: pin.kind === "discount_chain" ? { kind: pin.kind, name: pin.name, brand: pin.name, pinned: "true" } : { kind: pin.kind, name: pin.name, pinned: "true" } });
+  const raw = await archive.getZxy(z, x, y);
+  if (!raw) continue;
+  const vt = new VectorTile(new Pbf(raw.data));
+  const layers = {};
+  for (const name of detail.layers) {
+    const source = vt.layers[name];
+    if (!source?.length) continue;
+    const keep = name === "roads" ? keepRoad : name === "water" ? keepWater : name === "landuse" ? keepLanduse : keepPoi;
+    const curated = curatedLayer(name, source, keep);
+    if (curated.length) layers[name] = curated;
   }
-  // the shopping index lists places inside the metropolis only (CONTRACTS-DETAIL §4):
-  // a fringe tile reaches up to one tile width beyond the perimeter
-  layers.shopping = layers.shopping?.filter((f) => pointInPolygons(tileToLngLat(z, x, y, f.geometry[0]), perimeter));
-  // zoom-14 tiles carry only what draws at zoom 14 (CONTRACTS-DETAIL §2.1):
-  // stops that are not stations and the shopping layer draw from zoom-15 tiles only
-  if (z === 14) {
-    layers.stops = layers.stops.filter((f) => f.tags.kind === "station");
-    delete layers.shopping;
-  }
-  const kept = Object.fromEntries(Object.entries(layers).filter(([, features]) => features.length > 0));
-  // every count comes from the layers as written, so the zoom-14 filter, the
-  // perimeter clip and the pinned-place injection are all reflected
-  for (const [name, features] of Object.entries(kept)) {
-    counts[name] = (counts[name] ?? 0) + features.length;
-    perZoom[`${z}:${name}`] = (perZoom[`${z}:${name}`] ?? 0) + features.length;
-    for (const f of features) {
-      const key = `${name}.${f.tags.kind ?? f.tags.class}`;
-      counts[key] = (counts[key] ?? 0) + 1;
-      perZoom[`${z}:${key}`] = (perZoom[`${z}:${key}`] ?? 0) + 1;
+
+  // pinned places join their zoom-15 tile's pois layer, replacing same-name
+  // points nearby (tile units; 1300 of 4096 is about 325 m at z15)
+  if (z === shopping.indexZoom && layers.pois) {
+    const view = layers.pois;
+    const mine = pins.filter((pin) => pinTileKey(pin.tile) === `${z}/${x}/${y}`);
+    for (const pin of mine) {
+      const px = (lonToX(pin.lng, z) - x) * 4096;
+      const py = (latToY(pin.lat, z) - y) * 4096;
+      view.features = view.features.filter((f) => {
+        if (f.properties.name !== pin.name) return true;
+        const g = f.loadGeometry();
+        const [pt] = g[0] ?? [];
+        return !pt || Math.abs(pt.x - px) > shopping.pinnedReplaceRadiusTileUnits || Math.abs(pt.y - py) > shopping.pinnedReplaceRadiusTileUnits;
+      });
+      view.features.push({
+        type: 1,
+        properties: { name: pin.name, kind: pin.kind, min_zoom: shopping.pinMinZoom },
+        loadGeometry: () => [[{ x: Math.round(px), y: Math.round(py) }]],
+        extent: 4096,
+      });
+      view.length = view.features.length;
     }
   }
-  for (const f of layers.shopping ?? []) {
-    const [lng, lat] = tileToLngLat(z, x, y, f.geometry[0]);
-    const key = `${f.tags.kind}|${f.tags.name}|${lng.toFixed(4)}|${lat.toFixed(4)}`;
-    if (!shoppingPlaces.has(key)) shoppingPlaces.set(key, { kind: f.tags.kind, name: f.tags.name, brand: f.tags.brand ?? null, lng: +lng.toFixed(5), lat: +lat.toFixed(5), pinned: Boolean(f.tags.pinned) });
+
+  // the affordable-shopping index is scanned at indexZoom (contract section 2)
+  if (z === shopping.indexZoom && layers.pois) {
+    for (let i = 0; i < layers.pois.length; i++) {
+      const f = layers.pois.feature(i);
+      const name = cleanName(f.properties.name);
+      if (!name) continue;
+      const match = matchStore(String(f.properties.kind), name);
+      if (!match) continue;
+      const [pt] = f.loadGeometry()[0] ?? [];
+      if (!pt) continue;
+      const [lng, lat] = tileToLngLat(z, x, y, [pt.x, pt.y]);
+      if (!pointInPolygons([lng, lat], perimeter)) continue; // inside the metropolis only
+      const key = `${name}|${lat.toFixed(shopping.dedupeDecimals)}|${lng.toFixed(shopping.dedupeDecimals)}`;
+      if (!indexPlaces.has(key))
+        indexPlaces.set(key, { category: match.category, chain: match.chain, name, kind: String(f.properties.kind), lng: +lng.toFixed(5), lat: +lat.toFixed(5), suburb: suburbOf(suburbs, lng, lat), pinned: false });
+    }
   }
-  if (Object.keys(kept).length === 0) continue;
-  const pbf = vtPbf.fromGeojsonVt(Object.fromEntries(Object.entries(kept).map(([name, features]) => [name, { features }])), { version: 2 });
+
+  // every count comes from the layers as written, so the pinned-place
+  // injection is reflected; stops are counted once, at the index zoom
+  for (const [name, layer] of Object.entries(layers)) {
+    counts[name] = (counts[name] ?? 0) + layer.length;
+    perZoom[`${z}:${name}`] = (perZoom[`${z}:${name}`] ?? 0) + layer.length;
+    for (let i = 0; i < layer.length; i++) {
+      const kind = layer.feature(i).properties.kind;
+      if (kind === undefined) continue;
+      counts[`${name}.${kind}`] = (counts[`${name}.${kind}`] ?? 0) + 1;
+      perZoom[`${z}:${name}.${kind}`] = (perZoom[`${z}:${name}.${kind}`] ?? 0) + 1;
+      if (z === shopping.indexZoom && STOP_KINDS.has(kind)) stopCounts[kind] = (stopCounts[kind] ?? 0) + 1;
+    }
+  }
+
+  // a tile with no kept feature is not written: the protocol handler turns the
+  // SPA fallback's HTML into an empty tile, and the coast stays empty
+  if (!Object.keys(layers).length) continue;
+  const pbf = vtPbf.fromVectorTileJs({ layers });
   const file = path.join(outDir, String(z), String(x), `${y}.pbf`);
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, pbf);
@@ -314,47 +333,65 @@ for (const [z, x, y] of tiles) {
   largest = Math.max(largest, pbf.length);
 }
 
-const pinnedNames = new Set([...shoppingPlaces.values()].filter((p) => p.pinned).map((p) => p.name));
-const uniquePlaces = [...shoppingPlaces.values()].filter(
-  (p) => p.pinned || !pinnedNames.has(p.name) || ![...shoppingPlaces.values()].some((q) => q.pinned && q.name === p.name && Math.abs(q.lng - p.lng) < 0.0035 && Math.abs(q.lat - p.lat) < 0.003),
-);
-const shoppingIds = new Set();
-const uniqueShoppingId = (p) => {
-  const base = `shop-${p.kind}-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40)}-${p.lng.toFixed(3)}-${p.lat.toFixed(3)}`;
-  let id = base;
-  for (let n = 2; shoppingIds.has(id); n++) id = `${base}-${n}`;
-  shoppingIds.add(id);
-  return id;
-};
-const places = uniquePlaces.map((p) => ({
-  id: uniqueShoppingId(p),
-  ...p,
-}));
-// a fixture run bounds the source to the tiles it wrote, so the browser never asks for tiles the fixture lacks
-const requestedBounds = requested
-  ? tiles.reduce((b, [z, x, y]) => { const [w, s, e, n] = tileBounds(z, x, y); return [Math.min(b[0], w), Math.min(b[1], s), Math.max(b[2], e), Math.max(b[3], n)]; }, [Infinity, Infinity, -Infinity, -Infinity])
-  : detail.bboxWgs84;
+// the pinned places are index entries too (their category comes from the
+// config); only the owner-pinned places (no chain) carry pinned === true
+for (const pin of pins) {
+  const key = `${pin.name}|${pin.lat.toFixed(shopping.dedupeDecimals)}|${pin.lng.toFixed(shopping.dedupeDecimals)}`;
+  indexPlaces.set(key, { category: pin.category, chain: pin.chain, name: pin.name, kind: pin.kind, lng: pin.lng, lat: pin.lat, suburb: suburbOf(suburbs, pin.lng, pin.lat), pinned: isOwnerPinned(pin) });
+}
+const stores = [...indexPlaces.values()].sort((a, b) => a.name.localeCompare(b.name) || a.lng - b.lng);
+
+// the build fails if a pinned place or an owner-named chain is missing
+const missing = shopping.requiredPlaces.filter((name) => !stores.some((s) => s.name === name));
+if (missing.length) throw new Error(`required place(s) missing from the shopping index: ${missing.join(", ")}`);
+const missingChains = shopping.requiredChains.filter((chain) => !stores.some((s) => s.chain === chain));
+if (missingChains.length) throw new Error(`required chain(s) with no place in the shopping index: ${missingChains.join(", ")}`);
+
+const generated = new Date().toISOString();
 const metadata = {
-  bounds: requestedBounds.map((v) => Number(v.toFixed(5))),
+  bounds: bounds.map((v) => Number(v.toFixed(5))),
   minzoom: Math.min(...detail.tileZooms),
   maxzoom: Math.max(...detail.tileZooms),
-  layers: [...DETAIL_LAYERS],
+  layers: [...detail.layers],
   tiles: fileCount,
   bytes: totalBytes,
   largestTileBytes: largest,
+  generated,
+  source: {
+    name: CONFIG.sources.detail.name ?? CONFIG.sources.detail.title,
+    url: CONFIG.sources.detail.url,
+    dataDate: CONFIG.sources.detail.dataDate ?? detail.protomapsBuild,
+    licence: CONFIG.sources.detail.licence,
+  },
+  buildScript: "scripts/data/build-detail-tiles.mjs",
   counts: Object.fromEntries(Object.entries(counts).sort(([a], [b]) => a.localeCompare(b))),
   perZoom,
-  generated: new Date().toISOString(),
-  source: { ...CONFIG.sources.detail },
-  fixture: Boolean(requested),
+  stopCounts,
 };
 mkdirSync(outDir, { recursive: true });
-writeFileSync(path.join(outDir, "..", "detail.json"), `${JSON.stringify(metadata, null, 2)}\n`);
-if (requested && !argv.includes("--index")) {
-  log(`fixture run: wrote ${fileCount} tiles, ${totalBytes} bytes; shopping index skipped (pass --index to write it)`);
-} else {
-  writeFileSync(path.join(outDir, "..", "shopping.json"), `${JSON.stringify({ generated: metadata.generated, source: { ...CONFIG.sources.detail }, places }, null, 0)}\n`);
-  log(`shopping.json: ${places.length} places`);
+writeFileSync(path.join(dataDir, "detail.json"), `${JSON.stringify(metadata, null, 1)}\n`);
+
+const categories = [...new Set(shopping.categories.map((c) => c.category))].sort();
+const shoppingJson = { generated, categories, stores }; // `pinned` rides along on every store
+const shoppingText = `${JSON.stringify(shoppingJson, null, 1)}\n`;
+writeFileSync(path.join(dataDir, "shopping.json"), shoppingText);
+
+// ---- budgets (contract section 6) ---------------------------------------------
+const walk = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(full) : [full];
+  });
+const dataFiles = dataDir === path.join(ROOT, "public", "data") ? walk(dataDir) : [];
+if (dataFiles.length) {
+  if (dataFiles.length > detail.budgets.maxFilesUnderData) throw new Error(`${dataFiles.length} files under public/data exceeds ${detail.budgets.maxFilesUnderData}`);
+  for (const file of dataFiles) if (statSync(file).size > detail.budgets.maxLargestTileBytes) throw new Error(`${file} exceeds the 1 MB largest-file budget`);
 }
-log(`tiles written: ${fileCount} of ${tiles.length} requested; total ${totalBytes} bytes; largest ${largest} bytes`);
+if (totalBytes > detail.budgets.maxBytes) throw new Error(`detail tiles ${totalBytes} bytes exceed ${detail.budgets.maxBytes}`);
+if (Buffer.byteLength(shoppingText) > shopping.maxBytes) throw new Error(`shopping.json ${Buffer.byteLength(shoppingText)} bytes exceed ${shopping.maxBytes}`);
+if (stores.length < shopping.minPlaces) throw new Error(`${stores.length} shopping places is below the ${shopping.minPlaces} floor`);
+
+log(`tiles written: ${fileCount} of ${tiles.length} candidates; ${totalBytes} bytes; largest ${largest} bytes; ${((Date.now() - started) / 1000).toFixed(1)}s`);
+log(`stops at z${shopping.indexZoom}: ${JSON.stringify(stopCounts)}`);
+log(`shopping.json: ${stores.length} places, ${Buffer.byteLength(shoppingText)} bytes; pinned: ${stores.filter((s) => s.pinned).length}; categories: ${categories.join(", ")}`);
 log(`counts: ${JSON.stringify(counts)}`);

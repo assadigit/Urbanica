@@ -3,14 +3,18 @@ import { execSync } from "node:child_process";
 /**
  * Lane check: every agent branch may only change the paths it owns.
  *
- * Two ownership maps:
- *  - `lane/<letter>-*`  — the original five lanes of docs/SPEC.md.
+ * Three ownership maps, newest round first:
+ *  - `detailPack`      — the map-detail round lanes, keyed by exact branch name
+ *    (orchestrator/OWNERSHIP-MANIFEST-DETAIL.md). A lane may also carry a
+ *    `deny` list (Agent E never touches the orchestrator-owned fixture).
  *  - `agent/<letter>-*` — the geographic-integrity pack lanes
- *    (orchestrator/OWNERSHIP-MANIFEST.md) and, with the same ownership plus
- *    the paths of orchestrator/CONTRACTS-DETAIL.md §1, the map-detail round
- *    lanes (agent/a-detail, b-detail, c-detail, e-detail). Orchestrator-owned files
- *    (package.json, src/core, .github, docs/SPEC.md, …) belong to no agent:
- *    an agent that needs one files a REQUEST in its progress file.
+ *    (orchestrator/OWNERSHIP-MANIFEST.md), matched by letter when no
+ *    map-detail branch name matches.
+ *  - `lane/<letter>-*`  — the original five lanes of docs/SPEC.md.
+ *
+ * Orchestrator-owned files (package.json, src/core, .github, docs/SPEC.md, …)
+ * belong to no agent: an agent that needs one files a REQUEST in its progress
+ * file.
  *
  * The diff is taken against the pull request's base branch (GITHUB_BASE_REF,
  * set by GitHub Actions; defaults to main for local runs), so branches that
@@ -34,13 +38,6 @@ const pack = {
     "public/data/regional-context-lgas.geojson",
     "public/data/metadata.json",
     "public/data/qa-report.json",
-    "public/data/detail/",
-    "public/data/detail.json",
-    "public/data/transit/",
-    "public/data/shopping.json",
-    "public/data/streets/",
-    "docs/progress/A-DETAIL.md",
-    "docs/progress/evidence/A-DETAIL/",
     "docs/GEOGRAPHIC-SCOPE.md",
     "docs/13-data-sources.md",
     "docs/progress/A-GEOGRAPHY.md",
@@ -52,8 +49,6 @@ const pack = {
     "index.html",
     "docs/progress/B-MAP-LAYERS.md",
     "docs/progress/evidence/B-MAP-LAYERS/",
-    "docs/progress/B-DETAIL.md",
-    "docs/progress/evidence/B-DETAIL/",
   ],
   c: [
     "src/design/",
@@ -62,8 +57,6 @@ const pack = {
     "src/app/",
     "docs/progress/C-UI-SHELL.md",
     "docs/progress/evidence/C-UI-SHELL/",
-    "docs/progress/C-DETAIL.md",
-    "docs/progress/evidence/C-DETAIL/",
   ],
   d: [
     "scripts/context/",
@@ -83,18 +76,72 @@ const pack = {
     "docs/qa/",
     "docs/progress/E-QA.md",
     "docs/progress/evidence/E-QA/",
-    "docs/progress/E-DETAIL.md",
-    "docs/progress/evidence/E-DETAIL/",
   ],
+};
+
+/** Map-detail round (OWNERSHIP-MANIFEST-DETAIL.md) — exact branch names. */
+const detailPack = {
+  "agent/a-tiles": {
+    allow: [
+      "scripts/data/",
+      "config/city.json",
+      "config/city.schema.json",
+      "public/data/",
+      "assets/shopping-logos/",
+      "public/sprites/",
+      "docs/progress/A-TILES.md",
+      "docs/progress/evidence/A-TILES/",
+    ],
+  },
+  "agent/b-map-layers": {
+    allow: [
+      "src/map/",
+      "src/layers/",
+      "docs/progress/B-MAP-LAYERS.md",
+      "docs/progress/evidence/B-MAP-LAYERS/",
+    ],
+  },
+  "agent/c-ui-shell": {
+    allow: [
+      "src/design/",
+      "src/features/",
+      "src/i18n/",
+      "src/app/",
+      "docs/progress/C-UI-SHELL.md",
+      "docs/progress/evidence/C-UI-SHELL/",
+    ],
+  },
+  "agent/e-qa": {
+    allow: [
+      "tests/",
+      "playwright.config.ts",
+      "scripts/e2e/",
+      "docs/QA-REPORT.md",
+      "docs/SPEC-COMPLIANCE.md",
+      "docs/qa/",
+      "docs/progress/E-QA.md",
+      "docs/progress/evidence/E-QA/",
+      // the icon-registry size cap is a test (E's craft) over C's icon system;
+      // assigned to E by the orchestrator's ruling of 2026-12-30 (E's PR #76)
+      "src/design/icons/registry.test.tsx",
+    ],
+    deny: ["tests/fixtures/"],
+  },
 };
 
 const head = process.env.GITHUB_HEAD_REF ?? "";
 const legacyLane = /^lane\/([A-E])/.exec(head)?.[1];
 const packLane = /^agent\/([a-e])-/.exec(head)?.[1];
-if (!legacyLane && !packLane) process.exit(0);
+const detailLane = Object.hasOwn(detailPack, head) ? head : null;
+if (!legacyLane && !packLane && !detailLane) process.exit(0);
 
 const base = `origin/${process.env.GITHUB_BASE_REF || "main"}`;
-const allowed = legacyLane ? legacy[legacyLane] : pack[packLane];
+const allowed = detailLane
+  ? detailPack[detailLane].allow
+  : legacyLane
+    ? legacy[legacyLane]
+    : pack[packLane];
+const denied = detailLane ? (detailPack[detailLane].deny ?? []) : [];
 const progressFile = legacyLane ? `docs/progress/${legacyLane}.md` : null;
 const changed = execSync(`git diff --name-only ${base}...HEAD`)
   .toString()
@@ -102,12 +149,17 @@ const changed = execSync(`git diff --name-only ${base}...HEAD`)
   .filter(Boolean);
 const bad = changed.filter(
   (file) =>
-    file !== progressFile && !allowed.some((prefix) => file.startsWith(prefix)),
+    file !== progressFile &&
+    (denied.some((prefix) => file.startsWith(prefix)) ||
+      !allowed.some((prefix) => file.startsWith(prefix))),
 );
 if (bad.length) {
-  const lane = legacyLane ?? packLane.toUpperCase();
+  const manifest = detailLane
+    ? "orchestrator/OWNERSHIP-MANIFEST-DETAIL.md"
+    : "orchestrator/OWNERSHIP-MANIFEST.md";
+  const lane = legacyLane ?? (detailLane ?? packLane.toUpperCase());
   console.error(
-    `Agent ${lane} (${head}) may not change (ownership: orchestrator/OWNERSHIP-MANIFEST.md, base ${base}):\n${bad.join("\n")}`,
+    `Agent ${lane} (${head}) may not change (ownership: ${manifest}, base ${base}):\n${bad.join("\n")}`,
   );
   process.exit(1);
 }

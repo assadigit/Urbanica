@@ -72,14 +72,12 @@ export const en = {
 	// biome-ignore lint/suspicious/noTemplateCurlyInString: not a template literal — t() replaces {rent}, the $ is the currency
 	"rent.value": "Median rent ${rent} weekly",
 	"rent.yearTo": "Year to {year}",
-	/* Map detail everywhere (orchestrator/CONTRACTS-DETAIL.md §11): the
-	   wording is fixed by the contract. The summary is the compact
-	   attribution line (the map's attribution control, the phone sheet's
-	   collapsed peek and the compact panel); the full list names every
-	   source. */
-	"credits.summary": "Vicmap (CC BY 4.0) · © OpenStreetMap contributors (ODbL) · GTFS: Department of Transport and Planning (CC BY 4.0)",
 	/* {index} is the suburb's rent as a ratio to metro Melbourne (= 100). */
 	"rent.index": "Rent index {index} (metro = 100)",
+	/* The one-line summary (compact panel, the sheet's collapsed peek): the
+	   round-3 sources join it — every licence the map draws must be named
+	   even in the short form. */
+	"credits.summary": "Vicmap (CC BY 4.0) · Train, tram and bus lines: DTP GTFS (CC BY 4.0) · © OpenStreetMap contributors (ODbL)",
 	/* Socio-economic profile (owner-approved Option A): ABS SEIFA 2021
 	   IRSAD deciles shown as stars. Measured, neutral wording only —
 	   never a class label. {stars} is decile/2, e.g. "4.5". */
@@ -151,8 +149,20 @@ export const en = {
 	/* Locality boundaries moved to the LGA line below (Agent A's row);
 	   water and parks stay DEECA. */
 	"credits.vicmap": "Water and parks: Vicmap (© The State of Victoria, Department of Energy, Environment and Climate Action 2026), CC BY 4.0",
-	"credits.osm": "Map detail, public-transport stop locations and affordable shopping: © OpenStreetMap contributors, ODbL",
+	/* Map-detail round (CONTRACTS-DETAIL §3): the transit lines are the
+	   GTFS-derived route shapes, so the feed is credited by name; the
+	   detail tiles' OSM content (stops, roads, parks, shops, landmarks)
+	   replaces the earlier CBD-only wording. Session 2 harmonised the
+	   wording with B's attribution line in src/map/MapView.tsx (their
+	   REQUEST 3): "Train, tram and bus lines: GTFS Schedule, © Department
+	   of Transport and Planning (CC BY 4.0)" is theirs verbatim; the OSM
+	   coverage list extends theirs ("roads, railway lines, tram tracks,
+	   stops, rivers, small parks") with the landmark and shopping layers
+	   the round's contract adds, so the panel names the round's whole
+	   scope. B should mirror this line when those layers land. */
+	"credits.transit": "Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning (CC BY 4.0)",
 	"credits.gtfs": "Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning, Victoria (CC BY 4.0)",
+	"credits.osm": "Detail map (roads, railway lines, tram tracks, stops, rivers, small parks, landmarks and shops): © OpenStreetMap contributors, Open Database Licence (ODbL)",
 	/* Round 3 (2026-12-29): the indicative CBD extent, verbatim from scripts/context/SOURCES-rows.md. */
 	"credits.cbdExtent":
 		"CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary",
@@ -181,40 +191,6 @@ export const en = {
 	   metropolitan LGAs, so the count is always the data's. */
 	"scope.pillCount": "{count} council areas",
 
-	/* ---- Grouped map key (orchestrator/CONTRACTS-DETAIL.md §6–§8): one row
-	   per symbol the map draws from zoom 14, grouped under a heading. The
-	   first group holds the coverage and centre rows above; the others
-	   name the map-detail layers by their kind. "Bus routes" is both the
-	   bus-line row and the label of the switch that shows them (§8). ---- */
-	"legend.group.roads": "Roads",
-	"legend.group.transit": "Public transport",
-	"legend.group.stops": "Stops",
-	"legend.group.places": "Places",
-	"legend.freeway": "Freeway",
-	"legend.arterial": "Arterial road",
-	"legend.street": "Street",
-	"legend.lane": "Lane or alley",
-	"legend.footpath": "Footpath",
-	"legend.railway": "Railway line",
-	"legend.tramTrack": "Tram track",
-	"legend.trainLine": "Train line",
-	"legend.vline": "V/Line train",
-	"legend.tramLine": "Tram line",
-	"legend.busRoutes": "Bus routes",
-	"legend.station": "Railway station",
-	"legend.tramStop": "Tram stop",
-	"legend.busStop": "Bus stop",
-	"legend.taxiRank": "Taxi rank",
-	"legend.landmark": "Landmark",
-	"legend.market": "Market",
-	"legend.discountStore": "Discount store",
-	"legend.opShop": "Op shop",
-	"legend.chemist": "Chemist",
-	"legend.fruitVeg": "Fruit and vegetable shop",
-	"legend.supermarket": "Supermarket",
-	/* CONTRACTS-DETAIL §6: supermarkets are plain dots, never named. */
-	"legend.supermarketNote": "Shown without a name",
-
 	/* ---- Council index (CONTRACTS §6): read from lgas.geojson ---- */
 	"councils.titleCount": "Councils ({count})",
 	"councils.filter": "Filter councils",
@@ -229,6 +205,31 @@ export const en = {
 	"centres.future": "Future centre · planned",
 	"centres.show": "Show {name} on the map",
 
+	/* ---- Overlay layer control (map-detail round, CONTRACTS-DETAIL §9).
+	   One row per overlay group; the bus sub-toggle nests inside public
+	   transport; the shopping row explains its symbols. The labels are the
+	   contract's. ---- */
+	"layers.title": "Map layers",
+	"layers.listLabel": "Map layers",
+	"layers.streets": "Streets & roads",
+	"layers.transit": "Public transport",
+	"layers.bus": "Bus routes",
+	"layers.shopping": "Affordable shopping",
+	"layers.landmarks": "Landmarks",
+	"layers.parks": "Parks",
+	"layers.taxi": "Taxi ranks",
+	/* The shopping group's symbols (CONTRACTS-DETAIL §2): the two dot
+	   classes the map draws plus the brand-logo tiles. Owner decision,
+	   29 December 2026: chains draw with their own brand logo, never a
+	   text label "affordable". */
+	"layers.shopping.kinds": "Affordable shopping symbols",
+	"layers.shopping.market": "Market",
+	"layers.shopping.fruitVeg": "Fruit and vegetable shop",
+	"layers.shopping.discount": "Discount chain",
+	"layers.shopping.supermarket": "Supermarket",
+	"layers.shopping.opShop": "Op shop",
+	"layers.shopping.logoNote": "Chains are drawn with their own brand logo; independent shops with a dot.",
+
 	/* ---- Data & methodology (spec §2.2 wording; "locality" here) ---- */
 	"methodology.title": "Data & methodology",
 	"methodology.perimeter":
@@ -241,6 +242,10 @@ export const en = {
 		"{count} bounded localities with an official boundary are shown (metadata.json); not every neighbourhood has one.",
 	"methodology.context":
 		"The central-city and strategic-centre overlays state whether they show official source geometry or an indicative derived extent.",
+	/* Map-detail round (spec §1, §8): where the street, public-transport,
+	   park and shop detail comes from, and the refresh cadence. */
+	"methodology.detail":
+		"Street, park, landmark and affordable-shopping detail is drawn from Urbanica's own map tiles, built from OpenStreetMap (© OpenStreetMap contributors, Open Database Licence); train, tram and bus lines are built from the Department of Transport and Planning's GTFS Schedule (CC BY 4.0). Both builds are rerun about four times a year and the date of each rebuild is recorded with the data.",
 	"methodology.generated": "Boundary data built on {date}.",
 
 	/* ---- Keys Agent B's map consumes (CONTRACTS §6); owned here so every

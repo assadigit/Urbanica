@@ -1,317 +1,151 @@
-# Contracts — Map detail everywhere (Round 3)
+# Contracts — map-detail round (v2)
 
-**Contract version:** `map-detail/1.0` — committed on `integration/map-detail` before Sessions 1–2 start.
-**Scope:** the round specification (29 December 2026, revision 2). This file is binding for Agents A, B, C and E; `orchestrator/CONTRACTS.md` (`geo-map/1.0`) stays in force for everything it already covers. Where the two disagree on streets, public transport and landmarks, this file wins.
+Orchestrator-owned, revision 2 of 29 December 2026. Binding for every lane from the contract commit of Session 0. A lane that needs a change writes `REQUEST:` in its progress file with the path, the reason and the proposed text, and carries on with a stand-in.
 
-A lane that needs a change writes `REQUEST:` in its progress file (exact path, reason, proposed diff) and carries on with a stand-in inside its own paths. The orchestrator decides.
+## 1. Tile set `public/data/detail/`
 
-## 1. Files
-
-| Path | Owner | What |
-|---|---|---|
-| `public/data/detail/{z}/{x}/{y}.pbf` | A | Mapbox Vector Tiles, zooms **14 and 15 only** (zoom 16 overzooms the zoom-15 tiles). Only tiles with at least one feature are written. |
-| `public/data/detail.json` | A | Metadata the map reads before adding the source (§1.1). |
-| `public/data/transit/train-lines.geojson`, `tram-lines.geojson`, `bus-lines.geojson` | A | One GeoJSON `FeatureCollection` per mode (§3). |
-| `public/data/transit/transit.json` | A | Provenance and counts of the three line files (§3.3). |
-| `public/data/shopping.json` | A | The index of every named affordable place (§4). |
-| `public/data/search-index.json` | A | The searchable index of every named feature on the map — streets, shops, stops, landmarks, parks and water (§14). |
-| `config/city.json` → `detail`, `transit`, `shopping`, `sources.detail`, `sources.gtfs` | A | Every knob of the two builds (`scripts/data/build-detail-tiles.mjs`, `scripts/data/build-transit.mjs`). |
-| `scripts/data/lib/detail-kinds.mjs` | A | The classification tables; `data.test.mjs` imports them. |
-| `src/map/protocol.ts` | B | The `urbanica-tiles` protocol handler (§9). |
-| `src/layers/detail/**` | B | Road hierarchy, rail, water, parks, stops, landmarks, shopping layers. |
-| `src/layers/transit/**` | B | Train, tram and bus line layers and the lazy loading of their sources. |
-| `src/core/contracts.ts` → `DetailTiles`, `TransitLines`, `ShoppingPlace`, `DATA.detail`, `DATA.transit*`, `DATA.shopping` | Orchestrator | Types (§10). |
-| `src/core/store.ts` → `useTransit.busRoutes` | Orchestrator | The bus-route switch state (§8). |
-| `src/design/tokens.css` | C | CSS variables mirroring the map colours (§7). |
-| `src/i18n/en.ts` | C | Every new English string, including the credits (§11). |
-| `tests/assets-budget.test.ts`, `tests/e2e/detail.e2e.ts` | E | The gates (§12). |
-
-`public/data/streets/` (102 CBD-only street tiles and `metadata.json`) is **retired** by Agent A in Session 2 once the detail set is published; `src/map/data.ts` stops reading `DATA.streets` at the same time (Agent B). `public/data/stations.geojson` and `public/data/landmarks.geojson` stay on disk, unreferenced by the map.
-
-### 1.1 `public/data/detail.json`
-
-```json
-{
-  "bounds": [144.53, -38.35, 145.55, -37.3],
-  "minzoom": 14, "maxzoom": 15,
-  "layers": ["water", "parks", "waterway", "roads", "rail", "stops", "landmarks", "shopping"],
-  "tiles": 6210, "bytes": 41800000, "largestTileBytes": 77000,
-  "counts": { "roads": 1, "roads.freeway": 1, "stops.station": 1, "shopping.market": 1 },
-  "generated": "2026-12-29T05:00:00.000Z",
-  "source": { "id": "protomaps-daily-build", "publisher": "OpenStreetMap contributors", "licence": "ODbL 1.0", "…": "…" },
-  "fixture": false
-}
-```
-
-- `bounds` is `[west, south, east, north]` in WGS84 degrees: the metropolitan bbox for the published set, or the union of the written tiles for the fixture.
-- `counts` is keyed by layer (`roads`, `stops`, …) and by `layer.kind` (or `layer.class` for landmarks).
-- `fixture` is `true` while the repository carries the thirteen committed fixture tiles (§13); the browser code must not depend on it.
-
-## 2. Tile layers
-
-Source layers, in drawing order from the bottom. Every property is a string; a property that a feature does not have is omitted, never empty.
-
-### 2.1 Which zoom carries what
-
-| Zoom | Source layers present |
+| Item | Value |
 |---|---|
-| 14 | `water`, `parks`, `waterway`, `roads`, `rail`, `stops` (stations only), `landmarks` |
-| 15 | all eight |
+| Path | `public/data/detail/{z}/{x}/{y}.pbf` — Web-Mercator XYZ, one file per tile that has content |
+| Zooms | 14 and 15 only |
+| Bounds | `[144.444, -38.5, 146.193, -37.402]` — the bounding box of `metro-boundary.geojson`; also the `bounds` of the map source |
+| Region | every tile whose square touches the dissolved 31-council boundary |
+| Format | Mapbox Vector Tile version 2, extent 4096, uncompressed |
+| Layers | `roads`, `pois`, `water`, `landuse` — nothing else is written |
+| `roads` properties | `kind` ∈ {`highway`, `major_road`, `minor_road`, `path`, `rail`}; `kind_detail` (the OpenStreetMap value: `motorway`, `trunk`, `primary`, `secondary`, `tertiary`, `residential`, `unclassified`, `service`, `alley`, `laneway`, `footway`, `path`, `rail`, `tram`, …); optional `name`, `ref`, `min_zoom`, `is_bridge`, `is_tunnel` |
+| `pois` properties | `name` (optional for `bus_stop` and `taxi`), `kind`, `min_zoom` |
+| Kinds written to `pois` | the landmark kinds of section 2; `station`, `tram_stop`, `bus_stop`, `taxi`; the shop kinds `supermarket`, `grocery`, `convenience`, `greengrocer`, `farm`, `marketplace`, `market`, `department_store`, `variety_store`, `wholesale`, `second_hand`, `charity`, `pharmacy`, `chemist`, `doityourself`, `houseware` (shop kinds always with a name) |
+| `water` properties | `kind`, `name`, `min_zoom` |
+| `landuse` properties | `kind` ∈ {`park`, `garden`, `playground`, `nature_reserve`, `zoo`}; optional `name`, `min_zoom` |
+| Metadata | `public/data/detail.json`: `{ bounds, minzoom, maxzoom, layers, tiles, bytes, largestTileBytes, generated, source: { name, url, dataDate, licence }, buildScript }` — validated by a Zod schema in `src/core/contracts.ts` |
 
-The browser draws stops other than stations, and the whole `shopping` layer, from zoom 15 only (§6), so zoom-14 tiles never carry them.
+Source of the tile data: OpenStreetMap through the Protomaps basemap build of the day (`https://build.protomaps.com/YYYYMMDD.pmtiles`, zooms 0–15), cut with `pmtiles extract --region=<metro-boundary.geojson> --minzoom=12 --maxzoom=15`. Licence: Open Database Licence 1.0; attribution "© OpenStreetMap contributors". Measured on the 28 December 2026 build: 12,446 files, 42.7 MB.
 
-### 2.2 Layers and kinds
+## 2. Landmarks, stops and shops
 
-| Layer | Geometry | Properties | `kind` values |
+| Class | Kinds or match | Dot from zoom | Label from zoom |
 |---|---|---|---|
-| `roads` | LineString | `kind`, `name`? | `freeway` · `arterial` · `street` · `lane` · `footpath` |
-| `rail` | LineString | `kind` | `railway` · `tram` |
-| `water` | Polygon | `kind`, `name`? | `water` · `river` · `lake` · `pond` · `reservoir` · `basin` · `canal` |
-| `waterway` | LineString | `kind`, `name`? | `river` · `stream` · `canal` · `drain` |
-| `parks` | Polygon | `kind`, `name`? | `park` · `garden` · `playground` · `recreation_ground` · `golf_course` · `nature_reserve` · `wood` |
-| `stops` | Point | `kind`, `name`? | `station` · `tram_stop` · `bus_stop` · `taxi_rank` |
-| `landmarks` | Point | `class`, `name` | `museum` · `stadium` · `gallery` · `attraction` · `arts_centre` · `monument` · `university` · `hospital` · `library` · `zoo` |
-| `shopping` | Point | `kind`, `name`, `brand`?, `pinned`? | `market` · `fruit_veg` · `discount_chain` · `op_shop` · `chemist` · `supermarket` |
-
-Rules the data gate enforces (`scripts/data/data.test.mjs`):
-
-- A feature with a layer, property or kind outside the tables above fails the gate. The tables live in `scripts/data/lib/detail-kinds.mjs`; this document and that file are changed together.
-- A `landmarks` feature without a non-empty `name` fails the gate. A `shopping` feature without a `name` fails the gate. Stops may be nameless (most bus stops are); a `station` always has a name.
-- `shopping.brand` is present on a `discount_chain` feature only when a configured chain (`config.city.json` → `shopping.chains`) matched by name (§2.8), and then equals the chain name; a variety store or wholesaler that matched no chain is a `discount_chain` without `brand`. `shopping.pinned` is `"true"` on the injected places of §2.7.
-- Road kinds come from OpenStreetMap's `highway` value through `ROAD_KIND_BY_HIGHWAY`: motorway and its links are `freeway`; trunk, primary, secondary, tertiary and their links are `arterial` (in Australian tagging `trunk` marks major arterials such as King Street and Kings Way, not freeways); residential, unclassified, living_street, pedestrian and road are `street`; service roads and alleys are `lane`; footway, cycleway, path, sidewalk, steps, crossing, track, corridor, pier and bridleway are `footpath`.
-- Rail yards are not drawn: a rail feature with a `service` value (spur, siding, crossover, yard) is dropped.
-- Water polygons keep `water`, `river`, `lake`, `pond`, `reservoir`, `basin` and `canal`; swimming pools are dropped.
-
-### 2.3 Identifiers inside tiles
-
-Tile features carry no ids. The map identifies a feature by `kind` (or `class`) and `name`; the shopping index (§4) carries the stable ids.
-
-### 2.4 Stations
-
-Every `railway=station` point OpenStreetMap carries, deduplicated by name within 120 tile units (about 30 m at zoom 15). Platforms and `public_transport=stop_position` points are not stops.
-
-### 2.5 Tram stops and bus stops
-
-`railway=tram_stop` → `tram_stop`; `highway=bus_stop` and `bus_station` → `bus_stop`. Both come from the zoom-15 tiles only.
-
-### 2.6 Taxi ranks
-
-`amenity=taxi` → `taxi_rank`.
-
-### 2.7 Pinned places
-
-OpenStreetMap does not carry every owner-named place as a point: Footscray Market is a bare building, Prahran Market is an attraction, Costco is a `shop=wholesale` polygon. `config/city.json` → `shopping.pinned` lists them with a `kind` (`market` or `discount_chain`), coordinates and the source of the coordinates. The build injects each pinned place into its zoom-15 tile and removes the OpenStreetMap feature of the same name within 300 m, so a pinned place appears once. The gate fails when a pinned place is missing from `shopping.json` within 300 m of its coordinates, and when any name in `shopping.required` (Costco, Panda Mart, Kmart) has no place in the index.
-
-### 2.8 Chain matching
-
-A shopping point whose `name` equals a configured chain name (case-insensitive), or starts with the chain name followed by a qualifier (`Kmart Chadstone`), is a `discount_chain` with that `brand`, whatever its shop tag — Panda Mart is tagged as a hardware store and Kmart as a department store. A chain's fuel, pharmacy, optical or hearing outlet (`Costco Gasoline`) is not shopping. Without a chain match: `marketplace` → `market`, `greengrocer` → `fruit_veg`, `variety_store` and `wholesale` → `discount_chain`, `charity` and `second_hand` → `op_shop`, `pharmacy` → `chemist`, `supermarket` → `supermarket`. Department stores that are not a configured chain are not affordable shopping and are dropped.
-
-## 3. Transit line files
-
-### 3.1 Source and modes
-
-Victoria's GTFS Schedule (Department of Transport and Planning, CC BY 4.0; the feed of 14 November 2026 at the time of this contract). The build reads three feeds of the zip and no others: folders 1 and 2 for trains (V/Line and metropolitan), folder 3 for trams, folder 4 for metropolitan buses. SkyBus is folder 11 and is never read. A route whose name mentions a replacement is dropped; the train file keeps only railway route types.
-
-### 3.2 Geometry and properties
-
-One feature per line. Geometry is a `MultiLineString` in WGS84 degrees, simplified (Douglas-Peucker, `transit.simplifyM`) and clipped to `transit.bboxWgs84`, with the segments shared by a route's shapes drawn once. A route with no geometry inside the bbox is left out.
-
-```json
-{ "type": "Feature", "properties": { "id": "tram-96", "name": "96", "mode": "tram", "operator": "ptv", "routes": ["14-096-aus-1"] },
-  "geometry": { "type": "MultiLineString", "coordinates": [[[144.95, -37.81], [144.96, -37.82]]] } }
-```
-
-- `id` is `<mode>-<slug>`: `train-belgrave-line`, `train-vline-geelong`, `tram-96`, `bus-200`.
-- `name`: the GTFS `route_long_name` for trains (`Belgrave Line`, `Geelong`), the `route_short_name` for trams and buses.
-- `operator`: `metro` (metropolitan trains), `vline` (V/Line trains, **drawn dashed**) or `ptv` (trams and buses).
-- `routes`: the GTFS route ids merged into the line. Metropolitan train routes that share a long name are one line (`Belgrave Line`).
-
-### 3.3 `public/data/transit/transit.json`
-
-```json
-{ "generated": "…", "source": { "id": "gtfs-schedule", "publisher": "Department of Transport and Planning, Victoria", "licence": "CC BY 4.0", "…": "…" },
-  "feedDate": "14 November 2026", "bounds": [144.53, -38.35, 145.55, -37.3],
-  "lines": { "train": 31, "tram": 24, "bus": 560 }, "stops": { "train": 320, "tram": 1431, "bus": 22589 },
-  "files": { "train": { "path": "/data/transit/train-lines.geojson", "bytes": 91247, "features": 31 }, "…": "…" } }
-```
-
-The gate fails when the train file has fewer than 18 lines, the tram file fewer than 24 routes or the bus file fewer than 500; when the train file contains a rail-replacement route (name matching `replacement|replace|rail bus|coach`, or a non-railway route type); when any coordinate lies outside `bounds`; or when a file's `bytes` disagrees with the file on disk.
-
-## 4. Shopping index — `public/data/shopping.json`
-
-```json
-{ "generated": "…", "source": { "…": "same object as detail.json" },
-  "places": [ { "id": "shop-market-footscray-market-144.902--37.801", "kind": "market", "name": "Footscray Market", "brand": null, "lng": 144.90208, "lat": -37.80059, "pinned": true } ] }
-```
-
-One entry per named `shopping` feature across the zoom-15 tiles (supermarkets included; they are dots on the map but still places). `id` is `shop-<kind>-<slug of name>-<lng to 3 decimals>-<lat to 3 decimals>`. The gate fails when fewer than 1,800 places are listed for the metropolitan build, when a place lies outside the metropolis, or on the pinned-place rules of §2.7.
-
-## 5. Provenance and refresh
-
-`detail.json.source` and `transit.json.source` are copied from `config/city.json` → `sources.detail` and `sources.gtfs`. The Protomaps build date (`detail.protomapsBuild`) and the GTFS feed date are recorded. Refresh about quarterly: rerun both builds, open a pull request, update `public/data/SOURCES.md` (orchestrator) if a date changed.
-
-## 6. Zoom thresholds (what draws when)
-
-Thresholds are lower bounds, inclusive. Fractional zooms are allowed (`minzoom` on a MapLibre layer).
-
-| Draws | From zoom | Notes |
-|---|---|---|
-| Train lines (GTFS) | **11** | network view; V/Line dashed |
-| Tram lines (GTFS) | **12.5** | network view |
-| Bus lines (GTFS) | **14.5** | only while the switch is on (§8) |
-| — train and tram lines fade out | 13.5 → 15 | opacity 1 up to 13.5, 0 at 15: the network view yields to the tile tracks. Bus lines do not fade — no tile layer shows bus routes — and keep their opacity from 14.5 up |
-| `water`, `parks`, `waterway` | 14 | tile scenery complements the Vicmap water and parks |
-| `roads` freeway, arterial, street, lane | 14 | widths: freeway > arterial > street > lane (§7.2) |
-| `roads` footpath | 15 | dashed |
-| `rail` railway, tram | 14 | |
-| `stops` station | 14 | dot; **name label from 15.5** (as today) |
-| `stops` tram_stop, bus_stop | 15 | dots, no labels |
-| `stops` taxi_rank | 16 | |
-| `landmarks` | 14 | dot; name label from 15.5 |
-| `shopping` market, discount_chain, op_shop, chemist | 15 | pins with names from 15.5 |
-| `shopping` fruit_veg, supermarket | 16 | fruit and vegetable shops are named dots; supermarkets are **plain dots, never named** |
-
-Zoom 16 is overzoom: the zoom-15 tiles are scaled up, nothing else is fetched.
-
-From zoom 15 only the tile `rail` layer (railway, tram) and the stop dots are drawn; the GTFS lines are a network view and never draw beside the tracks they approximate (Session 3 decision: at zoom 16 the stacked train and tram lines buried the road hierarchy, and at zoom 14 they read as arterial roads).
-
-### 6.1 Layer and source ids (Agent B's implementation; the gates address layers by these ids)
-
-| Source | id | Layers |
-|---|---|---|
-| detail tiles | `detail` | `detail-freeway-casing` / `-fill`, `detail-arterial-casing` / `-fill`, `detail-street-casing` / `-fill`, `detail-lane-casing` / `-fill`, `detail-footpath-line`, `detail-railway-line`, `detail-railway-break`, `detail-tram-line`, `detail-water-fill`, `detail-waterway-line`, `detail-parks-fill`, `detail-station-dot`, `detail-tram-stop-dot`, `detail-bus-stop-dot`, `detail-taxi-rank-dot`, `detail-landmark-dot`, `detail-shopping-pin`, `detail-shopping-pin-core`, `detail-fruit-veg-dot`, `detail-supermarket-dot` |
-| train lines | `transit-train` | `transit-train-metro`, `transit-train-vline` (dashed) |
-| tram lines | `transit-tram` | `transit-tram-line` |
-| bus lines | `transit-bus` | `transit-bus-line` (only while the switch is on) |
-
-Overlay label classes: `.station-label`, `.landmark-label`, `.shopping-label`, `.street-label` (a label is shown when its `style.display` is not `none`).
-
-### 6.2 Test hook
-
-`MapView` assigns the MapLibre instance to `window.__urbanicaMap` once the map has loaded (Agent B; declared in `src/map/globals.d.ts` as `interface Window { __urbanicaMap?: maplibregl.Map }`). The browser gates use it for `queryRenderedFeatures`, the current zoom and paint properties; nothing in the app reads it. The hook's id and the switch's `data-testid="bus-routes-switch"` are contract.
-
-## 7. Colours
-
-These tokens live in `src/map/theme.ts` (committed with this contract). C's legend swatches import them from there, as the existing `Swatch` does; C mirrors the ones the shell itself paints as CSS variables in `src/design/tokens.css`. Values are the contract's starting points and are already in `src/map/theme.ts`; B may calibrate them in Session 3 and records the final values here.
-
-### 7.1 Lines and points
-
-| Token | Value | Used for |
-|---|---|---|
-| `freeway` | `#e3b04b` | freeway fill, with a white casing |
-| `freewayCasing` | `#c9952f` | freeway edge at zoom ≥ 15 |
-| `arterial` | `#ffffff` | arterial fill with a grey casing |
-| `arterialCasing` | `#a9b2bf` | |
-| `street`, `streetCasing` | existing | street fill and casing |
-| `lane` | `#d5dbe4` | lanes and alleys |
-| `footpath` | `#b8c1cc` | footpaths, dashed |
-| `railway` | `#6f7683` | railway, with white dash breaks |
-| `tramTrack` | `#8f7a63` | tram track |
-| `trainLine` | `#1f3a5f` | Metro train lines (V/Line dashed in the same colour) |
-| `tramLine` | `#a35a2a` | tram lines |
-| `busLine` | `#6f8aa8` | bus lines |
-| `tramStopDot` | `#a35a2a` | tram stop dot, white halo |
-| `busStopDot` | `#6f8aa8` | bus stop dot, white halo |
-| `taxiRankDot` | `#8a6d1f` | taxi rank dot |
-| `landmarkDot` | `#1f3a5f` | landmark dot, white halo |
-| `marketPin` | `#2f7d4f` | market pin |
-| `discountPin` | `#b45309` | discount chain pin |
-| `opShopPin` | `#5b6b7f` | op shop pin |
-| `chemistPin` | `#0e7490` | chemist pin |
-| `fruitVegDot` | `#5c8f3e` | fruit and vegetable shop dot |
-| `supermarketDot` | `#585e6a` | supermarket plain dot |
-
-Line opacities: train 0.55, tram 0.6, bus 0.45; the train and tram opacities are multiplied by a fade that is 1 up to zoom 13.5 and 0 at 15 (§6), the bus opacity is not. Line widths at zoom 12 → 14: train 1.5 → 3, tram 1 → 2, bus 0.8 → 1.5.
-
-### 7.2 Road widths (line width in px, zoom 14 → 15.5)
-
-| Kind | Casing | Fill |
-|---|---|---|
-| freeway | 5 → 10 | 3.5 → 8 |
-| arterial | 4 → 7.5 | 2.5 → 6 |
-| street | 2.5 → 7 | 1 → 4.5 (existing streets values) |
-| lane | 1.2 → 3 | 0.5 → 1.8 |
-| footpath | — | 0.6 → 1.2, dashed |
-| railway | — | 1.5 → 2.5 |
-| tram | — | 1 → 1.5 |
-
-At zoom 15 a freeway must be wider than a street and a street wider than a lane (gate, `tests/e2e/detail.e2e.ts`).
-
-## 8. The bus-route switch
-
-- State: `useTransit` (Zustand, `src/core/store.ts`) with `busRoutes: boolean` and `setBusRoutes(on)`. Initial value: **on when the viewport is at least 768 px wide, off on phones** (owner decision), evaluated once at start.
-- Control: a checkbox in the legend (Agent C), `data-testid="bus-routes-switch"`, label from `i18n` key `legend.busRoutes`. The switch is shown at every zoom; from zoom 14.5 the bus lines draw when it is on.
-- Agent B reads `useTransit((s) => s.busRoutes)` and adds or removes the bus layers and source accordingly (§10: lazy).
-
-## 9. Protocol handler — `urbanica-tiles`
-
-The `detail` source is `{"type": "vector", "tiles": ["urbanica-tiles://detail/{z}/{x}/{y}.pbf"], "minzoom": 14, "maxzoom": 15, "bounds": detail.json.bounds}`. The handler `src/map/protocol.ts`:
-
-1. receives `params.url` of the form `urbanica-tiles://detail/<z>/<x>/<y>.pbf` and fetches `/data/detail/<z>/<x>/<y>.pbf` with `credentials: "same-origin"`;
-2. when the answer is not `200`, or its `Content-Type` is not a vector-tile type (`application/x-protobuf`, `application/octet-stream`, `application/vnd.mapbox-vector-tile`) and the body does not decode as a tile, it resolves with an **empty tile** (`new ArrayBuffer(0)`) — the SPA fallback answers a missing tile with `200 text/html`, and that must never draw or throw;
-3. resolves with `{ data: ArrayBuffer }` otherwise; it never rejects for a missing tile (only for an aborted request).
-
-Registration: `maplibregl.addProtocol("urbanica-tiles", handler)` once, before the map is created (`src/map/mapLib.ts`). MapLibre 6 asks the main thread for protocols the worker does not know; B verifies this in the installed source and covers it with a unit test (`src/map/protocol.test.ts`): an HTML answer and a 404 both become an empty tile, a tile passes through unchanged.
-
-## 10. Types (src/core/contracts.ts) and loading
-
-```ts
-export type DetailTiles = { template: string; bounds: [number, number, number, number]; minzoom: number; maxzoom: number; layers: string[] };
-export type TransitMode = "train" | "tram" | "bus";
-export type TransitLineProps = { id: string; name: string; mode: TransitMode; operator: "metro" | "vline" | "ptv"; routes: string[] };
-export type ShoppingPlace = { id: string; kind: "market" | "fruit_veg" | "discount_chain" | "op_shop" | "chemist" | "supermarket"; name: string; brand: string | null; lng: number; lat: number; pinned: boolean };
-```
-
-`DATA` gains `detail: "/data/detail"`, `detailMeta: "/data/detail.json"`, `transit: "/data/transit"`, `transitMeta: "/data/transit/transit.json"`, `shopping: "/data/shopping.json"`.
-
-Loading (Agent B, `src/map/data.ts`):
-
-- `detail.json` is fetched in phase 3 (`loadDetail`) with the scenery. The `detail` source and its layers are added only once it arrives; a missing or malformed file omits them (fail-closed, as every other dataset). The opening view fetches **no tiles and no line files**.
-- `train-lines.geojson` and `tram-lines.geojson` are fetched lazily the first time the camera reaches zoom ≥ 11 respectively ≥ 12.5 — never on the opening view (zoom ≈ 9.6).
-- `bus-lines.geojson` is fetched lazily the first time the camera reaches zoom ≥ 14.5 **with the switch on**.
-- `transit.json` is not fetched by the browser; it exists for the gate and the credits.
-- `shopping.json` is not fetched by the browser in this round (labels read the rendered tile features); it exists for the gate and later rounds.
-
-## 11. Credits (wording fixed; Agent C applies it to `src/i18n/en.ts`, orchestrator to `public/data/SOURCES.md`)
-
-- `credits.summary`: `"Vicmap (CC BY 4.0) · © OpenStreetMap contributors (ODbL) · GTFS: Department of Transport and Planning (CC BY 4.0)"`
-- `credits.osm`: `"Map detail, public-transport stop locations and affordable shopping: © OpenStreetMap contributors, ODbL"`
-- new `credits.gtfs`: `"Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning, Victoria (CC BY 4.0)"`
-- The compact attribution line on the map and the full credits list both name the Department of Transport and Planning and OpenStreetMap contributors.
-
-## 12. Gates
-
-| Gate | Where | Fails when |
-|---|---|---|
-| Asset budget | `tests/assets-budget.test.ts` | more than 15,000 files under `public/data/`; `public/data/detail/**` over 70 MB or any file over 1 MB; `public/data/transit/**` over 3 MB or any file over 1 MB; a zoom outside 14–15 under `public/data/detail/`; `detail.json.tiles` or `.bytes` disagreeing with the files |
-| Tile content | `scripts/data/data.test.mjs` | a layer, property or kind outside §2; a landmark or shopping feature without a name; metadata disagreeing with the files |
-| Transit data | `scripts/data/data.test.mjs` | fewer than 18 train lines, 24 tram routes or 500 bus routes; a rail-replacement route in the train file; geometry outside `transit.json.bounds`; stop counts more than 10 % away from the GTFS feed |
-| Shopping index | `scripts/data/data.test.mjs` | a pinned place or a name in `shopping.required` missing (§2.7); fewer than 1,800 places for the metropolitan build; a place outside the metropolis |
-| Protocol handler | `src/map/protocol.test.ts` | an HTML or 404 answer is not turned into an empty tile |
-| Road hierarchy | `tests/e2e/detail.e2e.ts` | at zoom 15 a freeway is not wider than a street, or a street not wider than a lane |
-| Transit rendering | `tests/e2e/detail.e2e.ts` | no train line at zoom 12; a missing station label, tram-stop or bus-stop dot at the contract zooms; bus routes drawn with the switch off; any console error |
-| Shops and taxi ranks | `tests/e2e/detail.e2e.ts` | no Costco or Panda Mart pin and no market pin within 300 m of their coordinates (§2.7); no fruit and vegetable shop or supermarket dot at zoom 16 in the fixture area; no taxi rank at zoom 16 in the fixture area |
-| Coast behaviour | `tests/e2e/detail.e2e.ts` | a screen over the bay logs an error or draws geometry |
-| Labels | Playwright measurement | a landmark, station or shopping label overlaps an HTML overlay label; street names overlap overlay labels more than twice per screen |
-
-The three metropolitan gates (shopping count, pinned places, stop counts) read the **published** files; while the fixture is committed (§13) they check the fixture's own expectations instead, so every lane's pull request stays green before Agent A publishes.
-
-## 13. Fixture (committed by the orchestrator)
-
-Thirteen real tiles produced by `build-detail-tiles.mjs` from the Protomaps build of 28 December 2026, written with `--tiles` so that `detail.json.fixture` is `true`:
-
-| Zoom | Tiles | Covers |
-|---|---|---|
-| 14 | `14788/10053`, `14786/10052`, `14790/10055`, `14792/10049`, `14781/10050` | CBD and Docklands, Footscray, South Yarra, Preston, Ardeer |
-| 15 | `29576/20106`, `29577/20106`, `29577/20107`, `29578/20106`, `29573/20105`, `29581/20110`, `29585/20098`, `29563/20101` | Southern Cross and its taxi ranks, Queen Victoria Market, Footscray Market (pinned), Prahran Market (pinned), Panda Mart Preston (pinned), Costco Ardeer (pinned) |
-
-`public/data/shopping.json` beside it holds the fixture's 95 places. The three transit files are the full metropolitan build (≈ 1 MB), so Agent B develops the line layers against real geometry from the start. Agent A replaces all of it with the metropolitan set in Session 2.
-
-Fixture facts the lanes may test against: Southern Cross Station (`station`, named) at about 144.9525, −37.8184; Footscray station; taxi ranks within 300 m of Southern Cross; a fruit and vegetable shop and supermarkets in Footscray (`15/29573/20105`); Queen Victoria Market as a `market`.
+| Headliner landmark | `stadium`, `museum`, `arts_centre`, `casino`, `conference_centre`, `exhibition_centre`, `market`, `zoo`, `aquarium`; plus `attraction` and `station` with `min_zoom` ≤ 14 | 14.6 | 15.0 |
+| Civic landmark | `gallery`, `theatre`, `monument`, `memorial`, `library`, `university`, `college`, `hospital`, `townhall`, `bus_station`, `ferry_terminal`, `aerodrome`, `winery`, `landmark`, `lighthouse`, `botanical_garden` | 15.6 | 15.6 |
+| Railway station | `station` | 14.6 | 15.0; from zoom 12.0 as a label on the network view when `min_zoom` ≤ 13 |
+| Tram stop | `tram_stop` | 15.0 | 15.6 |
+| Bus stop | `bus_stop` | 16.0 | never |
+| Taxi rank | `taxi` | 15.6 | 15.6 when a name exists |
+| Owner-named place | Costco, Panda Mart, and the pinned markets (Footscray Market, Prahran Market, any the owner adds) | 14.6 | 15.0 |
+| Market | every `marketplace` point of interest (40) | 14.6 | 15.0 |
+| Fruit and vegetable shop | every `greengrocer` and `farm` shop (218) | 15.0 | 15.6 |
+| Discount chain | Aldi, Kmart, Big W, Target, The Reject Shop, Daiso, Savers, Chemist Warehouse | 15.0 | 15.6 |
+| Supermarket | Woolworths, Coles, IGA, Foodworks, independent and ethnic supermarkets; chains drawn with their **brand logo** (sprite `shopping`), never labelled "affordable"; independents with the class dot | 15.6 | 15.6 |
+| Op shop | every `second_hand` and `charity` shop (201) | 15.6 | 15.6 |
+
+Measured counts in the 28 December 2026 data: 279 stations, 1,825 tram stops, 19,589 named bus stops, 73 taxi ranks (21 named), 131 Aldi, 53 Kmart, 49 The Reject Shop, 172 Chemist Warehouse, 24 Target, 21 Big W, 12 Daiso, 7 Costco features, 2 Panda Mart.
+
+**Stop-count tolerance (amended 2026-12-30, A's REQUEST §7.2):** the data gate compares the stops in the tiles with the GTFS stop count per mode within 10 % — except tram, whose tolerance is 20 %: GTFS counts each platform separately (the feasibility study measured 1,825 OpenStreetMap tram stops against 2,535 official stop entries), and Agent A measured +11.9 % on the 26 December 2026 feed with the comparison done on unique stop locations.
+
+`public/data/shopping.json` is written by the tile build: `{ generated, categories: [...], stores: [{ category, chain, name, kind, lng, lat, suburb, pinned }] }` — 1,889 places in the published set, 400 KB; `pinned` (boolean, Agent A's REQUEST 1) marks the owner-pinned markets, and B's layer reads it (REQUEST 2). Amended at the release merge (`spike/affordable-shopping-index.json` delivered with the feasibility study; the matching rules are in `spike/spike-shopping-index.cjs`). Places are matched by name and shop kind against the tile points of interest with the rules in `config/city.json` → `shopping`. Entries in `config/city.json` → `shopping.pinned` carry a name, coordinates and a source URL with the date checked; the build fails if a pinned place is missing. OpenStreetMap records Footscray Market only as a greengrocer and does not record Prahran Market as a market, which is why pinned markets exist.
+| `public/data/search-index.json` | A | The searchable index of every named feature on the map — streets, shops, stops, landmarks, parks and water (§14). |
+
+## 3. Transit line files `public/data/transit/`
+
+| File | One feature per | Properties | Content |
+|---|---|---|---|
+| `train-lines.geojson` | train line | `id`, `name`, `colour` (PTV line colour, `#rrggbb`), `operator` (`Metro` or `V/Line`) | the 18 metropolitan train lines (rail-replacement bus routes removed) and the V/Line routes inside the metropolis |
+| `tram-lines.geojson` | tram route | `id`, `name`, `colour` | the 24 tram routes |
+| `bus-lines.geojson` | metropolitan bus route | `id`, `name`, `colour` | the metropolitan bus routes (540 in the 26 December 2026 data) |
+| `transit.json` | — | `{ generated, gtfsRelease, licence, counts: { train, tram, bus } }` | build record |
+
+Geometry: the route shapes of GTFS de-duplicated per route, simplified to about 10 metres, coordinates at five decimals, every point inside the metropolitan box. (Amended 2026-12-30, A's REQUEST §7.3: four decimals where the §6 size budget requires it — the bus file is written at four.) Source: Department of Transport and Planning, GTFS Schedule (`https://discover.data.vic.gov.au/dataset/gtfs-schedule`), Creative Commons Attribution 4.0; the feeds used are the metropolitan train feed (route type 400 without routes named "Replacement Bus"), the tram feed (type 0) and the metropolitan bus routes (type 3) of the bus feed. Target sizes: train ≤ 150 KB, tram ≤ 80 KB, bus ≤ 1.2 MB.
+
+## 4. Identifiers and draw order
+
+- Sources: `detail` (tiles), `transit-train`, `transit-tram`, `transit-bus`, `shopping`.
+- Protocol `urbanica-tiles` registered once per page in `src/map/mapLib.ts`; the `detail` source uses `tiles: ["urbanica-tiles://{z}/{x}/{y}"]`. The handler fetches `/data/detail/{z}/{x}/{y}.pbf` and returns an empty tile (a zero-byte buffer) for any non-2xx answer or any `text/html` content type.
+- Layer ids, bottom-up: `detail-park`, `detail-water`, `detail-highway-casing`, `detail-highway`, `detail-major-casing`, `detail-major`, `detail-minor-casing`, `detail-minor`, `detail-lane`, `detail-path`, `detail-rail`, `detail-tram-track`, `transit-bus-line`, `transit-tram-line`, `transit-train-casing`, `transit-train-line`, `transit-train-line-vline`, `detail-road-name-major`, `detail-road-name-minor`, `detail-stop-bus`, `detail-stop-tram`, `detail-taxi`, `detail-taxi-label`, `detail-stop-tram-label`, `detail-stop-station`, `transit-station-label`, `detail-landmark-dot`, `detail-landmark-label`, `detail-shopping-dot`, `detail-shopping-label`. (`transit-train-line-vline`, added 2026-12-30 answering B's REQUEST §7.1: MapLibre's `line-dasharray` cannot be data-driven, so the V/Line dashed 4 / 3 rule of §7 is its own layer — `transit-train-line` filters `operator ≠ "V/Line"`, `transit-train-line-vline` filters `operator = "V/Line"`. `detail-taxi-label`, added 2026-12-30 answering B's Session-2 REQUEST: a circle layer cannot carry the taxi rank's name, so the label is its own layer beside `detail-taxi`.)
+- In `src/map/style.ts`: parks and water above the background and below the existing Vicmap parks; road layers where `streets-casing` and `streets-line` are today (above precincts and the central-city layers); transit lines above the roads and below the metropolitan perimeter; stops, landmarks and shopping above the perimeter and below the selected outline.
+- Road layer filters: highway = `kind` `highway`; arterial = `major_road`; street = `minor_road` with `kind_detail` other than `service`, `alley`, `laneway`, `parking_aisle`, `driveway`; lane = `minor_road` with one of those `kind_detail` values; footpath = `path`; railway = `rail` with `kind_detail` `rail`; tram track = `rail` with `kind_detail` `tram`.
+- Native labels: road names, landmark names, station and tram-stop names, shopping names. HTML overlays keep suburb, council and water names.
+
+## 5. Zoom thresholds
+
+Starting values; Agent B calibrates them against screenshots at 1280×800 and 390×844 and reports the final values.
+
+| What | From zoom |
+|---|---|
+| Train lines; labels of stations with `min_zoom` ≤ 13 | 11.0; labels 12.0 |
+| Tram lines | 12.5 |
+| Parks, water, roads, railways, tram tracks | 14.0 |
+| Bus routes (only while the switch is on) | 14.5 |
+| Headliner dots, station dots, owner-named shopping dots | 14.6 |
+| Major road names, headliner labels, footpaths, tram-stop dots, lanes and alleys | 15.0 |
+| Minor road names, civic landmarks, tram-stop names, taxi ranks, other shopping chains | 15.6 |
+| Bus-stop dots | 16.0 |
+
+## 6. Budgets (CI test `tests/assets-budget.test.ts`)
+
+| Budget | Limit |
+|---|---|
+| Files under `public/data/` | 15,000 |
+| Bytes under `public/data/detail/` | 70 MB |
+| Bytes under `public/data/transit/` | 3 MB |
+| `public/data/shopping.json` | 500 KB |
+| `public/sprites/shopping.*` | 150 KB |
+| Largest file under `public/data/` | 1 MB — `search-index.json` (§14, one generated file) excepted at 3 MB (amendment of the round's release merge: the searchable index joined from the search-everything round at 2.6 MB; the 1 MB row was written for the many small tile files) |
+| Zooms under `public/data/detail/` | 14 and 15 only |
+
+## 7. Colours and type
+
+Reuse `theme.street`, `theme.streetCasing`, the water colour and the Vicmap park green (small parks one step lighter). New values, promoted to CSS variables by Agent C in this round:
+
+| Token | Value |
+|---|---|
+| Freeway casing / line | `#d9d4c9` / `#ffffff`, 5–9 px |
+| Arterial road casing / line | `#dedad2` / `#ffffff`, 3–6 px |
+| Street casing / line | `#e3e1dc` / `#ffffff`, 2–4 px |
+| Lane or alley | `#e8e6e2`, 1–1.5 px |
+| Footpath | `#d8d6d2`, 1 px, dashed 2 / 1.5 |
+| Railway | `#9a968f`, 1.5–2.5 px |
+| Tram track | `#c47a5a` with a white dash, 1.5 px |
+| Train line | PTV line colour from GTFS, 2 px, white casing |
+| V/Line train line | the line's PTV colour, 2 px, **dashed 4 / 3**, white casing — every feature with `operator: "V/Line"` (owner decision, docs/DECISIONS.md "Map detail everywhere", item 4; added by the orchestrator when committing this contract) |
+| Tram line | `#00754a`, 1.5 px |
+| Bus route | `#e87722`, 1.25 px, 55 % opacity |
+| Station | `#1d1d1f` dot 5 px, white ring; label 12 px bold |
+| Tram stop | `#00754a` dot 3 px; label 10.5 px |
+| Bus stop | `#e87722` dot 2 px |
+| Taxi rank | `#f2b705` dot 4 px, dark outline |
+| Shopping, owner-named / other | `#7a3ea1` dot 4 px, white ring / `#b58ac9` dot 3 px; label 11 px |
+| Landmark dot / label | `#5b6b7a` 2.5 px / `#3f4247` 11–12 px, white halo |
+| Road name | `#7a7a78` major / `#8b8b89` minor, 11 / 10 px, white halo, along the line |
+
+`text-font` is the project stack as a fallback list: `-apple-system`, `BlinkMacSystemFont`, `Inter`, `sans-serif`. The style has no `glyphs` URL and no `font-faces`.
+
+## 8. Fixture
+
+`tests/fixtures/detail-tiles/` (orchestrator-owned): 24 real tiles from the first build — the CBD at zoom 14 and 15, Footscray at zoom 15, one coastal tile with no content — plus `detail.json`, cut-outs of the three transit line files covering the fixture area, and `shopping.json`. About 400 KB. Agents B and E test against the fixture, never against the full set.
+
+## 9. Overlay layer control (the legend)
+
+The detail layers are overlays above the unchanged base map (suburbs, councils, metropolitan perimeter, regional context, Vicmap parks, `detail-water`). The legend becomes a layer control: one row per group, each with an icon and a tick-untick checkbox that sets the group's layers' MapLibre `visibility`. Choices persist per device (`localStorage`, key `urbanica.overlays.v1`).
+
+| Group id | Label | Icon (20×20 inline SVG, Agent C) | Layers | Default |
+|---|---|---|---|---|
+| `streets` | Streets & roads | road | `detail-highway-casing`, `detail-highway`, `detail-major-casing`, `detail-major`, `detail-minor-casing`, `detail-minor`, `detail-lane`, `detail-path`, `detail-road-name-major`, `detail-road-name-minor` | on |
+| `transit` | Public transport | train | `detail-rail`, `detail-tram-track`, `transit-tram-line`, `transit-train-casing`, `transit-train-line`, `transit-train-line-vline`, `detail-stop-tram`, `detail-stop-tram-label`, `detail-stop-station`, `transit-station-label` | on |
+| `bus` (sub-toggle of `transit`) | Bus routes | bus | `transit-bus-line`, `detail-stop-bus` | on desktop, off phone |
+| `shopping` | Affordable shopping | shopping bag | `detail-shopping-dot`, `detail-shopping-label` | on |
+| `landmarks` | Landmarks | star | `detail-landmark-dot`, `detail-landmark-label` | on |
+| `parks` | Parks | tree | `detail-park` | on |
+| `taxi` | Taxi ranks | taxi | `detail-taxi`, `detail-taxi-label` | on |
+
+Store (`src/core/store.ts`, orchestrator-owned, Session 0): `overlays: { streets, transit, bus, shopping, landmarks, parks, taxi }` (booleans). Agent C's rows write the flags; Agent B applies them to the group's layers' MapLibre `visibility` — baked into the rebuilt style, which the diffed `setStyle` applies atomically (reworded 2026-12-30 answering B's REQUEST §7.2: a diffed `setStyle` between toggles would revert imperative `setLayoutProperty` changes) — and lazy-loads the transit line files only when `transit` is on (`bus-lines.geojson` only when `bus` is on). Each row is a real `input[type=checkbox]` with a label, 44 px target, keyboard-operable, reduced-motion respected for the fade.
+
+**Brand logos (owner decision, 29 December 2026).** Supermarket and chain branches are drawn with the chain's own logo, never a text label "affordable", and only while the `shopping` overlay is on. Logo files live in `assets/shopping-logos/<chainId>.svg|png` (one per chain id in `config/city.json`), used unaltered and only to identify the chain at its real locations (trademark nominative use; no endorsement implied). Agent A's `scripts/data/build-shopping-sprite.mjs` packs them into `public/sprites/shopping.{json,png}` and `shopping@2x.{json,png}` (budget 150 KB); the style declares the sprite alongside any existing one (MapLibre accepts a sprite array). Chains without a logo file fall back to the class dot.
 
 ## 14. Search index — `public/data/search-index.json`
 
-The search-everything round: the search box offers every named feature on the map, not just suburbs. `scripts/data/build-search-index.mjs` derives the index from the files on disk — the detail tile set of §2, `parks.geojson`, `water.geojson` and `suburbs.geojson` — so it runs after the detail build (`build-all.mjs` orders it there) and needs no network. Its knob is `config/city.json` → `search` (`includeBusStops`, off by default; the `--bus-stops` flag turns bus stops on for one run). The browser fetches it through `fetchDataJson(DATA.searchIndex)` on the **first search focus only** — never on the opening view, which the budget and e2e gates hold to no extra requests — and fails closed to suburb-only search when the file is missing or malformed.
+*(Added in the round's release merge: the search-everything round shipped this contract section on `main` while the map-detail round ran in parallel. The section is carried over verbatim below; where it cites the old round's sections, the round's own numbering applies — the detail tile set of §1, the fixture of §8. The index is rebuilt against THIS round's published set (12,446 tiles) before release, and the count floors are recalibrated to it, recorded in the merge commit.)*
+
+The search-everything round: the search box offers every named feature on the map, not just suburbs. `scripts/data/build-search-index.mjs` derives the index from the files on disk — the detail tile set of §1, `parks.geojson`, `water.geojson` and `suburbs.geojson` — so it runs after the detail build (`build-all.mjs` orders it there) and needs no network. Its knob is `config/city.json` → `search` (`includeBusStops`, off by default; the `--bus-stops` flag turns bus stops on for one run). The browser fetches it through `fetchDataJson(DATA.searchIndex)` on the **first search focus only** — never on the opening view, which the budget and e2e gates hold to no extra requests — and fails closed to suburb-only search when the file is missing or malformed.
 
 ```json
 {"v":2,"generated":"<iso>","source":{"id":"urbanica-search-index","title":"Searchable index of every named feature on the Urbanica map — streets, shops, stops, landmarks, parks and water — derived from the detail tile set, parks and water geography products","derivedFrom":["public/data/detail","public/data/parks.geojson","public/data/water.geojson","public/data/suburbs.geojson"],"licence":"ODbL 1.0 (OpenStreetMap contributors) and Vicmap (parks, water, localities)"},"kinds":["freeway","arterial","street","station","tram_stop","taxi_rank","supermarket","discount_chain","market","op_shop","chemist","fruit_veg","hospital","library","stadium","museum","zoo","monument","attraction","university","arts_centre","gallery","park","river","canal","basin","water"],"near":["Ardeer","Epping",…],"streets":["Esmond Street","Flinders Street",…],"entries":[["Collins Street",2,144.9612,-37.8167,195],["Costco",7,144.799,-37.7697,284,0,"Costco"]]}
@@ -332,4 +166,4 @@ The gate (`scripts/data/data.test.mjs`) fails when:
 - the entries are not sorted by `kindIndex`, then `name`;
 - for the metropolitan build: fewer than 55,000 entries; fewer than 45,000 streets, 240 stations, 1,100 tram stops, 2,400 shopping places, 1,100 landmarks, 2,000 parks or 700 water entries; fewer than 3,000 street names or 5,000 places with an address street; "Collins Street" outside the CBD box (144.93–144.98 lng, −37.83–−37.80 lat); "Port Phillip Bay" not exactly once; "Flinders Street" not a station at about 144.9665, −37.8184 (±0.001); or fewer than five Costco entries at distinct coordinates, fewer than three of them with an address street; or "Flinders Street" station not on Flinders Street.
 
-While the fixture of §13 is committed, the count and anchor gates are skipped and only the structural gates run (the fixture tiles yield about 3,000 entries; the build's 10,000-entry floor does not apply to a fixture either).
+While the fixture of contract §8 is committed, the count and anchor gates are skipped and only the structural gates run (the fixture tiles yield about 3,000 entries; the build's 10,000-entry floor does not apply to a fixture either). Floors recalibrated to the round's published set in the release merge — see the header note.

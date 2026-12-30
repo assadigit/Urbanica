@@ -17,6 +17,17 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = Number.parseInt(process.env.E2E_PORT ?? "4173", 10);
 const baseURL = `http://127.0.0.1:${PORT}`;
 
+/**
+ * The detail-tile fixture (orchestrator/CONTRACTS-DETAIL.md §8) is served
+ * at /data for the browser gates: the curated 24-tile set, the transit
+ * cut-outs, shopping.json and the stub sprite — never a full data set, so
+ * the gates are reproducible on every branch. E2E_FIXTURE=none disables
+ * the mapping (e.g. to probe a published set); E2E_FIXTURE=<dir> overrides
+ * the directory.
+ */
+const FIXTURE = process.env.E2E_FIXTURE === "none" ? "" : (process.env.E2E_FIXTURE ?? "tests/fixtures/detail-tiles");
+const fixtureArg = FIXTURE ? ` --fixture ${FIXTURE}` : "";
+
 const desktopViewport = { width: 1280, height: 800 };
 const phoneViewport = { width: 390, height: 844 };
 
@@ -47,7 +58,9 @@ export default defineConfig({
 		trace: "retain-on-failure",
 	},
 	webServer: {
-		command: `npm run build && node scripts/e2e/serve.mjs --port ${PORT}`,
+		// E2E_SKIP_BUILD=1 serves the existing dist/ without rebuilding —
+		// for repeated local runs on constrained machines (CI always builds)
+		command: `${process.env.E2E_SKIP_BUILD ? "" : "npm run build && "}node scripts/e2e/serve.mjs --port ${PORT}${fixtureArg}`,
 		url: baseURL,
 		reuseExistingServer: false,
 		timeout: 120_000,

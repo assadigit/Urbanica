@@ -38,273 +38,275 @@
   },
   "geography": {
     "boundaryDefinitionId": "metro-31-lga-v1",
-    "coverageLabel": "Metropolitan Melbourne \u2014 31 local government areas",
-    "regionalMarginDeg": {
-      "lon": 0.12,
-      "lat": 0.1
-    },
+    "coverageLabel": "Metropolitan Melbourne — 31 local government areas",
+    "regionalMarginDeg": { "lon": 0.12, "lat": 0.1 },
     "sliverMinWidthM": 1,
     "crs": "EPSG:7855"
   },
   "inner": {
-    "lgaNames": [
-      "MELBOURNE",
-      "PORT PHILLIP",
-      "YARRA"
-    ],
-    "extraSuburbNames": [
-      "SOUTH YARRA",
-      "PRAHRAN",
-      "WINDSOR",
-      "TOORAK"
-    ]
-  },
-  "stations": {
-    "label": "CBD and Southbank",
-    "bboxWgs84": [
-      144.9405,
-      -37.8358,
-      144.9758,
-      -37.8015
-    ],
-    "osmGrid": {
-      "cols": 3,
-      "rows": 4
-    },
-    "osmApi": "https://api.openstreetmap.org/api/0.6/map",
-    "railwayValues": [
-      "station"
-    ]
-  },
-  "landmarks": {
-    "label": "CBD and Southbank",
-    "bboxWgs84": [
-      144.9405,
-      -37.8358,
-      144.9758,
-      -37.8015
-    ],
-    "osmGrid": {
-      "cols": 3,
-      "rows": 4
-    },
-    "osmApi": "https://api.openstreetmap.org/api/0.6/map",
-    "maxFeatures": 80,
-    "dedupRadiusM": 300,
-    "minNodesPerWay": 3,
-    "rankTags": [
-      "wikidata",
-      "wikipedia"
-    ],
-    "promoteNames": [
-      "Queen Victoria Market",
-      "Royal Exhibition Building",
-      "La Trobe Reading Room",
-      "Melbourne Skydeck"
-    ],
-    "classRules": [
-      {
-        "class": "market",
-        "tags": {
-          "amenity": [
-            "marketplace"
-          ]
-        }
-      },
-      {
-        "class": "museum",
-        "tags": {
-          "tourism": [
-            "museum"
-          ]
-        }
-      },
-      {
-        "class": "gallery",
-        "tags": {
-          "tourism": [
-            "gallery"
-          ]
-        }
-      },
-      {
-        "class": "monument",
-        "tags": {
-          "historic": [
-            "monument",
-            "memorial"
-          ]
-        }
-      },
-      {
-        "class": "place-of-worship",
-        "tags": {
-          "amenity": [
-            "place_of_worship"
-          ]
-        }
-      },
-      {
-        "class": "attraction",
-        "tags": {
-          "tourism": [
-            "attraction"
-          ]
-        }
-      }
-    ],
-    "excludeTags": {
-      "railway": [
-        "station"
-      ]
-    }
+    "lgaNames": ["MELBOURNE", "PORT PHILLIP", "YARRA"],
+    "extraSuburbNames": ["SOUTH YARRA", "PRAHRAN", "WINDSOR", "TOORAK"]
   },
   "water": {
-    "bboxWgs84": [
-      144.53,
-      -38.35,
-      145.55,
-      -37.3
-    ],
+    "bboxWgs84": [144.53, -38.35, 145.55, -37.3],
     "minAreaM2": 50000,
     "minNamedAreaM2": 5000,
     "bays": [
-      {
-        "query": "Port Phillip",
-        "name": "Port Phillip Bay"
-      },
-      {
-        "query": "Western Port",
-        "name": "Western Port Bay"
-      }
+      { "query": "Port Phillip", "name": "Port Phillip Bay" },
+      { "query": "Western Port", "name": "Western Port Bay" }
     ],
     "nominatim": "https://nominatim.openstreetmap.org/search"
   },
   "parks": {
     "label": "metropolitan Melbourne (31-LGA coverage)",
-    "bboxWgs84": [
-      144.53,
-      -38.35,
-      145.55,
-      -37.3
-    ],
+    "bboxWgs84": [144.53, -38.35, 145.55, -37.3],
     "minAreaM2": 50000,
     "minNamedAreaM2": 20000
   },
   "detail": {
     "label": "metropolitan Melbourne (31-LGA coverage)",
-    "bboxWgs84": [
-      144.53,
-      -38.35,
-      145.55,
-      -37.3
-    ],
-    "tileZooms": [
-      14,
-      15
-    ],
     "metroBoundary": "public/data/metro-boundary.geojson",
-    "clipGrid": 4,
-    "concurrency": 8,
     "protomapsBuild": "20261228",
-    "protomapsUrl": "https://build.protomaps.com/20261228.pmtiles"
+    "protomapsUrl": "https://build.protomaps.com/20261228.pmtiles",
+    "tileZooms": [14, 15],
+    "extractZooms": [12, 15],
+    "cacheDir": "/tmp/urbanica-detail",
+    "pmtilesCli": "auto",
+    "pmtilesReleaseUrl": "https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Linux_x86_64.tar.gz",
+    "concurrency": 8,
+    "clipGrid": 4,
+    "layers": ["roads", "pois", "water", "landuse"],
+    "properties": {
+      "roads": ["kind", "kind_detail", "name", "ref", "min_zoom", "is_bridge", "is_tunnel"],
+      "pois": ["name", "kind", "min_zoom"],
+      "water": ["kind", "name", "min_zoom"],
+      "landuse": ["kind", "name", "min_zoom"]
+    },
+    "roadKinds": ["highway", "major_road", "minor_road", "path", "rail"],
+    "landmarkKinds": [
+      "stadium",
+      "museum",
+      "arts_centre",
+      "casino",
+      "conference_centre",
+      "exhibition_centre",
+      "market",
+      "zoo",
+      "aquarium",
+      "attraction",
+      "gallery",
+      "theatre",
+      "monument",
+      "memorial",
+      "library",
+      "university",
+      "college",
+      "hospital",
+      "townhall",
+      "bus_station",
+      "ferry_terminal",
+      "aerodrome",
+      "winery",
+      "landmark",
+      "lighthouse",
+      "botanical_garden"
+    ],
+    "stopKinds": ["station", "tram_stop", "bus_stop", "taxi"],
+    "shopKinds": [
+      "supermarket",
+      "grocery",
+      "convenience",
+      "greengrocer",
+      "farm",
+      "marketplace",
+      "market",
+      "department_store",
+      "variety_store",
+      "wholesale",
+      "second_hand",
+      "charity",
+      "pharmacy",
+      "chemist",
+      "doityourself",
+      "houseware"
+    ],
+    "waterKinds": [
+      "water",
+      "river",
+      "stream",
+      "canal",
+      "drain",
+      "ditch",
+      "lake",
+      "pond",
+      "reservoir",
+      "basin",
+      "bay",
+      "ocean",
+      "dock"
+    ],
+    "landuseKinds": ["park", "garden", "playground", "nature_reserve", "zoo"],
+    "nameOptionalKinds": ["bus_stop", "taxi"],
+    "budgets": {
+      "maxBytes": 70000000,
+      "maxLargestTileBytes": 1000000,
+      "maxFilesUnderData": 15000
+    }
   },
   "search": {
     "includeBusStops": false
   },
   "transit": {
     "label": "metropolitan Melbourne",
-    "bboxWgs84": [
-      144.53,
-      -38.35,
-      145.55,
-      -37.3
-    ],
-    "feeds": {
-      "train": [
-        1,
-        2
-      ],
-      "tram": [
-        3
-      ],
-      "bus": [
-        4
-      ]
-    },
-    "simplifyM": {
-      "train": 25,
-      "tram": 15,
-      "bus": 35
-    },
-    "precision": {
-      "train": 5,
-      "tram": 5,
-      "bus": 4
+    "metroBoundary": "public/data/metro-boundary.geojson",
+    "cacheDir": "/tmp/urbanica-gtfs",
+    "feeds": { "train": [1, 2], "tram": [3], "bus": [4] },
+    "routeTypes": { "train": [2, 400], "tram": [0], "bus": [3] },
+    "excludeRouteName": "replacement|replace|rail bus|coach",
+    "simplifyM": { "train": 25, "tram": 15, "bus": 35 },
+    "precision": { "train": 5, "tram": 5, "bus": 4 },
+    "colours": { "tram": "#00754a", "bus": "#e87722", "trainFallback": "#0072ce" },
+    "operators": { "metro": "Metro", "vline": "V/Line" },
+    "gtfsStopUnit": { "train": "station", "tram": "platform", "bus": "platform" },
+    "stopCountTolerance": { "train": 0.1, "tram": 0.2, "bus": 0.1 },
+    "minLines": { "train": 18, "tram": 24, "bus": 500 },
+    "budgets": {
+      "maxBytes": 3000000,
+      "maxFileBytes": 1000000,
+      "train": 150000,
+      "tram": 80000,
+      "bus": 1000000
     }
   },
   "shopping": {
+    "label": "affordable shopping index",
+    "suburbs": "public/data/suburbs.geojson",
+    "indexZoom": 15,
+    "excludeName": "car park|parking|distribution centre|gasoline|fuel|click & collect|collect",
+    "dedupeDecimals": 4,
+    "pinnedReplaceRadiusTileUnits": 1300,
+    "pinMinZoom": 13,
     "chains": [
-      {
-        "name": "Costco"
-      },
-      {
-        "name": "Panda Mart"
-      },
-      {
-        "name": "Kmart"
-      },
-      {
-        "name": "Big W"
-      },
-      {
-        "name": "Target"
-      },
-      {
-        "name": "The Reject Shop"
-      },
-      {
-        "name": "Cheap as Chips"
-      },
-      {
-        "name": "Dimmeys"
-      }
+      "Aldi",
+      "Big W",
+      "Chemist Warehouse",
+      "Coles",
+      "Costco",
+      "Daiso",
+      "Foodworks",
+      "IGA",
+      "Kmart",
+      "Panda Mart",
+      "Savers",
+      "Target",
+      "The Reject Shop",
+      "Woolworths"
+    ],
+    "categories": [
+      { "category": "wholesale club", "rules": [
+        { "kinds": ["wholesale"], "name": "costco", "chain": "Costco" }
+      ] },
+      { "category": "discount department store", "rules": [
+        { "kinds": ["department_store", "doityourself", "variety_store"], "name": "panda\\s*mart", "chain": "Panda Mart" },
+        { "kinds": ["department_store"], "name": "^kmart\\b", "chain": "Kmart" },
+        { "kinds": ["department_store"], "name": "\\bbig w\\b", "chain": "Big W" },
+        { "kinds": ["department_store"], "name": "^target\\b", "chain": "Target" }
+      ] },
+      { "category": "discount variety store", "rules": [
+        { "kinds": ["variety_store", "department_store"], "name": "reject shop", "chain": "The Reject Shop" },
+        { "kinds": ["variety_store", "houseware"], "name": "daiso", "chain": "Daiso" },
+        { "kinds": ["variety_store"], "name": "dollar|cheap as chips|\\$\\d|bargain", "chain": null }
+      ] },
+      { "category": "op shop / second-hand", "rules": [
+        { "kinds": ["second_hand", "charity"], "name": "savers", "chain": "Savers" },
+        { "kinds": ["second_hand", "charity"], "name": "vinnies|st\\.? ?vincent", "chain": "Vinnies (St Vincent de Paul)" },
+        { "kinds": ["second_hand", "charity"], "name": "salvos|salvation army", "chain": "Salvos (Salvation Army)" },
+        { "kinds": ["second_hand", "charity"], "name": "red cross", "chain": "Red Cross" },
+        { "kinds": ["second_hand", "charity"], "name": "lifeline", "chain": "Lifeline" },
+        { "kinds": ["second_hand", "charity"], "name": "brotherhood", "chain": "Brotherhood of St Laurence" },
+        { "kinds": ["second_hand", "charity"], "name": "uniting", "chain": "Uniting" },
+        { "kinds": ["second_hand", "charity"], "name": "op shop|opportunity shop|thrift", "chain": null }
+      ] },
+      { "category": "market", "rules": [
+        { "kinds": ["marketplace", "market"], "name": ".*", "chain": null }
+      ] },
+      { "category": "discount pharmacy", "rules": [
+        { "kinds": ["pharmacy", "chemist"], "name": "chemist warehouse", "chain": "Chemist Warehouse" },
+        { "kinds": ["pharmacy", "chemist"], "name": "pharmacy 4 less|my chemist|chemist outlet|discount chemist", "chain": null }
+      ] },
+      { "category": "discount supermarket", "rules": [
+        { "kinds": ["supermarket", "grocery", "convenience", "wholesale"], "name": "\\baldi\\b", "chain": "Aldi" }
+      ] },
+      { "category": "other supermarket chain", "rules": [
+        { "kinds": ["supermarket"], "name": "foodworks", "chain": "Foodworks" },
+        { "kinds": ["supermarket"], "name": "\\bspar\\b", "chain": "Spar" },
+        { "kinds": ["supermarket"], "name": "\\bIGA\\b", "chain": "IGA" }
+      ] },
+      { "category": "ethnic supermarket", "rules": [
+        { "kinds": ["supermarket", "grocery"], "name": "asian|chinese|vietnamese|indian|sri lankan|afghan|lebanese|turkish|middle eastern|oriental|hong kong|korean|japanese|filipino|thai|cambodian|african|halal|tong liang|victoria street", "chain": null }
+      ] },
+      { "category": "major supermarket", "rules": [
+        { "kinds": ["supermarket"], "name": "^coles\\b", "chain": "Coles" },
+        { "kinds": ["supermarket"], "name": "^woolworths|^ww\\b", "chain": "Woolworths" }
+      ] },
+      { "category": "other supermarket", "rules": [
+        { "kinds": ["supermarket", "grocery"], "name": ".*", "chain": null }
+      ] },
+      { "category": "fruit and vegetable shop", "rules": [
+        { "kinds": ["greengrocer", "fruit", "farm"], "name": ".*", "chain": null },
+        { "kinds": ["convenience"], "name": "fruit|veg", "chain": null }
+      ] }
     ],
     "pinned": [
       {
         "name": "Footscray Market",
+        "category": "market",
+        "chain": null,
         "kind": "market",
         "lng": 144.90208,
         "lat": -37.80059,
-        "note": "OpenStreetMap way 28615147 carries only building=yes; interior point from Nominatim, retrieved 2026-12-29 UTC"
+        "sourceUrl": "https://nominatim.openstreetmap.org/search?q=Footscray+Market&format=json",
+        "checkedOn": "2026-12-30",
+        "note": "OpenStreetMap way 28615147 carries only building=yes, so OpenStreetMap has no market point; interior point from Nominatim (144.9020846, -37.8005914 on 2026-12-30 UTC), first checked against the market's own site in the pre-v1.3 round on 2026-12-29 and reused verbatim"
       },
       {
         "name": "Prahran Market",
+        "category": "market",
+        "chain": null,
         "kind": "market",
         "lng": 144.99259,
         "lat": -37.84602,
-        "note": "OpenStreetMap way 41841390 (amenity=marketplace) is an attraction poi in the Protomaps build; centroid from Nominatim, retrieved 2026-12-29 UTC"
+        "sourceUrl": "https://nominatim.openstreetmap.org/search?q=Prahran+Market&format=json",
+        "checkedOn": "2026-12-30",
+        "note": "OpenStreetMap way 41841390 (amenity=marketplace) reaches the tiles only as an attraction point; centroid from Nominatim (144.9925896, -37.8460192 on 2026-12-30 UTC), first checked against the market's own site in the pre-v1.3 round on 2026-12-29 and reused verbatim"
       },
       {
         "name": "Costco",
-        "kind": "discount_chain",
+        "category": "wholesale club",
+        "chain": "Costco",
+        "kind": "wholesale",
         "lng": 144.79905,
         "lat": -37.7697,
-        "note": "OpenStreetMap way 1309005509 (shop=wholesale) yields no poi in the Protomaps build; centroid from Nominatim, retrieved 2026-12-29 UTC"
+        "sourceUrl": "https://www.openstreetmap.org/way/1309005509",
+        "checkedOn": "2026-12-29",
+        "note": "Safeguard pin for the owner-named chain: OpenStreetMap way 1309005509 (shop=wholesale, Ardeer); pinned at the point the pre-v1.3 round recorded, replacing the same-name point nearby"
       },
       {
         "name": "Panda Mart",
-        "kind": "discount_chain",
+        "category": "discount department store",
+        "chain": "Panda Mart",
+        "kind": "doityourself",
         "lng": 145.03248,
         "lat": -37.74214,
-        "note": "OpenStreetMap node 8620259519 (shop=doityourself), Preston; matched by name as a chain"
+        "sourceUrl": "https://www.openstreetmap.org/node/8620259519",
+        "checkedOn": "2026-12-29",
+        "note": "Safeguard pin for the owner-named chain: OpenStreetMap node 8620259519 (shop=doityourself, Preston)"
       }
     ],
-    "required": [
-      "Costco",
-      "Panda Mart",
-      "Kmart"
-    ]
+    "requiredPlaces": ["Footscray Market", "Prahran Market"],
+    "requiredChains": ["Costco", "Panda Mart"],
+    "minPlaces": 1800,
+    "maxBytes": 500000
   },
   "userAgent": "UrbanicaData/1.0 (data build; contact: urbanica@atomicmail.io)",
   "simplify": {
@@ -314,7 +316,7 @@
     "regionalIntervalM": 100,
     "waterPercent": 4,
     "parksPercent": 4,
-    "precision": 1e-05
+    "precision": 1e-5
   },
   "sources": {
     "suburbs": {
@@ -355,41 +357,26 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
-    "stations": {
-      "id": "openstreetmap",
-      "publisher": "OpenStreetMap contributors",
-      "title": "OpenStreetMap railway stations in the CBD and Southbank",
-      "url": "https://api.openstreetmap.org/api/0.6/map",
-      "catalog": "https://www.openstreetmap.org/copyright",
-      "licence": "ODbL 1.0",
-      "licenceUrl": "https://opendatacommons.org/licenses/odbl/"
-    },
-    "landmarks": {
-      "id": "openstreetmap",
-      "publisher": "OpenStreetMap contributors",
-      "title": "OpenStreetMap landmarks in the CBD and Southbank (attractions, museums, galleries, markets, monuments, places of worship)",
-      "url": "https://api.openstreetmap.org/api/0.6/map",
-      "catalog": "https://www.openstreetmap.org/copyright",
-      "licence": "ODbL 1.0",
-      "licenceUrl": "https://opendatacommons.org/licenses/odbl/"
-    },
     "detail": {
       "id": "protomaps-daily-build",
       "publisher": "OpenStreetMap contributors",
-      "title": "OpenStreetMap roads, rail, water, parks, stops, landmarks and affordable shopping in metropolitan Melbourne at zooms 14 and 15, extracted from the Protomaps daily build 20261228",
+      "title": "OpenStreetMap via the Protomaps daily build 20261228 (roads with sub-kinds, rail, water, parks, points of interest, transit stops, taxi ranks, shops)",
+      "name": "OpenStreetMap via the Protomaps daily build",
       "url": "https://build.protomaps.com/20261228.pmtiles",
       "catalog": "https://protomaps.com/docs/public-builds",
-      "licence": "ODbL 1.0",
-      "licenceUrl": "https://opendatacommons.org/licenses/odbl/"
+      "licence": "Open Database Licence 1.0 (© OpenStreetMap contributors)",
+      "licenceUrl": "https://opendatacommons.org/licenses/odbl/",
+      "dataDate": "2026-12-28"
     },
     "gtfs": {
       "id": "gtfs-schedule",
       "publisher": "Department of Transport and Planning, Victoria",
-      "title": "GTFS Schedule: metropolitan train, tram and bus lines and V/Line train lines (feed of 14 November 2026)",
+      "title": "GTFS Schedule: metropolitan train, tram and bus lines and V/Line train lines (feed of 26 December 2026)",
       "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
       "catalog": "https://discover.data.vic.gov.au/dataset/gtfs-schedule",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+      "licence": "Creative Commons Attribution 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "dataDate": "2026-12-26"
     }
   }
 }

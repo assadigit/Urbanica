@@ -1,17 +1,18 @@
 // Build public/data/transit/{train,tram,bus}-lines.geojson and transit.json:
-// the public-transport network view (orchestrator/CONTRACTS-DETAIL.md §3).
+// the public-transport network view (orchestrator/CONTRACTS-DETAIL.md section 3).
 // Source: Victoria's GTFS Schedule (Department of Transport and Planning,
-// CC BY 4.0), downloaded once and cached. Repeatable; knobs in
+// CC BY 4.0), downloaded once into the cache and reused. Repeatable; knobs in
 // config/city.json under "transit".
 //
 // Per route, every shape the route's trips use is simplified (Douglas-Peucker
-// in metres), clipped to the metropolitan bbox and de-duplicated on shared
-// segments, so a route becomes one MultiLineString. Metropolitan train routes
-// that share a long name ("Belgrave Line") are merged into one line; V/Line
-// train routes are kept apart and flagged `operator: "vline"` (drawn dashed).
-// SkyBus is a separate feed that is never read; a route whose name mentions a
-// rail replacement is dropped. Geometry outside the bbox is clipped, never
-// drawn beyond the metropolis.
+// in metres), clipped to the metropolitan bounding box (the bbox of the
+// metro-boundary file — no point beyond the metropolis) and de-duplicated on a
+// grid of `precision` decimals, so a route becomes one MultiLineString.
+// Metropolitan train routes that share a long name ("Belgrave Line") merge
+// into one line; V/Line routes stay one feature each and carry
+// operator "V/Line" (drawn dashed); rail-replacement routes are dropped by
+// name. Train colours come from the GTFS route_color field; tram and bus
+// carry the contract section 7 tokens.
 //
 // Run: node scripts/data/build-transit.mjs
 import { execFileSync } from "node:child_process";
@@ -20,9 +21,23 @@ import path from "node:path";
 import { CONFIG, ROOT, fetchWithRetry, log } from "./lib/shared.mjs";
 
 const transit = CONFIG.transit;
-const [B_WEST, B_SOUTH, B_EAST, B_NORTH] = transit.bboxWgs84;
-/** coordinate decimals per mode (5 ≈ 1 m; the bus network is a z14.5 overlay and fits its budget at 4 ≈ 11 m) */
-const PRECISION = transit.precision;
+const GTFS = CONFIG.sources.gtfs;
+const [B_WEST, B_SOUTH, B_EAST, B_NORTH] = (() => {
+  const metro = JSON.parse(readFileSync(path.join(ROOT, transit.metroBoundary), "utf8")).features[0].geometry;
+  const b = [Infinity, Infinity, -Infinity, -Infinity];
+  const walk = (coords) => {
+    for (const c of coords) {
+      if (typeof c[0] === "number") {
+        if (c[0] < b[0]) b[0] = c[0];
+        if (c[1] < b[1]) b[1] = c[1];
+        if (c[0] > b[2]) b[2] = c[0];
+        if (c[1] > b[3]) b[3] = c[1];
+      } else walk(c);
+    }
+  };
+  walk(metro.coordinates);
+  return b;
+})();
 
 /** Reads a GTFS CSV into objects (handles the byte-order mark and quoted commas). */
 export function readGtfsCsv(file) {
@@ -53,7 +68,7 @@ export function readGtfsCsv(file) {
 const LAT0 = (B_SOUTH + B_NORTH) / 2;
 const KX = (Math.PI / 180) * 6371008.8 * Math.cos((LAT0 * Math.PI) / 180);
 const KY = (Math.PI / 180) * 6371008.8;
-export const toMetres = ([lng, lat]) => [lng * KX, lat * KY];
+const toMetres = ([lng, lat]) => [lng * KX, lat * KY];
 
 /** Douglas-Peucker on [lng, lat] points with a tolerance in metres. */
 export function simplify(points, toleranceM) {
@@ -101,9 +116,9 @@ export function clipToBbox(points) {
 /**
  * De-duplicates the segments of a route's shapes: a segment (rounded
  * endpoints, either direction) is drawn once. Kept segments that share an
- * endpoint are chained into lines. Returns an array of [lng, lat][].
+ * endpoint are chained into lines.
  */
-export function dedupeSegments(lines, precision = PRECISION.bus) {
+export function dedupeSegments(lines, precision) {
   const seen = new Set();
   const kept = [];
   const key = (a, b) => {
@@ -129,7 +144,7 @@ export function dedupeSegments(lines, precision = PRECISION.bus) {
 }
 
 /** Shapes of one route → simplified, clipped, de-duplicated lines; empty when nothing is inside the bbox. */
-export function routeGeometry(shapeLines, toleranceM, precision = PRECISION.bus) {
+export function routeGeometry(shapeLines, toleranceM, precision) {
   const processed = shapeLines
     .map((points) => simplify(points, toleranceM))
     .flatMap(clipToBbox)
@@ -139,84 +154,90 @@ export function routeGeometry(shapeLines, toleranceM, precision = PRECISION.bus)
 }
 
 const round = (v, precision) => Number(v.toFixed(precision));
-export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** Groups GTFS routes into lines: metropolitan trains merge by long name; everything else is one route per line. */
 export function groupLines(routes, mode) {
-  // CONTRACTS-DETAIL §3.2: trams and buses are named by route_short_name ("96", "200")
-  if (mode !== "train") return routes.map((r) => ({ name: r.route_short_name || r.route_long_name, routes: [r], operator: "ptv" }));
+  if (mode !== "train") return routes.map((r) => ({ name: r.route_short_name || r.route_long_name, routes: [r], vline: false }));
   const metro = new Map();
   const lines = [];
   for (const r of routes) {
-    if (r.route_type === "2") { lines.push({ name: r.route_long_name, routes: [r], operator: "vline" }); continue; }
+    if (Number(r.route_type) !== 400) { lines.push({ name: r.route_long_name || r.route_short_name, routes: [r], vline: true }); continue; }
     const name = (r.route_long_name || r.route_short_name).trim();
     const existing = metro.get(name);
     if (existing) existing.routes.push(r);
-    else { const line = { name, routes: [r], operator: "metro" }; metro.set(name, line); lines.push(line); }
+    else { const line = { name, routes: [r], vline: false }; metro.set(name, line); lines.push(line); }
   }
   return lines;
 }
 
-/** Whether a GTFS route belongs to a mode's line file (CONTRACTS-DETAIL §3.1). */
-export const RAIL_REPLACEMENT = /replacement|replace|rail bus|coach/i;
+/** Whether a GTFS route belongs to a mode's line file (contract section 3: rail replacement removed by name). */
+export const RAIL_REPLACEMENT = new RegExp(transit.excludeRouteName, "i");
 export function routeAllowed(route, mode) {
   if (RAIL_REPLACEMENT.test(`${route.route_long_name} ${route.route_short_name}`)) return false;
-  const type = Number(route.route_type);
-  if (mode === "train") return type === 400 || type === 401 || type === 402 || type === 1 || type === 2 || type === 109;
-  if (mode === "tram") return type === 0 || type === 900;
-  return type === 3 || type === 700 || type === 701 || type === 702;
+  return transit.routeTypes[mode].includes(Number(route.route_type));
 }
 
-export const slugOf = (line) => (line.operator === "vline" ? `vline-${slug(line.routes[0].route_short_name || line.name)}` : slug(line.name));
-
-// ---- build ------------------------------------------------------------------------
-const cache = path.join(ROOT, "node_modules", ".cache", "urbanica-gtfs");
+// ---- download + extract once ---------------------------------------------------
+const cache = path.resolve(ROOT, transit.cacheDir);
 const zip = path.join(cache, "gtfs.zip");
 if (!existsSync(zip)) {
   mkdirSync(cache, { recursive: true });
-  log(`downloading GTFS Schedule from ${CONFIG.sources.gtfs.url}`);
-  const res = await fetchWithRetry(CONFIG.sources.gtfs.url, { tries: 3, waitMs: 30000 });
+  log(`downloading GTFS Schedule from ${GTFS.url}`);
+  const res = await fetchWithRetry(GTFS.url, { tries: 3, waitMs: 30000 });
   writeFileSync(zip, Buffer.from(await res.arrayBuffer()));
 }
 const feedDir = path.join(cache, "feed");
-if (!existsSync(path.join(feedDir, "1", "routes.txt"))) {
+const TABLES = ["routes.txt", "trips.txt", "shapes.txt", "stops.txt"];
+const feedsUsed = [...new Set(Object.values(transit.feeds).flat().map(String))];
+let extractNeeded = !existsSync(path.join(feedDir, feedsUsed[0], "routes.txt"));
+if (!extractNeeded) extractNeeded = feedsUsed.some((f) => !existsSync(path.join(feedDir, f, "routes.txt")));
+if (extractNeeded) {
   rmSync(feedDir, { recursive: true, force: true });
   mkdirSync(feedDir, { recursive: true });
   execFileSync("unzip", ["-q", "-o", zip, "-d", feedDir]);
-  // only the feeds the modes read are extracted, and only the four tables the
-  // build reads are kept (the bus feed's calendar_dates.txt alone is over 1 GB)
-  for (const folder of new Set(Object.values(transit.feeds).flat().map(String))) {
+  // only the tables the build reads are extracted from the inner feeds (the
+  // bus feed's stop_times.txt alone is over 500 MB)
+  for (const folder of feedsUsed) {
     const inner = path.join(feedDir, folder, "google_transit.zip");
-    if (!existsSync(inner)) continue;
-    execFileSync("unzip", ["-q", "-o", inner, "routes.txt", "trips.txt", "shapes.txt", "stops.txt", "-d", path.join(feedDir, folder)]);
+    if (!existsSync(inner)) throw new Error(`feed ${folder} missing from the GTFS archive`);
+    execFileSync("unzip", ["-q", "-o", inner, ...TABLES, "-d", path.join(feedDir, folder)]);
   }
 }
 
+// ---- build -----------------------------------------------------------------------
 const outDir = path.join(ROOT, "public", "data", "transit");
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 const summary = { lines: {}, stops: {}, files: {} };
+const usedIds = new Set();
 for (const [mode, folders] of Object.entries(transit.feeds)) {
   const routes = [];
   const trips = [];
   const shapes = new Map(); // shape_id → [lng, lat][]
-  const stopIds = new Set();
+  const stopRows = [];
   for (const folder of folders) {
     const dir = path.join(feedDir, String(folder));
     const feedRoutes = readGtfsCsv(path.join(dir, "routes.txt")).map((r) => ({ ...r, route_long_name: r.route_long_name ?? "", route_short_name: r.route_short_name ?? "" }));
     const allowed = new Set(feedRoutes.filter((r) => routeAllowed(r, mode)).map((r) => r.route_id));
     routes.push(...feedRoutes.filter((r) => allowed.has(r.route_id)));
     for (const trip of readGtfsCsv(path.join(dir, "trips.txt"))) if (allowed.has(trip.route_id)) trips.push(trip);
-    for (const row of readGtfsCsv(path.join(dir, "stops.txt"))) if (row.location_type === "" || row.location_type === "0") stopIds.add(row.parent_station || row.stop_id);
+    // the stop count of the mode: stations (location_type 1) for trains,
+    // platforms (location_type 0 or empty) for trams and buses, inside the box
+    const unit = transit.gtfsStopUnit[mode];
+    stopRows.push(...readGtfsCsv(path.join(dir, "stops.txt")).filter((row) => {
+      const type = row.location_type ?? "";
+      if (unit === "station" ? type !== "1" : !(type === "" || type === "0")) return false;
+      const lon = Number(row.stop_lon);
+      const lat = Number(row.stop_lat);
+      return lon >= B_WEST && lon <= B_EAST && lat >= B_SOUTH && lat <= B_NORTH;
+    }));
     const feedShapes = new Set(trips.map((t) => t.shape_id));
     const byShape = new Map();
     for (const row of readGtfsCsv(path.join(dir, "shapes.txt"))) {
       if (!feedShapes.has(row.shape_id)) continue;
       let list = byShape.get(row.shape_id);
-      if (!list) {
-        list = [];
-        byShape.set(row.shape_id, list);
-      }
+      if (!list) { list = []; byShape.set(row.shape_id, list); }
       list.push({ seq: Number(row.shape_pt_sequence), p: [Number(row.shape_pt_lon), Number(row.shape_pt_lat)] });
     }
     for (const [id, list] of byShape) shapes.set(id, list.sort((a, b) => a.seq - b.seq).map((o) => o.p));
@@ -224,50 +245,59 @@ for (const [mode, folders] of Object.entries(transit.feeds)) {
   const shapesOfRoute = new Map();
   for (const t of trips) {
     let set = shapesOfRoute.get(t.route_id);
-    if (!set) {
-      set = new Set();
-      shapesOfRoute.set(t.route_id, set);
-    }
+    if (!set) { set = new Set(); shapesOfRoute.set(t.route_id, set); }
     set.add(t.shape_id);
   }
   const features = [];
   const tolerance = transit.simplifyM[mode];
+  const precision = transit.precision[mode];
+  const routeColour = (r) => (r.route_color && /^[0-9A-Fa-f]{6}$/.test(r.route_color) ? `#${r.route_color.toLowerCase()}` : transit.colours.trainFallback);
   for (const line of groupLines(routes, mode)) {
     const shapeLines = line.routes.flatMap((r) => [...(shapesOfRoute.get(r.route_id) ?? [])].map((id) => shapes.get(id)).filter(Boolean));
-    const precision = PRECISION[mode];
     const coordinates = routeGeometry(shapeLines, tolerance, precision).map((l) => l.map(([lng, lat]) => [round(lng, precision), round(lat, precision)]));
     if (!coordinates.length) continue;
-    // ids are unique within a file: routes that share a name (a route and its
-    // variant) get a numbered suffix
-    const base = `${mode}-${slugOf(line)}`;
-    if (!summary.ids) summary.ids = new Set();
-    const used = summary.ids;
+    // ids are unique within a file: routes that share a name get a numbered suffix
+    const base = `${mode}-${line.vline ? `vline-${slug(line.routes[0].route_short_name || line.name)}` : slug(line.name)}`;
     let id = base;
-    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
-    used.add(id);
-    features.push({
-      type: "Feature",
-      properties: { id, name: line.name, mode, operator: line.operator, routes: line.routes.map((r) => r.route_id) },
-      geometry: { type: "MultiLineString", coordinates },
-    });
+    for (let n = 2; usedIds.has(id); n++) id = `${base}-${n}`;
+    usedIds.add(id);
+    const properties =
+      mode === "train"
+        ? { id, name: line.name, colour: routeColour(line.routes[0]), operator: line.vline ? transit.operators.vline : transit.operators.metro }
+        : { id, name: line.name, colour: transit.colours[mode] };
+    features.push({ type: "Feature", properties, geometry: { type: "MultiLineString", coordinates } });
   }
   const collection = { type: "FeatureCollection", features };
   const text = `${JSON.stringify(collection)}\n`;
   writeFileSync(path.join(outDir, `${mode}-lines.geojson`), text);
   summary.lines[mode] = features.length;
-  summary.stops[mode] = stopIds.size;
+  summary.stops[mode] = stopRows.length;
   summary.files[mode] = { path: `/data/transit/${mode}-lines.geojson`, bytes: Buffer.byteLength(text), features: features.length };
-  log(`${mode}: ${features.length} lines, ${stopIds.size} stops, ${(Buffer.byteLength(text) / 1024).toFixed(0)} KB`);
+  log(`${mode}: ${features.length} lines, ${stopRows.length} GTFS stops in the box, ${(Buffer.byteLength(text) / 1024).toFixed(0)} KB`);
 }
 
-delete summary.ids; // the running set that keeps ids unique is not metadata
 const transitJson = {
   generated: new Date().toISOString(),
-  source: { ...CONFIG.sources.gtfs },
-  feedDate: CONFIG.sources.gtfs.title.match(/feed of ([^)]+)\)/)?.[1] ?? null,
-  bounds: transit.bboxWgs84,
+  gtfsRelease: GTFS.dataDate,
+  licence: GTFS.licence,
+  counts: { train: summary.lines.train, tram: summary.lines.tram, bus: summary.lines.bus },
+  stopCounts: { train: summary.stops.train, tram: summary.stops.tram, bus: summary.stops.bus },
+  source: { publisher: GTFS.publisher, title: GTFS.title, url: GTFS.url, catalog: GTFS.catalog, licenceUrl: GTFS.licenceUrl },
+  bounds: [B_WEST, B_SOUTH, B_EAST, B_NORTH].map((v) => Number(v.toFixed(5))),
   simplifyM: transit.simplifyM,
-  ...summary,
+  precision: transit.precision,
+  files: summary.files,
 };
-writeFileSync(path.join(outDir, "transit.json"), `${JSON.stringify(transitJson, null, 2)}\n`);
-log(`wrote ${outDir}`);
+writeFileSync(path.join(outDir, "transit.json"), `${JSON.stringify(transitJson, null, 1)}\n`);
+
+// ---- contract budgets (section 3 targets + section 6 largest-file budget) -------
+const totalBytes = Object.values(summary.files).reduce((sum, f) => sum + f.bytes, 0);
+if (totalBytes > transit.budgets.maxBytes) throw new Error(`transit files ${totalBytes} bytes exceed ${transit.budgets.maxBytes}`);
+for (const [mode, file] of Object.entries(summary.files)) {
+  if (file.bytes > transit.budgets[mode]) throw new Error(`${mode}-lines.geojson ${file.bytes} bytes exceed ${transit.budgets[mode]}`);
+  if (file.bytes > transit.budgets.maxFileBytes) throw new Error(`${mode}-lines.geojson ${file.bytes} bytes exceed the largest-file budget ${transit.budgets.maxFileBytes}`);
+}
+for (const [mode, min] of Object.entries(transit.minLines)) {
+  if (summary.lines[mode] < min) throw new Error(`${summary.lines[mode]} ${mode} lines is below the ${min} floor`);
+}
+log(`wrote ${outDir} (${totalBytes} bytes)`);

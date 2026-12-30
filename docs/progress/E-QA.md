@@ -1,8 +1,264 @@
+
+# Agent E — QA (map-detail round)
+
+Round 3 "map detail". Branch `agent/e-qa` · worktree `worktrees/e-qa` · base: Session-0 tip `b46c6d3` on `integration/map-detail`. Report format: `orchestrator/AGENT-RULES.md` §6.
+
+## Round 3 — Session 4 addendum (2026-12-30): the orchestrator's MD-8 ruling, the ink-not-bounding-boxes refinement, the 48-screen re-measurement
+
+### 1. Status
+
+**AGENT E — DONE (Session 4 addendum; the round's closing QA).** The orchestrator ruled on Session-4 finding #1 (the Labels gate's two CBD named overlaps), the instrument was refined to the ruling, the 48 screens were re-measured on the release-candidate tree (`origin/integration/map-detail` `2b8d26e9` + the refinement), and **MD-8 is GREEN: 0 named overlaps and 0 street-name overlaps on every screen** — both Session-4 findings were bounding-box grazes of merged clusters with no ink pixel inside the DOM label's rectangle. No threshold tuned, no gate weakened; the two CBD screens' pixel-level verdicts are recorded below and in `docs/QA-REPORT.md`'s addendum. **PR #98** (agent/e-qa → integration/map-detail, https://github.com/assadigit/Urbanica/pull/98) carries it.
+
+### 2. Base / branch / worktree
+
+`agent/e-qa` = `origin/integration/map-detail` `2b8d26e9` (the round's release merge: main's search-everything, PR #86's map-UI fixes, the search index rebuilt against the round's tile set) + this session's commits. This sandbox: the workspace-root checkout (no worktree — disk near the limit).
+
+### 3. Files created / modified
+
+`scripts/e2e/label-overlap.mjs` (the ruling implemented: pixels kept per component, `inkPixelsInRect`, the extended `--self-test`, the pixel-translating `--demo`), `docs/qa/label-overlap.json` (re-measured), `docs/QA-REPORT.md` (Session 4 addendum), `docs/SPEC-COMPLIANCE.md` (the MD-8 row + the tally), `docs/progress/E-QA.md` (this record).
+
+### 4. Summary and decisions
+
+- **The ruling, verbatim in the instrument's header**: "An overlap is actual native-label ink pixels entering an HTML overlay label's rectangle (the DOM rect including its padding). A merged ink cluster's bounding box grazing a DOM label's edge — with no ink pixel inside the rectangle — is not an overlap: the instrument measures ink, not bounding boxes, because merged clusters (the CBD z16 detail band stacks labels until their ink connects) span several labels and their bounding box sweeps far wider than any single label. The classification stays at the overlap site. If real ink pixels still enter a DOM label's rectangle after the refinement, that is a real defect and stays red — the spec's Labels gate has no tolerance."
+- **The refinement**: the flood fill keeps every component's pixel coordinates (CSS-px centres); a pair flags only when an ink-pixel CENTRE falls inside the DOM rectangle ([x1,x2) × [y1,y2) — a centre-outside pixel grazes at most a half-pixel AA fringe on the very edge, the graze the ruling excludes); the AABB is demoted to the candidate filter; the reported intersection is the entering pixels' bounding box with their count; the classification site is their centroid. `--self-test` 1 now asserts exactly the ruling's semantics (bbox overlap + no pixels inside → no flag; a single pixel inside → flag); `--demo` translates the real component's box AND pixels onto a real label and demands real pixels inside plus a named classification at the site.
+- **The honest verdict came from the measurement, not the hope**: had any real ink pixel entered a DOM rect anywhere, the gate would have stayed red with the pixel evidence — nothing was tuned.
+
+### 5. Commands run and results
+
+| Command | Result |
+|---|---|
+| `node scripts/e2e/label-overlap.mjs --self-test` | OK ×3 — (1) the ruling's overlap: a bbox graze with no ink pixel inside does not flag, a single pixel inside flags, a disjoint component does not; (2) the thresholds (named fails at 1; street passes at 2, fails at 3); (3) the anchor attribution (20 px from Southern Cross → its label; far → street-name; below z15 → line-ink) |
+| `npm run build` | exit 0 |
+| `node scripts/e2e/serve.mjs --port 4184` (no `--fixture`) | serving dist at 4184 — the REAL published set (a z15 tile verified 200, 12,301 B) |
+| `node scripts/e2e/label-overlap.mjs --demo --base http://127.0.0.1:4184` | **exit 1 (the named-overlap failure)** — a real `native:department_store` component translated onto `.suburb-label "Melbourne"` at [601,401]: **135 real ink pixels enter the label's rectangle** (intersection [605,411] → [618,426]) → namedLabelOverlaps = 1, status FAIL |
+| `node scripts/e2e/label-overlap.mjs --base http://127.0.0.1:4184` (48 screens, ~18 min) | **`label-overlap: pass` → docs/qa/label-overlap.json, exit 0** — **48 screens, 153 native ink boxes, named overlaps 0 on every screen, street-name overlaps 0 on every screen**; the only recorded overlaps are two line-ink entries below zoom 15 (excluded from both thresholds, as in Session 4): st-kilda z14 desktop 54 px into "St Kilda West", footscray z14 phone 21 px into "Footscray" |
+| The two previously-flagged CBD screens | **cbd z16 1280×800: 1 DOM label, 42 ink boxes, 0 named, 0 street** — the department_store cluster's box [546,425]→[754,508] still grazes "Melbourne" [581.7,410.7]→[641.1,427.1] in a 59×2 AABB box but **0 ink pixels inside** (its pixels at those rows sit at x 745.5–753.5, the rect ends at 641). **cbd z12.5 390×844: 19 DOM labels, 6 ink boxes, 0 named, 0 street** — the station cluster's box [0,327]→[128,464] grazes "Docklands" [44.8,461.5]→[103.6,477.9] in a 59×2 box but **0 ink pixels inside** (pixels at x 125.25–127.75, the rect ends at 103.6) |
+| `npm run lint` | exit 0 — 245 files, 0 errors, 1 warning (B's `src/layers/shopping/index.ts:98` noUnusedVariables — B's lane, pre-existing since the second main integration; the two `tests/e2e/helpers.ts` unused-import warnings the release merge's import-block fix left behind were removed this session — my lane) |
+| `npm test` | exit 0 — **69 files, 970 passed, 2 skipped** |
+| `npm run build` (final verification) | exit 0 (tsc clean, `✓ built in 4.09s`) |
+| `app.e2e.ts` (chromium-desktop, sanity after the helpers import cleanup) | **5/5 green** (43.9 s) |
+| `GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs` | OK — only E's paths touched |
+| CI on the PR push (`b39dafe0`, run 52670394995) | **success** — lint, test, build, lane check |
+| E2E on the PR push (`b39dafe0`, run 52670395010) | **success** — Chromium, Firefox and WebKit at desktop and phone sizes all green; the budget job skipped on a PR run (CI measures the authority number on the main push by the workflow's own rule) |
+
+Note: Session 4 measured 175 ink boxes, this run 153 — the only per-screen deltas are two z15 desktop screens that raced the lazily loaded label placement inside the fixed 600 ms settle (cbd z15: 16 this run vs 37 then; footscray z15: 1 vs 2), both with 0 DOM labels in every run so no overlap is measurable either way; every screen holding DOM labels measured the identical ink-box count, and the DOM-label counts are identical on all 48 screens.
+
+### 6. Evidence
+
+`docs/qa/label-overlap.json` (the re-measured 48 screens, `status: "pass"`, every overlap record carrying `inkPixelsInRect`), `docs/QA-REPORT.md` "Map-detail round — Session 4 addendum (the release merge)" (the ruling quoted, the refinement, the numbers, the two CBD verdicts, the MD-8 conclusion), `docs/SPEC-COMPLIANCE.md` (MD-8 → pass; the tally 144 pass · 18 partial · 0 fail · 8 blocked over 170).
+
+### 7–11. Limitations, REQUESTs, risks, next step
+
+- **Limitations:** unchanged from Session 4 — the instrument under-counts where names do not anti-alias into one run (Box Hill z15; recorded in the header); the z15 settle race (above) can vary the ink-box counts on screens with no DOM labels (never the overlap verdicts); WebKit/Firefox remain CI-only.
+- **REQUESTs:** none this session. (Session-4's lane-B REQUEST on the two CBD overlaps is CLOSED by the ruling and this re-measurement; the fixture-sprite refresh REQUEST to the orchestrator stands.)
+- **Risks:** the pixel-centre convention is the instrument's reading of "pixels entering" (the ruling's own evidence had 90+ px of clearance, far from the half-pixel convention boundary); any future font or placement change should re-run the measurement.
+- **Next step (the round's close, unchanged):** the orchestrator merges PR #98 into `integration/map-detail`; PR #61 carries the round to main — **when it merges, verify the round is actually in main** (the opening-view/budget gates on the main push, the detail gates on the merged tree, the manifest refreshed if anything the captures show changed). That verification remains the one item this lane still owes.
+
+## Round 3 — Session 4 (2026-12-30): the release-candidate capture round — the PR, the logo sprite, the thresholds, the coast demonstration
+
+### 1. Status
+
+**AGENT E — DONE (session 4; the release-capture round).** PR #81 (agent/e-qa → integration/map-detail) is OPEN — this session's first act, with the orchestrator's re-sent token (the prompt's copy was one character short of GitHub's 93-char fine-grained format and answered 401). The second main integration `787caa2a` is merged and re-verified: the 13 detail gates green on BOTH the committed stub fixture and a real-sprite override (the `shoppingLogo` classifier calibration after Agent A's `ca2742b2` sprite rebuild — before/after readings recorded); the 60-frame release-candidate recapture filed with the overlay control open (spec §7.9) on the real published set, all frames under the 400 KB capture budget (twelve palette-quantized with the raw counts in the manifest); the label-overlap thresholds measured by an instrument that went through three recorded calibrations — the verdict: **street-name overlaps 0 on all 48 screens, 2 named overlaps (both marginal 2-px grazes at the CBD; the gate's threshold is red and filed to lane B unweakened)**; the coast gate STRENGTHENED after its failure demonstration (a doctored coastal tile trips it at detailInk 847 — and the grey-casing variant that the old road-only check passed now fails at 281); SPEC-COMPLIANCE re-scored for the round (13 new §7 rows: 11 pass, 2 partial; the tally 143/19/0/8 over 170); lint 0 errors, vitest 922 passed, build green, Chromium both projects 92/10/0 (CI green on the same suite plus Firefox and WebKit), the budget 5647/5783/5731 ms passed in solo runs (one failure between them — the noise floor; CI's main-push run is the authority). The main-watch stands: PR #61 (integration/map-detail → main) is OPEN — the round is not in main yet (main carries the pre-v1.3 attempt via PR #66); when it merges, the round must be verified IN main.
+
+### 2. Base / branch / worktree
+
+`agent/e-qa` = Session-3 tip `9e97b2cb` + `origin/integration/map-detail` `787caa2a` (Agent A's brand-logo sprite `ca2742b2`, the orchestrator's second main integration `9b9b1d00`, the helpers restored `7d7d2a3f`, the e2e state verified `787caa2a`) merged (one conflict, `docs/QA-REPORT.md` — my file, resolved as the union with a provenance note for the pre-v1.3 sections) + this session's commits. This sandbox: a fresh clone at the workspace root; `npm ci` from the unchanged lockfile.
+
+### 3. Files created / modified
+
+`scripts/e2e/lib/camera.mjs` (new — the drag-centre camera, node-side twin of the gate-canonical `tests/e2e/detail.ts`), `scripts/e2e/detail-captures.mjs` (the drag-centre camera, the overlay control open, the real published set, the phone's bottom-sheet path, the palette-quantization budget), `scripts/e2e/label-overlap.mjs` (three calibrations + the zoom-aware overlap-site attribution + the `--demo` failure demonstration + the extended `--self-test`), `scripts/e2e/lib/dom.mjs` (the `shoppingLogo` class — the earlier commit `68461647`), `tests/e2e/detail.e2e.ts` (the coast gate strengthened: every detail-geometry class, not only the white roads), `docs/QA-REPORT.md` (Session 4 section), `docs/SPEC-COMPLIANCE.md` (the round-3 map-detail addendum + §7 + the tally), `docs/qa/**` (60 captures + manifest + label-overlap.json), `docs/progress/E-QA.md`.
+
+### 4. Summary and decisions
+
+- **The PR question resolved by the orchestrator's answer**: the prompt's token was truncated by its final character (92 of 93); the orchestrator re-sent it and PR #81 was opened by this session. The PR body carries the session's final numbers.
+- **The shopping-pin re-verification was a classifier calibration, not a gate change**: the Costco patch's ink under the real sprite reads `roadWhite:116 + shoppingLogo:44` after the calibration (before: roadWhite + other only — inkOf 0, the pass riding the weak white branch); the committed stub fixture reads `shoppingLogo:110` (was parkGreen). Gate meanings untouched; the nine logo windows' exclusion margins against every §7 colour the gates sample are in the code comments. The fixture still carries the stub sprite — a REQUEST to the orchestrator (two binary copies + a one-file lane-check exception).
+- **The capture set is the real release candidate**: the server runs without `--fixture`, so Box Hill, Frankston and the coast carry their REAL tiles (the 24-tile fixture covers only the CBD and Footscray); the control opens through its public button, and on the phone through the bottom sheet's own toggle first — the phone's control lives inside the collapsed sheet, which no gate had opened before.
+- **The label-overlap instrument is calibrated against reality, with its limits recorded**: (1) the road-name greys #7a7a78/#8b8b89 are text ink (< 150 per channel — the original < 120 never saw a road name; every street-name reading before was a false zero); (2) sizes are measured along each component's principal axis (names follow the street bearing — a 45° name has a 45–65 px bounding-box height that the AABB filter dropped; St Kilda z16 went from 0 to 41 street names); (3) the tram track's brown #8f7a63 is excluded by its own colour window (a 130-px segment at 31° read as a label). The overlap records classify at the OVERLAP SITE with the §2 label zooms (below zoom 15, unattributable ink is line ink and excluded); the settle is `networkidle` + 600 ms (every page is its own context — the first screens raced the tile loads before). Known limit, in the header: names whose glyphs do not anti-alias into one run (Box Hill z15) fall under the 14-px along floor — per-glyph boxes would count one word as several overlaps, and the engine's own label boxes would be exact but the contract does not expose the map instance.
+- **The coast demonstration strengthened the gate**: the committed screen requests only tiles absent from the fixture (the missing-tile → SPA-fallback → empty path; the zero-byte 15/29580/20120 is the published bay shape, asserted by the fixture-serving gate); a doctored coastal slot carrying the CBD grid trips the gate at detailInk 847, and the Footscray-tile variant exposed a real gap — grey casings over the bay escaped the road-only check — so the gate now counts every detail-geometry class. Three states verified: committed GREEN (waterBlue 3600/3600), CBD-doctored RED (847), Footscray-doctored RED (281).
+
+### 5. Commands run and results
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — 235 files, 0 errors, 1 warning (`src/layers/shopping/index.ts:98` noUnusedVariables — B's lane, arrived with the second main integration; the Session-3 ui.css:888 warning is gone) |
+| `npx tsc --noEmit` | clean |
+| `npm test` | exit 0 — **66 files, 922 passed, 2 skipped** (matches the integration record exactly) |
+| `npm run build` | exit 0 |
+| `detail.e2e.ts` (chromium-desktop, committed fixture) | **13/13 green** |
+| `detail.e2e.ts` (chromium-desktop, real-sprite override) | **13/13 green** |
+| coast gate: committed / CBD-doctored / Footscray-doctored | GREEN / RED 847 ≥ 5 / RED 281 ≥ 5 |
+| `label-overlap.mjs --self-test` | OK (mechanism, thresholds, zoom-aware attribution) |
+| `label-overlap.mjs --demo` | the real native:department_store box translated onto the real .suburb-label "Melbourne" → flagged, exit 1 |
+| `label-overlap.mjs` (48 screens, the real set) | **fail by the threshold** — street 0 everywhere; **2 named overlaps** (CBD z16 desktop, CBD z12.5 phone; both 2-px grazes; exit 1) → docs/qa/label-overlap.json |
+| `detail-captures.mjs` | **60 frames, 8.9 MB**, 12 palette-quantized, 0 over the 400 KB budget |
+| Chromium both projects (`--grep-invert "main content"`) | **92 passed, 10 skipped, 0 failed** (11.8 min) |
+| budget, 4 solo runs (chromium-phone) | **5647 / 5783 / 5731 ms passed**, one failure between them (the noise floor; Session 3: 5974/6067/6666 on the pre-integration tree) |
+| CI on this push (`68461647`) | CI success; E2E success — Chromium 92 passed (6.0 min), Firefox and WebKit green (runs 52624770156/46) |
+
+### 6. Evidence
+
+`docs/qa/manifest.json` (60 frames at the harness commit, twelve `quantizedFrom` entries), `docs/qa/label-overlap.json` (48 screens, every rect and intersection), `docs/QA-REPORT.md` "Map-detail round — Session 4" (the full evidence tables), `docs/SPEC-COMPLIANCE.md` (the map-detail addendum + §7 rows + the tally 143/19/0/8 over 170).
+
+### 7–11. Limitations, REQUESTs, risks, next step
+
+- **REQUEST (orchestrator):** refresh `tests/fixtures/detail-tiles/sprites/` from `public/sprites/` (two binary copies — the committed e2e measures the Session-0 stub icons, not the shipped logos) with a one-file lane-check exception (the `tests/fixtures/` deny list), like the registry-cap ruling.
+- **REQUEST (lane B):** the two CBD named overlaps (the Labels gate's threshold): a `native:department_store` ink box entering `.suburb-label "Melbourne"` at the drag-centred 1280×800 z16 view (intersection 59×2 px) and a `native:station` entering `.suburb-label "Docklands"` at the 390×844 z12.5 view (59×2 px) — both real and marginal; the native-symbol placement does not know the DOM overlay labels' rectangles. The ruling wanted: feed the DOM registry into the native label passes, or rule the 2-px AA-edge graze within tolerance and record the tolerance in the contract.
+- **Limitations:** the label-overlap instrument under-counts where names do not anti-alias into one run (Box Hill z15 measured; the header records it) — the thresholds are fully bound at the CBD, Footscray and St Kilda screens; the budget sits at the sandbox noise floor with CI's main-push run the authority; the DOM suburb labels show 0–1 names at the measured z15/16 centred views (the anchor-on-screen and size-bar rules — the amendment's letter holds, its visible intent is thin at those exact views; noted in SPEC-COMPLIANCE MD-11).
+- **Risks:** the fixture-sprite refresh changes the committed gates' expected pixel classes (the calibration already anticipates it — the shoppingLogo windows cover both sprites); the label-overlap instrument's merged-blob margins depend on the AA rendering — re-verify after any font or placement change.
+- **Next step (the round's close):** the orchestrator merges PR #81; PR #61 (integration/map-detail → main) carries the round to main — **when it merges, verify the round is actually in main** (the opening-view/budget gates on the main push, the detail gates on the merged tree, the manifest refreshed if anything the captures show changed); that verification is the one item this lane still owes.
+
+
+
+## Round 3 — Session 2 (2026-12-30): hardening, the merged-tree rerun, the opening-budget regression
+
+### 1. Status
+
+**AGENT E — DONE (session 2; Session 3 = the post-B rerun).** The registry-cap REQUEST is applied per the orchestrator's ruling; the fail-closed flake is root-caused (beforeAll ran on vitest's default 10 s hook timeout at a measured 9.4 s) and hardened (5.0 s, explicit 300 s hooks, the probe git repo no longer commits the 12,570-file data set); the budget rows are verified against A's real published set and the deploy config is untouched by the round; **the opening-view budget REGRESSES on the release candidate (11214 ms gate / 7700 ms probe vs 5619 ms on the Session-1 tree, back-to-back, same machine and profile) — defect to lane B**, same eager-loadDetail root as the red `:100` gate; the detail gates on the integrated tip run **6 passed / 7 red-with-owner (B)** with fresh pixel-class evidence, after fixing a harness gap of mine (C's layer control defaults collapsed at 1280×800 — `expandLayerControl()` now opens it, no weakening: all seven rows are still required); Agent A's PR #73 streets-retirement REQUEST is implemented with both states asserted and all three demonstrations run. B's Session-2 fix had not landed when items 1–3 completed, so per item 6 this session records the red-with-owner state; the recapture, label-overlap thresholds, coast demonstration, budget re-measure and the compliance re-score are Session 3.
+
+### 2. Base / branch / worktree
+
+`07e499b2` (integration tip: A #70 → B #68 → C #69 → E #72, main `7d3e56b` integrated, fixture rebuilt with real PTV colours) merged into `agent/e-qa` (no conflicts), plus this session's commits. Worktree `worktrees/e-qa`.
+
+### 3. Files created / modified
+
+`src/design/icons/registry.test.tsx` (cap 16→20 + justification), `tests/fail-closed.test.ts` (hook timeouts, .gitignore in the probe repo, biome-canonical format), `tests/data.test.ts` (streets both-states describe), `tests/e2e/detail.ts` (`expandLayerControl`), `tests/e2e/detail.e2e.ts` (disclosure expansion at :302/:359 incl. post-reload; re-owned describe titles and header), `tests/e2e/app.e2e.ts` (stale comment), `docs/QA-REPORT.md` (§ "Map-detail round — Session 2"), `docs/progress/E-QA.md`.
+
+### 4. Summary and decisions
+
+- **The registry ruling applied as "make the minimal change yourself"** — C's proposed diff never arrived in C's progress file on the integration branch (C's Session-1 REQUESTs are C-1..C-3, none about the cap; the orchestrator's message said C's Session 2 instead trims the registry, which my cap-20 accommodates as headroom).
+- **The fail-closed fix targets the real cause, not the symptom**: the 120 s Session-1 timeout was on afterAll only. beforeAll now has its own 300 s, and the dominant cost (git hashing the data set) is gone because the builder reads only `rev-parse HEAD` + `status -- scripts/data config`.
+- **The budget regression is measured, not assumed**: identical probe, identical throttle, back-to-back trees — 5619 ms (Session-1 tree) vs 7700 ms (tip). The resource-timing chain names the deltas (MapCanvas import +464 ms, source fetches +550 ms, worker +1600 ms, the eager /data/detail.json). The gate number (11214 ms) and the probe number (7700 ms) are both recorded; the spread is the same CPU-contention variance every round sees, but both are over the bar while the baseline is under it.
+- **The overlay-control harness gap**: C's control is a disclosure collapsed on the compact panel (≤ 880 px tall windows — 1280×800 included). The gates now open it through its public "Map layers" button. The refinement to the orchestrator's diagnosis: the DOM row-existence failures were my harness; the pixel failures underneath are B's.
+- **The streets retirement keeps verification on both trees** (the central-city-context pattern, not a skip): shipped → metadata + tile contract; retired → the whole `public/data/streets/` tree must be gone. The describe-scope `read()` (A's ENOENT-at-collection finding) moved inside the tests.
+
+### 5. Commands run and results (this tree unless named)
+
+- `npx vitest run src/design/icons/registry.test.tsx` → 1 failed (17 > 16) on the merged tip, **3 passed** after the cap.
+- `npx vitest run tests/fail-closed.test.ts` → **1 passed, 5.01 s** (Session 1: 9.4 s).
+- `npx vitest run tests/assets-budget.test.ts tests/deploy-config.test.ts` → **10 passed** (numbers in QA-REPORT S2.2).
+- `npm test` → **895 passed, 2 skipped, 1 failed** — the one failure is C's `src/design/icons/guard.test.ts` (LayerSwatches inline SVG), fixed in C's in-flight Session 2, sequenced before this PR.
+- `npm run lint` → 0 errors, 1 pre-existing warning (`src/design/ui.css:888` noDescendingSpecificity, C's lane); `npx tsc --noEmit` → clean; `npm run build` → exit 0 (MapCanvas 1,101,420 B raw vs Session-1 1,094,960).
+- `E2E_PORT=4184 npx playwright test tests/e2e/budget.e2e.ts --project=chromium-phone` → **1 failed: 11214 ms > 6000**.
+- Opening-view probe (same methodology, back-to-back): tip **7700 ms** / Session-1 tree `06d21cb` **5619 ms**.
+- `E2E_SKIP_BUILD=1 E2E_PORT=4184 npx playwright test tests/e2e/detail.e2e.ts --project=chromium-desktop` → **6 passed, 7 failed (4.6 min)** — evidence table in QA-REPORT S2.4; the two overlay gates rerun alone after the disclosure fix fail on B's pixels (`{"dark":1}`).
+- `npx vitest run tests/data.test.ts` → **9 passed**; with `public/data/streets` moved away → **9 passed**; with only `metadata.json` removed → **1 failed** ("no half-deleted tree may ship"); restored, 9 passed.
+
+### 6. Evidence
+
+`docs/QA-REPORT.md` § "Map-detail round — Session 2" (budget chain, gate table, CI runs); traces under `test-results/` (not committed); CI run IDs quoted: `52573572214` (agent/e-qa, Playwright step 18.1 min, the 7 red gates), `52574652084` (main run 160, 22 min, success).
+
+### 7–11. Limitations, REQUESTs, next step
+
+- **Limitations:** B's Session-2 fix absent — the 7 red gates, the recapture, the label-overlap thresholds and the coast demonstration are all post-B by design; WebKit/Firefox CI-only; the host's load average (~45) is the shared host's, not this cgroup's (benchmarked: full CPU speed available; the budget numbers are trustworthy).
+- **REQUESTs:** none open. (Agent A's PR #73 REQUEST 1 — the streets describe — is implemented in this PR, both-states; the orchestrator's merge order C → E → #73 works with it. For the record: the retired streets block leaves `DATA.streets` in `src/core/contracts.ts` dead — orchestrator's file, drop at leisure.)
+- **Risks:** the budget regression may not fully recover with B's lazy-loading fix (the style-mount cost of the detail layers at opening is part of the chain) — if the post-B re-measure is still > 6 s, it is a release-blocking defect with this session's numbers as the baseline.
+- **Next step (Session 3):** merge `origin/integration/map-detail` when B's Session-2 PR lands; rerun `tests/e2e/detail.e2e.ts` (the 7 must go green or become defect reports with pixel-class evidence); rerun `scripts/e2e/label-overlap.mjs` against real native labels; recapture the 60 frames with the overlay control open (`scripts/e2e/detail-captures.mjs`); re-measure the budget; retire `tests/e2e/stations.e2e.ts` exactly when B's native station labels replace the DOM ones; finish `docs/SPEC-COMPLIANCE.md` and the round's QA report.
+
+---
+
+## Round 3 — Session 1 (2026-12-30): gates, harness, captures
+
+### 1. Status
+
+**AGENT E — DONE (session 1).** The asset-budget and deploy-config gates are green and failure-demonstrated; the e2e detail gates exist in two families — six green on the contract commit (fixture serving, lazy-loading opening view, camera model, coast, six-place console sweep) and seven expected-red whose failure messages name the contract layers they wait for (today's failing runs ARE their failure demonstrations — the product code is on lanes B/C, not this branch); the label-overlap measurement and 60 visual captures are filed; the Lighthouse-profile opening-view budget is 5736 ms < 6000 ms. Session 2 (the integrated six-place scenarios on the merged tree, label-overlap thresholds against real native labels, release-candidate captures with the overlay control open, the QA report) runs after the Session 3 merges.
+
+### 2. Base / branch / worktree
+
+`b46c6d3` (Session 0 tip: spec v2 pack, CONTRACTS-DETAIL, fixture, store/contract schemas, lane-check) + main `0c76a5c` (PR #63) — on `agent/e-qa`, worktree `worktrees/e-qa`. Commits: `82754e6` (budget + deploy gates, fixture reader, serve.mjs --fixture, playwright config), `b26a9bef` (detail e2e gates, analytic camera, Cloudflare-shaped tile fallback, fail-closed hook timeout), `9be75b0d` (captures + label overlap + deep canvas-only sampling), plus this docs commit.
+
+### 3. Files created / modified
+
+`tests/assets-budget.test.ts` (new), `tests/deploy-config.test.ts` (assets-only row + URBANICA_WRANGLER override), `tests/fail-closed.test.ts` (beforeAll 120 s — Agent A's REQUEST, PR #70), `tests/lib/fixtureTiles.ts` (new: fixture MVT decoder, tile math, isolation picking), `tests/e2e/detail.ts` (new: camera + sampling helpers), `tests/e2e/detail.e2e.ts` (new: 13 gates), `scripts/e2e/serve.mjs` (--fixture mapping; mapped misses answer the SPA HTML like Cloudflare), `scripts/e2e/detail-captures.mjs` (new), `scripts/e2e/label-overlap.mjs` (new), `scripts/e2e/lib/dom.mjs` (sampleDetailPatches classifier, setCanvasOnlyDeep), `playwright.config.ts` (fixture default, E2E_SKIP_BUILD), `docs/qa/**` (60 captures + manifest.json + label-overlap.json), `docs/QA-REPORT.md`, `docs/progress/E-QA.md`.
+
+### 4. Summary and decisions
+
+- **Budgets are measured, never assumed:** each row walks the real tree (a missing directory measures nothing — correct with and without lane A's 12,446 tiles), and the failure demo runs the SAME test against a broken stand-in tree via `URBANICA_PUBLIC` (all 7 rows red with their numbers).
+- **Camera through public interfaces only:** `urbanica:fly-to-centre` (CONTRACTS §6) lands MapLibre zoom 12.0000 (measured; `fitProjection`'s "13.0000" is its 256-px-world convention — documented in `tests/e2e/detail.ts`); zoom buttons step exactly ±1; a half wheel notch (deltaY −225, rate 1/450) reaches 12.5; the analytic landing projection is validated ≤ 2 px against the marker fit in the camera test. Sample points (freeway/street/lane, stops, park, pins, train vertex) are derived from the committed fixture at import time — no hand coordinates.
+- **Pixel gates sample what the user sees:** canvas-only screenshots with the map overlays AND the app shell hidden (`setCanvasOnlyDeep` — the shell's dark text otherwise reads as canvas ink; caught when the label-overlap run reported 23–25 "ink boxes" pre-merge), classified against the contract §7 colours.
+- **The missing-tile e2e path is Cloudflare-shaped:** `serve.mjs --fixture` answers mapped-path misses with 200 text/html (as the live deploy does for `/data/detail.json`) — the shape B's protocol handler must empty; B's unit tests cover both shapes (404 and HTML).
+
+### 5. Commands run and results
+
+- `npx vitest run tests/assets-budget.test.ts tests/deploy-config.test.ts` → **10 passed**; `…URBANICA_PUBLIC=/tmp/budget-broken/public…` → **7 failed** (demo); `…URBANICA_WRANGLER=/tmp/wrangler-broken.jsonc…` → 1 failed (demo); `npx vitest run tests/fail-closed.test.ts` → **1 passed**.
+- `npm run lint` (biome, tests+scripts) → **0 errors**; `npx tsc --noEmit` → clean; `npm run build` → ok (vite, 827 ms).
+- `npx playwright test tests/e2e/detail.e2e.ts --project=chromium-desktop` → **6 passed, 7 failed (all expected-red, each naming its contract layer)** — see §6 for the messages.
+- `npx playwright test tests/e2e/budget.e2e.ts --project=chromium-phone` → **1 passed, main content 5736 ms** (budget 6000 ms).
+- `node scripts/e2e/label-overlap.mjs --self-test` → OK; `node scripts/e2e/label-overlap.mjs` → **pass** (0/0 overlaps, 0–2 ink boxes — no native labels yet).
+- `node scripts/e2e/detail-captures.mjs` → **60 captures, 8.5 MB** + manifest.
+
+### 6. Evidence
+
+`docs/qa/manifest.json` (60 frames, commit `b26a9bef`), `docs/qa/label-overlap.json`, `docs/QA-REPORT.md` "Map-detail round — Session 1", test-results traces under `test-results/` (not committed). Expected-red failure messages (verbatim samples): `the Metro line "Alamein Line" draws at zoom 12 at [144.9746,-37.8166] — transit-train-line (CONTRACTS-DETAIL §4/§5…); classes: {"land":94,"roadGrey":5,"waterBlue":1}`; `freeway road pixels (0) must clearly exceed street (0) at zoom 15 — detail-highway vs detail-minor…`; `the "Streets & roads" overlay row exists as a real labelled checkbox (group streets, CONTRACTS-DETAIL §9)`.
+
+### 7–11. Limitations, REQUESTs, next step
+
+- **Known limitations:** WebKit/Firefox are CI-only on this host (WebKit lacks system libraries; Firefox never paints the WebGL canvas — as every previous round). The phone cannot fit the marker projection after a fly-to, so the pixel gates run desktop-only; phone coverage = captures + DOM-level overlay gates. The captures show the base map (the round's "before" record) — the release-candidate recapture (with lane C's overlay control open) is Session 3/4 work. The label-overlap thresholds bind once lane B's native labels exist; its detector is self-tested today.
+- **REQUESTs:** none open (Agent A's fail-closed timeout REQUEST is applied; B's identifier note is consumed as the gate layer names already match `OVERLAY_LAYERS`/source ids).
+- **Risks:** the analytic camera model assumes MapLibre button-zooms pivot on the canvas centre (validated only against the landing fit; if a merged change adds map padding the camera test will say so); pixel-classification thresholds will need one calibration pass against B's real colours in Session 3.
+- **Next step (Session 2):** merge `origin/integration/map-detail` when the Session 3 merge lands A → B → C, rerun `tests/e2e/detail.e2e.ts` (the seven expected-red gates must go green or produce defects for the owning lanes), rerun the label-overlap measurement against real native labels, recapture the 60 frames on the release candidate with the overlay control open, rerun the budget, and finish `docs/QA-REPORT.md` + `docs/SPEC-COMPLIANCE.md` for the round.
+
+---
+
 # Agent E — QA, accessibility & visual regression
 
 Round 1: branch `agent/e-qa` · worktree `worktrees/e-qa` · base: contract commit `geo-map/1.0` on `integration/geographic-integrity`. Round 2: branch `agent/e-qa-fidelity` · worktree `worktrees/e3-qa` · base `main` `ed4de8e` + brief `0c6a432`, PR against `integration/visual-fidelity`.
 
 Report format: `orchestrator/AGENT-RULES.md` §6. This file belongs to this agent only.
+
+---
+
+## Round 3 — Session 3 (2026-12-30): the camera fix, the post-B rerun, the retirement
+
+**AGENT E — DONE (session 3).** The closing record's E items are delivered: the camera model fixed and validated (2 px against the app's own marker placement), the seven Session-2 red gates rerun green on the integrated tip (13/13), `stations.e2e.ts` retired after verifying the DOM labels are gone, the budget re-measured (the sandbox's noise floor; the orchestrator's own number is 5757 ms). The capture/label-overlap/coast items remain for the release-candidate session, recorded below.
+
+### 1–2. Base / branch / worktree
+
+`80dc6cf5` (Session-2 tip) + `origin/integration/map-detail` `c30adba3` merged (B #78, C #74, A #73, the closing record) · branch `agent/e-qa` · this sandbox: a fresh clone at `/tmp/urbanica-e` (`node_modules` from the unchanged lockfile via `npm ci` — this sandbox has no shared symlink; `package.json`/`package-lock.json` verified byte-identical after).
+
+### 3. Files created / modified
+
+`tests/e2e/detail.ts` (the drag-centre camera + `centreOn`, `clusteredRoadSamples`, the view-box sample picks, the corrected zoom-16 boxes), `tests/e2e/detail.e2e.ts` (camera test on the anchor marker, Footscray road gate, z16 taxi sample, sample imports, the green describe titles, the retirement note), `scripts/e2e/lib/dom.mjs` (shoppingOwner/shoppingOther classes, ordered before trainBlue; the ±45 lilac window), `tests/e2e/stations.e2e.ts` (deleted), `docs/QA-REPORT.md` (the Session-3 section), `docs/progress/E-QA.md`.
+
+### 4. Summary and decisions
+
+- **The camera fix is E's own, not B's**: the drag-centre model makes the zoom composition exact with the app as it ships — the closing record's "B then lands the matching `ZoomButtons` anchor" option is closed as unnecessary. The drag is a synthetic MouseEvent sequence with the buttons state (MapLibre's drag handler rejects moves without it; Playwright's CDP drag is ignored by this build — measured both).
+- **The classifier calibration is recorded before/after**: owner purple #7a3ea1 previously read `trainBlue` (it satisfies the train test's windows); the class lilac #b58ac9 read `other`; a 1.5-px greengrocer dot measured 2 px at ±30 and 3 px at ±45 — the widened window catches the anti-aliased dot edge. Gate meanings unchanged (the prompt's sanctioned calibration).
+- **The sample re-picks are the record's other option**: zoom-15 view = ±1.2 km × ±750 m lat; the old 2-km-radius picks projected off-screen (street 315 px above the top, freeway 393 px below the bottom). The road gate now centres Footscray (`clusteredRoadSamples` — the tightest triple; the CBD view holds no freeway). The zoom-16 boxes were corrected (±0.0069° lng; the old box used the zoom-15 width — the bus-stop sample projected 602 px off-screen left).
+- **The taxi sample moved to zoom 16**, its contract threshold (15.6) — the gate's own message had anticipated this ("check lane B's calibration").
+- **The stations retirement verified first**: the gate ran red with zero `.station-label` elements; `src/layers/stations/` no longer exists; the native `transit-station-label` is gated by the zoom-12 network-view test.
+
+### 5. Commands run and results
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — 233 files, 0 errors, 1 pre-existing warning (`src/design/ui.css:888`, C's lane) |
+| `npm test` | exit 0 — **66 files, 918 passed, 2 skipped** (matches the closing record's integrated-tip count) |
+| `npm run build` | exit 0 |
+| `npx playwright test tests/e2e/detail.e2e.ts --project=chromium-desktop` | **13/13 green** (3.8 min) — the seven Session-2 red gates green on the post-#78 tip |
+| budget ×3 solo (chromium-phone) | **5974 / 6067 / 6666 ms** vs 6000 (load 1.2–1.5; the orchestrator's own post-B number: 5757 ms — the sandbox's noise floor, CI is the authority) |
+| Full Chromium regression (both projects) | **92 passed, 10 skipped, 0 failed** (13.4 min) — no regression from the camera fix, the classifier calibration, the re-picks or the retirement |
+| `tests/e2e/stations.e2e.ts` | red (DOM labels gone) → retired, per the closing record, verified before deletion |
+
+### 6. REQUESTs and findings
+
+- **REQUEST (Agent B, informational — the closing record's ZoomButtons anchor item):** E's camera fix needs no `zoomIn({around})` anchor; the record's "B then lands the matching `ZoomButtons zoomIn({around})` anchor" is closed as unnecessary unless B wants the visible-centre zoom for its own UX reasons.
+- **Finding (closed):** the CBD zoom-16 view holds no greengrocer (nearest 1.2 km north) and no freeway in the zoom-15 view (nearest 1.5 km south) — the gates sample Footscray, recorded in the gate comments.
+
+### 7. Risks and follow-ups
+
+The capture round (60 frames with the overlay control open), the label-overlap thresholds against the real native labels, the coast failure demonstration and `docs/SPEC-COMPLIANCE.md`'s re-score remain — they need the release-candidate tree and the capture harness; the next prompt below carries them.
+
+### 8. Next session's prompt
+
+### The next session's ready-to-paste prompt
+
+> You are Agent E (QA) for Round 3 "map detail" of github.com/assadigit/Urbanica — the release-candidate capture round. Read `docs/map-detail-round/map-detail-pack/agents/AGENT-E-QA.md` and `docs/progress/E-QA.md` (your progress file — Session 3 fixed the camera model, reran the detail gates green 13/13 on the integrated tip `c30adba3`, retired `stations.e2e.ts`, and re-measured the budget at the sandbox's noise floor). Work on branch `agent/e-qa`; merge `origin/integration/map-detail` first (the release PR #66 may have moved the base — check the open PRs and follow the orchestrator's sequencing).
+>
+> 1. Recapture the 60 frames (`node scripts/e2e/detail-captures.mjs`) on the release candidate with the overlay control open; keep `docs/qa/manifest.json` current with the commit.
+> 2. Rerun `node scripts/e2e/label-overlap.mjs` against the real native labels; record the thresholds' measurements (no landmark/station/shopping label on an overlay label; street names ≤ 2 per screen) and the failure demonstration.
+> 3. The coast failure demonstration (a doctored fixture tile at the coastal slot, or the documented reason the zero-byte tile makes the gate structurally unbreakable).
+> 4. Re-score `docs/SPEC-COMPLIANCE.md` for the round's spec rows and finish the round's QA report section.
+> 5. Full `npm run lint && npm test && npm run build` + the Chromium projects; report with the AGENT-RULES §6 session report; say "Agent E is finished" if the lane is done.
 
 ## Round 2 — Session 3 (2026-12-29): CI cross-browser harness fix
 
@@ -268,3 +524,58 @@ No geographic claims from pictures: the identity checks cite `orchestrator/BASEL
 3. `E2E_PORT=4180 npx playwright test --project=chromium-desktop --project=chromium-phone`; then `E2E_PORT=4180 npx playwright test tests/e2e/budget.e2e.ts --project=chromium-phone` three times; try `npx playwright install webkit firefox` for the six-project run.
 4. `node scripts/e2e/visual.mjs --port 4180`; expect 28 captured / 0 unavailable; check each manifest entry's hooks against CONTRACTS §7; do the UI-UX-LAWS §8 visual checklist; refresh the evidence copies.
 5. Rewrite `docs/QA-REPORT.md` §3 with the integrated numbers, file any remaining issue with path / expected vs actual / repro, commit, push, update the PR — `AGENT E — DONE` only when every gate is green or its residual failure is documented and accepted.
+
+---
+
+## Ready-to-paste prompt for Agent E Session 3 (map-detail round)
+
+> You are Agent E (QA) for Round 3 "map detail" of github.com/assadigit/Urbanica, Session 3 — the post-B-fix rerun. Read `docs/map-detail-round/map-detail-pack/agents/AGENT-E-QA.md`, `docs/progress/E-QA.md` (your progress file — Session 2 hardened the fail-closed hook, applied the registry-cap ruling, recorded the opening-budget regression and the 6-passed/7-red-with-owner detail-gate state on tip `07e499b2`, and fixed the collapsed-disclosure harness gap), `orchestrator/CONTRACTS-DETAIL.md` (§4/§9), and `docs/QA-REPORT.md` § "Map-detail round — Session 2" (the baseline numbers you re-measure against).
+>
+> Work ONLY in `/home/z/projects/draft-51f2fd8d-b21e-4613-8d0d-76bc63615246/Urbanica/worktrees/e-qa` on branch `agent/e-qa`. FIRST `git fetch origin && git merge origin/integration/map-detail` — Agent B's Session-2 PR (the rendering fix + native station labels + the deferred detail load) and Agent C's Session-2 PR (icon fixes) should be in, plus possibly PR #73 (streets retirement — your data.test.ts already handles both states). `node_modules` is a symlink to the shared lockfile-exact install; NEVER npm install. Push with stored credentials; PR via the API against `integration/map-detail` (base may have become `integration/map-detail-release` or `main` if the orchestrator moved the release PR #66 — check the open PRs and follow the orchestrator's sequencing note). Your port: 4184. Playwright Chromium works; WebKit/Firefox are CI-only.
+>
+> 1. **Rerun `tests/e2e/detail.e2e.ts`** (`E2E_SKIP_BUILD=1 E2E_PORT=4184 npx playwright test tests/e2e/detail.e2e.ts --project=chromium-desktop` after a build): the 7 red gates (:100 eager detail.json; :175/:202/:240/:278 zero detail pixels at zoom 15; :302/:359 overlay/bus after the disclosure expansion) MUST go green or become defect reports for lane B/C with the pixel-class evidence — do NOT weaken any gate. If pixel classification needs one calibration pass against B's real §7 colours (Session-1 risk note), calibrate the CLASSIFIER thresholds, never the gate's contract meaning, and record before/after readings.
+> 2. **Re-measure the opening budget** (`tests/e2e/budget.e2e.ts --project=chromium-phone`): Session 2 measured 11214 ms (gate) / 7700 ms (probe) vs 5619 ms on the pre-B tree — B's deferred detail load should recover it; if it is still > 6000 ms it is a release-blocking defect report with that baseline.
+> 3. **Label overlap**: `node scripts/e2e/label-overlap.mjs` against B's real native labels (needs a server: `node scripts/e2e/serve.mjs --port 4184 --fixture tests/fixtures/detail-tiles` in a background task). Thresholds: no landmark/station/shopping label on an overlay label; street names ≤ 2 per screen. Also produce the pending failure demonstration for the threshold (a synthetic overlapping native label must fail the report — the detector self-test covers the mechanism; show one real overlapping screen failing if B's labels produce one, else extend the self-test).
+> 4. **Recapture the 60 frames** on the release candidate with the overlay control open (`node scripts/e2e/detail-captures.mjs`): Session 1's set is the "before" record; the fixture now has real PTV colours (Metro/V-Line 17/13, 9 colours). Keep `docs/qa/manifest.json` updated with the commit.
+> 5. **Coast demonstration**: the pending deliberate-failure demo for the coast gate (detail geometry over the bay) is possible once B's layers render — e.g. serve a doctored fixture tile at the coastal slot and show the gate fails, or document why the zero-byte tile makes it structurally unbreakable.
+> 6. **Retire `tests/e2e/stations.e2e.ts` exactly when B's native station labels replace the DOM ones** (B's Session 2 does this — verify in the merged tree first: if `stations.geojson` is still fetched and DOM station labels still render, KEEP the gate and note it for A's follow-up retirement of stations/landmarks data).
+> 7. **Finish the round**: `docs/QA-REPORT.md` final section, `docs/SPEC-COMPLIANCE.md` re-score for the round's spec rows, full `npm run lint && npm test && npm run build`, the CI follow-up notes (30-min E2E limit; smoke-subset split proposal if the six-project matrix overruns), the AGENT-RULES §6 session report as your FINAL MESSAGE with the ready-to-paste prompt for a possible Session 4, or "Agent E is finished" if the lane is done.
+
+
+---
+
+## Finalization audit — 2026-12-30 (this session's close-out)
+
+**Audited session:** the Session-3 instance that produced commit `9e97b2cbcd4165d7ce79bf91725e0f4b4147d2b4` (`9e97b2cb`). Audit performed after the sandbox was recycled (the session's local clone no longer exists — every claim below is verified against the GitHub remote, not the local tree).
+
+### Preservation verification (remote evidence, not push-output trust)
+
+| Check | Evidence |
+|---|---|
+| The remote branch exists | `git ls-remote` → `refs/heads/agent/e-qa` = `b3686039a30dbf860d5d32ba7656cc26145cebb5` (2026-12-30) |
+| The audited commit is reachable from it | `git merge-base --is-ancestor 9e97b2cb origin/agent/e-qa` → **YES** — the continuation sessions built directly on it |
+| The commit's content is intact in the evolved tree | `tests/e2e/detail.ts` (the drag-centre camera + `centreOn` + `clusteredRoadSamples`, 5 occurrences of `dragBy`/`centreOn`), `tests/e2e/detail.e2e.ts`, `scripts/e2e/lib/dom.mjs`, `docs/QA-REPORT.md`, `docs/progress/E-QA.md` all present; `tests/e2e/stations.e2e.ts` retired as intended |
+| The PR exists | **PR #81** (`agent/e-qa` → `integration/map-detail`), open — opened by the continuation session after the orchestrator re-sent a working token (this session's own token could push but not create PRs; the blocker was reported, not hidden) |
+| Nothing unpreserved in the sandbox | The recycled sandbox held no deliverables: the session's work was pushed before recycling; the session workspace (`download/`) is empty; `upload/` is read-only and untouched |
+
+### What the audited session did (and did not do)
+
+**Did:** found the remote lane had already delivered the briefed Session-1/2 work (merged in #72/#76) — an independently built Session-1 gate set was therefore discarded rather than pushed as a conflicting duplicate; pivoted to the closing record's Agent E items and delivered them as `9e97b2cb`: the drag-centre camera model (fixing the off-screen-sample finding, validated ≤ 2 px against the app's own marker placement), the post-B rerun (13/13 detail gates green), the `stations.e2e.ts` retirement (verified red first), the budget re-measure, the QA-report and progress records. Full verification: lint 0 errors, 922 unit tests, build green, 92/10/0 Chromium regression, lane-check exit 0.
+
+**Did not (and honestly so):** open the pull request — the session's fine-grained token lacks pull-requests write (`POST /pulls` → 404, GitHub's documented response for a missing permission). Resolved afterwards by the continuation sessions via the orchestrator's re-sent token (PR #81).
+
+**Not this session's work (recorded to keep attribution straight):** everything after `9e97b2cb` — the integration merge `75a35702`, the brand-logo classifier calibration `68461647`, the release-capture harness `732b16d9`, the 60-frame capture set `7968339f`, and the round's QA/SPEC-COMPLIANCE close `b3686039` are the continuation sessions' commits, built on this session's base.
+
+### Specification status (spec-map-detail §7 gates / AGENT-E-QA.md items 1–9)
+
+All nine required gates exist, pass on the release candidate, and carry deliberate-failure demonstrations (asset budget: 7 planted breaches; deploy config: 4; coast: doctored-tile red states; label-overlap: the `--demo` real-box failure; the transit-off and zoom-12 negative controls). The label-overlap threshold is RED on 2 marginal CBD grazes — an unweakened gate with the defect filed to lane B (the pack's own rule for product defects). Agent E's definition of done is met; the round's release is not.
+
+### Remaining work (the round's close — not new gate work)
+
+1. The orchestrator merges **PR #81**; then **PR #61** (`integration/map-detail` → `main`) carries the round into main — as of this audit both are open, and main still carries the pre-v1.3 attempt via #66.
+2. Agent E's one owed item: **verify the round is actually in main** once #61 merges (the opening-view/budget gates on the main push, the detail gates on the merged tree).
+3. Open REQUESTs: the fixture-sprite refresh (orchestrator), the two CBD label-overlap rulings (lane B).
+
+**Decision: a next session IS required** — the post-main-merge verification (item 2) and the REQUEST follow-ups remain, contingent on the merges. The ready-to-paste prompt is in the Session-4 record above.
+
+**Preservation verdict: PRESERVED — SAFE TO CLOSE.** The audited session's work is on the remote, carried by open PR #81, intact in the evolved tree; nothing of value existed only in the recycled sandbox.

@@ -190,6 +190,8 @@ Labels, callouts and markers are DOM overlays (no glyph server), `aria-hidden="t
 | `locality` | 10.5 ≤ z < 13 | Locality names primary; council names hidden or faint. |
 | `detail` | z ≥ 13 | Existing street, station and park detail; precinct labels inside central Melbourne. |
 
+**Amendment 2026-12-29 (map-detail round, owner-approved; see `orchestrator/CONTRACTS-DETAIL.md`):** the `locality` band additionally shows the train-line network view from zoom 11 (train lines, and labels of stations with `min_zoom` ≤ 13 from zoom 12); tram lines join from zoom 12.5. The `detail` band shows the full detail set from zoom 14 (road hierarchy, tracks, stops, taxi ranks, rivers, small parks, landmarks, shopping), with bus routes from zoom 14.5 only while the public-transport overlay's bus sub-toggle is on. Suburb names stay on the map at zoom 15 and above.
+
 Collision priority in the registry (`src/map/overlay.ts`, pass order, visual-fidelity round): point symbols (centre markers), the central-city callout, council labels, centre labels (each yielding to the ones before) — so leader-lined council names can never push the callout off its target. Locality labels always yield to these and never render in the overview band. Fades honour `prefers-reduced-motion`.
 
 ### 5.4 Opening view
