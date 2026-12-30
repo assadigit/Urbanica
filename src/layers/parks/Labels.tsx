@@ -13,6 +13,7 @@
 import type { FeatureCollection } from "geojson";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useMap } from "react-map-gl/maplibre";
+import { measureLabel } from "../../map/labelPlacement";
 import {
 	clearOwnLabels,
 	headerReservedTop,
@@ -25,18 +26,6 @@ import {
 import { toParkLabels, type ParkLabel } from "./index";
 
 const MARGIN = 60;
-
-/** Text size of a label element; caches because offsetWidth is 0 while hidden. */
-const measure = (
-	id: string,
-	element: HTMLDivElement,
-	cache: Map<string, { w: number; h: number }>,
-): { w: number; h: number } => {
-	if (element.style.display !== "none") {
-		cache.set(id, { w: element.offsetWidth, h: element.offsetHeight });
-	}
-	return cache.get(id) ?? { w: 0, h: 0 };
-};
 
 type Candidate = {
 	label: ParkLabel;
@@ -56,7 +45,7 @@ export default function ParkLabels({
 	const { current: map } = useMap();
 	const labels = useMemo(() => toParkLabels(parks), [parks]);
 	const elements = useRef(new Map<string, HTMLDivElement>());
-	/** measured text sizes (offsetWidth is 0 while display:none) */
+	/** measured text sizes (a hidden element measures 0) */
 	const textSizes = useRef(new Map<string, { w: number; h: number }>());
 
 	const update = useCallback(() => {
@@ -99,7 +88,7 @@ export default function ParkLabels({
 				});
 				continue;
 			}
-			const size = measure(label.id, element, textSizes.current);
+			const size = measureLabel(label.id, element, textSizes.current);
 			const text: LabelRect = {
 				x1: point.x - size.w / 2,
 				y1: point.y - size.h / 2,
@@ -154,7 +143,7 @@ export default function ParkLabels({
 	}, [map, labels]);
 
 	// seed text sizes before the first map update hides elements: hidden
-	// elements cannot be measured (offsetWidth is 0 while display:none),
+	// elements cannot be measured (a hidden element measures 0),
 	// and without seeded sizes the greedy pass would compare empty rects.
 	// Iterating `labels` (not the ref map) re-runs the seed when the parks
 	// dataset arrives and the divs mount. Effects run in declaration
@@ -162,7 +151,7 @@ export default function ParkLabels({
 	useEffect(() => {
 		for (const label of labels) {
 			const element = elements.current.get(label.id);
-			if (element) measure(label.id, element, textSizes.current);
+			if (element) measureLabel(label.id, element, textSizes.current);
 		}
 	}, [labels]);
 
@@ -187,7 +176,7 @@ export default function ParkLabels({
 			}
 			for (const label of labels) {
 				const element = elements.current.get(label.id);
-				if (element) measure(label.id, element, textSizes.current);
+				if (element) measureLabel(label.id, element, textSizes.current);
 			}
 			for (const element of hidden) element.style.display = "none";
 			update();

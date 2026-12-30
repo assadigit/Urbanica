@@ -105,7 +105,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 	const selectedLgaId = useCouncilSelection((s) => s.selectedLgaId);
 	const labels = useMemo(() => toLgaLabels(lgas), [lgas]);
 	const elements = useRef(new Map<string, HTMLDivElement>());
-	/** measured text sizes (offsetWidth is 0 while display:none) */
+	/** measured text sizes (a hidden element measures 0) */
 	const textSizes = useRef(new Map<string, { w: number; h: number }>());
 
 	const update = useCallback(() => {
@@ -217,7 +217,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 	}, [map, labels, selectedLgaId]);
 
 	// seed text sizes before the first map update hides elements: hidden
-	// elements cannot be measured (offsetWidth is 0 while display:none), and
+	// elements cannot be measured (a hidden element measures 0), and
 	// without seeded sizes the greedy pass would compare empty rects. Effects
 	// run in declaration order, so this sits above useOverlayUpdate.
 	useLayoutEffect(() => {

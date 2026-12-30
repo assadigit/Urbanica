@@ -155,16 +155,18 @@ export default function RegionalLocks({
 			}
 			element.style.display = "";
 			element.style.transform = `translate(-50%, -50%) translate(${point.x}px, ${point.y}px)`;
-			// measured now that it is visible: the published rectangle is exact
+			// measured now that it is visible: the published rectangle is the
+			// fractional client rect — the same box the overlap gate measures
+			const box = element.getBoundingClientRect();
 			placeLabel(
 				LOCK_MARKERS_OWNER,
-				rectAround(point.x, point.y, element.offsetWidth, element.offsetHeight),
+				rectAround(point.x, point.y, box.width, box.height),
 			);
 		}
 	}, [map, markers]);
 
-	// seed the pill sizes before the first pass hides them (offsetWidth is 0
-	// while display:none), then nothing shows before the first placement
+	// seed the pill sizes before the first pass hides them (a hidden element
+	// measures 0), then nothing shows before the first placement
 	useLayoutEffect(() => {
 		for (const marker of markers) {
 			const element = elements.current.get(marker.lgaId);

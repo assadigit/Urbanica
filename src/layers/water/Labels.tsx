@@ -6,6 +6,7 @@
  */
 import { useCallback, useEffect, useRef } from "react";
 import { useMap } from "react-map-gl/maplibre";
+import { measureLabel } from "../../map/labelPlacement";
 import {
         clearOwnLabels,
         headerReservedTop,
@@ -16,22 +17,10 @@ import {
 } from "../../map/overlay";
 import { waterLabels } from "./index";
 
-/** Text size of a label element; caches because offsetWidth is 0 while hidden. */
-const measure = (
-        id: string,
-        element: HTMLDivElement,
-        cache: Map<string, { w: number; h: number }>,
-): { w: number; h: number } => {
-        if (element.style.display !== "none") {
-                cache.set(id, { w: element.offsetWidth, h: element.offsetHeight });
-        }
-        return cache.get(id) ?? { w: 0, h: 0 };
-};
-
 export default function WaterLabels() {
         const { current: map } = useMap();
         const elements = useRef(new Map<string, HTMLDivElement>());
-        /** text sizes (offsetWidth is 0 while display:none) */
+        /** text sizes (a hidden element measures 0) */
         const textSizes = useRef(new Map<string, { w: number; h: number }>());
 
         const update = useCallback(() => {
@@ -44,7 +33,7 @@ export default function WaterLabels() {
                         const element = elements.current.get(label.id);
                         if (!element) continue;
                         const point = map.project([label.lng, label.lat]);
-                        const size = measure(label.id, element, textSizes.current);
+                        const size = measureLabel(label.id, element, textSizes.current);
                         const onScreen =
                                 point.x > -margin &&
                                 point.y > -margin &&
@@ -89,7 +78,7 @@ export default function WaterLabels() {
         // seed text sizes before the first update hides elements
         useEffect(() => {
                 for (const [id, element] of elements.current) {
-                        measure(id, element, textSizes.current);
+                        measureLabel(id, element, textSizes.current);
                 }
         }, []);
 
@@ -103,7 +92,7 @@ export default function WaterLabels() {
                         for (const [id, element] of elements.current) {
                                 const was = element.style.display;
                                 element.style.display = "";
-                                measure(id, element, textSizes.current);
+                                measureLabel(id, element, textSizes.current);
                                 element.style.display = was;
                         }
                         update();

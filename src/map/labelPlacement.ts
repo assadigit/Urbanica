@@ -187,14 +187,25 @@ export function leaderEnd(
 	return { x: cx + dx * t, y: cy + dy * t };
 }
 
-/** Text size of a label element; caches because offsetWidth is 0 while hidden. */
+/**
+ * Text size of a label element; caches because a hidden element measures 0.
+ * Measured with getBoundingClientRect — the fractional CSS-pixel box the
+ * overlap gate itself measures. offsetWidth rounds to integers, and a label
+ * that renders 62.4 px wide but places as 62 collides by four tenths of a
+ * pixel: the St Kilda gate caught exactly that sliver between a Chemist
+ * Warehouse pin and the Domino's beside it (Chromium renders the fractional
+ * widths; the placement model must agree with the detector or "never
+ * overlap" is only almost never). The translate transforms never scale, so
+ * the transformed rect's width and height are the text's own.
+ */
 export const measureLabel = (
 	id: string,
 	element: HTMLElement,
 	cache: Map<string, { w: number; h: number }>,
 ): { w: number; h: number } => {
 	if (element.style.display !== "none") {
-		cache.set(id, { w: element.offsetWidth, h: element.offsetHeight });
+		const rect = element.getBoundingClientRect();
+		cache.set(id, { w: rect.width, h: rect.height });
 	}
 	return cache.get(id) ?? { w: 0, h: 0 };
 };
@@ -206,17 +217,22 @@ export const measureLabel = (
  * user's locked focus: the pass order alone lets the static centre label
  * sit beside its marker while the bold name lands on top of it (the
  * Melbourne central city collision). The rect is computed from the anchor
- * projection and the bold element's measured size — never taken from the
- * one-frame-old registry — so it is exact at the final camera. Null when
- * the label cannot be on screen: no anchor, no measurable element
- * (hidden or absent), or zero size.
+ * projection and the bold element's fractional client rect — never taken
+ * from the one-frame-old registry, and never from an integer-rounded
+ * offset size (measureLabel above explains why) — so it is exact at the
+ * final camera and in the gate's own units. Null when the label cannot
+ * be on screen: no anchor, no measurable element (hidden or absent), or
+ * zero size.
  */
 export const selectedLabelRect = (
 	/** the selected locality's label anchor, projected to screen */
 	anchor: Point | null,
-	/** the bold `.suburb-label.is-selected` element (its offset size is the text box) */
-	label: { offsetWidth: number; offsetHeight: number } | null,
-): LabelRect | null =>
-	anchor && label && label.offsetWidth > 0 && label.offsetHeight > 0
-		? rectAround(anchor.x, anchor.y, label.offsetWidth, label.offsetHeight)
+	/** the bold `.suburb-label.is-selected` element (its client rect is the text box) */
+	label: { getBoundingClientRect(): { width: number; height: number } } | null,
+): LabelRect | null => {
+	if (!anchor || !label) return null;
+	const { width, height } = label.getBoundingClientRect();
+	return width > 0 && height > 0
+		? rectAround(anchor.x, anchor.y, width, height)
 		: null;
+};

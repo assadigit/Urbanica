@@ -22,6 +22,7 @@ import { useMap } from "react-map-gl/maplibre";
 import type { SuburbProps } from "../../core/contracts";
 import { useSelection } from "../../core/store";
 import { labelAnchor } from "../../map/geometry";
+import { measureLabel } from "../../map/labelPlacement";
 import {
         clearOwnLabels,
         headerReservedTop,
@@ -130,18 +131,6 @@ type Candidate = {
         highlighted: boolean;
 };
 
-/** Text size of a label element; caches because offsetWidth is 0 while hidden. */
-const measure = (
-        id: string,
-        element: HTMLDivElement,
-        cache: Map<string, { w: number; h: number }>,
-): { w: number; h: number } => {
-        if (element.style.display !== "none") {
-                cache.set(id, { w: element.offsetWidth, h: element.offsetHeight });
-        }
-        return cache.get(id) ?? { w: 0, h: 0 };
-};
-
 export default function SuburbLabels({
         suburbs,
 }: {
@@ -152,7 +141,7 @@ export default function SuburbLabels({
         const selectedId = useSelection((s) => s.selectedId);
         const labels = useMemo(() => toLabels(suburbs), [suburbs]);
         const elements = useRef(new Map<string, HTMLDivElement>());
-        /** measured text sizes (offsetWidth is 0 while display:none) */
+        /** measured text sizes (a hidden element measures 0) */
         const textSizes = useRef(new Map<string, { w: number; h: number }>());
 
         const update = useCallback(() => {
@@ -176,7 +165,7 @@ export default function SuburbLabels({
 					: labelMinPixels;
                 const margin = 60;
 
-                // pass 1 — geometry only, no DOM writes (so offsetWidth reads
+                // pass 1 — geometry only, no DOM writes (so size reads
                 // stay batched in one layout pass on the first update)
                 const candidates: Candidate[] = [];
                 for (const label of labels) {
@@ -207,7 +196,7 @@ export default function SuburbLabels({
                         const highlighted =
                                 label.id === hoveredId || label.id === selectedId;
                         if (fits || highlighted) {
-                                const text = measure(
+                                const text = measureLabel(
                                         label.id,
                                         element,
                                         textSizes.current,
@@ -290,13 +279,13 @@ export default function SuburbLabels({
         // Seed text sizes before the first map update hides elements: that
         // update can fire while the map is still at its pre-view state
         // (zoom 0, every label too small to fit), and hidden elements cannot
-        // be measured — offsetWidth is 0 while display:none — so without a
+        // be measured — a hidden element measures 0 — so without a
         // seeded cache the greedy pass would compare zero-size rects and
         // let every label through. Effects run in declaration order, so
         // this must sit above useOverlayUpdate.
         useLayoutEffect(() => {
                 for (const [id, element] of elements.current) {
-                        measure(id, element, textSizes.current);
+                        measureLabel(id, element, textSizes.current);
                 }
                 // nothing shows before the first placement pass (no flash at the origin)
                 for (const element of elements.current.values())
@@ -309,8 +298,8 @@ export default function SuburbLabels({
         useOverlayUpdate(map, update);
 
         // Re-measure once the webfont has swapped in: unhide each element
-        // briefly so its real text size can be read (offsetWidth is 0 while
-        // display:none), then restore it and run one more placement pass —
+        // briefly so its real text size can be read (a hidden element
+        // measures 0), then restore it and run one more placement pass —
         // new sizes can change who collides with whom.
         useEffect(() => {
                 let alive = true;
@@ -319,7 +308,7 @@ export default function SuburbLabels({
                         for (const [id, element] of elements.current) {
                                 const was = element.style.display;
                                 element.style.display = "";
-                                measure(id, element, textSizes.current);
+                                measureLabel(id, element, textSizes.current);
                                 element.style.display = was;
                         }
                         update();

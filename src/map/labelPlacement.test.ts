@@ -80,21 +80,26 @@ describe("slots", () => {
 });
 
 describe("selectedLabelRect — the selected locality's bold label (round 4)", () => {
+	/** a stand-in for the bold element: its client rect is the text box */
+	const boldBox = (width: number, height: number) => ({
+		getBoundingClientRect: () => ({ width, height }),
+	});
+
 	it("centres the bold text box on the projected anchor, at the measured bold size", () => {
-		const rect = selectedLabelRect({ x: 500, y: 250 }, { offsetWidth: 70.5, offsetHeight: 18 });
+		const rect = selectedLabelRect({ x: 500, y: 250 }, boldBox(70.5, 18));
 		expect(rect).toEqual({ x1: 500 - 35.25, y1: 250 - 9, x2: 500 + 35.25, y2: 250 + 9 });
 	});
 
 	it("is null when the label cannot be on screen: no anchor, no element, or hidden (zero size)", () => {
-		expect(selectedLabelRect(null, { offsetWidth: 70, offsetHeight: 18 })).toBeNull();
+		expect(selectedLabelRect(null, boldBox(70, 18))).toBeNull();
 		expect(selectedLabelRect({ x: 500, y: 250 }, null)).toBeNull();
-		// offsetWidth is 0 while display:none — a hidden label never blocks
-		expect(selectedLabelRect({ x: 500, y: 250 }, { offsetWidth: 0, offsetHeight: 0 })).toBeNull();
+		// a hidden element's client rect is zero — a hidden label never blocks
+		expect(selectedLabelRect({ x: 500, y: 250 }, boldBox(0, 0))).toBeNull();
 	});
 
 	it("a centre label whose slot would sit on the bold label takes another slot instead", () => {
 		// the bold "Melbourne" at the selected anchor…
-		const bold = selectedLabelRect({ x: 400, y: 300 }, { offsetWidth: 71, offsetHeight: 18 });
+		const bold = selectedLabelRect({ x: 400, y: 300 }, boldBox(71, 18));
 		if (bold === null) throw new Error("selectedLabelRect returned null");
 		// …and the "Melbourne central city" label beside a marker at the same
 		// place: its right slot (rank 0) and left slot (rank 1) both sit on
