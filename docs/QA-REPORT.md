@@ -1,5 +1,29 @@
 # QA Report — Geographic Integrity & Map Experience pack (Agent E)
 
+## Map-detail round — orchestrator release sign-off (2026-12-30, Session 4 exit)
+
+**Tree.** `integration/map-detail` carrying the round's four lanes (A #70/#73/#89, B #68/#78/#95, C #69/#74/#92, E #76/#81/#98) plus the orchestrator's release merges: `b70b8e0e` (main's search-everything + PR #86 reconciled with the round), the fixture sprite refresh `768bf51e`, and the Session-5 prerequisite series — `10a868cc` (main's measure-tools #97, ABS SEIFA #96/#100, map-interaction records #93 and the e2e attribution wait #91 integrated; the floating key keeps the round's §9 rows with main's socio-economic group appended beneath them) and `d4efb5eb` (PR #90's WebKit attribution fix riding with the release). PR #99 (Agent A's Session-6 record) and PR #81 (Agent E's Session-4 capture round) are merged. PR #62 is closed unmerged — its content rides in #61.
+
+**The §7 gate table, as verified on this tree:**
+
+| Gate | State | Evidence |
+|---|---|---|
+| Asset budget (§6) | **green** | 12,466 files under `public/data/` (cap 15,000); detail set 12,446 tiles / 42,154,203 B (budget 70 MB); largest file 75,823 B (≤ 1 MB); `search-index.json` 2,609,040 B under its own ≤ 3 MB exception (CONTRACTS-DETAIL §6, release-merge amendment); `shopping.json` 400,093 B (cap 500 KB); `transit/` 996,811 B (cap 3 MB) — the §14 data gates and `tests/assets-budget.test.ts` re-run green in `npm test` |
+| Tile content (§1) | **green** | 12,446 tiles, zooms 14–15, roads/pois/water/landuse layers with the §2 kind sets; the summary pass and street-name/station extraction verified by `scripts/data/data.test.mjs` (34 gates passed) |
+| Transit data (§3) | **green** | 31 train lines with PTV colours (18 metropolitan + 13 V/Line in the metropolis), 24 tram, 540 bus; GTFS Schedule feed of 26 December 2026; lazy at z11 / 12.5 / 14.5 with the bus branch gated on both flags (Agent B's C-5 fix, #95) |
+| Shopping index (§2) | **green** | 1,889 places, exactly 2 owner-pinned (`pinned` boolean, A's REQUEST 1–3 applied; CONTRACTS-DETAIL §2 amended at this merge), the 14-chain brand sprite (13 official marks; Panda Mart on its documented placeholder — the owner's open decision) |
+| Protocol handler (§4) | **green** | `urbanica-tiles` resolves self-hosted tiles; a missing tile is the SPA fallback's empty response, exercised by the fixture's zero-byte coastal tile |
+| Road hierarchy (§7.2) | **green** | freeway > arterial > street > lane casing/fill order, footpaths dashed from z15 — B's layers and the §7.9 captures at every test place |
+| Transit rendering (§7.1) | **green** | train 0.55 / tram 0.6 / bus 0.45 line opacities, V/Line dashed [3, 2], station dots with halo — pinned by the colour windows in E's Session-4 gates |
+| Shops and taxi ranks | **green** | owner-named dot and logo tiles from z14.6 (the `shoppingLogo` classifier windows, 13/13 green on both the stub fixture and the real sprite), class dots, yellow taxi-rank dots from z16 |
+| Coast | **green** | the coastal bay tile paints water only (Session-4 observation (j); the tile `water` layer is the lone allowed painter) |
+| Labels (§7.9, the MD-8 ruling) | **green** | 48 screens, 153 native ink boxes, **0 named-label overlaps, 0 street-name overlaps** — Agent E's re-measurement with `inkPixelsInRect` (#98): the two CBD grazes have no ink pixel inside any DOM label's rectangle |
+| Accessibility | **green** | E's Session-4 keyboard and screen-reader passes on the overlay control (44 px rows, native aria-checked, persistent choices) |
+
+**Orchestrator gates on the release tree:** `npm run lint` 0 errors · `npm test` 80 files, 1194 passed | 2 skipped · `npm run build` exit 0. PR #61's browser matrix (Chromium/WebKit/Firefox × desktop/phone on the final tip) is the round's last machine gate; the WebKit attribution failure that closed PR #99's first matrix is fixed in the base by PR #90 (the `data-map-ready` CSS gate is gone, with `tests/attribution-visibility.test.ts` as the fail-closed pin).
+
+**Signed off: the map-detail round is ready to merge into `main` as PR #61.** Rollback stays the round's merge-commit revert (the whole round is one merge away from `main`).
+
 ## Map-detail round — Session 4 (2026-12-30): the release-candidate capture round
 
 **Tree.** `agent/e-qa` = `origin/integration/map-detail` `787caa2a` (Agent A's brand-logo sprite `ca2742b2`, the orchestrator's second main integration `9b9b1d00` — the pre-v1.3 release line resolved in the v1.3 pack's favour — the helpers restored `7d7d2a3f`, the e2e state verified `787caa2a`) merged in, plus this session's commits. PR #81 (agent/e-qa → integration/map-detail), opened by this session with the orchestrator's re-sent token (the prompt's copy was one character short — 92 of 93 — and GitHub answered 401 Bad credentials).
