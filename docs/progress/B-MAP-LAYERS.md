@@ -244,6 +244,10 @@ The centre marker dot remains under the bold label (14×14, fully covered) — u
 
 **Gates on this branch:** `npm run lint` 0 errors 0 warnings · `npm test` 711 passed, 2 skipped (3 new `selectedLabelRect` unit tests) · `npm run build` exit 0 · Chromium `overview.e2e.ts` desktop + phone 30 passed (new: the Melbourne-selected collision gate) · the full visual harness numbers are in the QA report's round 4.
 
+## Round 5 (2026-12-30) — the attribution un-gated from map load — ORCHESTRATOR (integration fix, lane-B scope)
+
+Branch `orchestrator/attrib-visible-from-mount`. The round-4 CSS in `MapView.css` hid `.maplibregl-ctrl-attrib` until `data-map-ready="true"` — set by the map's `load` handler — and on WebKit in CI that event fires 9–12 s late, so the e2e attribution gate failed on `main` `b22c8945` with the control mounted but hidden (the artifact's DOM snapshot shows it resolving hidden for all 17 polls; the same test already ran 9.3 s — 93 % of its 10 s `expect` window — on PR #86's branch). The `display:none` rule is removed: the control is a compact capped control from the first mount, the loading veil covers it until lift, and `AttributionCollapsed` still keeps it collapsed. New unit gate `tests/attribution-visibility.test.ts` fails if any stylesheet rule ever hides the attribution behind `data-map-ready="false"` again. Full record and gate numbers: `docs/QA-REPORT.md` round 5.
+
 ---
 
 <!-- map-detail round (Round 3, restarted 29 December 2026): the sessions below are the new round's own log, previously kept in a file this round replaced. The history above (through the round-4 selected-label yield) is the canonical earlier record. -->

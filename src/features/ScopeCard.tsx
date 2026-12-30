@@ -1,4 +1,4 @@
-import { useId, useState, type CSSProperties } from "react";
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { Chevron } from "../design/Chevron";
 import { PinIcon } from "../design/Pin";
 import { Skyline } from "../design/Skyline";
@@ -7,6 +7,7 @@ import { CouncilIndex } from "./CouncilIndex";
 import { KeyCentres } from "./KeyCentres";
 import { LayerRows } from "./LayerControl";
 import { Methodology } from "./Methodology";
+import { SEIFA_BANDS, SEIFA_MISSING_COLOR, useSeifaLayer } from "./seifa";
 import type { ScopeData } from "./scope";
 
 
@@ -25,7 +26,9 @@ export type SwatchKind =
 	/** a dot; `second` paints its halo */
 	| "dot"
 	/** a pin — the map's marker for a named place: a disc of the layer's colour with a white rim and core */
-	| "pin";
+	| "pin"
+	/** a filled area swatch: the socio-economic profile choropleth bands */
+	| "fill";
 
 /**
  * A legend swatch (decorative: the entry's text carries the meaning, so
@@ -60,6 +63,104 @@ export function Swatch({
 	return <span className={`u-swatch u-swatch-${kind}`} style={style} aria-hidden="true" />;
 }
 
+/** One key row: a swatch and its label (and an optional muted note under it). */
+function LegendRow({
+	entry,
+	children,
+	note,
+	geometryStatus,
+	swatch,
+}: {
+	entry: string;
+	children: ReactNode;
+	note?: string;
+	/** For the central-city rows: what the outline is (official, indicative or an anchor point). */
+	geometryStatus?: string;
+	swatch: ReactNode;
+}) {
+	return (
+		<li className="u-legend-row" data-entry={entry} data-geometry-status={geometryStatus}>
+			{swatch}
+			<span>
+				{children}
+				{note !== undefined && <span className="u-legend-sub">{note}</span>}
+			</span>
+		</li>
+	);
+}
+
+/** A named group of rows: a heading and the list it names. */
+function LegendGroup({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+	const headingId = useId();
+	return (
+		// biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls; role="group" is the right semantics for a titled list of legend rows
+		<div className="u-legend-group" data-group={id} role="group" aria-labelledby={headingId}>
+			<h3 className="u-legend-heading" id={headingId}>
+				{title}
+			</h3>
+			{/* role="list" is deliberate: the global `ul { list-style: none }`
+			    makes Safari/VoiceOver drop list semantics without it. */}
+			<ul
+				className="u-legend-list"
+				// biome-ignore lint/a11y/noRedundantRoles: required for VoiceOver once list-style is none
+				role="list"
+			>
+				{children}
+			</ul>
+		</div>
+	);
+}
+
+/**
+ * Socio-economic profile layer control (main's SEIFA round, kept whole in
+ * the release merge): the switch is always in the key; the band rows
+ * appear only while the layer is on. Off by default.
+ */
+function SeifaLegendGroup() {
+	const on = useSeifaLayer((s) => s.on);
+	const setOn = useSeifaLayer((s) => s.setOn);
+	const bandRows = [
+		{ entry: "seifa-highest", band: SEIFA_BANDS[4], label: t("legend.seifa.highest") },
+		{ entry: "seifa-upper-middle", band: SEIFA_BANDS[3], label: t("legend.seifa.upperMiddle") },
+		{ entry: "seifa-middle", band: SEIFA_BANDS[2], label: t("legend.seifa.middle") },
+		{ entry: "seifa-lower-middle", band: SEIFA_BANDS[1], label: t("legend.seifa.lowerMiddle") },
+		{ entry: "seifa-lowest", band: SEIFA_BANDS[0], label: t("legend.seifa.lowest") },
+	];
+	return (
+		<LegendGroup id="seifa" title={t("legend.group.seifa")}>
+			<li className="u-legend-row u-legend-row-switch" data-entry="seifa-switch">
+				<Swatch kind="fill" color={SEIFA_BANDS[4].color} />
+				<label className="u-switch-label">
+					<input
+						type="checkbox"
+						className="u-switch"
+						data-testid="seifa-switch"
+						checked={on}
+						onChange={(event) => setOn(event.target.checked)}
+					/>
+					<span>{t("seifa.label")}</span>
+				</label>
+			</li>
+			{on && (
+				<>
+					{bandRows.map((row) => (
+						<LegendRow key={row.entry} entry={row.entry} swatch={<Swatch kind="fill" color={row.band.color} />}>
+							{row.label}
+						</LegendRow>
+					))}
+					<LegendRow entry="seifa-missing" swatch={<Swatch kind="fill" color={SEIFA_MISSING_COLOR} />}>
+						{t("legend.seifa.missing")}
+					</LegendRow>
+					<li className="u-legend-row" data-entry="seifa-note">
+						<span aria-hidden="true" />
+						<span className="u-legend-sub">{t("legend.seifa.note")}</span>
+					</li>
+				</>
+			)}
+		</LegendGroup>
+	);
+}
+
 /**
  * Floating map key, bottom-right (the owner's PR #86 placement): the
  * map-detail round's overlay control (CONTRACTS-DETAIL §9) — one
@@ -69,6 +170,13 @@ export function Swatch({
  * inside public transport and the affordable-shopping symbol list. The
  * rows both switch the layers and explain the symbols, in the tokens the
  * map paints (tokens.test.ts's mirror). Collapsed by default on phones.
+ *
+ * Beneath the round's rows sits the socio-economic profile group (the
+ * SEIFA round on main, kept whole by the release merge): its own switch
+ * and, while on, the five band rows and the missing-data row. The
+ * pre-v1.3 static symbol groups stay retired (the release merge,
+ * `b70b8e0e`: the round's swatches already explain the symbols the map
+ * paints, and the retired rows described a palette this round replaced).
  */
 export function MapLegend() {
 	const [open, setOpen] = useState(() => typeof window === "undefined" || window.innerWidth > 768);
@@ -80,6 +188,7 @@ export function MapLegend() {
 			</button>
 			<div id={bodyId} className="u-map-legend-body" hidden={!open}>
 				<LayerRows />
+				<SeifaLegendGroup />
 			</div>
 		</section>
 	);
@@ -92,7 +201,7 @@ export function MapLegend() {
  * symbol the map draws from zoom 14 — floats at the map's bottom-right
  * (MapLegend above, the owner's PR #86 placement), and the coverage and
  * centre entries were trimmed from the card with it (owner request).
- * Entries whose data is absent are omitted — the card never describes a
+ * Entries whose data are absent are omitted — the card never describes a
  * layer the map is not drawing:
  *
  * - the top of the open card is a decorative skyline strip (aria-hidden,

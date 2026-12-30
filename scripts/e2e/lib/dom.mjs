@@ -435,6 +435,313 @@ export function transitionDurations(selector) {
   return out;
 }
 
+/* -------------------------------------------------------------------------
+ * Map detail round (orchestrator/CONTRACTS-DETAIL.md §6.1)
+ *
+ * The observers below read the map through the contract's test hook,
+ * `window.__urbanicaMap` (the MapLibre instance Agent B assigns once the
+ * map has loaded). Layers and sources are discovered by what they draw —
+ * a `source-layer`, a tile template, a line file — never by id, so the
+ * gates do not depend on Agent B's naming. Every function returns null
+ * when the hook is absent: the caller skips with a clear message.
+ * ------------------------------------------------------------------------- */
+
+/**
+ * Whether the contract's test hook is on the page.
+ * @returns {boolean}
+ */
+export function hasMapHook() {
+  return typeof window.__urbanicaMap === "object" && window.__urbanicaMap !== null;
+}
+
+/**
+ * Jumps the hook's map to a view (no flight animation) and resolves once
+ * MapLibre has fired `idle` — every tile and source of the new view
+ * loaded and painted — or after `maxWaitMs`. Sources a lane loads lazily
+ * after the camera moved (the transit line files) can land after this
+ * resolves; a test waits for what it expects with a poll.
+ * @param {{lng: number, lat: number, zoom: number, maxWaitMs?: number}} view
+ * @returns {Promise<{zoom: number, lng: number, lat: number, idle: boolean, moving: boolean}|null>} null without the hook
+ */
+export async function mapViewInPage(view) {
+  const map = window.__urbanicaMap;
+  if (!map) return null;
+  const idle = await new Promise((resolve) => {
+    let settled = false;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      resolve(value);
+    };
+    map.once("idle", () => finish(true));
+    setTimeout(() => finish(false), view.maxWaitMs ?? 6000);
+    map.jumpTo({ center: [view.lng, view.lat], zoom: view.zoom });
+  });
+  const center = map.getCenter();
+  return { zoom: map.getZoom(), lng: center.lng, lat: center.lat, idle, moving: map.isMoving() };
+}
+
+/**
+ * The style's sources of the detail round: the vector source whose tile
+ * template is the `urbanica-tiles://detail/` protocol (§9) and the three
+ * transit sources by their contract ids (§6.1: `transit-train`,
+ * `transit-tram`, `transit-bus` — Agent B feeds them the fetched lines,
+ * not a URL, so the ids are what identifies them).
+ * @returns {{detail: string|null, train: string|null, tram: string|null, bus: string|null}|null}
+ */
+export function detailSources() {
+  const map = window.__urbanicaMap;
+  if (!map) return null;
+  const out = { detail: null, train: null, tram: null, bus: null };
+  const sources = map.getStyle().sources;
+  for (const [id, source] of Object.entries(sources)) {
+    const tiles = Array.isArray(source.tiles) ? source.tiles : [];
+    if (tiles.some((tile) => String(tile).startsWith("urbanica-tiles://detail/"))) out.detail = id;
+  }
+  for (const mode of ["train", "tram", "bus"]) {
+    const id = `transit-${mode}`;
+    if (id in sources) out[mode] = id;
+    else {
+      // a source fed by the line file's URL (the fixture-era shape) still counts
+      const byData = Object.entries(sources).find(([, source]) => typeof source.data === "string" && source.data.endsWith(`/data/transit/${mode}-lines.geojson`));
+      if (byData) out[mode] = byData[0];
+    }
+  }
+  return out;
+}
+
+/**
+ * The style's layer ids by type whose `source-layer` is the given detail
+ * layer ("roads", "stops", "shopping", …). A layer outside its zoom range
+ * is still listed; `renderedFeatures` tells what is on screen.
+ * @param {string} sourceLayer
+ * @returns {{line: string[], fill: string[], circle: string[], symbol: string[], other: string[]}|null}
+ */
+export function layersForSourceLayer(sourceLayer) {
+  const map = window.__urbanicaMap;
+  if (!map) return null;
+  const out = { line: [], fill: [], circle: [], symbol: [], other: [] };
+  for (const layer of map.getStyle().layers) {
+    if (layer["source-layer"] !== sourceLayer) continue;
+    (out[layer.type] ?? out.other).push(layer.id);
+  }
+  return out;
+}
+
+/**
+ * The style's layer ids by type drawing a source (a transit line file's
+ * GeoJSON source has no `source-layer`).
+ * @param {string} source a source id
+ * @returns {{line: string[], fill: string[], circle: string[], symbol: string[], other: string[]}|null}
+ */
+export function layersForSource(source) {
+  const map = window.__urbanicaMap;
+  if (!map) return null;
+  const out = { line: [], fill: [], circle: [], symbol: [], other: [] };
+  for (const layer of map.getStyle().layers) {
+    if (layer.source !== source) continue;
+    (out[layer.type] ?? out.other).push(layer.id);
+  }
+  return out;
+}
+
+/**
+ * The zoom range a style layer draws in, as the style declares it.
+ * @param {string[]} layerIds
+ * @returns {{id: string, minzoom: number|null, maxzoom: number|null, visibility: string}[]|null}
+ */
+export function layerRanges(layerIds) {
+  const map = window.__urbanicaMap;
+  if (!map) return null;
+  const out = [];
+  for (const layer of map.getStyle().layers) {
+    if (!layerIds.includes(layer.id)) continue;
+    out.push({
+      id: layer.id,
+      minzoom: typeof layer.minzoom === "number" ? layer.minzoom : null,
+      maxzoom: typeof layer.maxzoom === "number" ? layer.maxzoom : null,
+      visibility: layer.layout?.visibility ?? "visible",
+    });
+  }
+  return out;
+}
+
+/**
+ * What the hook's map has painted, narrowed to a source, a source layer
+ * and a kind, optionally inside a screen box. `queryRenderedFeatures`
+ * returns a feature only when its rendered geometry — line, dot, pin or
+ * label glyphs — meets the query, so a hit is something on screen at the
+ * current zoom; a layer below its minzoom yields nothing.
+ * @param {{source?: string, sourceLayer?: string, kind?: string, layers?: string[], box?: number[]}} input
+ *   `box` is a screen rectangle in CSS px [x1, y1, x2, y2]
+ * @returns {{layer: string, layerType: string, source: string, sourceLayer: string|null, properties: object}[]|null}
+ */
+export function renderedFeatures(input) {
+  const map = window.__urbanicaMap;
+  if (!map) return null;
+  const options = {};
+  if (input.layers) options.layers = input.layers;
+  const styleLayers = new Map(map.getStyle().layers.map((layer) => [layer.id, layer]));
+  const geometry = input.box
+    ? [
+        [input.box[0], input.box[1]],
+        [input.box[2], input.box[3]],
+      ]
+    : undefined;
+  const out = [];
+  for (const feature of map.queryRenderedFeatures(geometry, options)) {
+    const layer = styleLayers.get(feature.layer?.id);
+    if (!layer) continue;
+    if (input.source && feature.source !== input.source) continue;
+    if (input.sourceLayer && feature.sourceLayer !== input.sourceLayer) continue;
+    if (input.kind && feature.properties?.kind !== input.kind) continue;
+    out.push({
+      layer: layer.id,
+      layerType: layer.type,
+      source: feature.source,
+      sourceLayer: feature.sourceLayer ?? null,
+      properties: { ...feature.properties },
+    });
+  }
+  return out;
+}
+
+/**
+ * The line width (CSS px) MapLibre is painting right now for each line
+ * layer listed: the layer's `line-width` as MapLibre itself evaluated it
+ * at the current zoom (every style layer recalculates on each zoom
+ * update). A data-driven width is evaluated with a synthetic feature of
+ * the given kind. Returns the raw expression too, for the report.
+ * @param {{layers: string[], kind?: string}} input
+ * @returns {{layer: string, width: number|null, expression: unknown}[]|null}
+ */
+export function lineWidths(input) {
+  const map = window.__urbanicaMap;
+  if (!map) return null;
+  const out = [];
+  for (const id of input.layers) {
+    const layer = map.getLayer(id);
+    if (!layer) continue;
+    const evaluated = layer.paint?.get?.("line-width") ?? layer.paint?._values?.["line-width"];
+    let width = null;
+    if (evaluated && typeof evaluated.isConstant === "function") {
+      width = evaluated.isConstant()
+        ? evaluated.constantOr(null)
+        : evaluated.evaluate({ type: "Feature", geometry: null, properties: { kind: input.kind ?? null } }, {});
+    }
+    out.push({ layer: id, width: typeof width === "number" ? width : null, expression: map.getPaintProperty(id, "line-width") ?? null });
+  }
+  return out;
+}
+
+/**
+ * A screen point of a WGS84 coordinate in the current view.
+ * @param {[number, number]} lngLat
+ * @returns {{x: number, y: number}|null}
+ */
+export function projectPoint(lngLat) {
+  const map = window.__urbanicaMap;
+  if (!map) return null;
+  const point = map.project(lngLat);
+  return { x: point.x, y: point.y };
+}
+
+/**
+ * The screen rectangle (CSS px [x1, y1, x2, y2]) a web-mercator tile
+ * covers in the current view, from the hook's projection of its corners.
+ * @param {{z: number, x: number, y: number}} tile
+ * @returns {number[]|null}
+ */
+export function tileBox(tile) {
+  const map = window.__urbanicaMap;
+  if (!map) return null;
+  const n = 2 ** tile.z;
+  const lng = (x) => (x / n) * 360 - 180;
+  const lat = (y) => {
+    const r = Math.PI - (2 * Math.PI * y) / n;
+    return (180 / Math.PI) * Math.atan(Math.sinh(r));
+  };
+  const nw = map.project([lng(tile.x), lat(tile.y)]);
+  const se = map.project([lng(tile.x + 1), lat(tile.y + 1)]);
+  return [Math.min(nw.x, se.x), Math.min(nw.y, se.y), Math.max(nw.x, se.x), Math.max(nw.y, se.y)];
+}
+
+/**
+ * The visible overlay labels of a selector as plain data: text and the
+ * viewport box. A label is shown when its `style.display` is not "none"
+ * (CONTRACTS-DETAIL §6.1) and it has a box.
+ * @param {string} selector
+ * @returns {{text: string, x1: number, y1: number, x2: number, y2: number}[]}
+ */
+export function visibleLabels(selector) {
+  const out = [];
+  for (const element of document.querySelectorAll(selector)) {
+    if (element.style.display === "none") continue;
+    const rect = element.getBoundingClientRect();
+    if (!(rect.width > 0 && rect.height > 0)) continue;
+    out.push({ text: (element.textContent ?? "").trim(), x1: rect.x, y1: rect.y, x2: rect.x + rect.width, y2: rect.y + rect.height });
+  }
+  return out;
+}
+
+/**
+ * Label overlaps on screen (CONTRACTS-DETAIL §12 "Labels"): every visible
+ * label of `selectors` against every OTHER visible label of `selectors`,
+ * rectangles overlapping strictly (touching edges do not count). Returns
+ * each overlap once, with both texts, the classes and the shared area.
+ * @param {string[]} selectors the registry's overlay label classes
+ * @returns {{a: {cls: string, text: string}, b: {cls: string, text: string}, area: number}[]}
+ */
+export function labelOverlaps(selectors) {
+  const shown = [];
+  for (const selector of selectors) {
+    for (const element of document.querySelectorAll(selector)) {
+      if (element.style.display === "none") continue;
+      const rect = element.getBoundingClientRect();
+      if (!(rect.width > 0 && rect.height > 0)) continue;
+      shown.push({ cls: selector.slice(1), text: (element.textContent ?? "").trim(), element, x1: rect.x, y1: rect.y, x2: rect.x + rect.width, y2: rect.y + rect.height });
+    }
+  }
+  const out = [];
+  for (let i = 0; i < shown.length; i++) {
+    for (let j = i + 1; j < shown.length; j++) {
+      const a = shown[i];
+      const b = shown[j];
+      if (a.element === b.element) continue;
+      const w = Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1);
+      const h = Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1);
+      if (w > 0 && h > 0) out.push({ a: { cls: a.cls, text: a.text }, b: { cls: b.cls, text: b.text }, area: w * h });
+    }
+  }
+  return out;
+}
+
+/**
+ * The bus-route switch (CONTRACTS-DETAIL §8): whether it is rendered,
+ * whether a visitor can reach it now (displayed, with a box) and whether
+ * it is checked. The switch is rendered twice (desktop panel, phone
+ * sheet); the visible copy is the one read.
+ * @returns {{present: boolean, visible: boolean, checked: boolean|null, label: string}|null}
+ */
+export function busSwitchState() {
+  const switches = [...document.querySelectorAll('[data-testid="bus-routes-switch"]')];
+  if (switches.length === 0) return { present: false, visible: false, checked: null, label: "" };
+  const shown = (element) => {
+    const style = getComputedStyle(element);
+    if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) return false;
+    const rect = element.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  };
+  const element = switches.find(shown) ?? switches[0];
+  const label = element.labels?.[0] ?? element.closest("label");
+  return {
+    present: true,
+    visible: shown(element),
+    checked: typeof element.checked === "boolean" ? element.checked : element.getAttribute("aria-checked") === "true",
+    label: (label?.textContent ?? element.getAttribute("aria-label") ?? "").trim(),
+  };
+}
+
 /**
  * Canvas-only patch sampling for the map-detail gates: decodes a PNG
  * screenshot INSIDE the page (the samplePatches pattern) and classifies
@@ -596,14 +903,3 @@ export function setCanvasOnlyDeep(on) {
   }
   return restored;
 }
-
-/**
- * Whether the contract's test hook is on the page (CONTRACTS-DETAIL §6.1:
- * `window.__urbanicaMap`, published by MapCanvas's TestHook once the map
- * has loaded).
- * @returns {boolean}
- */
-export function hasMapHook() {
-  return typeof window.__urbanicaMap === "object" && window.__urbanicaMap !== null;
-}
-

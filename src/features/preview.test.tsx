@@ -171,7 +171,8 @@ describe("PreviewPanel", () => {
 		});
 		/* full credits: water/parks, A's LGA line, D's two lines, DTP GTFS,
 		   OSM, the derived CBD extent (map-detail round adds the GTFS line) */
-		expect(container.querySelectorAll(".u-credits p")).toHaveLength(8);
+		/* nine since main's SEIFA round appended its paragraph */
+	expect(container.querySelectorAll(".u-credits p")).toHaveLength(9);
 		expect(container.textContent).toContain("derived by dissolving the boundaries of the 31 metropolitan councils");
 		expect(container.textContent).toContain("Plan for Victoria (Victorian Government, 2025)");
 		expect(container.textContent).toContain("Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning (CC BY 4.0)");

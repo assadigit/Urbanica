@@ -24,7 +24,7 @@ describe("Credits (CONTRACTS-DETAIL §11)", () => {
 		/* The round's set (CONTRACTS-DETAIL §11): the transit-lines line, the
 		   OpenStreetMap line, then the GTFS licence line as its own paragraph */
 		const list = paragraphs(container);
-		expect(list).toHaveLength(8);
+		expect(list).toHaveLength(9);
 		expect(list[4]).toBe(en["credits.transit"]);
 		expect(list[5]).toBe(en["credits.osm"]);
 		expect(list[6]).toBe(en["credits.gtfs"]);
@@ -34,6 +34,9 @@ describe("Credits (CONTRACTS-DETAIL §11)", () => {
 		   coverage list matches the map's live attribution segment verbatim
 		   (REQUEST C-6, closed in Session 4) */
 		expect(list[5]).toContain("roads, railway lines, tram tracks, stops, rivers, small parks, landmarks and affordable shopping");
+		/* main's SEIFA round appended the socio-economic profile paragraph (ABS, CC BY 4.0) */
+		expect(list[8]).toBe(en["credits.seifa"]);
+		expect(list[8]).toContain("Australian Bureau of Statistics");
 	});
 
 	it("compact form is the contract's one-line summary, naming all three sources", () => {
@@ -54,6 +57,7 @@ describe("Credits (CONTRACTS-DETAIL §11)", () => {
 		expect(container.querySelector("[hidden]")).not.toBeNull();
 		fireEvent.click(toggle);
 		expect(toggle.getAttribute("aria-expanded")).toBe("true");
-		expect(paragraphs(container)).toHaveLength(8);
+		/* the SEIFA paragraph main's round appended makes nine */
+		expect(paragraphs(container)).toHaveLength(9);
 	});
 });
