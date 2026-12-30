@@ -254,7 +254,7 @@ None assigned beyond this session's two items. On merge: apply REQUEST 1 with th
 
 ### What was checked (fresh clone, 30 December 2026 UTC)
 
-- **PR #89 is open, mergeable, CI fully green.** All six checks on head `53046c0d` final: lint/test/build/lane check **success**; Playwright Chromium, Firefox and WebKit **success** (WebKit's run finished 01:58:11Z — polled in-progress first, then to completion); budget and deploy **skipped** as designed for lane PRs. No reviews; the only PR comments are the lane's own verification records. **Nothing asks for changes.**
+- **PR #89 is open, mergeable, CI fully green — re-verified on both heads this session.** On `53046c0d` (Session 4's push): all six checks final — lint/test/build/lane check **success**; Playwright Chromium, Firefox, WebKit **success** (WebKit polled in-progress first, then to completion, 01:58:11Z); budget and deploy **skipped** as designed for lane PRs. On `05ff20e9` (this session's docs-only commit): **the same six-check picture, re-polled to completion** — every substantive check **success**, budget/deploy **skipped**. No reviews; the only PR comments are the lane's own verification records. **Nothing asks for changes.**
 - **REQUESTs 1–4: no answers yet, none actionable from this lane.**
   - REQUEST 1 (`shoppingStore.pinned` in `src/core/contracts.ts` + the CONTRACTS-DETAIL §2 amendment + the fixture refresh): unapplied — the object still carries the seven pre-flag fields (lines 185–193); `tests/fixtures/detail-tiles/shopping.json` still parses 281 stores without a `pinned` key. Sequenced "when applying [at merge]" — the orchestrator applies it with PR #89's merge.
   - REQUEST 2 (B's `PINNED_MARKET_NAMES` → `store.pinned === true` in `src/layers/shopping/index.ts`): unapplied (the name list still selects at lines 78/128) — sequenced after REQUEST 1 + the fixture refresh.
@@ -272,7 +272,7 @@ None assigned beyond this session's two items. On merge: apply REQUEST 1 with th
 - `npm test` → Test Files **66 passed (66)**, Tests **912 passed | 2 skipped (914)**, 49.1 s — identical to Session 4's numbers.
 - `npm run build` → exit 0 (`✓ built in 4.28s`); `dist/data/shopping.json` carries the 1,889 stores with exactly 2 pinned; `stations.geojson`/`landmarks.geojson` absent from `dist/`; `dist/sprites/` shipped.
 - `GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs` → exit 0 (run on this session's commit; `docs/progress/A-TILES.md` is in the lane's allow list).
-- The gates were re-run although this session changed only this file — every result matches Session 4 and the PR's green CI exactly.
+- The gates were re-run although this session changed only this file — every result matches Session 4 and the PR's green CI exactly (lint and `npm test` re-run a second time on the committed tree after the progress edit, same numbers: 233 files / 1 pre-existing warning; 66 files, 912 passed | 2 skipped).
 
 ### Counts and bytes (unchanged, re-confirmed)
 
