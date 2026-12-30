@@ -125,6 +125,15 @@ Agent B's own measurement (`docs/progress/evidence/B-DETAIL/overlaps.json`: 36 v
 
 **Correction (test-only, category (c) harness fix).** The test now takes each zoom step through the suite's own recipe — click, wait 400 ms, `settleCamera` (5 s) — so the pairs advance whole steps deterministically on every engine and under load. The gate is not weakened: it still drives the zoom buttons through the public interface and still asserts the drop and the recovery. No product code changed in this correction; the attribution fix and its numbers above are unaffected.
 
+**Gates on the final tree** (commit `3c69475c`, run 52669383278 — the merge candidate; the earlier tables measured the same product code on the pre-rebase branch):
+
+| Gate | Result |
+|---|---|
+| PR-branch CI (lint, test, build, lane check) | success |
+| E2E six-project matrix | **Chromium 183 passed (14.3 min) · WebKit 133 passed (15.0 min) · Firefox 133 passed (6.1 min) — 0 failed, 0 flaky on every engine** |
+| `zoom buttons zoom the map and thin the labels` | webkit-desktop 22.6 s · **webkit-phone 15.0 s** (was the 24.7–27.2 s failure) · chromium 23.1/19.3 s · firefox 11.8/7.4 s — the settle waits are the deliberate cost of deterministic pairs |
+| `attributions mention the data sources` | WebKit 14.0/12.1 s (the #91 map-ready wait dominates), Chromium 4.5/3.9 s, Firefox 3.3/2.5 s |
+
 **Observations (not failures).** (1) The one WebKit flake on the first matrix run was this same test (25.7 s, passed on retry) — the mechanism above explains it. (2) The unit gate deliberately reads the stylesheet text rather than the DOM: vitest stubs `*.css?raw` imports (css disabled by default), so the file is read with `readFileSync` in `tests/` (outside the app's tsc scope), the pattern `tests/geography.test.ts` already uses.
 
 ## Round 4 (2026-12-30): the selected-label yield and the visual budget — orchestrator branch `orchestrator/centre-label-yield` on `main` `8593d7e` + `1865213`
