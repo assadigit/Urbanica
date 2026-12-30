@@ -62,3 +62,11 @@ Three phases, in order:
 - **CI green at the tip `2972b81c`: all six checks** — lint/test/build/lane-check, Playwright Chromium, Firefox and WebKit at desktop and phone sizes, the main-content budget and the Cloudflare deploy (skipped pre-merge, as designed). The first CI run taught the gate its physics: the saffron pin measures exactly one pure pixel (a 2 px-radius dot centred at a pixel corner), so the gate now counts presence with a +40 px offset control on both pins — the fix is commit `2972b81c`, and the passing run followed it.
 - Local browser e2e is disk-blocked in this sandbox (the chromium headless-shell extraction does not fit the shared rootfs); the browser gates therefore ran in CI only, as disclosed in the PR body.
 - The pre-v1.3 branches' CI (all 6/6 at their final heads): `feature/round4-a-retail` `6c8b1ce` · `feature/round4-b-services` `a40527b` · `feature/round4-c-curated` `8c6d233f` — watched to completion earlier in the session.
+
+## Close-out addendum (31 December 2026, session end)
+
+- The branch tip is unchanged and green: `ebdd5d34` (all six CI checks). `git status` clean; local = `origin/feature/round4-newcomer-layer`; nothing uncommitted, nothing unpushed, no stashes.
+- `main` advanced to `7eddae01` (the orchestrator's Round-3 finalization audit, #117 — docs only). **PR #116 remains `mergeable_state: clean` against it**: no conflict, no rebase required; merge as-is.
+- The three superseded PRs (#101/#105/#106) are closed with superseded-by-#116 comments; their branches remain on the remote (`6c8b1cee` / `a40527b9` / `8c6d233f`, all CI-green at their heads).
+- No rulings on the three REQUESTs yet (checked 31 December: no comments on #116; the orchestrator's audit still lists #101/#105/#106 as open — it predates the closures by ~20 minutes). The next session's first move is the merge-and-verify of #116, then the REQUEST-1 port when ruled.
+- A fresh GitHub token for the next session was provided by the owner (kept in the session prompt, never committed — the same rule as before; it is already installed in this sandbox's git remote for verification but the sandbox recycles).
