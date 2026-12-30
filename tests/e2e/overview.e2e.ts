@@ -11,6 +11,7 @@
  */
 import { expect, test } from "@playwright/test";
 import {
+  around,
   countVisible,
   failOnPageError,
   fetchData,
@@ -19,6 +20,8 @@ import {
   listVisible,
   openSurface,
   OVERVIEW_FLOORS,
+  project,
+  sampleCanvas,
   searchSuburb,
   snapshot,
   waitForBand,
@@ -281,17 +284,27 @@ test.describe("interface contract (CONTRACTS §6)", () => {
     await expect(page.locator(".lga-leader-line")).toHaveCount(0);
   });
 
-  test("choosing a council flies to its LGA without changing the selection", async ({ page }) => {
+  test("choosing a council selects it, frames it and highlights its polygon in blue — the suburb selection untouched", async ({ page }) => {
     const lgas = await fetchData<LgaFile>(page, "/data/lgas.geojson");
     const yarraRanges = lgas.features.find((f) => f.properties.name === "Yarra Ranges");
     expect(yarraRanges, "Yarra Ranges in lgas.geojson").toBeDefined();
     if (!yarraRanges) return;
     await openOverview(page);
+    // the council names never leave leader hairlines on the map (the
+    // round-5 fix for the owner's stray-linework report)
+    await expect(page.locator(".lga-leader-line")).toHaveCount(0);
     const before = (await snapshot(page)).lgaLabels;
     await openSurface(page, "council-index");
     const entry = page.getByRole("button", { name: "Show Yarra Ranges on the map" });
     await expect(entry, "council index entries are named buttons").toBeVisible();
     await entry.click();
+    // the chosen row carries the selected state (a CSS locator: the
+    // phone's sheet collapses after a pick, hiding the row from role
+    // queries while the attribute stays on the element)
+    await expect(
+      page.locator('.u-list-item[data-lga-id="lga-377"]').first(),
+      "the chosen row carries the selected state",
+    ).toHaveAttribute("aria-current", "true");
     // the council is fitted into the interface-free area: its name shows
     // there and fewer councils remain in view than at the opening (a large
     // council such as Yarra Ranges can fit below the transition band, so
@@ -313,10 +326,42 @@ test.describe("interface contract (CONTRACTS §6)", () => {
         expect(box.y).toBeGreaterThanOrEqual(70);
       }
     }
-    await expect(page.locator(".suburb-label.is-selected"), "fly-to-lga does not touch the selection store").toHaveCount(0);
+    await expect(page.locator(".suburb-label.is-selected"), "a council pick does not touch the suburb selection").toHaveCount(0);
     await expect(label).toHaveClass(/is-selected/);
     const state = await page.evaluate(() => (window as unknown as { __urbanicaMap?: { getFeatureState: (t: unknown) => unknown } }).__urbanicaMap?.getFeatureState({ source: "lgas", id: "lga-377" }));
     expect(state).toMatchObject({ selected: true });
+    // the boundary itself paints BLUE: a vertex of the council's own
+    // outline, projected to screen, samples the selection's blue
+    const ring = (yarraRanges.geometry as { coordinates: number[][][] }).coordinates[0];
+    const vertex = ring[Math.floor(ring.length / 2)] as [number, number];
+    const point = await project(page, vertex);
+    const { patches } = await sampleCanvas(page, [around("selected-outline", point, 7)]);
+    expect(
+      patches[0].classes.blue + patches[0].classes.dark,
+      `the selected council's boundary paints blue at its own vertex (${JSON.stringify(patches[0].top.slice(0, 3))})`,
+    ).toBeGreaterThanOrEqual(2);
+    // the finder selects the same way: choosing another council through
+    // the filter transfers the selection and the row state (on a phone
+    // the sheet collapsed after the pick — reopen the surface first)
+    const cardinia = lgas.features.find((f) => f.properties.name === "Cardinia");
+    expect(cardinia, "Cardinia in lgas.geojson").toBeDefined();
+    if (cardinia) {
+      await openSurface(page, "council-index");
+      await page.getByRole("searchbox", { name: "Filter councils" }).fill("cardinia");
+      await page.getByRole("button", { name: "Show Cardinia on the map" }).click();
+      await expect(page.locator('.u-list-item[data-lga-id="lga-377"]').first()).not.toHaveAttribute("aria-current", "true");
+      await expect(page.locator(`.u-list-item[data-lga-id="${cardinia.properties.lgaId}"]`).first()).toHaveAttribute("aria-current", "true");
+      const transferred = await page.evaluate(
+        (id: string) => (window as unknown as { __urbanicaMap?: { getFeatureState: (t: { source: string; id: string }) => unknown } }).__urbanicaMap?.getFeatureState({ source: "lgas", id }),
+        cardinia.properties.lgaId,
+      );
+      expect(transferred, "the new council's feature-state is selected").toMatchObject({ selected: true });
+      const cleared = await page.evaluate(
+        (id: string) => (window as unknown as { __urbanicaMap?: { getFeatureState: (t: { source: string; id: string }) => unknown } }).__urbanicaMap?.getFeatureState({ source: "lgas", id }),
+        "lga-377",
+      );
+      expect(cleared ?? {}, "the previous council's highlight is gone").not.toMatchObject({ selected: true });
+    }
   });
 
   test("choosing a key centre flies to it (zoom ≈ 12) without changing the selection", async ({ page }) => {

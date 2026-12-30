@@ -1225,6 +1225,14 @@
 	background: var(--u-bg);
 }
 
+/* the picked council row: the same pale blue the selected suburb uses,
+   with a quiet accent bar — restrained, and never hidden by the hover rule */
+.u-list-item[aria-current="true"],
+.u-list-item[aria-current="true"]:hover {
+	background: var(--u-accent-soft);
+	box-shadow: inset 2px 0 0 0 var(--u-accent);
+}
+
 .u-list-name {
 	font-size: var(--u-size-body);
 	font-weight: 500;

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { useCouncilSelection } from "../core/store";
 import { CouncilIndex } from "./CouncilIndex";
 import type { CouncilEntry } from "./scope";
 
@@ -14,6 +15,7 @@ const councils: CouncilEntry[] = [
 afterEach(() => {
 	cleanup();
 	vi.unstubAllGlobals();
+	useCouncilSelection.setState({ selectedLgaId: null });
 });
 
 describe("CouncilIndex", () => {
@@ -51,19 +53,23 @@ describe("CouncilIndex", () => {
 		expect(getByText("No council matches “geelong”").getAttribute("role")).toBe("status");
 	});
 
-	it("dispatches urbanica:fly-to-lga with the lgaId and reports the pick", () => {
-		const seen: string[] = [];
-		const listener = (event: Event) => seen.push((event as CustomEvent<{ lgaId: string }>).detail.lgaId);
-		window.addEventListener("urbanica:fly-to-lga", listener);
+	it("selects the council in the shared store, marks the row, and reports the pick", () => {
 		const onPick = vi.fn();
-		try {
-			const { getByRole, getAllByRole } = render(<CouncilIndex councils={councils} onPick={onPick} />);
-			fireEvent.click(getByRole("button", { name: "Councils (4)" }));
-			fireEvent.click(getAllByRole("button", { name: /^Show / })[2] as HTMLElement);
-		} finally {
-			window.removeEventListener("urbanica:fly-to-lga", listener);
-		}
-		expect(seen).toEqual(["lga-3"]);
+		const { getByRole, getAllByRole } = render(
+			<CouncilIndex councils={councils} onPick={onPick} />,
+		);
+		fireEvent.click(getByRole("button", { name: "Councils (4)" }));
+		const rows = getAllByRole("button", { name: /^Show / });
+		fireEvent.click(rows[2] as HTMLElement);
+		// the pick selects exactly one council — the map's blue highlight,
+		// the focus camera and this row's state all derive from that value
+		expect(useCouncilSelection.getState().selectedLgaId).toBe("lga-3");
+		expect(rows[2]?.getAttribute("aria-current")).toBe("true");
 		expect(onPick).toHaveBeenCalledWith("lga-3");
+		// choosing another council transfers the selection to it
+		fireEvent.click(rows[3] as HTMLElement);
+		expect(useCouncilSelection.getState().selectedLgaId).toBe("lga-4");
+		expect(rows[2]?.getAttribute("aria-current")).toBeNull();
+		expect(rows[3]?.getAttribute("aria-current")).toBe("true");
 	});
 });
