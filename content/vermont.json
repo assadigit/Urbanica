@@ -1,0 +1,44 @@
+{
+  "suburbId": "vermont",
+  "guideLine": {
+    "status": "draft",
+    "value": "Former orchard suburb beside Canterbury Road, served by buses with no railway station",
+    "source": "https://en.wikipedia.org/wiki/Vermont,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shops; Brentwood drive-in centre",
+      "source": "https://www.victorianplaces.com.au/vermont",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1950s-60s suburban housing",
+      "source": "https://en.wikipedia.org/wiki/Vermont,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus routes; no station",
+      "source": "https://en.wikipedia.org/wiki/Vermont,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Bellbird Dell, Vermont Eagles",
+      "source": "https://en.wikipedia.org/wiki/Vermont,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Mitcham station 2 km",
+      "source": "https://en.wikipedia.org/wiki/Vermont,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

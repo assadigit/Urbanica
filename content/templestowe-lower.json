@@ -1,0 +1,44 @@
+{
+  "suburbId": "templestowe-lower",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb on the Yarra River downstream of Templestowe, 14 km north-east, centred on Macedon Square",
+    "source": "https://en.wikipedia.org/wiki/Templestowe_Lower",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Macedon Square, Templestowe Hotel",
+      "source": "https://en.wikipedia.org/wiki/Templestowe_Lower",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1960s-70s housing, motor-car era",
+      "source": "https://www.victorianplaces.com.au/templestowe-lower",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses only; no trains",
+      "source": "https://en.wikipedia.org/wiki/Templestowe_Lower",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Birrarung Park, Finns Reserve",
+      "source": "https://en.wikipedia.org/wiki/Templestowe_Lower",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Yarra swimming, rafting access",
+      "source": "https://en.wikipedia.org/wiki/Templestowe_Lower",
+      "date": "2026-12-29"
+    }
+  }
+}

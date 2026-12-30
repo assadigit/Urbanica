@@ -1,0 +1,44 @@
+{
+  "suburbId": "aspendale-gardens",
+  "guideLine": {
+    "status": "draft",
+    "value": "Housing-estate suburb between Wells Road and the freeway, linked by walking trails",
+    "source": "https://en.wikipedia.org/wiki/Aspendale_Gardens",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Local shopping centre",
+      "source": "https://www.victorianplaces.com.au/aspendale-gardens",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing estates",
+      "source": "https://en.wikipedia.org/wiki/Aspendale_Gardens",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Wells Road; M11 freeway",
+      "source": "https://en.wikipedia.org/wiki/Aspendale_Gardens",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Longbeach, Creek, Waterways trails",
+      "source": "https://en.wikipedia.org/wiki/Aspendale_Gardens",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Trails to Mordialloc Pier",
+      "source": "https://en.wikipedia.org/wiki/Aspendale_Gardens",
+      "date": "2026-12-29"
+    }
+  }
+}

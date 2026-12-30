@@ -1,0 +1,44 @@
+{
+  "suburbId": "keilor-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Green-wedge suburb of 67 people beside Organ Pipes National Park",
+    "source": "https://en.wikipedia.org/wiki/Keilor_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Keilor Public Golf Course",
+      "source": "https://en.wikipedia.org/wiki/Keilor_North",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Mostly open space",
+      "source": "https://www.victorianplaces.com.au/keilor",
+      "date": "2026-12-30"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 483 Sunbury–Moonee Ponds",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Rare native grasslands",
+      "source": "https://en.wikipedia.org/wiki/Keilor_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Organ Pipes National Park",
+      "source": "https://en.wikipedia.org/wiki/Keilor_North",
+      "date": "2026-12-29"
+    }
+  }
+}

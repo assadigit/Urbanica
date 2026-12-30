@@ -1,0 +1,44 @@
+{
+  "suburbId": "epping",
+  "guideLine": {
+    "status": "draft",
+    "value": "Northern centre on the Mernda line, with Pacific Epping shopping centre and Northern Hospital",
+    "source": "https://en.wikipedia.org/wiki/Epping,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "High Street commercial strip",
+      "source": "https://en.wikipedia.org/wiki/Epping,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Suburban housing from 1970s",
+      "source": "https://en.wikipedia.org/wiki/Epping,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Mernda line; buses",
+      "source": "https://en.wikipedia.org/wiki/Epping,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Pacific Epping shopping centre",
+      "source": "https://en.wikipedia.org/wiki/Epping,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Northern hills, city views",
+      "source": "https://en.wikipedia.org/wiki/Epping,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

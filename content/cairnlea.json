@@ -1,0 +1,44 @@
+{
+  "suburbId": "cairnlea",
+  "guideLine": {
+    "status": "draft",
+    "value": "Estate suburb built from 1999 on a remediated explosives site, with man-made lakes",
+    "source": "https://en.wikipedia.org/wiki/Cairnlea",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cairnlea Shopping Centre dining",
+      "source": "https://en.wikipedia.org/wiki/Cairnlea",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1999–2005 estate housing",
+      "source": "https://en.wikipedia.org/wiki/Cairnlea",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; buses 405/420/423",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Heritage-listed Black Powder Mill",
+      "source": "https://en.wikipedia.org/wiki/Cairnlea",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Kororoit Creek Trail",
+      "source": "https://en.wikipedia.org/wiki/Cairnlea",
+      "date": "2026-12-29"
+    }
+  }
+}

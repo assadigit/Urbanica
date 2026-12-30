@@ -1,0 +1,44 @@
+{
+  "suburbId": "guys-hill",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural locality halfway between Beaconsfield and Upper Beaconsfield",
+    "source": "https://en.wikipedia.org/wiki/Guys_Hill",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Golf at Berwick-Montuna",
+      "source": "https://en.wikipedia.org/wiki/Guys_Hill",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural locality, 388 people",
+      "source": "https://en.wikipedia.org/wiki/Guys_Hill",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Berwick-Montuna Golf Club",
+      "source": "https://en.wikipedia.org/wiki/Guys_Hill",
+      "date": "2026-12-30"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Emerald-Beaconsfield Road golf",
+      "source": "https://en.wikipedia.org/wiki/Guys_Hill",
+      "date": "2026-12-29"
+    }
+  }
+}

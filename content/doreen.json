@@ -1,0 +1,44 @@
+{
+  "suburbId": "doreen",
+  "guideLine": {
+    "status": "draft",
+    "value": "Growth suburb in two councils: suburban west, semi-rural east around the Laurimar estate",
+    "source": "https://en.wikipedia.org/wiki/Doreen,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Laurimar town centre shops",
+      "source": "https://www.victorianplaces.com.au/doreen",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Suburban housing, rural east",
+      "source": "https://en.wikipedia.org/wiki/Doreen,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; Mernda station nearby",
+      "source": "https://en.wikipedia.org/wiki/Doreen,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Laurimar; Yan Yean Reservoir",
+      "source": "https://en.wikipedia.org/wiki/Doreen,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Nearest train: Mernda station",
+      "source": "https://en.wikipedia.org/wiki/Doreen,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

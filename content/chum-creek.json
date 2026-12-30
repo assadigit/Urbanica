@@ -1,0 +1,44 @@
+{
+  "suburbId": "chum-creek",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural town with gold, sawmill and farming history; Wesley College outdoor campus",
+    "source": "https://en.wikipedia.org/wiki/Chum_Creek",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Primary school, environmental education",
+      "source": "https://en.wikipedia.org/wiki/Chum_Creek",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Farms, school, Lake Yambunga",
+      "source": "https://en.wikipedia.org/wiki/Chum_Creek",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Wesley College outdoor campus",
+      "source": "https://en.wikipedia.org/wiki/Chum_Creek",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "General store closed 2014",
+      "source": "https://en.wikipedia.org/wiki/Chum_Creek",
+      "date": "2026-12-29"
+    }
+  }
+}

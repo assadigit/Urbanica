@@ -101,8 +101,6 @@
 	border-radius: 50%;
 	background: transparent;
 	color: var(--u-text-muted);
-	font-size: 20px;
-	line-height: 1;
 	cursor: pointer;
 }
 
@@ -147,8 +145,27 @@
 	inline-size: 6px;
 	block-size: 6px;
 	border-radius: 50%;
-	background: var(--u-accent);
+	background: var(--u-map-teal);
 	margin-inline-start: 4px;
+}
+
+/* The mark before the wordmark (visual-fidelity round): two stroked peaks
+   in the brand teal, the far one at half opacity. Decorative — the link's
+   name is the wordmark. Stroke properties live here, not in the SVG, so
+   the mark follows the token like every other shell colour. */
+.u-logo-mark {
+	flex: none;
+	margin-inline-end: 8px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	color: var(--u-map-teal);
+}
+
+.u-logo-peak-far {
+	opacity: 0.5;
 }
 
 .u-skip {
@@ -252,6 +269,183 @@
 	color: var(--u-text-muted);
 }
 
+/* ---- search-everything option rows (the search-index round) ----
+   A place row is [kind icon] [name over context] [type badge]: the icon
+   is the kind's Tabler glyph, tinted with the kind's map-theme colour
+   inline (no per-kind class), the context is the near suburb, the badge
+   the kind's label. Suburb rows take the same 22 px slot with a map-pin
+   glyph. The round's golden rule: a shopping brand icon
+   (public/brand-icons/<slug>.png) paints over the glyph once it decodes;
+   a failed decode — no icon shipped yet, the dev server's SPA fallback
+   answers 200 text/html — leaves the glyph alone. */
+
+.u-option-icon {
+	position: relative;
+	flex: none;
+	display: grid;
+	place-items: center;
+	inline-size: 22px;
+	block-size: 22px;
+}
+
+.u-option-icon img {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: contain;
+	border-radius: 6px;
+}
+
+.u-option-icon img.is-loaded {
+	background: var(--u-surface);
+}
+
+.u-option-main {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	text-align: start;
+}
+
+.u-option-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.u-option-context {
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+	line-height: 1.35;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* The popup's non-interactive footers: the "+n more" line under the list
+   and the places-loading hint (the popup itself scrolls, so they share
+   the list's scroll). */
+.u-search-more,
+.u-search-hint {
+	padding: 8px 16px;
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+	line-height: 1.4;
+}
+
+/* ---- the search-result focus pin and its info card (a map overlay) ----
+   The owner's red teardrop pin replaces the old accent dot: one wrapper
+   holds the card above the pin, positioned with its bottom centre — the
+   pin's tip — on the projected point (the transform is rewritten on every
+   map move by SearchFocus, so the entrance animation only touches the
+   pin's own scale, never the wrapper's transform). The wrapper is the
+   Labels.tsx pattern (position absolute, inset 0, pointer-events none);
+   the z-index sits above every label overlay; the global reduced-motion
+   rule kills the entrance animations. */
+.u-search-focus-overlay {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.u-search-pin-anchor {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	will-change: transform;
+}
+
+.u-search-pin {
+	display: block;
+	inline-size: 38px;
+	block-size: 54px;
+	filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+	transform-origin: 50% 100%;
+	animation: u-search-pin-in 200ms ease-out;
+}
+
+@keyframes u-search-pin-in {
+	from {
+		opacity: 0;
+		scale: 0.6;
+	}
+}
+
+/* The card above the pin: the same soft-white panel as the search popup,
+   the place's name beside its icon slot (the golden rule again — brand
+   logo or the kind's glyph) and the Australian address form under it
+   (street, suburb VIC). */
+.u-focus-card {
+	min-inline-size: 120px;
+	max-inline-size: 240px;
+	display: grid;
+	gap: 2px;
+	padding: 8px 12px;
+	border-radius: var(--u-radius-control);
+	background: var(--u-panel);
+	border: 1px solid var(--u-divider);
+	box-shadow: var(--u-shadow);
+	animation: u-focus-card-in 200ms ease-out;
+}
+
+@keyframes u-focus-card-in {
+	from {
+		opacity: 0;
+		translate: 0 6px;
+	}
+}
+
+.u-focus-card-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-inline-size: 0;
+}
+
+.u-focus-card-icon {
+	position: relative;
+	flex: none;
+	display: grid;
+	place-items: center;
+	inline-size: 22px;
+	block-size: 22px;
+}
+
+.u-focus-card-icon img {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: contain;
+	border-radius: 6px;
+}
+
+.u-focus-card-icon img.is-loaded {
+	background: var(--u-surface);
+}
+
+.u-focus-card-name {
+	font-weight: 600;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.u-focus-card-context {
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
 /* ---- floating left panel (desktop) ---- */
 
 .u-panel {
@@ -302,11 +496,16 @@
 
 /* ---- scope card: map key, council index, key centres, methodology ---- */
 
+/* 8 px above the divider (was 12), 2 px below it (was 4), 6 px between the
+   body's parts (was 8) and no extra gap between legend rows (was 2 px): the
+   rows keep their own 4 px block padding, and the 22 px this returns keep
+   the open card inside the compact panel's height cap at 1280×800 with the
+   skyline band added (visual-fidelity round). */
 .u-scope {
 	display: grid;
 	gap: 4px;
-	margin-block-start: 12px;
-	padding-block-start: 4px;
+	margin-block-start: 8px;
+	padding-block-start: 2px;
 	border-block-start: 1px solid var(--u-divider);
 }
 
@@ -316,13 +515,113 @@
 
 .u-scope-body {
 	display: grid;
-	gap: 8px;
+	gap: 6px;
 }
 
+/* ---- scope card: skyline band and count pill (visual-fidelity round) ----
+   The strip is the shell's one decorative element: an abstract city in
+   tints of the brand teal on a soft-white band, aria-hidden, no text. The
+   band is 52 px tall — under the brief's 72 px cap — at every container
+   width (Skyline.tsx explains the cropping), and the "{count} council
+   areas" pill is laid over its lower-left so the pair costs the panel one
+   row, not two. */
+.u-skyband {
+	position: relative;
+	overflow: hidden;
+	inline-size: 100%;
+	block-size: 52px;
+	border-radius: var(--u-radius-control);
+	background: var(--u-bg);
+	color: var(--u-map-teal);
+}
+
+.u-skyline {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.u-skyline-far,
+.u-skyline-mid,
+.u-skyline-near,
+.u-skyline-trees,
+.u-skyline-ground {
+	fill: currentColor;
+}
+
+.u-skyline-far {
+	opacity: 0.09;
+}
+
+.u-skyline-mid {
+	opacity: 0.2;
+}
+
+.u-skyline-near {
+	opacity: 0.36;
+}
+
+.u-skyline-trees {
+	opacity: 0.2;
+}
+
+.u-skyline-ground {
+	opacity: 0.3;
+}
+
+/* The pill: pale teal fill, teal ink (7.8:1 on the fill), a decorative
+   pin. Not a control — a status badge — so the 44 px target rule does not
+   apply; its text is 12 px like every chip. */
+.u-pill {
+	position: absolute;
+	inset-block-end: 6px;
+	inset-inline-start: 10px;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	min-block-size: 24px;
+	padding: 3px 10px 3px 8px;
+	border-radius: 999px;
+	background: var(--u-teal-soft);
+	color: var(--u-teal-ink);
+	font-size: var(--u-size-tiny);
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.u-pin {
+	flex: none;
+	fill: currentColor;
+}
+
+/* The grouped map key (CONTRACTS-DETAIL §6–§8). The wrapper is one grid of
+   groups; a group is a small-caps heading over its rows, the rows share
+   one class so every entry — coverage or map detail — reads alike. The
+   groups sit close together (6 px) so the key stays one block. */
 .u-legend {
 	display: grid;
-	gap: 2px;
-	padding-block-end: 4px;
+	gap: 6px;
+	padding-block-end: 0;
+}
+
+.u-legend-group {
+	display: grid;
+	gap: 0;
+}
+
+.u-legend-heading {
+	padding-block: 6px 2px;
+	font-size: var(--u-size-tiny);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--u-text-muted);
+}
+
+.u-legend-list {
+	display: grid;
 }
 
 .u-legend-row {
@@ -343,14 +642,16 @@
 }
 
 /* Swatches: decorative (aria-hidden); the colour comes from the map theme
-   through --u-swatch / --u-swatch-2 (CONTRACTS §5.6), the shape from the
-   kind, so an entry never depends on colour alone. */
+   through --u-swatch / --u-swatch-2 (CONTRACTS §5.6, CONTRACTS-DETAIL §7),
+   the shape from the kind, so an entry never depends on colour alone. */
 .u-swatch {
 	display: block;
 	inline-size: 24px;
 	block-size: 16px;
 	margin-block-start: 2px;
 	box-sizing: border-box;
+	/* the layer's paint opacity (the transit lines); 1 for everything else */
+	opacity: var(--u-swatch-o, 1);
 }
 
 .u-swatch-perimeter {
@@ -372,7 +673,8 @@
 }
 
 .u-swatch-centre,
-.u-swatch-centre-future {
+.u-swatch-centre-future,
+.u-swatch-dot {
 	inline-size: 10px;
 	block-size: 10px;
 	margin-block-start: 5px;
@@ -387,6 +689,143 @@
 
 .u-swatch-centre-future {
 	border: 2px dashed var(--u-swatch);
+}
+
+/* Map-detail shapes (CONTRACTS-DETAIL §7, drawn as src/layers/detail and
+   src/layers/transit paint them). A line is a bar of its colour,
+   --u-swatch-w px thick (3 px by default), centred in the box like the
+   dots; --u-swatch-2, when set, paints the 1 px casing the map draws
+   under a road (grey under an arterial, darker gold under a freeway,
+   white under a street or lane). Dashed lines use the map's dash arrays
+   as multiples of the line width — [3, 2] for footpaths and V/Line trains
+   — and the railway is its colour broken by a white dash down the middle
+   ([3, 3], detail-railway-break), so patterns, not only colours, tell them
+   apart. */
+.u-swatch-line,
+.u-swatch-line-dashed,
+.u-swatch-railway {
+	position: relative;
+	margin-block-start: 3px;
+}
+
+.u-swatch-line::after,
+.u-swatch-line-dashed::after,
+.u-swatch-railway::after {
+	content: "";
+	position: absolute;
+	inset-inline: 0;
+	inset-block: 0;
+	margin-block: auto;
+	block-size: var(--u-swatch-w, 3px);
+	border-radius: 1px;
+	background: var(--u-swatch);
+}
+
+.u-swatch-line::after {
+	box-shadow: 0 0 0 1px var(--u-swatch-2, transparent);
+}
+
+.u-swatch-line-dashed::after {
+	background: repeating-linear-gradient(
+		90deg,
+		var(--u-swatch) 0 calc(var(--u-swatch-w, 3px) * 3),
+		transparent calc(var(--u-swatch-w, 3px) * 3) calc(var(--u-swatch-w, 3px) * 5)
+	);
+}
+
+.u-swatch-railway::after {
+	block-size: 4px;
+	background:
+		repeating-linear-gradient(90deg, var(--u-surface) 0 3px, transparent 3px 6px) center / 100% 1px no-repeat,
+		var(--u-swatch);
+}
+
+/* A dot: 10 px, with a 2 px halo in --u-swatch-2 when the map draws one
+   (stations, tram and bus stops, taxi ranks, landmarks, fruit and
+   vegetable shops); plain only for supermarkets. */
+.u-swatch-dot {
+	background: var(--u-swatch);
+	box-shadow: 0 0 0 2px var(--u-swatch-2, transparent);
+}
+
+/* A pin (a named shopping place), drawn as the map draws it
+   (detail-shopping-pin and its -core): a disc of the layer's colour with
+   a white rim and a white core — a marker, where a dot is a plain disc.
+   Disc 12 px and core 4 px, the map's 11–13 px and 3–4 px. */
+.u-swatch-pin {
+	position: relative;
+	inline-size: 12px;
+	block-size: 12px;
+	margin-block-start: 4px;
+	margin-inline-start: 6px;
+	border-radius: 50%;
+	background: var(--u-swatch);
+	box-shadow: 0 0 0 1.5px var(--u-surface);
+}
+
+.u-swatch-pin::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	inline-size: 4px;
+	block-size: 4px;
+	border-radius: 50%;
+	background: var(--u-surface);
+}
+
+/* The bus-route switch (CONTRACTS-DETAIL §8). The label row is the target
+   (at least 44 px tall, as wide as the row); the control itself is a
+   native checkbox restyled as a 44×26 px pill: grey when off, the accent
+   when on, the knob's position carrying the state as well as the colour.
+   Track and knob each reach 3:1 against the white card (grey 5.1:1,
+   accent 5.2:1); the focus ring is the global :focus-visible outline,
+   which follows the pill's radius. */
+.u-legend-row-switch {
+	align-items: center;
+}
+
+.u-switch-label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-block-size: 44px;
+	cursor: pointer;
+}
+
+.u-switch {
+	appearance: none;
+	flex: none;
+	position: relative;
+	inline-size: 44px;
+	block-size: 26px;
+	margin: 0;
+	border: none;
+	border-radius: 999px;
+	background: var(--u-text-muted);
+	cursor: pointer;
+	transition: background-color 160ms ease;
+}
+
+.u-switch::after {
+	content: "";
+	position: absolute;
+	inset-block: 3px;
+	inset-inline-start: 3px;
+	inline-size: 20px;
+	block-size: 20px;
+	border-radius: 50%;
+	background: var(--u-surface);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+	transition: inset-inline-start 160ms ease;
+}
+
+.u-switch:checked {
+	background: var(--u-accent);
+}
+
+.u-switch:checked::after {
+	inset-inline-start: 21px;
 }
 
 .u-scope-tools {
@@ -536,6 +975,20 @@
 	color: var(--u-text-muted);
 }
 
+/* Icon lane: the icon sits in the reserved inline-start padding, out of the
+   line box, so a caption with an icon is exactly as tall as one without. */
+.u-tile-label-icon {
+	position: relative;
+	padding-inline-start: calc(var(--u-icon-size-sm) + var(--u-icon-gap));
+}
+
+.u-tile-label-icon > .u-icon {
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block-start: 50%;
+	transform: translateY(-50%);
+}
+
 .u-tile-value {
 	font-size: var(--u-size-body);
 	font-weight: 600;
@@ -550,6 +1003,13 @@
 	font-size: var(--u-size-tiny);
 	color: var(--u-text-muted);
 	line-height: 1.4;
+}
+
+/* A second line inside a tile's small print (e.g. the rent index under
+   "Year to June 2026"): always starts a new row instead of trailing the
+   first line on wide tiles. */
+.u-tile-meta-row {
+	flex-basis: 100%;
 }
 
 /* ---- compact panel: short desktop windows ----
@@ -742,14 +1202,19 @@
 }
 
 /* Collapsed-peek licence line: the map's attribution control sits behind
-   the sheet on phones, so the sources stay credited without expanding. */
+   the sheet on phones, so the sources stay credited without expanding.
+   The contract's summary (CONTRACTS-DETAIL §11) names three sources and
+   runs past one phone line; it wraps to a second line rather than
+   ellipsising the last credit away (clamped at two lines). */
 .u-sheet-credit {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
 	padding: 0 20px 10px;
 	font-size: var(--u-size-tiny);
 	color: var(--u-text-muted);
-	white-space: nowrap;
+	line-height: 1.5;
 	overflow: hidden;
-	text-overflow: ellipsis;
 }
 
 /* ---- suburb full page ---- */
@@ -812,3 +1277,25 @@
 	text-align: center;
 	color: var(--u-text-muted);
 }
+
+/* Floating compact legend (bottom-right, left of zoom controls) */
+.u-map-legend { position:fixed; inset-inline-end:68px; bottom:44px; z-index:25; inline-size:198px; max-block-size:calc(100dvh - 170px); overflow:auto; border-radius:14px; background:var(--u-panel); border:1px solid var(--u-divider); box-shadow:var(--u-shadow); padding:6px 12px 10px; }
+.u-map-legend-toggle { display:flex; align-items:center; justify-content:space-between; gap:8px; inline-size:100%; min-block-size:44px; padding:4px 0; background:none; border:none; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--u-text); cursor:pointer; }
+.u-map-legend-toggle[aria-expanded="true"] .u-chevron { transform:rotate(180deg); }
+.u-map-legend .u-legend { gap:2px; }
+.u-map-legend .u-legend-heading { padding-block:5px 1px; font-size:10px; }
+.u-map-legend .u-legend-row { grid-template-columns:24px minmax(0,1fr); column-gap:7px; padding-block:1.5px; font-size:11.5px; line-height:1.3; }
+.u-map-legend .u-swatch { inline-size:20px; }
+.u-map-legend .u-swatch-dot { inline-size:10px; margin-inline-start:5px; }
+.u-map-legend .u-swatch-pin { inline-size:12px; margin-inline-start:4px; }
+.u-map-legend .u-switch-label { min-block-size:36px; }
+@media (max-width:768px) {
+  .u-map-legend { inset-inline-end:68px; bottom:112px; inline-size:min(204px, calc(100vw - 92px)); max-block-size:48dvh; }
+  .u-map-legend[data-open="false"] { inline-size:auto; padding:2px 12px; }
+}
+/* Credits behind an information disclosure */
+.u-credits-info { margin-block-start:14px; padding-block-start:8px; border-block-start:1px solid var(--u-divider); }
+.u-credits-info-toggle { display:inline-flex; align-items:center; gap:7px; min-block-size:44px; padding:6px 4px; background:none; border:none; color:var(--u-text-muted); font-size:var(--u-size-small); font-weight:600; cursor:pointer; }
+.u-credits-info-toggle:hover { color:var(--u-text); }
+.u-info-icon { display:inline-grid; place-items:center; inline-size:20px; block-size:20px; border:1.5px solid currentColor; border-radius:50%; font-size:12px; font-style:italic; font-weight:700; line-height:1; }
+.u-credits-info .u-credits { margin-block-start:4px; padding-block-start:6px; border-block-start:none; }

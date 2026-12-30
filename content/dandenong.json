@@ -1,0 +1,44 @@
+{
+  "suburbId": "dandenong",
+  "guideLine": {
+    "status": "draft",
+    "value": "Multicultural activity centre of Melbourne's south-east, gateway between the city and Gippsland",
+    "source": "https://en.wikipedia.org/wiki/Dandenong",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Afghan Bazaar, Little India",
+      "source": "https://en.wikipedia.org/wiki/Dandenong",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Postwar industrial activity centre",
+      "source": "https://en.wikipedia.org/wiki/Dandenong",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Pakenham, Cranbourne lines; V/Line",
+      "source": "https://en.wikipedia.org/wiki/Dandenong",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Dandenong Market, Drum Theatre",
+      "source": "https://en.wikipedia.org/wiki/Dandenong",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Harmony Square, Town Hall",
+      "source": "https://en.wikipedia.org/wiki/Dandenong",
+      "date": "2026-12-29"
+    }
+  }
+}

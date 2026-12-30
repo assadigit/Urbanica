@@ -11,9 +11,19 @@
  * runs uncontrolled (initialViewState, no controlled viewState prop).
  * If the lead bumps react-map-gl to a v6-native release this file can
  * be deleted together with the mapLib prop in MapView.
+ *
+ * This module is also where the self-hosted tile protocol is registered
+ * (orchestrator/CONTRACTS-DETAIL.md §9): every Map is created through
+ * `mapLib` below, so the one import guarantees `addProtocol` has run on
+ * the main thread before any tile can be requested. The worker asks the
+ * main thread for protocols it does not know — the proof is in
+ * src/map/protocol.ts.
  */
 import * as maplibre from "maplibre-gl";
 import { Map as MapLibreMap } from "maplibre-gl";
+import { registerTileProtocol } from "./protocol";
+
+registerTileProtocol();
 
 type CameraView = {
 	center: { lng: number; lat: number };

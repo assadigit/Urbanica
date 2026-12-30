@@ -1,0 +1,44 @@
+{
+  "suburbId": "wonga-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "Low-density locality beyond the urban growth boundary, 33 km north-east, on the Yarra River",
+    "source": "https://en.wikipedia.org/wiki/Wonga_Park",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Village settlement local shops",
+      "source": "https://en.wikipedia.org/wiki/Wonga_Park",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Low-density houses, large lots",
+      "source": "https://en.wikipedia.org/wiki/Wonga_Park",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 672 to Croydon",
+      "source": "https://en.wikipedia.org/wiki/List_of_bus_routes_in_Melbourne",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Yarra Brae scout campsite",
+      "source": "https://en.wikipedia.org/wiki/Wonga_Park",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Riverside Warrandyte State Park",
+      "source": "https://en.wikipedia.org/wiki/Wonga_Park",
+      "date": "2026-12-29"
+    }
+  }
+}

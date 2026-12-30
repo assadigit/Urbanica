@@ -1,0 +1,44 @@
+{
+  "suburbId": "woodstock",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality just north of Melbourne's outer suburbs, 8 km from Donnybrook station",
+    "source": "https://en.wikipedia.org/wiki/Woodstock,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "150 residents, Whittlesea locality",
+      "source": "https://en.wikipedia.org/wiki/Woodstock,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality, 1876 timber church",
+      "source": "https://en.wikipedia.org/wiki/Woodstock,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Donnybrook station, 8 km",
+      "source": "https://en.wikipedia.org/wiki/Woodstock,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Robbie Coburn, Philip Collier",
+      "source": "https://en.wikipedia.org/wiki/Woodstock,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Farm buildings, drystone walls",
+      "source": "https://www.victorianplaces.com.au/woodstock",
+      "date": "2026-12-29"
+    }
+  }
+}

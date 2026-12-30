@@ -1,0 +1,44 @@
+{
+  "suburbId": "mont-albert-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb beside the Eastern Freeway, once renamed Box Hill North",
+    "source": "https://en.wikipedia.org/wiki/Mont_Albert_North,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Matilda cafe, milk bar",
+      "source": "https://en.wikipedia.org/wiki/Mont_Albert_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Houses",
+      "source": "https://en.wikipedia.org/wiki/Mont_Albert_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Eastern Freeway northern boundary",
+      "source": "https://en.wikipedia.org/wiki/Mont_Albert_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Neighbours milk bar",
+      "source": "https://en.wikipedia.org/wiki/Mont_Albert_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Gawler Chain, Koonung trails",
+      "source": "https://en.wikipedia.org/wiki/Mont_Albert,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

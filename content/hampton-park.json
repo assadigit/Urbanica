@@ -1,0 +1,44 @@
+{
+  "suburbId": "hampton-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb 36 km south-east of Melbourne with a Hallam Road town centre",
+    "source": "https://en.wikipedia.org/wiki/Hampton_Park,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Woolworths centre, Aldi precinct",
+      "source": "https://en.wikipedia.org/wiki/Hampton_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing Commission, 1980s–90s estates",
+      "source": "https://www.victorianplaces.com.au/hampton-park",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; Hallam, Lynbrook stations",
+      "source": "https://en.wikipedia.org/wiki/Hampton_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Robert Booth Reserve",
+      "source": "https://en.wikipedia.org/wiki/Hampton_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Reserves along eastern waterways",
+      "source": "https://www.victorianplaces.com.au/hampton-park",
+      "date": "2026-12-29"
+    }
+  }
+}

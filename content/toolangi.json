@@ -1,0 +1,44 @@
+{
+  "suburbId": "toolangi",
+  "guideLine": {
+    "status": "draft",
+    "value": "Forest village on the edge of Toolangi State Forest, home of poet C. J. Dennis",
+    "source": "https://en.wikipedia.org/wiki/Toolangi",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Singing Gardens tea rooms",
+      "source": "https://en.wikipedia.org/wiki/Toolangi",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Forest village, pottery, gardens",
+      "source": "https://en.wikipedia.org/wiki/Toolangi",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Melba Highway access",
+      "source": "https://en.wikipedia.org/wiki/Toolangi",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "State Forest, Singing Gardens",
+      "source": "https://en.wikipedia.org/wiki/Toolangi",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Forest Sculpture Trail",
+      "source": "https://en.wikipedia.org/wiki/Toolangi",
+      "date": "2026-12-29"
+    }
+  }
+}

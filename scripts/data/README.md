@@ -3,7 +3,11 @@
 Builds the files served from `public/data/`: the geographic products (locality
 boundaries, the 31 LGA polygons, the derived metropolitan perimeter, regional
 context LGAs, build metadata and the QA report), water, parks, CBD+Southbank
-street tiles, CBD+Southbank railway stations, and CBD+Southbank landmarks.
+railway stations, CBD+Southbank landmarks, and the map-detail round's
+metropolitan sets: OpenStreetMap detail tiles with the shopping index, the
+GTFS train, tram and bus lines, and the searchable index of every named map
+feature (`orchestrator/CONTRACTS-DETAIL.md`). The
+CBD-only street tiles are retired.
 The geographic step is owned by Agent A (geography) in the geographic-integrity
 pack; the scope it implements is `docs/GEOGRAPHIC-SCOPE.md`. Repeatable —
 every knob lives in
@@ -19,15 +23,20 @@ npm install                      # mapshaper, geojson-vt, vt-pbf (all in devDepe
 node scripts/data/build-geography.mjs  # geographic products first: parks clips to this coverage
 node scripts/data/build-water.mjs
 node scripts/data/build-parks.mjs
-node scripts/data/build-streets.mjs     # OSM grid fetch; ~40 s; be gentle, it sleeps
 node scripts/data/build-stations.mjs   # same OSM grid, railway stations only
 node scripts/data/build-landmarks.mjs  # same OSM grid, landmark points only
+node scripts/data/build-detail-tiles.mjs  # Protomaps → detail tiles + shopping.json; ~8 min, one HTTP range per tile
+node scripts/data/build-search-index.mjs # detail tiles + geography → search-index.json; ~2 s, after the detail build
+node scripts/data/build-transit.mjs       # GTFS → transit lines; downloads once into node_modules/.cache, then ~30 s
 # or all at once:
 node scripts/data/build-all.mjs
 ```
 
-Total runtime ~4 minutes. Raw downloads are re-fetched each run; intermediates
-go to `/tmp`, nothing large lands in the repo.
+The geography, water, parks, stations and landmarks steps take about 4 minutes;
+the detail build 10–25 minutes depending on the network (8,370 tiles at
+`detail.concurrency` 8); the search build decodes every tile the detail build
+wrote (~2 s, no network). Raw downloads are re-fetched each run, except the GTFS
+zip (cached); intermediates go to `/tmp`, nothing large lands in the repo.
 
 ## Outputs
 
@@ -41,8 +50,12 @@ go to `/tmp`, nothing large lands in the repo.
 | `public/data/qa-report.json` | every gate with its numbers, per-source completeness proofs, logged slivers and partial localities, the independent dissolve comparison, fringe results | 23 KB |
 | `public/data/water.geojson` | 932 polygons: bays, rivers, lakes | 817 KB |
 | `public/data/parks.geojson` | 2450 park polygons | 787 KB |
-| `public/data/streets/{z}/{x}/{y}.pbf` | 102 MVT tiles, zooms 13–16, layer `streets` | 1.1 MB total, max tile 113 KB |
-| `public/data/streets/metadata.json` | bounds, zooms, tile count, bytes, date | — |
+| `public/data/detail/{z}/{x}/{y}.pbf` | 8,223 MVT tiles, zooms 14–15, the eight contract layers (`water`, `parks`, `waterway`, `roads`, `rail`, `stops`, `landmarks`, `shopping`); only tiles with a feature are written | 20.1 MB total, max tile 33 KB |
+| `public/data/detail.json` | bounds, zooms, layers, tile count, bytes, largest tile, feature counts by layer, kind and zoom, source, `fixture` flag | — |
+| `public/data/shopping.json` | every named affordable shopping place inside the metropolis (markets, fruit and vegetable shops, discount chains, op shops, chemists, supermarkets) with stable ids | ~600 KB |
+| `public/data/search-index.json` | the searchable index of every named map feature — streets, shops, stops, landmarks, parks and water — as `[name, kindIndex, lng, lat, nearIndex, streetIndex?, brand?]` tuples over 27 kinds, with the `near` suburb names, the `streets` names behind every place's address line and a derived-source block (CONTRACTS-DETAIL §14) | 2.52 MB raw / 0.73 MB gzipped |
+| `public/data/transit/{train,tram,bus}-lines.geojson` | one MultiLineString per line (`id`, `name`, `mode`, `operator`, `routes`), simplified and clipped to the metropolitan bbox | 1.1 MB total, max file 915 KB |
+| `public/data/transit/transit.json` | provenance (feed date), bounds, line and stop counts, file sizes | 1.3 KB |
 | `public/data/stations.geojson` | 9 railway stations (Point, properties `{name, class}`): the five CBD classics plus the Metro Tunnel stations (State Library, Town Hall, Anzac, North Melbourne) | 1.4 KB |
 | `public/data/landmarks.geojson` | 80 landmark points (Point, properties `{name, class, wikidata?}`): the best-known attractions, museums, galleries, markets, monuments and places of worship in the box | 13 KB raw / 2.2 KB gzipped |
 
@@ -126,10 +139,58 @@ areas. They are context only; none has any area inside the coverage.
 - **Bays**: Vicmap Hydro covers rivers and lakes but not open marine water
   (LGA polygons are land-only). Port Phillip and Western Port polygons come
   from OSM `natural=bay` relations via Nominatim (ODbL).
-- **Streets**: Overpass mirrors were busy/refusing; the pipeline uses the OSM
-  main API `/map` endpoint in a 3×4 grid (each cell well under the 50k-node
-  limit), 1.2 s sleep between cells.
-- **Stations**: same OSM fetch as streets (same grid, same licence). Only
+- **Detail tiles**: `build-detail-tiles.mjs` fetches every tile of
+  `detail.bboxWgs84` that touches the metropolitan perimeter at zooms 14 and 15
+  (one HTTP range per tile from the Protomaps daily build named by
+  `detail.protomapsBuild`), curates each into the eight contract layers through
+  the tables in `lib/detail-kinds.mjs`, and re-encodes only the contract's
+  properties. Zoom-14 tiles carry no shopping and no stops but stations; the
+  shopping layer is clipped to the perimeter; pinned places
+  (`shopping.pinned`) are injected and replace same-name features nearby; a poi
+  and its polygon label within about 35 m are one feature. Counts in
+  `detail.json` come from the layers as written. `--tiles z/x/y,…` writes a
+  fixture (see the script header); `--out` writes elsewhere.
+- **Search index**: `build-search-index.mjs` derives
+  `public/data/search-index.json` from the files on disk — the detail tiles,
+  `parks.geojson`, `water.geojson` and `suburbs.geojson` — so it runs after the
+  detail build (`build-all.mjs` orders it there). Streets are the labelled
+  kinds only (`freeway`, `arterial`, `street`): lanes and footpaths are never
+  labelled on the map, so their names are not visibly present and not
+  searchable. Each street is one entry per name (normalized case and hyphen
+  spacing merge "Diggers Rest-Coimadai Road" with "Diggers Rest - Coimadai
+  Road"): per tile the longest way of the name contributes a point weighted by
+  its in-tile metres, the points are greedily clustered at 2 km, and the
+  heaviest cluster's length-weighted centroid is the anchor — so "Collins
+  Street" lands in the CBD, not in a suburb where a namesake lane exists.
+  Places (stops, landmarks, shopping) deduplicate by kind, normalized name
+  and a 3-decimal (about 100 m) cell, so a feature drawn at both zooms and a
+  poi beside its polygon label collapse (this is why the index counts sit
+  below `detail.json`'s raw feature counts: 246 stations, 1,120 landmarks,
+  2,456 shopping places on 30 December 2026). Water keeps one entry per name —
+  a river spans hundreds of tiles — with the largest tile polygon carrying the
+  anchor, and `water.geojson` fills only the names the tiles lack (Port
+  Phillip Bay, Western Port Bay, the Vicmap lakes). Parks are the largest
+  polygon per name. Bus stops are off by default (`search.includeBusStops`;
+  `--bus-stops` for one run). Anchors are rounded to 4 decimals (about
+  10 m) — an anchor only centres a search result. In fixture mode
+  (`detail.json.fixture === true`) the 10,000-entry floor does not apply; the
+  fixture tiles yield about 3,000 entries.
+- **Transit lines**: `build-transit.mjs` reads GTFS folders 1 and 2 (trains),
+  3 (trams) and 4 (buses) of the zip cached under
+  `node_modules/.cache/urbanica-gtfs/`, drops rail-replacement routes, merges
+  metropolitan train routes by long name, keeps V/Line apart (`operator:
+  "vline"`), simplifies (`transit.simplifyM`), clips to `transit.bboxWgs84`
+  and de-duplicates shared segments.
+- **Refresh (about quarterly)**: bump `detail.protomapsBuild` and
+  `detail.protomapsUrl` (and `sources.detail`) to the new build date, rerun
+  both builds (`node scripts/data/build-all.mjs --only detail`, then
+  `--only transit`), check the new `transit.json.feedDate` against
+  `sources.gtfs.title`, open a pull request; `npm test` gates the result and
+  the orchestrator updates `public/data/SOURCES.md` if a date changed.
+- **Streets**: the CBD-only street tiles are retired by the map-detail round;
+  roads now come from the detail tiles.
+- **Stations**: the OSM `/map` fetch over the CBD box (the same grid and
+  licence as landmarks). Only
   `railway=station` features are kept: nodes become points directly, station
   ways (the CBD stations are mapped as building footprints) become polygon
   centroids. `public_transport=station` without a railway tag is excluded —
@@ -143,7 +204,7 @@ areas. They are context only; none has any area inside the coverage.
   Node and way parsing now lives in `parseOsmXml` in `lib/shared.mjs`, with a
   unit test pinning the failing shape; the rebuilt file moves that one point
   and is byte-identical for the other eight.
-- **Landmarks**: same OSM fetch as streets and stations (same grid, same
+- **Landmarks**: same OSM fetch as stations (same grid, same
   licence). Nodes and ways only — relations are not parsed, like the stations
   build; the five relation-only candidates in the box (Arts Centre and Royal
   Exhibition Building multipolygons, a fire-show "attraction", two minor
@@ -170,33 +231,48 @@ areas. They are context only; none has any area inside the coverage.
   31-LGA coverage (dissolved from `LGA_POLYGON`), so the next parks rebuild
   drops only reserves that lay inside the retired Mitchell ∩ GAIC area.
 
-## Tile consumption (for Agent C)
+## Detail tile consumption (for Agent B)
 
 ```js
-new maplibregl.VectorTileSource({
-  tiles: ["/data/streets/{z}/{x}/{y}.pbf"],
-  minzoom: 13, maxzoom: 16, // overzoom above 16
-  // source-layer: "streets"; feature properties: { name: string, class: string }
-});
+maplibregl.addProtocol("urbanica-tiles", handler); // src/map/protocol.ts (CONTRACTS-DETAIL §9)
+// source: { type: "vector", tiles: ["urbanica-tiles://detail/{z}/{x}/{y}.pbf"],
+//           minzoom: 14, maxzoom: 15, bounds: detail.json.bounds }
 ```
 
-**Set `bounds` from `metadata.json`** (same directory). On the deployed site
-the SPA fallback (`not_found_handling: single-page-application`) answers every
-unknown path — including a missing `.pbf` — with **200 HTML**, not 404, which
-MapLibre cannot parse. Inside bounds × zooms every tile therefore exists by
-construction: the build script writes all of them, empty ones included.
-`npm test` pins that to the committed files (see below). Local `vite preview`
-differs: it answers 404 for missing files, so test serving on the deployed
-site or with the SPA fallback enabled.
+Read `public/data/detail.json` first and add the source and layers only when it
+arrives (fail-closed). Only tiles with a feature exist: on the deployed site the
+SPA fallback answers a missing `.pbf` with 200 HTML, so the protocol handler
+must turn a non-tile answer into an empty tile. Zoom 16 overzooms the zoom-15
+tiles. `npm test` decodes every committed tile against the contract's tables.
+
+## Transit line consumption (for Agent B)
+
+Fetch `/data/transit/train-lines.geojson` and `tram-lines.geojson` lazily
+(zoom ≥ 11 and ≥ 12.5), `bus-lines.geojson` from zoom ≥ 14.5 with the legend
+switch on; never on the opening view. `transit.json` is not fetched by the
+browser; it exists for the gate and the credits.
+
+## search-index.json consumption (for Agent B/C)
+
+`public/data/search-index.json` (CONTRACTS-DETAIL §14) is the
+search-everything index: `{v, generated, source, kinds, near, entries}` with
+one `[name, kindIndex, lng, lat, nearIndex, brand?]` tuple per named feature
+(56,086 entries on 30 December 2026). Fetch it through
+`fetchDataJson(DATA.searchIndex)` on the **first search focus only** — never at
+page load: the budget and e2e gates assert the opening view requests nothing
+extra — and fail closed: a missing or malformed file leaves the search box at
+suburb-only search. `kinds[kindIndex]` is the entry's kind, `near[nearIndex]`
+the suburb its anchor lies in (`-1` outside every suburb), and the sixth field
+is a brand, present on shopping entries only. Coordinates are 4-decimal
+degrees.
 
 ## Station consumption (for Agent C)
 
 `public/data/stations.geojson` is a plain GeoJSON FeatureCollection of
 Points: properties `{name, class}` (class is always `"station"` today —
 `config.stations.railwayValues` drives it). Fetch it from
-`/data/stations.geojson`; every point sits inside the streets
-`metadata.json` bounds box, so it can ride the same zoom visibility window
-as the street layer.
+`/data/stations.geojson`; every point sits inside the CBD and Southbank
+box (`config.stations.bboxWgs84`).
 
 ## Landmark consumption (for a later round; no map layer uses it yet)
 
@@ -205,8 +281,8 @@ Points: properties `{name, class, wikidata?}` — `class` is one of
 `attraction`, `museum`, `gallery`, `market`, `monument`, `place-of-worship`
 (driven by `config.landmarks.classRules`), and `wikidata` is present only
 where OSM carries one. Fetch it from `/data/landmarks.geojson`; every point
-sits inside the streets `metadata.json` bounds box (the same CBD and
-Southbank detail area), and there are at most
+sits inside the CBD and Southbank box (`config.landmarks.bboxWgs84`), and
+there are at most
 `config.landmarks.maxFeatures` (80) features.
 
 ## Rent refresh (owner, each quarter — pipeline pending)
@@ -227,9 +303,8 @@ no build):
 
 - `tests/data.test.ts` (Agent A) — the product gates on the shipped files:
   suburbs carry the `SuburbProps` contract with unique ids and
-  `melbourne`/`carlton` present, water/parks are polygon collections, every
-  street tile decodes with the `streets` source layer, metadata matches the
-  tiles on disk, each file under 25 MiB.
+  `melbourne`/`carlton` present, water/parks are polygon collections, each
+  file under 25 MiB.
 - `scripts/data/data.test.mjs` (this lane) — what the build owns:
   - `config/city.json` validates against `config/city.schema.json`
     (validator included, no extra dependency) and satisfies semantic
@@ -259,10 +334,29 @@ no build):
     pinned in `landmarks.geojson`;
   - sizes: every file under 5 MiB and the whole `public/data` directory
     under 25 MiB;
-  - **streets serving: every tile within `metadata.json` bounds × zooms
-    exists** — a missing tile would get the SPA fallback's 200 HTML, which
-    MapLibre cannot parse. A's decode test only sees tiles that exist, so
-    this coverage check is the guard against the builder ever skipping one.
+  - **detail tiles (CONTRACTS-DETAIL §2, §12)**: every committed tile decodes;
+    only the contract's layers, properties, kinds and geometry types appear,
+    as non-empty strings; every landmark, shopping feature and station is
+    named; every `discount_chain` carries a configured brand; only zooms 14 and
+    15 exist; zoom-14 tiles carry no shopping and no stops but stations;
+    `detail.json` tiles, bytes, largest tile and counts equal the files;
+    budgets (under 70 MB, no file over 1 MB, under 15,000 data files);
+  - **transit lines (§3)**: at least 18 train, 24 tram and 500 bus lines; no
+    rail-replacement route or `ptv` operator in the train file; the contract's
+    feature shape; every coordinate inside `transit.json.bounds`; file sizes
+    and counts equal the files; the station count within 10 % of the GTFS feed;
+  - **shopping index (§4)**: every pinned place within 300 m, every required
+    name present, every place inside the metropolitan perimeter, and at least
+    1,800 places for the metropolitan build (the fixture checks its own
+    expectations);
+  - **search index (§14)**: the shape (v1, the contract's kinds in order,
+    4-decimal anchors inside the detail reach, nearIndex a real locality,
+    brand only on shopping kinds, the kind-then-name sort), every labelled
+    street name the tiles carry indexed exactly once, water names once, no
+    bus stops by default, and for the metropolitan build every class at scale
+    (55,000+ entries, 45,000+ streets, 2,000+ parks, five Costcos at distinct
+    coordinates, Collins Street in the CBD box, Port Phillip Bay exactly once,
+    Flinders Street station at its coordinates).
 
 Tile decode verification offline (not part of `npm test`): the devDependencies
 `pbf` and `@mapbox/vector-tile` decode any `.pbf` directly.

@@ -4,8 +4,11 @@ import "../design/tokens.css";
 import "../design/ui.css";
 import { TILES, type SuburbContent } from "../core/contracts";
 import { useSelection } from "../core/store";
+import { Icon } from "../design/icons/Icon";
+import { LogoMark } from "../design/LogoMark";
 import { Tile } from "../design/Tile";
 import { t, tileLabels } from "../i18n";
+import { SuburbMedia } from "../media/SuburbMedia";
 import { Credits } from "./Credits";
 import { formatDate, loadContent, placeholderContent, sourceHost } from "./content";
 import { fieldText } from "./fields";
@@ -75,23 +78,16 @@ export default function SuburbPage() {
 			<div className="u-page-inner">
 				<div className="u-page-top">
 					<Link to="/" className="u-back" onClick={back}>
-						<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
-							<path
-								d="M10 3 5 8l5 5"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="1.8"
-								strokeLinecap="round"
-								strokeLinejoin="round"
-							/>
-						</svg>
+						<Icon name="back" size="sm" />
 						{t("page.back")}
 					</Link>
 					<Link to="/" className="u-logo">
+						<LogoMark />
 						{t("app.name")}
 					</Link>
 				</div>
 				<h1 className="u-page-title">{meta?.name ?? suburbId}</h1>
+				<SuburbMedia suburbId={suburbId} page />
 				<p className={guide.faint ? "u-lede u-faint" : "u-lede"}>
 					{guide.text}
 					{view.guideLine.status === "draft" && (
@@ -108,16 +104,22 @@ export default function SuburbPage() {
 								<Tile
 									key={tile}
 									label={tileLabels[tile]}
+									icon={tile}
 									value={officialRent.value}
 									badge={officialRent.badge}
 									meta={
-										<span>
-											{t("content.sourceLabel")}:{" "}
-											<a href={officialRent.source} rel="noreferrer" target="_blank">
-												{officialRent.host}
-											</a>
-											, {officialRent.dateLine}
-										</span>
+										<>
+											<span>
+												{t("content.sourceLabel")}:{" "}
+												<a href={officialRent.source} rel="noreferrer" target="_blank">
+													{officialRent.host}
+												</a>
+												, {officialRent.dateLine}
+											</span>
+											{officialRent.indexLine !== undefined && (
+												<span className="u-tile-meta-row">{officialRent.indexLine}</span>
+											)}
+										</>
 									}
 								/>
 							);
@@ -128,6 +130,7 @@ export default function SuburbPage() {
 							<Tile
 								key={tile}
 								label={tileLabels[tile]}
+								icon={tile}
 								value={value.text}
 								faint={value.faint}
 								badge={field.status === "draft" ? t("content.draftNote") : undefined}

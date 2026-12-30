@@ -1,0 +1,44 @@
+{
+  "suburbId": "heath-hill",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality 79 km south-east of Melbourne across the Baw Baw and Cardinia shires",
+    "source": "https://en.wikipedia.org/wiki/Heath_Hill,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "189 residents, two shires",
+      "source": "https://en.wikipedia.org/wiki/Heath_Hill",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality",
+      "source": "https://en.wikipedia.org/wiki/Heath_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Baw Baw, Cardinia shires",
+      "source": "https://en.wikipedia.org/wiki/Heath_Hill",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Post office closed 1962",
+      "source": "https://en.wikipedia.org/wiki/Heath_Hill",
+      "date": "2026-12-29"
+    }
+  }
+}

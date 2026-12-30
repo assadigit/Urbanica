@@ -1,0 +1,44 @@
+{
+  "suburbId": "endeavour-hills",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hilly residential suburb of large blocks, 31 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Endeavour_Hills",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Endeavour Hills Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Endeavour_Hills",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Low-density brick housing",
+      "source": "https://en.wikipedia.org/wiki/Endeavour_Hills",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; Hallam station nearby",
+      "source": "https://en.wikipedia.org/wiki/Endeavour_Hills",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Dandenong Police Paddocks Reserve",
+      "source": "https://en.wikipedia.org/wiki/Endeavour_Hills",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "James Alexander Reserve lookouts",
+      "source": "https://en.wikipedia.org/wiki/Endeavour_Hills",
+      "date": "2026-12-29"
+    }
+  }
+}

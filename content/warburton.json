@@ -1,0 +1,44 @@
+{
+  "suburbId": "warburton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Upper Yarra tourist town below Mount Donna Buang, linked to Lilydale by rail trail",
+    "source": "https://en.wikipedia.org/wiki/Warburton,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Arts centre, strip shopping",
+      "source": "https://www.victorianplaces.com.au/warburton",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Heritage Main Street buildings",
+      "source": "https://en.wikipedia.org/wiki/Warburton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No rail; rail trail",
+      "source": "https://en.wikipedia.org/wiki/Warburton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Mount Donna Buang",
+      "source": "https://en.wikipedia.org/wiki/Warburton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Rail trail to Lilydale",
+      "source": "https://en.wikipedia.org/wiki/Warburton,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

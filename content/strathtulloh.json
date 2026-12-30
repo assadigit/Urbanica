@@ -1,0 +1,44 @@
+{
+  "suburbId": "strathtulloh",
+  "guideLine": {
+    "status": "draft",
+    "value": "Gazetted-2017 suburb, formerly Melton South; Strathtulloh is a heritage-listed property",
+    "source": "https://en.wikipedia.org/wiki/Strathtulloh",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "3,997 residents, gazetted 2017",
+      "source": "https://en.wikipedia.org/wiki/Strathtulloh",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Former Melton South area",
+      "source": "https://en.wikipedia.org/wiki/Strathtulloh",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No rail; buses 451/454",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Heritage-listed Greigs Road property",
+      "source": "https://en.wikipedia.org/wiki/Strathtulloh",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Toolern Creek Trail",
+      "source": "https://www.openstreetmap.org/relation/7653208",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "capel-sound",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb formerly named Rosebud West, renamed in 2016 after a resident vote",
+    "source": "https://en.wikipedia.org/wiki/Capel_Sound",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Capel Sound Shopping Village",
+      "source": "https://en.wikipedia.org/wiki/Capel_Sound",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Post-war seaside subdivisions",
+      "source": "https://www.victorianplaces.com.au/rosebud-west",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 787/788",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Tootgarook Swamp",
+      "source": "https://en.wikipedia.org/wiki/Capel_Sound",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Truemans Road wetland reserve",
+      "source": "https://www.victorianplaces.com.au/rosebud-west",
+      "date": "2026-12-29"
+    }
+  }
+}

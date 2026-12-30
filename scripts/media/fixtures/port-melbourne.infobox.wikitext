@@ -1,0 +1,34 @@
+<!-- Port Melbourne: the Infobox Australian place template as the article carried it on 2026-12-29 (scripts/media/build-facts.mjs); see public/media/SOURCES.md -->
+{{Infobox Australian place
+| name      = Port Melbourne
+| image     = Beach Road, Port Melbourne.jpg
+| caption   = Beach Road, Port Melbourne
+| state     = vic
+| type      = suburb
+| lga       = City of Melbourne
+| lga2      = City of Port Phillip
+| alternative_location_map = Australia Victoria metropolitan Melbourne
+| coordinates = {{nowrap|{{coord|37|49|26|S|144|54|40|E|display=inline,title}}}}
+| elevation = 7
+| area      = 9.7
+| city      = Melbourne
+| est       = 1860
+| postcode  = 3207
+| pop       = 17,633
+| pop_year  = {{CensusAU|2021}}
+| pop_footnotes = <ref name=abs>{{Census 2021 AUS | id = SAL22107 | name = Port Melbourne (Suburbs and Localities) | accessdate = 16 July 2022 | quick = on}}</ref>
+| fedgov    = [[Division of Macnamara|Macnamara]]
+| stategov  = [[Electoral district of Albert Park|Albert Park]]
+| dist1     = 3 
+| location1 = [[Melbourne]]
+| near-nw   = [[Yarraville]]
+| near-n    = [[West Melbourne, Victoria|West Melbourne]]
+| near-ne   = [[Docklands, Victoria|Docklands]]
+| near-w    = [[Newport, Victoria|Newport]]
+| near-e    = [[Southbank, Victoria|Southbank]], [[South Melbourne]]
+| near-sw   = ''[[Hobsons Bay]]''
+| near-s    = ''[[Hobsons Bay]]''
+| near-se   = [[Albert Park, Victoria|Albert Park]], [[South Melbourne]]
+| local_map = yes
+| zoom      = 12
+}}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "moorabbin",
+  "guideLine": {
+    "status": "draft",
+    "value": "Postwar residential and industrial suburb; home of Moorabbin Oval, St Kilda's base",
+    "source": "https://en.wikipedia.org/wiki/Moorabbin,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Station shops; arts centre",
+      "source": "https://www.victorianplaces.com.au/moorabbin",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Red brick houses, units",
+      "source": "https://en.wikipedia.org/wiki/Moorabbin,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Moorabbin station, buses",
+      "source": "https://en.wikipedia.org/wiki/Moorabbin,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Moorabbin Oval, Saints base",
+      "source": "https://en.wikipedia.org/wiki/Moorabbin,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Moorabbin Oval, Linton Street",
+      "source": "https://en.wikipedia.org/wiki/Moorabbin,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

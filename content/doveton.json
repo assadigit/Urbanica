@@ -1,0 +1,44 @@
+{
+  "suburbId": "doveton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Post-war public housing suburb 31 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Doveton",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Doveton Show, community events",
+      "source": "https://en.wikipedia.org/wiki/Doveton",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Public housing estate",
+      "source": "https://en.wikipedia.org/wiki/Doveton",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; bus 844",
+      "source": "https://venturabus.com.au/live-tracking",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Myuna Farm",
+      "source": "https://en.wikipedia.org/wiki/Doveton",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Flying-fox camp, Myuna wetlands",
+      "source": "https://en.wikipedia.org/wiki/Doveton",
+      "date": "2026-12-29"
+    }
+  }
+}

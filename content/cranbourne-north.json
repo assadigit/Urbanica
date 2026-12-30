@@ -1,0 +1,44 @@
+{
+  "suburbId": "cranbourne-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Growth suburb 39 km south-east of Melbourne around Merinda Park station",
+    "source": "https://en.wikipedia.org/wiki/Cranbourne_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Thompson Parkway Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne_North",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Large housing estates",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Merinda Park station; buses",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Camden Green Estate",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Cranbourne Homemaker Centre adjacent",
+      "source": "https://en.wikipedia.org/wiki/Cranbourne_North",
+      "date": "2026-12-29"
+    }
+  }
+}

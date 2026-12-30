@@ -1,0 +1,44 @@
+{
+  "suburbId": "pakenham-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural locality south of Pakenham, 59 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Pakenham_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Rural locality, 229 residents",
+      "source": "https://en.wikipedia.org/wiki/Pakenham_South",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Flat fertile farmland",
+      "source": "https://www.victorianplaces.com.au/pakenham-south-and-rythdale",
+      "date": "2026-12-30"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "War memorial and hall",
+      "source": "https://www.victorianplaces.com.au/pakenham-south-and-rythdale",
+      "date": "2026-12-30"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Hall, picnic areas, toilets",
+      "source": "https://www.cardinia.vic.gov.au/things-to-do/halls-and-spaces/pakenham-south-community-hall",
+      "date": "2026-12-30"
+    }
+  }
+}

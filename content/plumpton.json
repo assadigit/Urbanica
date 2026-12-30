@@ -1,0 +1,44 @@
+{
+  "suburbId": "plumpton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Planned for 29,900 residents; 79 at 2021 census",
+    "source": "https://en.wikipedia.org/wiki/Plumpton,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Galli Estate winery",
+      "source": "https://www.victorianplaces.com.au/diggers-rest-and-plumpton",
+      "date": "2026-12-30"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Planned residential precinct",
+      "source": "https://en.wikipedia.org/wiki/Plumpton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Plumpton Park",
+      "source": "https://www.victorianplaces.com.au/diggers-rest-and-plumpton",
+      "date": "2026-12-30"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Over 12,000 planned jobs",
+      "source": "https://en.wikipedia.org/wiki/Plumpton,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

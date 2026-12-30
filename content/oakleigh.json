@@ -1,0 +1,44 @@
+{
+  "suburbId": "oakleigh",
+  "guideLine": {
+    "status": "draft",
+    "value": "Former independent city with a strong Greek influence, historic centre and café laneways",
+    "source": "https://en.wikipedia.org/wiki/Oakleigh,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Greek cafés, frappé laneways",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Historic commercial buildings",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Cranbourne/Pakenham lines; bus hub",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Greek community, Oakleigh Cannons",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Eaton Street pedestrian mall",
+      "source": "https://en.wikipedia.org/wiki/Oakleigh,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

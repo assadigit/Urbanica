@@ -169,10 +169,15 @@ describe("PreviewPanel", () => {
 		await waitFor(() => {
 			expect(container.querySelector(".u-panel")?.classList.contains("u-panel-compact")).toBe(false);
 		});
-		/* full credits: water/parks, A's LGA line, D's two lines, OSM */
-		expect(container.querySelectorAll(".u-credits p")).toHaveLength(5);
+		/* full credits: water/parks, A's LGA line, D's two lines, OSM, and —
+		   since the map-detail round (CONTRACTS-DETAIL §11) — the GTFS line, and the derived CBD extent (main, round 3) */
+		expect(container.querySelectorAll(".u-credits p")).toHaveLength(7);
 		expect(container.textContent).toContain("derived by dissolving the boundaries of the 31 metropolitan councils");
 		expect(container.textContent).toContain("Plan for Victoria (Victorian Government, 2025)");
+		expect(container.textContent).toContain("Department of Transport and Planning, Victoria (CC BY 4.0)");
+		/* full credits: water/parks, A's LGA line, D's two lines, OSM, the derived CBD extent (round 3) */
+		expect(container.textContent).toContain("CBD extent: derived by Urbanica from OpenStreetMap street centrelines");
+		expect(container.textContent).toContain("an indicative extent, not a planning-scheme or gazetted boundary");
 	});
 });
 
@@ -293,7 +298,7 @@ describe("BottomSheet", () => {
 				</MemoryRouter>,
 			);
 			expect(container.querySelector('[data-testid="scope-card"]')).not.toBeNull();
-			expect(container.textContent).toContain("Metropolitan Melbourne (active coverage)");
+			expect(container.textContent).toContain("Councils & centres");
 			fireEvent.click(getByRole("button", { name: "Councils (1)" }));
 			fireEvent.click(getAllByRole("button", { name: /^Show / })[0] as HTMLElement);
 			expect(document.activeElement).toBe(container.querySelector(".u-sheet-toggle"));

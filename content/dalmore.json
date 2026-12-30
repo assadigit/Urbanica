@@ -1,0 +1,44 @@
+{
+  "suburbId": "dalmore",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality 58 km south-east of Melbourne sharing a football team with Tooradin",
+    "source": "https://en.wikipedia.org/wiki/Dalmore,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Tooradin-Dalmore football team",
+      "source": "https://en.wikipedia.org/wiki/Dalmore,_Victoria",
+      "date": "2026-12-30"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural vegetable-growing district",
+      "source": "https://www.victorianplaces.com.au/dalmore",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Tooradin-Dalmore football team",
+      "source": "https://en.wikipedia.org/wiki/Dalmore,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Asparagus, Dalmore Cold Store",
+      "source": "https://www.victorianplaces.com.au/dalmore",
+      "date": "2026-12-30"
+    }
+  }
+}

@@ -17,10 +17,10 @@ import {
   flyToLocalityBand,
   isPhone,
   listVisible,
+  openSurface,
   OVERVIEW_FLOORS,
   searchSuburb,
   snapshot,
-  surface,
   waitForBand,
   waitForMap,
   zoomToBand,
@@ -80,8 +80,10 @@ test.describe("opening view — the metropolitan overview (CONTRACTS §5.3, §7)
     // central-city-context.geojson is optional this round (CONTRACTS §5.2): a
     // polygon callout when it ships, otherwise the point anchored to the
     // strategic-centres feature with placeType "central_city"
+    // the Workers SPA fallback (and scripts/e2e/serve.mjs) answers a missing file
+    // with the page and 200: shipped means a JSON answer, as the app's loader reads it
     const contextResponse = await page.request.get("/data/central-city-context.geojson");
-    if (contextResponse.status() === 200) {
+    if (contextResponse.status() === 200 && /json/.test(contextResponse.headers()["content-type"] ?? "")) {
       const context = (await contextResponse.json()) as ContextFile;
       const names = context.features.map((f) => f.properties.name);
       expect(names, "the callout text is the displayed feature's name").toContain(callout[0].text);
@@ -142,6 +144,62 @@ test.describe("opening view — the metropolitan overview (CONTRACTS §5.3, §7)
   });
 });
 
+test.describe("collision avoidance (spec §8.1, §8.3: no label overlap)", () => {
+  /** pairs of visible overlay boxes that intersect by more than `tolerance` px on both axes */
+  const overlaps = async (page: import("@playwright/test").Page, selectors: string[], tolerance = 1) => {
+    const items = (
+      await Promise.all(selectors.map(async (selector) => (await listVisible(page, selector, ["data-testid"])).map((item) => ({ selector, ...item }))))
+    ).flat();
+    const pairs: string[] = [];
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const a = items[i].box;
+        const b = items[j].box;
+        const overlapX = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+        const overlapY = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+        if (overlapX > tolerance && overlapY > tolerance) pairs.push(`${items[i].selector}"${items[i].text.slice(0, 20)}" × ${items[j].selector}"${items[j].text.slice(0, 20)}" (${overlapX.toFixed(0)}×${overlapY.toFixed(0)} px)`);
+      }
+    }
+    return { items: items.length, pairs };
+  };
+
+  test("at the overview no council label, callout, centre label or marker dot overlaps another", async ({ page }, testInfo) => {
+    await openOverview(page, 1_000);
+    // the marker's visible symbol (its dot child), not the 44 px tap target around it
+    const result = await overlaps(page, ['.lga-label[data-lga-id]', ".cbd-callout", ".centre-label[data-centre-id]", ".centre-marker-dot"]);
+    testInfo.annotations.push({ type: "overlap", description: `${result.items} visible overlays, ${result.pairs.length} overlapping pairs` });
+    expect(result.items, "overlays to compare").toBeGreaterThan(0);
+    expect(result.pairs, "overlapping overlay boxes at the overview").toEqual([]);
+  });
+
+  test("in the locality band no two locality labels overlap", async ({ page }, testInfo) => {
+    await openOverview(page);
+    await flyToLocalityBand(page, "carlton");
+    await page.waitForTimeout(500);
+    const result = await overlaps(page, [".suburb-label"]);
+    testInfo.annotations.push({ type: "overlap", description: `${result.items} locality labels, ${result.pairs.length} overlapping pairs` });
+    expect(result.items).toBeGreaterThan(0);
+    expect(result.pairs, "overlapping locality labels in inner Melbourne").toEqual([]);
+  });
+
+  test("a selected locality's bold label never overlaps a centre label (round 4: the centre name yields to the selection)", async ({ page }, testInfo) => {
+    await openOverview(page);
+    // Melbourne's locality anchor and the central-city marker sit at almost the
+    // same point — the state that produced the round-3 collision
+    await flyToLocalityBand(page, "melbourne");
+    await page.waitForTimeout(600);
+    await expect(
+      page.locator(".suburb-label.is-selected").filter({ hasText: /^Melbourne$/ }),
+      "the suburb Melbourne is selected and its bold label shows",
+    ).toBeVisible();
+    const result = await overlaps(page, ['.suburb-label.is-selected', '.centre-label[data-centre-id]']);
+    testInfo.annotations.push({ type: "overlap", description: `${result.items} selected label + centre labels, ${result.pairs.length} overlapping pairs` });
+    // the bold label is the user's locked focus: a centre name moves to
+    // another slot of its marker or hides under it (never the reverse)
+    expect(result.pairs, "the selected locality label overlaps a centre label").toEqual([]);
+  });
+});
+
 test.describe("zoom bands (CONTRACTS §5.3)", () => {
   test("zooming in crosses the transition band, where council labels are still present and fading", async ({ page }) => {
     await openOverview(page);
@@ -185,13 +243,14 @@ test.describe("zoom bands (CONTRACTS §5.3)", () => {
   test("Escape clears a selection made from the keyboard list (search combobox)", async ({ page }) => {
     await page.goto("/");
     await waitForMap(page);
-    const combobox = page.getByRole("combobox", { name: "Search suburbs" });
+    const combobox = page.getByRole("combobox", { name: "Search the map" });
     await combobox.focus();
     await page.keyboard.type("carlton");
     await expect(page.getByRole("listbox")).toBeVisible();
     // move the active option to Carlton itself ("Carlton North" also matches)
-    // (the option's text is the name plus its optional "Inner Melbourne" badge)
-    const activeName = page.getByRole("option", { selected: true }).locator("span").first();
+    // (the option's name span — the search-polish round put an icon slot
+    // before it, so "the first span" is no longer the name)
+    const activeName = page.getByRole("option", { selected: true }).locator(".u-option-name");
     for (let step = 0; step < 6; step++) {
       if ((await activeName.textContent())?.trim() === "Carlton") break;
       await page.keyboard.press("ArrowDown");
@@ -205,50 +264,21 @@ test.describe("zoom bands (CONTRACTS §5.3)", () => {
 });
 
 test.describe("interface contract (CONTRACTS §6)", () => {
-  /**
-   * Opens a disclosure surface by its test id (the shell's public hook):
-   * on phones it lives inside the bottom sheet, so the sheet is expanded
-   * first; then the surface's own toggle is opened.
-   */
-  const openSurface = async (page: import("@playwright/test").Page, testId: string) => {
-    let panel = surface(page, testId);
-    if (!(await panel.isVisible().catch(() => false))) {
-      const sheet = page.getByTestId("bottom-sheet");
-      if (await sheet.isVisible().catch(() => false)) {
-        const toggle = sheet.locator("button[aria-expanded]").first();
-        if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
-        await page.waitForTimeout(500);
-      }
-    }
-    panel = surface(page, testId);
-    await expect(panel, `${testId} surface is rendered`).toBeVisible();
-    const toggle = panel.locator("button[aria-expanded]").first();
-    if ((await toggle.count()) > 0 && (await toggle.getAttribute("aria-expanded")) === "false") {
-      await toggle.click();
-      await page.waitForTimeout(300);
-    }
-    return panel;
-  };
-
-  test("the scope card states the coverage and context entries with the data's names, and no UGB entry", async ({ page }) => {
-    const [lgas, centres] = await Promise.all([
-      fetchData<LgaFile>(page, "/data/lgas.geojson"),
-      fetchData<CentresFile>(page, "/data/strategic-centres.geojson"),
-    ]);
+  test("the scope card lists councils/centres without legend coverage rows; legend floats bottom-right", async ({ page }) => {
     await openOverview(page);
     const card = await openSurface(page, "scope-card");
     const text = (await card.textContent()) ?? "";
-    expect(text).toContain(`Metropolitan Melbourne — ${lgas.features.length} council areas (active coverage)`);
-    expect(text).toContain("Outside MVP coverage — regional context");
-    const calloutName = (await listVisible(page, ".cbd-callout"))[0]?.text;
-    expect(text, "the central-city entry names the displayed geometry").toContain(calloutName ?? "");
-    const hasOutline = (await page.request.get("/data/central-city-context.geojson")).status() === 200;
-    if (hasOutline) expect(text, "and says whether it is official or indicative").toMatch(/Official source geometry|Indicative derived extent/);
-    else expect(text, "the anchor entry says it is a point, not a boundary").toContain("locality anchor point, not a boundary");
-    expect(text).toContain("Metropolitan Activity Centre — strategic place marker, not a boundary");
-    const hasFuture = centres.features.some((f) => f.properties.status === "future");
-    expect(/Future Metropolitan Activity Centre/.test(text), "a Future centre entry only when the data has future features").toBe(hasFuture);
+    expect(text).toContain("31 council areas");
+    expect(text).not.toContain("Coverage and centres");
+    expect(text).not.toContain("Outside MVP coverage");
+    expect(text).not.toContain("Metropolitan Activity Centre — strategic place marker");
     expect(text, "no Urban Growth Boundary entry").not.toMatch(/Urban Growth Boundary/i);
+    const legend = page.getByTestId("map-legend");
+    await expect(legend).toBeVisible();
+    const box = await legend.boundingBox(); const size = page.viewportSize();
+    expect(box).not.toBeNull();
+    if (box && size) { expect(box.x + box.width).toBeGreaterThan(size.width - 120); expect(box.y + box.height).toBeGreaterThan(size.height - 220); }
+    await expect(page.locator(".lga-leader-line")).toHaveCount(0);
   });
 
   test("choosing a council flies to its LGA without changing the selection", async ({ page }) => {
@@ -284,6 +314,9 @@ test.describe("interface contract (CONTRACTS §6)", () => {
       }
     }
     await expect(page.locator(".suburb-label.is-selected"), "fly-to-lga does not touch the selection store").toHaveCount(0);
+    await expect(label).toHaveClass(/is-selected/);
+    const state = await page.evaluate(() => (window as unknown as { __urbanicaMap?: { getFeatureState: (t: unknown) => unknown } }).__urbanicaMap?.getFeatureState({ source: "lgas", id: "lga-377" }));
+    expect(state).toMatchObject({ selected: true });
   });
 
   test("choosing a key centre flies to it (zoom ≈ 12) without changing the selection", async ({ page }) => {

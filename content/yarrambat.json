@@ -1,0 +1,44 @@
+{
+  "suburbId": "yarrambat",
+  "guideLine": {
+    "status": "draft",
+    "value": "Semi-rural town on one-hectare blocks, with golf, archery and model aircraft clubs",
+    "source": "https://en.wikipedia.org/wiki/Yarrambat",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Golf, archery, fly fishing",
+      "source": "https://en.wikipedia.org/wiki/Yarrambat",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Homes on one-hectare blocks",
+      "source": "https://en.wikipedia.org/wiki/Yarrambat",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "SmartBus 901; buses 381/385",
+      "source": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Heritage and railway museums",
+      "source": "https://en.wikipedia.org/wiki/Yarrambat",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Yarrambat Park",
+      "source": "https://en.wikipedia.org/wiki/Yarrambat",
+      "date": "2026-12-29"
+    }
+  }
+}

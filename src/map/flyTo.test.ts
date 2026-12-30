@@ -9,10 +9,12 @@ import {
 	bindFlyToEvents,
 	FLY_TO_CENTRE_EVENT,
 	FLY_TO_LGA_EVENT,
+	FLY_TO_PLACE_EVENT,
 	flyToCamera,
 	flyToCentreCamera,
 	flyToLgaCamera,
 	flyToTarget,
+	placeCamera,
 } from "./flyTo";
 
 const view: CameraView = {
@@ -67,6 +69,46 @@ describe("fly-to events (CONTRACTS §6)", () => {
 		stop();
 		target.dispatchEvent(new CustomEvent(FLY_TO_LGA_EVENT, { detail: { lgaId: "lga-f02" } }));
 		expect(moved).toHaveLength(2);
+	});
+});
+
+describe("the search-result fly-to (search-index round)", () => {
+	it("centres a place at z16 in the desktop free area, left of the panel", () => {
+		const point = { lng: 144.9612, lat: -37.8167 };
+		const camera = placeCamera(point, view, false);
+		// street level, never beyond the canvas maxZoom (16)
+		expect(camera.zoom).toBe(16);
+		// the floating panel (left 380) keeps the free area east of the canvas
+		// centre, so the camera centre sits west of the point
+		expect(camera.center[0]).toBeLessThan(point.lng);
+		expect(Math.abs(camera.center[0] - point.lng)).toBeLessThan(0.005);
+		// the header (top 70) pushes the free area slightly south: the point
+		// lands below the canvas centre, the camera centre above it
+		expect(camera.center[1]).toBeGreaterThan(point.lat);
+		expect(Math.abs(camera.center[1] - point.lat)).toBeLessThan(0.005);
+	});
+
+	it("centres a phone place at z16 in the sheet-free area", () => {
+		const point = { lng: 144.9612, lat: -37.8167 };
+		const camera = placeCamera(point, view, true);
+		expect(camera.zoom).toBe(16);
+		// no left/right padding: the longitude stays on the point
+		expect(camera.center[0]).toBeCloseTo(point.lng, 6);
+		// the header (110) and the sheet (120) leave the free area slightly
+		// above the canvas centre, so the camera centre sits south of it
+		expect(camera.center[1]).toBeLessThan(point.lat);
+		expect(Math.abs(camera.center[1] - point.lat)).toBeLessThan(0.005);
+	});
+
+	it("never exceeds the canvas maxZoom, whatever the view", () => {
+		// a zoomed-out tiny canvas would otherwise ask for a huge zoom
+		const tiny: CameraView = { center: [144.9, -37.8], zoom: 7, width: 240, height: 160 };
+		expect(placeCamera({ lng: 144.9612, lat: -37.8167 }, tiny, false).zoom).toBeLessThanOrEqual(16);
+		expect(placeCamera({ lng: 144.9612, lat: -37.8167 }, tiny, true).zoom).toBeLessThanOrEqual(16);
+	});
+
+	it("pins the event name the search box dispatches (searchIndex.ts flyToPlace)", () => {
+		expect(FLY_TO_PLACE_EVENT).toBe("urbanica:fly-to-place");
 	});
 });
 

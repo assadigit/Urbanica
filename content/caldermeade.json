@@ -1,0 +1,44 @@
+{
+  "suburbId": "caldermeade",
+  "guideLine": {
+    "status": "draft",
+    "value": "Cardinia locality 71 km south-east of Melbourne; its rail station closed in the 1960s",
+    "source": "https://en.wikipedia.org/wiki/Caldermeade",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Dairy farm and cafe",
+      "source": "https://www.victorianplaces.com.au/caldermeade",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Soldier-settlement dairy farms",
+      "source": "https://www.victorianplaces.com.au/caldermeade",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Railway station closed 1960s",
+      "source": "https://en.wikipedia.org/wiki/Caldermeade",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Dairy farm and cafe",
+      "source": "https://www.victorianplaces.com.au/caldermeade",
+      "date": "2026-12-30"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Post office closed 1967",
+      "source": "https://en.wikipedia.org/wiki/Caldermeade",
+      "date": "2026-12-29"
+    }
+  }
+}

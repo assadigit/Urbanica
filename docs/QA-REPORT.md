@@ -1,6 +1,286 @@
 # QA Report — Geographic Integrity & Map Experience pack (Agent E)
 
-**Session 2 — integrated pass.** Final numbers come from `agent/e-qa` with `origin/integration/geographic-integrity` at `20122d5` (PR #42, Agent B's polish round) merged in (`20ff94e`) plus the gate adaptations `24dd5f8`. Every number below was measured on that tree in this session; nothing is claimed that was not run.
+## Round 3 — live (2026-12-30): merge commit `3d77d2a` on `main`, https://urbanica.urbanica.workers.dev
+
+| Check | Result |
+|---|---|
+| `main` push workflows | lint, test, build, lane check: success · deploy to Cloudflare: success · Chromium, WebKit, Firefox (two sizes each): success |
+| Main-content budget on `main` (Lighthouse mid-range phone profile, 6 s bar) | **5521 ms** |
+| Live files | `/data/detail.json` 200 (8,223 tiles, 20,139,481 bytes), a zoom-15 tile 200, `/data/transit/*` 200, `/data/shopping.json` 200, the retired `/data/streets/metadata.json` answers the SPA fallback (200 `text/html`) |
+| Live browser scenarios (Chromium, 1280×800 and 390×844) | opening view: no tile, no transit file; zoom 12: train lines drawn, no tile; zoom 14 CBD: freeway, arterial and street fills and station dots; zoom 15 Footscray: tram stops, bus stops, shopping pins (bus file requested on desktop only); zoom 16: taxi ranks, supermarkets, "Southern Cross" and shopping and street names; coastal screen: nothing but water; **no console or page errors** |
+
+## Round 3 — release branch (2026-12-30): `integration/map-detail-release`, pull request #66
+
+The completed implementation on its own branch with `main` `0c76a5c` merged in (CBD extent, rent data, content gap-fill, media lane, research pack, rent-index tile). CI now runs the six browser projects on three parallel runners.
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | `Checked 217 files`, no errors |
+| `npm test` | `Test Files 60 passed (60)`, `Tests 815 passed \| 2 skipped (817)` |
+| `npm run build` | OK |
+| GitHub CI on #66 (lint, test, build, lane check) | success |
+| GitHub E2E on #66 — Chromium (desktop + phone) | `165 passed`, `1 skipped`, `0 failed` (8.0 min) |
+| GitHub E2E on #66 — Firefox (desktop + phone) | `115 passed`, `51 skipped`, `0 failed` (5.1 min) |
+| GitHub E2E on #66 — WebKit (desktop + phone) | `114 passed`, `1 flaky` (an earlier click-lock test in `app.e2e.ts` timed out once at 47.6 s and passed on retry), `51 skipped`, `0 failed` (18.3 min) |
+
+The skips are the six-place matrix's cross-browser smoke subset: Chromium runs all 60 screens, WebKit and Firefox run 5 each.
+
+## Round 3 — integration and release candidate (2026-12-29): `integration/map-detail` `eb01f11`, pull request #61
+
+Orchestrator's record of Session 3 on the integrated branch, after merging `main` `4c9a672` (CBD extent, rent data, content gap-fill) into the round.
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | `Checked 174 files`, no errors |
+| `npm test` | `Test Files 52 passed (52)`, `Tests 571 passed \| 1 skipped (572)` |
+| `npm run build` | OK |
+| Chromium suite, local sandbox (chromium-desktop + chromium-phone) | `166 passed`, `0 failed` (14.8 min) |
+| Budget (`budget.e2e.ts`, chromium-phone, 6 s bar), local sandbox | **5679 ms** and **5615 ms** (two runs; the sandbox is slower than a GitHub runner — the main push measures again) |
+| GitHub CI on #61 (lint, test, build, lane check) | success (`CI` run 52488345374) |
+| GitHub E2E on #61 — Chromium, WebKit, Firefox × desktop, phone | **395 passed, 0 failed, 103 skipped** (23.8 min; run 52488345263). The skips are the six-place matrix's cross-browser smoke subset: Chromium runs all 60 screens, WebKit and Firefox run 5 each |
+
+Decisions taken at integration (CONTRACTS-DETAIL updated): train and tram lines fade out between zoom 13.5 and 15 and bus lines do not; `highway=trunk` roads are arterials (Melbourne's freeways are motorways); `highway=pedestrian` ways are lanes and stay nameless; landmark and shopping label colours are theme tokens; the label passes recompute when the detail source loads (a camera jump's `moveend` precedes the tiles).
+
+Open after merge: the main-content budget on the `main` push (CI measures it); a quarterly refresh of both builds.
+
+## Round 3 — map detail everywhere, session 2 (2026-12-29): the published set on `integration/map-detail` `7839af6`
+
+Measured in this session on the tree at `7839af6` plus the gate commits on `agent/e-detail`; nothing below is claimed that was not run. Chromium 143 (Playwright 1.66.1), Node v24.24.0, 2 CPUs.
+
+### R3-S2.1 Gates on the published set (8,223 tiles, `detail.json.fixture: false`, 2,458 shopping places)
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | `Checked 173 files in 197ms`, no errors (one `useConst` warning fixed) |
+| `npm test` | `Test Files 52 passed (52)`, `Tests 571 passed \| 1 skipped (572)` — the pre-existing conditional skip; the asset-budget gate and the 15 helper units are green; `fail-closed` and `fixtures` were not stale |
+| `npm run build` | `✓ built in 2.81s` |
+| `detail.e2e.ts` (a)–(j), (b+) on chromium-desktop and chromium-phone | all pass: (a) both answer shapes, (b), (b+), (c) widths, (d) train at 12 and no tile, (e) tram from 12.5 (12.51) not at 12.4, (f) Southern Cross named at 15.5, Footscray dots at 15, (g) bus from 14.5 (14.51) by switch, (h) four pinned places within 300 m and named, (i) fruit shop named / supermarket plain / taxi rank at 16, (j) bay |
+| `stations.e2e.ts` | pass on both sizes ("Southern Cross" shown at zoom 15.5; the 390 px viewport shows that one name) |
+| `detail-places.e2e.ts` — six places × zooms 11, 12.5, 14, 15, 16 × two sizes | 60 screens, no console error and no page error on any |
+| Whole e2e suite, chromium-desktop + chromium-phone | `166 passed`, `2 skipped`, `0 failed` (14.3 min) — includes a11y, app, budget, flyto, overview, palette, scenery |
+| Budget (`budget.e2e.ts --project=chromium-phone`, Lighthouse mid-range profile, 6 s bar) | **6289 ms** standalone (over), **5624 ms** and **5605 ms** inside the suite runs (under): 2 of 3 under the bar; the spread is the ±10 % runner noise docs/SPEC.md describes, but the standalone number is over and should be re-measured on the CI runner |
+
+### R3-S2.2 Label-overlap gate (CONTRACTS-DETAIL §12 "Labels")
+
+Independent measurement through the contract hook: every visible `.landmark-label`, `.station-label`, `.shopping-label` against every other visible overlay label (`.lga-label`, `.suburb-label`, `.centre-label`, `.precinct-label`, `.cbd-callout`, `.park-label`, `.water-label`, `.station-label`, `.landmark-label`, `.shopping-label`, `.street-label`), rectangles overlapping strictly, after the shown label set stopped changing.
+
+| | Screens | Landmark/station/shopping overlaps | Street-name overlaps (limit 2 per screen) |
+|---|---|---|---|
+| Desktop 1280×800, zooms 14/15/16, six places | 18 | **0** | **0** (max 0 per screen) |
+| Phone 390×844, zooms 14/15/16, six places | 18 | **0** | **0** (max 0 per screen) |
+
+Agent B's own measurement (`docs/progress/evidence/B-DETAIL/overlaps.json`: 36 views, 0 and 0) agrees. Label counts per screen are in `docs/qa/manifest.json` (`note.labels`), e.g. CBD zoom 16 desktop: 1 station, 8 landmark, 5 shopping, 15 street labels.
+
+### R3-S2.3 Captures
+
+`docs/qa/detail-<place>-z<zoom>-<desktop|phone>.png`, 60 files (cbd, footscray, st-kilda, box-hill, frankston, coastal × 11, 12.5, 14, 15, 16 × desktop, phone), 70–405 KB each, 13.8 MB in total, with 60 manifest entries (`state: detail-<place>`, zoom, place, label counts, overlap counts, `storedScale`). A full-size 1280×800 PNG of the detail set weighs 410–612 KB, so the 14 desktop captures over the 400 KB budget are stored at scale 0.75 through Chromium's own PNG encoder (`storedScale: 0.75` in the manifest); every phone capture is full size.
+
+### R3-S2.4 Cross-browser matrix
+
+| Project | Result |
+|---|---|
+| chromium-desktop (1280×800) | whole suite: pass (with the phone project: 166 passed, 0 failed) |
+| chromium-phone (390×844) | whole suite: pass |
+| firefox-desktop (1280×800) | `detail.e2e.ts`: `15 failed`, every one `map canvas painted — Timeout 30000ms exceeded` — Firefox 162.0.1 launches but never paints the MapLibre canvas on this host (the WebGL blocklist the config's `firefoxUserPrefs` works around on CI runners). Environmental: the earlier whole-suite attempt failed the pre-existing a11y and app suites the same way. **Not a gate result** — run on CI |
+| firefox-phone | not run for the same reason (every test would burn its 30 s timeout) |
+| webkit-desktop, webkit-phone | blocked: `npx playwright install webkit` downloads the build but the host lacks `libgtk-4.so.1`, `libgraphene-1.0.so.0`, `libgstgl-1.0.so.0`, `libgstcodecparsers-1.0.so.0`, `libmanette-0.2.so.0`, `libenchant-2.so.2`, `libsecret-1.0.so.0`, `libGLESv2.so.2` (root to install). **Not a gate result** — run on CI |
+
+### R3-S2.5 Test-side changes made to pass on the published set (no gate weakened)
+
+- `scripts/e2e/serve.mjs` answers every missing path with `200 index.html`, as the Workers SPA fallback does (verified live by the coordinator: `/data/streets/99/0/0.pbf` → 200 text/html). Before, every missing tile produced a Chromium "Failed to load resource: 404" console line that production never emits. Confirmed by reading the error lists: (a)'s SPA-fallback variant and all 60 place screens assert an empty collector and pass; the routed-404 variant still checks §9's silence.
+- `toggleBusRoutes` acts on the visible copy of the switch (desktop panel / phone sheet) and opens the legend's scope card when it is closed.
+- Names are DOM overlays (§6.1): (f), (h), (i) assert a rendered circle layer plus a shown `.station-label` / `.shopping-label`; (h) counts one feature although `detail-shopping-pin` and `-core` both draw it.
+- (c) runs on the West Gate Freeway screen (the CBD tile carries no `freeway` feature in the published set) and waits for every road kind to paint; (d) and (e) wait for the lazily loaded transit source; (e) and (g) check the thresholds at 12.51 and 14.51 because a camera landing a hair under a threshold does not draw a `minzoom` layer.
+- `overview.e2e.ts` (pre-existing): it took `status() === 200` for "the optional `central-city-context.geojson` is shipped"; under the SPA fallback a missing file is the page with 200, so the two tests now require a JSON content type — the same rule the app's fail-closed loader applies. The assertions themselves are unchanged.
+
+### R3-S2.6 Open items
+
+1. **Budget variance**: 6289 ms standalone against the 6 s bar (5624 and 5605 ms in the suite). Re-measure on the CI runner; if it holds, the main-content path (phase 3 now fetches `detail.json`) needs a look.
+2. **Firefox and WebKit** could not be exercised on this host (above). The gates are engine-neutral (DOM reads and the hook); the CI matrix is the arbiter.
+3. **Capture size**: desktop captures over 400 KB are stored at 0.75 scale; if full-size desktop PNGs are wanted, the budget or the format has to change.
+4. (j) allows the tile `water` layer over the bay and excludes everything else; on the published set the bay screen painted water only.
+
+## Round 4 (2026-12-30): the selected-label yield and the visual budget — orchestrator branch `orchestrator/centre-label-yield` on `main` `8593d7e` + `1865213`
+
+**Change.** Round-3 observation 1 is fixed: with a locality selected, its bold label is the user's locked focus, and the "Melbourne central city" centre label now takes another slot of its marker (at the real camera: the slot above) or hides when none is free — never the reverse. The yield is computed fresh in `CentreLabels` from the locality anchor's projection and the bold element's measured size (`selectedLabelRect`, `src/map/labelPlacement.ts`), never from the one-frame-old registry; the pass also re-runs directly on a selection that lands without a camera move. Unit tests and an e2e gate (`tests/e2e/overview.e2e.ts`, Melbourne selected at the locality band) pin it. Round-3 observation 2 is fixed the same round: `scripts/e2e/visual.mjs` now re-encodes an over-budget shot as a ≤256-colour palette PNG (sharp, a declared devDependency; the manifest records `quantizedFrom`), and `transition-390x844.png` ships at **181,082 bytes** against the 409,600-byte budget — the orchestrator's call on E's REQUEST: keep both the 400 KB rule (AGENT-RULES §4) and the 2× phone captures, and compress the one offender at the source (visually lossless for this map's flat fills; the white fade dithers cleanly; the in-page pixel sampling reads the raw capture before any re-encode, so the scenery classes are unchanged).
+
+**Gates on this branch (all run here, nothing carried over).**
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | 0 errors, 0 warnings |
+| `npm test` | 55 files, **711 passed**, 2 skipped (3 new `selectedLabelRect` unit tests) |
+| `npm run build` | exit 0 |
+| Chromium e2e `overview.e2e.ts`, desktop + phone | 30 passed (new: the Melbourne-selected collision gate) |
+| `node scripts/e2e/visual.mjs --port 4180` | **28 captured, 0 unavailable, 0 errors**; 31 files (28 states + 3 canvas-only overviews), 7.82 MB; `transition-390x844.png` 416,279 → **181,082 bytes** (`quantizedFrom` recorded); **0 budget failures** |
+
+**Resolved round-3 observations.** (1) The label collision — before/after evidence in `docs/progress/evidence/B-MAP-LAYERS/` (`r4-before/after-melbourne-selected-*`, the measured boxes beside each shot): the 21×15 px overlap is gone at 1280×800 and 390×844; the centre name sits above its marker; the full record is in `docs/progress/B-MAP-LAYERS.md` round 4. (2) `transition-390x844.png` 416,626 → 181,082 bytes after the palette re-encode; the set is 7.82 MB against the 10 MB limit.
+
+**Observations (not failures).** (1) The bold selected label still covers the centre marker dot at the CBD anchor (14×14, fully covered) — unchanged from round 3, by design: a highlighted locality label is placed unconditionally at its anchor, and the dot keeps its 44 px tap target (labels are `pointer-events: none`), so the marker still works. Hiding the dot under a selected label is a separate lane-B call for a future round. (2) `overview-390x844.png` (405 KB raw) is under the budget; should a future capture cross it, the same re-encode applies automatically and the manifest will say so. (3) Firefox and WebKit were not run in the sandbox; CI's matrix is the evidence for the new gate.
+
+### Round 4 addendum (2026-12-30): the CBD extent extended to Victoria Street — orchestrator branch `orchestrator/cbd-victoria-strip`
+
+**Change (owner direction, the CONTEXT-SOURCES §4 option 2).** The indicative CBD extent now includes the La Trobe–Victoria Street strip east of Elizabeth Street: a six-vertex polygon between six derived street junctions (Spencer × Flinders, Spencer × La Trobe, Elizabeth × La Trobe, Elizabeth × Victoria, Spring × Victoria, Spring × Flinders), 1.95 km² (was 1.74). A finding of the rebuild: the strip is a **wedge that tapers to a point** — the La Trobe and Victoria Street centrelines converge at Spring Street (their crossings sit metres apart on the ground; east of the junction the roadway is Victoria Parade), so the Victoria and Spring edges meet where the two streets do. The Queen Victoria Market's sheds west of Elizabeth Street stay outside (no derivable north-west corner there). The gates grew with the extent: the build must now contain the Old Melbourne Gaol and the Melbourne City Baths (both in the added strip) and exclude the Royal Exhibition Building (north of Victoria Street) beside the original eight landmark checks; the size gates were recalibrated to the measured edges (1860 m Flinders, 928 m La Trobe, 477 m Elizabeth, 1059 m Victoria, 900 m Spring, 939 m Spencer). `geometryStatus: "indicative_derived"`, the honesty fields, the "CBD" callout and the ±25 m uncertainty are unchanged; the callout's anchor (the area centroid) moved ~75 m north-east. Full record: `docs/CONTEXT-SOURCES.md` §4 (extension paragraph), source-log rows S14/S15, evidence `docs/progress/evidence/D-CONTEXT-DATA/osm-cbd-strip-streets-2026-12-29.json`.
+
+**Gates on this branch.** `npm run lint` 0 errors 0 warnings · `npm test` 55 files, 711 passed, 2 skipped (the §4.1 schema, honesty and containment gates all pass on the six-vertex extent) · `npm run build` exit 0 · the visual harness below.
+
+## Round 3 (2026-12-29): the CBD extent and its callout — orchestrator branch `orchestrator/cbd-label` on `main` `e798472`
+
+**Change.** `public/data/central-city-context.geojson` ships one `indicative_derived` Polygon — the Hoddle Grid between Spencer, Flinders, Spring and La Trobe Streets, derived from OpenStreetMap street centrelines (`scripts/context/build-cbd.mjs`; `docs/CONTEXT-SOURCES.md` §4). The callout now reads **"CBD"** and anchors to the polygon's area centroid. No application code changed; the gates run on the polygon branch they already contained.
+
+**Gates on this branch (all run here, nothing carried over).**
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | 0 errors, 0 warnings |
+| `npm test` | 47 files, **466 passed**, 1 skipped (Agent D's absent-file branch, now correctly inactive) |
+| `npm run build` | ok |
+| Playwright, `chromium-desktop` + `chromium-phone` | **75 passed, 3 skipped** — identity gate on the polygon branch (text = `name` "CBD", `data-geometry-kind="polygon"`, `data-geometry-status="indicative_derived"`), legend ("CBD — central-city overlay · Indicative derived extent"), overview overlap gate, callout contrast 11.48:1, budget |
+| `tests/context-data.test.ts` | polygon branch: Polygon, full §4.1 provenance, https source, retrieval date, naming (derived: `sourceName` says Indicative; label never official/statutory/gazetted), area < ½ of the City of Melbourne LGA, interior point inside the perimeter |
+| Builder gates (`build-cbd.mjs`, fail-closed) | corners on the mapped nodes of both streets; size 1.6–2.0 km × 0.75–1.05 km; 8 landmarks on the right side of the edges (contains Rialto Towers, Town Hall, Hotel Windsor; excludes Queen Victoria Market, Federation Square, Marvel Stadium, Parliament House, Old Treasury) |
+| Independent size check | Wikipedia "Hoddle Grid": total dimension 1,880 m; derived 1,860 m (Flinders) / 1,858 m (La Trobe) |
+| `docs/qa/*.png` + manifest | regenerated on this branch (28 captures) |
+
+**Measured callout.** "CBD" pill 41.3 × 18.9 px, white on `rgb(31, 58, 95)`, 11.5 px semibold, at 1280×800 overview (631, 329) beside the target marker; in the locality band the pill sits inside the tinted quadrilateral at its centroid. On 390×844: pill at (100, 392) directly under the marker.
+
+**Observations (not failures).** (1) When the suburb "Melbourne" is selected at the locality band, the bold selected label "Melbourne" touches the centre marker's own label "Melbourne central city" (`docs/qa/locality-inner-1280x800.png`, top of the grid). This exists on `main` without the new file — captured for comparison — where the long "Melbourne central city" callout pill piled onto the same labels as well; the short "CBD" label removes two of the three overlapping labels. A lane-B fix (centre label yields to the selected locality label, or hides at the locality band) is for the next round. (2) `scripts/e2e/visual.mjs` reports `transition-390x844.png` at 416,626 bytes against its 409,600-byte budget; the file is byte-identical to `main`'s, so this predates the round. (3) Firefox and WebKit were not run in the sandbox; CI's matrix is the evidence.
+
+## Round 2 — session 2 (2026-12-29): integrated pass on `integration/visual-fidelity` `98ae54f`
+
+**Tree:** `agent/e-qa-fidelity` = `main` `ed4de8e` + `0c6a432` + `98ae54f` (Agent B's PR #47, Agent C's PR #44, the orchestrator's lane-check join) merged without rebase, plus E's harness corrections (the Mercator inverse in `helpers.ts`; the a11y callout contrast measured against the pill's own background — both from Agent B's review) and this report. Every number below was measured on this tree in this session. Session 1's audit of the base tree follows in the next section, unchanged.
+
+### R2-S2.1 Environment
+
+Playwright 1.66.1 · Chromium **143.0.7499.4** (the sandbox build linked as the expected version) · **Firefox and WebKit not run** — no Firefox build is cached after the sandbox reset · server `scripts/e2e/serve.mjs` on port **4180** · sandbox shared with the other lanes (load averages noted with the budget runs).
+
+### R2-S2.2 Gates on the integrated tree
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — **159 files, 0 errors, 0 warnings** |
+| `npm test` | exit 0 — **47 files, 466 passed, 1 skipped, 0 failed** (D's own skip) |
+| `npm run build` | exit 0 — `index-D0fMLvNt.js` **400,438 bytes** (+3.9 KB vs the base: C's shell), `MapCanvas-DfdTKUVK.js` **1,094,960 bytes** (+6.1 KB: B's layers, lock markers, reset) |
+| `E2E_PORT=4180 npx playwright test --project=chromium-desktop --project=chromium-phone` | exit 1 — **74 passed, 3 skipped, 1 failed** (8.2 min). The failure is the budget gate at 6120 ms inside the parallel suite (R2-S2.3). The skips are by design (phone targets on desktop, the budget on desktop, the station drag on phones). **Every scenery, palette, lock-marker, reset, reduced-motion and overlap gate passes on both projects.** |
+| budget gate ×3, run alone (`tests/e2e/budget.e2e.ts --project=chromium-phone`) | **5757 ms (pass) · 6263 ms (fail) · 7187 ms (fail)** against 6000 ms; 1-min load average before each run 0.61 / 0.86 / 1.04 (1.65 after), 2 CPUs. Agent B measured 5669–6292 ms for this build in the same sandbox and 5559–6278 ms on the base; the previous round measured 5467–5600 ms on an idle sandbox. The gate sits at this sandbox's noise floor — CI is the authority. |
+| `node scripts/e2e/visual.mjs --port 4180` | **28 captured, 0 unavailable, 0 errors**; 31 files (28 states + 3 canvas-only overviews), 8.34 MB. **One evidence-budget failure:** `transition-390x844.png` is 416,626 bytes against the 400 KB limit (`orchestrator/AGENT-RULES.md` §4) — the richer palette; a lossless recompression was tried and saves only 1 %, so the file is kept as captured and the limit is the orchestrator's call (REQUEST). |
+| Firefox both projects / WebKit | **not run** (no Firefox build; WebKit cannot launch here — missing system libraries, previous round) |
+
+### R2-S2.3 Pixel samples at the overview (canvas-only capture; `tests/e2e/scenery.e2e.ts`, `docs/qa/manifest.json` → `scenery`)
+
+| Sample | 1280×800 (z 9.34) | 1024×768 (z 8.78) | 390×844 (z 8.20) | on `main` (session 1) |
+|---|---|---|---|---|
+| Port Phillip Bay [144.95, −38.30] — median, blue share | `#cfe2f5` · 100 % | `#cfe2f5` · 100 % | `#cfe2f5` · 100 % | `#ffffff` · 0 % |
+| Royal Park footprint — green share | 49 % | 51 % | 37 % | 0 % |
+| Regional context [144.72, −37.40] — median, levels below white | `#f0f2f5` · 15 | `#f0f2f5` · 15 | `#f0f2f5` · 15 | `#ffffff` · 0 |
+| Active land [144.75, −37.55] — median, levels below white | `#f5f4ec` · 19 | `#f5f4ec` · 19 | `#f5f4ec` · 19 | `#f4f6f8` · 11 |
+| After flying to Parkville — green share of the central window | 4.4 % | — | 6.7 % | 0 % |
+
+(Levels below white = 255 minus the lowest channel of the median pixel, the manifest's `belowWhite`; session 1 quoted the blue channel alone, 10.)
+
+### R2-S2.4 Contrast (computed styles against painted fills; `tests/e2e/palette.e2e.ts`, `tests/e2e/a11y.e2e.ts`)
+
+| Text | Land `#f5f4ec` | Water `#cfe2f5` | Park `#cfe6c4` | Regional `#eef0f3` | Other |
+|---|---|---|---|---|---|
+| Council `#1d2f4e` (semibold 600, 13 / 12 px) | 12.13 | 10.10 | 10.05 | 11.72 | — |
+| Locality `#585e6a` (500, 11.5 px) | 5.90 | 4.92 | 4.89 | 5.70 | — |
+| Centre label `#3a3a3c`-family | 10.29 | — | — | 9.94 | 11.35 on white |
+| Callout — white on its navy pill `rgb(31, 58, 95)` | — | — | — | — | **11.48** |
+| Lock caption `#5c6270` | — | — | — | 5.35 (B's `theme.test.ts`) | 6.11 on white; 6.0:1 on its 92 % white pill (measured in the gate) |
+
+The regional column is the darker of the painted tone and the legend swatch (the swatch `#eef0f3`). Locality labels: B moved the amendment's `#5c6270` to `#585e6a` because the former measured 4.43:1 on the selection tint.
+
+### R2-S2.5 New controls and the R3 re-check
+
+- **Lock markers:** 2 visible at 1280×800 (Mitchell `lga-346`, Macedon Ranges `lga-339`), 1 at 390×844; `role="img"`, accessible name "Outside current MVP coverage", caption "Outside MVP coverage" on a 144×19 px white pill; each unprojects (with the corrected Mercator inverse) outside the perimeter and inside a regional LGA; no transition > 50 ms under reduced motion.
+- **Reset button "Metropolitan view":** 44×44 px at both sizes; after zooming to the locality band it restores the opening scale exactly (459.836 px/° at 1280×800, 209.328 px/° at 390×844) and the perimeter box back inside the §5.4 paddings (380–1184 × 99–739 at 1280×800; 12–378 × 271–563 at 390×844).
+- **R3 (phone pill over the Box Hill / Ringwood dots): does not reproduce.** 32 visible overlays, 0 overlapping pairs at 390×844 (48 / 0 at 1280×800); the capture `docs/qa/overview-390x844.png` shows both dots beside the pill.
+- **Council labels:** 31 at 1280×800 (B's leader lines for the small inner LGAs), 24 at 1024×768, 18 at 390×844; every visible council label is `is-dim` at the transition band (17 / 25 / 4).
+
+### R2-S2.6 Compliance matrix
+
+`docs/SPEC-COMPLIANCE.md`, re-scored from this run: **157 rows — 129 pass, 19 partial, 0 fail, 9 blocked** (session 1 on the base tree: 100 / 39 / 9 / 9). The blocked rows all trace to `docs/CONTEXT-SOURCES.md` §4–§5 (Hoddle Grid outline, precincts). The partial rows name what is approximated or not gated: label-anchor placement end to end, deterministic placement, "equal weight" judgement, locality size rule, hover priority, callout wording without an outline, the Cloverton omission, double-click zoom, the automated-only WCAG subset, methodology accuracy against live sources, and the browser/budget gates not verifiable in this sandbox.
+
+### R2-S3 CI cross-browser (promotion PR #48, run 52432512367) and the harness fix
+
+**What CI ran on PR #48** (`integration/visual-fidelity` `e79e535`, six Playwright projects under `xvfb-run`; the budget is a separate job and was skipped because the matrix failed): **213 passed, 7 failed, 1 flaky, 7 skipped.**
+
+| Engine (desktop + phone) | Result on PR #48 | Cause (from the failure screenshots) |
+|---|---|---|
+| Chromium | all passed | — |
+| WebKit | 6 failures — `palette.e2e.ts` ×3 on each size (label contrast / land distinct, perimeter tone at vertices, lock markers legible on the regional tone); 1 flaky (passed on retry) — `flyto.e2e.ts:120` "clicking a suburb that is already fully in view does not move the map" (desktop) | the **overview canvas was blank at capture time** — pure white at Royal Park's window (672/672 px) while every DOM overlay was already placed; the zoomed-in Carlton view in the fly-to capture paints normally. WebKit on the CI runner's software GL paints the overview later than the gates' fixed settle wait. The fly-to drift was 0.043 px between `before` and `after` reads. |
+| Firefox | 1 failure — `palette.e2e.ts:233` reset "restores the opening scale (within 1 %)" (phone, 2.2 % off) | the camera had not settled when the opening scale was read (sparse frames under software GL) |
+
+**Harness fix (this commit; E cannot run WebKit or Firefox locally — the sandbox has no Firefox build and WebKit lacks system libraries — so CI is the evidence for these engines):**
+
+- `helpers.waitForPaintedCanvas` — polls a canvas patch every 250 ms for up to 30 s until fewer than half of its pixels are pure white (a projected land point at the overview, the central window after the Parkville flight); on timeout it **fails, naming the engine and the sampled colour** — never a silent skip. Used before every pixel sample in `scenery.e2e.ts` and `palette.e2e.ts`.
+- `helpers.waitForScenery` — polls the bay sample until it is blue (30 s), same failure message; the scenery lands in a later phase than the land.
+- `helpers.stableProjection` — the fitted scale must agree across three fits 500 ms apart; used for the opening and post-reset reads of the reset gate (tolerance unchanged at 1 %).
+- `flyto.e2e.ts` "already fully in view" — "idle" is three identical label-transform reads 400 ms apart before `before` and before `after`; the comparison tolerates **0.5 px** on each axis (documented in the test: WebKit re-projects an unmoved camera with a few hundredths of a pixel of float drift; a real move displaces the label by at least a pixel).
+
+**Local re-run after the fix (Chromium 143.0.7499.4, desktop + phone, port 4180):** `npm run lint` 159 files, 0 errors, 0 warnings · `E2E_PORT=4180 npx playwright test --project=chromium-desktop --project=chromium-phone` — **75 passed, 3 skipped, 0 failed** (8.3 min; the budget gate inside the suite: 5930 ms, load average 2.61 at the end). WebKit and Firefox: **not run locally** — the CI run of the follow-up PR is their evidence.
+
+### R2-S2.7 Open items for the orchestrator
+
+1. **Budget gate:** 1 of 3 standalone runs under 6 s in this sandbox (5757 / 6263 / 7187 ms). Same build, same sandbox, B: 5669–6292 ms. Decide on CI's number.
+2. **Evidence limit:** `docs/qa/transition-390x844.png` is 416,626 bytes (limit 409,600). Raise the limit for the 2× phone captures, or accept 1× captures for the phone (`scale: "css"`).
+3. **Browser gates:** Firefox and WebKit not run locally this session; CI is the only evidence for them.
+
+---
+
+## Round 2 — session 1 (2026-12-29): regression gates and the compliance audit on the base tree
+
+**Tree:** `agent/e-qa-fidelity` at the commit of this report = `main` `ed4de8e` + the round-2 brief `0c6a432`. Agents B and C had not merged; the new gates below are built to fail on this tree and to pass on the integrated one. Every number here was measured on this tree in this session.
+
+### R2.1 Environment
+
+Playwright 1.66.1 · Chromium **143.0.7499.4** (the sandbox build linked as the expected version) · Firefox and WebKit **not run** this session (session 2) · server `scripts/e2e/serve.mjs` on port **4180** · sandbox shared with Agent B's lane, which ran its own Playwright suite at the same time (load average 4.8 on 2 CPUs during the budget runs — see R2.4).
+
+### R2.2 The regression, as measured (the reason for this round)
+
+`src/map/style.ts` registers no `water` or `parks` source; `buildStyle()` adds their layers; MapLibre rejects the whole diffed style (`Error: layers[8]: source "water" not found`). The DOM-hook gates of the previous round stayed green because labels, callouts and markers are React overlays, not canvas. The new gates look at the canvas (`tests/e2e/scenery.e2e.ts`; method and tolerances in §9):
+
+| Reading at the overview (1280×800 / 1024×768 / 390×844) | `main` (this tree) | calibration build¹ |
+|---|---|---|
+| Port Phillip Bay [144.95, −38.30] — median of a 9×9 patch | `#ffffff` · 0 % blue | `#dce7f2` · 100 % blue |
+| Royal Park footprint (projected bbox of the shipped polygon) — green share | **0 %** | 49 % / — / 37 % |
+| Regional context [144.72, −37.40] (Macedon Ranges, 9 km north of the perimeter) — levels below white | **0** (`#ffffff`) | 15 |
+| Active land [144.75, −37.55] — levels below white | 11 (`#f4f6f8`) | 11 |
+| After flying to Parkville (locality band) — green share of the central window | **0 %** | 4.4 % / — / 6.7 % |
+
+¹ `main` plus the two source registrations, built in a scratch copy for calibration only — never committed, not a product claim. Same readings are in `docs/qa/manifest.json` (`scenery` on every overview capture, this tree).
+
+Two calibration facts the brief's coordinates needed: the brief's Royal Park point ≈ [144.955, −37.781] lies in a **hole** of the shipped polygon (nearest park vertex 36 m) and under the "Melbourne" council label at the desktop overview, so the gate samples the park's deepest interior point [144.95305, −37.78451] (360 m from every edge); and the brief's "Mitchell ≈ [144.72, −37.40]" is inside **Macedon Ranges Shire** in `regional-context-lgas.geojson` (Mitchell Shire lies east of 144.87 at that latitude) — the gate verifies the point against the shipped polygons and names the shire it finds.
+
+### R2.3 Gates on this tree
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — **149 files, 0 errors, 0 warnings** |
+| `npm test` | exit 0 — **44 files, 403 passed, 1 skipped, 0 failed** (D's own skip) |
+| `npm run build` | exit 0 — `index-CL328e7K.js` 396,532 bytes, `MapCanvas-CBuOGZmz.js` 1,088,814 bytes (unchanged product code) |
+| `E2E_PORT=4180 npx playwright test --project=chromium-desktop --project=chromium-phone` | exit 1 — **63 passed, 3 skipped, 12 failed** (9.1 min). Expected until Agent B's PR merges: scenery ×4 (bay white, park 0 green, regional white), painted-fill contrast ×2 (no park fill to measure), reset button ×2 and reduced motion with the new controls ×2 (button "Metropolitan view" absent), overview overlap on the phone ×1 (**product finding R3**, see R2.5). The twelfth failure is the budget gate (R2.4). |
+| budget gate ×3, run alone (`tests/e2e/budget.e2e.ts --project=chromium-phone`) | **8225 / 9699 / 9561 ms — fail** against 6000 ms, with Agent B's Playwright suite running on the same 2 CPUs (load average 4.8). The previous round measured 5467–5600 ms for the same product code on an idle sandbox; the two numbers are not comparable. Re-measure on an idle sandbox or CI in session 2. |
+| `node scripts/e2e/visual.mjs --port 4180` | **28 captured, 0 unavailable, 0 errors** — 31 files (28 states + 3 canvas-only overviews), 5.93 MB, largest 324,199 bytes; the manifest carries the scenery readings (§R2.2) |
+
+### R2.4 What the new gates check
+
+- `tests/e2e/scenery.e2e.ts` — overview: bay blue-dominant, Royal Park footprint ≥ 20 % green, regional tone ≥ 4 levels below white and neither water nor park, active land neither water nor park, **no MapLibre style error in the console**; every request of the opening comes from the site's own host; locality band: ≥ 1 % park-green after flying to Parkville.
+- `tests/e2e/palette.e2e.ts` — council and locality labels ≥ 4.5:1 against the painted land, water, park and regional fills (the regional fill is the darker of the painted tone and the legend swatch); council labels semibold and larger, locality labels lighter and smaller; land ≥ 8 levels below white; the perimeter painted in the legend's tone at vertices of the shipped boundary; lock markers ≤ 3, named "Outside current MVP coverage", outside active coverage, on a regional LGA, ≥ 4.5:1 on white and the regional tone; the reset button "Metropolitan view" restores the opening fit within 1 % and keeps the perimeter inside the §5.4 paddings; reduced motion: no transition on the zoom buttons, lock markers or reset, no overlay animation after a reset.
+- `tests/e2e/overview.e2e.ts` — new: no two of council labels, callout, centre labels and marker dots overlap at the overview; no two locality labels overlap in inner Melbourne.
+- `scripts/e2e/visual.mjs` — the manifest records the scenery readings and writes a canvas-only overview capture per viewport.
+- `docs/SPEC-COMPLIANCE.md` — 157 rows (§8, §9, §10, §14, UI-UX-LAWS §2–§8): 100 pass, 39 partial, 9 fail, 9 blocked on this tree.
+
+### R2.5 Findings for the orchestrator
+
+1. **R1 — the regression** (above). Agent B's deliverable 1 (register the sources + a unit test that every layer references an existing source) closes it; the scenery gates then turn green.
+2. **R3 — product defect on `main`, phone overview:** at 390×844 the "Melbourne central city" pill (143×21 px) fully covers the Box Hill and Ringwood marker dots (10×10 px). Desktop: 0 overlapping pairs. Gate: `overview.e2e.ts › at the overview no council label, callout, centre label or marker dot overlaps another` (phone project fails).
+3. **R4 — pending controls:** no lock markers, no "Metropolitan view" button on this tree; their gates fail with the literal names they look for.
+4. **Station dots** are not pixel-gated: they paint only from zoom 14 and no public camera move frames the CBD grid deterministically at that zoom (East Melbourne's flight leaves the grid under the panel, Melbourne's under the header — measured). They ride in the same style update as the water and parks, so the bay gate fails whenever that update is rejected; `stations.e2e.ts` covers the label gate at zoom ≥ 15.5.
+5. The brief's sample coordinates needed the two corrections in R2.2.
+
+---
+
+## Session 2 — integrated pass (geographic-integrity round, kept for comparison) Final numbers come from `agent/e-qa` with `origin/integration/geographic-integrity` at `20122d5` (PR #42, Agent B's polish round) merged in (`20ff94e`) plus the gate adaptations `24dd5f8`. Every number below was measured on that tree in this session; nothing is claimed that was not run.
 
 ## 1. Environment
 
@@ -93,7 +373,7 @@
 2. **Phone locality density**: 5 locality labels in inner Melbourne at the locality band on 390×844 (25 on desktop; the legacy opening showed 19). §7 sets no phone floor; recorded for B's calibration.
 3. **Lint warning** in `src/layers/precincts/Labels.tsx:11` (unused `useEffect`) — Agent B.
 4. **WebKit** is unverified locally; CI's WebKit projects are the only evidence.
-5. The callout is a **point anchor** this round; the Hoddle Grid outline stays blocked as documented by Agent D.
+5. The callout is a **point anchor** this round; the Hoddle Grid outline stays blocked as documented by Agent D. *(Superseded in round 3: an indicative derived extent ships and the callout is a polygon callout — see the round-3 section above.)*
 
 ## 8. Superseded legacy assertions (unchanged from session 1)
 
@@ -109,3 +389,17 @@
 ## 9. Tolerances and operational definitions
 
 Unchanged from session 1: perimeter tolerance 100 m; perimeter = union of the 31 LGAs (area 0.5 %, bbox 1e-4°, vertex containment, mapshaper re-dissolve 1 %); fringe = `suburbId` + BASELINE §6 `vicnamesId`; `wallan`/`kilmore`/`seymour` absent; retrieval dates real, ≥ 2026-01-01, ≤ UTC today + 1 day; `sourceDate` `YYYY-MM` or `YYYY-MM-DD`; existing centres inside-or-within 1 km; a shipped CBD outline < 50 % of the Melbourne LGA; contrast 4.5:1; "visible" = not `display:none` / `visibility:hidden` / opacity 0, with a box.
+
+Added in round 2 (`tests/e2e/scenery.e2e.ts`, `tests/e2e/palette.e2e.ts`, `scripts/e2e/lib/dom.mjs`):
+
+- **Projection.** Fitted from the visible `.centre-marker[data-centre-id]` boxes (centred on the strategic-centres points) — `x` linear in longitude, `y` linear in the Mercator ordinate of latitude, least squares over ≥ 3 markers; residuals must be ≤ 1 CSS px (measured ≤ 0.0001), and each marker's box centre must agree with its authored `translate(…px, …px)` within 1 px. Screenshot pixels are mapped by the screenshot's own size over `window.innerWidth/Height` (2× on the emulated phone).
+- **Pixel classes** (device pixel, RGB): white = every channel ≥ 252; dark = every channel < 120; blue = b > r + 10 and b ≥ g; green = g > r + 8 and g > b + 8; other = the rest. Blue/green hold for water `#dce7f2` / `#cfe2f5` and park `#d5e8cf` / `#cfe6c4` and reject land `#f4f6f8` / `#f5f4ec` and regional `#eef0f3`.
+- **Bay:** median of a 9×9 CSS-px patch at [144.95, −38.30] (inside the shipped "Port Phillip Bay" polygon) is blue, and ≥ 80 % of the patch is blue (measured 100 %).
+- **Park at the overview:** the window is the ROYAL PARK polygon's geographic bbox projected through the fitted projection plus 1 px; ≥ 20 % of its pixels green (measured 49 % desktop, 37 % phone).
+- **Park at the locality band:** after the Parkville selection flight and the stop in the locality band, ≥ 1 % of the central window (40–75 % of the width, 25–75 % of the height) is green (measured 4.4 % / 6.7 %).
+- **Regional:** median of a 9×9 patch at [144.72, −37.40] (Macedon Ranges, 9 km outside the perimeter) at least 4 levels below white in some channel (measured 15), and neither blue nor green.
+- **Land:** median of a 9×9 patch at [144.75, −37.55] (Hume, no park or water there) neither blue nor green; distinct from the canvas = at least 8 levels below white (measured 11 on `#f4f6f8`; the amendment's `#f5f4ec` gives 19).
+- **Perimeter:** at outer-ring vertices of the shipped perimeter that fall in the free canvas, the most frequent colours of a 5×5 patch include one within 24 levels per channel of the legend's perimeter swatch (`border-top-color` of `.u-swatch-perimeter`); at least half the sampled vertices.
+- **Contrast:** label colours from computed styles; fills from the painted canvas (bay median, Royal Park's dominant green, regional and land medians) and the regional legend swatch — the darker of the two regional tones is the worst case; WCAG 2.x relative luminance, ≥ 4.5:1.
+- **Overlap:** two visible overlay boxes overlap when they intersect by more than 1 px on both axes; markers are compared by their visible dot (`.centre-marker-dot`), not their 44 px tap target.
+- **Reset:** the opening scale (CSS px per degree of longitude from the fitted projection) returns within 1 %, and the projected perimeter bbox lies inside the interface-free canvas (desktop 380 / 70 / 32 px, phone 110 / 120 px).

@@ -1,0 +1,44 @@
+{
+  "suburbId": "lynbrook",
+  "guideLine": {
+    "status": "draft",
+    "value": "VicUrban estate from 1994 with a lake and wetlands, 36 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Lynbrook,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Lynbrook Village, takeaway eateries",
+      "source": "https://en.wikipedia.org/wiki/Lynbrook,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "VicUrban planned estate",
+      "source": "https://en.wikipedia.org/wiki/Lynbrook,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Lynbrook station, Cranbourne line",
+      "source": "https://en.wikipedia.org/wiki/Lynbrook,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Banjo Paterson Park",
+      "source": "https://en.wikipedia.org/wiki/Lynbrook,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Lake and wetlands",
+      "source": "https://en.wikipedia.org/wiki/Lynbrook,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

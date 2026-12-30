@@ -1,0 +1,44 @@
+{
+  "suburbId": "keilor",
+  "guideLine": {
+    "status": "draft",
+    "value": "Historic river-basin township, an 1850s stop on the road to the Bendigo goldfields",
+    "source": "https://en.wikipedia.org/wiki/Keilor,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Heritage-listed Keilor Hotel",
+      "source": "https://en.wikipedia.org/wiki/Keilor,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Residential; riverside market gardens",
+      "source": "https://en.wikipedia.org/wiki/Keilor,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Calder Freeway; bus 476",
+      "source": "https://en.wikipedia.org/wiki/List_of_bus_routes_in_Melbourne",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Overnewton Castle, gold-rush stopover",
+      "source": "https://en.wikipedia.org/wiki/Keilor,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Iron and trestle bridges",
+      "source": "https://en.wikipedia.org/wiki/Keilor,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

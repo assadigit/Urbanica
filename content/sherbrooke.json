@@ -1,0 +1,44 @@
+{
+  "suburbId": "sherbrooke",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small bush locality whose Sherbrooke Forest rainforest shelters mountain ash and lyrebirds",
+    "source": "https://en.wikipedia.org/wiki/Sherbrooke,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Alfred Nicholas Gardens",
+      "source": "https://www.victorianplaces.com.au/sherbrooke-and-sherbrooke-shire",
+      "date": "2026-12-30"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Forest locality, heritage houses",
+      "source": "https://en.wikipedia.org/wiki/Sherbrooke,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Sherbrooke Road bus 694",
+      "source": "https://venturabus.com.au/live-tracking",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Sherbrooke Forest, Burnham Beeches",
+      "source": "https://en.wikipedia.org/wiki/Sherbrooke,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Sherbrooke Falls, lyrebird habitat",
+      "source": "https://en.wikipedia.org/wiki/Sherbrooke,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

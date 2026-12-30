@@ -1,0 +1,44 @@
+{
+  "suburbId": "kilsyth",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb 32 km east, on cleared former orchard land with Canterbury Road industry",
+    "source": "https://en.wikipedia.org/wiki/Kilsyth,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Churinga, Kilsyth shopping centres",
+      "source": "https://en.wikipedia.org/wiki/Kilsyth,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Residential suburb, industrial area",
+      "source": "https://www.victorianplaces.com.au/kilsyth-and-kilsyth-south",
+      "date": "2026-12-30"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; bus 690",
+      "source": "https://venturabus.com.au/live-tracking",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Kilsyth Cobras basketball",
+      "source": "https://en.wikipedia.org/wiki/Kilsyth,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Elizabeth Bridge Reserve lake",
+      "source": "https://en.wikipedia.org/wiki/Kilsyth,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

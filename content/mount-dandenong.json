@@ -1,0 +1,44 @@
+{
+  "suburbId": "mount-dandenong",
+  "guideLine": {
+    "status": "draft",
+    "value": "Elevated township on Mount Dandenong where light snowfalls occur most years",
+    "source": "https://en.wikipedia.org/wiki/Mount_Dandenong",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Small shops, several restaurants",
+      "source": "https://www.victorianplaces.com.au/mount-dandenong",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Elevated residential township",
+      "source": "https://en.wikipedia.org/wiki/Mount_Dandenong",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 694 to Belgrave",
+      "source": "https://en.wikipedia.org/wiki/List_of_bus_routes_in_Melbourne",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Snowfalls, Burkes Lookout",
+      "source": "https://en.wikipedia.org/wiki/Mount_Dandenong",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "4-6°C cooler than Melbourne",
+      "source": "https://en.wikipedia.org/wiki/Mount_Dandenong",
+      "date": "2026-12-29"
+    }
+  }
+}

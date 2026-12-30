@@ -1,0 +1,44 @@
+{
+  "suburbId": "wesburn",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural township along the Warburton Highway, formerly named West Warburton",
+    "source": "https://en.wikipedia.org/wiki/Wesburn",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Pub and small shops",
+      "source": "https://en.wikipedia.org/wiki/Wesburn",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Narrow residential strip",
+      "source": "https://en.wikipedia.org/wiki/Wesburn",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Warburton–Chirnside Park bus",
+      "source": "https://en.wikipedia.org/wiki/Wesburn",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Warburton Trail",
+      "source": "https://en.wikipedia.org/wiki/Wesburn",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Wesburn Recreation Reserve",
+      "source": "https://en.wikipedia.org/wiki/Wesburn",
+      "date": "2026-12-29"
+    }
+  }
+}

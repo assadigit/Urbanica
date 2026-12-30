@@ -1,0 +1,44 @@
+{
+  "suburbId": "lang-lang",
+  "guideLine": {
+    "status": "draft",
+    "value": "Farming and rodeo town just off the South Gippsland Highway, 73 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Lang_Lang,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Easter Monday rodeo; golf",
+      "source": "https://en.wikipedia.org/wiki/Lang_Lang,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Village; beef, dairy farms",
+      "source": "https://en.wikipedia.org/wiki/Lang_Lang,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "V/Line road coach",
+      "source": "https://en.wikipedia.org/wiki/Lang_Lang,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Holden Vehicle Proving Ground",
+      "source": "https://en.wikipedia.org/wiki/Lang_Lang,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Near Bass Highway junction",
+      "source": "https://en.wikipedia.org/wiki/Lang_Lang,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "quandong",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality west of Melbourne sharing its name with edible native bush fruits",
+    "source": "https://en.wikipedia.org/wiki/Quandong,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "No residents recorded 2021",
+      "source": "https://en.wikipedia.org/wiki/Quandong,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality, City of Wyndham",
+      "source": "https://en.wikipedia.org/wiki/Quandong,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Edible bush fruit namesake",
+      "source": "https://en.wikipedia.org/wiki/Quandong,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Zero population, 2021 census",
+      "source": "https://en.wikipedia.org/wiki/Quandong,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

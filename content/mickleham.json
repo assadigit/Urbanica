@@ -1,0 +1,44 @@
+{
+  "suburbId": "mickleham",
+  "guideLine": {
+    "status": "draft",
+    "value": "Australia's fastest-growing suburb on Mickleham Road, with new estates spreading beyond the urban boundary",
+    "source": "https://en.wikipedia.org/wiki/Mickleham,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Parkland and walking trails",
+      "source": "https://www.victorianplaces.com.au/mickleham",
+      "date": "2026-12-30"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New estates under development",
+      "source": "https://en.wikipedia.org/wiki/Mickleham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 525, Craigieburn–Donnybrook",
+      "source": "https://en.wikipedia.org/wiki/List_of_Melbourne_bus_routes",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Post Entry Quarantine Facility",
+      "source": "https://en.wikipedia.org/wiki/Mickleham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Mickleham Forest Park",
+      "source": "https://www.victorianplaces.com.au/mickleham",
+      "date": "2026-12-29"
+    }
+  }
+}

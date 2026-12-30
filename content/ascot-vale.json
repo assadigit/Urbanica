@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Union Road strip shops",
+      "source": "https://www.victorianplaces.com.au/ascot-vale",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Boom-era brick, weatherboard cottages",
+      "source": "https://www.victorianplaces.com.au/ascot-vale",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

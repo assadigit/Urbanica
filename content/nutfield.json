@@ -1,0 +1,44 @@
+{
+  "suburbId": "nutfield",
+  "guideLine": {
+    "status": "draft",
+    "value": "Sparsely populated Nillumbik locality, 30 km north-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Nutfield,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "158 residents, Nillumbik locality",
+      "source": "https://en.wikipedia.org/wiki/Nutfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality of 158 residents",
+      "source": "https://en.wikipedia.org/wiki/Nutfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Poplar Cottage",
+      "source": "https://vhd-dr.heritage.vic.gov.au/places/64137",
+      "date": "2026-12-30"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Post office closed 1964",
+      "source": "https://en.wikipedia.org/wiki/Nutfield,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

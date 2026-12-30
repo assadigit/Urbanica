@@ -1,0 +1,44 @@
+{
+  "suburbId": "balnarring-beach",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small town of holiday homes, camping grounds and caravan parks, 2 km south of Balnarring",
+    "source": "https://en.wikipedia.org/wiki/Balnarring_Beach",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "General store, picnic facilities",
+      "source": "https://en.wikipedia.org/wiki/Balnarring_Beach",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Holiday homes, camping grounds",
+      "source": "https://en.wikipedia.org/wiki/Balnarring_Beach",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "The Naz Beach nickname",
+      "source": "https://en.wikipedia.org/wiki/Balnarring_Beach",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Most services in Balnarring",
+      "source": "https://en.wikipedia.org/wiki/Balnarring_Beach",
+      "date": "2026-12-29"
+    }
+  }
+}

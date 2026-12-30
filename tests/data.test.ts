@@ -6,9 +6,7 @@
  * (src/core/contracts.ts `DATA`, docs/SPEC.md "Data" and "Technology":
  * files under 25 MiB, credited sources).
  */
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import Pbf from "pbf";
-import { VectorTile } from "@mapbox/vector-tile";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { DATA, rentData } from "../src/core/contracts";
 
@@ -88,6 +86,18 @@ describe("rent", () => {
 		expect(result.success).toBe(true);
 	});
 
+	it("gives every rent index a plausible value (metro = 100)", () => {
+		if (!existsSync(file(DATA.rent))) return;
+		const rent = read(DATA.rent) as { suburbs: Record<string, { index?: number }> };
+		for (const [id, entry] of Object.entries(rent.suburbs)) {
+			if (entry.index === undefined) continue;
+			/* Melbourne rows sit between roughly 70 and 160 of the metro mean;
+			   anything outside that means a refresh mis-matched a row. */
+			expect(entry.index, `${id} rent index`).toBeGreaterThan(40);
+			expect(entry.index, `${id} rent index`).toBeLessThan(200);
+		}
+	});
+
 	it("only lists suburbs the map knows", () => {
 		if (!existsSync(file(DATA.rent))) return;
 		const known = new Set(
@@ -101,53 +111,3 @@ describe("rent", () => {
 	});
 });
 
-describe("street tiles", () => {
-	const metadata = read(`${DATA.streets}/metadata.json`) as {
-		layer: string;
-		bounds: number[];
-		minzoom: number;
-		maxzoom: number;
-		tiles: number;
-	};
-
-	it("metadata describes the tiles on disk", () => {
-		expect(metadata.layer).toBe("streets");
-		expect(metadata.bounds).toHaveLength(4);
-		expect(metadata.minzoom).toBeLessThanOrEqual(metadata.maxzoom);
-		let files = 0;
-		for (let z = metadata.minzoom; z <= metadata.maxzoom; z++) {
-			for (const x of readdirSync(file(`${DATA.streets}/${z}`)).filter((d) =>
-				/^\d+$/.test(d),
-			)) {
-				files += readdirSync(file(`${DATA.streets}/${z}/${x}`)).filter((f) =>
-					f.endsWith(".pbf"),
-				).length;
-			}
-		}
-		expect(files).toBe(metadata.tiles);
-	});
-
-	it("every tile decodes with the streets source layer and class property", () => {
-		for (let z = metadata.minzoom; z <= metadata.maxzoom; z++) {
-			for (const x of readdirSync(file(`${DATA.streets}/${z}`)).filter((d) =>
-				/^\d+$/.test(d),
-			)) {
-				for (const y of readdirSync(file(`${DATA.streets}/${z}/${x}`)).filter((f) =>
-					f.endsWith(".pbf"),
-				)) {
-					const tile = new VectorTile(
-						new Pbf(readFileSync(file(`${DATA.streets}/${z}/${x}/${y}`))),
-					);
-					const layer = tile.layers[metadata.layer];
-					expect(layer).toBeDefined();
-					expect(layer.length).toBeGreaterThan(0);
-					for (let i = 0; i < layer.length; i++) {
-						expect(
-							typeof layer.feature(i).properties.class,
-						).toBe("string");
-					}
-				}
-			}
-		}
-	});
-});

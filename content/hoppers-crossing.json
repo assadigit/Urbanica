@@ -1,0 +1,44 @@
+{
+  "suburbId": "hoppers-crossing",
+  "guideLine": {
+    "status": "draft",
+    "value": "Large established suburb on the Werribee line, home to Pacific Werribee shopping centre",
+    "source": "https://en.wikipedia.org/wiki/Hoppers_Crossing",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shopping centres, fast food",
+      "source": "https://en.wikipedia.org/wiki/Hoppers_Crossing",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Urban-fringe residential suburb",
+      "source": "https://en.wikipedia.org/wiki/Hoppers_Crossing",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Werribee line; buses",
+      "source": "https://en.wikipedia.org/wiki/Hoppers_Crossing",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Pacific Werribee shopping centre",
+      "source": "https://en.wikipedia.org/wiki/Hoppers_Crossing",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Federation Trail to Brooklyn",
+      "source": "https://en.wikipedia.org/wiki/Hoppers_Crossing",
+      "date": "2026-12-29"
+    }
+  }
+}

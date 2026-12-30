@@ -1,0 +1,44 @@
+{
+  "suburbId": "frankston-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Former Housing Commission estate beside the Pines Flora and Fauna Reserve",
+    "source": "https://en.wikipedia.org/wiki/Frankston_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Pines Forest Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Frankston_North",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Housing Commission brick veneers",
+      "source": "https://en.wikipedia.org/wiki/Frankston_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No rail; buses only",
+      "source": "https://en.wikipedia.org/wiki/Frankston_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "The Pines; pine-plantation estate",
+      "source": "https://en.wikipedia.org/wiki/Frankston_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Trig Point bay views",
+      "source": "https://en.wikipedia.org/wiki/Frankston_North",
+      "date": "2026-12-29"
+    }
+  }
+}

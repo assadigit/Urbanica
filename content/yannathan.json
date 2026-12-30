@@ -1,0 +1,44 @@
+{
+  "suburbId": "yannathan",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality 75 km south-east of Melbourne in the Shire of Cardinia",
+    "source": "https://en.wikipedia.org/wiki/Yannathan,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Public hall, Union church",
+      "source": "https://www.victorianplaces.com.au/yannathan",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality",
+      "source": "https://en.wikipedia.org/wiki/Yannathan,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "1890 Union church",
+      "source": "https://www.victorianplaces.com.au/yannathan",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Recreation reserve, tennis courts",
+      "source": "https://www.victorianplaces.com.au/yannathan",
+      "date": "2026-12-29"
+    }
+  }
+}

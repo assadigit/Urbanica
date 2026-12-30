@@ -1,0 +1,44 @@
+{
+  "suburbId": "deanside",
+  "guideLine": {
+    "status": "draft",
+    "value": "New gazetted-2017 suburb with the historic Deanside Homestead Complex",
+    "source": "https://en.wikipedia.org/wiki/Deanside",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Agricultural and archaeological history",
+      "source": "https://en.wikipedia.org/wiki/Deanside",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Developing new suburb",
+      "source": "https://en.wikipedia.org/wiki/Deanside",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 456, 464; car-reliant",
+      "source": "https://en.wikipedia.org/wiki/Deanside",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Deanside Homestead Complex",
+      "source": "https://en.wikipedia.org/wiki/Deanside",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Nineteenth-century homestead ruins",
+      "source": "https://en.wikipedia.org/wiki/Deanside",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "wantirna-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Knox council headquarters suburb with Westfield Knox, Knox O-Zone night spot and Swinburne campus",
+    "source": "https://en.wikipedia.org/wiki/Wantirna_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Knox O-Zone restaurants, cinema",
+      "source": "https://en.wikipedia.org/wiki/Wantirna_South",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New estates, apartment complexes",
+      "source": "https://en.wikipedia.org/wiki/Wantirna_South",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses to Knox City",
+      "source": "https://en.wikipedia.org/wiki/Bayswater,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "State Basketball Centre",
+      "source": "https://en.wikipedia.org/wiki/Wantirna_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Phoenix NBL home games",
+      "source": "https://en.wikipedia.org/wiki/Wantirna_South",
+      "date": "2026-12-29"
+    }
+  }
+}

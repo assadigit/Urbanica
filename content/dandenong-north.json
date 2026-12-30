@@ -1,0 +1,44 @@
+{
+  "suburbId": "dandenong-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb between the Monash Freeway and EastLink, north of Dandenong",
+    "source": "https://en.wikipedia.org/wiki/Dandenong_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Brady Road Shopping Centre",
+      "source": "https://www.openstreetmap.org/relation/2421463",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Postwar housing, built 1950s–60s",
+      "source": "https://www.victorianplaces.com.au/dandenong-north",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Monash, EastLink freeways",
+      "source": "https://en.wikipedia.org/wiki/Dandenong_North",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Dandenong Stadium",
+      "source": "https://en.wikipedia.org/wiki/Dandenong_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Ferring Homestead heritage site",
+      "source": "https://en.wikipedia.org/wiki/Dandenong_North",
+      "date": "2026-12-29"
+    }
+  }
+}

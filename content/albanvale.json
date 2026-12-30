@@ -1,0 +1,44 @@
+{
+  "suburbId": "albanvale",
+  "guideLine": {
+    "status": "draft",
+    "value": "1970s suburb on Kororoit Creek, 18 km north-west of central Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Albanvale",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Brimbank Central Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Albanvale",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1970s suburban housing",
+      "source": "https://en.wikipedia.org/wiki/Albanvale",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 424; St Albans",
+      "source": "https://en.wikipedia.org/wiki/List_of_Melbourne_bus_routes",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Kororoit Creek border",
+      "source": "https://en.wikipedia.org/wiki/Albanvale",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Kororoit Creek Trail",
+      "source": "https://en.wikipedia.org/wiki/Albanvale",
+      "date": "2026-12-29"
+    }
+  }
+}

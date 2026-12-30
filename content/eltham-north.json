@@ -1,0 +1,44 @@
+{
+  "suburbId": "eltham-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb adjoining Eltham, on green-wedge land across Diamond Creek",
+    "source": "https://en.wikipedia.org/wiki/Eltham_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Glen Park local shops",
+      "source": "https://www.victorianplaces.com.au/eltham-north",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Suburban housing, bushland reserves",
+      "source": "https://en.wikipedia.org/wiki/Eltham_North",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 517/580; no station",
+      "source": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Eltham North Adventure Playground",
+      "source": "https://en.wikipedia.org/wiki/Eltham_North",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Bushland reserves and playgrounds",
+      "source": "https://www.victorianplaces.com.au/eltham-north",
+      "date": "2026-12-29"
+    }
+  }
+}

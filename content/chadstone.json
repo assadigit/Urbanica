@@ -1,0 +1,44 @@
+{
+  "suburbId": "chadstone",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small postwar suburb beside Chadstone Shopping Centre, Australia's largest mall",
+    "source": "https://en.wikipedia.org/wiki/Chadstone_Shopping_Centre",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Chadstone Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Chadstone_Shopping_Centre",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Postwar prefabricated concrete houses",
+      "source": "https://en.wikipedia.org/wiki/Chadstone",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus interchange; no train",
+      "source": "https://en.wikipedia.org/wiki/Chadstone_Shopping_Centre",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Chadstone Shopping Centre ('Chaddy')",
+      "source": "https://en.wikipedia.org/wiki/Chadstone_Shopping_Centre",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Federation Square tourist shuttle",
+      "source": "https://en.wikipedia.org/wiki/Chadstone_Shopping_Centre",
+      "date": "2026-12-29"
+    }
+  }
+}

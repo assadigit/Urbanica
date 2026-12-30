@@ -1,0 +1,44 @@
+{
+  "suburbId": "arthurs-creek",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural Nillumbik locality on former orchard land, now vineyards and lifestyle properties",
+    "source": "https://en.wikipedia.org/wiki/Arthurs_Creek",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Mechanics hall, community centre",
+      "source": "https://en.wikipedia.org/wiki/Arthurs_Creek",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Vineyards, orchards, lifestyle properties",
+      "source": "https://en.wikipedia.org/wiki/Arthurs_Creek",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Black Saturday bushfires, 2009",
+      "source": "https://en.wikipedia.org/wiki/Arthurs_Creek",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Ryders Flat Reserve, cemetery",
+      "source": "https://en.wikipedia.org/wiki/Arthurs_Creek",
+      "date": "2026-12-29"
+    }
+  }
+}

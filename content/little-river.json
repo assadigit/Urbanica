@@ -1,0 +1,44 @@
+{
+  "suburbId": "little-river",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural town on the Geelong rail line, gateway to the You Yangs Regional Park",
+    "source": "https://en.wikipedia.org/wiki/Little_River,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Pub; bed and breakfast",
+      "source": "https://en.wikipedia.org/wiki/Little_River,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural township, heritage sites",
+      "source": "https://en.wikipedia.org/wiki/Little_River,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "V/Line Geelong line station",
+      "source": "https://en.wikipedia.org/wiki/Little_River,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "You Yangs, film locations",
+      "source": "https://en.wikipedia.org/wiki/Little_River,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Wurdi Youang stone arrangement",
+      "source": "https://en.wikipedia.org/wiki/Little_River,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "taylors-hill",
+  "guideLine": {
+    "status": "draft",
+    "value": "Master-planned estates suburb with parks, trails and lakes",
+    "source": "https://en.wikipedia.org/wiki/Taylors_Hill,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Taylors Hill, Watervale shops",
+      "source": "https://www.victorianplaces.com.au/taylors-hill",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Master-planned housing estates",
+      "source": "https://en.wikipedia.org/wiki/Taylors_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Nearby Watergardens station; buses",
+      "source": "https://en.wikipedia.org/wiki/Taylors_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Large housing blocks; lakes",
+      "source": "https://en.wikipedia.org/wiki/Taylors_Hill,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Dalgook homestead, community centre",
+      "source": "https://www.victorianplaces.com.au/taylors-hill",
+      "date": "2026-12-29"
+    }
+  }
+}

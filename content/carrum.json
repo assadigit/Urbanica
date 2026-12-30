@@ -1,0 +1,44 @@
+{
+  "suburbId": "carrum",
+  "guideLine": {
+    "status": "draft",
+    "value": "Beach suburb on the drained Carrum Carrum Swamp, wetland remnants nearby",
+    "source": "https://en.wikipedia.org/wiki/Carrum",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Small shops near station",
+      "source": "https://www.victorianplaces.com.au/carrum",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Seaside resort; post-war housing",
+      "source": "https://www.victorianplaces.com.au/carrum",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Frankston line, Carrum station",
+      "source": "https://en.wikipedia.org/wiki/Carrum",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Carrum Carrum Swamp site",
+      "source": "https://en.wikipedia.org/wiki/Carrum",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Beach, surf lifesaving club",
+      "source": "https://en.wikipedia.org/wiki/Carrum",
+      "date": "2026-12-29"
+    }
+  }
+}

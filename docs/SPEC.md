@@ -5,15 +5,15 @@
 A tour guide for someone walking Melbourne for the first time: **the most essential facts in the fewest words**. First a personal tool, then a showcase of AI, map and design skill. Free to run; built by AI.
 
 ## MVP
-- Map of all metropolitan Melbourne: the 31 metropolitan local government areas listed once in `config/city.json` → `metro.lgaNames`, each complete; the displayed perimeter is derived by dissolving their Vicmap Admin polygons (`docs/GEOGRAPHIC-SCOPE.md`). Mitchell Shire, the Urban Growth Boundary, the Metropolitan Planning Levy area and the ABS Greater Melbourne GCCSA are not part of the coverage. Opens on the full metropolitan overview — council names, the Melbourne central-city callout and Metropolitan Activity Centre markers; locality names appear from the locality zoom band (`inner` = Melbourne, Port Phillip, Yarra councils plus South Yarra, Prahran, Windsor, Toorak still flags the inner localities). Interfaces and zoom bands: `orchestrator/CONTRACTS.md`.
-- Faint locality outlines and zoom-dependent names, water, main parks everywhere; council (LGA) labels at the overview. Streets and stations only in the CBD and Southbank.
+- Map of all metropolitan Melbourne: the 31 metropolitan local government areas listed once in `config/city.json` → `metro.lgaNames`, each complete; the displayed perimeter is derived by dissolving their Vicmap Admin polygons (`docs/GEOGRAPHIC-SCOPE.md`). Mitchell Shire, the Urban Growth Boundary, the Metropolitan Planning Levy area and the ABS Greater Melbourne GCCSA are not part of the coverage. Opens on the full metropolitan overview, which is also the minimum zoom (the fit for the current viewport; the map cannot zoom out further) — council names, the Melbourne central-city callout and Metropolitan Activity Centre markers; locality names appear from the locality zoom band (`inner` = Melbourne, Port Phillip, Yarra councils plus South Yarra, Prahran, Windsor, Toorak still flags the inner localities). Interfaces and zoom bands: `orchestrator/CONTRACTS.md`.
+- Faint locality outlines and zoom-dependent names, water, main parks everywhere; council (LGA) labels at the overview. From zoom 14, all of metropolitan Melbourne shows roads of every kind, railway lines and tram tracks, every railway station, tram stop and bus stop, taxi ranks, rivers, parks and landmarks, as self-hosted OpenStreetMap tiles for zooms 14 and 15; zoom 16 overzooms them. Train lines are shown from zoom 11 and tram lines from zoom 12.5; bus routes from zoom 14.5 behind a legend switch. Affordable shopping is shown with names: markets (including the pinned Footscray and Prahran markets), fruit and vegetable shops, discount chains (Costco, Panda Mart, Kmart and the chains listed in config/city.json), op shops and chemists; supermarkets appear as plain dots.
 - Suburb search; preview panel for every suburb; full page for the CBD (`melbourne`) and Carlton only.
 - Real sourced guide line and six tiles for those two as `draft`; all else placeholders.
 
 **Not now:** home/work, distances, travel times, routing, address search, sub-areas, dark mode, favourites, map modes, accounts, server, database.
 
 ### After the MVP (started 29 December 2026)
-- The affordability tile for every suburb comes from the Homes Victoria Rental Report (moving annual median weekly rent, CC BY 4.0), shown as "Median rent $N weekly" with its year and source. A hand-written figure is used only where the report has none.
+- The affordability tile (labelled "Rent") for every suburb comes from the Homes Victoria Rental Report (moving annual median weekly rent, CC BY 4.0), shown as "Median rent $N weekly" with its year and source. A hand-written figure is used only where the report has none.
 - The 35 inner-Melbourne suburbs get sourced draft content, one council at a time. Everything else stays placeholders.
 - The map moves to show a selected suburb that is not fully in view.
 - Landmark data for the CBD is prepared from OpenStreetMap for a later map layer.
@@ -25,19 +25,19 @@ Guide line up to 15 words; tiles up to 4: lifestyle, affordability (housing pric
 ## Experience and design
 Follow docs/assets/concepts: the calm overview of 03, the six-tile panel of 05. Ignore their figures, labels, geography, nav links, dark screens and third column.
 - Desktop: logo and search on top, floating left panel, map dominant. Phone first: bottom sheet.
-- Hover previews, click locks, double-click zooms, tap on phone, zoom buttons, Escape clears, keyboard list alternative.
+- Hover previews, click locks, double-click zooms, tap on phone, zoom buttons, Escape clears, keyboard list alternative. The map key floats compactly at the bottom-right (roads, public transport, stops, places; no coverage/centres group); areas beyond the 31 councils are labelled "Outside metropolitan Melbourne"; choosing a council highlights its area with a bold, larger name; lengthy data credits sit behind an information disclosure.
 - Selected suburb: blue outline, pale blue fill. Large sans name. Font `-apple-system, BlinkMacSystemFont, "Inter", sans-serif`; never ship SF Pro.
 - Text `#1d1d1f`, accent `#1a5cff` (darken where contrast requires), soft 16 px panels. Colours as variables.
 - WCAG 2.2 AA, 44 px targets, reduced motion. English strings in src/i18n, logical CSS properties.
 
 ## Technology
 TypeScript, React, Vite, React Router, MapLibre (react-map-gl), Zustand, Zod, Base UI, Tailwind, Biome, Vitest, Playwright; exact versions in package.json. Node 24. Read installed docs before using a library.
-Static site on Cloudflare's free plan (no R2), SPA fallback for direct page loads, files under 25 MiB. No third-party map tiles. Cloudflare Web Analytics only.
-Data: Vicmap Admin bounded localities and LGA polygons (CC BY 4.0; catalogue publisher Department of Transport and Planning) simplified with measured displacement keeping shared borders; strategic-centre points from Vicmap Planning activity-centre zones and gazetted localities (Plan for Victoria names and status); parks from Vicmap Features of Interest reserves (CC BY 4.0) — the VEAC open space inventory it replaced needs a Datashare account; CBD street tiles from OpenStreetMap (ODbL), self-hosted. Credit all. More sources: 13-data-sources.md.
+Static site on Cloudflare's free plan (no R2), SPA fallback for direct page loads, files under 25 MiB. No third-party map tiles. At most 15,000 files under public/data/ (the free plan allows 20,000 per version). Map tiles and public-transport lines are generated by repeatable build steps from OpenStreetMap and from the Department of Transport and Planning's GTFS data (CC BY 4.0) and are never fetched from a third party at run time. Cloudflare Web Analytics only.
+Data: Vicmap Admin bounded localities and LGA polygons (CC BY 4.0; catalogue publisher Department of Transport and Planning) simplified with measured displacement keeping shared borders; strategic-centre points from Vicmap Planning activity-centre zones and gazetted localities (Plan for Victoria names and status); parks from Vicmap Features of Interest reserves (CC BY 4.0) — the VEAC open space inventory it replaced needs a Datashare account; Map detail tiles (roads, rail, water, parks, stops, landmarks, shopping) from OpenStreetMap (ODbL) through the Protomaps daily build, self-hosted; train, tram and bus lines from the Department of Transport and Planning's GTFS Schedule (CC BY 4.0). Credit all. More sources: 13-data-sources.md.
 
 ## Contracts
 src/core/contracts.ts (content schema, polygon properties, data paths) and src/core/store.ts (hover and selection) connect the parts. `suburbId` = lowercase name with hyphens; CBD is `melbourne`. Content: content/<suburbId>.json matching `suburbContent`; missing file means placeholders. Entry points: src/map/MapView.tsx, src/features/Home.tsx, src/features/SuburbPage.tsx (default exports).
-Each map layer lives in src/layers/<id>/; adding one must not edit src/core.
+Each map layer lives in src/layers/<id>/; adding one must not edit src/core. The map-detail round's contracts (tile layers, transit line files, shopping index, zoom thresholds, budgets) are in `orchestrator/CONTRACTS-DETAIL.md`; the zoom-band contract gains train lines in the locality band and the full detail set in the detail band, and suburb names stay on the map at zoom 15 and above.
 
 ## Agents and ownership
 | Agent | Owns |

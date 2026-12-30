@@ -1,0 +1,44 @@
+{
+  "suburbId": "st-albans",
+  "guideLine": {
+    "status": "draft",
+    "value": "Railway suburb with Alfrieda Street shopping strip and large Vietnamese and Orthodox communities",
+    "source": "https://en.wikipedia.org/wiki/St_Albans,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Alfrieda Street shopping strip",
+      "source": "https://en.wikipedia.org/wiki/St_Albans,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rapid postwar growth, 1950s",
+      "source": "https://www.victorianplaces.com.au/st-albans",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Sunbury line; three stations",
+      "source": "https://en.wikipedia.org/wiki/St_Albans,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Vietnamese community, Orthodox churches",
+      "source": "https://en.wikipedia.org/wiki/St_Albans,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Kororoit Creek Trail",
+      "source": "https://en.wikipedia.org/wiki/St_Albans,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

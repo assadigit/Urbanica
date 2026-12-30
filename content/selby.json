@@ -1,0 +1,44 @@
+{
+  "suburbId": "selby",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hilly bushland suburb near Belgrave, with a rarely used Puffing Billy station",
+    "source": "https://en.wikipedia.org/wiki/Selby,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Neighbourhood House; few shops",
+      "source": "https://en.wikipedia.org/wiki/Selby,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Hilly residential suburb",
+      "source": "https://en.wikipedia.org/wiki/Selby,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Puffing Billy; rare stops",
+      "source": "https://en.wikipedia.org/wiki/Selby,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Puffing Billy station, wildlife",
+      "source": "https://en.wikipedia.org/wiki/Selby,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Wildlife: koalas, wombats, echidnas",
+      "source": "https://en.wikipedia.org/wiki/Selby,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -6,7 +6,9 @@ import { execSync } from "node:child_process";
  * Two ownership maps:
  *  - `lane/<letter>-*`  — the original five lanes of docs/SPEC.md.
  *  - `agent/<letter>-*` — the geographic-integrity pack lanes
- *    (orchestrator/OWNERSHIP-MANIFEST.md). Orchestrator-owned files
+ *    (orchestrator/OWNERSHIP-MANIFEST.md) and, with the same ownership plus
+ *    the paths of orchestrator/CONTRACTS-DETAIL.md §1, the map-detail round
+ *    lanes (agent/a-detail, b-detail, c-detail, e-detail). Orchestrator-owned files
  *    (package.json, src/core, .github, docs/SPEC.md, …) belong to no agent:
  *    an agent that needs one files a REQUEST in its progress file.
  *
@@ -32,6 +34,13 @@ const pack = {
     "public/data/regional-context-lgas.geojson",
     "public/data/metadata.json",
     "public/data/qa-report.json",
+    "public/data/detail/",
+    "public/data/detail.json",
+    "public/data/transit/",
+    "public/data/shopping.json",
+    "public/data/streets/",
+    "docs/progress/A-DETAIL.md",
+    "docs/progress/evidence/A-DETAIL/",
     "docs/GEOGRAPHIC-SCOPE.md",
     "docs/13-data-sources.md",
     "docs/progress/A-GEOGRAPHY.md",
@@ -43,6 +52,8 @@ const pack = {
     "index.html",
     "docs/progress/B-MAP-LAYERS.md",
     "docs/progress/evidence/B-MAP-LAYERS/",
+    "docs/progress/B-DETAIL.md",
+    "docs/progress/evidence/B-DETAIL/",
   ],
   c: [
     "src/design/",
@@ -51,6 +62,8 @@ const pack = {
     "src/app/",
     "docs/progress/C-UI-SHELL.md",
     "docs/progress/evidence/C-UI-SHELL/",
+    "docs/progress/C-DETAIL.md",
+    "docs/progress/evidence/C-DETAIL/",
   ],
   d: [
     "scripts/context/",
@@ -66,9 +79,12 @@ const pack = {
     "playwright.config.ts",
     "scripts/e2e/",
     "docs/QA-REPORT.md",
+    "docs/SPEC-COMPLIANCE.md",
     "docs/qa/",
     "docs/progress/E-QA.md",
     "docs/progress/evidence/E-QA/",
+    "docs/progress/E-DETAIL.md",
+    "docs/progress/evidence/E-DETAIL/",
   ],
 };
 

@@ -1,0 +1,44 @@
+{
+  "suburbId": "donvale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb, 20 km east, between Doncaster and Springvale roads, with Yarran Dheran and Currawong bushland",
+    "source": "https://en.wikipedia.org/wiki/Donvale",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Tunstall Square shops nearby",
+      "source": "https://www.victorianplaces.com.au/donvale",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Mostly one-acre blocks",
+      "source": "https://www.victorianplaces.com.au/donvale",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 309; Doncaster Road",
+      "source": "https://en.wikipedia.org/wiki/North_Richmond_railway_station",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Yarran Dheran bushland",
+      "source": "https://en.wikipedia.org/wiki/Donvale",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Currawong Bush Park",
+      "source": "https://en.wikipedia.org/wiki/Donvale",
+      "date": "2026-12-29"
+    }
+  }
+}

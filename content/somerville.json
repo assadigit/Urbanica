@@ -1,0 +1,44 @@
+{
+  "suburbId": "somerville",
+  "guideLine": {
+    "status": "draft",
+    "value": "Former orchard town on the Stony Point line, now a growing Western Port shopping hub",
+    "source": "https://en.wikipedia.org/wiki/Somerville,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Coffee shops, live bands",
+      "source": "https://en.wikipedia.org/wiki/Somerville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Growing residential town",
+      "source": "https://en.wikipedia.org/wiki/Somerville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Stony Point line station",
+      "source": "https://en.wikipedia.org/wiki/Somerville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Orchard heritage, Yaringa Marina",
+      "source": "https://en.wikipedia.org/wiki/Somerville,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Fruitgrowers Reserve war memorial",
+      "source": "https://en.wikipedia.org/wiki/Somerville,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

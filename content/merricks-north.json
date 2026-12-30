@@ -1,0 +1,44 @@
+{
+  "suburbId": "merricks-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality at the southern extremity of the Mornington Peninsula",
+    "source": "https://en.wikipedia.org/wiki/Merricks_North",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Seven Mornington Peninsula wineries",
+      "source": "https://www.victorianplaces.com.au/merricks-and-merricks-beach",
+      "date": "2026-12-30"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural area",
+      "source": "https://www.victorianplaces.com.au/merricks-and-merricks-beach",
+      "date": "2026-12-30"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Public hall, Bittern-Dromana Road",
+      "source": "https://www.victorianplaces.com.au/merricks-and-merricks-beach",
+      "date": "2026-12-30"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Southern peninsula locality",
+      "source": "https://en.wikipedia.org/wiki/Merricks_North",
+      "date": "2026-12-29"
+    }
+  }
+}

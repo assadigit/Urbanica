@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "1940s-era housing, 1960s-70s flats",
+      "source": "https://www.victorianplaces.com.au/carnegie",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

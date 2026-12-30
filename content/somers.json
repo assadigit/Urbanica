@@ -1,0 +1,44 @@
+{
+  "suburbId": "somers",
+  "guideLine": {
+    "status": "draft",
+    "value": "Coastal town on Western Port with a yacht club, koalas and retained foreshore bushland",
+    "source": "https://en.wikipedia.org/wiki/Somers,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "General Store cafe",
+      "source": "https://en.wikipedia.org/wiki/Somers,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Bushland, no shopping strips",
+      "source": "https://en.wikipedia.org/wiki/Somers,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 782, Frankston–Flinders",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Yacht Club, Koala Walk",
+      "source": "https://en.wikipedia.org/wiki/Somers,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Watch for road-crossing koalas",
+      "source": "https://en.wikipedia.org/wiki/Somers,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

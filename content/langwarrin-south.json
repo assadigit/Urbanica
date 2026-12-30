@@ -1,0 +1,44 @@
+{
+  "suburbId": "langwarrin-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural locality at Mulberry Hill, home of Picnic at Hanging Rock author Joan Lindsay",
+    "source": "https://en.wikipedia.org/wiki/Langwarrin_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Mulberry Hill, National Trust",
+      "source": "https://en.wikipedia.org/wiki/Langwarrin_South",
+      "date": "2026-12-30"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural locality",
+      "source": "https://en.wikipedia.org/wiki/Langwarrin_South",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 776 Frankston–Pearcedale",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Joan Lindsay's Mulberry Hill",
+      "source": "https://en.wikipedia.org/wiki/Langwarrin_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Open to the public",
+      "source": "https://en.wikipedia.org/wiki/Langwarrin_South",
+      "date": "2026-12-29"
+    }
+  }
+}

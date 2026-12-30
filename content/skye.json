@@ -1,0 +1,44 @@
+{
+  "suburbId": "skye",
+  "guideLine": {
+    "status": "draft",
+    "value": "Semi-rural suburb of recent housing estates beside a green wedge",
+    "source": "https://en.wikipedia.org/wiki/Skye,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shops: Carrum Downs, Langwarrin",
+      "source": "https://www.victorianplaces.com.au/skye",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Post-2005 housing estates",
+      "source": "https://en.wikipedia.org/wiki/Skye,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 760 only",
+      "source": "https://en.wikipedia.org/wiki/Skye,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Semi-rural green wedge",
+      "source": "https://en.wikipedia.org/wiki/Skye,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Skye Public Golf Course",
+      "source": "https://en.wikipedia.org/wiki/Skye,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

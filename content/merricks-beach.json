@@ -1,0 +1,44 @@
+{
+  "suburbId": "merricks-beach",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town on the eastern side of the peninsula on Western Port Bay",
+    "source": "https://en.wikipedia.org/wiki/Merricks_Beach",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Western Port Bay town",
+      "source": "https://en.wikipedia.org/wiki/Merricks_Beach",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Holiday and retirement homes",
+      "source": "https://www.victorianplaces.com.au/merricks-and-merricks-beach",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 782, Frankston–Flinders",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Yacht club opened 1964",
+      "source": "https://www.victorianplaces.com.au/merricks-and-merricks-beach",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Foreshore reserve and beach",
+      "source": "https://www.victorianplaces.com.au/merricks-and-merricks-beach",
+      "date": "2026-12-29"
+    }
+  }
+}

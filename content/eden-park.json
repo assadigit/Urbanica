@@ -1,0 +1,44 @@
+{
+  "suburbId": "eden-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "Green Wedge rural locality with a training stud and vineyard at Northern Lodge",
+    "source": "https://en.wikipedia.org/wiki/Eden_Park,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Vineyard and thoroughbred stud",
+      "source": "https://en.wikipedia.org/wiki/Eden_Park,_Victoria",
+      "date": "2026-12-30"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Green Wedge rural locality",
+      "source": "https://en.wikipedia.org/wiki/Eden_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Melbourne Polytechnic Northern Lodge",
+      "source": "https://en.wikipedia.org/wiki/Eden_Park,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Northern Lodge training centre",
+      "source": "https://en.wikipedia.org/wiki/Eden_Park,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

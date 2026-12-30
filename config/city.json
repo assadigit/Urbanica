@@ -38,83 +38,273 @@
   },
   "geography": {
     "boundaryDefinitionId": "metro-31-lga-v1",
-    "coverageLabel": "Metropolitan Melbourne — 31 local government areas",
-    "regionalMarginDeg": { "lon": 0.12, "lat": 0.1 },
+    "coverageLabel": "Metropolitan Melbourne \u2014 31 local government areas",
+    "regionalMarginDeg": {
+      "lon": 0.12,
+      "lat": 0.1
+    },
     "sliverMinWidthM": 1,
     "crs": "EPSG:7855"
   },
   "inner": {
-    "lgaNames": ["MELBOURNE", "PORT PHILLIP", "YARRA"],
-    "extraSuburbNames": ["SOUTH YARRA", "PRAHRAN", "WINDSOR", "TOORAK"]
-  },
-  "streets": {
-    "label": "CBD and Southbank",
-    "bboxWgs84": [144.9405, -37.8358, 144.9758, -37.8015],
-    "osmGrid": { "cols": 3, "rows": 4 },
-    "osmApi": "https://api.openstreetmap.org/api/0.6/map",
-    "tileZooms": [13, 16],
-    "sourceLayer": "streets",
-    "highwayValues": [
-      "motorway",
-      "motorway_link",
-      "trunk",
-      "trunk_link",
-      "primary",
-      "primary_link",
-      "secondary",
-      "secondary_link",
-      "tertiary",
-      "tertiary_link",
-      "residential",
-      "living_street",
-      "unclassified",
-      "pedestrian",
-      "service",
-      "track"
+    "lgaNames": [
+      "MELBOURNE",
+      "PORT PHILLIP",
+      "YARRA"
+    ],
+    "extraSuburbNames": [
+      "SOUTH YARRA",
+      "PRAHRAN",
+      "WINDSOR",
+      "TOORAK"
     ]
   },
   "stations": {
     "label": "CBD and Southbank",
-    "bboxWgs84": [144.9405, -37.8358, 144.9758, -37.8015],
-    "osmGrid": { "cols": 3, "rows": 4 },
+    "bboxWgs84": [
+      144.9405,
+      -37.8358,
+      144.9758,
+      -37.8015
+    ],
+    "osmGrid": {
+      "cols": 3,
+      "rows": 4
+    },
     "osmApi": "https://api.openstreetmap.org/api/0.6/map",
-    "railwayValues": ["station"]
+    "railwayValues": [
+      "station"
+    ]
   },
   "landmarks": {
     "label": "CBD and Southbank",
-    "bboxWgs84": [144.9405, -37.8358, 144.9758, -37.8015],
-    "osmGrid": { "cols": 3, "rows": 4 },
+    "bboxWgs84": [
+      144.9405,
+      -37.8358,
+      144.9758,
+      -37.8015
+    ],
+    "osmGrid": {
+      "cols": 3,
+      "rows": 4
+    },
     "osmApi": "https://api.openstreetmap.org/api/0.6/map",
     "maxFeatures": 80,
     "dedupRadiusM": 300,
     "minNodesPerWay": 3,
-    "rankTags": ["wikidata", "wikipedia"],
-    "promoteNames": ["Queen Victoria Market", "Royal Exhibition Building", "La Trobe Reading Room", "Melbourne Skydeck"],
-    "classRules": [
-      { "class": "market", "tags": { "amenity": ["marketplace"] } },
-      { "class": "museum", "tags": { "tourism": ["museum"] } },
-      { "class": "gallery", "tags": { "tourism": ["gallery"] } },
-      { "class": "monument", "tags": { "historic": ["monument", "memorial"] } },
-      { "class": "place-of-worship", "tags": { "amenity": ["place_of_worship"] } },
-      { "class": "attraction", "tags": { "tourism": ["attraction"] } }
+    "rankTags": [
+      "wikidata",
+      "wikipedia"
     ],
-    "excludeTags": { "railway": ["station"] }
+    "promoteNames": [
+      "Queen Victoria Market",
+      "Royal Exhibition Building",
+      "La Trobe Reading Room",
+      "Melbourne Skydeck"
+    ],
+    "classRules": [
+      {
+        "class": "market",
+        "tags": {
+          "amenity": [
+            "marketplace"
+          ]
+        }
+      },
+      {
+        "class": "museum",
+        "tags": {
+          "tourism": [
+            "museum"
+          ]
+        }
+      },
+      {
+        "class": "gallery",
+        "tags": {
+          "tourism": [
+            "gallery"
+          ]
+        }
+      },
+      {
+        "class": "monument",
+        "tags": {
+          "historic": [
+            "monument",
+            "memorial"
+          ]
+        }
+      },
+      {
+        "class": "place-of-worship",
+        "tags": {
+          "amenity": [
+            "place_of_worship"
+          ]
+        }
+      },
+      {
+        "class": "attraction",
+        "tags": {
+          "tourism": [
+            "attraction"
+          ]
+        }
+      }
+    ],
+    "excludeTags": {
+      "railway": [
+        "station"
+      ]
+    }
   },
   "water": {
-    "bboxWgs84": [144.53, -38.35, 145.55, -37.3],
+    "bboxWgs84": [
+      144.53,
+      -38.35,
+      145.55,
+      -37.3
+    ],
     "minAreaM2": 50000,
     "minNamedAreaM2": 5000,
     "bays": [
-      { "query": "Port Phillip", "name": "Port Phillip Bay" },
-      { "query": "Western Port", "name": "Western Port Bay" }
+      {
+        "query": "Port Phillip",
+        "name": "Port Phillip Bay"
+      },
+      {
+        "query": "Western Port",
+        "name": "Western Port Bay"
+      }
     ],
     "nominatim": "https://nominatim.openstreetmap.org/search"
   },
   "parks": {
     "label": "metropolitan Melbourne (31-LGA coverage)",
-    "bboxWgs84": [144.53, -38.35, 145.55, -37.3],
+    "bboxWgs84": [
+      144.53,
+      -38.35,
+      145.55,
+      -37.3
+    ],
     "minAreaM2": 50000,
     "minNamedAreaM2": 20000
+  },
+  "detail": {
+    "label": "metropolitan Melbourne (31-LGA coverage)",
+    "bboxWgs84": [
+      144.53,
+      -38.35,
+      145.55,
+      -37.3
+    ],
+    "tileZooms": [
+      14,
+      15
+    ],
+    "metroBoundary": "public/data/metro-boundary.geojson",
+    "clipGrid": 4,
+    "concurrency": 8,
+    "protomapsBuild": "20261228",
+    "protomapsUrl": "https://build.protomaps.com/20261228.pmtiles"
+  },
+  "search": {
+    "includeBusStops": false
+  },
+  "transit": {
+    "label": "metropolitan Melbourne",
+    "bboxWgs84": [
+      144.53,
+      -38.35,
+      145.55,
+      -37.3
+    ],
+    "feeds": {
+      "train": [
+        1,
+        2
+      ],
+      "tram": [
+        3
+      ],
+      "bus": [
+        4
+      ]
+    },
+    "simplifyM": {
+      "train": 25,
+      "tram": 15,
+      "bus": 35
+    },
+    "precision": {
+      "train": 5,
+      "tram": 5,
+      "bus": 4
+    }
+  },
+  "shopping": {
+    "chains": [
+      {
+        "name": "Costco"
+      },
+      {
+        "name": "Panda Mart"
+      },
+      {
+        "name": "Kmart"
+      },
+      {
+        "name": "Big W"
+      },
+      {
+        "name": "Target"
+      },
+      {
+        "name": "The Reject Shop"
+      },
+      {
+        "name": "Cheap as Chips"
+      },
+      {
+        "name": "Dimmeys"
+      }
+    ],
+    "pinned": [
+      {
+        "name": "Footscray Market",
+        "kind": "market",
+        "lng": 144.90208,
+        "lat": -37.80059,
+        "note": "OpenStreetMap way 28615147 carries only building=yes; interior point from Nominatim, retrieved 2026-12-29 UTC"
+      },
+      {
+        "name": "Prahran Market",
+        "kind": "market",
+        "lng": 144.99259,
+        "lat": -37.84602,
+        "note": "OpenStreetMap way 41841390 (amenity=marketplace) is an attraction poi in the Protomaps build; centroid from Nominatim, retrieved 2026-12-29 UTC"
+      },
+      {
+        "name": "Costco",
+        "kind": "discount_chain",
+        "lng": 144.79905,
+        "lat": -37.7697,
+        "note": "OpenStreetMap way 1309005509 (shop=wholesale) yields no poi in the Protomaps build; centroid from Nominatim, retrieved 2026-12-29 UTC"
+      },
+      {
+        "name": "Panda Mart",
+        "kind": "discount_chain",
+        "lng": 145.03248,
+        "lat": -37.74214,
+        "note": "OpenStreetMap node 8620259519 (shop=doityourself), Preston; matched by name as a chain"
+      }
+    ],
+    "required": [
+      "Costco",
+      "Panda Mart",
+      "Kmart"
+    ]
   },
   "userAgent": "UrbanicaData/1.0 (data build; contact: urbanica@atomicmail.io)",
   "simplify": {
@@ -124,8 +314,7 @@
     "regionalIntervalM": 100,
     "waterPercent": 4,
     "parksPercent": 4,
-    "streetsPercent": 100,
-    "precision": 1e-5
+    "precision": 1e-05
   },
   "sources": {
     "suburbs": {
@@ -166,15 +355,6 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
-    "streets": {
-      "id": "openstreetmap",
-      "publisher": "OpenStreetMap contributors",
-      "title": "OpenStreetMap ways with a highway tag in the CBD and Southbank",
-      "url": "https://api.openstreetmap.org/api/0.6/map",
-      "catalog": "https://www.openstreetmap.org/copyright",
-      "licence": "ODbL 1.0",
-      "licenceUrl": "https://opendatacommons.org/licenses/odbl/"
-    },
     "stations": {
       "id": "openstreetmap",
       "publisher": "OpenStreetMap contributors",
@@ -192,6 +372,24 @@
       "catalog": "https://www.openstreetmap.org/copyright",
       "licence": "ODbL 1.0",
       "licenceUrl": "https://opendatacommons.org/licenses/odbl/"
+    },
+    "detail": {
+      "id": "protomaps-daily-build",
+      "publisher": "OpenStreetMap contributors",
+      "title": "OpenStreetMap roads, rail, water, parks, stops, landmarks and affordable shopping in metropolitan Melbourne at zooms 14 and 15, extracted from the Protomaps daily build 20261228",
+      "url": "https://build.protomaps.com/20261228.pmtiles",
+      "catalog": "https://protomaps.com/docs/public-builds",
+      "licence": "ODbL 1.0",
+      "licenceUrl": "https://opendatacommons.org/licenses/odbl/"
+    },
+    "gtfs": {
+      "id": "gtfs-schedule",
+      "publisher": "Department of Transport and Planning, Victoria",
+      "title": "GTFS Schedule: metropolitan train, tram and bus lines and V/Line train lines (feed of 14 November 2026)",
+      "url": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+      "catalog": "https://discover.data.vic.gov.au/dataset/gtfs-schedule",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

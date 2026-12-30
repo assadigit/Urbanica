@@ -1,0 +1,44 @@
+{
+  "suburbId": "clematis",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small town on the Puffing Billy line, originally subdivided as Paradise Valley",
+    "source": "https://en.wikipedia.org/wiki/Clematis,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Paradise Valley Hotel pub",
+      "source": "https://en.wikipedia.org/wiki/Clematis,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Pub, hall, two shops",
+      "source": "https://en.wikipedia.org/wiki/Clematis,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Puffing Billy request-stop station",
+      "source": "https://en.wikipedia.org/wiki/Clematis,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "1978 TV movie location",
+      "source": "https://en.wikipedia.org/wiki/Clematis,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Timber-loading Puffing Billy station",
+      "source": "https://en.wikipedia.org/wiki/Clematis,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

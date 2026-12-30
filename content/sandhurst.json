@@ -1,0 +1,44 @@
+{
+  "suburbId": "sandhurst",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential locality on former Skye and Carrum Downs land, run by owners' corporations",
+    "source": "https://en.wikipedia.org/wiki/Sandhurst,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Owners' corporation parks, security",
+      "source": "https://en.wikipedia.org/wiki/Sandhurst,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Early-2000s residential estate",
+      "source": "https://en.wikipedia.org/wiki/Sandhurst,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 832/833",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Sandhurst Club",
+      "source": "https://en.wikipedia.org/wiki/Sandhurst,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Extra owners' corporation fees",
+      "source": "https://en.wikipedia.org/wiki/Sandhurst,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

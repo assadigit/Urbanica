@@ -1,0 +1,706 @@
+# Photos build report
+
+Generated 2026-12-29T06:18:33.772Z. Tiers run: -; overrides re-applied. Converter: sharp.
+
+Photos: 480 (tier 1: 35, tier 2: 40, tier 3: 405); built this run: 77, skipped as already built: 0.
+
+Files: 960 in public/photos/, 36,158,130 bytes (34.48 MiB) of the 40,000,000-byte bound; biggest kalorama-960.webp (168.8 KB).
+
+Per-tier totals and WebP quality (min / median / max per variant):
+- Tier 1: 35 photos, 70 files, 2434.1 KB; 500 px variant 15.6 KB median, WebP q 20–55 (median 20); 960 px variant 43.9 KB median, q 20–75 (median 20)
+- Tier 2: 40 photos, 80 files, 2993.2 KB; 500 px variant 15.3 KB median, WebP q 20–70 (median 20); 960 px variant 43.7 KB median, q 20–75 (median 20)
+- Tier 3: 405 photos, 810 files, 29883.4 KB; 500 px variant 14.3 KB median, WebP q 16–80 (median 20); 960 px variant 43.6 KB median, q 16–80 (median 20)
+
+Byte targets (every tier): the large variant is Wikimedia's 960 px thumbnail (decision 29 December 2026: the photo box is 740 px wide on the page, 390 px on the phone; session 1 shipped tiers 1–2 at 1280 px) — every tier: 500 px ≤ 14.0 KB, large ≤ 44.0 KB (floors q 20 / q 20, dropped only to meet a hard cap). Tier 3 is built last, in population order: the run stops when the actual directory size passes 39424.0 KB (33996.7 KB left for 56 candidates, 607.1 KB each; the projection is reported, not stopped on).
+Tier 3 built: 405 of 56 candidate photos (run of 2026-12-29T06:18:33.772Z); last photo built aberfeldie, rank 0 of 0 in population order.
+Dropped for the 40 MB cap: 19 tier-3 photo(s) from the end of the population order (shoreham, rank 365, back to tuerong, rank 395) so the sum stays under 38912.0 KB (40,000,000 bytes); 405 tier-3 photos remain.
+
+Licences as built:
+- 121 × CC BY-SA 3.0
+- 113 × CC BY-SA 4.0
+- 81 × CC BY-SA 2.0
+- 60 × Public domain
+- 51 × CC BY 3.0
+- 16 × CC BY 2.0
+- 13 × CC0
+- 11 × CC BY 2.5
+- 11 × CC BY 4.0
+- 2 × CC BY-SA 2.5 au
+- 1 × CC BY-SA 2.5
+
+Every file is within the hard caps (48.0 KB / 180.0 KB).
+
+Cap-driven: the quality floor was dropped so the file stays under its hard cap:
+- kalorama 480: q 16, 45.9 KB
+- kalorama 1280: q 16, 168.8 KB
+
+Cap-driven and above the byte target:
+- kalorama 480: 45.9 KB > 14.0 KB (q 16)
+- kalorama 1280: 168.8 KB > 44.0 KB (q 16)
+
+Above the byte target at the quality floor (under the hard cap, kept):
+- abbotsford 480: 21.8 KB > 14.0 KB (q 20, floor)
+- abbotsford 1280: 75.8 KB > 44.0 KB (q 20, floor)
+- aberfeldie 480: 18.3 KB > 14.0 KB (q 20, floor)
+- aberfeldie 1280: 64.3 KB > 44.0 KB (q 20, floor)
+- aintree 480: 20.3 KB > 14.0 KB (q 20, floor)
+- aintree 1280: 70.8 KB > 44.0 KB (q 20, floor)
+- albanvale 480: 27.1 KB > 14.0 KB (q 20, floor)
+- albanvale 1280: 102.0 KB > 44.0 KB (q 20, floor)
+- albert-park 480: 14.8 KB > 14.0 KB (q 20, floor)
+- albert-park 1280: 48.7 KB > 44.0 KB (q 20, floor)
+- albion 480: 15.1 KB > 14.0 KB (q 20, floor)
+- albion 1280: 47.4 KB > 44.0 KB (q 20, floor)
+- altona-meadows 480: 19.7 KB > 14.0 KB (q 20, floor)
+- altona-meadows 1280: 59.6 KB > 44.0 KB (q 20, floor)
+- altona-north 480: 23.4 KB > 14.0 KB (q 20, floor)
+- altona-north 1280: 75.6 KB > 44.0 KB (q 20, floor)
+- ardeer 480: 27.1 KB > 14.0 KB (q 20, floor)
+- ardeer 1280: 102.0 KB > 44.0 KB (q 20, floor)
+- armadale 480: 22.2 KB > 14.0 KB (q 20, floor)
+- armadale 1280: 71.4 KB > 44.0 KB (q 20, floor)
+- ascot-vale 480: 16.2 KB > 14.0 KB (q 20, floor)
+- ashburton 480: 16.1 KB > 14.0 KB (q 20, floor)
+- ashburton 1280: 45.5 KB > 44.0 KB (q 20, floor)
+- ashwood 480: 18.3 KB > 14.0 KB (q 20, floor)
+- ashwood 1280: 69.9 KB > 44.0 KB (q 20, floor)
+- aspendale 480: 14.4 KB > 14.0 KB (q 20, floor)
+- aspendale 1280: 58.9 KB > 44.0 KB (q 20, floor)
+- attwood 480: 30.5 KB > 14.0 KB (q 20, floor)
+- attwood 1280: 89.0 KB > 44.0 KB (q 20, floor)
+- avonsleigh 480: 20.7 KB > 14.0 KB (q 20, floor)
+- avonsleigh 1280: 60.2 KB > 44.0 KB (q 20, floor)
+- badger-creek 480: 35.8 KB > 14.0 KB (q 20, floor)
+- badger-creek 1280: 117.1 KB > 44.0 KB (q 20, floor)
+- balaclava 480: 15.6 KB > 14.0 KB (q 20, floor)
+- balaclava 1280: 47.7 KB > 44.0 KB (q 20, floor)
+- balwyn 480: 32.6 KB > 14.0 KB (q 20, floor)
+- balwyn 1280: 113.2 KB > 44.0 KB (q 20, floor)
+- balwyn-north 480: 19.5 KB > 14.0 KB (q 20, floor)
+- balwyn-north 1280: 64.8 KB > 44.0 KB (q 20, floor)
+- beaconsfield 480: 16.3 KB > 14.0 KB (q 20, floor)
+- beaconsfield 1280: 60.4 KB > 44.0 KB (q 20, floor)
+- belgrave 480: 14.4 KB > 14.0 KB (q 20, floor)
+- belgrave 1280: 48.2 KB > 44.0 KB (q 20, floor)
+- belgrave-south 480: 35.3 KB > 14.0 KB (q 20, floor)
+- belgrave-south 1280: 105.9 KB > 44.0 KB (q 20, floor)
+- bellfield-greater-melbourne 480: 25.6 KB > 14.0 KB (q 20, floor)
+- bellfield-greater-melbourne 1280: 87.5 KB > 44.0 KB (q 20, floor)
+- bentleigh-east 480: 18.0 KB > 14.0 KB (q 20, floor)
+- bentleigh-east 1280: 63.8 KB > 44.0 KB (q 20, floor)
+- berwick 480: 18.9 KB > 14.0 KB (q 20, floor)
+- berwick 1280: 65.2 KB > 44.0 KB (q 20, floor)
+- big-pats-creek 480: 32.7 KB > 14.0 KB (q 20, floor)
+- big-pats-creek 1280: 106.8 KB > 44.0 KB (q 20, floor)
+- blackburn 480: 14.0 KB > 14.0 KB (q 20, floor)
+- blackburn-north 480: 18.0 KB > 14.0 KB (q 20, floor)
+- blackburn-north 1280: 59.5 KB > 44.0 KB (q 20, floor)
+- blairgowrie 480: 23.1 KB > 14.0 KB (q 20, floor)
+- blairgowrie 1280: 89.0 KB > 44.0 KB (q 20, floor)
+- bonbeach 480: 19.3 KB > 14.0 KB (q 20, floor)
+- bonbeach 1280: 65.9 KB > 44.0 KB (q 20, floor)
+- boneo 480: 14.8 KB > 14.0 KB (q 20, floor)
+- boneo 1280: 53.2 KB > 44.0 KB (q 20, floor)
+- botanic-ridge 480: 15.0 KB > 14.0 KB (q 20, floor)
+- botanic-ridge 1280: 53.6 KB > 44.0 KB (q 20, floor)
+- box-hill 480: 21.4 KB > 14.0 KB (q 20, floor)
+- box-hill 1280: 67.1 KB > 44.0 KB (q 20, floor)
+- box-hill-north 480: 32.2 KB > 14.0 KB (q 20, floor)
+- box-hill-north 1280: 112.4 KB > 44.0 KB (q 20, floor)
+- box-hill-south 480: 24.2 KB > 14.0 KB (q 20, floor)
+- box-hill-south 1280: 81.2 KB > 44.0 KB (q 20, floor)
+- braeside 480: 20.1 KB > 14.0 KB (q 20, floor)
+- braeside 1280: 68.8 KB > 44.0 KB (q 20, floor)
+- brighton 1280: 46.4 KB > 44.0 KB (q 20, floor)
+- brighton-east 480: 17.9 KB > 14.0 KB (q 20, floor)
+- brighton-east 1280: 46.0 KB > 44.0 KB (q 20, floor)
+- broadmeadows 480: 15.9 KB > 14.0 KB (q 20, floor)
+- broadmeadows 1280: 53.2 KB > 44.0 KB (q 20, floor)
+- brunswick 480: 15.2 KB > 14.0 KB (q 20, floor)
+- brunswick-east 480: 16.8 KB > 14.0 KB (q 20, floor)
+- brunswick-east 1280: 51.1 KB > 44.0 KB (q 20, floor)
+- bulla 480: 26.5 KB > 14.0 KB (q 20, floor)
+- bulla 1280: 79.5 KB > 44.0 KB (q 20, floor)
+- bulleen 480: 25.3 KB > 14.0 KB (q 20, floor)
+- bulleen 1280: 68.2 KB > 44.0 KB (q 20, floor)
+- bundoora 480: 14.6 KB > 14.0 KB (q 20, floor)
+- burnley 480: 31.2 KB > 14.0 KB (q 20, floor)
+- burnley 1280: 116.2 KB > 44.0 KB (q 20, floor)
+- burnside 480: 27.1 KB > 14.0 KB (q 20, floor)
+- burnside 1280: 102.0 KB > 44.0 KB (q 20, floor)
+- burwood 480: 15.5 KB > 14.0 KB (q 20, floor)
+- burwood 1280: 49.6 KB > 44.0 KB (q 20, floor)
+- cairnlea 480: 25.2 KB > 14.0 KB (q 20, floor)
+- cairnlea 1280: 91.2 KB > 44.0 KB (q 20, floor)
+- calder-park 480: 18.5 KB > 14.0 KB (q 20, floor)
+- calder-park 1280: 60.5 KB > 44.0 KB (q 20, floor)
+- cambarville 480: 22.7 KB > 14.0 KB (q 20, floor)
+- cambarville 1280: 82.2 KB > 44.0 KB (q 20, floor)
+- camberwell 480: 17.7 KB > 14.0 KB (q 20, floor)
+- camberwell 1280: 47.1 KB > 44.0 KB (q 20, floor)
+- canterbury 480: 15.3 KB > 14.0 KB (q 20, floor)
+- cape-schanck 480: 22.6 KB > 14.0 KB (q 20, floor)
+- cape-schanck 1280: 77.6 KB > 44.0 KB (q 20, floor)
+- carlton 480: 20.6 KB > 14.0 KB (q 20, floor)
+- carlton 1280: 60.6 KB > 44.0 KB (q 20, floor)
+- carlton-north 480: 18.4 KB > 14.0 KB (q 20, floor)
+- carlton-north 1280: 53.9 KB > 44.0 KB (q 20, floor)
+- caroline-springs 480: 18.4 KB > 14.0 KB (q 20, floor)
+- caroline-springs 1280: 63.1 KB > 44.0 KB (q 20, floor)
+- carrum 480: 15.2 KB > 14.0 KB (q 20, floor)
+- caulfield-east 480: 32.8 KB > 14.0 KB (q 20, floor)
+- caulfield-east 1280: 122.4 KB > 44.0 KB (q 20, floor)
+- caulfield-north 480: 14.2 KB > 14.0 KB (q 20, floor)
+- chadstone 480: 14.8 KB > 14.0 KB (q 20, floor)
+- chelsea-heights 480: 16.6 KB > 14.0 KB (q 20, floor)
+- chelsea-heights 1280: 54.8 KB > 44.0 KB (q 20, floor)
+- chirnside-park 1280: 50.4 KB > 44.0 KB (q 20, floor)
+- chum-creek 480: 19.2 KB > 14.0 KB (q 20, floor)
+- clematis 480: 25.4 KB > 14.0 KB (q 20, floor)
+- clematis 1280: 91.0 KB > 44.0 KB (q 20, floor)
+- coburg 480: 17.4 KB > 14.0 KB (q 20, floor)
+- coburg 1280: 48.1 KB > 44.0 KB (q 20, floor)
+- coburg-north 480: 22.5 KB > 14.0 KB (q 20, floor)
+- coburg-north 1280: 92.3 KB > 44.0 KB (q 20, floor)
+- cockatoo 480: 18.0 KB > 14.0 KB (q 20, floor)
+- coldstream 1280: 49.1 KB > 44.0 KB (q 20, floor)
+- collingwood 480: 14.8 KB > 14.0 KB (q 20, floor)
+- cottles-bridge 480: 19.3 KB > 14.0 KB (q 20, floor)
+- cottles-bridge 1280: 62.1 KB > 44.0 KB (q 20, floor)
+- cranbourne 480: 29.8 KB > 14.0 KB (q 20, floor)
+- cranbourne 1280: 106.1 KB > 44.0 KB (q 20, floor)
+- cranbourne-east 480: 42.2 KB > 14.0 KB (q 20, floor)
+- cranbourne-east 1280: 163.5 KB > 44.0 KB (q 20, floor)
+- cremorne 480: 17.1 KB > 14.0 KB (q 20, floor)
+- croydon 480: 29.0 KB > 14.0 KB (q 20, floor)
+- croydon 1280: 102.4 KB > 44.0 KB (q 20, floor)
+- croydon-hills 480: 32.3 KB > 14.0 KB (q 20, floor)
+- croydon-hills 1280: 119.7 KB > 44.0 KB (q 20, floor)
+- croydon-north 480: 16.5 KB > 14.0 KB (q 20, floor)
+- croydon-south 1280: 48.4 KB > 44.0 KB (q 20, floor)
+- dallas 480: 14.2 KB > 14.0 KB (q 20, floor)
+- dallas 1280: 45.0 KB > 44.0 KB (q 20, floor)
+- dandenong 480: 23.5 KB > 14.0 KB (q 20, floor)
+- dandenong 1280: 77.4 KB > 44.0 KB (q 20, floor)
+- deanside 480: 16.7 KB > 14.0 KB (q 20, floor)
+- deanside 1280: 58.9 KB > 44.0 KB (q 20, floor)
+- deepdene 480: 29.9 KB > 14.0 KB (q 20, floor)
+- deepdene 1280: 106.3 KB > 44.0 KB (q 20, floor)
+- deer-park 480: 18.1 KB > 14.0 KB (q 20, floor)
+- deer-park 1280: 76.7 KB > 44.0 KB (q 20, floor)
+- devon-meadows 480: 20.5 KB > 14.0 KB (q 20, floor)
+- devon-meadows 1280: 64.2 KB > 44.0 KB (q 20, floor)
+- diamond-creek 480: 23.0 KB > 14.0 KB (q 20, floor)
+- diamond-creek 1280: 67.6 KB > 44.0 KB (q 20, floor)
+- diggers-rest 480: 22.3 KB > 14.0 KB (q 20, floor)
+- diggers-rest 1280: 59.0 KB > 44.0 KB (q 20, floor)
+- dixons-creek 480: 18.2 KB > 14.0 KB (q 20, floor)
+- dixons-creek 1280: 64.4 KB > 44.0 KB (q 20, floor)
+- docklands 480: 14.1 KB > 14.0 KB (q 20, floor)
+- docklands 1280: 47.1 KB > 44.0 KB (q 20, floor)
+- doveton 480: 16.4 KB > 14.0 KB (q 20, floor)
+- doveton 1280: 120.2 KB > 44.0 KB (q 20, floor)
+- eaglemont 480: 16.3 KB > 14.0 KB (q 20, floor)
+- eaglemont 1280: 52.4 KB > 44.0 KB (q 20, floor)
+- east-melbourne 480: 27.3 KB > 14.0 KB (q 20, floor)
+- east-melbourne 1280: 79.8 KB > 44.0 KB (q 20, floor)
+- east-warburton 480: 17.0 KB > 14.0 KB (q 20, floor)
+- east-warburton 1280: 54.8 KB > 44.0 KB (q 20, floor)
+- eden-park 480: 15.7 KB > 14.0 KB (q 20, floor)
+- edithvale 480: 20.9 KB > 14.0 KB (q 20, floor)
+- edithvale 1280: 64.1 KB > 44.0 KB (q 20, floor)
+- elsternwick 480: 22.1 KB > 14.0 KB (q 20, floor)
+- elsternwick 1280: 67.6 KB > 44.0 KB (q 20, floor)
+- eltham 480: 16.2 KB > 14.0 KB (q 20, floor)
+- eltham 1280: 50.4 KB > 44.0 KB (q 20, floor)
+- eltham-north 480: 34.5 KB > 14.0 KB (q 20, floor)
+- eltham-north 1280: 134.7 KB > 44.0 KB (q 20, floor)
+- emerald 480: 33.5 KB > 14.0 KB (q 20, floor)
+- emerald 1280: 88.5 KB > 44.0 KB (q 20, floor)
+- essendon-west 480: 20.7 KB > 14.0 KB (q 20, floor)
+- essendon-west 1280: 65.5 KB > 44.0 KB (q 20, floor)
+- exford 480: 15.0 KB > 14.0 KB (q 20, floor)
+- exford 1280: 48.2 KB > 44.0 KB (q 20, floor)
+- eynesbury 480: 22.7 KB > 14.0 KB (q 20, floor)
+- eynesbury 1280: 74.8 KB > 44.0 KB (q 20, floor)
+- fawkner 480: 18.5 KB > 14.0 KB (q 20, floor)
+- ferntree-gully 480: 31.3 KB > 14.0 KB (q 20, floor)
+- ferntree-gully 1280: 82.1 KB > 44.0 KB (q 20, floor)
+- ferny-creek 480: 14.3 KB > 14.0 KB (q 20, floor)
+- fitzroy 480: 15.6 KB > 14.0 KB (q 20, floor)
+- flinders 480: 24.8 KB > 14.0 KB (q 20, floor)
+- forest-hill 480: 15.1 KB > 14.0 KB (q 20, floor)
+- gardenvale 480: 14.8 KB > 14.0 KB (q 20, floor)
+- gardenvale 1280: 44.1 KB > 44.0 KB (q 20, floor)
+- garfield 480: 14.8 KB > 14.0 KB (q 20, floor)
+- gilderoy 480: 14.2 KB > 14.0 KB (q 20, floor)
+- gisborne 480: 23.5 KB > 14.0 KB (q 20, floor)
+- gisborne 1280: 84.0 KB > 44.0 KB (q 20, floor)
+- glenroy 480: 17.9 KB > 14.0 KB (q 20, floor)
+- glenroy 1280: 58.4 KB > 44.0 KB (q 20, floor)
+- gowanbrae 480: 21.6 KB > 14.0 KB (q 20, floor)
+- gowanbrae 1280: 81.6 KB > 44.0 KB (q 20, floor)
+- greensborough 480: 18.9 KB > 14.0 KB (q 20, floor)
+- greenvale 480: 24.1 KB > 14.0 KB (q 20, floor)
+- greenvale 1280: 100.3 KB > 44.0 KB (q 20, floor)
+- gruyere 480: 23.7 KB > 14.0 KB (q 20, floor)
+- gruyere 1280: 92.1 KB > 44.0 KB (q 20, floor)
+- hadfield 480: 25.4 KB > 14.0 KB (q 20, floor)
+- hadfield 1280: 80.2 KB > 44.0 KB (q 20, floor)
+- hampton 480: 23.0 KB > 14.0 KB (q 20, floor)
+- hampton 1280: 64.0 KB > 44.0 KB (q 20, floor)
+- hampton-east 480: 14.7 KB > 14.0 KB (q 20, floor)
+- harkaway 480: 26.0 KB > 14.0 KB (q 20, floor)
+- harkaway 1280: 71.5 KB > 44.0 KB (q 20, floor)
+- hastings 480: 16.1 KB > 14.0 KB (q 20, floor)
+- hastings 1280: 46.3 KB > 44.0 KB (q 20, floor)
+- hawthorn 480: 15.9 KB > 14.0 KB (q 20, floor)
+- heidelberg 480: 25.3 KB > 14.0 KB (q 20, floor)
+- heidelberg 1280: 96.1 KB > 44.0 KB (q 20, floor)
+- heidelberg-west 480: 23.5 KB > 14.0 KB (q 20, floor)
+- heidelberg-west 1280: 81.1 KB > 44.0 KB (q 20, floor)
+- highett 480: 16.7 KB > 14.0 KB (q 20, floor)
+- highett 1280: 58.6 KB > 44.0 KB (q 20, floor)
+- hillside-greater-melbourne 480: 27.2 KB > 14.0 KB (q 20, floor)
+- hillside-greater-melbourne 1280: 84.5 KB > 44.0 KB (q 20, floor)
+- hoppers-crossing 480: 16.5 KB > 14.0 KB (q 20, floor)
+- hughesdale 480: 15.5 KB > 14.0 KB (q 20, floor)
+- humevale 480: 19.3 KB > 14.0 KB (q 20, floor)
+- humevale 1280: 60.7 KB > 44.0 KB (q 20, floor)
+- hurstbridge 480: 20.0 KB > 14.0 KB (q 20, floor)
+- hurstbridge 1280: 47.4 KB > 44.0 KB (q 20, floor)
+- ivanhoe 480: 24.7 KB > 14.0 KB (q 20, floor)
+- ivanhoe 1280: 90.1 KB > 44.0 KB (q 20, floor)
+- ivanhoe-east 480: 20.0 KB > 14.0 KB (q 20, floor)
+- ivanhoe-east 1280: 77.6 KB > 44.0 KB (q 20, floor)
+- jacana 480: 18.8 KB > 14.0 KB (q 20, floor)
+- jacana 1280: 58.2 KB > 44.0 KB (q 20, floor)
+- kalkallo 480: 22.6 KB > 14.0 KB (q 20, floor)
+- kalkallo 1280: 71.2 KB > 44.0 KB (q 20, floor)
+- keilor 480: 23.4 KB > 14.0 KB (q 20, floor)
+- keilor 1280: 69.8 KB > 44.0 KB (q 20, floor)
+- keilor-downs 480: 21.3 KB > 14.0 KB (q 20, floor)
+- keilor-downs 1280: 68.7 KB > 44.0 KB (q 20, floor)
+- keilor-east 480: 14.1 KB > 14.0 KB (q 20, floor)
+- keilor-east 1280: 44.1 KB > 44.0 KB (q 20, floor)
+- keilor-north 480: 39.5 KB > 14.0 KB (q 20, floor)
+- keilor-north 1280: 136.4 KB > 44.0 KB (q 20, floor)
+- keilor-park 480: 26.6 KB > 14.0 KB (q 20, floor)
+- keilor-park 1280: 75.2 KB > 44.0 KB (q 20, floor)
+- kensington 480: 18.1 KB > 14.0 KB (q 20, floor)
+- kew 480: 31.1 KB > 14.0 KB (q 20, floor)
+- kew 1280: 103.5 KB > 44.0 KB (q 20, floor)
+- kew-east 480: 17.3 KB > 14.0 KB (q 20, floor)
+- kew-east 1280: 59.1 KB > 44.0 KB (q 20, floor)
+- kilsyth-south 480: 16.6 KB > 14.0 KB (q 20, floor)
+- kilsyth-south 1280: 52.1 KB > 44.0 KB (q 20, floor)
+- kinglake-west 480: 33.5 KB > 14.0 KB (q 20, floor)
+- kinglake-west 1280: 104.0 KB > 44.0 KB (q 20, floor)
+- kings-park 480: 26.4 KB > 14.0 KB (q 20, floor)
+- kings-park 1280: 107.1 KB > 44.0 KB (q 20, floor)
+- kingsbury 480: 19.6 KB > 14.0 KB (q 20, floor)
+- kingsbury 1280: 87.4 KB > 44.0 KB (q 20, floor)
+- kingsville 480: 20.4 KB > 14.0 KB (q 20, floor)
+- kingsville 1280: 71.2 KB > 44.0 KB (q 20, floor)
+- koo-wee-rup 480: 36.6 KB > 14.0 KB (q 20, floor)
+- koo-wee-rup 1280: 123.1 KB > 44.0 KB (q 20, floor)
+- koo-wee-rup-north 480: 20.6 KB > 14.0 KB (q 20, floor)
+- koo-wee-rup-north 1280: 72.8 KB > 44.0 KB (q 20, floor)
+- lalor 1280: 51.2 KB > 44.0 KB (q 20, floor)
+- lang-lang 480: 21.4 KB > 14.0 KB (q 20, floor)
+- lang-lang 1280: 83.4 KB > 44.0 KB (q 20, floor)
+- langwarrin 480: 28.1 KB > 14.0 KB (q 20, floor)
+- langwarrin 1280: 99.3 KB > 44.0 KB (q 20, floor)
+- langwarrin-south 1280: 45.9 KB > 44.0 KB (q 20, floor)
+- launching-place 480: 16.7 KB > 14.0 KB (q 20, floor)
+- launching-place 1280: 59.3 KB > 44.0 KB (q 20, floor)
+- lilydale 480: 24.3 KB > 14.0 KB (q 20, floor)
+- lilydale 1280: 69.4 KB > 44.0 KB (q 20, floor)
+- lower-plenty 480: 32.9 KB > 14.0 KB (q 20, floor)
+- lower-plenty 1280: 137.5 KB > 44.0 KB (q 20, floor)
+- lynbrook 480: 19.4 KB > 14.0 KB (q 20, floor)
+- lynbrook 1280: 60.4 KB > 44.0 KB (q 20, floor)
+- macleod 480: 18.1 KB > 14.0 KB (q 20, floor)
+- macleod 1280: 61.9 KB > 44.0 KB (q 20, floor)
+- maidstone 480: 20.5 KB > 14.0 KB (q 20, floor)
+- maidstone 1280: 66.5 KB > 44.0 KB (q 20, floor)
+- malvern 480: 23.9 KB > 14.0 KB (q 20, floor)
+- maribyrnong 480: 24.7 KB > 14.0 KB (q 20, floor)
+- maribyrnong 1280: 85.1 KB > 44.0 KB (q 20, floor)
+- mcmahons-creek 480: 22.1 KB > 14.0 KB (q 20, floor)
+- mcmahons-creek 1280: 72.0 KB > 44.0 KB (q 20, floor)
+- melbourne 480: 22.4 KB > 14.0 KB (q 20, floor)
+- melbourne 1280: 68.7 KB > 44.0 KB (q 20, floor)
+- melbourne-airport 480: 20.7 KB > 14.0 KB (q 20, floor)
+- melton 480: 15.8 KB > 14.0 KB (q 20, floor)
+- melton 1280: 46.2 KB > 44.0 KB (q 20, floor)
+- melton-west 480: 28.3 KB > 14.0 KB (q 20, floor)
+- melton-west 1280: 113.8 KB > 44.0 KB (q 20, floor)
+- menzies-creek 480: 15.7 KB > 14.0 KB (q 20, floor)
+- merricks-north 480: 19.3 KB > 14.0 KB (q 20, floor)
+- merricks-north 1280: 69.9 KB > 44.0 KB (q 20, floor)
+- middle-park 480: 16.5 KB > 14.0 KB (q 20, floor)
+- middle-park 1280: 54.6 KB > 44.0 KB (q 20, floor)
+- millgrove 480: 27.7 KB > 14.0 KB (q 20, floor)
+- millgrove 1280: 97.6 KB > 44.0 KB (q 20, floor)
+- modella 480: 14.4 KB > 14.0 KB (q 20, floor)
+- monbulk 480: 28.6 KB > 14.0 KB (q 20, floor)
+- monbulk 1280: 98.6 KB > 44.0 KB (q 20, floor)
+- mont-albert 480: 17.2 KB > 14.0 KB (q 20, floor)
+- mont-albert 1280: 52.9 KB > 44.0 KB (q 20, floor)
+- mont-albert-north 480: 17.2 KB > 14.0 KB (q 20, floor)
+- mont-albert-north 1280: 55.0 KB > 44.0 KB (q 20, floor)
+- montmorency 480: 30.8 KB > 14.0 KB (q 20, floor)
+- montmorency 1280: 111.7 KB > 44.0 KB (q 20, floor)
+- moonee-ponds 480: 16.3 KB > 14.0 KB (q 20, floor)
+- moonee-ponds 1280: 47.8 KB > 44.0 KB (q 20, floor)
+- moorooduc 480: 23.0 KB > 14.0 KB (q 20, floor)
+- moorooduc 1280: 79.0 KB > 44.0 KB (q 20, floor)
+- mooroolbark 480: 17.7 KB > 14.0 KB (q 20, floor)
+- mooroolbark 1280: 70.4 KB > 44.0 KB (q 20, floor)
+- mount-dandenong 480: 23.9 KB > 14.0 KB (q 20, floor)
+- mount-dandenong 1280: 70.9 KB > 44.0 KB (q 20, floor)
+- mount-evelyn 480: 20.4 KB > 14.0 KB (q 20, floor)
+- mount-evelyn 1280: 58.7 KB > 44.0 KB (q 20, floor)
+- murrumbeena 480: 22.2 KB > 14.0 KB (q 20, floor)
+- murrumbeena 1280: 57.1 KB > 44.0 KB (q 20, floor)
+- newport 480: 36.0 KB > 14.0 KB (q 20, floor)
+- newport 1280: 121.4 KB > 44.0 KB (q 20, floor)
+- north-melbourne 480: 18.1 KB > 14.0 KB (q 20, floor)
+- north-melbourne 1280: 47.6 KB > 44.0 KB (q 20, floor)
+- northcote 480: 18.2 KB > 14.0 KB (q 20, floor)
+- northcote 1280: 47.3 KB > 44.0 KB (q 20, floor)
+- oak-park 480: 14.6 KB > 14.0 KB (q 20, floor)
+- oak-park 1280: 47.8 KB > 44.0 KB (q 20, floor)
+- oaklands-junction 480: 18.3 KB > 14.0 KB (q 20, floor)
+- oaklands-junction 1280: 76.0 KB > 44.0 KB (q 20, floor)
+- oakleigh-south 480: 15.1 KB > 14.0 KB (q 20, floor)
+- officer 480: 21.1 KB > 14.0 KB (q 20, floor)
+- officer 1280: 51.0 KB > 44.0 KB (q 20, floor)
+- olinda 480: 21.8 KB > 14.0 KB (q 20, floor)
+- pakenham 480: 16.3 KB > 14.0 KB (q 20, floor)
+- pakenham 1280: 57.0 KB > 44.0 KB (q 20, floor)
+- panton-hill 480: 20.8 KB > 14.0 KB (q 20, floor)
+- panton-hill 1280: 61.4 KB > 44.0 KB (q 20, floor)
+- parkville 480: 17.9 KB > 14.0 KB (q 20, floor)
+- parkville 1280: 59.1 KB > 44.0 KB (q 20, floor)
+- parwan 480: 34.0 KB > 14.0 KB (q 20, floor)
+- parwan 1280: 119.2 KB > 44.0 KB (q 20, floor)
+- pearcedale 480: 21.0 KB > 14.0 KB (q 20, floor)
+- plenty 480: 23.3 KB > 14.0 KB (q 20, floor)
+- plenty 1280: 82.8 KB > 44.0 KB (q 20, floor)
+- plumpton 480: 31.3 KB > 14.0 KB (q 20, floor)
+- plumpton 1280: 113.8 KB > 44.0 KB (q 20, floor)
+- point-cook 480: 16.1 KB > 14.0 KB (q 20, floor)
+- point-leo 1280: 53.8 KB > 44.0 KB (q 20, floor)
+- port-melbourne 480: 15.9 KB > 14.0 KB (q 20, floor)
+- port-melbourne 1280: 49.4 KB > 44.0 KB (q 20, floor)
+- powelltown 480: 18.8 KB > 14.0 KB (q 20, floor)
+- powelltown 1280: 63.4 KB > 44.0 KB (q 20, floor)
+- prahran 480: 18.7 KB > 14.0 KB (q 20, floor)
+- red-hill-south 480: 23.6 KB > 14.0 KB (q 20, floor)
+- red-hill-south 1280: 76.9 KB > 44.0 KB (q 20, floor)
+- reefton 480: 27.5 KB > 14.0 KB (q 20, floor)
+- reefton 1280: 93.1 KB > 44.0 KB (q 20, floor)
+- research 480: 18.9 KB > 14.0 KB (q 20, floor)
+- research 1280: 48.2 KB > 44.0 KB (q 20, floor)
+- reservoir 480: 18.2 KB > 14.0 KB (q 20, floor)
+- reservoir 1280: 66.8 KB > 44.0 KB (q 20, floor)
+- richmond 480: 18.3 KB > 14.0 KB (q 20, floor)
+- richmond 1280: 60.2 KB > 44.0 KB (q 20, floor)
+- ringwood-east 1280: 45.0 KB > 44.0 KB (q 20, floor)
+- ripponlea 480: 14.9 KB > 14.0 KB (q 20, floor)
+- rosebud 480: 26.7 KB > 14.0 KB (q 20, floor)
+- rosebud 1280: 98.6 KB > 44.0 KB (q 20, floor)
+- scoresby 480: 25.7 KB > 14.0 KB (q 20, floor)
+- scoresby 1280: 70.2 KB > 44.0 KB (q 20, floor)
+- seabrook 1280: 45.0 KB > 44.0 KB (q 20, floor)
+- selby 480: 29.2 KB > 14.0 KB (q 20, floor)
+- selby 1280: 103.2 KB > 44.0 KB (q 20, floor)
+- sherbrooke 480: 14.6 KB > 14.0 KB (q 20, floor)
+- shoreham 480: 15.1 KB > 14.0 KB (q 20, floor)
+- shoreham 1280: 51.1 KB > 44.0 KB (q 20, floor)
+- smiths-gully 480: 27.4 KB > 14.0 KB (q 20, floor)
+- smiths-gully 1280: 89.1 KB > 44.0 KB (q 20, floor)
+- sorrento 480: 14.3 KB > 14.0 KB (q 20, floor)
+- south-kingsville 480: 15.1 KB > 14.0 KB (q 20, floor)
+- south-kingsville 1280: 44.3 KB > 44.0 KB (q 20, floor)
+- south-morang 480: 23.1 KB > 14.0 KB (q 20, floor)
+- south-morang 1280: 77.5 KB > 44.0 KB (q 20, floor)
+- springvale 480: 14.5 KB > 14.0 KB (q 20, floor)
+- st-andrews-beach 480: 17.4 KB > 14.0 KB (q 20, floor)
+- st-andrews-beach 1280: 60.3 KB > 44.0 KB (q 20, floor)
+- st-kilda-east 480: 19.1 KB > 14.0 KB (q 20, floor)
+- st-kilda-west 480: 33.3 KB > 14.0 KB (q 20, floor)
+- st-kilda-west 1280: 98.5 KB > 44.0 KB (q 20, floor)
+- steels-creek 480: 32.3 KB > 14.0 KB (q 20, floor)
+- steels-creek 1280: 111.9 KB > 44.0 KB (q 20, floor)
+- strathewen 480: 18.1 KB > 14.0 KB (q 20, floor)
+- strathmore 480: 15.9 KB > 14.0 KB (q 20, floor)
+- strathmore 1280: 48.1 KB > 44.0 KB (q 20, floor)
+- strathtulloh 480: 26.2 KB > 14.0 KB (q 20, floor)
+- strathtulloh 1280: 100.5 KB > 44.0 KB (q 20, floor)
+- sunbury 480: 28.8 KB > 14.0 KB (q 20, floor)
+- sunbury 1280: 109.3 KB > 44.0 KB (q 20, floor)
+- sunshine-north 480: 24.0 KB > 14.0 KB (q 20, floor)
+- sunshine-north 1280: 79.9 KB > 44.0 KB (q 20, floor)
+- surrey-hills 480: 18.6 KB > 14.0 KB (q 20, floor)
+- sydenham 480: 33.5 KB > 14.0 KB (q 20, floor)
+- sydenham 1280: 103.9 KB > 44.0 KB (q 20, floor)
+- tarneit 480: 44.8 KB > 14.0 KB (q 20, floor)
+- tarneit 1280: 131.5 KB > 44.0 KB (q 20, floor)
+- taylors-hill 480: 14.1 KB > 14.0 KB (q 20, floor)
+- taylors-hill 1280: 45.1 KB > 44.0 KB (q 20, floor)
+- taylors-lakes 480: 22.1 KB > 14.0 KB (q 20, floor)
+- taylors-lakes 1280: 77.8 KB > 44.0 KB (q 20, floor)
+- templestowe 480: 18.8 KB > 14.0 KB (q 20, floor)
+- templestowe 1280: 61.9 KB > 44.0 KB (q 20, floor)
+- templestowe-lower 480: 19.3 KB > 14.0 KB (q 20, floor)
+- templestowe-lower 1280: 64.5 KB > 44.0 KB (q 20, floor)
+- thomastown 480: 25.0 KB > 14.0 KB (q 20, floor)
+- thomastown 1280: 84.9 KB > 44.0 KB (q 20, floor)
+- thornbury 480: 20.8 KB > 14.0 KB (q 20, floor)
+- thornbury 1280: 86.6 KB > 44.0 KB (q 20, floor)
+- toolangi 480: 36.2 KB > 14.0 KB (q 20, floor)
+- toolangi 1280: 144.2 KB > 44.0 KB (q 20, floor)
+- tooradin 480: 16.0 KB > 14.0 KB (q 20, floor)
+- tooradin 1280: 48.4 KB > 44.0 KB (q 20, floor)
+- toorongo 480: 22.1 KB > 14.0 KB (q 20, floor)
+- toorongo 1280: 67.5 KB > 44.0 KB (q 20, floor)
+- tottenham 480: 19.5 KB > 14.0 KB (q 20, floor)
+- tottenham 1280: 66.2 KB > 44.0 KB (q 20, floor)
+- travancore 480: 14.3 KB > 14.0 KB (q 20, floor)
+- tyabb 480: 16.6 KB > 14.0 KB (q 20, floor)
+- tyabb 1280: 61.9 KB > 44.0 KB (q 20, floor)
+- tynong 480: 15.3 KB > 14.0 KB (q 20, floor)
+- viewbank 480: 14.0 KB > 14.0 KB (q 20, floor)
+- viewbank 1280: 50.3 KB > 44.0 KB (q 20, floor)
+- wantirna 480: 19.3 KB > 14.0 KB (q 20, floor)
+- wantirna 1280: 61.6 KB > 44.0 KB (q 20, floor)
+- wantirna-south 480: 19.0 KB > 14.0 KB (q 20, floor)
+- wantirna-south 1280: 84.3 KB > 44.0 KB (q 20, floor)
+- warneet 480: 16.5 KB > 14.0 KB (q 20, floor)
+- warneet 1280: 48.0 KB > 44.0 KB (q 20, floor)
+- warrandyte 480: 19.4 KB > 14.0 KB (q 20, floor)
+- warrandyte 1280: 71.1 KB > 44.0 KB (q 20, floor)
+- waterways 480: 26.1 KB > 14.0 KB (q 20, floor)
+- waterways 1280: 88.0 KB > 44.0 KB (q 20, floor)
+- wattle-glen 480: 16.9 KB > 14.0 KB (q 20, floor)
+- wattle-glen 1280: 55.5 KB > 44.0 KB (q 20, floor)
+- werribee 480: 16.0 KB > 14.0 KB (q 20, floor)
+- west-footscray 480: 15.5 KB > 14.0 KB (q 20, floor)
+- west-footscray 1280: 54.6 KB > 44.0 KB (q 20, floor)
+- west-melbourne 480: 18.7 KB > 14.0 KB (q 20, floor)
+- west-melbourne 1280: 66.1 KB > 44.0 KB (q 20, floor)
+- wildwood 480: 22.8 KB > 14.0 KB (q 20, floor)
+- wildwood 1280: 80.8 KB > 44.0 KB (q 20, floor)
+- williamstown 480: 33.2 KB > 14.0 KB (q 20, floor)
+- williamstown 1280: 116.3 KB > 44.0 KB (q 20, floor)
+- wollert 480: 14.3 KB > 14.0 KB (q 20, floor)
+- wonga-park 480: 26.9 KB > 14.0 KB (q 20, floor)
+- wonga-park 1280: 92.4 KB > 44.0 KB (q 20, floor)
+- woodstock 480: 20.5 KB > 14.0 KB (q 20, floor)
+- woodstock 1280: 61.1 KB > 44.0 KB (q 20, floor)
+- woori-yallock 1280: 47.0 KB > 44.0 KB (q 20, floor)
+- yan-yean 480: 17.3 KB > 14.0 KB (q 20, floor)
+- yan-yean 1280: 56.7 KB > 44.0 KB (q 20, floor)
+- yarra-glen 480: 15.6 KB > 14.0 KB (q 20, floor)
+- yarra-glen 1280: 45.0 KB > 44.0 KB (q 20, floor)
+- yarrambat 480: 16.2 KB > 14.0 KB (q 20, floor)
+- yarrambat 1280: 49.9 KB > 44.0 KB (q 20, floor)
+- yarraville 480: 19.2 KB > 14.0 KB (q 20, floor)
+- yarraville 1280: 58.1 KB > 44.0 KB (q 20, floor)
+
+Suburbs without a photo (full list with reasons in photos-build.json):
+- title did not resolve (65, tier 3)
+  - arthurs-creek — no page image for any tried title
+  - beaconsfield-upper — no page image for any tried title
+  - belgrave-heights — no page image for any tried title
+  - bend-of-islands — no page image for any tried title
+  - briar-hill — no page image for any tried title
+  - bunyip-north — no page image for any tried title
+  - burnside-heights — no page image for any tried title
+  - clarinda — no page image for any tried title
+  - clayton-south — no page image for any tried title
+  - cocoroc — no page image for any tried title
+  - cranbourne-north — no page image for any tried title
+  - cranbourne-south — no page image for any tried title
+  - cranbourne-west — no page image for any tried title
+  - dalmore — no page image for any tried title
+  - dewhurst — no page image for any tried title
+  - dingley-village — no page image for any tried title
+  - don-valley — no page image for any tried title
+  - essendon-north — no page image for any tried title
+  - eumemmerring — no page image for any tried title
+  - garfield-north — no page image for any tried title
+  - gladysdale — no page image for any tried title
+  - grangefields — no page image for any tried title
+  - heath-hill — no page image for any tried title
+  - heidelberg-heights — no page image for any tried title
+  - hoddles-creek — no page image for any tried title
+  - junction-village — no page image for any tried title
+  - kealba — no page image for any tried title
+  - keilor-lodge — no page image for any tried title
+  - lang-lang-east — no page image for any tried title
+  - laverton-north — no page image for any tried title
+  - longwarry-north — no page image for any tried title
+  - lysterfield-south — no page image for any tried title
+  - macclesfield — no page image for any tried title
+  - mambourin — no page image for any tried title
+  - maryknoll — no page image for any tried title
+  - mount-burnett — no page image for any tried title
+  - nangana — no page image for any tried title
+  - nar-nar-goon-north — no page image for any tried title
+  - narre-warren-east — no page image for any tried title
+  - narre-warren-north — no page image for any tried title
+  - … and 25 more
+- graphic (1, tier 3)
+  - doncaster-east — Doncaster east map.PNG
+
+Titles that did not resolve:
+- arthurs-creek: tried "Arthurs Creek, Victoria"
+- beaconsfield-upper: tried "Beaconsfield Upper, Victoria"
+- belgrave-heights: tried "Belgrave Heights, Victoria"
+- bend-of-islands: tried "Bend of Islands, Victoria", "Bend Of Islands, Victoria"
+- briar-hill: tried "Briar Hill, Victoria"
+- bunyip-north: tried "Bunyip North, Victoria"
+- burnside-heights: tried "Burnside Heights, Victoria"
+- clarinda: tried "Clarinda, Victoria"
+- clayton-south: tried "Clayton South, Victoria"
+- cocoroc: tried "Cocoroc, Victoria"
+- cranbourne-north: tried "Cranbourne North, Victoria"
+- cranbourne-south: tried "Cranbourne South, Victoria"
+- cranbourne-west: tried "Cranbourne West, Victoria"
+- dalmore: tried "Dalmore, Victoria"
+- dewhurst: tried "Dewhurst, Victoria"
+- dingley-village: tried "Dingley Village, Victoria"
+- don-valley: tried "Don Valley, Victoria"
+- essendon-north: tried "Essendon North, Victoria"
+- eumemmerring: tried "Eumemmerring, Victoria"
+- garfield-north: tried "Garfield North, Victoria"
+- gladysdale: tried "Gladysdale, Victoria"
+- grangefields: tried "Grangefields, Victoria"
+- heath-hill: tried "Heath Hill, Victoria"
+- heidelberg-heights: tried "Heidelberg Heights, Victoria"
+- hoddles-creek: tried "Hoddles Creek, Victoria"
+- junction-village: tried "Junction Village, Victoria"
+- kealba: tried "Kealba, Victoria"
+- keilor-lodge: tried "Keilor Lodge, Victoria"
+- lang-lang-east: tried "Lang Lang East, Victoria"
+- laverton-north: tried "Laverton North, Victoria"
+- longwarry-north: tried "Longwarry North, Victoria"
+- lysterfield-south: tried "Lysterfield South, Victoria"
+- macclesfield: tried "Macclesfield, Victoria", "MacClesfield, Victoria"
+- mambourin: tried "Mambourin, Victoria"
+- maryknoll: tried "Maryknoll, Victoria"
+- mount-burnett: tried "Mount Burnett, Victoria"
+- nangana: tried "Nangana, Victoria"
+- nar-nar-goon-north: tried "Nar Nar Goon North, Victoria"
+- narre-warren-east: tried "Narre Warren East, Victoria"
+- narre-warren-north: tried "Narre Warren North, Victoria"
+- north-warrandyte: tried "North Warrandyte, Victoria"
+- notting-hill: tried "Notting Hill, Victoria"
+- nutfield: tried "Nutfield, Victoria"
+- oakleigh-east: tried "Oakleigh East, Victoria"
+- officer-south: tried "Officer South, Victoria"
+- pakenham-upper: tried "Pakenham Upper, Victoria"
+- quandong: tried "Quandong, Victoria"
+- rythdale: tried "Rythdale, Victoria"
+- sandhurst: tried "Sandhurst, Victoria"
+- seville-east: tried "Seville East, Victoria"
+- skye: tried "Skye, Victoria"
+- springvale-south: tried "Springvale South, Victoria"
+- strathmore-heights: tried "Strathmore Heights, Victoria"
+- the-patch: tried "The Patch, Victoria"
+- three-bridges: tried "Three Bridges, Victoria"
+- tonimbuk: tried "Tonimbuk, Victoria"
+- tremont: tried "Tremont, Victoria"
+- vermont: tried "Vermont, Victoria"
+- vervale: tried "Vervale, Victoria"
+- wandin-east: tried "Wandin East, Victoria"
+- warrandyte-south: tried "Warrandyte South, Victoria"
+- watsons-creek: tried "Watsons Creek, Victoria"
+- yannathan: tried "Yannathan, Victoria"
+- yellingbo: tried "Yellingbo, Victoria"
+- yuroke: tried "Yuroke, Victoria"
+
+Overrides applied:
+- replace abbotsford: Abbotsford Convent Looking North.jpg
+- replace ascot-vale: Craigieburn line near Ascot Vale.jpg
+- replace ashwood: Gardiners Creek Trail sign, Ashwood (31451300855).jpg
+- replace avonsleigh: Photo of Sacred Heart Mission Avonsleigh aged care hostel.JPG
+- replace beenak: 2013-07-09 Mount Beenak summit panorama.jpg
+- replace big-pats-creek: Big Pats Creek - Old Pine Trees 03.jpg
+- replace blackburn-north: Front of milk bar with old signs at shopping strip on Raymond Street near Charlton Street in Blackburn North, Melbourne.jpg
+- replace blackburn-south: Bicycle priority crossing of South Parade, Blackburn (52141863418).jpg
+- replace botanic-ridge: Acacia Botanic Ridge.jpg
+- replace brighton: Brighton bathing boxes.jpg
+- replace burnley: Pedestrian bridge at Burnley Harbour, Melbourne.jpg
+- replace caldermeade: Caldermeade VIC 3984, Australia - panoramio (3).jpg
+- replace caulfield: Caulfieldracecourse2021 b.jpg
+- replace chadstone: Aerial panorama of Chadstone Shopping Centre and its surrounds.jpg
+- replace cheltenham: Bernard street Cheltenham 2021.jpg
+- replace christmas-hills: Sugarloaf Reservoir Melbourne.jpg
+- replace clematis: Clematis Puffing Billy Station.jpg
+- replace clifton-hill: Empty Heidelberg Road during COVID-19, Clifton Hill (50387032658).jpg
+- replace collingwood: Foy & Gibson building, Oxford Street, Collingwood.jpg
+- replace cranbourne-east: East Cranbourne railway station 2026 1.jpg
+- replace dandenong-north: Dandenong North VIC 3175, Australia - panoramio (1).jpg
+- replace delahey: Casa de colombianos jhon y adriana - panoramio.jpg
+- replace doveton: Eumemmerring Creek spillway at Doveton, Victoria.jpg
+- replace eltham: ElthamTrestleBridge.jpg
+- replace fernshaw: Louis Buvelot - Near Fernshaw - Google Art Project.jpg
+- replace ferny-creek: Snow in Ferny Creek, Victoria, Australia, August 10, 2008.jpg
+- replace fitzroy: Brunswick Street, Fitzroy, Victoria, Australia.jpg
+- replace flemington: Government Pavilion, Flemington-Carpark view.jpg
+- replace frankston: Bridge at Frankston Waterfront (November 2005).jpg
+- replace gilderoy: Powelltown 'Express' at Gilderoy, 1914.jpg
+- replace gladstone-park: Western Ring Road in Gladstone Park - panoramio.jpg
+- replace gruyere: CSIRO ScienceImage 7374 View across farm.jpg
+- replace hallam: Hallam Westbound View.jpg
+- replace heidelberg: Heidelberg Historical Society Museum.jpg
+- replace huntingdale: Huntingdale Railway Station.jpg
+- replace iona: StJosephsIona.jpg
+- replace ivanhoe: Darebin Creek Trail from Heidelberg Road bridge, Ivanhoe.jpg
+- replace kallista: Kallista1.jpg
+- replace keilor-downs: Heading to Melbourne.jpg
+- replace kings-park: A3 Cross Road, Kings Park 20251017-142912.jpg
+- replace kingsbury: Darebin Creek Trail near Bundoora Park, Kingsbury.jpg
+- replace koo-wee-rup-north: Harewood 2013.jpg
+- replace langwarrin: Inge-King-Flight-Arrested-1964-photo-2009-05-b.jpg
+- replace langwarrin-south: Inge-King-Island-Sculpture-1991-photo-2009-05-c.jpg
+- replace melton-west: Djerriwarrh Creek 001.JPG
+- replace menzies-creek: Puffing Billy Railway 14A at Menzies Creek - May 2014 - 02.jpg
+- replace millgrove: Millgrove railway station Victoria station sign.jpg
+- replace monomeith: Monomeith VIC 3984, Australia - panoramio (1).jpg
+- replace mont-albert-north: Koonung Creek wetlands.jpg
+- replace moonee-ponds: Moonee Ponds Clocktower Centre.jpg
+- replace moorabbin-airport: King Island plane at Moorabbin b.jpg
+- replace mordialloc: Mordialloc Beach and Pier.jpg
+- replace mount-toolebewong: Mountoolebewong07.jpg
+- replace mount-waverley: Looking at a Eucalyptus Tree from Below.jpg
+- replace north-melbourne: North Melbourne Grigons & Orr store.jpg
+- replace parwan: Ararat railway line at Parwan 23122026 2.jpg
+- replace point-leo: Flugelman Conversation.jpg
+- replace port-melbourne: Bay Street, Port Melbourne.jpg
+- replace reefton: Reefton Victoria Town Entry Sign.JPG
+- replace rosebud: Rosebud near Rotary Park 2018-05-14.jpg
+- replace selby: Selby Station on Gembrook Railway - July 2023.jpg
+- replace seville: Warburton rail trail, Seville.jpg
+- replace somerton: 8171Somerton.jpg
+- replace strathewen: CSIRO ScienceImage 10407 Eucalypt regrowth after Black Saturday bushfires.jpg
+- replace strathmore: Strathmore Northbound View.jpg
+- replace tarrawarra: TarraWarra Estate vineyard.jpg
+- replace thornbury: Looking along Darebin Creek, Thornbury.jpg
+- replace toorak: Edzett Mansion Toorak.jpeg
+- replace toorongo: Tooronga Falls - Noojee, Victoria, Australia (15069688970).jpg
+- replace tynong: Tynong Railway Station, Victoria.jpg
+- replace tynong-north: Sunset on the M1 in Tynong North.jpg
+- replace wantirna: The Dandenong Ranges from Wantirna.jpg
+- replace wattle-glen: Wattle Glen station.jpg
+- replace werribee-south: Werribee-South-Beach-01.JPG
+- replace west-melbourne: West Melbourne Central School, West Melbourne Australia (4534866118).jpg
+- replace williams-landing: Overton Road, Williams Landing.jpg
+- replace yarraville: 13 Ballarat St Yarraville 2026.jpg
+
+Visual review list: scripts/media/reports/photos-review.json (tier 1 and 2).

@@ -1,0 +1,44 @@
+{
+  "suburbId": "cottles-bridge",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural Nillumbik town, settled by artists from the 1950s, with a Yarra Valley winery",
+    "source": "https://en.wikipedia.org/wiki/Cottles_Bridge",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Lovegrove Vineyard winery",
+      "source": "https://en.wikipedia.org/wiki/Cottles_Bridge",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Small farms, orchards",
+      "source": "https://en.wikipedia.org/wiki/Cottles_Bridge",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No Melbourne public transport",
+      "source": "https://en.wikipedia.org/wiki/Cottles_Bridge",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Dunmoochin Artists Society",
+      "source": "https://en.wikipedia.org/wiki/Cottles_Bridge",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Lovegrove Vineyard and Winery",
+      "source": "https://en.wikipedia.org/wiki/Cottles_Bridge",
+      "date": "2026-12-30"
+    }
+  }
+}

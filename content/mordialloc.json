@@ -1,0 +1,44 @@
+{
+  "suburbId": "mordialloc",
+  "guideLine": {
+    "status": "draft",
+    "value": "Beachside suburb on Mordialloc Creek with wooden boat-building history and pier",
+    "source": "https://en.wikipedia.org/wiki/Mordialloc,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Main Street shopping strip",
+      "source": "https://www.victorianplaces.com.au/mordialloc",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Brick veneer; half flats/units",
+      "source": "https://www.victorianplaces.com.au/mordialloc",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Frankston line; buses",
+      "source": "https://en.wikipedia.org/wiki/Mordialloc,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Mordialloc Creek, wooden boats",
+      "source": "https://en.wikipedia.org/wiki/Mordialloc,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Mordialloc Pier, Bay Trail",
+      "source": "https://en.wikipedia.org/wiki/Mordialloc,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

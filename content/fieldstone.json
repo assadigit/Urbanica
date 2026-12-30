@@ -1,0 +1,41 @@
+{
+  "suburbId": "fieldstone",
+  "guideLine": {
+    "status": "draft",
+    "value": "New gazetted-2017 suburb, formerly part of Mount Cottrell",
+    "source": "https://en.wikipedia.org/wiki/Fieldstone,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Gazetted suburb since 2017",
+      "source": "https://en.wikipedia.org/wiki/Fieldstone,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Former Mount Cottrell area",
+      "source": "https://en.wikipedia.org/wiki/Fieldstone,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 140, Greigs Road",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Beam Wireless station",
+      "source": "https://www.melton.vic.gov.au/files/assets/public/v/1/services/building-planning-amp-transport/strategic-planning/planning-scheme-amendments/c231/witness-statement-adam-mornement-c231melt.pdf",
+      "date": "2026-12-30"
+    },
+    "essentials": {
+      "status": "placeholder"
+    }
+  }
+}

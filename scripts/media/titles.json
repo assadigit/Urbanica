@@ -1,0 +1,7 @@
+{
+	"_comment": "Wikipedia article titles for suburbs whose article is not \"<Name>, Victoria\". Keyed by suburbId (public/data/suburbs.geojson). Kept by build-facts.mjs; read by build-photos.mjs. Exceptions found on 2026-12-29: melbourne → the CBD article (\"Melbourne, Victoria\" redirects to the city); bend-of-islands → Wikipedia lower-cases \"of\" (our name is \"Bend Of Islands\"); hmas-cerberus → the naval base's article, which carries the place infobox (\"HMAS Cerberus\" is all-caps in the title); melbourne-airport → the suburb article, as \"Melbourne Airport, Victoria\" leads to the airport (\"Infobox airport\"). Suburbs with no place article at all (Longwarry North, Moorabbin Airport) have no entry and are listed in scripts/media/reports/facts-build.md.",
+	"melbourne": "Melbourne central business district",
+	"bend-of-islands": "Bend of Islands, Victoria",
+	"hmas-cerberus": "HMAS Cerberus (naval base)",
+	"melbourne-airport": "Melbourne Airport (suburb)"
+}

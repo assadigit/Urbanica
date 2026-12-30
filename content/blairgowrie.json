@@ -1,0 +1,44 @@
+{
+  "suburbId": "blairgowrie",
+  "guideLine": {
+    "status": "draft",
+    "value": "Seaside holiday suburb between Sorrento and Rye, on Port Phillip and Bass Strait surf beaches",
+    "source": "https://en.wikipedia.org/wiki/Blairgowrie,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Small shops; foreshore camping",
+      "source": "https://www.victorianplaces.com.au/blairgowrie",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Seaside holiday suburb",
+      "source": "https://en.wikipedia.org/wiki/Blairgowrie,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 787/788",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Blairgowrie Pier, Blairgowrie House",
+      "source": "https://en.wikipedia.org/wiki/Blairgowrie,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Spider crab migration May-July",
+      "source": "https://en.wikipedia.org/wiki/Blairgowrie,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

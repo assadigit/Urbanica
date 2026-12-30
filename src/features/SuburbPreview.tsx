@@ -1,7 +1,9 @@
 import { Link } from "react-router";
 import { TILES, type SuburbContent } from "../core/contracts";
+import { Icon } from "../design/icons/Icon";
 import { Tile } from "../design/Tile";
 import { t, tileLabels } from "../i18n";
+import { SuburbMedia } from "../media/SuburbMedia";
 import { fieldText } from "./fields";
 import { rentView, useRent } from "./rent";
 import { FULL_PAGE_IDS, type SuburbMeta } from "./suburbs";
@@ -34,11 +36,12 @@ export function SuburbPreview({
 				{meta.inner && <span className="u-chip">{t("preview.inner")}</span>}
 				{onClose !== undefined && (
 					<button type="button" className="u-iconbtn" aria-label={t("preview.close")} onClick={onClose}>
-						×
+						<Icon name="close" size="lg" />
 					</button>
 				)}
 			</div>
 			<h2 className="u-display">{meta.name}</h2>
+			<SuburbMedia suburbId={meta.suburbId} compact={compact} />
 			<p className={guide.faint ? "u-lede u-faint" : "u-lede"}>
 				{guide.text}
 				{content.guideLine.status === "draft" && <>{" "}<span className="u-chip">{t("content.draftNote")}</span></>}
@@ -50,9 +53,17 @@ export function SuburbPreview({
 							<Tile
 								key={tile}
 								label={tileLabels[tile]}
+								icon={tile}
 								value={officialRent.value}
 								badge={officialRent.badge}
-								meta={officialRent.yearLine}
+								meta={
+									<>
+										{officialRent.yearLine}
+										{officialRent.indexLine !== undefined && (
+											<span className="u-tile-meta-row">{officialRent.indexLine}</span>
+										)}
+									</>
+								}
 							/>
 						);
 					}
@@ -61,6 +72,7 @@ export function SuburbPreview({
 						<Tile
 							key={tile}
 							label={tileLabels[tile]}
+							icon={tile}
 							value={value.text}
 							faint={value.faint}
 							badge={content.tiles[tile].status === "draft" ? t("content.draftNote") : undefined}

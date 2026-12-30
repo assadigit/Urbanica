@@ -1,0 +1,44 @@
+{
+  "suburbId": "heatherton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Mostly open space: market gardens, golf courses and Karkarook Park",
+    "source": "https://en.wikipedia.org/wiki/Heatherton,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Kingston Heath Golf Club",
+      "source": "https://en.wikipedia.org/wiki/Heatherton,_Victoria",
+      "date": "2026-12-30"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Heath estate, 500 homes",
+      "source": "https://en.wikipedia.org/wiki/Heatherton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 631/705/828/903",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Golf clubs, Karkarook Park",
+      "source": "https://en.wikipedia.org/wiki/Heatherton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Kingston Heath Golf Club",
+      "source": "https://en.wikipedia.org/wiki/Heatherton,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

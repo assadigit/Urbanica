@@ -1,34 +1,36 @@
 /**
  * Assembles the full MapLibre style from the layer modules in src/layers.
- * There is no glyph server and no third-party source — geometry is GeoJSON
- * plus B's self-hosted street tiles, per docs/SPEC.md ("No third-party
- * map tiles"). Drawing order, bottom-up (orchestrator/CONTRACTS.md §5.1):
+ * There is no glyph server and no third-party source — geometry is Vicmap
+ * GeoJSON plus the self-hosted detail tiles and GTFS lines, per docs/SPEC.md
+ * ("No third-party map tiles"). Drawing order, bottom-up (orchestrator/
+ * CONTRACTS.md §5.1 with the map-detail insertions of CONTRACTS-DETAIL):
  *
  *   background → regional context → regional fade → active councils (land
- *   + internal edges) → locality outlines/fill → water → parks → hover/
- *   selected tints → precincts → central city → streets → metro perimeter
- *   → stations → selected outline.
+ *   + internal edges) → locality outlines/fill → water → detail water →
+ *   parks → detail parks and waterways → hover/selected tints → precincts
+ *   → central city → detail roads → detail rail → transit lines → metro
+ *   perimeter → detail stops, landmarks and shopping → selected outline.
  *
- * The metro perimeter sits above the fade, the regional context and the
- * streets, so it stays continuous and crisp wherever the surroundings
- * dissolve to white. Only `suburbs-fill` is interactive (MapCanvas).
+ * Tile scenery sits with the Vicmap scenery, roads above it, rail above
+ * roads, transit lines above rail but below the metro perimeter (which stays
+ * continuous and crisp), stops/landmarks/shopping above streets and below
+ * the selected outline. Only `suburbs-fill` is interactive (MapCanvas).
  *
- * The datasets after the opening phase are nullable: while the map streams
- * its data in phases (src/map/data.ts) a null dataset simply omits its
- * source and layers, and the next style adds them through react-map-gl's
- * diffed setStyle. A missing or malformed geographic file therefore omits
- * exactly its own layers (fail-closed) and nothing is ever substituted.
+ * Datasets are nullable: a null dataset omits its source and layers and the
+ * next style adds them through react-map-gl's diffed setStyle (fail-closed).
+ * Bus lines draw only while the legend switch is on (`options.busRoutes`).
  */
 import type { StyleSpecification } from "maplibre-gl";
-import { centralCityLayers, centralCitySource, centralCitySourceId } from "../layers/central-city";
-import { lgasLayers, lgasSource, lgasSourceId } from "../layers/lgas";
-import { metroPerimeterLayer, metroSource, metroSourceId } from "../layers/metro";
-import { parksLayers, } from "../layers/parks";
 import {
-	precinctsLayers,
-	precinctsSource,
-	precinctsSourceId,
-} from "../layers/precincts";
+	centralCityLayers,
+	centralCitySource,
+	centralCitySourceId,
+} from "../layers/central-city";
+import { detailLayers, detailSourceEntry } from "../layers/detail";
+import { lgasLayers, lgasSelectedFillLayer, lgasSelectedOutlineLayer, lgasSource, lgasSourceId } from "../layers/lgas";
+import { metroPerimeterLayer, metroSource, metroSourceId } from "../layers/metro";
+import { parksLayers, parksSource, parksSourceId } from "../layers/parks";
+import { precinctsLayers, precinctsSource, precinctsSourceId } from "../layers/precincts";
 import {
 	regionalFadeLayer,
 	regionalFadeSource,
@@ -39,16 +41,6 @@ import {
 	regionalSourceId,
 } from "../layers/regional";
 import {
-	stationsLayers,
-	stationsSource,
-	stationsSourceId,
-} from "../layers/stations";
-import {
-	streetsLayers,
-	streetsSource,
-	streetsSourceId,
-} from "../layers/streets";
-import {
 	suburbsBaseLayers,
 	suburbsFillLayerId,
 	suburbsHighlightLayers,
@@ -56,90 +48,82 @@ import {
 	suburbsSource,
 	suburbsSourceId,
 } from "../layers/suburbs";
-import { waterLayers, } from "../layers/water";
+import { transitLayers, transitSources } from "../layers/transit";
+import { waterLayers, waterSource, waterSourceId } from "../layers/water";
 import type { MapData } from "./data";
 import { theme } from "./theme";
 
 /** The only interactive layers: hover, click and selection of localities. */
 export const interactiveLayerIds = [suburbsFillLayerId] as const;
 
-/** The street source layer name when tiles are in play, else null. */
-const streetSourceLayer = (data: Pick<MapData, "streetTiles">) =>
-	data.streetTiles?.sourceLayer ?? null;
+export type StyleOptions = { busRoutes?: boolean };
 
 /** Sources of the style: only those whose data has arrived. */
-const sources = (data: MapData): StyleSpecification["sources"] => {
+const sources = (data: MapData, busRoutes: boolean): StyleSpecification["sources"] => {
 	const result: StyleSpecification["sources"] = {};
 	if (data.suburbs) result[suburbsSourceId] = suburbsSource(data.suburbs);
-	if (data.regionalContext)
-		result[regionalSourceId] = regionalSource(data.regionalContext);
+	if (data.regionalContext) result[regionalSourceId] = regionalSource(data.regionalContext);
 	if (data.metroBoundary) {
 		const fade = regionalFadeSource(data.metroBoundary, data.regionalContext);
 		if (fade) result[regionalFadeSourceId] = fade;
 		result[metroSourceId] = metroSource(data.metroBoundary);
 	}
 	if (data.lgas) result[lgasSourceId] = lgasSource(data.lgas);
-	if (data.centralPrecincts)
-		result[precinctsSourceId] = precinctsSource(data.centralPrecincts);
-	if (data.centralCity)
-		result[centralCitySourceId] = centralCitySource(data.centralCity);
-	result[streetsSourceId] = streetsSource(data);
-	if (data.stations)
-		result[stationsSourceId] = stationsSource(data.stations);
+	if (data.centralPrecincts) result[precinctsSourceId] = precinctsSource(data.centralPrecincts);
+	if (data.centralCity) result[centralCitySourceId] = centralCitySource(data.centralCity);
+	if (data.water) result[waterSourceId] = waterSource(data.water);
+	if (data.parks) result[parksSourceId] = parksSource(data.parks);
+	// the detail tiles: source and layers only once detail.json has arrived
+	if (data.detailTiles) Object.assign(result, detailSourceEntry(data.detailTiles));
+	Object.assign(result, transitSources(data.transit, busRoutes));
 	return result;
 };
 
-export function buildStyle(data: MapData): StyleSpecification {
-	const builtSources = sources(data);
+export function buildStyle(data: MapData, options: StyleOptions = {}): StyleSpecification {
+	const busRoutes = options.busRoutes ?? false;
+	const tiles = data.detailTiles;
+	const builtSources = sources(data, busRoutes);
 	return {
 		version: 8,
 		sources: builtSources,
 		layers: [
-			{
-				id: "background",
-				type: "background",
-				paint: { "background-color": theme.canvas },
-			},
+			{ id: "background", type: "background", paint: { "background-color": theme.canvas } },
 			...(data.regionalContext ? regionalLayers : []),
-			// the fade draws only when its image could be rasterised
 			...(builtSources[regionalFadeSourceId] ? [regionalFadeLayer] : []),
 			...(data.lgas ? lgasLayers : []),
-			// localities stream in behind the overview (phase 2)
 			...(data.suburbs ? suburbsBaseLayers : []),
 			...(data.water ? waterLayers : []),
+			...(tiles ? detailLayers.water(tiles) : []),
 			...(data.parks ? parksLayers : []),
+			...(tiles ? detailLayers.parks(tiles) : []),
 			...(data.suburbs ? suburbsHighlightLayers : []),
+			...(data.lgas ? [lgasSelectedFillLayer] : []),
 			...(data.centralPrecincts ? precinctsLayers : []),
 			...(data.centralCity ? centralCityLayers : []),
-			...streetsLayers(streetSourceLayer(data)),
+			...(tiles ? detailLayers.roads(tiles) : []),
+			...(tiles ? detailLayers.rail(tiles) : []),
+			...transitLayers(data.transit, busRoutes),
 			...(data.metroBoundary ? [metroPerimeterLayer] : []),
-			...(data.stations ? stationsLayers : []),
+			...(tiles ? detailLayers.points(tiles) : []),
+			...(data.lgas ? [lgasSelectedOutlineLayer] : []),
 			...(data.suburbs ? [suburbsSelectedOutlineLayer] : []),
 		],
 	};
 }
 
-/**
- * The drawing order of layer ids, topmost last (handy in tests). Pass the
- * street source layer name when street tiles are in play.
- */
-export const layerOrder = (
-	sourceLayer: string | null = null,
-	options: { fade?: boolean } = {},
-): string[] => [
+/** Every layer id of the full style, topmost last (tests and the gates). */
+export const layerOrder = (): string[] => [
 	"background",
 	...regionalLayers.map((layer) => layer.id),
-	// the fade only exists where a canvas could rasterise it
-	...(options.fade ? [regionalFadeLayerId] : []),
+	regionalFadeLayerId,
 	...lgasLayers.map((layer) => layer.id),
 	...suburbsBaseLayers.map((layer) => layer.id),
 	...waterLayers.map((layer) => layer.id),
+	"detail-water-fill",
 	...parksLayers.map((layer) => layer.id),
+	"detail-parks-fill",
+	"detail-waterway-line",
 	...suburbsHighlightLayers.map((layer) => layer.id),
 	...precinctsLayers.map((layer) => layer.id),
 	...centralCityLayers.map((layer) => layer.id),
-	...streetsLayers(sourceLayer).map((layer) => layer.id),
-	metroPerimeterLayer.id,
-	...stationsLayers.map((layer) => layer.id),
-	suburbsSelectedOutlineLayer.id,
 ];

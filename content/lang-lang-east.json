@@ -1,0 +1,44 @@
+{
+  "suburbId": "lang-lang-east",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality 79 km south-east of Melbourne in the Shire of Cardinia",
+    "source": "https://en.wikipedia.org/wiki/Lang_Lang_East,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "94 residents, Cardinia locality",
+      "source": "https://en.wikipedia.org/wiki/Lang_Lang_East",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality",
+      "source": "https://en.wikipedia.org/wiki/Lang_Lang_East,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Heathland plant zone",
+      "source": "https://www.cardinia.vic.gov.au/cardinia-plant-zone-guide",
+      "date": "2026-12-30"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Post office replaced 1890",
+      "source": "https://en.wikipedia.org/wiki/Lang_Lang_East",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -3,7 +3,7 @@ import type { TILES } from "../core/contracts";
 /** English UI strings (SPEC: English strings live in src/i18n). */
 export const en = {
 	"app.name": "Urbanica",
-	"a11y.skipToSearch": "Skip to suburb search",
+	"a11y.skipToSearch": "Skip to search",
 	"home.eyebrow": "Metropolitan Melbourne",
 	"home.tagline": "A calm guide to metropolitan Melbourne.",
 	"home.hint": "Search above, or tap a suburb on the map to preview it.",
@@ -11,15 +11,56 @@ export const en = {
 	   "Metropolitan Melbourne"; never "Greater Melbourne" (that is the ABS
 	   GCCSA). "Suburb" is the visitor's word and stays in guide copy. */
 	"home.count": "{count} suburbs across Metropolitan Melbourne",
-	"search.label": "Search suburbs",
-	"search.placeholder": "Search a suburb…",
-	"search.noResults": "No suburb matches “{query}”",
+	/* ---- Search everything (the search-index round): the combobox finds
+	   suburbs (client-side) and every place of public/data/search-index.json
+	   — shops, stops, streets, landmarks, parks and water. The type badges
+	   name the data contract's kinds; wording matches legend.* where the
+	   two overlap, and the keys of the multi-word kinds follow the file's
+	   camelCase convention (the completeness gate's key pattern has no
+	   underscore). ---- */
+	"search.label": "Search the map",
+	"search.placeholder": "Search the map…",
+	"search.noResults": "No match for “{query}”",
+	/* The list footer while the index is still loading (it is requested on
+	   first focus, never at mount). */
+	"search.loadingPlaces": "Finding shops, streets and landmarks…",
+	/* {count} is the matches beyond the 30 shown. */
+	"search.moreResults": "+{count} more results",
+	"search.type.suburb": "Suburb",
+	"search.type.freeway": "Freeway",
+	"search.type.arterial": "Arterial road",
+	"search.type.street": "Street",
+	"search.type.station": "Railway station",
+	"search.type.tramStop": "Tram stop",
+	"search.type.taxiRank": "Taxi rank",
+	"search.type.supermarket": "Supermarket",
+	"search.type.discountChain": "Discount store",
+	"search.type.market": "Market",
+	"search.type.opShop": "Op shop",
+	"search.type.chemist": "Chemist",
+	"search.type.fruitVeg": "Fruit and vegetable shop",
+	"search.type.hospital": "Hospital",
+	"search.type.library": "Library",
+	"search.type.stadium": "Stadium",
+	"search.type.museum": "Museum",
+	"search.type.zoo": "Zoo",
+	"search.type.monument": "Monument",
+	"search.type.attraction": "Attraction",
+	"search.type.university": "University",
+	"search.type.artsCentre": "Arts centre",
+	"search.type.gallery": "Gallery",
+	"search.type.park": "Park",
+	"search.type.river": "River",
+	"search.type.canal": "Canal",
+	"search.type.basin": "Basin",
+	"search.type.water": "Water",
 	"preview.inner": "Inner Melbourne",
 	"preview.close": "Clear the selected suburb",
 	"preview.readMore": "Read the full guide",
 	"map.zoomIn": "Zoom in",
 	"map.zoomOut": "Zoom out",
 	"map.loading": "Loading the map…",
+	"map.loadError": "The map could not load. Check your connection and reload.",
 	"sheet.expand": "Show suburb details",
 	"sheet.collapse": "Hide suburb details",
 	/* Empty state: no suburb is selected, so the sheet holds the guide's
@@ -31,17 +72,29 @@ export const en = {
 	// biome-ignore lint/suspicious/noTemplateCurlyInString: not a template literal — t() replaces {rent}, the $ is the currency
 	"rent.value": "Median rent ${rent} weekly",
 	"rent.yearTo": "Year to {year}",
-	"credits.summary": "Vicmap (CC BY 4.0) · © OpenStreetMap contributors (ODbL)",
+	/* Map detail everywhere (orchestrator/CONTRACTS-DETAIL.md §11): the
+	   wording is fixed by the contract. The summary is the compact
+	   attribution line (the map's attribution control, the phone sheet's
+	   collapsed peek and the compact panel); the full list names every
+	   source. */
+	"credits.summary": "Vicmap (CC BY 4.0) · © OpenStreetMap contributors (ODbL) · GTFS: Department of Transport and Planning (CC BY 4.0)",
+	/* {index} is the suburb's rent as a ratio to metro Melbourne (= 100). */
+	"rent.index": "Rent index {index} (metro = 100)",
 	"content.placeholder": "Coming later",
 	"content.draftNote": "Not yet checked",
 	"content.sourceLabel": "Source",
 	"page.back": "Back to the map",
 	"page.loading": "Loading…",
 	"credits.title": "Credits",
+	"credits.info": "Data sources & credits",
 	/* Locality boundaries moved to the LGA line below (Agent A's row);
 	   water and parks stay DEECA. */
 	"credits.vicmap": "Water and parks: Vicmap (© The State of Victoria, Department of Energy, Environment and Climate Action 2026), CC BY 4.0",
-	"credits.osm": "Streets, stations, landmarks and bays: © OpenStreetMap contributors, ODbL",
+	"credits.osm": "Map detail, public-transport stop locations and affordable shopping: © OpenStreetMap contributors, ODbL",
+	"credits.gtfs": "Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning, Victoria (CC BY 4.0)",
+	/* Round 3 (2026-12-29): the indicative CBD extent, verbatim from scripts/context/SOURCES-rows.md. */
+	"credits.cbdExtent":
+		"CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary",
 	/* Verbatim from scripts/data/SOURCES-rows.md (A) and
 	   scripts/context/SOURCES-rows.md (D) on the integration branch. */
 	"credits.lga":
@@ -57,20 +110,49 @@ export const en = {
 	   never counts. The central-city entry's name comes from the data
 	   (e.g. "Hoddle Grid (CBD core)") and its status from geometryStatus.
 	   There is deliberately no Urban Growth Boundary entry. */
-	"scope.title": "Map key & coverage",
+	"scope.title": "Councils & centres",
 	"scope.legendLabel": "Map key",
-	"scope.active": "Metropolitan Melbourne — {count} council areas (active coverage)",
-	"scope.activeUncounted": "Metropolitan Melbourne (active coverage)",
-	"scope.regional": "Outside MVP coverage — regional context",
-	"scope.centralCity": "{name} — central-city overlay",
-	"scope.geometryOfficial": "Official source geometry",
-	"scope.geometryIndicative": "Indicative derived extent",
-	"scope.centre": "Metropolitan Activity Centre — strategic place marker, not a boundary",
-	"scope.centreFuture": "Future Metropolitan Activity Centre — planned place marker, not a boundary",
 	/* Shown only while central-city-context.geojson is absent: the
 	   central-city strategic centre is a locality anchor point, so the
 	   legend must not claim a Hoddle Grid or CBD outline. */
-	"scope.centralCityAnchor": "{name} — locality anchor point, not a boundary",
+	/* The pill at the top of the scope card (visual-fidelity round). It is
+	   rendered only while the council index holds exactly the 31
+	   metropolitan LGAs, so the count is always the data's. */
+	"scope.pillCount": "{count} council areas",
+
+	/* ---- Grouped map key (orchestrator/CONTRACTS-DETAIL.md §6–§8): one row
+	   per symbol the map draws from zoom 14, grouped under a heading. The
+	   first group holds the coverage and centre rows above; the others
+	   name the map-detail layers by their kind. "Bus routes" is both the
+	   bus-line row and the label of the switch that shows them (§8). ---- */
+	"legend.group.roads": "Roads",
+	"legend.group.transit": "Public transport",
+	"legend.group.stops": "Stops",
+	"legend.group.places": "Places",
+	"legend.freeway": "Freeway",
+	"legend.arterial": "Arterial road",
+	"legend.street": "Street",
+	"legend.lane": "Lane or alley",
+	"legend.footpath": "Footpath",
+	"legend.railway": "Railway line",
+	"legend.tramTrack": "Tram track",
+	"legend.trainLine": "Train line",
+	"legend.vline": "V/Line train",
+	"legend.tramLine": "Tram line",
+	"legend.busRoutes": "Bus routes",
+	"legend.station": "Railway station",
+	"legend.tramStop": "Tram stop",
+	"legend.busStop": "Bus stop",
+	"legend.taxiRank": "Taxi rank",
+	"legend.landmark": "Landmark",
+	"legend.market": "Market",
+	"legend.discountStore": "Discount store",
+	"legend.opShop": "Op shop",
+	"legend.chemist": "Chemist",
+	"legend.fruitVeg": "Fruit and vegetable shop",
+	"legend.supermarket": "Supermarket",
+	/* CONTRACTS-DETAIL §6: supermarkets are plain dots, never named. */
+	"legend.supermarketNote": "Shown without a name",
 
 	/* ---- Council index (CONTRACTS §6): read from lgas.geojson ---- */
 	"councils.titleCount": "Councils ({count})",
@@ -105,6 +187,11 @@ export const en = {
 	"map.centreFlyTo": "Fly to {name}",
 	"map.centreFuture": "Future metropolitan activity centre",
 	"map.leader": "Central city",
+	/* Visual-fidelity round (VISUAL-FIDELITY-ROUND.md §3, Agent B): the
+	   reset button's accessible name and the lock marker's text. */
+	"map.resetView": "Metropolitan view",
+	"map.lockOutsideCoverage": "Outside metropolitan Melbourne",
+	"map.lockAriaLabel": "Outside metropolitan Melbourne",
 } as const;
 
 export type StringKey = keyof typeof en;
@@ -112,7 +199,7 @@ export type StringKey = keyof typeof en;
 /** Display labels for the six content tiles (SPEC tile order). */
 export const tileLabels: Record<(typeof TILES)[number], string> = {
 	lifestyle: "Lifestyle",
-	affordability: "Affordability",
+	affordability: "Rent",
 	areaType: "Area type",
 	transport: "Transport",
 	knownFor: "Known for",

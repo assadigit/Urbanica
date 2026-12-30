@@ -1,0 +1,44 @@
+{
+  "suburbId": "warranwood",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb 28 km east of Melbourne between Warrandyte South and Ringwood North",
+    "source": "https://en.wikipedia.org/wiki/Warranwood",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Neighbourhood shops, general store",
+      "source": "https://www.victorianplaces.com.au/warranwood",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Mostly 1990s housing subdivisions",
+      "source": "https://www.victorianplaces.com.au/warranwood",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 668 to Ringwood/Croydon",
+      "source": "https://transport.vic.gov.au/stop/24646/warranwood-rdwonga-rd/2/bus",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Melbourne Rudolf Steiner School",
+      "source": "https://en.wikipedia.org/wiki/Warranwood",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Formerly called Croydon Heights",
+      "source": "https://en.wikipedia.org/wiki/Warranwood",
+      "date": "2026-12-29"
+    }
+  }
+}

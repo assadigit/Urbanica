@@ -1,0 +1,44 @@
+{
+  "suburbId": "yarra-junction",
+  "guideLine": {
+    "status": "draft",
+    "value": "Upper Yarra Valley hub town at the old tramway and railway junction",
+    "source": "https://en.wikipedia.org/wiki/Yarra_Junction",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cunningham's Irish Inn, RSL",
+      "source": "https://en.wikipedia.org/wiki/Yarra_Junction",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Small service town",
+      "source": "https://en.wikipedia.org/wiki/Yarra_Junction",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Lilydale-Warburton Road; no railway",
+      "source": "https://www.victorianplaces.com.au/yarra-junction",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Camp Eureka heritage site",
+      "source": "https://en.wikipedia.org/wiki/Yarra_Junction",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Upper Yarra Museum",
+      "source": "https://en.wikipedia.org/wiki/Yarra_Junction",
+      "date": "2026-12-29"
+    }
+  }
+}

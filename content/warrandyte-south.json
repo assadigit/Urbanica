@@ -1,0 +1,44 @@
+{
+  "suburbId": "warrandyte-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality beyond the urban growth boundary, 25 km north-east, bounded by Jumping Creek",
+    "source": "https://en.wikipedia.org/wiki/Warrandyte_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Oval, tennis courts reserve",
+      "source": "https://www.victorianplaces.com.au/warrandyte-south",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural residential, former orchards",
+      "source": "https://www.victorianplaces.com.au/warrandyte-south",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 364 to Ringwood",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Jumping Creek",
+      "source": "https://en.wikipedia.org/wiki/Warrandyte_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Beyond urban growth boundary",
+      "source": "https://en.wikipedia.org/wiki/Warrandyte_South",
+      "date": "2026-12-29"
+    }
+  }
+}

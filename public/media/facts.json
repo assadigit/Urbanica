@@ -1,0 +1,8652 @@
+{
+	"generated": "2026-12-29T02:08:23.777Z",
+	"source": "English Wikipedia article infoboxes (Wikimedia Foundation; article text CC BY-SA 4.0, population figures drawn from Wikidata are CC0); distances and directions computed from Vicmap Admin locality boundaries (© The State of Victoria, Department of Energy, Environment and Climate Action 2026, CC BY 4.0)",
+	"suburbs": {
+		"cambarville": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3779"
+			],
+			"population": {
+				"value": 0,
+				"year": 2021
+			},
+			"distanceKm": 95,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Cambarville",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"gembrook": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3783"
+			],
+			"population": {
+				"value": 2559,
+				"year": 2021
+			},
+			"areaKm2": 202,
+			"established": "1873",
+			"distanceKm": 60,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Gembrook",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"little-river": {
+			"lga": "City of Greater Geelong, City of Wyndham",
+			"postcodes": [
+				"3211"
+			],
+			"population": {
+				"value": 1353,
+				"year": 2021
+			},
+			"established": "1840",
+			"distanceKm": 41,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Little_River,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"reefton": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3799"
+			],
+			"population": {
+				"value": 102,
+				"year": 2021
+			},
+			"distanceKm": 85,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Reefton,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"east-warburton": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3799"
+			],
+			"population": {
+				"value": 906,
+				"year": 2021
+			},
+			"distanceKm": 72,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/East_Warburton",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mcmahons-creek": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3799"
+			],
+			"population": {
+				"value": 143,
+				"year": 2021
+			},
+			"distanceKm": 78,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/McMahons_Creek,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"toorongo": {
+			"lga": "Shire of Baw Baw, Shire of Yarra Ranges",
+			"postcodes": [
+				"3833"
+			],
+			"population": {
+				"value": 0,
+				"year": 2021
+			},
+			"distanceKm": 99,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Toorongo",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"toolangi": {
+			"lga": "Shire of Murrindindi, Shire of Yarra Ranges",
+			"postcodes": [
+				"3777"
+			],
+			"population": {
+				"value": 366,
+				"year": 2021
+			},
+			"distanceKm": 54,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Toolangi",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"healesville": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3777"
+			],
+			"population": {
+				"value": 7589,
+				"year": 2021
+			},
+			"areaKm2": 142.1,
+			"established": "1864",
+			"distanceKm": 54,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Healesville",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"warburton": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3799"
+			],
+			"population": {
+				"value": 2020,
+				"year": 2021
+			},
+			"areaKm2": 132.6,
+			"distanceKm": 65,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Warburton,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"sunbury": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3429"
+			],
+			"population": {
+				"value": 38851,
+				"year": 2021
+			},
+			"areaKm2": 22.1,
+			"established": "1836",
+			"distanceKm": 38,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Sunbury,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kinglake": {
+			"lga": "Shire of Murrindindi, Shire of Nillumbik",
+			"postcodes": [
+				"3763"
+			],
+			"population": {
+				"value": 1662,
+				"year": 2021
+			},
+			"distanceKm": 43,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Kinglake,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"beveridge": {
+			"lga": "Shire of Mitchell, City of Whittlesea",
+			"postcodes": [
+				"3753"
+			],
+			"population": {
+				"value": 4642,
+				"year": 2021
+			},
+			"distanceKm": 39,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Beveridge,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"whittlesea": {
+			"lga": "City of Whittlesea",
+			"postcodes": [
+				"3757"
+			],
+			"population": {
+				"value": 6117,
+				"year": 2021
+			},
+			"distanceKm": 42,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Whittlesea,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"toolern-vale": {
+			"lga": "City of Melton, Shire of Macedon Ranges",
+			"postcodes": [
+				"3337"
+			],
+			"population": {
+				"value": 818,
+				"year": 2021
+			},
+			"distanceKm": 42,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Toolern_Vale",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"gisborne": {
+			"lga": "Shire of Macedon Ranges",
+			"postcodes": [
+				"3437"
+			],
+			"population": {
+				"value": 14432,
+				"year": 2021
+			},
+			"areaKm2": 211,
+			"established": "1851",
+			"distanceKm": 47,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Gisborne,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"lang-lang": {
+			"lga": "Shire of Cardinia, Shire of Bass Coast, Shire of South Gippsland",
+			"postcodes": [
+				"3984"
+			],
+			"population": {
+				"value": 2556,
+				"year": 2021
+			},
+			"distanceKm": 73,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Lang_Lang,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"clarkefield": {
+			"lga": "Shire of Macedon Ranges, City of Hume",
+			"postcodes": [
+				"3430"
+			],
+			"population": {
+				"value": 303,
+				"year": 2021
+			},
+			"distanceKm": 37,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Clarkefield",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"pakenham": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3810"
+			],
+			"population": {
+				"value": 54118,
+				"year": 2021
+			},
+			"areaKm2": 85.9,
+			"distanceKm": 53,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Pakenham,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"nyora": {
+			"lga": "Shire of South Gippsland, Shire of Baw Baw, Shire of Cardinia",
+			"postcodes": [
+				"3987"
+			],
+			"population": {
+				"value": 1644,
+				"year": 2021
+			},
+			"distanceKm": 82,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Nyora",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"parwan": {
+			"lga": "Shire of Moorabool, City of Melton",
+			"postcodes": [
+				"3340"
+			],
+			"population": {
+				"value": 188,
+				"year": 2021
+			},
+			"distanceKm": 42,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Parwan,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mount-cottrell": {
+			"lga": "City of Melton, City of Wyndham",
+			"postcodes": [
+				"3024"
+			],
+			"population": {
+				"value": 496,
+				"year": 2021
+			},
+			"distanceKm": 31,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Mount_Cottrell",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"diggers-rest": {
+			"lga": "City of Hume, City of Melton",
+			"postcodes": [
+				"3427"
+			],
+			"population": {
+				"value": 5669,
+				"year": 2021
+			},
+			"established": "1874",
+			"distanceKm": 33,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Diggers_Rest",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"matlock": {
+			"lga": "Shire of Mansfield, Shire of Yarra Ranges",
+			"postcodes": [
+				"3723"
+			],
+			"population": {
+				"value": 7,
+				"year": 2021
+			},
+			"established": "1863",
+			"distanceKm": 108,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Matlock,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"fernshaw": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3778"
+			],
+			"population": {
+				"value": 0,
+				"year": 2021
+			},
+			"distanceKm": 63,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Fernshaw",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kinglake-west": {
+			"lga": "Shire of Murrindindi, Shire of Nillumbik, City of Whittlesea",
+			"postcodes": [
+				"3757"
+			],
+			"population": {
+				"value": 1305,
+				"year": 2021
+			},
+			"distanceKm": 42,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Kinglake_West",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cocoroc": {
+			"lga": "City of Wyndham",
+			"postcodes": [
+				"3030"
+			],
+			"population": {
+				"value": 0,
+				"year": 2021
+			},
+			"distanceKm": 35,
+			"direction": "south-west",
+			"source": "https://en.wikipedia.org/wiki/Cocoroc",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"eynesbury": {
+			"lga": "City of Melton, City of Wyndham",
+			"postcodes": [
+				"3338"
+			],
+			"population": {
+				"value": 2838,
+				"year": 2021
+			},
+			"distanceKm": 38,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Eynesbury,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"plumpton": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3335"
+			],
+			"population": {
+				"value": 79,
+				"year": 2021
+			},
+			"distanceKm": 30,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Plumpton,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"koo-wee-rup": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3981"
+			],
+			"population": {
+				"value": 4047,
+				"year": 2021
+			},
+			"areaKm2": 57.6,
+			"distanceKm": 61,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Koo_Wee_Rup",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"quandong": {
+			"lga": "City of Wyndham",
+			"postcodes": [
+				"3340"
+			],
+			"population": {
+				"value": 0,
+				"year": 2021
+			},
+			"distanceKm": 41,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Quandong,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"truganina": {
+			"lga": "City of Melton, City of Wyndham",
+			"postcodes": [
+				"3029"
+			],
+			"population": {
+				"value": 36305,
+				"year": 2021
+			},
+			"areaKm2": 56,
+			"distanceKm": 23,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Truganina",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"flinders": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3929"
+			],
+			"population": {
+				"value": 1130,
+				"year": 2021
+			},
+			"established": "1854",
+			"distanceKm": 70,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Flinders,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"coldstream": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3770"
+			],
+			"population": {
+				"value": 2199,
+				"year": 2021
+			},
+			"distanceKm": 41,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Coldstream,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"gruyere": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3770"
+			],
+			"population": {
+				"value": 966,
+				"year": 2021
+			},
+			"distanceKm": 45,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Gruyere,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mickleham": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3064"
+			],
+			"population": {
+				"value": 17452,
+				"year": 2021
+			},
+			"distanceKm": 32,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Mickleham,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"wollert": {
+			"lga": "City of Whittlesea",
+			"postcodes": [
+				"3750"
+			],
+			"population": {
+				"value": 24407,
+				"year": 2021
+			},
+			"distanceKm": 26,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Wollert,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"nar-nar-goon": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3812"
+			],
+			"population": {
+				"value": 1023,
+				"year": 2021
+			},
+			"established": "1865",
+			"distanceKm": 61,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Nar_Nar_Goon",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"emerald": {
+			"lga": "Shire of Cardinia, Shire of Yarra Ranges",
+			"postcodes": [
+				"3782"
+			],
+			"population": {
+				"value": 5890,
+				"year": 2021
+			},
+			"areaKm2": 20.3,
+			"distanceKm": 43,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Emerald,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"powelltown": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3797"
+			],
+			"population": {
+				"value": 214,
+				"year": 2021
+			},
+			"distanceKm": 70,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Powelltown",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"longwarry": {
+			"lga": "Shire of Baw Baw, Shire of Cardinia",
+			"postcodes": [
+				"3816"
+			],
+			"population": {
+				"value": 2436,
+				"year": 2021
+			},
+			"distanceKm": 75,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Longwarry",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"christmas-hills": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3775"
+			],
+			"population": {
+				"value": 365,
+				"year": 2021
+			},
+			"established": "1884",
+			"distanceKm": 35,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Christmas_Hills,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"tynong-north": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3813"
+			],
+			"population": {
+				"value": 440,
+				"year": 2021
+			},
+			"distanceKm": 62,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Tynong_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"werribee": {
+			"lga": "City of Wyndham",
+			"postcodes": [
+				"3030"
+			],
+			"population": {
+				"value": 50027,
+				"year": 2021
+			},
+			"areaKm2": 23.8,
+			"distanceKm": 30,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Werribee",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"dixons-creek": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3775"
+			],
+			"population": {
+				"value": 344,
+				"year": 2021
+			},
+			"distanceKm": 48,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Dixons_Creek",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"hoddles-creek": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3139"
+			],
+			"population": {
+				"value": 676,
+				"year": 2021
+			},
+			"distanceKm": 55,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Hoddles_Creek,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"yellingbo": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3139"
+			],
+			"population": {
+				"value": 582,
+				"year": 2021
+			},
+			"distanceKm": 49,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Yellingbo",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"moorooduc": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3933"
+			],
+			"population": {
+				"value": 1004,
+				"year": 2021
+			},
+			"distanceKm": 49,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Moorooduc",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"wyndham-vale": {
+			"lga": "City of Wyndham",
+			"postcodes": [
+				"3024"
+			],
+			"population": {
+				"value": 20518,
+				"year": 2021
+			},
+			"distanceKm": 32,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Wyndham_Vale",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"nar-nar-goon-north": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3812"
+			],
+			"population": {
+				"value": 819,
+				"year": 2021
+			},
+			"distanceKm": 57,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Nar_Nar_Goon_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"caldermeade": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3984"
+			],
+			"population": {
+				"value": 181,
+				"year": 2021
+			},
+			"distanceKm": 68,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Caldermeade",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"wildwood": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3429"
+			],
+			"population": {
+				"value": 244,
+				"year": 2021
+			},
+			"distanceKm": 33,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Wildwood,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"wesburn": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3799"
+			],
+			"population": {
+				"value": 1052,
+				"year": 2021
+			},
+			"distanceKm": 60,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Wesburn",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"clyde": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3978"
+			],
+			"population": {
+				"value": 11177,
+				"year": 2021
+			},
+			"areaKm2": 40.2,
+			"distanceKm": 49,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Clyde,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"st-andrews": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3761"
+			],
+			"population": {
+				"value": 1186,
+				"year": 2021
+			},
+			"distanceKm": 39,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/St_Andrews,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"tuerong": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3915"
+			],
+			"population": {
+				"value": 357,
+				"year": 2021
+			},
+			"distanceKm": 54,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Tuerong",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"tonimbuk": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3815"
+			],
+			"population": {
+				"value": 229,
+				"year": 2021
+			},
+			"distanceKm": 68,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Tonimbuk",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"somerville": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3912"
+			],
+			"population": {
+				"value": 19370,
+				"year": 2025
+			},
+			"areaKm2": 38,
+			"distanceKm": 50,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Somerville,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"rockbank": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3335"
+			],
+			"population": {
+				"value": 2583,
+				"year": 2021
+			},
+			"distanceKm": 30,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Rockbank",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"tarneit": {
+			"lga": "City of Wyndham",
+			"postcodes": [
+				"3029"
+			],
+			"population": {
+				"value": 56370,
+				"year": 2021
+			},
+			"areaKm2": 38.17,
+			"distanceKm": 27,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Tarneit",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"point-cook": {
+			"lga": "City of Wyndham",
+			"postcodes": [
+				"3030"
+			],
+			"population": {
+				"value": 66781,
+				"year": 2021
+			},
+			"areaKm2": 38.76,
+			"distanceKm": 21,
+			"direction": "south-west",
+			"source": "https://en.wikipedia.org/wiki/Point_Cook",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"werribee-south": {
+			"lga": "City of Wyndham",
+			"postcodes": [
+				"3030"
+			],
+			"population": {
+				"value": 2392,
+				"year": 2021
+			},
+			"areaKm2": 36.48,
+			"distanceKm": 27,
+			"direction": "south-west",
+			"source": "https://en.wikipedia.org/wiki/Werribee_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"arthurs-creek": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3099"
+			],
+			"population": {
+				"value": 478,
+				"year": 2021
+			},
+			"distanceKm": 36,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Arthurs_Creek",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"yannathan": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3981"
+			],
+			"population": {
+				"value": 272,
+				"year": 2021
+			},
+			"distanceKm": 74,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Yannathan",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"humevale": {
+			"lga": "City of Whittlesea",
+			"postcodes": [
+				"3757"
+			],
+			"population": {
+				"value": 352,
+				"year": 2021
+			},
+			"established": "1920s",
+			"distanceKm": 41,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Humevale",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"launching-place": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3139"
+			],
+			"population": {
+				"value": 2495,
+				"year": 2021
+			},
+			"distanceKm": 53,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Launching_Place",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"oaklands-junction": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3063"
+			],
+			"population": {
+				"value": 439,
+				"year": 2021
+			},
+			"distanceKm": 29,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Oaklands_Junction",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"craigieburn": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3064"
+			],
+			"population": {
+				"value": 65178,
+				"year": 2021
+			},
+			"areaKm2": 11.3,
+			"distanceKm": 27,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Craigieburn,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"three-bridges": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3797"
+			],
+			"population": {
+				"value": 188,
+				"year": 2021
+			},
+			"distanceKm": 63,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Three_Bridges,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"yarra-glen": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3775"
+			],
+			"population": {
+				"value": 3012,
+				"year": 2021
+			},
+			"areaKm2": 35.1,
+			"distanceKm": 41,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Yarra_Glen",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bulla": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3428"
+			],
+			"population": {
+				"value": 668,
+				"year": 2021
+			},
+			"established": "1850s",
+			"distanceKm": 26,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Bulla,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mambourin": {
+			"lga": "City of Wyndham",
+			"postcodes": [
+				"3024"
+			],
+			"population": {
+				"value": 315,
+				"year": 2021
+			},
+			"distanceKm": 38,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Mambourin",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"epping": {
+			"lga": "City of Whittlesea",
+			"postcodes": [
+				"3076"
+			],
+			"population": {
+				"value": 33489,
+				"year": 2021
+			},
+			"areaKm2": 14.8,
+			"established": "1853",
+			"distanceKm": 21,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Epping,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"boneo": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3939"
+			],
+			"population": {
+				"value": 314,
+				"year": 2021
+			},
+			"distanceKm": 65,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Boneo",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"pearcedale": {
+			"lga": "City of Casey, Shire of Mornington Peninsula",
+			"postcodes": [
+				"3912"
+			],
+			"population": {
+				"value": 3867,
+				"year": 2021
+			},
+			"areaKm2": 33.6,
+			"established": "1907",
+			"distanceKm": 48,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Pearcedale",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"berwick": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3806"
+			],
+			"population": {
+				"value": 50298,
+				"year": 2021
+			},
+			"areaKm2": 23.6,
+			"distanceKm": 41,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Berwick,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"catani": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3981"
+			],
+			"population": {
+				"value": 297,
+				"year": 2021
+			},
+			"distanceKm": 72,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Catani",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kangaroo-ground": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3097"
+			],
+			"population": {
+				"value": 1208,
+				"year": 2021
+			},
+			"distanceKm": 27,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Kangaroo_Ground",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"doreen": {
+			"lga": "City of Whittlesea, Shire of Nillumbik",
+			"postcodes": [
+				"3754"
+			],
+			"population": {
+				"value": 27122,
+				"year": 2021
+			},
+			"established": "1844",
+			"distanceKm": 30,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Doreen,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"yan-yean": {
+			"lga": "City of Whittlesea, Shire of Nillumbik",
+			"postcodes": [
+				"3755"
+			],
+			"population": {
+				"value": 246,
+				"year": 2021
+			},
+			"distanceKm": 34,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Yan_Yean",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"pakenham-upper": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3810"
+			],
+			"population": {
+				"value": 1196,
+				"year": 2021
+			},
+			"distanceKm": 51,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Pakenham_Upper",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cape-schanck": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3939"
+			],
+			"population": {
+				"value": 569,
+				"year": 2021
+			},
+			"distanceKm": 71,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Cape_Schanck",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"woodstock": {
+			"lga": "City of Whittlesea",
+			"postcodes": [
+				"3751"
+			],
+			"population": {
+				"value": 150,
+				"year": 2021
+			},
+			"distanceKm": 32,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Woodstock,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"lysterfield": {
+			"lga": "City of Knox, Shire of Yarra Ranges",
+			"postcodes": [
+				"3156"
+			],
+			"population": {
+				"value": 6681,
+				"year": 2021
+			},
+			"areaKm2": 2.1,
+			"distanceKm": 31,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Lysterfield,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"dromana": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3936"
+			],
+			"population": {
+				"value": 6626,
+				"year": 2021
+			},
+			"areaKm2": 6.2,
+			"distanceKm": 56,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Dromana",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"greenvale": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3059"
+			],
+			"population": {
+				"value": 21274,
+				"year": 2021
+			},
+			"areaKm2": 6.7,
+			"established": "1980s",
+			"distanceKm": 22,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Greenvale,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"steels-creek": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3775"
+			],
+			"population": {
+				"value": 276,
+				"year": 2021
+			},
+			"distanceKm": 45,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Steels_Creek,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mount-martha": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3934"
+			],
+			"population": {
+				"value": 19846,
+				"year": 2021
+			},
+			"areaKm2": 17.2,
+			"distanceKm": 50,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Mount_Martha,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"silvan": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3795"
+			],
+			"population": {
+				"value": 1323,
+				"year": 2021
+			},
+			"distanceKm": 41,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Silvan,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"melton-south": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3338"
+			],
+			"population": {
+				"value": 11362,
+				"year": 2021
+			},
+			"distanceKm": 38,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Melton_South,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"officer": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3809"
+			],
+			"population": {
+				"value": 18503,
+				"year": 2021
+			},
+			"distanceKm": 46,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Officer,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cranbourne-south": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3977"
+			],
+			"population": {
+				"value": 3241,
+				"year": 2021
+			},
+			"areaKm2": 1.2,
+			"distanceKm": 44,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Cranbourne_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"modella": {
+			"lga": "Shire of Baw Baw, Shire of Cardinia",
+			"postcodes": [
+				"3816"
+			],
+			"population": {
+				"value": 169,
+				"year": 2021
+			},
+			"distanceKm": 75,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Modella",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"clyde-north": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3978"
+			],
+			"population": {
+				"value": 31681,
+				"year": 2021
+			},
+			"areaKm2": 29.2,
+			"distanceKm": 46,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Clyde_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"lilydale": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3140"
+			],
+			"population": {
+				"value": 17348,
+				"year": 2021
+			},
+			"areaKm2": 29.2,
+			"distanceKm": 36,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Lilydale,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"macclesfield": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3782"
+			],
+			"population": {
+				"value": 878,
+				"year": 2021
+			},
+			"distanceKm": 46,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Macclesfield,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"langwarrin": {
+			"lga": "City of Frankston",
+			"postcodes": [
+				"3910"
+			],
+			"population": {
+				"value": 23588,
+				"year": 2021
+			},
+			"areaKm2": 23.7,
+			"distanceKm": 42,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Langwarrin",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"beaconsfield-upper": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3808"
+			],
+			"population": {
+				"value": 2997,
+				"year": 2021
+			},
+			"distanceKm": 44,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Beaconsfield_Upper",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cockatoo": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3781"
+			],
+			"population": {
+				"value": 4408,
+				"year": 2021
+			},
+			"distanceKm": 48,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Cockatoo,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"heath-hill": {
+			"lga": "Shire of Baw Baw, Shire of Cardinia",
+			"postcodes": [
+				"3981"
+			],
+			"population": {
+				"value": 189,
+				"year": 2021
+			},
+			"distanceKm": 79,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Heath_Hill",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"tooradin": {
+			"lga": "City of Casey, Shire of Cardinia",
+			"postcodes": [
+				"3980"
+			],
+			"population": {
+				"value": 1722,
+				"year": 2021
+			},
+			"areaKm2": 27.3,
+			"distanceKm": 55,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Tooradin",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"main-ridge": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3928"
+			],
+			"population": {
+				"value": 416,
+				"year": 2021
+			},
+			"distanceKm": 64,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Main_Ridge,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"melbourne-airport": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3045"
+			],
+			"population": {
+				"value": 126,
+				"year": 2021
+			},
+			"distanceKm": 21,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Melbourne_Airport_(suburb)",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cardinia": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3978"
+			],
+			"population": {
+				"value": 342,
+				"year": 2021
+			},
+			"distanceKm": 53,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Cardinia,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"woori-yallock": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3139"
+			],
+			"population": {
+				"value": 2964,
+				"year": 2021
+			},
+			"distanceKm": 50,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Woori_Yallock",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"balnarring": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3926"
+			],
+			"population": {
+				"value": 2371,
+				"year": 2021
+			},
+			"established": "1860s",
+			"distanceKm": 60,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Balnarring",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"hastings": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3915"
+			],
+			"population": {
+				"value": 10369,
+				"year": 2021
+			},
+			"areaKm2": 41.6,
+			"distanceKm": 56,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Hastings,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"garfield": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3814"
+			],
+			"population": {
+				"value": 2114,
+				"year": 2021
+			},
+			"distanceKm": 68,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Garfield,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"melton-west": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3337"
+			],
+			"population": {
+				"value": 8784,
+				"year": 2021
+			},
+			"distanceKm": 41,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Melton_West",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"merricks-north": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3926"
+			],
+			"population": {
+				"value": 423,
+				"year": 2021
+			},
+			"distanceKm": 59,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Merricks_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"yering": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3770"
+			],
+			"population": {
+				"value": 138,
+				"year": 2021
+			},
+			"established": "1845",
+			"distanceKm": 38,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Yering",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"iona": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3815"
+			],
+			"population": {
+				"value": 240,
+				"year": 2021
+			},
+			"distanceKm": 73,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Iona,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"donnybrook": {
+			"lga": "City of Whittlesea",
+			"postcodes": [
+				"3064"
+			],
+			"population": {
+				"value": 2100,
+				"year": 2021
+			},
+			"distanceKm": 32,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Donnybrook,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bunyip": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3815"
+			],
+			"population": {
+				"value": 3131,
+				"year": 2021
+			},
+			"established": "1840",
+			"distanceKm": 72,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Bunyip,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"eden-park": {
+			"lga": "City of Whittlesea",
+			"postcodes": [
+				"3757"
+			],
+			"population": {
+				"value": 1194,
+				"year": 2021
+			},
+			"distanceKm": 38,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Eden_Park,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"tyabb": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3913"
+			],
+			"population": {
+				"value": 3449,
+				"year": 2021
+			},
+			"areaKm2": 66.5,
+			"distanceKm": 52,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Tyabb",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"gladysdale": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3797"
+			],
+			"population": {
+				"value": 423,
+				"year": 2021
+			},
+			"distanceKm": 59,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Gladysdale",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bayles": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3981"
+			],
+			"population": {
+				"value": 445,
+				"year": 2021
+			},
+			"distanceKm": 66,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Bayles,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bangholme": {
+			"lga": "City of Greater Dandenong",
+			"postcodes": [
+				"3175"
+			],
+			"population": {
+				"value": 749,
+				"year": 2021
+			},
+			"areaKm2": 30,
+			"established": "1925",
+			"distanceKm": 30,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Bangholme",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"dandenong-south": {
+			"lga": "City of Greater Dandenong",
+			"postcodes": [
+				"3175"
+			],
+			"population": {
+				"value": 125,
+				"year": 2021
+			},
+			"areaKm2": 5.7,
+			"distanceKm": 31,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Dandenong_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"red-hill": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3937"
+			],
+			"population": {
+				"value": 1009,
+				"year": 2021
+			},
+			"distanceKm": 60,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Red_Hill,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"devon-meadows": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3977"
+			],
+			"population": {
+				"value": 1551,
+				"year": 2021
+			},
+			"distanceKm": 49,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Devon_Meadows",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mount-eliza": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3930"
+			],
+			"population": {
+				"value": 18734,
+				"year": 2021
+			},
+			"areaKm2": 23,
+			"established": "1836",
+			"distanceKm": 42,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Mount_Eliza,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cora-lynn": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3814"
+			],
+			"population": {
+				"value": 220,
+				"year": 2021
+			},
+			"distanceKm": 67,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Cora_Lynn",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"wonga-park": {
+			"lga": "City of Manningham, City of Maroondah, Shire of Yarra Ranges",
+			"postcodes": [
+				"3115"
+			],
+			"population": {
+				"value": 3843,
+				"year": 2021
+			},
+			"areaKm2": 23.1,
+			"distanceKm": 28,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Wonga_Park",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"pakenham-south": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3810"
+			],
+			"population": {
+				"value": 229,
+				"year": 2021
+			},
+			"distanceKm": 58,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Pakenham_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"chum-creek": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3777"
+			],
+			"population": {
+				"value": 981,
+				"year": 2021
+			},
+			"distanceKm": 52,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Chum_Creek",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mernda": {
+			"lga": "City of Whittlesea",
+			"postcodes": [
+				"3754"
+			],
+			"population": {
+				"value": 23369,
+				"year": 2021
+			},
+			"distanceKm": 28,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Mernda",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"rowville": {
+			"lga": "City of Knox",
+			"postcodes": [
+				"3178"
+			],
+			"population": {
+				"value": 33571,
+				"year": 2021
+			},
+			"areaKm2": 19.5,
+			"established": "1882",
+			"distanceKm": 26,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Rowville",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"keysborough": {
+			"lga": "City of Greater Dandenong",
+			"postcodes": [
+				"3173"
+			],
+			"population": {
+				"value": 30018,
+				"year": 2021
+			},
+			"areaKm2": 21.8,
+			"distanceKm": 26,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Keysborough",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"chirnside-park": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3116"
+			],
+			"population": {
+				"value": 11779,
+				"year": 2021
+			},
+			"areaKm2": 22.3,
+			"distanceKm": 32,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Chirnside_Park",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"seville": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3139"
+			],
+			"population": {
+				"value": 2559,
+				"year": 2021
+			},
+			"areaKm2": 21.4,
+			"established": "1886",
+			"distanceKm": 44,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Seville,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mornington": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3931"
+			],
+			"population": {
+				"value": 25759,
+				"year": 2021
+			},
+			"areaKm2": 13.5,
+			"established": "1850",
+			"distanceKm": 46,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Mornington,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"tynong": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3813"
+			],
+			"population": {
+				"value": 523,
+				"year": 2021
+			},
+			"distanceKm": 65,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Tynong",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"narre-warren-north": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3804"
+			],
+			"population": {
+				"value": 8033,
+				"year": 2021
+			},
+			"areaKm2": 11.5,
+			"distanceKm": 35,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Narre_Warren_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"garfield-north": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3814"
+			],
+			"population": {
+				"value": 236,
+				"year": 2021
+			},
+			"distanceKm": 67,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Garfield_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"panton-hill": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3759"
+			],
+			"population": {
+				"value": 1063,
+				"year": 2021
+			},
+			"distanceKm": 32,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Panton_Hill",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"south-morang": {
+			"lga": "City of Whittlesea",
+			"postcodes": [
+				"3752"
+			],
+			"population": {
+				"value": 24989,
+				"year": 2021
+			},
+			"areaKm2": 5.9,
+			"distanceKm": 24,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/South_Morang",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"strathewen": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3099"
+			],
+			"population": {
+				"value": 198,
+				"year": 2021
+			},
+			"distanceKm": 41,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Strathewen",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"melton": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3337"
+			],
+			"population": {
+				"value": 7953,
+				"year": 2021
+			},
+			"areaKm2": 25.2,
+			"established": "1862",
+			"distanceKm": 36,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Melton,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"monbulk": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3793"
+			],
+			"population": {
+				"value": 3651,
+				"year": 2021
+			},
+			"distanceKm": 40,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Monbulk",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"carrum-downs": {
+			"lga": "City of Frankston",
+			"postcodes": [
+				"3201"
+			],
+			"population": {
+				"value": 21976,
+				"year": 2021
+			},
+			"areaKm2": 19.5,
+			"distanceKm": 35,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Carrum_Downs",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"officer-south": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3809"
+			],
+			"population": {
+				"value": 1159,
+				"year": 2021
+			},
+			"distanceKm": 50,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Officer_South,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"shoreham": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3916"
+			],
+			"population": {
+				"value": 679,
+				"year": 2021
+			},
+			"distanceKm": 67,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Shoreham,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"frankston": {
+			"lga": "City of Frankston",
+			"postcodes": [
+				"3199"
+			],
+			"population": {
+				"value": 37331,
+				"year": 2021
+			},
+			"areaKm2": 20.8,
+			"established": "1854",
+			"distanceKm": 39,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Frankston,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"skye": {
+			"lga": "City of Frankston",
+			"postcodes": [
+				"3977"
+			],
+			"population": {
+				"value": 8088,
+				"year": 2021
+			},
+			"areaKm2": 19,
+			"distanceKm": 38,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Skye,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"monomeith": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3984"
+			],
+			"population": {
+				"value": 69,
+				"year": 2021
+			},
+			"distanceKm": 65,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Monomeith",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"reservoir": {
+			"lga": "City of Darebin",
+			"postcodes": [
+				"3073"
+			],
+			"population": {
+				"value": 51096,
+				"year": 2021
+			},
+			"areaKm2": 19.1,
+			"distanceKm": 13,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Reservoir,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cottles-bridge": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3099"
+			],
+			"population": {
+				"value": 609,
+				"year": 2021
+			},
+			"established": "1870s",
+			"distanceKm": 33,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Cottles_Bridge",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"fingal": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3939"
+			],
+			"population": {
+				"value": 637,
+				"year": 2021
+			},
+			"distanceKm": 67,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Fingal,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"olinda": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3788"
+			],
+			"population": {
+				"value": 1773,
+				"year": 2021
+			},
+			"areaKm2": 5.8,
+			"distanceKm": 36,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Olinda,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"diamond-creek": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3089"
+			],
+			"population": {
+				"value": 12503,
+				"year": 2021
+			},
+			"areaKm2": 18.3,
+			"established": "1841",
+			"distanceKm": 24,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Diamond_Creek",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"dalmore": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3981"
+			],
+			"population": {
+				"value": 142,
+				"year": 2021
+			},
+			"distanceKm": 56,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Dalmore,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"rye": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3941"
+			],
+			"population": {
+				"value": 9438,
+				"year": 2021
+			},
+			"areaKm2": 14.7,
+			"distanceKm": 64,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Rye,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"hoppers-crossing": {
+			"lga": "City of Wyndham",
+			"postcodes": [
+				"3029"
+			],
+			"population": {
+				"value": 37216,
+				"year": 2021
+			},
+			"areaKm2": 17.63,
+			"distanceKm": 25,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Hoppers_Crossing",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"wandin-east": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3139"
+			],
+			"population": {
+				"value": 408,
+				"year": 2021
+			},
+			"distanceKm": 42,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Wandin_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"yarra-junction": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3797"
+			],
+			"population": {
+				"value": 2875,
+				"year": 2021
+			},
+			"distanceKm": 58,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Yarra_Junction",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"warrandyte": {
+			"lga": "City of Manningham",
+			"postcodes": [
+				"3113"
+			],
+			"population": {
+				"value": 5541,
+				"year": 2021
+			},
+			"areaKm2": 17.6,
+			"established": "1839",
+			"distanceKm": 23,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Warrandyte",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"lyndhurst": {
+			"lga": "City of Casey, City of Greater Dandenong",
+			"postcodes": [
+				"3975"
+			],
+			"population": {
+				"value": 8926,
+				"year": 2021
+			},
+			"areaKm2": 1.7,
+			"distanceKm": 35,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Lyndhurst,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mount-evelyn": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3796"
+			],
+			"population": {
+				"value": 9799,
+				"year": 2021
+			},
+			"distanceKm": 37,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Mount_Evelyn,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bundoora": {
+			"lga": "City of Banyule, City of Darebin, City of Whittlesea",
+			"postcodes": [
+				"3083"
+			],
+			"population": {
+				"value": 28068,
+				"year": 2021
+			},
+			"areaKm2": 15,
+			"distanceKm": 16,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Bundoora",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bunyip-north": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3815"
+			],
+			"population": {
+				"value": 95,
+				"year": 2021
+			},
+			"distanceKm": 71,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Bunyip_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bittern": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3918"
+			],
+			"population": {
+				"value": 4276,
+				"year": 2021
+			},
+			"areaKm2": 35.6,
+			"distanceKm": 59,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Bittern,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"beenak": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3799"
+			],
+			"population": {
+				"value": 17,
+				"year": 2021
+			},
+			"distanceKm": 59,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Beenak",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"glen-waverley": {
+			"lga": "City of Monash",
+			"postcodes": [
+				"3150"
+			],
+			"population": {
+				"value": 42642,
+				"year": 2021
+			},
+			"areaKm2": 16.8,
+			"distanceKm": 18,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Glen_Waverley",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"eltham": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3095"
+			],
+			"population": {
+				"value": 18847,
+				"year": 2021
+			},
+			"areaKm2": 13.2,
+			"distanceKm": 20,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Eltham,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"rosebud": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3939"
+			],
+			"population": {
+				"value": 14381,
+				"year": 2021
+			},
+			"areaKm2": 11.9,
+			"distanceKm": 61,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Rosebud,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"altona": {
+			"lga": "City of Hobsons Bay",
+			"postcodes": [
+				"3018"
+			],
+			"population": {
+				"value": 11490,
+				"year": 2021
+			},
+			"areaKm2": 16.9,
+			"distanceKm": 14,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Altona,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"templestowe": {
+			"lga": "City of Manningham",
+			"postcodes": [
+				"3106"
+			],
+			"population": {
+				"value": 16966,
+				"year": 2021
+			},
+			"areaKm2": 14.7,
+			"distanceKm": 17,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Templestowe",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"lang-lang-east": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3984"
+			],
+			"population": {
+				"value": 94,
+				"year": 2021
+			},
+			"distanceKm": 78,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Lang_Lang_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"endeavour-hills": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3802"
+			],
+			"population": {
+				"value": 24455,
+				"year": 2021
+			},
+			"areaKm2": 15.7,
+			"established": "1970",
+			"distanceKm": 30,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Endeavour_Hills",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"yarrambat": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3091"
+			],
+			"population": {
+				"value": 1602,
+				"year": 2021
+			},
+			"distanceKm": 25,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Yarrambat",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"laverton-north": {
+			"lga": "City of Wyndham",
+			"postcodes": [
+				"3026"
+			],
+			"population": {
+				"value": 120,
+				"year": 2021
+			},
+			"areaKm2": 15,
+			"distanceKm": 16,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Laverton_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"red-hill-south": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3937"
+			],
+			"population": {
+				"value": 466,
+				"year": 2021
+			},
+			"distanceKm": 63,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Red_Hill_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mount-waverley": {
+			"lga": "City of Monash",
+			"postcodes": [
+				"3149"
+			],
+			"population": {
+				"value": 35340,
+				"year": 2021
+			},
+			"areaKm2": 15.9,
+			"distanceKm": 15,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Mount_Waverley,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"thomastown": {
+			"lga": "City of Whittlesea",
+			"postcodes": [
+				"3074"
+			],
+			"population": {
+				"value": 14234,
+				"year": 2021
+			},
+			"areaKm2": 14.7,
+			"distanceKm": 16,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Thomastown,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"narre-warren": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3805"
+			],
+			"population": {
+				"value": 27689,
+				"year": 2021
+			},
+			"distanceKm": 36,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Narre_Warren",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"smiths-gully": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3760"
+			],
+			"distanceKm": 36,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Smiths_Gully",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"hmas-cerberus": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3920"
+			],
+			"population": {
+				"value": 1124,
+				"year": 2021
+			},
+			"distanceKm": 65,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/HMAS_Cerberus_(naval_base)",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"hurstbridge": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3099"
+			],
+			"population": {
+				"value": 3554,
+				"year": 2021
+			},
+			"areaKm2": 14.8,
+			"distanceKm": 29,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Hurstbridge,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"frankston-south": {
+			"lga": "City of Frankston",
+			"postcodes": [
+				"3199"
+			],
+			"population": {
+				"value": 18801,
+				"year": 2021
+			},
+			"areaKm2": 14.8,
+			"distanceKm": 41,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Frankston_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"gilderoy": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3797"
+			],
+			"population": {
+				"value": 62,
+				"year": 2021
+			},
+			"distanceKm": 65,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Gilderoy,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"altona-north": {
+			"lga": "City of Hobsons Bay",
+			"postcodes": [
+				"3025"
+			],
+			"population": {
+				"value": 12962,
+				"year": 2021
+			},
+			"areaKm2": 14.1,
+			"distanceKm": 12,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Altona_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"ferntree-gully": {
+			"lga": "City of Knox",
+			"postcodes": [
+				"3156"
+			],
+			"population": {
+				"value": 27398,
+				"year": 2021
+			},
+			"areaKm2": 14,
+			"established": "1880s",
+			"distanceKm": 28,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Ferntree_Gully",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"croydon": {
+			"lga": "City of Maroondah",
+			"postcodes": [
+				"3136"
+			],
+			"population": {
+				"value": 28608,
+				"year": 2021
+			},
+			"areaKm2": 14.1,
+			"distanceKm": 28,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Croydon,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"tarrawarra": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3775"
+			],
+			"population": {
+				"value": 81,
+				"year": 2021
+			},
+			"established": "1893",
+			"distanceKm": 46,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Tarrawarra",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"somers": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3927"
+			],
+			"population": {
+				"value": 1857,
+				"year": 2021
+			},
+			"areaKm2": 6,
+			"established": "1925",
+			"distanceKm": 64,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Somers,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"don-valley": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3139"
+			],
+			"population": {
+				"value": 586,
+				"year": 2016
+			},
+			"distanceKm": 55,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Don_Valley,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"wantirna-south": {
+			"lga": "City of Knox",
+			"postcodes": [
+				"3152"
+			],
+			"population": {
+				"value": 20754,
+				"year": 2021
+			},
+			"areaKm2": 13.4,
+			"distanceKm": 23,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Wantirna_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cranbourne-east": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3977"
+			],
+			"population": {
+				"value": 24679,
+				"year": 2021
+			},
+			"areaKm2": 13.4,
+			"distanceKm": 43,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Cranbourne_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"hampton-park": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3976"
+			],
+			"population": {
+				"value": 26082,
+				"year": 2021
+			},
+			"areaKm2": 14,
+			"distanceKm": 35,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Hampton_Park,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mooroolbark": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3138"
+			],
+			"population": {
+				"value": 23059,
+				"year": 2021
+			},
+			"areaKm2": 13.3,
+			"distanceKm": 31,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Mooroolbark,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"st-albans": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3021"
+			],
+			"population": {
+				"value": 38042,
+				"year": 2021
+			},
+			"areaKm2": 13,
+			"established": "1887",
+			"distanceKm": 17,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/St_Albans,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cranbourne": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3977"
+			],
+			"population": {
+				"value": 21281,
+				"year": 2021
+			},
+			"areaKm2": 9.6,
+			"distanceKm": 42,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Cranbourne,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"narre-warren-south": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3805"
+			],
+			"population": {
+				"value": 30909,
+				"year": 2021
+			},
+			"areaKm2": 13.3,
+			"distanceKm": 39,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Narre_Warren_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mount-toolebewong": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3777"
+			],
+			"population": {
+				"value": 119,
+				"year": 2021
+			},
+			"distanceKm": 53,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Mount_Toolebewong",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mill-park": {
+			"lga": "City of Whittlesea",
+			"postcodes": [
+				"3082"
+			],
+			"population": {
+				"value": 28712,
+				"year": 2021
+			},
+			"areaKm2": 13.1,
+			"distanceKm": 20,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Mill_Park,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"derrimut": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3026"
+			],
+			"population": {
+				"value": 8651,
+				"year": 2021
+			},
+			"areaKm2": 13,
+			"distanceKm": 17,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Derrimut",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"harkaway": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3806"
+			],
+			"population": {
+				"value": 1011,
+				"year": 2021
+			},
+			"established": "1860s",
+			"distanceKm": 39,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Harkaway,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"belgrave-south": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3160"
+			],
+			"population": {
+				"value": 1670,
+				"year": 2021
+			},
+			"areaKm2": 1.7,
+			"distanceKm": 36,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Belgrave_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"seaford": {
+			"lga": "City of Frankston",
+			"postcodes": [
+				"3198"
+			],
+			"population": {
+				"value": 17215,
+				"year": 2021
+			},
+			"areaKm2": 11.9,
+			"distanceKm": 34,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Seaford,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"campbellfield": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3061"
+			],
+			"population": {
+				"value": 4977,
+				"year": 2021
+			},
+			"areaKm2": 12.4,
+			"distanceKm": 18,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Campbellfield",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kallista": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3791"
+			],
+			"population": {
+				"value": 1418,
+				"year": 2021
+			},
+			"areaKm2": 12.2,
+			"distanceKm": 39,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Kallista",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"merricks": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3916"
+			],
+			"population": {
+				"value": 184,
+				"year": 2021
+			},
+			"established": "1860s",
+			"distanceKm": 64,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Merricks",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cranbourne-west": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3977"
+			],
+			"population": {
+				"value": 19969,
+				"year": 2021
+			},
+			"areaKm2": 3.5,
+			"distanceKm": 39,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Cranbourne_West",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"donvale": {
+			"lga": "City of Manningham",
+			"postcodes": [
+				"3111"
+			],
+			"population": {
+				"value": 12644,
+				"year": 2021
+			},
+			"areaKm2": 12.7,
+			"distanceKm": 20,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Donvale",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"preston": {
+			"lga": "City of Darebin",
+			"postcodes": [
+				"3072"
+			],
+			"population": {
+				"value": 33790,
+				"year": 2021
+			},
+			"areaKm2": 11.3,
+			"distanceKm": 10,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Preston,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"boronia": {
+			"lga": "City of Knox",
+			"postcodes": [
+				"3155"
+			],
+			"population": {
+				"value": 23607,
+				"year": 2021
+			},
+			"areaKm2": 11.3,
+			"distanceKm": 28,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Boronia,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"portsea": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3944"
+			],
+			"population": {
+				"value": 787,
+				"year": 2021
+			},
+			"areaKm2": 4,
+			"established": "1850s",
+			"distanceKm": 60,
+			"direction": "south-west",
+			"source": "https://en.wikipedia.org/wiki/Portsea,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"badger-creek": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3777"
+			],
+			"population": {
+				"value": 1610,
+				"year": 2021
+			},
+			"distanceKm": 52,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Badger_Creek,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"montrose": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3765"
+			],
+			"population": {
+				"value": 6900,
+				"year": 2021
+			},
+			"areaKm2": 11,
+			"distanceKm": 33,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Montrose,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"big-pats-creek": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3799"
+			],
+			"population": {
+				"value": 60,
+				"year": 2021
+			},
+			"distanceKm": 70,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Big_Pats_Creek",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"springvale": {
+			"lga": "City of Greater Dandenong",
+			"postcodes": [
+				"3171"
+			],
+			"population": {
+				"value": 22174,
+				"year": 2021
+			},
+			"areaKm2": 11.2,
+			"established": "1880s",
+			"distanceKm": 21,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Springvale,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"plenty": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3090"
+			],
+			"population": {
+				"value": 2575,
+				"year": 2021
+			},
+			"areaKm2": 1,
+			"distanceKm": 21,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Plenty,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"doncaster-east": {
+			"lga": "City of Manningham",
+			"postcodes": [
+				"3109"
+			],
+			"population": {
+				"value": 30926,
+				"year": 2021
+			},
+			"areaKm2": 11.4,
+			"distanceKm": 18,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Doncaster_East,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"exford": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3338"
+			],
+			"population": {
+				"value": 133,
+				"year": 2021
+			},
+			"distanceKm": 39,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Exford,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mulgrave": {
+			"lga": "City of Monash",
+			"postcodes": [
+				"3170"
+			],
+			"population": {
+				"value": 19889,
+				"year": 2021
+			},
+			"areaKm2": 11.1,
+			"distanceKm": 21,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Mulgrave,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"brookfield": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3338"
+			],
+			"population": {
+				"value": 10782,
+				"year": 2021
+			},
+			"distanceKm": 40,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Brookfield,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cheltenham": {
+			"lga": "City of Bayside, City of Kingston",
+			"postcodes": [
+				"3192"
+			],
+			"population": {
+				"value": 23992,
+				"year": 2021
+			},
+			"areaKm2": 10.1,
+			"established": "1852",
+			"distanceKm": 17,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Cheltenham,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"altona-meadows": {
+			"lga": "City of Hobsons Bay",
+			"postcodes": [
+				"3028"
+			],
+			"population": {
+				"value": 18479,
+				"year": 2021
+			},
+			"areaKm2": 10.4,
+			"distanceKm": 18,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Altona_Meadows",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kew": {
+			"lga": "City of Boroondara",
+			"postcodes": [
+				"3101"
+			],
+			"population": {
+				"value": 24499,
+				"year": 2021
+			},
+			"areaKm2": 10.5,
+			"distanceKm": 6,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Kew,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kurunjang": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3337"
+			],
+			"population": {
+				"value": 10711,
+				"year": 2021
+			},
+			"distanceKm": 38,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Kurunjang",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cranbourne-north": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3977"
+			],
+			"population": {
+				"value": 24683,
+				"year": 2021
+			},
+			"areaKm2": 5.6,
+			"distanceKm": 40,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Cranbourne_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"wheelers-hill": {
+			"lga": "City of Monash",
+			"postcodes": [
+				"3150"
+			],
+			"population": {
+				"value": 20652,
+				"year": 2021
+			},
+			"areaKm2": 10.3,
+			"distanceKm": 21,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Wheelers_Hill",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"keilor": {
+			"lga": "City of Brimbank, City of Hume",
+			"postcodes": [
+				"3036"
+			],
+			"population": {
+				"value": 5906,
+				"year": 2021
+			},
+			"areaKm2": 16.4,
+			"distanceKm": 18,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Keilor,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mount-burnett": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3781"
+			],
+			"population": {
+				"value": 180,
+				"year": 2021
+			},
+			"distanceKm": 50,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Mount_Burnett,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"greensborough": {
+			"lga": "City of Banyule, Shire of Nillumbik",
+			"postcodes": [
+				"3088"
+			],
+			"population": {
+				"value": 21070,
+				"year": 2021
+			},
+			"areaKm2": 11.3,
+			"distanceKm": 18,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Greensborough,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"ringwood": {
+			"lga": "City of Maroondah",
+			"postcodes": [
+				"3134"
+			],
+			"population": {
+				"value": 19144,
+				"year": 2021
+			},
+			"areaKm2": 10.2,
+			"distanceKm": 23,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Ringwood,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"baxter": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3911"
+			],
+			"population": {
+				"value": 2166,
+				"year": 2021
+			},
+			"areaKm2": 3.1,
+			"established": "1890s",
+			"distanceKm": 45,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Baxter,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"seville-east": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3139"
+			],
+			"population": {
+				"value": 837,
+				"year": 2021
+			},
+			"distanceKm": 47,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Seville_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"port-melbourne": {
+			"lga": "City of Melbourne, City of Port Phillip",
+			"postcodes": [
+				"3207"
+			],
+			"population": {
+				"value": 17633,
+				"year": 2021
+			},
+			"areaKm2": 9.7,
+			"established": "1860",
+			"distanceKm": 4,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Port_Melbourne",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"keilor-east": {
+			"lga": "City of Brimbank, City of Moonee Valley",
+			"postcodes": [
+				"3033"
+			],
+			"population": {
+				"value": 15073,
+				"year": 2021
+			},
+			"areaKm2": 9.5,
+			"distanceKm": 14,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Keilor_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"dandenong-north": {
+			"lga": "City of Greater Dandenong",
+			"postcodes": [
+				"3175"
+			],
+			"population": {
+				"value": 22550,
+				"year": 2021
+			},
+			"areaKm2": 9.5,
+			"distanceKm": 26,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Dandenong_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"sunshine-west": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3020"
+			],
+			"population": {
+				"value": 18552,
+				"year": 2021
+			},
+			"areaKm2": 7.9,
+			"distanceKm": 14,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Sunshine_West",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kilsyth": {
+			"lga": "City of Maroondah, Shire of Yarra Ranges",
+			"postcodes": [
+				"3137"
+			],
+			"population": {
+				"value": 11699,
+				"year": 2021
+			},
+			"areaKm2": 9.4,
+			"distanceKm": 30,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Kilsyth,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"park-orchards": {
+			"lga": "City of Manningham, City of Maroondah",
+			"postcodes": [
+				"3114"
+			],
+			"population": {
+				"value": 3835,
+				"year": 2021
+			},
+			"areaKm2": 9.5,
+			"distanceKm": 22,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Park_Orchards",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"narre-warren-east": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3804"
+			],
+			"population": {
+				"value": 434,
+				"year": 2021
+			},
+			"distanceKm": 37,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Narre_Warren_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"millgrove": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3799"
+			],
+			"population": {
+				"value": 1666,
+				"year": 2021
+			},
+			"distanceKm": 60,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Millgrove,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"lalor": {
+			"lga": "City of Whittlesea",
+			"postcodes": [
+				"3075"
+			],
+			"population": {
+				"value": 23219,
+				"year": 2021
+			},
+			"areaKm2": 6.4,
+			"established": "1947",
+			"distanceKm": 18,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Lalor,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"scoresby": {
+			"lga": "City of Knox",
+			"postcodes": [
+				"3179"
+			],
+			"population": {
+				"value": 6066,
+				"year": 2021
+			},
+			"areaKm2": 9.4,
+			"established": "1870s",
+			"distanceKm": 23,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Scoresby,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"north-warrandyte": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3113"
+			],
+			"population": {
+				"value": 3027,
+				"year": 2021
+			},
+			"areaKm2": 5.4,
+			"distanceKm": 24,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/North_Warrandyte",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"yuroke": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3063"
+			],
+			"population": {
+				"value": 123,
+				"year": 2021
+			},
+			"distanceKm": 29,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Yuroke",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"balwyn-north": {
+			"lga": "City of Boroondara, City of Whitehorse",
+			"postcodes": [
+				"3104"
+			],
+			"population": {
+				"value": 21302,
+				"year": 2021
+			},
+			"areaKm2": 8.9,
+			"distanceKm": 11,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Balwyn_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"wattle-glen": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3096"
+			],
+			"population": {
+				"value": 1911,
+				"year": 2021
+			},
+			"areaKm2": 1.4,
+			"distanceKm": 26,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Wattle_Glen",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bentleigh-east": {
+			"lga": "City of Glen Eira",
+			"postcodes": [
+				"3165"
+			],
+			"population": {
+				"value": 30159,
+				"year": 2021
+			},
+			"areaKm2": 9.2,
+			"distanceKm": 14,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Bentleigh_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"research": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3095"
+			],
+			"population": {
+				"value": 2695,
+				"year": 2021
+			},
+			"areaKm2": 4.6,
+			"distanceKm": 23,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Research,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"dandenong": {
+			"lga": "City of Greater Dandenong",
+			"postcodes": [
+				"3175"
+			],
+			"population": {
+				"value": 30127,
+				"year": 2021
+			},
+			"areaKm2": 8.9,
+			"established": "1837",
+			"distanceKm": 28,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Dandenong",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"glenroy": {
+			"lga": "City of Merri-bek",
+			"postcodes": [
+				"3046"
+			],
+			"population": {
+				"value": 23792,
+				"year": 2021
+			},
+			"areaKm2": 9.1,
+			"established": "1880s",
+			"distanceKm": 14,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Glenroy,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"beaconsfield": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3807"
+			],
+			"population": {
+				"value": 7267,
+				"year": 2021
+			},
+			"distanceKm": 43,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Beaconsfield,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"doncaster": {
+			"lga": "City of Manningham",
+			"postcodes": [
+				"3108"
+			],
+			"population": {
+				"value": 25020,
+				"year": 2021
+			},
+			"areaKm2": 8.9,
+			"established": "1860s",
+			"distanceKm": 14,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Doncaster,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"langwarrin-south": {
+			"lga": "City of Frankston",
+			"postcodes": [
+				"3911"
+			],
+			"population": {
+				"value": 1346,
+				"year": 2021
+			},
+			"distanceKm": 45,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Langwarrin_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"arthurs-seat": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3936"
+			],
+			"population": {
+				"value": 414,
+				"year": 2021
+			},
+			"areaKm2": 1.5,
+			"distanceKm": 60,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Arthurs_Seat,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"deer-park": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3023"
+			],
+			"population": {
+				"value": 18145,
+				"year": 2021
+			},
+			"areaKm2": 9.3,
+			"established": "1870s",
+			"distanceKm": 19,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Deer_Park,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"noble-park": {
+			"lga": "City of Greater Dandenong",
+			"postcodes": [
+				"3174"
+			],
+			"population": {
+				"value": 32257,
+				"year": 2021
+			},
+			"areaKm2": 12.4,
+			"established": "1909",
+			"distanceKm": 24,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Noble_Park,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"brighton": {
+			"lga": "City of Bayside",
+			"postcodes": [
+				"3186"
+			],
+			"population": {
+				"value": 23252,
+				"year": 2021
+			},
+			"areaKm2": 8.2,
+			"established": "1840",
+			"distanceKm": 10,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Brighton,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"broadmeadows": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3047"
+			],
+			"population": {
+				"value": 12524,
+				"year": 2021
+			},
+			"areaKm2": 8.4,
+			"established": "1850s",
+			"distanceKm": 16,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Broadmeadows",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"clayton-south": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3169"
+			],
+			"population": {
+				"value": 13381,
+				"year": 2021
+			},
+			"areaKm2": 8.3,
+			"distanceKm": 19,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Clayton_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"hallam": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3803"
+			],
+			"population": {
+				"value": 11355,
+				"year": 2021
+			},
+			"areaKm2": 7.9,
+			"distanceKm": 33,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Hallam,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"wantirna": {
+			"lga": "City of Knox",
+			"postcodes": [
+				"3152"
+			],
+			"population": {
+				"value": 14237,
+				"year": 2021
+			},
+			"areaKm2": 8.3,
+			"distanceKm": 23,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Wantirna",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"ravenhall": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3023"
+			],
+			"population": {
+				"value": 2295,
+				"year": 2021
+			},
+			"distanceKm": 21,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Ravenhall,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"hillside-greater-melbourne": {
+			"lga": "City of Brimbank, City of Melton",
+			"postcodes": [
+				"3037"
+			],
+			"population": {
+				"value": 17331,
+				"year": 2021
+			},
+			"areaKm2": 8.1,
+			"distanceKm": 25,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Hillside,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"braeside": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3195"
+			],
+			"population": {
+				"value": 25,
+				"year": 2021
+			},
+			"distanceKm": 24,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Braeside,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"wandin-north": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3139"
+			],
+			"population": {
+				"value": 3132,
+				"year": 2021
+			},
+			"areaKm2": 16.5,
+			"distanceKm": 40,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Wandin_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cannons-creek": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3977"
+			],
+			"population": {
+				"value": 650,
+				"year": 2021
+			},
+			"areaKm2": 8.2,
+			"distanceKm": 52,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Cannons_Creek,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"glen-iris": {
+			"lga": "City of Boroondara, City of Stonnington",
+			"postcodes": [
+				"3146"
+			],
+			"population": {
+				"value": 26131,
+				"year": 2021
+			},
+			"areaKm2": 7.1,
+			"distanceKm": 9,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Glen_Iris,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mount-dandenong": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3767"
+			],
+			"population": {
+				"value": 1271,
+				"year": 2021
+			},
+			"areaKm2": 10.1,
+			"established": "1893",
+			"distanceKm": 33,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Mount_Dandenong",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"sunshine-north": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3020"
+			],
+			"population": {
+				"value": 12047,
+				"year": 2021
+			},
+			"areaKm2": 7.9,
+			"distanceKm": 14,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Sunshine_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"dingley-village": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3172"
+			],
+			"population": {
+				"value": 10495,
+				"year": 2021
+			},
+			"areaKm2": 7.9,
+			"established": "1920s",
+			"distanceKm": 22,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Dingley_Village",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"clayton": {
+			"lga": "City of Monash",
+			"postcodes": [
+				"3168"
+			],
+			"population": {
+				"value": 18988,
+				"year": 2021
+			},
+			"areaKm2": 7.7,
+			"distanceKm": 17,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Clayton,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bayswater": {
+			"lga": "City of Knox",
+			"postcodes": [
+				"3153"
+			],
+			"population": {
+				"value": 12262,
+				"year": 2021
+			},
+			"areaKm2": 7.9,
+			"distanceKm": 26,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Bayswater,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kalorama": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3766"
+			],
+			"population": {
+				"value": 1277,
+				"year": 2021
+			},
+			"areaKm2": 3.2,
+			"distanceKm": 36,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Kalorama,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"caroline-springs": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3023"
+			],
+			"population": {
+				"value": 20365,
+				"year": 2021
+			},
+			"areaKm2": 4.9,
+			"established": "1999",
+			"distanceKm": 23,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Caroline_Springs",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"camberwell": {
+			"lga": "City of Boroondara",
+			"postcodes": [
+				"3124"
+			],
+			"population": {
+				"value": 21965,
+				"year": 2021
+			},
+			"areaKm2": 5.8,
+			"distanceKm": 9,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Camberwell,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"malvern-east": {
+			"lga": "City of Stonnington",
+			"postcodes": [
+				"3145"
+			],
+			"population": {
+				"value": 22296,
+				"year": 2021
+			},
+			"areaKm2": 7.6,
+			"distanceKm": 10,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Malvern_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"avonsleigh": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3782"
+			],
+			"population": {
+				"value": 844,
+				"year": 2021
+			},
+			"distanceKm": 46,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Avonsleigh",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"menzies-creek": {
+			"lga": "Shire of Cardinia, Shire of Yarra Ranges",
+			"postcodes": [
+				"3159"
+			],
+			"population": {
+				"value": 966,
+				"year": 2021
+			},
+			"distanceKm": 39,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Menzies_Creek",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"taylors-lakes": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3038"
+			],
+			"population": {
+				"value": 16910,
+				"year": 2021
+			},
+			"areaKm2": 7.8,
+			"established": "1970s",
+			"distanceKm": 22,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Taylors_Lakes",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"keilor-north": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3036"
+			],
+			"population": {
+				"value": 67,
+				"year": 2021
+			},
+			"areaKm2": 0.8,
+			"distanceKm": 22,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Keilor_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"tullamarine": {
+			"lga": "City of Brimbank, City of Hume, City of Merri-bek",
+			"postcodes": [
+				"3043"
+			],
+			"population": {
+				"value": 6733,
+				"year": 2021
+			},
+			"areaKm2": 6.9,
+			"distanceKm": 16,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Tullamarine",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"laverton": {
+			"lga": "City of Hobsons Bay, City of Wyndham",
+			"postcodes": [
+				"3028"
+			],
+			"population": {
+				"value": 4760,
+				"year": 2021
+			},
+			"areaKm2": 6.8,
+			"distanceKm": 18,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Laverton,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"sorrento": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3943"
+			],
+			"population": {
+				"value": 2013,
+				"year": 2021
+			},
+			"areaKm2": 7,
+			"established": "1830s",
+			"distanceKm": 61,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Sorrento,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"nutfield": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3099"
+			],
+			"population": {
+				"value": 158,
+				"year": 2021
+			},
+			"distanceKm": 31,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Nutfield,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kalkallo": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3064"
+			],
+			"population": {
+				"value": 5548,
+				"year": 2021
+			},
+			"distanceKm": 33,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Kalkallo",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"vervale": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3814"
+			],
+			"population": {
+				"value": 44,
+				"year": 2021
+			},
+			"distanceKm": 70,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Vervale",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"heatherton": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3202"
+			],
+			"population": {
+				"value": 2826,
+				"year": 2021
+			},
+			"areaKm2": 7,
+			"distanceKm": 18,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Heatherton,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"coburg": {
+			"lga": "City of Darebin, City of Merri-bek",
+			"postcodes": [
+				"3058"
+			],
+			"population": {
+				"value": 26574,
+				"year": 2021
+			},
+			"areaKm2": 7,
+			"distanceKm": 9,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Coburg,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"lower-plenty": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3093"
+			],
+			"population": {
+				"value": 3962,
+				"year": 2021
+			},
+			"areaKm2": 6.9,
+			"distanceKm": 16,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Lower_Plenty,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"dewhurst": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3808"
+			],
+			"population": {
+				"value": 151,
+				"year": 2021
+			},
+			"distanceKm": 47,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Dewhurst,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"roxburgh-park": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3064"
+			],
+			"population": {
+				"value": 24129,
+				"year": 2021
+			},
+			"areaKm2": 5.1,
+			"established": "1992",
+			"distanceKm": 23,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Roxburgh_Park",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"oakleigh-south": {
+			"lga": "City of Kingston, City of Monash",
+			"postcodes": [
+				"3167"
+			],
+			"population": {
+				"value": 9851,
+				"year": 2021
+			},
+			"areaKm2": 6.6,
+			"distanceKm": 15,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Oakleigh_South,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mitcham": {
+			"lga": "City of Whitehorse",
+			"postcodes": [
+				"3132"
+			],
+			"population": {
+				"value": 16795,
+				"year": 2021
+			},
+			"areaKm2": 6.8,
+			"established": "1860s",
+			"distanceKm": 20,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Mitcham,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"sherbrooke": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3789"
+			],
+			"population": {
+				"value": 294,
+				"year": 2021
+			},
+			"areaKm2": 0.7,
+			"established": "1893",
+			"distanceKm": 35,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Sherbrooke,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bayswater-north": {
+			"lga": "City of Maroondah",
+			"postcodes": [
+				"3153"
+			],
+			"population": {
+				"value": 9014,
+				"year": 2021
+			},
+			"areaKm2": 6.6,
+			"distanceKm": 27,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Bayswater_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"selby": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3159"
+			],
+			"population": {
+				"value": 1626,
+				"year": 2021
+			},
+			"areaKm2": 2.5,
+			"established": "1901",
+			"distanceKm": 37,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Selby,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"melbourne": {
+			"lga": "City of Melbourne, City of Port Phillip",
+			"postcodes": [
+				"3000",
+				"3001",
+				"3004",
+				"8001"
+			],
+			"population": {
+				"value": 54941,
+				"year": 2021
+			},
+			"areaKm2": 6.5,
+			"established": "1835",
+			"distanceKm": 0,
+			"source": "https://en.wikipedia.org/wiki/Melbourne_central_business_district",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"crib-point": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3919"
+			],
+			"population": {
+				"value": 3343,
+				"year": 2021
+			},
+			"areaKm2": 6.3,
+			"distanceKm": 62,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Crib_Point",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bulleen": {
+			"lga": "City of Manningham",
+			"postcodes": [
+				"3105"
+			],
+			"population": {
+				"value": 11219,
+				"year": 2021
+			},
+			"areaKm2": 6.7,
+			"distanceKm": 12,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Bulleen",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"west-melbourne": {
+			"lga": "City of Melbourne",
+			"postcodes": [
+				"3003"
+			],
+			"population": {
+				"value": 8025,
+				"year": 2021
+			},
+			"areaKm2": 6.4,
+			"distanceKm": 4,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/West_Melbourne,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bend-of-islands": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3097"
+			],
+			"population": {
+				"value": 267,
+				"year": 2021
+			},
+			"established": "2000",
+			"distanceKm": 31,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Bend_of_Islands",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"upwey": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3158"
+			],
+			"population": {
+				"value": 6818,
+				"year": 2021
+			},
+			"areaKm2": 7,
+			"distanceKm": 33,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Upwey,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"blairgowrie": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3942"
+			],
+			"population": {
+				"value": 2786,
+				"year": 2021
+			},
+			"areaKm2": 6.3,
+			"distanceKm": 63,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Blairgowrie,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"vermont-south": {
+			"lga": "City of Whitehorse",
+			"postcodes": [
+				"3133"
+			],
+			"population": {
+				"value": 11954,
+				"year": 2021
+			},
+			"areaKm2": 6.3,
+			"distanceKm": 19,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Vermont_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"essendon": {
+			"lga": "City of Moonee Valley",
+			"postcodes": [
+				"3040"
+			],
+			"population": {
+				"value": 21240,
+				"year": 2021
+			},
+			"areaKm2": 6.2,
+			"distanceKm": 10,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Essendon,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"blind-bight": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3980"
+			],
+			"population": {
+				"value": 1290,
+				"year": 2021
+			},
+			"distanceKm": 54,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Blind_Bight,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"burwood": {
+			"lga": "City of Monash, City of Whitehorse",
+			"postcodes": [
+				"3125"
+			],
+			"population": {
+				"value": 15147,
+				"year": 2021
+			},
+			"areaKm2": 8.7,
+			"distanceKm": 13,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Burwood,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"safety-beach": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3936"
+			],
+			"population": {
+				"value": 6328,
+				"year": 2021
+			},
+			"areaKm2": 6,
+			"distanceKm": 55,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Safety_Beach",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"northcote": {
+			"lga": "City of Darebin",
+			"postcodes": [
+				"3070"
+			],
+			"population": {
+				"value": 25276,
+				"year": 2021
+			},
+			"areaKm2": 6.3,
+			"distanceKm": 6,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Northcote,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"templestowe-lower": {
+			"lga": "City of Manningham",
+			"postcodes": [
+				"3107"
+			],
+			"population": {
+				"value": 14098,
+				"year": 2021
+			},
+			"areaKm2": 6,
+			"distanceKm": 14,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Templestowe_Lower",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"hawthorn": {
+			"lga": "City of Boroondara",
+			"postcodes": [
+				"3122"
+			],
+			"population": {
+				"value": 22322,
+				"year": 2021
+			},
+			"areaKm2": 5.7,
+			"distanceKm": 5,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Hawthorn,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"blackburn": {
+			"lga": "City of Whitehorse",
+			"postcodes": [
+				"3130"
+			],
+			"population": {
+				"value": 14478,
+				"year": 2021
+			},
+			"areaKm2": 5.8,
+			"distanceKm": 16,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Blackburn,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"brighton-east": {
+			"lga": "City of Bayside, City of Glen Eira",
+			"postcodes": [
+				"3187"
+			],
+			"population": {
+				"value": 16757,
+				"year": 2021
+			},
+			"areaKm2": 5.6,
+			"distanceKm": 11,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Brighton_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"williamstown": {
+			"lga": "City of Hobsons Bay",
+			"postcodes": [
+				"3016"
+			],
+			"population": {
+				"value": 14407,
+				"year": 2021
+			},
+			"areaKm2": 5.5,
+			"distanceKm": 8,
+			"direction": "south-west",
+			"source": "https://en.wikipedia.org/wiki/Williamstown,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"yarraville": {
+			"lga": "City of Maribyrnong",
+			"postcodes": [
+				"3013"
+			],
+			"population": {
+				"value": 15636,
+				"year": 2021
+			},
+			"areaKm2": 5.7,
+			"distanceKm": 8,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Yarraville",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"knoxfield": {
+			"lga": "City of Knox",
+			"postcodes": [
+				"3180"
+			],
+			"population": {
+				"value": 7645,
+				"year": 2021
+			},
+			"areaKm2": 5.7,
+			"distanceKm": 25,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Knoxfield,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"maribyrnong": {
+			"lga": "City of Maribyrnong",
+			"postcodes": [
+				"3032"
+			],
+			"population": {
+				"value": 12573,
+				"year": 2021
+			},
+			"areaKm2": 5.5,
+			"distanceKm": 9,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Maribyrnong,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"brooklyn": {
+			"lga": "City of Brimbank, City of Hobsons Bay",
+			"postcodes": [
+				"3012"
+			],
+			"population": {
+				"value": 1979,
+				"year": 2021
+			},
+			"areaKm2": 5.2,
+			"distanceKm": 11,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Brooklyn,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"tremont": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3785"
+			],
+			"population": {
+				"value": 69,
+				"year": 2021
+			},
+			"areaKm2": 5,
+			"distanceKm": 31,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Tremont,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"strathmore": {
+			"lga": "City of Moonee Valley",
+			"postcodes": [
+				"3041"
+			],
+			"population": {
+				"value": 8980,
+				"year": 2021
+			},
+			"areaKm2": 6.8,
+			"distanceKm": 11,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Strathmore,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"avondale-heights": {
+			"lga": "City of Moonee Valley",
+			"postcodes": [
+				"3034"
+			],
+			"population": {
+				"value": 12388,
+				"year": 2021
+			},
+			"areaKm2": 5.4,
+			"distanceKm": 12,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Avondale_Heights",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"capel-sound": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3940"
+			],
+			"population": {
+				"value": 5246,
+				"year": 2021
+			},
+			"areaKm2": 4.6,
+			"established": "2016",
+			"distanceKm": 61,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Capel_Sound",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"somerton": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3062"
+			],
+			"population": {
+				"value": 6,
+				"year": 2021
+			},
+			"areaKm2": 5.4,
+			"distanceKm": 21,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Somerton,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"fawkner": {
+			"lga": "City of Hume, City of Merri-bek",
+			"postcodes": [
+				"3060"
+			],
+			"population": {
+				"value": 14274,
+				"year": 2021
+			},
+			"areaKm2": 5.1,
+			"distanceKm": 13,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Fawkner",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"ringwood-north": {
+			"lga": "City of Manningham, City of Maroondah",
+			"postcodes": [
+				"3134"
+			],
+			"population": {
+				"value": 9964,
+				"year": 2021
+			},
+			"areaKm2": 5.2,
+			"distanceKm": 23,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Ringwood_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"balwyn": {
+			"lga": "City of Boroondara",
+			"postcodes": [
+				"3103"
+			],
+			"population": {
+				"value": 13495,
+				"year": 2021
+			},
+			"areaKm2": 5.6,
+			"distanceKm": 10,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Balwyn",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"newport": {
+			"lga": "City of Hobsons Bay",
+			"postcodes": [
+				"3015"
+			],
+			"population": {
+				"value": 13658,
+				"year": 2021
+			},
+			"areaKm2": 5.1,
+			"distanceKm": 8,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Newport,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"thornbury": {
+			"lga": "City of Darebin",
+			"postcodes": [
+				"3071"
+			],
+			"population": {
+				"value": 19005,
+				"year": 2021
+			},
+			"areaKm2": 5.2,
+			"distanceKm": 8,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Thornbury,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"the-basin": {
+			"lga": "City of Knox",
+			"postcodes": [
+				"3154"
+			],
+			"population": {
+				"value": 4497,
+				"year": 2021
+			},
+			"areaKm2": 5.7,
+			"distanceKm": 31,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/The_Basin,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"frankston-north": {
+			"lga": "City of Frankston",
+			"postcodes": [
+				"3200"
+			],
+			"population": {
+				"value": 5711,
+				"year": 2021
+			},
+			"areaKm2": 5.2,
+			"distanceKm": 37,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Frankston_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"beaumaris": {
+			"lga": "City of Bayside",
+			"postcodes": [
+				"3193"
+			],
+			"population": {
+				"value": 13947,
+				"year": 2021
+			},
+			"areaKm2": 5.2,
+			"distanceKm": 18,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Beaumaris,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"burnside": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3023"
+			],
+			"population": {
+				"value": 5800,
+				"year": 2021
+			},
+			"areaKm2": 4.4,
+			"established": "1990s",
+			"distanceKm": 21,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Burnside,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"ivanhoe": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3079"
+			],
+			"population": {
+				"value": 13374,
+				"year": 2021
+			},
+			"areaKm2": 5.1,
+			"distanceKm": 9,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Ivanhoe,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"nunawading": {
+			"lga": "City of Manningham, City of Whitehorse",
+			"postcodes": [
+				"3131"
+			],
+			"population": {
+				"value": 12413,
+				"year": 2021
+			},
+			"areaKm2": 5.4,
+			"established": "1870s",
+			"distanceKm": 18,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Nunawading,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"airport-west": {
+			"lga": "City of Moonee Valley",
+			"postcodes": [
+				"3042"
+			],
+			"population": {
+				"value": 8173,
+				"year": 2021
+			},
+			"areaKm2": 3.7,
+			"distanceKm": 14,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Airport_West",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"footscray": {
+			"lga": "City of Maribyrnong",
+			"postcodes": [
+				"3011"
+			],
+			"population": {
+				"value": 17131,
+				"year": 2021
+			},
+			"areaKm2": 5,
+			"distanceKm": 7,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Footscray,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"attwood": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3049"
+			],
+			"population": {
+				"value": 3309,
+				"year": 2021
+			},
+			"areaKm2": 2.5,
+			"distanceKm": 19,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Attwood,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"brunswick": {
+			"lga": "City of Merri-bek",
+			"postcodes": [
+				"3056"
+			],
+			"population": {
+				"value": 24896,
+				"year": 2021
+			},
+			"areaKm2": 5.2,
+			"distanceKm": 7,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Brunswick,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"pascoe-vale": {
+			"lga": "City of Merri-bek",
+			"postcodes": [
+				"3044"
+			],
+			"population": {
+				"value": 18171,
+				"year": 2021
+			},
+			"areaKm2": 4.9,
+			"distanceKm": 12,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Pascoe_Vale",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"coburg-north": {
+			"lga": "City of Merri-bek, City of Darebin",
+			"postcodes": [
+				"3058"
+			],
+			"population": {
+				"value": 8327,
+				"year": 2021
+			},
+			"areaKm2": 4.9,
+			"distanceKm": 11,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Coburg_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"westmeadows": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3049"
+			],
+			"population": {
+				"value": 6502,
+				"year": 2021
+			},
+			"areaKm2": 4.7,
+			"distanceKm": 18,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Westmeadows",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"meadow-heights": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3048"
+			],
+			"population": {
+				"value": 14890,
+				"year": 2021
+			},
+			"areaKm2": 4.6,
+			"established": "1980s",
+			"distanceKm": 20,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Meadow_Heights,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"keilor-downs": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3038"
+			],
+			"population": {
+				"value": 9857,
+				"year": 2021
+			},
+			"areaKm2": 4.7,
+			"distanceKm": 19,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Keilor_Downs",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bentleigh": {
+			"lga": "City of Glen Eira",
+			"postcodes": [
+				"3204"
+			],
+			"population": {
+				"value": 17921,
+				"year": 2021
+			},
+			"areaKm2": 4.7,
+			"distanceKm": 12,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Bentleigh,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"sunshine": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3020"
+			],
+			"population": {
+				"value": 9445,
+				"year": 2021
+			},
+			"areaKm2": 4.9,
+			"distanceKm": 13,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Sunshine,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"ringwood-east": {
+			"lga": "City of Maroondah",
+			"postcodes": [
+				"3135"
+			],
+			"population": {
+				"value": 10764,
+				"year": 2021
+			},
+			"areaKm2": 4.7,
+			"distanceKm": 25,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Ringwood_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"sassafras": {
+			"lga": "City of Knox, Shire of Yarra Ranges",
+			"postcodes": [
+				"3787"
+			],
+			"population": {
+				"value": 970,
+				"year": 2021
+			},
+			"areaKm2": 3.3,
+			"distanceKm": 33,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Sassafras,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"viewbank": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3084"
+			],
+			"population": {
+				"value": 7030,
+				"year": 2021
+			},
+			"areaKm2": 4.5,
+			"distanceKm": 14,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Viewbank",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"moorabbin": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3189"
+			],
+			"population": {
+				"value": 6287,
+				"year": 2021
+			},
+			"areaKm2": 4.6,
+			"distanceKm": 15,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Moorabbin,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"vermont": {
+			"lga": "City of Maroondah, City of Whitehorse",
+			"postcodes": [
+				"3133"
+			],
+			"population": {
+				"value": 10993,
+				"year": 2021
+			},
+			"areaKm2": 4.6,
+			"distanceKm": 20,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Vermont,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"lysterfield-south": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3156"
+			],
+			"population": {
+				"value": 994,
+				"year": 2021
+			},
+			"areaKm2": 4.6,
+			"distanceKm": 30,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Lysterfield_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"macleod": {
+			"lga": "City of Darebin, City of Banyule",
+			"postcodes": [
+				"3085"
+			],
+			"population": {
+				"value": 9892,
+				"year": 2021
+			},
+			"areaKm2": 2.7,
+			"distanceKm": 14,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Macleod,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"taylors-hill": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3037"
+			],
+			"population": {
+				"value": 19539,
+				"year": 2021
+			},
+			"areaKm2": 4.5,
+			"distanceKm": 23,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Taylors_Hill,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"springvale-south": {
+			"lga": "City of Greater Dandenong",
+			"postcodes": [
+				"3172"
+			],
+			"population": {
+				"value": 12766,
+				"year": 2021
+			},
+			"areaKm2": 4.6,
+			"distanceKm": 22,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Springvale_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"koo-wee-rup-north": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3891"
+			],
+			"population": {
+				"value": 47,
+				"year": 2021
+			},
+			"distanceKm": 62,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Koo_Wee_Rup_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"ferny-creek": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3786"
+			],
+			"population": {
+				"value": 1524,
+				"year": 2021
+			},
+			"areaKm2": 5.3,
+			"distanceKm": 32,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Ferny_Creek",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cairnlea": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3023"
+			],
+			"population": {
+				"value": 10038,
+				"year": 2021
+			},
+			"established": "1999",
+			"distanceKm": 18,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Cairnlea",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"richmond": {
+			"lga": "City of Yarra",
+			"postcodes": [
+				"3121"
+			],
+			"population": {
+				"value": 28587,
+				"year": 2021
+			},
+			"areaKm2": 3.8,
+			"distanceKm": 3,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Richmond,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mentone": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3194"
+			],
+			"population": {
+				"value": 13197,
+				"year": 2021
+			},
+			"areaKm2": 4.7,
+			"distanceKm": 19,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Mentone,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"heathmont": {
+			"lga": "City of Maroondah",
+			"postcodes": [
+				"3135"
+			],
+			"population": {
+				"value": 9933,
+				"year": 2021
+			},
+			"areaKm2": 4.5,
+			"distanceKm": 24,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Heathmont",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"surrey-hills": {
+			"lga": "City of Boroondara, City of Whitehorse",
+			"postcodes": [
+				"3127"
+			],
+			"population": {
+				"value": 13655,
+				"year": 2021
+			},
+			"areaKm2": 4.4,
+			"distanceKm": 11,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Surrey_Hills,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mordialloc": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3195"
+			],
+			"population": {
+				"value": 8886,
+				"year": 2021
+			},
+			"areaKm2": 4.4,
+			"distanceKm": 22,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Mordialloc,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"moonee-ponds": {
+			"lga": "City of Moonee Valley",
+			"postcodes": [
+				"3039"
+			],
+			"population": {
+				"value": 16224,
+				"year": 2021
+			},
+			"areaKm2": 4.4,
+			"distanceKm": 8,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Moonee_Ponds",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"braybrook": {
+			"lga": "City of Maribyrnong",
+			"postcodes": [
+				"3019"
+			],
+			"population": {
+				"value": 9682,
+				"year": 2021
+			},
+			"areaKm2": 4.3,
+			"distanceKm": 11,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Braybrook,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"warrandyte-south": {
+			"lga": "City of Manningham",
+			"postcodes": [
+				"3134"
+			],
+			"population": {
+				"value": 671,
+				"year": 2021
+			},
+			"distanceKm": 25,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Warrandyte_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"toorak": {
+			"lga": "City of Stonnington",
+			"postcodes": [
+				"3142"
+			],
+			"population": {
+				"value": 12817,
+				"year": 2021
+			},
+			"areaKm2": 4.3,
+			"established": "1850s",
+			"distanceKm": 4,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Toorak",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"patterson-lakes": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3197"
+			],
+			"population": {
+				"value": 7793,
+				"year": 2021
+			},
+			"areaKm2": 4.2,
+			"established": "1978",
+			"distanceKm": 31,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Patterson_Lakes",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"burwood-east": {
+			"lga": "City of Whitehorse",
+			"postcodes": [
+				"3151"
+			],
+			"population": {
+				"value": 10675,
+				"year": 2021
+			},
+			"areaKm2": 4.3,
+			"distanceKm": 16,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Burwood_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mccrae": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3938"
+			],
+			"population": {
+				"value": 3311,
+				"year": 2021
+			},
+			"areaKm2": 3.7,
+			"established": "1934",
+			"distanceKm": 59,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/McCrae,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"hampton": {
+			"lga": "City of Bayside",
+			"postcodes": [
+				"3188"
+			],
+			"population": {
+				"value": 13518,
+				"year": 2021
+			},
+			"areaKm2": 4,
+			"established": "1850s",
+			"distanceKm": 13,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Hampton,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"belgrave": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3160"
+			],
+			"population": {
+				"value": 3894,
+				"year": 2021
+			},
+			"areaKm2": 4.1,
+			"established": "1851",
+			"distanceKm": 35,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Belgrave,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"caulfield-north": {
+			"lga": "City of Glen Eira",
+			"postcodes": [
+				"3161"
+			],
+			"population": {
+				"value": 16903,
+				"year": 2021
+			},
+			"areaKm2": 4.2,
+			"distanceKm": 7,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Caulfield_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"doveton": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3177"
+			],
+			"population": {
+				"value": 9603,
+				"year": 2021
+			},
+			"areaKm2": 3.9,
+			"distanceKm": 30,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Doveton",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"lynbrook": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3975"
+			],
+			"population": {
+				"value": 9121,
+				"year": 2021
+			},
+			"established": "1994",
+			"distanceKm": 36,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Lynbrook,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"parkville": {
+			"lga": "City of Melbourne, City of Merri-bek",
+			"postcodes": [
+				"3052",
+				"3010"
+			],
+			"population": {
+				"value": 7074,
+				"year": 2021
+			},
+			"areaKm2": 4,
+			"established": "1861",
+			"distanceKm": 5,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Parkville,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"eltham-north": {
+			"lga": "City of Banyule, Shire of Nillumbik",
+			"postcodes": [
+				"3095"
+			],
+			"population": {
+				"value": 6830,
+				"year": 2021
+			},
+			"distanceKm": 21,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Eltham_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"forest-hill": {
+			"lga": "City of Whitehorse",
+			"postcodes": [
+				"3131"
+			],
+			"population": {
+				"value": 10780,
+				"year": 2021
+			},
+			"areaKm2": 4.1,
+			"distanceKm": 18,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Forest_Hill,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kew-east": {
+			"lga": "City of Boroondara",
+			"postcodes": [
+				"3102"
+			],
+			"population": {
+				"value": 6620,
+				"year": 2021
+			},
+			"areaKm2": 4,
+			"distanceKm": 8,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Kew_East,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"rythdale": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3810"
+			],
+			"population": {
+				"value": 33,
+				"year": 2021
+			},
+			"distanceKm": 55,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Rythdale",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"croydon-north": {
+			"lga": "City of Maroondah",
+			"postcodes": [
+				"3136"
+			],
+			"population": {
+				"value": 8092,
+				"year": 2021
+			},
+			"areaKm2": 4,
+			"distanceKm": 28,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Croydon_North,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"box-hill-north": {
+			"lga": "City of Whitehorse",
+			"postcodes": [
+				"3129"
+			],
+			"population": {
+				"value": 12337,
+				"year": 2021
+			},
+			"areaKm2": 4,
+			"distanceKm": 14,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Box_Hill_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"nangana": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3781"
+			],
+			"population": {
+				"value": 54,
+				"year": 2021
+			},
+			"distanceKm": 50,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Nangana,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"ascot-vale": {
+			"lga": "City of Moonee Valley",
+			"postcodes": [
+				"3032"
+			],
+			"population": {
+				"value": 15197,
+				"year": 2021
+			},
+			"areaKm2": 3.8,
+			"distanceKm": 7,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Ascot_Vale",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"montmorency": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3094"
+			],
+			"population": {
+				"value": 9250,
+				"year": 2021
+			},
+			"areaKm2": 3.8,
+			"established": "1917",
+			"distanceKm": 18,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Montmorency,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"west-footscray": {
+			"lga": "City of Maribyrnong",
+			"postcodes": [
+				"3012"
+			],
+			"population": {
+				"value": 11729,
+				"year": 2021
+			},
+			"areaKm2": 3.8,
+			"distanceKm": 9,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/West_Footscray",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"sandringham": {
+			"lga": "City of Bayside",
+			"postcodes": [
+				"3191"
+			],
+			"population": {
+				"value": 10926,
+				"year": 2021
+			},
+			"areaKm2": 3.5,
+			"distanceKm": 15,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Sandringham,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"the-patch": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3792"
+			],
+			"population": {
+				"value": 1046,
+				"year": 2021
+			},
+			"distanceKm": 38,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/The_Patch,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"carnegie": {
+			"lga": "City of Glen Eira",
+			"postcodes": [
+				"3163"
+			],
+			"population": {
+				"value": 17909,
+				"year": 2021
+			},
+			"areaKm2": 3.8,
+			"distanceKm": 11,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Carnegie,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"gladstone-park": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3043"
+			],
+			"population": {
+				"value": 8213,
+				"year": 2021
+			},
+			"areaKm2": 3.7,
+			"distanceKm": 17,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Gladstone_Park,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"highett": {
+			"lga": "City of Bayside, City of Kingston",
+			"postcodes": [
+				"3190"
+			],
+			"population": {
+				"value": 12016,
+				"year": 2021
+			},
+			"areaKm2": 3.9,
+			"distanceKm": 15,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Highett,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"clarinda": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3169"
+			],
+			"population": {
+				"value": 7441,
+				"year": 2021
+			},
+			"areaKm2": 3.7,
+			"distanceKm": 18,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Clarinda,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"guys-hill": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3807"
+			],
+			"population": {
+				"value": 388,
+				"year": 2021
+			},
+			"distanceKm": 42,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Guys_Hill",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"noble-park-north": {
+			"lga": "City of Greater Dandenong",
+			"postcodes": [
+				"3174"
+			],
+			"population": {
+				"value": 7436,
+				"year": 2021
+			},
+			"distanceKm": 24,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Noble_Park_North,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"blackburn-south": {
+			"lga": "City of Whitehorse",
+			"postcodes": [
+				"3130"
+			],
+			"population": {
+				"value": 10939,
+				"year": 2021
+			},
+			"areaKm2": 3.5,
+			"distanceKm": 15,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Blackburn_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"upper-ferntree-gully": {
+			"lga": "City of Knox, Shire of Yarra Ranges",
+			"postcodes": [
+				"3156"
+			],
+			"population": {
+				"value": 3417,
+				"year": 2021
+			},
+			"areaKm2": 3,
+			"distanceKm": 31,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Upper_Ferntree_Gully",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"sydenham": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3037"
+			],
+			"population": {
+				"value": 10578,
+				"year": 2023
+			},
+			"areaKm2": 3.6,
+			"distanceKm": 23,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Sydenham,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"south-yarra": {
+			"lga": "City of Melbourne, City of Stonnington",
+			"postcodes": [
+				"3141"
+			],
+			"population": {
+				"value": 25028,
+				"year": 2021
+			},
+			"areaKm2": 5,
+			"established": "1850s",
+			"distanceKm": 2,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/South_Yarra",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"delahey": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3037"
+			],
+			"population": {
+				"value": 8077,
+				"year": 2021
+			},
+			"areaKm2": 3.6,
+			"distanceKm": 21,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Delahey",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"parkdale": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3195"
+			],
+			"population": {
+				"value": 12308,
+				"year": 2021
+			},
+			"areaKm2": 3.6,
+			"distanceKm": 21,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Parkdale,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"box-hill": {
+			"lga": "City of Whitehorse",
+			"postcodes": [
+				"3128"
+			],
+			"population": {
+				"value": 14353,
+				"year": 2021
+			},
+			"areaKm2": 3.5,
+			"distanceKm": 14,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Box_Hill,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"fairfield": {
+			"lga": "City of Darebin, City of Yarra",
+			"postcodes": [
+				"3078"
+			],
+			"population": {
+				"value": 6535,
+				"year": 2021
+			},
+			"areaKm2": 3.4,
+			"distanceKm": 6,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Fairfield,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"hawthorn-east": {
+			"lga": "City of Boroondara",
+			"postcodes": [
+				"3123"
+			],
+			"population": {
+				"value": 14834,
+				"year": 2021
+			},
+			"areaKm2": 3.8,
+			"established": "1880s",
+			"distanceKm": 7,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Hawthorn_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"box-hill-south": {
+			"lga": "City of Whitehorse",
+			"postcodes": [
+				"3128"
+			],
+			"population": {
+				"value": 8491,
+				"year": 2021
+			},
+			"areaKm2": 3.5,
+			"distanceKm": 13,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Box_Hill_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"oakleigh": {
+			"lga": "City of Monash",
+			"postcodes": [
+				"3166"
+			],
+			"population": {
+				"value": 8442,
+				"year": 2021
+			},
+			"areaKm2": 3.5,
+			"distanceKm": 14,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Oakleigh,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"tootgarook": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3941"
+			],
+			"population": {
+				"value": 3178,
+				"year": 2021
+			},
+			"areaKm2": 3.6,
+			"distanceKm": 62,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Tootgarook",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"rosanna": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3084"
+			],
+			"population": {
+				"value": 8616,
+				"year": 2021
+			},
+			"areaKm2": 3.7,
+			"distanceKm": 13,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Rosanna,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kilsyth-south": {
+			"lga": "City of Maroondah",
+			"postcodes": [
+				"3137"
+			],
+			"population": {
+				"value": 2862,
+				"year": 2021
+			},
+			"areaKm2": 3.4,
+			"distanceKm": 30,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Kilsyth_South,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"warneet": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3980"
+			],
+			"population": {
+				"value": 565,
+				"year": 2021
+			},
+			"established": "1959",
+			"distanceKm": 54,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Warneet",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"maryknoll": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3812"
+			],
+			"population": {
+				"value": 646,
+				"year": 2021
+			},
+			"established": "1950",
+			"distanceKm": 60,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Maryknoll,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"caulfield-south": {
+			"lga": "City of Glen Eira",
+			"postcodes": [
+				"3162"
+			],
+			"population": {
+				"value": 12328,
+				"year": 2021
+			},
+			"areaKm2": 3.3,
+			"distanceKm": 9,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Caulfield_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"aspendale-gardens": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3195"
+			],
+			"population": {
+				"value": 6427,
+				"year": 2021
+			},
+			"areaKm2": 3.3,
+			"distanceKm": 25,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Aspendale_Gardens",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"point-leo": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3916"
+			],
+			"population": {
+				"value": 178,
+				"year": 2021
+			},
+			"established": "1934",
+			"distanceKm": 66,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Point_Leo",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"black-rock": {
+			"lga": "City of Bayside",
+			"postcodes": [
+				"3193"
+			],
+			"population": {
+				"value": 6389,
+				"year": 2021
+			},
+			"areaKm2": 3.7,
+			"distanceKm": 17,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Black_Rock,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"heidelberg-west": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3081"
+			],
+			"population": {
+				"value": 5252,
+				"year": 2021
+			},
+			"areaKm2": 3.2,
+			"distanceKm": 12,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Heidelberg_West",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"brunswick-west": {
+			"lga": "City of Merri-bek",
+			"postcodes": [
+				"3055"
+			],
+			"population": {
+				"value": 14746,
+				"year": 2021
+			},
+			"areaKm2": 3.2,
+			"distanceKm": 7,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Brunswick_West",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"keilor-park": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3042"
+			],
+			"population": {
+				"value": 2684,
+				"year": 2021
+			},
+			"areaKm2": 3.3,
+			"distanceKm": 16,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Keilor_Park",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"st-kilda": {
+			"lga": "City of Port Phillip",
+			"postcodes": [
+				"3182"
+			],
+			"population": {
+				"value": 19490,
+				"year": 2021
+			},
+			"areaKm2": 3.2,
+			"established": "1839",
+			"distanceKm": 4,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/St_Kilda,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"canterbury": {
+			"lga": "City of Boroondara",
+			"postcodes": [
+				"3126"
+			],
+			"population": {
+				"value": 7800,
+				"year": 2021
+			},
+			"areaKm2": 3,
+			"distanceKm": 9,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Canterbury,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"maidstone": {
+			"lga": "City of Maribyrnong",
+			"postcodes": [
+				"3012"
+			],
+			"population": {
+				"value": 9389,
+				"year": 2021
+			},
+			"areaKm2": 3.2,
+			"established": "1840s",
+			"distanceKm": 10,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Maidstone,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"hadfield": {
+			"lga": "City of Merri-bek",
+			"postcodes": [
+				"3046"
+			],
+			"population": {
+				"value": 6269,
+				"year": 2021
+			},
+			"areaKm2": 3,
+			"distanceKm": 13,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Hadfield,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"chadstone": {
+			"lga": "City of Monash",
+			"postcodes": [
+				"3148"
+			],
+			"population": {
+				"value": 9552,
+				"year": 2021
+			},
+			"areaKm2": 3.1,
+			"distanceKm": 13,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Chadstone",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"chelsea-heights": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3196"
+			],
+			"population": {
+				"value": 5393,
+				"year": 2021
+			},
+			"areaKm2": 3.2,
+			"distanceKm": 28,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Chelsea_Heights,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"pascoe-vale-south": {
+			"lga": "City of Merri-bek",
+			"postcodes": [
+				"3044"
+			],
+			"areaKm2": 3,
+			"distanceKm": 10,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Pascoe_Vale_South",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"st-andrews-beach": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3941"
+			],
+			"population": {
+				"value": 974,
+				"year": 2021
+			},
+			"established": "1960s",
+			"distanceKm": 67,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/St_Andrews_Beach",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"coolaroo": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3048"
+			],
+			"population": {
+				"value": 3193,
+				"year": 2021
+			},
+			"areaKm2": 3,
+			"distanceKm": 19,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Coolaroo",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"spotswood": {
+			"lga": "City of Hobsons Bay",
+			"postcodes": [
+				"3015"
+			],
+			"population": {
+				"value": 2820,
+				"year": 2021
+			},
+			"areaKm2": 3.1,
+			"distanceKm": 7,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Spotswood,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"warranwood": {
+			"lga": "City of Maroondah",
+			"postcodes": [
+				"3134"
+			],
+			"population": {
+				"value": 4820,
+				"year": 2021
+			},
+			"areaKm2": 3,
+			"distanceKm": 25,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Warranwood",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"heidelberg": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3084"
+			],
+			"population": {
+				"value": 7360,
+				"year": 2021
+			},
+			"areaKm2": 2.7,
+			"established": "1838",
+			"distanceKm": 12,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Heidelberg,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"docklands": {
+			"lga": "City of Melbourne",
+			"postcodes": [
+				"3008"
+			],
+			"population": {
+				"value": 15495,
+				"year": 2021
+			},
+			"areaKm2": 3,
+			"distanceKm": 3,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Docklands,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"aspendale": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3195"
+			],
+			"population": {
+				"value": 7285,
+				"year": 2021
+			},
+			"areaKm2": 2.9,
+			"distanceKm": 25,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Aspendale,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"ashburton": {
+			"lga": "City of Boroondara",
+			"postcodes": [
+				"3147"
+			],
+			"population": {
+				"value": 7952,
+				"year": 2021
+			},
+			"areaKm2": 2.9,
+			"distanceKm": 11,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Ashburton,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"malvern": {
+			"lga": "City of Stonnington",
+			"postcodes": [
+				"3144"
+			],
+			"population": {
+				"value": 9929,
+				"year": 2021
+			},
+			"areaKm2": 2.9,
+			"established": "1835",
+			"distanceKm": 7,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Malvern,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"flemington": {
+			"lga": "City of Melbourne, City of Moonee Valley",
+			"postcodes": [
+				"3031"
+			],
+			"population": {
+				"value": 7025,
+				"year": 2021
+			},
+			"areaKm2": 1.2,
+			"distanceKm": 6,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Flemington,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"albert-park": {
+			"lga": "City of Port Phillip",
+			"postcodes": [
+				"3206"
+			],
+			"population": {
+				"value": 6044,
+				"year": 2021
+			},
+			"areaKm2": 3.2,
+			"established": "1860s",
+			"distanceKm": 2,
+			"direction": "south-west",
+			"source": "https://en.wikipedia.org/wiki/Albert_Park,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"yallambie": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3085"
+			],
+			"population": {
+				"value": 4161,
+				"year": 2021
+			},
+			"areaKm2": 3.1,
+			"distanceKm": 15,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Yallambie",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"alphington": {
+			"lga": "City of Darebin, City of Yarra",
+			"postcodes": [
+				"3078"
+			],
+			"population": {
+				"value": 5702,
+				"year": 2021
+			},
+			"areaKm2": 2.8,
+			"distanceKm": 7,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Alphington,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bonbeach": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3196"
+			],
+			"population": {
+				"value": 6855,
+				"year": 2021
+			},
+			"areaKm2": 2.8,
+			"distanceKm": 30,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Bonbeach",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"blackburn-north": {
+			"lga": "City of Whitehorse",
+			"postcodes": [
+				"3130"
+			],
+			"population": {
+				"value": 7627,
+				"year": 2021
+			},
+			"areaKm2": 2.6,
+			"distanceKm": 16,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Blackburn_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"calder-park": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3037"
+			],
+			"population": {
+				"value": 0,
+				"year": 2021
+			},
+			"distanceKm": 25,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Calder_Park,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"murrumbeena": {
+			"lga": "City of Glen Eira",
+			"postcodes": [
+				"3163"
+			],
+			"population": {
+				"value": 9369,
+				"year": 2021
+			},
+			"areaKm2": 2.5,
+			"distanceKm": 12,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Murrumbeena,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"chelsea": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3196"
+			],
+			"population": {
+				"value": 8347,
+				"year": 2021
+			},
+			"areaKm2": 2.6,
+			"distanceKm": 28,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Chelsea,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"elwood": {
+			"lga": "City of Port Phillip",
+			"postcodes": [
+				"3184"
+			],
+			"population": {
+				"value": 15153,
+				"year": 2021
+			},
+			"areaKm2": 2.6,
+			"established": "1900s",
+			"distanceKm": 6,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Elwood,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"elsternwick": {
+			"lga": "City of Glen Eira",
+			"postcodes": [
+				"3185"
+			],
+			"population": {
+				"value": 10887,
+				"year": 2021
+			},
+			"areaKm2": 2.6,
+			"established": "1861",
+			"distanceKm": 7,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Elsternwick",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"croydon-south": {
+			"lga": "City of Maroondah",
+			"postcodes": [
+				"3136"
+			],
+			"population": {
+				"value": 4759,
+				"year": 2021
+			},
+			"areaKm2": 2.6,
+			"distanceKm": 27,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Croydon_South,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"ashwood": {
+			"lga": "City of Monash",
+			"postcodes": [
+				"3147"
+			],
+			"population": {
+				"value": 7154,
+				"year": 2021
+			},
+			"areaKm2": 2.6,
+			"distanceKm": 12,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Ashwood,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"heidelberg-heights": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3081"
+			],
+			"population": {
+				"value": 6758,
+				"year": 2021
+			},
+			"areaKm2": 2.6,
+			"distanceKm": 12,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Heidelberg_Heights",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kings-park": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3021"
+			],
+			"population": {
+				"value": 8203,
+				"year": 2021
+			},
+			"areaKm2": 2.5,
+			"distanceKm": 20,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Kings_Park,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"fitzroy-north": {
+			"lga": "City of Merri-bek, City of Yarra",
+			"postcodes": [
+				"3068"
+			],
+			"population": {
+				"value": 12781,
+				"year": 2021
+			},
+			"areaKm2": 2.4,
+			"distanceKm": 5,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Fitzroy_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"albion": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3020"
+			],
+			"population": {
+				"value": 4334,
+				"year": 2021
+			},
+			"areaKm2": 2.5,
+			"established": "1849",
+			"distanceKm": 15,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Albion,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kealba": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3021"
+			],
+			"population": {
+				"value": 3226,
+				"year": 2021
+			},
+			"areaKm2": 2.4,
+			"distanceKm": 16,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Kealba",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"north-melbourne": {
+			"lga": "City of Melbourne",
+			"postcodes": [
+				"3051"
+			],
+			"population": {
+				"value": 14953,
+				"year": 2021
+			},
+			"areaKm2": 2.4,
+			"established": "1850s",
+			"distanceKm": 4,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/North_Melbourne",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"belgrave-heights": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3160"
+			],
+			"population": {
+				"value": 1398,
+				"year": 2021
+			},
+			"areaKm2": 1.7,
+			"distanceKm": 35,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Belgrave_Heights",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"croydon-hills": {
+			"lga": "City of Maroondah",
+			"postcodes": [
+				"3136"
+			],
+			"population": {
+				"value": 4839,
+				"year": 2021
+			},
+			"areaKm2": 2.3,
+			"distanceKm": 27,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Croydon_Hills",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"dallas": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3047"
+			],
+			"population": {
+				"value": 6762,
+				"year": 2021
+			},
+			"areaKm2": 2.4,
+			"distanceKm": 17,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Dallas,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"st-kilda-east": {
+			"lga": "City of Glen Eira, City of Port Phillip",
+			"postcodes": [
+				"3183"
+			],
+			"population": {
+				"value": 12571,
+				"year": 2021
+			},
+			"areaKm2": 2.3,
+			"established": "1850s",
+			"distanceKm": 5,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/St_Kilda_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"watsonia": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3087"
+			],
+			"population": {
+				"value": 5352,
+				"year": 2021
+			},
+			"areaKm2": 2.4,
+			"established": "1924",
+			"distanceKm": 16,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Watsonia,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"brunswick-east": {
+			"lga": "City of Merri-bek",
+			"postcodes": [
+				"3057"
+			],
+			"population": {
+				"value": 13279,
+				"year": 2021
+			},
+			"areaKm2": 2.2,
+			"established": "1839",
+			"distanceKm": 6,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Brunswick_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"south-melbourne": {
+			"lga": "City of Port Phillip",
+			"postcodes": [
+				"3205"
+			],
+			"population": {
+				"value": 11548,
+				"year": 2021
+			},
+			"areaKm2": 2.5,
+			"established": "1840s",
+			"distanceKm": 2,
+			"direction": "south-west",
+			"source": "https://en.wikipedia.org/wiki/South_Melbourne",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"eaglemont": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3084"
+			],
+			"population": {
+				"value": 3960,
+				"year": 2021
+			},
+			"areaKm2": 1.9,
+			"established": "1880s",
+			"distanceKm": 11,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Eaglemont",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mont-albert-north": {
+			"lga": "City of Whitehorse",
+			"postcodes": [
+				"3129"
+			],
+			"population": {
+				"value": 5609,
+				"year": 2021
+			},
+			"areaKm2": 2.2,
+			"established": "1990s",
+			"distanceKm": 12,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Mont_Albert_North,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"armadale": {
+			"lga": "City of Stonnington",
+			"postcodes": [
+				"3143"
+			],
+			"population": {
+				"value": 9368,
+				"year": 2021
+			},
+			"areaKm2": 2.2,
+			"distanceKm": 6,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Armadale,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kensington": {
+			"lga": "City of Melbourne",
+			"postcodes": [
+				"3031"
+			],
+			"population": {
+				"value": 10745,
+				"year": 2021
+			},
+			"areaKm2": 2.1,
+			"distanceKm": 5,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Kensington,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"tottenham": {
+			"lga": "City of Maribyrnong",
+			"postcodes": [
+				"3012"
+			],
+			"population": {
+				"value": 0,
+				"year": 2021
+			},
+			"areaKm2": 2.1,
+			"distanceKm": 11,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Tottenham,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"ivanhoe-east": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3079"
+			],
+			"population": {
+				"value": 3762,
+				"year": 2021
+			},
+			"areaKm2": 2.2,
+			"distanceKm": 10,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Ivanhoe_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"oak-park": {
+			"lga": "City of Merri-bek",
+			"postcodes": [
+				"3046"
+			],
+			"population": {
+				"value": 6714,
+				"year": 2021
+			},
+			"areaKm2": 1.9,
+			"distanceKm": 13,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Oak_Park,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"waterways": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3195"
+			],
+			"population": {
+				"value": 2422,
+				"year": 2021
+			},
+			"established": "2002",
+			"distanceKm": 25,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Waterways,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"oakleigh-east": {
+			"lga": "City of Monash",
+			"postcodes": [
+				"3166"
+			],
+			"population": {
+				"value": 6804,
+				"year": 2021
+			},
+			"areaKm2": 2.1,
+			"distanceKm": 15,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Oakleigh_East,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"ormond": {
+			"lga": "City of Glen Eira",
+			"postcodes": [
+				"3163",
+				"3204"
+			],
+			"population": {
+				"value": 8328,
+				"year": 2021
+			},
+			"areaKm2": 2,
+			"distanceKm": 11,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Ormond,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"edithvale": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3196"
+			],
+			"population": {
+				"value": 6276,
+				"year": 2021
+			},
+			"areaKm2": 2.1,
+			"distanceKm": 27,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Edithvale",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"ardeer": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3022"
+			],
+			"population": {
+				"value": 3170,
+				"year": 2021
+			},
+			"areaKm2": 2.1,
+			"distanceKm": 16,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Ardeer,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"hughesdale": {
+			"lga": "City of Monash",
+			"postcodes": [
+				"3166"
+			],
+			"population": {
+				"value": 7563,
+				"year": 2021
+			},
+			"areaKm2": 2,
+			"distanceKm": 13,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Hughesdale,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"southbank": {
+			"lga": "City of Melbourne, City of Port Phillip",
+			"postcodes": [
+				"3006"
+			],
+			"population": {
+				"value": 22631,
+				"year": 2021
+			},
+			"areaKm2": 1.6,
+			"established": "1990",
+			"distanceKm": 1,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Southbank,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"carlton-north": {
+			"lga": "City of Melbourne, City of Yarra",
+			"postcodes": [
+				"3054"
+			],
+			"population": {
+				"value": 6177,
+				"year": 2021
+			},
+			"areaKm2": 1.9,
+			"established": "1860s",
+			"distanceKm": 4,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Carlton_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"albanvale": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3021"
+			],
+			"population": {
+				"value": 5641,
+				"year": 2021
+			},
+			"areaKm2": 2,
+			"established": "1970s",
+			"distanceKm": 20,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Albanvale",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"niddrie": {
+			"lga": "City of Moonee Valley",
+			"postcodes": [
+				"3042"
+			],
+			"population": {
+				"value": 5901,
+				"year": 2021
+			},
+			"areaKm2": 2.2,
+			"established": "1871",
+			"distanceKm": 12,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Niddrie,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"prahran": {
+			"lga": "City of Stonnington",
+			"postcodes": [
+				"3181"
+			],
+			"population": {
+				"value": 12203,
+				"year": 2021
+			},
+			"areaKm2": 2.1,
+			"established": "1837",
+			"distanceKm": 4,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Prahran",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"clematis": {
+			"lga": "Shire of Cardinia",
+			"postcodes": [
+				"3782"
+			],
+			"population": {
+				"value": 352,
+				"year": 2021
+			},
+			"distanceKm": 41,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Clematis,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"east-melbourne": {
+			"lga": "City of Melbourne",
+			"postcodes": [
+				"3002"
+			],
+			"population": {
+				"value": 4896,
+				"year": 2021
+			},
+			"areaKm2": 1.9,
+			"established": "1840",
+			"distanceKm": 2,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/East_Melbourne",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"tecoma": {
+			"lga": "Shire of Yarra Ranges",
+			"postcodes": [
+				"3160"
+			],
+			"population": {
+				"value": 2064,
+				"year": 2021
+			},
+			"areaKm2": 1.8,
+			"distanceKm": 34,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Tecoma,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"watsons-creek": {
+			"lga": "Shire of Nillumbik",
+			"postcodes": [
+				"3097"
+			],
+			"population": {
+				"value": 58,
+				"year": 2021
+			},
+			"distanceKm": 31,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Watsons_Creek,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"williamstown-north": {
+			"lga": "City of Hobsons Bay",
+			"postcodes": [
+				"3016"
+			],
+			"population": {
+				"value": 1622,
+				"year": 2021
+			},
+			"areaKm2": 1.8,
+			"distanceKm": 10,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Williamstown_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"abbotsford": {
+			"lga": "City of Yarra",
+			"postcodes": [
+				"3067"
+			],
+			"population": {
+				"value": 9088,
+				"year": 2021
+			},
+			"areaKm2": 1.8,
+			"established": "1870s",
+			"distanceKm": 3,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Abbotsford,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"carlton": {
+			"lga": "City of Melbourne",
+			"postcodes": [
+				"3053"
+			],
+			"population": {
+				"value": 16055,
+				"year": 2021
+			},
+			"areaKm2": 1.8,
+			"established": "1851",
+			"distanceKm": 3,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Carlton,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mont-albert": {
+			"lga": "City of Boroondara, City of Whitehorse",
+			"postcodes": [
+				"3127"
+			],
+			"population": {
+				"value": 4948,
+				"year": 2021
+			},
+			"areaKm2": 1.6,
+			"distanceKm": 12,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Mont_Albert,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"clifton-hill": {
+			"lga": "City of Yarra",
+			"postcodes": [
+				"3068"
+			],
+			"population": {
+				"value": 6606,
+				"year": 2021
+			},
+			"areaKm2": 1.57,
+			"distanceKm": 5,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Clifton_Hill,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"merricks-beach": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3926"
+			],
+			"population": {
+				"value": 157,
+				"year": 2021
+			},
+			"established": "1910s",
+			"distanceKm": 64,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Merricks_Beach",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"seabrook": {
+			"lga": "City of Hobsons Bay",
+			"postcodes": [
+				"3028"
+			],
+			"population": {
+				"value": 4952,
+				"year": 2021
+			},
+			"areaKm2": 1.6,
+			"distanceKm": 20,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Seabrook,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"st-helena": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3088"
+			],
+			"population": {
+				"value": 2890,
+				"year": 2021
+			},
+			"areaKm2": 1.8,
+			"distanceKm": 20,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/St_Helena,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"notting-hill": {
+			"lga": "City of Monash",
+			"postcodes": [
+				"3168"
+			],
+			"population": {
+				"value": 2895,
+				"year": 2021
+			},
+			"areaKm2": 0.8,
+			"distanceKm": 17,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Notting_Hill,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"aberfeldie": {
+			"lga": "City of Moonee Valley",
+			"postcodes": [
+				"3040"
+			],
+			"population": {
+				"value": 3925,
+				"year": 2021
+			},
+			"areaKm2": 1.57,
+			"distanceKm": 10,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Aberfeldie",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"carrum": {
+			"lga": "City of Kingston",
+			"postcodes": [
+				"3197"
+			],
+			"population": {
+				"value": 4239,
+				"year": 2021
+			},
+			"areaKm2": 1.5,
+			"distanceKm": 31,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Carrum",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"mckinnon": {
+			"lga": "City of Glen Eira",
+			"postcodes": [
+				"3204"
+			],
+			"population": {
+				"value": 6878,
+				"year": 2021
+			},
+			"areaKm2": 1.5,
+			"distanceKm": 11,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/McKinnon,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"balnarring-beach": {
+			"lga": "Shire of Mornington Peninsula",
+			"postcodes": [
+				"3926"
+			],
+			"population": {
+				"value": 471,
+				"year": 2021
+			},
+			"established": "1910s",
+			"distanceKm": 64,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Balnarring_Beach",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"caulfield": {
+			"lga": "City of Glen Eira",
+			"postcodes": [
+				"3162"
+			],
+			"population": {
+				"value": 5748,
+				"year": 2021
+			},
+			"areaKm2": 1.5,
+			"distanceKm": 8,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Caulfield,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"watsonia-north": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3087"
+			],
+			"population": {
+				"value": 3799,
+				"year": 2021
+			},
+			"areaKm2": 1.4,
+			"distanceKm": 18,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Watsonia_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"hampton-east": {
+			"lga": "City of Bayside",
+			"postcodes": [
+				"3188"
+			],
+			"population": {
+				"value": 5069,
+				"year": 2021
+			},
+			"areaKm2": 1.4,
+			"distanceKm": 14,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Hampton_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"junction-village": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3977"
+			],
+			"population": {
+				"value": 1051,
+				"year": 2021
+			},
+			"areaKm2": 0.8,
+			"distanceKm": 45,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Junction_Village",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"fitzroy": {
+			"lga": "City of Yarra",
+			"postcodes": [
+				"3065"
+			],
+			"population": {
+				"value": 10431,
+				"year": 2021
+			},
+			"areaKm2": 1.4,
+			"established": "1839",
+			"distanceKm": 3,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Fitzroy,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"briar-hill": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3088"
+			],
+			"population": {
+				"value": 3220,
+				"year": 2021
+			},
+			"areaKm2": 1.3,
+			"distanceKm": 19,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Briar_Hill,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"gowanbrae": {
+			"lga": "City of Merri-bek",
+			"postcodes": [
+				"3043"
+			],
+			"population": {
+				"value": 3000,
+				"year": 2021
+			},
+			"areaKm2": 1.3,
+			"established": "1990s",
+			"distanceKm": 15,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Gowanbrae",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"collingwood": {
+			"lga": "City of Yarra",
+			"postcodes": [
+				"3066"
+			],
+			"population": {
+				"value": 9179,
+				"year": 2021
+			},
+			"areaKm2": 1.3,
+			"established": "1850s",
+			"distanceKm": 3,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Collingwood,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"jacana": {
+			"lga": "City of Hume",
+			"postcodes": [
+				"3047"
+			],
+			"population": {
+				"value": 2187,
+				"year": 2021
+			},
+			"areaKm2": 1.2,
+			"established": "1920s",
+			"distanceKm": 16,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Jacana,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kingsbury": {
+			"lga": "City of Darebin",
+			"postcodes": [
+				"3083"
+			],
+			"population": {
+				"value": 3460,
+				"year": 2021
+			},
+			"areaKm2": 1.3,
+			"distanceKm": 13,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Kingsbury,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"caulfield-east": {
+			"lga": "City of Glen Eira",
+			"postcodes": [
+				"3145"
+			],
+			"population": {
+				"value": 1293,
+				"year": 2021
+			},
+			"areaKm2": 1.3,
+			"distanceKm": 9,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Caulfield_East",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"burnley": {
+			"lga": "City of Yarra",
+			"postcodes": [
+				"3121"
+			],
+			"population": {
+				"value": 794,
+				"year": 2021
+			},
+			"areaKm2": 1.7,
+			"distanceKm": 4,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Burnley,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"eumemmerring": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3177"
+			],
+			"population": {
+				"value": 2285,
+				"year": 2021
+			},
+			"areaKm2": 1.1,
+			"distanceKm": 31,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Eumemmerring",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"windsor": {
+			"lga": "City of Port Phillip, City of Stonnington",
+			"postcodes": [
+				"3181"
+			],
+			"population": {
+				"value": 7273,
+				"year": 2021
+			},
+			"areaKm2": 1,
+			"established": "1860s",
+			"distanceKm": 4,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Windsor,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"essendon-west": {
+			"lga": "City of Moonee Valley",
+			"postcodes": [
+				"3040"
+			],
+			"population": {
+				"value": 1559,
+				"year": 2021
+			},
+			"areaKm2": 1,
+			"distanceKm": 11,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Essendon_West",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"seaholme": {
+			"lga": "City of Hobsons Bay",
+			"postcodes": [
+				"3018"
+			],
+			"population": {
+				"value": 2067,
+				"year": 2021
+			},
+			"areaKm2": 0.9,
+			"distanceKm": 12,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Seaholme",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bellfield-greater-melbourne": {
+			"lga": "City of Banyule",
+			"postcodes": [
+				"3081"
+			],
+			"population": {
+				"value": 1996,
+				"year": 2021
+			},
+			"areaKm2": 0.9,
+			"distanceKm": 10,
+			"direction": "north-east",
+			"source": "https://en.wikipedia.org/wiki/Bellfield,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"seddon": {
+			"lga": "City of Maribyrnong",
+			"postcodes": [
+				"3011"
+			],
+			"population": {
+				"value": 5143,
+				"year": 2021
+			},
+			"areaKm2": 0.9,
+			"distanceKm": 7,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Seddon,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"glen-huntly": {
+			"lga": "City of Glen Eira",
+			"postcodes": [
+				"3163"
+			],
+			"population": {
+				"value": 4905,
+				"year": 2021
+			},
+			"areaKm2": 0.9,
+			"distanceKm": 10,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Glen_Huntly",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"middle-park": {
+			"lga": "City of Port Phillip",
+			"postcodes": [
+				"3206"
+			],
+			"population": {
+				"value": 4000,
+				"year": 2021
+			},
+			"areaKm2": 0.9,
+			"established": "1870s",
+			"distanceKm": 3,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Middle_Park,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"keilor-lodge": {
+			"lga": "City of Brimbank",
+			"postcodes": [
+				"3038"
+			],
+			"population": {
+				"value": 1668,
+				"year": 2021
+			},
+			"distanceKm": 21,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Keilor_Lodge",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"huntingdale": {
+			"lga": "City of Monash",
+			"postcodes": [
+				"3166"
+			],
+			"population": {
+				"value": 1949,
+				"year": 2021
+			},
+			"areaKm2": 0.8,
+			"distanceKm": 15,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Huntingdale,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"balaclava": {
+			"lga": "City of Port Phillip",
+			"postcodes": [
+				"3183"
+			],
+			"population": {
+				"value": 5392,
+				"year": 2021
+			},
+			"areaKm2": 0.8,
+			"distanceKm": 5,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Balaclava,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kingsville": {
+			"lga": "City of Maribyrnong",
+			"postcodes": [
+				"3012"
+			],
+			"population": {
+				"value": 3920,
+				"year": 2021
+			},
+			"areaKm2": 0.7,
+			"distanceKm": 8,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Kingsville,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"essendon-north": {
+			"lga": "City of Moonee Valley",
+			"postcodes": [
+				"3041"
+			],
+			"population": {
+				"value": 3071,
+				"year": 2021
+			},
+			"areaKm2": 0.7,
+			"distanceKm": 12,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Essendon_North",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"south-kingsville": {
+			"lga": "City of Hobsons Bay",
+			"postcodes": [
+				"3015"
+			],
+			"population": {
+				"value": 2156,
+				"year": 2021
+			},
+			"areaKm2": 0.6,
+			"distanceKm": 9,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/South_Kingsville",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cremorne": {
+			"lga": "City of Yarra",
+			"postcodes": [
+				"3121"
+			],
+			"population": {
+				"value": 2158,
+				"year": 2021
+			},
+			"areaKm2": 0.7,
+			"established": "1853",
+			"distanceKm": 2,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Cremorne,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"strathmore-heights": {
+			"lga": "City of Moonee Valley",
+			"postcodes": [
+				"3041"
+			],
+			"population": {
+				"value": 1047,
+				"year": 2021
+			},
+			"areaKm2": 0.7,
+			"established": "1960",
+			"distanceKm": 14,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Strathmore_Heights",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"st-kilda-west": {
+			"lga": "City of Port Phillip",
+			"postcodes": [
+				"3182"
+			],
+			"population": {
+				"value": 2951,
+				"year": 2021
+			},
+			"areaKm2": 0.48,
+			"distanceKm": 4,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/St_Kilda_West",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"kooyong": {
+			"lga": "City of Stonnington",
+			"postcodes": [
+				"3144"
+			],
+			"population": {
+				"value": 842,
+				"year": 2021
+			},
+			"areaKm2": 0.5,
+			"distanceKm": 6,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Kooyong,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"princes-hill": {
+			"lga": "City of Yarra",
+			"postcodes": [
+				"3054"
+			],
+			"population": {
+				"value": 2005,
+				"year": 2021
+			},
+			"areaKm2": 0.4,
+			"distanceKm": 5,
+			"direction": "north",
+			"source": "https://en.wikipedia.org/wiki/Princes_Hill",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"travancore": {
+			"lga": "City of Moonee Valley",
+			"postcodes": [
+				"3032"
+			],
+			"population": {
+				"value": 2116,
+				"year": 2021
+			},
+			"areaKm2": 0.4,
+			"distanceKm": 6,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Travancore,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"ripponlea": {
+			"lga": "City of Port Phillip",
+			"postcodes": [
+				"3185"
+			],
+			"population": {
+				"value": 1532,
+				"year": 2021
+			},
+			"areaKm2": 0.3,
+			"distanceKm": 6,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Ripponlea",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"gardenvale": {
+			"lga": "City of Glen Eira",
+			"postcodes": [
+				"3185"
+			],
+			"population": {
+				"value": 1019,
+				"year": 2021
+			},
+			"areaKm2": 0.3,
+			"established": "1908",
+			"distanceKm": 9,
+			"direction": "south",
+			"source": "https://en.wikipedia.org/wiki/Gardenvale",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"burnside-heights": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3023"
+			],
+			"population": {
+				"value": 6377,
+				"year": 2021
+			},
+			"established": "1990s",
+			"distanceKm": 22,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Burnside_Heights",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"sandhurst": {
+			"lga": "City of Frankston",
+			"postcodes": [
+				"3977"
+			],
+			"population": {
+				"value": 5211,
+				"year": 2021
+			},
+			"distanceKm": 35,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Sandhurst,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"williams-landing": {
+			"lga": "City of Wyndham",
+			"postcodes": [
+				"3027"
+			],
+			"population": {
+				"value": 9448,
+				"year": 2021
+			},
+			"areaKm2": 3.7,
+			"distanceKm": 20,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Williams_Landing",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"south-wharf": {
+			"lga": "City of Melbourne",
+			"postcodes": [
+				"3006"
+			],
+			"population": {
+				"value": 71,
+				"year": 2021
+			},
+			"areaKm2": 0.25,
+			"established": "2008",
+			"distanceKm": 2,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/South_Wharf",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"essendon-fields": {
+			"lga": "City of Moonee Valley",
+			"postcodes": [
+				"3041"
+			],
+			"population": {
+				"value": 0,
+				"year": 2021
+			},
+			"established": "2008",
+			"distanceKm": 13,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Essendon_Fields",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"botanic-ridge": {
+			"lga": "City of Casey",
+			"postcodes": [
+				"3977"
+			],
+			"population": {
+				"value": 6739,
+				"year": 2021
+			},
+			"established": "2009",
+			"distanceKm": 44,
+			"direction": "south-east",
+			"source": "https://en.wikipedia.org/wiki/Botanic_Ridge",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"deepdene": {
+			"lga": "City of Boroondara",
+			"postcodes": [
+				"3103"
+			],
+			"population": {
+				"value": 2101,
+				"year": 2021
+			},
+			"established": "2010",
+			"distanceKm": 8,
+			"direction": "east",
+			"source": "https://en.wikipedia.org/wiki/Deepdene,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"manor-lakes": {
+			"lga": "City of Wyndham",
+			"postcodes": [
+				"3024"
+			],
+			"population": {
+				"value": 12675,
+				"year": 2021
+			},
+			"distanceKm": 35,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Manor_Lakes,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"harkness": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3337"
+			],
+			"population": {
+				"value": 12463,
+				"year": 2021
+			},
+			"established": "2017",
+			"distanceKm": 42,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Harkness,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"weir-views": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3338"
+			],
+			"population": {
+				"value": 4390,
+				"year": 2023
+			},
+			"established": "2017",
+			"distanceKm": 37,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Weir_Views",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"cobblebank": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3338"
+			],
+			"population": {
+				"value": 3601,
+				"year": 2021
+			},
+			"established": "2017",
+			"distanceKm": 35,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Cobblebank",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"strathtulloh": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3338"
+			],
+			"population": {
+				"value": 3997,
+				"year": 2021
+			},
+			"established": "2017",
+			"distanceKm": 34,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Strathtulloh",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"thornhill-park": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3335"
+			],
+			"population": {
+				"value": 3066,
+				"year": 2021
+			},
+			"established": "2017",
+			"distanceKm": 32,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Thornhill_Park",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"grangefields": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3335"
+			],
+			"population": {
+				"value": 132,
+				"year": 2021
+			},
+			"established": "2017",
+			"distanceKm": 32,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Grangefields",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"bonnie-brook": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3335"
+			],
+			"population": {
+				"value": 333,
+				"year": 2021
+			},
+			"established": "2017",
+			"distanceKm": 30,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Bonnie_Brook",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"aintree": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3336"
+			],
+			"population": {
+				"value": 7982,
+				"year": 2021
+			},
+			"established": "2017",
+			"distanceKm": 29,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Aintree,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"fieldstone": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3024"
+			],
+			"established": "2017",
+			"distanceKm": 29,
+			"direction": "west",
+			"source": "https://en.wikipedia.org/wiki/Fieldstone,_Victoria",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"deanside": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3336"
+			],
+			"population": {
+				"value": 654,
+				"year": 2021
+			},
+			"established": "2017",
+			"distanceKm": 26,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Deanside",
+			"checked": "2026-12-29",
+			"status": "draft"
+		},
+		"fraser-rise": {
+			"lga": "City of Melton",
+			"postcodes": [
+				"3336"
+			],
+			"population": {
+				"value": 9097,
+				"year": 2021
+			},
+			"established": "2017",
+			"distanceKm": 26,
+			"direction": "north-west",
+			"source": "https://en.wikipedia.org/wiki/Fraser_Rise",
+			"checked": "2026-12-29",
+			"status": "draft"
+		}
+	}
+}

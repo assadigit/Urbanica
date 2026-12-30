@@ -1,0 +1,44 @@
+{
+  "suburbId": "melton-west",
+  "guideLine": {
+    "status": "draft",
+    "value": "Home of Woodgrove Shopping Centre with over 150 stores",
+    "source": "https://en.wikipedia.org/wiki/Melton_West",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Kmart; Coles; Reading Cinemas",
+      "source": "https://en.wikipedia.org/wiki/Melton_West",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1970s urban development",
+      "source": "https://en.wikipedia.org/wiki/Melton_West",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 455/457/459; Melton station",
+      "source": "https://en.wikipedia.org/wiki/Melton_railway_station,_Melbourne",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Woodgrove Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Melton_West",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Arnolds Creek linear parks",
+      "source": "https://www.victorianplaces.com.au/melton-west",
+      "date": "2026-12-29"
+    }
+  }
+}

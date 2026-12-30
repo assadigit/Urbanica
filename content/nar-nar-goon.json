@@ -1,0 +1,44 @@
+{
+  "suburbId": "nar-nar-goon",
+  "guideLine": {
+    "status": "draft",
+    "value": "Gippsland town known for murals on its old buildings",
+    "source": "https://en.wikipedia.org/wiki/Nar_Nar_Goon",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Pub and shops",
+      "source": "https://en.wikipedia.org/wiki/Nar_Nar_Goon",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Small railway township",
+      "source": "https://www.victorianplaces.com.au/nar-nar-goon",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Gippsland line railway station",
+      "source": "https://en.wikipedia.org/wiki/Nar_Nar_Goon",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Murals on historic buildings",
+      "source": "https://en.wikipedia.org/wiki/Nar_Nar_Goon",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Doc Doherty's front bar",
+      "source": "https://en.wikipedia.org/wiki/Nar_Nar_Goon",
+      "date": "2026-12-29"
+    }
+  }
+}

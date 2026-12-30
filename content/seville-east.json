@@ -1,0 +1,44 @@
+{
+  "suburbId": "seville-east",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural town 46 km north-east of Melbourne, east of Seville",
+    "source": "https://en.wikipedia.org/wiki/Seville_East",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Seville East Vineyard",
+      "source": "https://www.victorianplaces.com.au/seville",
+      "date": "2026-12-30"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Town of 837 residents",
+      "source": "https://en.wikipedia.org/wiki/Seville_East",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 683/965",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Progress hall, two reserves",
+      "source": "https://www.victorianplaces.com.au/seville",
+      "date": "2026-12-30"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Post office closed 1969",
+      "source": "https://en.wikipedia.org/wiki/Seville_East",
+      "date": "2026-12-29"
+    }
+  }
+}

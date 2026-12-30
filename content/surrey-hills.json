@@ -1,0 +1,44 @@
+{
+  "suburbId": "surrey-hills",
+  "guideLine": {
+    "status": "draft",
+    "value": "Late-19th-century suburb of Victorian and Federation homes with a Union Road shopping strip",
+    "source": "https://en.wikipedia.org/wiki/Surrey_Hills,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Union Road shopping strip",
+      "source": "https://en.wikipedia.org/wiki/Surrey_Hills,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Victorian, Federation, Edwardian homes",
+      "source": "https://en.wikipedia.org/wiki/Surrey_Hills,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Belgrave/Lilydale lines; trams 109/70",
+      "source": "https://en.wikipedia.org/wiki/Surrey_Hills,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Surrey Gardens, tree-lined streets",
+      "source": "https://en.wikipedia.org/wiki/Surrey_Hills,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Use Union railway station",
+      "source": "https://en.wikipedia.org/wiki/Surrey_Hills,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

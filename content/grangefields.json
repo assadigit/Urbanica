@@ -1,0 +1,44 @@
+{
+  "suburbId": "grangefields",
+  "guideLine": {
+    "status": "draft",
+    "value": "New gazetted-2017 suburb, formerly part of Rockbank",
+    "source": "https://en.wikipedia.org/wiki/Grangefields",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "132 residents, gazetted 2017",
+      "source": "https://en.wikipedia.org/wiki/Grangefields",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Former Rockbank area",
+      "source": "https://en.wikipedia.org/wiki/Grangefields",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 444/464",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Fulham Park cottage remnants",
+      "source": "https://www.melton.vic.gov.au/files/assets/public/v/1/services/building-planning-amp-transport/strategic-planning/studies-strategies-guidelines/heritage-study/heritage-studies-and-hos/ho135-former-fulham-park-statement-of-significance.pdf",
+      "date": "2026-12-30"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Melton East PSP gazetted",
+      "source": "https://conversations.melton.vic.gov.au/draft-Melton-East-PSP",
+      "date": "2026-12-30"
+    }
+  }
+}

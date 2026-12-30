@@ -1,0 +1,44 @@
+{
+  "suburbId": "bunyip",
+  "guideLine": {
+    "status": "draft",
+    "value": "Gippsland line town on the Princes Highway, 81 km south-east of Melbourne",
+    "source": "https://en.wikipedia.org/wiki/Bunyip,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Bakery, supermarket, fast food",
+      "source": "https://en.wikipedia.org/wiki/Bunyip,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Main street shopping town",
+      "source": "https://en.wikipedia.org/wiki/Bunyip,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "V/Line Gippsland line station",
+      "source": "https://en.wikipedia.org/wiki/Bunyip,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Wildlife sanctuary, Railway Hotel",
+      "source": "https://en.wikipedia.org/wiki/Bunyip,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Sanctuary walking trails, birdwatching",
+      "source": "https://en.wikipedia.org/wiki/Bunyip,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

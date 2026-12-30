@@ -1,0 +1,144 @@
+/*
+	Urbanica media block (Agent F, src/media): a suburb's quick facts,
+	photo and credit. One component, four faces, styled through the
+	data-variant attribute: "page" (suburb full page), "banner" (phone
+	sheet), "panel" (desktop panel) and "compact" (short desktop windows).
+	Colours come from tokens.css; logical properties throughout; 12 px is
+	the floor for every label. The block is a child of D's preview grid
+	(panel and sheet) or follows the h1 on the suburb page.
+*/
+
+.u-media {
+	display: grid;
+	gap: 2px;
+	/* A quiet fade when the facts and photo arrive; tokens.css already
+	   zeroes animation time under reduced motion. */
+	animation: u-media-in 160ms ease-out;
+}
+
+@keyframes u-media-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.u-media {
+		animation: none;
+	}
+}
+
+/* ---- the two fact lines ---- */
+
+.u-media-facts {
+	font-size: var(--u-size-small); /* 14 px */
+	line-height: 1.35;
+	color: var(--u-text);
+}
+
+.u-media-facts-small {
+	font-size: var(--u-size-tiny); /* 12 px */
+	line-height: 1.35;
+	color: var(--u-text-muted);
+}
+
+/* ---- credit line (12 px, muted; links take the accent ink from tokens.css) ----
+   A credit never breaks inside "Wikimedia Commons" or a licence, and a
+   " · " separator never ends a line alone. QuickFacts' Attached puts
+   "· " and the link it introduces in one .u-media-nowrap span; the
+   separator's leading space stays outside it as the line's break point
+   (wrapping the whole separator left no break point at all, and the credit
+   became one overflowing line). */
+
+.u-media-credit {
+	margin-block-start: 4px;
+	font-size: var(--u-size-tiny);
+	line-height: 1.2;
+	color: var(--u-text-muted);
+}
+
+.u-media-nowrap,
+.u-media-credit a {
+	white-space: nowrap;
+}
+
+/* ---- photo box: 2.2 / 1, full width, soft 16 px corners ---- */
+
+.u-media-image {
+	display: block;
+	inline-size: 100%;
+	block-size: auto;
+	aspect-ratio: 2.2 / 1;
+	margin-block-start: 6px;
+	object-fit: cover;
+	border-radius: var(--u-radius);
+	background: var(--u-bg); /* the soft-white box while the photo loads */
+}
+
+/* ---- panel: the desktop preview panel (windows taller than 880 px) ----
+   A full-width 3 / 1 photo under the suburb name — the shape the owner
+   drew on 30 December 2026 (the 52 px thumbnail was "very small") —
+   then the two fact lines at their default sizes, then the credit line
+   under the 2 px grid gap. The panel (344 px, 20 px padding) scrolls
+   below the tiles in the shortest windows; measured in
+   docs/progress/F.md. */
+
+.u-media[data-variant="panel"] .u-media-image {
+	aspect-ratio: 3 / 1;
+	margin-block-start: 2px;
+}
+
+/* Plain 2 px grid gap above the credit: no ride-up, so the credit text
+   never touches the last fact line. */
+.u-media[data-variant="panel"] .u-media-credit {
+	margin-block-start: 0;
+}
+
+/* ---- compact: short desktop windows ----
+   Only the first fact line (12 px) with its credit inline. The line
+   wraps to two lines at the panel width: 2 x 14.4 = 28.8 px, inside
+   the 30 px the panel has spare above its guide button at 620 px. The
+   block sits in D's 8 px compact grid gap, so the -8 px margin makes
+   the added height the block itself. Never a third line. */
+
+.u-media[data-variant="compact"] {
+	margin-block-start: -8px;
+}
+
+.u-media[data-variant="compact"] .u-media-facts {
+	font-size: var(--u-size-tiny);
+	line-height: 1.2;
+}
+
+/* ---- the page: breathing room before D's guide line ---- */
+
+.u-media[data-variant="page"] {
+	margin-block-end: 20px;
+}
+
+/* ---- calm placeholder band (the page, when there is no usable free photo) ----
+   A soft pale blue from the selected-suburb fill into the page ground;
+   one muted line. */
+
+.u-media-band {
+	display: grid;
+	place-items: center;
+	inline-size: 100%;
+	aspect-ratio: 2.6 / 1;
+	margin-block-start: 6px;
+	border-radius: var(--u-radius);
+	background: linear-gradient(
+		to bottom right,
+		var(--u-accent-soft),
+		var(--u-bg)
+	);
+}
+
+.u-media-band-text {
+	font-size: var(--u-size-small);
+	line-height: 1.4;
+	color: var(--u-text-muted);
+}

@@ -1,0 +1,12 @@
+<!-- SYNTHETIC fixture written for build-facts.test.mjs: area as {{convert}} in hectares, a postcode widget, a formatnum population. Not from a real article. -->
+{{Infobox Australian place
+| name = Anywhere
+| type = suburb
+| state = vic
+| lga = [[Shire of Example|Example Shire]]<ref>{{cite web|url=https://example.org/lga|title=LGA}}</ref>
+| area = {{convert|180|ha|km2|abbr=on}}
+| est = {{start date|1853|12|10}}
+| postcode = {{Aus postcode widget|3121}}
+| pop = {{formatnum:1234}}<ref name="abs">{{Census 2021 AUS|id=SAL1|name=Anywhere|quick=on}}</ref>
+| pop_year = {{CensusAU|2021|quick=on}}
+}}

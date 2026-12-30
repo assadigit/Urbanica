@@ -1,0 +1,44 @@
+{
+  "suburbId": "sydenham",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb at Watergardens station, terminus of the electric railway extended here in 2002",
+    "source": "https://en.wikipedia.org/wiki/Sydenham,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Watergardens Town Centre shops",
+      "source": "https://en.wikipedia.org/wiki/Watergardens_Town_Centre",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Once rural; 1990s housing",
+      "source": "https://www.victorianplaces.com.au/sydenham",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Watergardens station, Sunbury line",
+      "source": "https://en.wikipedia.org/wiki/Sydenham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Watergardens station, Macedonian church",
+      "source": "https://en.wikipedia.org/wiki/Sydenham,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Pioneer Park kangaroo grasslands",
+      "source": "https://en.wikipedia.org/wiki/Sydenham,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "burnside",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb 20 km west of Melbourne's CBD beside Kororoit Creek",
+    "source": "https://en.wikipedia.org/wiki/Burnside,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Burnside Shopping Centre",
+      "source": "https://www.openstreetmap.org/relation/2423870",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Established in the 1990s",
+      "source": "https://en.wikipedia.org/wiki/Burnside,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No rail; buses 215/426/456",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Burnside Hub; Kororoit Creek",
+      "source": "https://en.wikipedia.org/wiki/Burnside,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Kororoit Creek Linear Reserve",
+      "source": "https://www.openstreetmap.org/relation/2423870",
+      "date": "2026-12-29"
+    }
+  }
+}

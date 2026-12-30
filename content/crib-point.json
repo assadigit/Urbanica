@@ -1,0 +1,44 @@
+{
+  "suburbId": "crib-point",
+  "guideLine": {
+    "status": "draft",
+    "value": "Western Port town near HMAS Cerberus naval base on the Stony Point line",
+    "source": "https://en.wikipedia.org/wiki/Crib_Point",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Small shops near station",
+      "source": "https://www.victorianplaces.com.au/crib-point",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Coastal village",
+      "source": "https://en.wikipedia.org/wiki/Crib_Point",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Stony Point line stations",
+      "source": "https://en.wikipedia.org/wiki/Crib_Point",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "HMAS Cerberus naval base",
+      "source": "https://en.wikipedia.org/wiki/Crib_Point",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Victorian Maritime Centre museum",
+      "source": "https://en.wikipedia.org/wiki/Crib_Point",
+      "date": "2026-12-29"
+    }
+  }
+}

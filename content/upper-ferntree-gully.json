@@ -1,0 +1,44 @@
+{
+  "suburbId": "upper-ferntree-gully",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hillside suburb, 32 km east, containing the 1000 Steps in Dandenong Ranges National Park",
+    "source": "https://en.wikipedia.org/wiki/Upper_Ferntree_Gully",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Royal Hotel, Ferntree Plaza",
+      "source": "https://en.wikipedia.org/wiki/Upper_Ferntree_Gully",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Post-war hillside suburb",
+      "source": "https://www.victorianplaces.com.au/ferntree-gully",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Train station; buses 688/693/732",
+      "source": "https://en.wikipedia.org/wiki/Upper_Ferntree_Gully",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Dandenong Ranges National Park",
+      "source": "https://en.wikipedia.org/wiki/Upper_Ferntree_Gully",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "1000 Steps climb",
+      "source": "https://en.wikipedia.org/wiki/Upper_Ferntree_Gully",
+      "date": "2026-12-29"
+    }
+  }
+}

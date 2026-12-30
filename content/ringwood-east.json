@@ -1,0 +1,44 @@
+{
+  "suburbId": "ringwood-east",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb 21 km east of Melbourne, home to Maroondah Hospital, on the Lilydale line",
+    "source": "https://en.wikipedia.org/wiki/Ringwood_East",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Strip shops beside station",
+      "source": "https://www.victorianplaces.com.au/ringwood-east",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Postwar housing, former farms",
+      "source": "https://www.victorianplaces.com.au/ringwood-east",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Lilydale line, Zone 2",
+      "source": "https://en.wikipedia.org/wiki/Ringwood_East",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Maroondah Hospital, Wombalono Park",
+      "source": "https://en.wikipedia.org/wiki/Ringwood_East",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Green belt, native wildlife",
+      "source": "https://en.wikipedia.org/wiki/Ringwood_East",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -18,14 +18,16 @@
  * what a visitor gets. A surface that the build does not render yet (a
  * lane not merged) is recorded as "unavailable" in the manifest instead
  * of being faked. Every PNG must stay under 400 KB and the set under
- * 10 MB (orchestrator/AGENT-RULES.md §4).
+ * 10 MB (orchestrator/AGENT-RULES.md §4). An over-budget shot is re-encoded
+ * as a ≤256-colour palette PNG (see fitFileBudget below); the manifest
+ * records both the raw and final byte counts (`quantizedFrom`).
  */
 import { spawn, execSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { mapReady, overlaySnapshot, zoomBand } from "./lib/dom.mjs";
+import { mapReady, markerAnchors, overlaySnapshot, samplePatches, setCanvasOnly, zoomBand } from "./lib/dom.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("@playwright/test");
@@ -71,6 +73,42 @@ const git = (command) => {
 		return null;
 	}
 };
+
+/**
+ * The optional sharp re-encoder (a declared devDependency; also present via
+ * wrangler). Loaded lazily so a tree without it still runs the harness and
+ * reports the over-budget file honestly instead of crashing at import.
+ */
+const createSharp = () => {
+	try {
+		return require("sharp");
+	} catch {
+		return null;
+	}
+};
+
+/**
+ * Keeps a captured shot inside the per-file budget. An over-budget PNG is
+ * re-encoded as a ≤256-colour palette PNG (pngquant-style, sharp): visually
+ * lossless for this map's flat fills, outlines and labels — the only
+ * smooth ramp is the white fade, which dithers cleanly — and far smaller
+ * (the known case, the 2× phone transition shot: 416 KB raw → ~181 KB).
+ * In-budget shots are left byte-exact as captured. The orchestrator's
+ * call on the round-3 REQUEST: keep the 400 KB rule and the 2× phone
+ * captures, compress the one offender at the source. Returns the final
+ * byte count and the raw count when a re-encode happened.
+ */
+async function fitFileBudget(file) {
+	const raw = statSync(file).size;
+	if (raw <= MAX_FILE_BYTES) return { bytes: raw, quantizedFrom: null };
+	const reencode = createSharp();
+	if (!reencode) return { bytes: raw, quantizedFrom: null };
+	const buffer = await reencode(file)
+		.png({ palette: true, colors: 256 })
+		.toBuffer();
+	writeFileSync(file, buffer);
+	return { bytes: statSync(file).size, quantizedFrom: raw };
+}
 
 /** poll until fn returns a truthy value or the timeout passes */
 async function until(fn, timeout, step = 200) {
@@ -134,6 +172,95 @@ async function openOverview(page) {
 	await page.goto("/");
 	await until(() => page.evaluate(mapReady), 30_000);
 	await sleep(2_500); // let the first placement passes and the detail layers settle
+}
+
+/**
+ * Scenery readings for the overview — the sample points and colour
+ * classes of tests/e2e/scenery.e2e.ts: the view's projection fitted from
+ * the centre markers, a canvas-only capture (DOM overlays hidden) and the
+ * colour classes of the four sample patches. Recorded in the manifest so
+ * the before/after evidence of the round-2 regression carries numbers,
+ * not only pictures. Also writes the canvas-only capture next to the
+ * normal shot.
+ */
+async function sceneryReadings(page, id) {
+	const read = (file) => JSON.parse(readFileSync(path.join(ROOT, "public/data", file), "utf8"));
+	const centres = read("strategic-centres.geojson");
+	const parks = read("parks.geojson");
+	const byId = new Map(centres.features.map((f) => [f.properties.centreId, f.geometry.coordinates]));
+	const anchors = (await page.evaluate(markerAnchors)).filter((a) => byId.has(a.id));
+	if (anchors.length < 3) return { status: "unavailable", note: `${anchors.length} marker anchors on screen` };
+	const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+	const fitLine = (xs, ys) => {
+		const n = xs.length;
+		const mx = xs.reduce((a, b) => a + b, 0) / n;
+		const my = ys.reduce((a, b) => a + b, 0) / n;
+		let num = 0;
+		let den = 0;
+		for (let i = 0; i < n; i++) {
+			num += (xs[i] - mx) * (ys[i] - my);
+			den += (xs[i] - mx) ** 2;
+		}
+		const slope = num / den;
+		return { slope, intercept: my - slope * mx, residual: Math.max(...xs.map((x, i) => Math.abs(slope * x + my - slope * mx - ys[i]))) };
+	};
+	const coords = anchors.map((a) => byId.get(a.id));
+	const fx = fitLine(coords.map((c) => c[0]), anchors.map((a) => a.x));
+	const fy = fitLine(coords.map((c) => merc(c[1])), anchors.map((a) => a.y));
+	const project = ([lng, lat]) => ({ x: fx.slope * lng + fx.intercept, y: fy.slope * merc(lat) + fy.intercept });
+	const royal = parks.features.find((f) => f.properties.name === "ROYAL PARK");
+	if (!royal) return { status: "unavailable", note: "ROYAL PARK missing from parks.geojson" };
+	const ring = (g) => {
+		const out = [];
+		const walk = (c) => (typeof c[0] === "number" ? out.push(c) : c.forEach(walk));
+		walk(g.coordinates);
+		return out;
+	};
+	const vertices = ring(royal.geometry);
+	const parkBox = [Math.min(...vertices.map((v) => v[0])), Math.min(...vertices.map((v) => v[1])), Math.max(...vertices.map((v) => v[0])), Math.max(...vertices.map((v) => v[1]))];
+	const a = project([parkBox[0], parkBox[1]]);
+	const b = project([parkBox[2], parkBox[3]]);
+	const around = (centre) => ({ x1: Math.floor(centre.x - 4), y1: Math.floor(centre.y - 4), x2: Math.ceil(centre.x + 4), y2: Math.ceil(centre.y + 4) });
+	const patches = [
+		{ id: "bay", ...around(project([144.95, -38.3])) },
+		{ id: "park-window", x1: Math.floor(Math.min(a.x, b.x) - 1), y1: Math.floor(Math.min(a.y, b.y) - 1), x2: Math.ceil(Math.max(a.x, b.x) + 1), y2: Math.ceil(Math.max(a.y, b.y) + 1) },
+		{ id: "regional", ...around(project([144.72, -37.4])) },
+		{ id: "land", ...around(project([144.75, -37.55])) },
+	];
+	await page.evaluate(setCanvasOnly, true);
+	try {
+		await sleep(150);
+		const canvasFile = path.join(OUT, id);
+		const png = await page.screenshot({ path: canvasFile, type: "png" });
+		const sampled = await page.evaluate(samplePatches, { b64: png.toString("base64"), patches });
+		// the budget re-encode happens after the in-page sampling, which
+		// read the raw capture, so the pixel classes are unchanged
+		const fitCanvas = await fitFileBudget(canvasFile);
+		const sum = (classes) => Object.values(classes).reduce((x, y) => x + y, 0);
+		return {
+			status: "captured",
+			canvasOnlyFile: id,
+			canvasOnlyBytes: fitCanvas.bytes,
+			canvasOnlyQuantizedFrom: fitCanvas.quantizedFrom,
+			zoom: Math.log2((fx.slope * 360) / 256),
+			markers: anchors.length,
+			maxResidualPx: Math.max(fx.residual, fy.residual),
+			patches: Object.fromEntries(
+				sampled.patches.map((p) => [
+					p.id,
+					{
+						median: `#${p.median.map((c) => c.toString(16).padStart(2, "0")).join("")}`,
+						blue: Math.round((p.classes.blue / sum(p.classes)) * 1000) / 1000,
+						green: Math.round((p.classes.green / sum(p.classes)) * 1000) / 1000,
+						white: Math.round((p.classes.white / sum(p.classes)) * 1000) / 1000,
+						belowWhite: 255 - Math.min(...p.median),
+					},
+				]),
+			),
+		};
+	} finally {
+		await page.evaluate(setCanvasOnly, false);
+	}
 }
 
 async function openSurface(page, testId) {
@@ -301,10 +428,24 @@ async function main() {
 					if (result.status === "captured") {
 						const file = path.join(OUT, shot.file);
 						await page.screenshot({ path: file, type: "png" });
-						const bytes = statSync(file).size;
+						const fit = await fitFileBudget(file);
+						const bytes = fit.bytes;
 						shot.bytes = bytes;
+						if (fit.quantizedFrom !== null) shot.quantizedFrom = fit.quantizedFrom;
 						shot.hooks = await page.evaluate(overlaySnapshot);
 						if (bytes > MAX_FILE_BYTES) failures.push(`${shot.file} is ${bytes} bytes (limit ${MAX_FILE_BYTES})`);
+						// the scenery readings (water / park / regional / land) go with the
+						// overview captures; the canvas-only capture is written beside the
+						// normal-motion one (reduced motion paints the same picture)
+						if (state === "overview" && !reducedMotion) {
+							try {
+								shot.scenery = await sceneryReadings(page, `overview-canvas-${viewport.width}x${viewport.height}.png`);
+								if (shot.scenery.status !== "captured") console.log(`  scenery ${shot.scenery.status}: ${shot.scenery.note}`);
+								else if (shot.scenery.canvasOnlyBytes > MAX_FILE_BYTES) failures.push(`${shot.scenery.canvasOnlyFile} is ${shot.scenery.canvasOnlyBytes} bytes (limit ${MAX_FILE_BYTES})`);
+							} catch (error) {
+								shot.scenery = { status: "error", note: String(error?.message ?? error) };
+							}
+						}
 					}
 					shots.push(shot);
 					if (result.status !== "captured") console.log(`  ${result.status}: ${JSON.stringify(result.note)}`);

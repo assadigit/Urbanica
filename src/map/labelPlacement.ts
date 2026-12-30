@@ -123,12 +123,18 @@ export function areaSlots(
 	}));
 }
 
-/** Rings of increasing distance for a leader-line callout, nearest first. */
+/**
+ * Rings of increasing distance for a leader-line callout, nearest first.
+ * `rings` bounds how far a name may travel from its anchor: the phone
+ * keeps to the near rings so names stay over their councils on a narrow
+ * screen; the desktop may reach further for the crowded inner cluster.
+ */
 export function calloutSlots(
 	anchor: Point,
 	w: number,
 	h: number,
 	gap: number,
+	rings = 3,
 ): Slot[] {
 	const slots: Slot[] = [];
 	const diagonals: [number, number][] = [
@@ -141,7 +147,7 @@ export function calloutSlots(
 		[1, -1],
 		[-1, -1],
 	];
-	for (const ring of [1, 2, 3]) {
+	for (let ring = 1; ring <= rings; ring++) {
 		for (const [dx, dy] of diagonals) {
 			const reach = ring === 1 ? 0 : (ring - 1) * 18;
 			const cx = anchor.x + dx * (gap + w / 2 + reach);
@@ -192,3 +198,25 @@ export const measureLabel = (
 	}
 	return cache.get(id) ?? { w: 0, h: 0 };
 };
+
+/**
+ * The selected locality's bold label rectangle — what a centre label yields
+ * to (round 4, the owner's lane-B direction). The registry order makes
+ * locality names yield to centre names, but a *selected* locality is the
+ * user's locked focus: the pass order alone lets the static centre label
+ * sit beside its marker while the bold name lands on top of it (the
+ * Melbourne central city collision). The rect is computed from the anchor
+ * projection and the bold element's measured size — never taken from the
+ * one-frame-old registry — so it is exact at the final camera. Null when
+ * the label cannot be on screen: no anchor, no measurable element
+ * (hidden or absent), or zero size.
+ */
+export const selectedLabelRect = (
+	/** the selected locality's label anchor, projected to screen */
+	anchor: Point | null,
+	/** the bold `.suburb-label.is-selected` element (its offset size is the text box) */
+	label: { offsetWidth: number; offsetHeight: number } | null,
+): LabelRect | null =>
+	anchor && label && label.offsetWidth > 0 && label.offsetHeight > 0
+		? rectAround(anchor.x, anchor.y, label.offsetWidth, label.offsetHeight)
+		: null;

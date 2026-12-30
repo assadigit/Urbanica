@@ -1,0 +1,44 @@
+{
+  "suburbId": "wheelers-hill",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hilltop suburb at one of Melbourne's highest points, home to Jells Park's lake and trails",
+    "source": "https://en.wikipedia.org/wiki/Jells_Park",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Jells Park picnics, café",
+      "source": "https://en.wikipedia.org/wiki/Jells_Park",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1970s housing, low-traffic streets",
+      "source": "https://www.victorianplaces.com.au/wheelers-hill",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; buses 753/754/804",
+      "source": "https://venturabus.com.au/live-tracking",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Jells Park, photography museum",
+      "source": "https://en.wikipedia.org/wiki/Wheelers_Hill",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Jells Park walks",
+      "source": "https://en.wikipedia.org/wiki/Jells_Park",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "lyndhurst",
+  "guideLine": {
+    "status": "draft",
+    "value": "Growth suburb 36 km south-east of Melbourne, semi-rural west of the Western Port Highway",
+    "source": "https://en.wikipedia.org/wiki/Lyndhurst,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Marriott Waters Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Lyndhurst,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "New estates, green wedge",
+      "source": "https://en.wikipedia.org/wiki/Lyndhurst,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Lynbrook, Merinda Park stations",
+      "source": "https://en.wikipedia.org/wiki/Lyndhurst,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Marriott Waters estate",
+      "source": "https://en.wikipedia.org/wiki/Lyndhurst,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Marriott Waters Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Lyndhurst,_Victoria",
+      "date": "2026-12-30"
+    }
+  }
+}

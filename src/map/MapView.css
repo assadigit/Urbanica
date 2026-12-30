@@ -1,47 +1,63 @@
 /*
  * MapView and overlay styles. Colours are CSS variables per docs/SPEC.md
  * ("Colours as variables"); keep the hex values in sync with
- * src/map/theme.ts, which drives the GL paint expressions.
+ * src/map/theme.ts, which drives the GL paint expressions
+ * (src/map/style.test.ts "CSS variables mirror theme" fails on drift).
  */
 
 .map-shell {
-        --u-text: #1d1d1f;
-        --u-accent: #1a5cff;
-        --u-label: #5c6270;
-        --u-canvas: #ffffff;
-        --u-land: #f4f6f8;
-        --u-perimeter: #1f7a8c;
-        --u-council-label: #1d1d1f;
-        --u-central-city: #8a5a00;
-        --u-central-city-ink: #6b4500;
-        --u-centre-dot: #1d1d1f;
-        --u-centre-future: #8e8e93;
-        --u-centre-label: #3a3a3c;
-        --u-centre-label-future: #5c6270;
-        --u-precinct-outline: #c9b37e;
-        --u-precinct-label: #6b5728;
-        --u-water: #4f6478;
-        --u-park-label: #40694a;
-        --u-street-label: #565c6b;
-        --u-panel: rgba(255, 255, 255, 0.94);
-        --u-border: #e2e6ec;
-        --u-shadow: 0 1px 4px rgba(29, 29, 31, 0.12);
+	--u-text: #1d1d1f;
+	--u-accent: #1a5cff;
+	--u-accent-text: #1a4fd6;
+	--u-accent-teal: #1f7a8c;
+	--u-label: #585e6a;
+	--u-canvas: #ffffff;
+	--u-land: #f5f4ec;
+	--u-water-fill: #cfe2f5;
+	--u-park-fill: #cfe6c4;
+	--u-regional-land: #eef0f3;
+	--u-regional-outline: #dde2e7;
+	--u-perimeter: #1f7a8c;
+	--u-council-label: #1d2f4e;
+	--u-central-city: #1f3a5f;
+	--u-central-city-ink: #1f3a5f;
+	--u-centre-dot: #1f3a5f;
+	--u-centre-future: #8e8e93;
+	--u-centre-label: #3a3a3c;
+	--u-centre-label-future: #585e6a;
+	--u-precinct-outline: #c9b37e;
+	--u-precinct-label: #6b5728;
+	--u-water: #4a5f73;
+	--u-park-label: #40694a;
+	--u-street-label: #565c6b;
+	--u-landmark-label: #1f3a5f;
+	--u-shopping-label: #3b4250;
+	--u-lock-label: #5c6270;
+	--u-panel: rgba(255, 255, 255, 0.94);
+	--u-border: #e2e6ec;
+	--u-shadow: 0 1px 4px rgba(29, 29, 31, 0.12);
+	--u-shadow-soft:
+		0 1px 3px rgba(29, 47, 78, 0.14), 0 4px 12px rgba(29, 47, 78, 0.08);
 
-        position: relative;
-        inline-size: 100%;
-        block-size: 100dvh;
-        overflow: hidden;
-        background-color: var(--u-canvas);
-        color: var(--u-text);
-        font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+	position: relative;
+	inline-size: 100%;
+	block-size: 100dvh;
+	overflow: hidden;
+	background-color: var(--u-canvas);
+	color: var(--u-text);
+	font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
 }
 
-.map-loading {
-        margin-block-start: 40vh;
-        text-align: center;
-        color: var(--u-label);
-        font-size: 14px;
-}
+.map-loading { margin-block-start: 40vh; text-align: center; color: var(--u-label); font-size: 14px; }
+.map-loading-overlay { position:absolute; inset:0; z-index:4; display:grid; place-content:center; justify-items:center; gap:14px; background:rgba(255,255,255,0.72); pointer-events:none; }
+.map-spinner { inline-size:36px; block-size:36px; border-radius:50%; border:3px solid #d8e6e8; border-block-start-color:var(--u-accent-teal); animation:map-spin 900ms linear infinite; }
+@keyframes map-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .map-spinner { animation:none; } }
+.map-loading-text { color:var(--u-label); font-size:14px; margin:0; }
+/* Attribution never spills: hidden until the map is ready, then a compact
+   capped control (the long credit line scrolls inside its own box). */
+.map-shell .maplibregl-ctrl-attrib { max-inline-size:min(420px, calc(100vw - 24px)); max-block-size:40dvh; overflow:auto; font-size:11px; line-height:1.45; }
+.map-shell[data-map-ready="false"] .maplibregl-ctrl-attrib { display:none; }
 
 /* ---- name overlays -------------------------------------------------- */
 
@@ -52,92 +68,123 @@
 .suburb-labels,
 .water-labels,
 .station-labels,
+.landmark-labels,
+.shopping-labels,
 .park-labels,
 .street-labels {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-        pointer-events: none;
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
 }
 
 .suburb-label {
-        position: absolute;
-        top: 0;
-        left: 0;
-        padding: 1px 2px;
-        font-size: 11.5px;
-        font-weight: 500;
-        letter-spacing: 0.01em;
-        line-height: 1.25;
-        color: var(--u-label);
-        white-space: nowrap;
-        text-shadow:
-                0 0 3px var(--u-land),
-                0 0 6px var(--u-land);
-        will-change: transform;
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: 1px 2px;
+	font-size: 11.5px;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	line-height: 1.25;
+	color: var(--u-label);
+	white-space: nowrap;
+	text-shadow:
+		0 0 3px var(--u-land),
+		0 0 6px var(--u-land);
+	will-change: transform;
 }
 
 .suburb-label.is-hover {
-        color: var(--u-accent);
-        font-weight: 600;
+	color: var(--u-accent-text);
+	font-weight: 600;
 }
 
 .suburb-label.is-selected {
-        color: var(--u-text);
-        font-size: 13px;
-        font-weight: 700;
+	color: var(--u-text);
+	font-size: 13px;
+	font-weight: 700;
 }
 
+/* Water captions sit on the blue fills, so their halo is the water tone
+ * (an ivory halo would print a pale box over the bay). */
 .water-label {
-        position: absolute;
-        top: 0;
-        left: 0;
-        padding: 1px 2px;
-        font-size: 12.5px;
-        font-style: italic;
-        color: var(--u-water);
-        white-space: nowrap;
-        text-shadow:
-                0 0 3px var(--u-land),
-                0 0 6px var(--u-land);
-        will-change: transform;
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: 1px 2px;
+	font-size: 12.5px;
+	font-style: italic;
+	color: var(--u-water);
+	white-space: nowrap;
+	text-shadow:
+		0 0 3px var(--u-water-fill),
+		0 0 6px var(--u-water-fill);
+	will-change: transform;
 }
 
 .station-label {
-        position: absolute;
-        top: 0;
-        left: 0;
-        padding: 1px 2px;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-        color: var(--u-text);
-        white-space: nowrap;
-        text-shadow:
-                0 0 2px #ffffff,
-                0 0 4px #ffffff,
-                0 1px 2px #ffffff;
-        will-change: transform;
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: 1px 2px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	color: var(--u-text);
+	white-space: nowrap;
+	text-shadow:
+		0 0 2px #ffffff,
+		0 0 4px #ffffff,
+		0 1px 2px #ffffff;
+	will-change: transform;
+}
+
+/* Landmark and shopping names beside their symbols: navy for landmarks,
+ * a dark tone for shopping, both with the station halo. */
+.landmark-label,
+.shopping-label {
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: 1px 2px;
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
+	text-shadow:
+		0 0 2px #ffffff,
+		0 0 4px #ffffff,
+		0 1px 2px #ffffff;
+	will-change: transform;
+}
+
+.landmark-label {
+	color: var(--u-landmark-label);
+}
+
+.shopping-label {
+	color: var(--u-shopping-label);
 }
 
 /* Street names sit on the street lines, rotated to their bearing:
  * quiet gray text with a strong white halo so they read over both the
  * gray line and its white casing (the classic along-street label). */
 .street-label {
-        position: absolute;
-        top: 0;
-        left: 0;
-        padding: 1px 2px;
-        font-size: 10px;
-        font-weight: 500;
-        letter-spacing: 0.02em;
-        color: var(--u-street-label);
-        white-space: nowrap;
-        text-shadow:
-                0 0 2px #ffffff,
-                0 0 4px #ffffff,
-                0 1px 2px #ffffff;
-        will-change: transform;
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: 1px 2px;
+	font-size: 10px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	color: var(--u-street-label);
+	white-space: nowrap;
+	text-shadow:
+		0 0 2px #ffffff,
+		0 0 4px #ffffff,
+		0 1px 2px #ffffff;
+	will-change: transform;
 }
 
 /* B's Vicmap FOI names ship uppercase; they stay uppercase — small green
@@ -145,31 +192,36 @@
  * overhangs onto streets. The variable keeps colours centralised per the
  * spec ("Colours as variables"). */
 .park-label {
-        position: absolute;
-        top: 0;
-        left: 0;
-        padding: 1px 2px;
-        font-size: 10px;
-        font-weight: 500;
-        letter-spacing: 0.08em;
-        color: var(--u-park-label);
-        white-space: nowrap;
-        text-shadow:
-                0 0 2px #ffffff,
-                0 0 4px #ffffff;
-        will-change: transform;
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: 1px 2px;
+	font-size: 10px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	color: var(--u-park-label);
+	white-space: nowrap;
+	text-shadow:
+		0 0 2px #ffffff,
+		0 0 4px #ffffff;
+	will-change: transform;
 }
 
-/* ---- zoom buttons ---------------------------------------------------- */
+/* ---- zoom controls --------------------------------------------------- */
 
+/* Round white buttons with a soft shadow, stacked at the map's bottom-right
+ * above the attribution: +, − and the "Metropolitan view" reset that fits
+ * the derived boundary again (CONTRACTS §5.4). 44 px targets per WCAG 2.2
+ * AA; the icon strokes are text-coloured on white (15.3:1). */
 .zoom-buttons {
-        position: absolute;
-        inset-inline-end: 12px;
-        bottom: 44px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        z-index: 3;
+	position: absolute;
+	inset-inline-end: 12px;
+	bottom: 44px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	z-index: 3;
 }
 
 /* Phones: Agent D's collapsed bottom sheet is 102 px tall and spans the
@@ -178,234 +230,339 @@
  * REQUEST C-3; the old 84 px lift left ~26 px of the zoom-out button
  * tappable). Breakpoint matches D's sheet (max-width: 768px). */
 @media (max-width: 768px) {
-        .zoom-buttons {
-                bottom: 110px;
-        }
+	.zoom-buttons {
+		bottom: 110px;
+	}
 
-        /* the maplibre attribution control (bottom-right) is under the sheet
+	/* the maplibre attribution control (bottom-right) is under the sheet
          * too — lift it above the zoom buttons so the licence link stays
-         * reachable (Agent D's REQUEST; the sheet's own credit line keeps
+         * reachable (Agent D's request; the sheet's own credit line keeps
          * the licences visible meanwhile). The .map-shell prefix wins the
          * cascade over maplibre's own bottom:0, which arrives later via the
          * lazily-loaded canvas stylesheet. The control shows the credits
          * expanded until the first map drag (maplibre's design); a capped
          * width keeps that expanded box a modest card, not a banner. */
-        .map-shell .maplibregl-ctrl-bottom-right {
-                bottom: 214px;
-        }
+	/* the zoom stack is 264 px tall from its 110 px lift (three 44 px
+	 * buttons, two 8 px gaps, the reset's 6 px margin): the control sits
+	 * 8 px above it, or the reset button covers the toggle */
+	.map-shell .maplibregl-ctrl-bottom-right {
+		bottom: 272px;
+	}
 
-        .map-shell .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
-                max-width: 340px;
-        }
+	.map-shell .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+		max-width: 340px;
+	}
 }
 
 .zoom-button {
-        inline-size: 44px;
-        block-size: 44px;
-        display: grid;
-        place-items: center;
-        border: 1px solid var(--u-border);
-        border-radius: 12px;
-        background-color: var(--u-panel);
-        box-shadow: var(--u-shadow);
-        color: var(--u-text);
-        font-size: 22px;
-        line-height: 1;
-        cursor: pointer;
-        padding-block: 0;
-        padding-inline: 0;
+	inline-size: 44px;
+	block-size: 44px;
+	display: grid;
+	place-items: center;
+	border: 1px solid rgba(29, 47, 78, 0.08);
+	border-radius: 50%;
+	background-color: #ffffff;
+	box-shadow: var(--u-shadow-soft);
+	color: var(--u-text);
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	padding-block: 0;
+	padding-inline: 0;
+	transition:
+		box-shadow 160ms ease-out,
+		background-color 160ms ease-out;
 }
 
 .zoom-button:hover {
-        background-color: #ffffff;
+	background-color: #fafbfd;
+	box-shadow:
+		0 1px 3px rgba(29, 47, 78, 0.18),
+		0 6px 16px rgba(29, 47, 78, 0.12);
 }
 
 .zoom-button:focus-visible {
-        outline: 2px solid var(--u-accent);
-        outline-offset: 2px;
+	outline: 2px solid var(--u-accent);
+	outline-offset: 2px;
+}
+
+/* the reset: a frame-with-corners icon (the derived boundary fitted into
+ * the view), drawn inline so it takes the text colour */
+.zoom-button.is-reset {
+	margin-block-start: 6px;
+}
+
+.zoom-button svg {
+	width: 20px;
+	height: 20px;
+	display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
-        .zoom-button {
-                transition: none;
-        }
+	.zoom-button {
+		transition: none;
+	}
 }
 
 /* ---- geographic-integrity overlays (src/map/theme.ts mirrors) -------- */
 
-/* Council names: the overview's primary labels — larger, semibold, dark,
-   wrapping at ~10em so long names stay over their council. The fade through
-   the transition band is zoom-driven (inline opacity, see LgaLabels); the
+/* Council names: the overview's primary labels — deep navy, semibold,
+   wrapping at ~9em so long names stay over their council, with an ivory
+   halo so they read over water and parks too. The fade through the
+   transition band is zoom-driven (inline opacity, see LgaLabels); the
    transition below only softens the steps between frames. */
 .lga-label {
-        position: absolute;
-        top: 0;
-        left: 0;
-        max-width: 9em;
-        padding: 1px 3px;
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-        line-height: 1.2;
-        text-align: center;
-        color: var(--u-council-label);
-        text-shadow:
-                0 0 3px var(--u-land),
-                0 0 6px var(--u-land);
-        will-change: transform;
-        transition: opacity 180ms ease-out;
+	position: absolute;
+	top: 0;
+	left: 0;
+	max-width: 9em;
+	padding: 1px 3px;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	line-height: 1.2;
+	text-align: center;
+	color: var(--u-council-label);
+	text-shadow:
+		0 0 3px var(--u-land),
+		0 0 6px var(--u-land);
+	will-change: transform;
+	transition: opacity 180ms ease-out;
+}
+
+.lga-label.is-selected {
+	font-size: 17px;
+	font-weight: 800;
+	padding: 3px 8px;
+	border-radius: 999px;
+	background: rgba(255,255,255,0.88);
+	box-shadow: 0 1px 4px rgba(29,47,78,0.18);
 }
 
 .lga-label.is-dim {
-        letter-spacing: 0.005em;
+	letter-spacing: 0.005em;
 }
 
 @media (max-width: 768px) {
-        .lga-label {
-                font-size: 12px;
-                font-weight: 600;
-        }
+	.lga-label {
+		font-size: 12px;
+		font-weight: 600;
+	}
 }
 
-/* CBD callout: a small pill beside the true geometry with a leader line;
-   the dot sits on the geometry itself whenever the polygon is tiny. */
+/* Central city: a target-style marker (a navy ring with a navy dot) on the
+   geometry, a leader line to a navy pill with white text. The same target
+   marks the central-city strategic centre when no outline is published. */
 .cbd-leader {
-        position: absolute;
-        inset: 0;
-        overflow: visible;
-        pointer-events: none;
+	position: absolute;
+	inset: 0;
+	overflow: visible;
+	pointer-events: none;
 }
 
 .cbd-leader-line {
-        stroke: var(--u-central-city);
-        stroke-width: 1.25;
+	stroke: var(--u-central-city);
+	stroke-width: 1.25;
 }
 
 .cbd-anchor {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        border: 2px solid var(--u-central-city);
-        background-color: #ffffff;
-        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
-        will-change: transform;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	border: 2px solid var(--u-central-city);
+	background-color: #ffffff;
+	box-sizing: border-box;
+	box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+	will-change: transform;
+}
+
+.cbd-anchor::after {
+	content: "";
+	position: absolute;
+	inset: 2px;
+	border-radius: 50%;
+	background-color: var(--u-central-city);
 }
 
 .cbd-callout {
-        position: absolute;
-        top: 0;
-        left: 0;
-        padding: 2px 8px;
-        border-radius: 999px;
-        border: 1px solid var(--u-central-city);
-        background-color: rgba(255, 255, 255, 0.92);
-        color: var(--u-central-city-ink);
-        font-size: 11.5px;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-        line-height: 1.3;
-        white-space: nowrap;
-        box-shadow: 0 1px 3px rgba(29, 29, 31, 0.12);
-        will-change: transform;
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: 2px 8px;
+	border-radius: 999px;
+	border: 0;
+	background-color: var(--u-central-city-ink);
+	color: #ffffff;
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	line-height: 1.3;
+	white-space: nowrap;
+	box-shadow: 0 1px 3px rgba(29, 47, 78, 0.22);
+	will-change: transform;
 }
 
-/* Strategic-centre markers: a 44 px tap target with a 10 px visible dot;
-   future centres are a hollow dashed ring in the future tone. */
+/* Strategic-centre markers: a 44 px tap target with a 10 px navy dot in a
+   white halo; future centres are a hollow dashed ring in the future tone.
+   The central-city centre wears the target (ring + dot) like the CBD
+   anchor above, so the two kinds of central-city marker match. */
 .centre-markers {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
 }
 
 .centre-marker {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 44px;
-        height: 44px;
-        margin: 0;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        display: grid;
-        place-items: center;
-        pointer-events: auto;
-        cursor: pointer;
-        will-change: transform;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 44px;
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	display: grid;
+	place-items: center;
+	pointer-events: auto;
+	cursor: pointer;
+	will-change: transform;
 }
 
 .centre-marker-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background-color: var(--u-centre-dot);
-        box-shadow:
-                0 0 0 2px #ffffff,
-                0 0 0 3px rgba(29, 29, 31, 0.15);
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background-color: var(--u-centre-dot);
+	box-shadow:
+		0 0 0 2px #ffffff,
+		0 0 0 3px rgba(29, 47, 78, 0.14);
+}
+
+.centre-marker[data-place-type="central_city"] .centre-marker-dot {
+	width: 14px;
+	height: 14px;
+	background-color: #ffffff;
+	border: 2px solid var(--u-centre-dot);
+	box-sizing: border-box;
+	box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+	display: grid;
+	place-items: center;
+}
+
+.centre-marker[data-place-type="central_city"] .centre-marker-dot::after {
+	content: "";
+	display: block;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background-color: var(--u-centre-dot);
 }
 
 .centre-marker[data-status="future"] .centre-marker-dot {
-        background-color: #ffffff;
-        border: 2px dashed var(--u-centre-future);
-        box-shadow: 0 0 0 2px #ffffff;
+	background-color: #ffffff;
+	border: 2px dashed var(--u-centre-future);
+	box-shadow: 0 0 0 2px #ffffff;
 }
 
 .centre-marker:focus-visible {
-        outline: 2px solid var(--u-accent);
-        outline-offset: 2px;
-        border-radius: 50%;
+	outline: 2px solid var(--u-accent);
+	outline-offset: 2px;
+	border-radius: 50%;
 }
 
 .centre-label {
-        position: absolute;
-        top: 0;
-        left: 0;
-        padding: 1px 2px;
-        font-size: 11px;
-        font-weight: 500;
-        letter-spacing: 0.01em;
-        line-height: 1.25;
-        color: var(--u-centre-label);
-        white-space: nowrap;
-        text-shadow:
-                0 0 3px var(--u-land),
-                0 0 6px var(--u-land);
-        will-change: transform;
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: 1px 2px;
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	line-height: 1.25;
+	color: var(--u-centre-label);
+	white-space: nowrap;
+	text-shadow:
+		0 0 3px var(--u-land),
+		0 0 6px var(--u-land);
+	will-change: transform;
 }
 
 .centre-label[data-status="future"] {
-        color: var(--u-centre-label-future);
-        font-style: italic;
+	color: var(--u-centre-label-future);
+	font-style: italic;
 }
 
 .precinct-label {
-        position: absolute;
-        top: 0;
-        left: 0;
-        padding: 1px 2px;
-        font-size: 10.5px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        color: var(--u-precinct-label);
-        white-space: nowrap;
-        text-shadow:
-                0 0 3px #ffffff,
-                0 0 5px #ffffff;
-        will-change: transform;
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: 1px 2px;
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	color: var(--u-precinct-label);
+	white-space: nowrap;
+	text-shadow:
+		0 0 3px #ffffff,
+		0 0 5px #ffffff;
+	will-change: transform;
+}
+
+/* "Outside metropolitan Melbourne" lock markers (spec §9.2, §10): a small padlock and
+   a short caption on a white pill, placed on regional councils next to the
+   perimeter where the regional context is still faintly visible. Grey on
+   white (6.11:1); never inside active coverage; at most three. */
+.lock-markers {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.lock-marker {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	padding: 3px 9px 3px 7px;
+	border-radius: 999px;
+	background-color: rgba(255, 255, 255, 0.92);
+	color: var(--u-lock-label);
+	font-size: 10.5px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	line-height: 1.2;
+	white-space: nowrap;
+	box-shadow: 0 1px 2px rgba(29, 47, 78, 0.08);
+	will-change: transform;
+	transition: opacity 180ms ease-out;
+}
+
+.lock-marker svg {
+	width: 11px;
+	height: 11px;
+	flex: none;
+	display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
-        .lga-label {
-                transition: none;
-        }
+	.lga-label,
+	.lock-marker {
+		transition: none;
+	}
 }
 
 /* Its own stacking context: the shell's floating panel and header (Agent C,
    positioned with a z-index) always paint above the map chrome, including
    MapLibre's attribution bar when the panel reaches its height cap (1024×768). */
 .map-shell {
-        isolation: isolate;
+	isolation: isolate;
 }
+
+.zoom-button:disabled { opacity:0.38; cursor:default; }

@@ -1,0 +1,44 @@
+{
+  "suburbId": "westmeadows",
+  "guideLine": {
+    "status": "draft",
+    "value": "The original 1850 Broadmeadows township, with historic buildings on the Moonee Ponds Creek",
+    "source": "https://en.wikipedia.org/wiki/Westmeadows",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Westmeadows Tavern",
+      "source": "https://en.wikipedia.org/wiki/Westmeadows",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Mainly residential suburb",
+      "source": "https://en.wikipedia.org/wiki/Westmeadows",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; Broadmeadows station",
+      "source": "https://en.wikipedia.org/wiki/Westmeadows",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Bluestone Bridge, Shire Offices",
+      "source": "https://en.wikipedia.org/wiki/Westmeadows",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Historic Ardlie Street precinct",
+      "source": "https://en.wikipedia.org/wiki/Westmeadows",
+      "date": "2026-12-29"
+    }
+  }
+}

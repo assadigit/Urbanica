@@ -1,0 +1,46 @@
+{
+  "suburbId": "garfield-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality 68 km south-east of Melbourne within the Shire of Cardinia",
+    "source": "https://en.wikipedia.org/wiki/Garfield_North,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Adjoins Bunyip State Park",
+      "source": "https://www.victorianplaces.com.au/garfield",
+      "date": "2026-12-30",
+      "evidence": "Garfield North is an identified district that extends north to the Bunyip State Park.",
+      "from": "review:garfield"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality",
+      "source": "https://en.wikipedia.org/wiki/Garfield_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Outdoor education centre, ex-school",
+      "source": "https://www.victorianplaces.com.au/garfield",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Mount Cannibal walking track",
+      "source": "https://www.openstreetmap.org/relation/2451780",
+      "date": "2026-12-29"
+    }
+  }
+}

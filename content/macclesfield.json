@@ -1,0 +1,44 @@
+{
+  "suburbId": "macclesfield",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town 47 km east of Melbourne known for flower and potato growing",
+    "source": "https://en.wikipedia.org/wiki/Macclesfield,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Rural fire brigade, hall",
+      "source": "https://en.wikipedia.org/wiki/Macclesfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Hilly rural grazing district",
+      "source": "https://www.victorianplaces.com.au/macclesfield",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Flower growing; alpacas, goats",
+      "source": "https://en.wikipedia.org/wiki/Macclesfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Public reserve; Scout Park",
+      "source": "https://www.victorianplaces.com.au/macclesfield",
+      "date": "2026-12-29"
+    }
+  }
+}

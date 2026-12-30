@@ -1,0 +1,44 @@
+{
+  "suburbId": "plenty",
+  "guideLine": {
+    "status": "draft",
+    "value": "Semi-rural green wedge suburb of large lots beside the Plenty Gorge Parklands",
+    "source": "https://en.wikipedia.org/wiki/Plenty,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Village shopping centre",
+      "source": "https://www.victorianplaces.com.au/plenty",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Semi-rural, large lots",
+      "source": "https://en.wikipedia.org/wiki/Plenty,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "SmartBus 901; Greensborough station",
+      "source": "https://en.wikipedia.org/wiki/Plenty,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Plenty Gorge; Blue Lake",
+      "source": "https://en.wikipedia.org/wiki/Plenty,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Yellow Gum Recreation Area",
+      "source": "https://en.wikipedia.org/wiki/Plenty,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

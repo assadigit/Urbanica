@@ -1,0 +1,44 @@
+{
+  "suburbId": "box-hill-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Post-war suburb along Gardiners Creek with the tram 70 terminus at Wattle Park",
+    "source": "https://en.wikipedia.org/wiki/Box_Hill_South",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Strip shopping centres",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill_South",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Post-war suburban housing",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill_South",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Tram 70, seven buses",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill_South",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Wattle Park, artists' camp",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill_South",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Gardiners Creek trail",
+      "source": "https://en.wikipedia.org/wiki/Box_Hill_South",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "longwarry",
+  "guideLine": {
+    "status": "draft",
+    "value": "Railway town 83 km south-east of Melbourne, bypassed by the Princes Freeway",
+    "source": "https://en.wikipedia.org/wiki/Longwarry,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shopping centre, bowls club",
+      "source": "https://www.victorianplaces.com.au/longwarry",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Town",
+      "source": "https://en.wikipedia.org/wiki/Longwarry,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Longwarry station, Melbourne–Bairnsdale services",
+      "source": "https://en.wikipedia.org/wiki/Longwarry,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Longwarry Food Park",
+      "source": "https://www.victorianplaces.com.au/longwarry",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Recreation reserve, public hall",
+      "source": "https://www.victorianplaces.com.au/longwarry",
+      "date": "2026-12-29"
+    }
+  }
+}

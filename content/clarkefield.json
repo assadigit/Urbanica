@@ -1,0 +1,44 @@
+{
+  "suburbId": "clarkefield",
+  "guideLine": {
+    "status": "draft",
+    "value": "Pastoral-run town 41 km north-west of Melbourne with an 1857 heritage hotel",
+    "source": "https://en.wikipedia.org/wiki/Clarkefield,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Hotel near the station",
+      "source": "https://www.victorianplaces.com.au/clarkefield-and-monegeeta",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Town, heritage hotel, stables",
+      "source": "https://en.wikipedia.org/wiki/Clarkefield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bendigo line railway station",
+      "source": "https://www.victorianplaces.com.au/clarkefield-and-monegeeta",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Sir William Clarke namesake",
+      "source": "https://en.wikipedia.org/wiki/Clarkefield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "1857 heritage hotel, stables",
+      "source": "https://en.wikipedia.org/wiki/Clarkefield,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "melton",
+  "guideLine": {
+    "status": "draft",
+    "value": "Administrative centre of the City of Melton, a 1974-designated satellite city",
+    "source": "https://en.wikipedia.org/wiki/Melton,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "High Street shops; festivals",
+      "source": "https://en.wikipedia.org/wiki/Melton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Urban-fringe satellite city",
+      "source": "https://en.wikipedia.org/wiki/Melton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Ballarat V/Line; buses",
+      "source": "https://en.wikipedia.org/wiki/Melton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Djerriwarrh Festival; botanic garden",
+      "source": "https://en.wikipedia.org/wiki/Melton,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Station in Melton South",
+      "source": "https://en.wikipedia.org/wiki/Melton,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

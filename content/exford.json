@@ -1,0 +1,44 @@
+{
+  "suburbId": "exford",
+  "guideLine": {
+    "status": "draft",
+    "value": "Town on the Melton Reservoir, 39 km west of Melbourne's CBD",
+    "source": "https://en.wikipedia.org/wiki/Exford,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Picnics at Melton Reservoir",
+      "source": "https://en.wikipedia.org/wiki/Exford,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural town, 133 residents",
+      "source": "https://en.wikipedia.org/wiki/Exford,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Melton Reservoir; speedboat club",
+      "source": "https://en.wikipedia.org/wiki/Exford,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Melton Reservoir picnic facilities",
+      "source": "https://en.wikipedia.org/wiki/Exford,_Victoria",
+      "date": "2026-12-30"
+    }
+  }
+}

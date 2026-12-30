@@ -1,0 +1,44 @@
+{
+  "suburbId": "emerald",
+  "guideLine": {
+    "status": "draft",
+    "value": "Dandenong Ranges town on the Puffing Billy heritage railway at Emerald Lake",
+    "source": "https://en.wikipedia.org/wiki/Emerald,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Café; PAVE arts festival",
+      "source": "https://en.wikipedia.org/wiki/Emerald,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Farming township; residential growth",
+      "source": "https://www.victorianplaces.com.au/emerald",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Three Puffing Billy stations",
+      "source": "https://en.wikipedia.org/wiki/Emerald,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Puffing Billy heritage railway",
+      "source": "https://en.wikipedia.org/wiki/Emerald,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Emerald Lake; paddle boats",
+      "source": "https://en.wikipedia.org/wiki/Emerald,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

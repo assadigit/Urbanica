@@ -1,0 +1,46 @@
+{
+  "suburbId": "tonimbuk",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality 70 km south-east of Melbourne, rebuilt after March 2019 fires",
+    "source": "https://en.wikipedia.org/wiki/Tonimbuk,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Adjoins Bunyip State Park",
+      "source": "https://www.victorianplaces.com.au/tonimbuk",
+      "date": "2026-12-30",
+      "evidence": "Tonimbuk is in hilly country in Gippsland, adjoining the Bunyip State Park.",
+      "from": "review:tonimbuk"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality among state forests",
+      "source": "https://en.wikipedia.org/wiki/Tonimbuk,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "March 2019 fires",
+      "source": "https://en.wikipedia.org/wiki/Tonimbuk,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Adjoins Bunyip State Park",
+      "source": "https://www.victorianplaces.com.au/tonimbuk",
+      "date": "2026-12-29"
+    }
+  }
+}

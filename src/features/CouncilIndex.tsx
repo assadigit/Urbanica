@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { Chevron } from "../design/Chevron";
 import { t } from "../i18n";
+import { useCouncilSelection } from "../core/store";
 import { filterCouncils, flyToLga, type CouncilEntry } from "./scope";
 
 /**
@@ -25,11 +26,13 @@ export function CouncilIndex({
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
 	const bodyId = useId();
+	const selectedLgaId = useCouncilSelection((s) => s.selectedLgaId);
 	const results = useMemo(() => filterCouncils(councils, query), [councils, query]);
 
 	if (councils.length === 0) return null;
 
 	const pick = (lgaId: string) => {
+		useCouncilSelection.getState().selectLga(lgaId);
 		flyToLga(lgaId);
 		onPick?.(lgaId);
 	};
@@ -74,6 +77,7 @@ export function CouncilIndex({
 								className="u-list-item"
 								data-lga-id={council.lgaId}
 								aria-label={t("councils.show", { name: council.name })}
+								aria-pressed={selectedLgaId === council.lgaId}
 								onClick={() => pick(council.lgaId)}
 							>
 								<span className="u-list-name">{council.name}</span>

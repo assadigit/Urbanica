@@ -1,0 +1,44 @@
+{
+  "suburbId": "main-ridge",
+  "guideLine": {
+    "status": "draft",
+    "value": "Rural hinterland locality on Arthurs Seat's western spine, with wineries and Greens Bush bushland",
+    "source": "https://en.wikipedia.org/wiki/Main_Ridge,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Wineries, picnic facilities",
+      "source": "https://en.wikipedia.org/wiki/Main_Ridge,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Rural hinterland",
+      "source": "https://en.wikipedia.org/wiki/Main_Ridge,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Greens Bush, kangaroos",
+      "source": "https://en.wikipedia.org/wiki/Main_Ridge,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Greens Bush walking tracks",
+      "source": "https://en.wikipedia.org/wiki/Main_Ridge,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

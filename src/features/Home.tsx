@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
+import { syncBrandTeal } from "../design/brand";
+import { LogoMark } from "../design/LogoMark";
 import "../design/tokens.css";
 import "../design/ui.css";
 import { useSelection } from "../core/store";
 import { t } from "../i18n";
 import { BottomSheet } from "./BottomSheet";
 import { PreviewPanel } from "./PreviewPanel";
+import { MapLegend } from "./ScopeCard";
 import { SearchBox } from "./SearchBox";
 import { useScopeData } from "./scope";
 import { loadSuburbIndex, type SuburbMeta } from "./suburbs";
@@ -30,6 +33,12 @@ export default function Home() {
 		return () => {
 			live = false;
 		};
+	}, []);
+
+	/* Brand teal: the map theme's accentTeal over the tokens.css literal,
+	   once that token exists (design/brand.ts). */
+	useEffect(() => {
+		syncBrandTeal(document.documentElement);
 	}, []);
 
 	/* SPEC: Escape clears. */
@@ -59,11 +68,13 @@ export default function Home() {
 					{t("a11y.skipToSearch")}
 				</a>
 				<Link className="u-logo" to="/">
+					<LogoMark />
 					{t("app.name")}
 				</Link>
 				<SearchBox suburbs={suburbs} inputId="u-search" />
 			</header>
 			<PreviewPanel suburbs={suburbs} scope={scope} />
+			<MapLegend />
 			<BottomSheet suburbs={suburbs} scope={scope} expanded={sheetExpanded} onToggle={setSheetExpanded} />
 		</div>
 	);

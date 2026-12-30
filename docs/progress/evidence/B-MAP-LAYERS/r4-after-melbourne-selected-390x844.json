@@ -1,0 +1,104 @@
+{
+  "capturedAt": "2026-12-29T15:49:47.464Z",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "mobile": true
+  },
+  "band": "locality",
+  "zoom": null,
+  "selected": {
+    "selector": ".suburb-label.is-selected",
+    "items": [
+      {
+        "text": "Melbourne",
+        "attrs": {},
+        "box": {
+          "x": 105.266845703125,
+          "y": 254.33126831054688,
+          "w": 70.90625,
+          "h": 18.25
+        },
+        "color": "rgb(29, 29, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "opacity": 1,
+        "fontWeight": "700",
+        "fontSize": "13px"
+      }
+    ]
+  },
+  "centreLabels": {
+    "selector": ".centre-label[data-centre-id]",
+    "items": [
+      {
+        "text": "Melbourne central city",
+        "attrs": {
+          "data-centre-id": "melbourne-central-city"
+        },
+        "box": {
+          "x": 86.35636901855469,
+          "y": 234.82981872558594,
+          "w": 114.03125,
+          "h": 15.75
+        },
+        "color": "rgb(58, 58, 60)",
+        "background": "rgba(0, 0, 0, 0)",
+        "opacity": 1,
+        "fontWeight": "500",
+        "fontSize": "11px"
+      }
+    ]
+  },
+  "callouts": {
+    "selector": ".cbd-callout",
+    "items": [
+      {
+        "text": "CBD",
+        "attrs": {
+          "data-geometry-status": "indicative_derived"
+        },
+        "box": {
+          "x": 112.8602294921875,
+          "y": 281.69317626953125,
+          "w": 41.265625,
+          "h": 18.9375
+        },
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(31, 58, 95)",
+        "opacity": 1,
+        "fontWeight": "600",
+        "fontSize": "11.5px"
+      }
+    ]
+  },
+  "dots": {
+    "selector": ".centre-marker-dot",
+    "items": [
+      {
+        "text": "",
+        "attrs": {},
+        "box": {
+          "x": 136.3719940185547,
+          "y": 254.70480346679688,
+          "w": 14,
+          "h": 14
+        },
+        "color": "rgb(29, 29, 31)",
+        "background": "rgb(255, 255, 255)",
+        "opacity": 1,
+        "fontWeight": "400",
+        "fontSize": "12px"
+      }
+    ]
+  },
+  "overlapsWithSelected": [
+    {
+      "kind": "centre-marker-dot",
+      "overlap": {
+        "x": 14,
+        "y": 14
+      }
+    }
+  ],
+  "pageErrors": []
+}

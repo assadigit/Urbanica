@@ -1,0 +1,44 @@
+{
+  "suburbId": "bunyip-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Locality 74 km south-east of Melbourne, within the Shire of Cardinia",
+    "source": "https://en.wikipedia.org/wiki/Bunyip_North,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "95 residents, Cardinia locality",
+      "source": "https://en.wikipedia.org/wiki/Bunyip_North",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Locality",
+      "source": "https://en.wikipedia.org/wiki/Bunyip_North,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Near Bunyip State Park",
+      "source": "https://www.planningpanels.vic.gov.au/panels-and-committees/projects/bunyip-north-quarry-inquiry-and-advisory-committee",
+      "date": "2026-12-30"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Mount Cannibal Reserve nearby",
+      "source": "https://www.planningpanels.vic.gov.au/panels-and-committees/projects/bunyip-north-quarry-inquiry-and-advisory-committee",
+      "date": "2026-12-30"
+    }
+  }
+}

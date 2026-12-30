@@ -1,0 +1,44 @@
+{
+  "suburbId": "badger-creek",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb of Healesville beside Healesville Sanctuary and the Coranderrk Aboriginal reserve bushland",
+    "source": "https://en.wikipedia.org/wiki/Badger_Creek,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Sanctuary Harvest Café, restaurant",
+      "source": "https://www.openstreetmap.org/relation/2431147",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Farm allotments and township",
+      "source": "https://www.victorianplaces.com.au/badger-creek",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No rail; bus 685",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Coranderrk, Healesville Sanctuary",
+      "source": "https://en.wikipedia.org/wiki/Badger_Creek,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Healesville Sanctuary",
+      "source": "https://en.wikipedia.org/wiki/Badger_Creek,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

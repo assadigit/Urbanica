@@ -1,0 +1,44 @@
+{
+  "suburbId": "chirnside-park",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb 38 km east of Melbourne with Chirnside homestead, wineries and shopping centre",
+    "source": "https://en.wikipedia.org/wiki/Chirnside_Park",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Wineries, orchards",
+      "source": "https://en.wikipedia.org/wiki/Chirnside_Park",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Residential estates, stone homestead",
+      "source": "https://en.wikipedia.org/wiki/Chirnside_Park",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 664/670/677/679; no station",
+      "source": "https://venturabus.com.au/live-tracking",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Chirnside homestead, shopping centre",
+      "source": "https://en.wikipedia.org/wiki/Chirnside_Park",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Chirnside Park Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Chirnside_Park",
+      "date": "2026-12-29"
+    }
+  }
+}

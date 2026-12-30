@@ -1,0 +1,44 @@
+{
+  "suburbId": "doncaster",
+  "guideLine": {
+    "status": "draft",
+    "value": "Hilltop suburb, 18 km east, centred on Westfield Doncaster and high-rise apartments",
+    "source": "https://en.wikipedia.org/wiki/Doncaster,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Westfield Doncaster shopping",
+      "source": "https://en.wikipedia.org/wiki/Doncaster,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "High-rise apartments, low-density housing",
+      "source": "https://en.wikipedia.org/wiki/Doncaster,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses; Box Hill station",
+      "source": "https://en.wikipedia.org/wiki/Doncaster,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Doncaster Hill, Schramm's Cottage",
+      "source": "https://en.wikipedia.org/wiki/Doncaster,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Panoramic hilltop views",
+      "source": "https://en.wikipedia.org/wiki/Doncaster,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

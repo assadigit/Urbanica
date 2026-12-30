@@ -1,0 +1,44 @@
+{
+  "suburbId": "dingley-village",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb beside Braeside Park known for its golf courses",
+    "source": "https://en.wikipedia.org/wiki/Dingley_Village",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Sunday markets on reserve",
+      "source": "https://en.wikipedia.org/wiki/Dingley_Village",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "1960s housing, market-garden origins",
+      "source": "https://www.victorianplaces.com.au/dingley-village",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 705/811/812/828/902",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Golf courses, village atmosphere",
+      "source": "https://en.wikipedia.org/wiki/Dingley_Village",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Braeside Park to south",
+      "source": "https://en.wikipedia.org/wiki/Dingley_Village",
+      "date": "2026-12-29"
+    }
+  }
+}

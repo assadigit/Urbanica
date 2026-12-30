@@ -1,0 +1,44 @@
+{
+  "suburbId": "carrum-downs",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb of modern low-scale dwellings, home to Victoria's largest Hindu temple",
+    "source": "https://en.wikipedia.org/wiki/Carrum_Downs",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Shopping centres; Kmart, Woolworths",
+      "source": "https://en.wikipedia.org/wiki/Carrum_Downs",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Modern low-scale dwellings",
+      "source": "https://en.wikipedia.org/wiki/Carrum_Downs",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No rail; buses 760/832/833/901",
+      "source": "https://en.wikipedia.org/wiki/Carrum_Downs",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Victoria's largest Hindu temple",
+      "source": "https://en.wikipedia.org/wiki/Carrum_Downs",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Nearest stations Kananook, Seaford",
+      "source": "https://en.wikipedia.org/wiki/Carrum_Downs",
+      "date": "2026-12-29"
+    }
+  }
+}

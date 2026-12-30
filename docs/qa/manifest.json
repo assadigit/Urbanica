@@ -1,8 +1,8 @@
 {
   "schema": "urbanica/qa-visual/1",
-  "generatedAt": "2026-12-28T22:36:05.314Z",
-  "commit": "24dd5f8196abb92110b1aee29d56a4333b123437",
-  "branch": "agent/e-qa",
+  "generatedAt": "2026-12-29T18:18:07.458Z",
+  "commit": "c672db31a81dd78329983572ff2aa851899c4e42",
+  "branch": "orchestrator/cbd-victoria-strip",
   "baseURL": "http://127.0.0.1:4180",
   "environment": {
     "node": "v24.24.0",
@@ -42,20 +42,59 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 297964,
+      "bytes": 401347,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 27,
+        "lgaLabels": 29,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 7,
+        "centreLabels": 6,
         "precinctLabels": 0
+      },
+      "scenery": {
+        "status": "captured",
+        "canvasOnlyFile": "overview-canvas-1280x800.png",
+        "canvasOnlyBytes": 334357,
+        "canvasOnlyQuantizedFrom": null,
+        "zoom": 9.33682816145374,
+        "markers": 11,
+        "maxResidualPx": 0.000023664702894166112,
+        "patches": {
+          "bay": {
+            "median": "#cfe2f5",
+            "blue": 1,
+            "green": 0,
+            "white": 0,
+            "belowWhite": 48
+          },
+          "park-window": {
+            "median": "#d2e6e3",
+            "blue": 0.071,
+            "green": 0.494,
+            "white": 0,
+            "belowWhite": 45
+          },
+          "regional": {
+            "median": "#f0f2f5",
+            "blue": 0,
+            "green": 0,
+            "white": 0,
+            "belowWhite": 15
+          },
+          "land": {
+            "median": "#f5f4ec",
+            "blue": 0.086,
+            "green": 0.037,
+            "white": 0,
+            "belowWhite": 19
+          }
+        }
       }
     },
     {
@@ -68,19 +107,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 322194,
+      "bytes": 383080,
       "hooks": {
         "band": "transition",
         "lgaLabels": 17,
         "dimLgaLabels": 17,
         "suburbLabels": 49,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 7,
         "centresFuture": 0,
-        "centreLabels": 5,
+        "centreLabels": 6,
         "precinctLabels": 0
       }
     },
@@ -94,15 +133,15 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 172978,
+      "bytes": 337915,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
         "suburbLabels": 25,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 2,
         "centresFuture": 0,
@@ -122,7 +161,7 @@
         "locality": "Warburton"
       },
       "pageErrors": [],
-      "bytes": 129097,
+      "bytes": 160055,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
@@ -145,7 +184,8 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 95593,
+      "bytes": 163546,
+      "quantizedFrom": 433583,
       "hooks": {
         "band": "detail",
         "lgaLabels": 0,
@@ -168,19 +208,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 297964,
+      "bytes": 401347,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 27,
+        "lgaLabels": 29,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 7,
+        "centreLabels": 6,
         "precinctLabels": 0
       }
     },
@@ -194,19 +234,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 297876,
+      "bytes": 372798,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 27,
+        "lgaLabels": 29,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 7,
+        "centreLabels": 6,
         "precinctLabels": 0
       }
     },
@@ -220,19 +260,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 299764,
+      "bytes": 373618,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 27,
+        "lgaLabels": 29,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 7,
+        "centreLabels": 6,
         "precinctLabels": 0
       }
     },
@@ -246,19 +286,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 297964,
+      "bytes": 401347,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 27,
+        "lgaLabels": 29,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 7,
+        "centreLabels": 6,
         "precinctLabels": 0
       }
     },
@@ -272,15 +312,15 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 173389,
+      "bytes": 338620,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
         "suburbLabels": 26,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 2,
         "centresFuture": 0,
@@ -298,20 +338,59 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 212030,
+      "bytes": 295912,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 18,
+        "lgaLabels": 25,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
+      },
+      "scenery": {
+        "status": "captured",
+        "canvasOnlyFile": "overview-canvas-1024x768.png",
+        "canvasOnlyBytes": 239957,
+        "canvasOnlyQuantizedFrom": null,
+        "zoom": 8.783808536750518,
+        "markers": 11,
+        "maxResidualPx": 0.00003572680725483224,
+        "patches": {
+          "bay": {
+            "median": "#cfe2f5",
+            "blue": 1,
+            "green": 0,
+            "white": 0,
+            "belowWhite": 48
+          },
+          "park-window": {
+            "median": "#d1e6d6",
+            "blue": 0.167,
+            "green": 0.511,
+            "white": 0,
+            "belowWhite": 46
+          },
+          "regional": {
+            "median": "#f0f2f5",
+            "blue": 0.037,
+            "green": 0,
+            "white": 0,
+            "belowWhite": 15
+          },
+          "land": {
+            "median": "#f5f4ec",
+            "blue": 0.062,
+            "green": 0.099,
+            "white": 0,
+            "belowWhite": 19
+          }
+        }
       }
     },
     {
@@ -324,19 +403,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 266155,
+      "bytes": 315374,
       "hooks": {
         "band": "transition",
-        "lgaLabels": 22,
-        "dimLgaLabels": 22,
-        "suburbLabels": 26,
+        "lgaLabels": 25,
+        "dimLgaLabels": 25,
+        "suburbLabels": 27,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 9,
         "centresFuture": 1,
-        "centreLabels": 7,
+        "centreLabels": 6,
         "precinctLabels": 0
       }
     },
@@ -350,15 +429,15 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 149379,
+      "bytes": 277504,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
         "suburbLabels": 23,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 2,
         "centresFuture": 0,
@@ -378,7 +457,7 @@
         "locality": "Warburton"
       },
       "pageErrors": [],
-      "bytes": 106302,
+      "bytes": 138802,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
@@ -401,7 +480,7 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 89611,
+      "bytes": 164002,
       "hooks": {
         "band": "detail",
         "lgaLabels": 0,
@@ -424,19 +503,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 212030,
+      "bytes": 295912,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 18,
+        "lgaLabels": 25,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -450,19 +529,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 210696,
+      "bytes": 267842,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 18,
+        "lgaLabels": 25,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -476,19 +555,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 211049,
+      "bytes": 268123,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 18,
+        "lgaLabels": 25,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -502,20 +581,59 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 277704,
+      "bytes": 407194,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 13,
+        "lgaLabels": 20,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
+      },
+      "scenery": {
+        "status": "captured",
+        "canvasOnlyFile": "overview-canvas-390x844.png",
+        "canvasOnlyBytes": 290291,
+        "canvasOnlyQuantizedFrom": null,
+        "zoom": 8.201476439422045,
+        "markers": 11,
+        "maxResidualPx": 0.000013479015251505189,
+        "patches": {
+          "bay": {
+            "median": "#cfe2f5",
+            "blue": 1,
+            "green": 0,
+            "white": 0,
+            "belowWhite": 48
+          },
+          "park-window": {
+            "median": "#d8e6e3",
+            "blue": 0.302,
+            "green": 0.37,
+            "white": 0,
+            "belowWhite": 39
+          },
+          "regional": {
+            "median": "#f0f2f5",
+            "blue": 0.034,
+            "green": 0,
+            "white": 0,
+            "belowWhite": 15
+          },
+          "land": {
+            "median": "#f5f4ec",
+            "blue": 0.108,
+            "green": 0.034,
+            "white": 0,
+            "belowWhite": 19
+          }
+        }
       }
     },
     {
@@ -528,11 +646,12 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 324307,
+      "bytes": 177932,
+      "quantizedFrom": 412428,
       "hooks": {
         "band": "transition",
-        "lgaLabels": 3,
-        "dimLgaLabels": 3,
+        "lgaLabels": 4,
+        "dimLgaLabels": 4,
         "suburbLabels": 27,
         "callout": null,
         "centresExisting": 3,
@@ -551,15 +670,15 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 125700,
+      "bytes": 307934,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
         "suburbLabels": 5,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 1,
         "centresFuture": 0,
@@ -579,7 +698,7 @@
         "locality": "Warburton"
       },
       "pageErrors": [],
-      "bytes": 118356,
+      "bytes": 142269,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
@@ -602,15 +721,15 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 80634,
+      "bytes": 195185,
       "hooks": {
         "band": "detail",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
         "suburbLabels": 1,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 1,
         "centresFuture": 0,
@@ -628,19 +747,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 140643,
+      "bytes": 137299,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 13,
+        "lgaLabels": 20,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -654,19 +773,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 127470,
+      "bytes": 89000,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 13,
+        "lgaLabels": 20,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -680,19 +799,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 132419,
+      "bytes": 94234,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 13,
+        "lgaLabels": 20,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -706,19 +825,19 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 277704,
+      "bytes": 407194,
       "hooks": {
         "band": "overview",
-        "lgaLabels": 13,
+        "lgaLabels": 20,
         "dimLgaLabels": 0,
         "suburbLabels": 0,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 10,
         "centresFuture": 1,
-        "centreLabels": 3,
+        "centreLabels": 2,
         "precinctLabels": 0
       }
     },
@@ -732,15 +851,15 @@
       "status": "captured",
       "note": {},
       "pageErrors": [],
-      "bytes": 125700,
+      "bytes": 307934,
       "hooks": {
         "band": "locality",
         "lgaLabels": 0,
         "dimLgaLabels": 0,
         "suburbLabels": 5,
         "callout": {
-          "text": "Melbourne central city",
-          "status": "official_source"
+          "text": "CBD",
+          "status": "indicative_derived"
         },
         "centresExisting": 1,
         "centresFuture": 0,
@@ -750,8 +869,8 @@
     }
   ],
   "totals": {
-    "files": 28,
-    "bytes": 5572672,
+    "files": 31,
+    "bytes": 8487924,
     "captured": 28,
     "unavailable": 0,
     "errors": 0

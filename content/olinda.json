@@ -1,0 +1,44 @@
+{
+  "suburbId": "olinda",
+  "guideLine": {
+    "status": "draft",
+    "value": "Tourist town in the Dandenong Ranges with cafes, galleries and the Botanic Garden",
+    "source": "https://en.wikipedia.org/wiki/Olinda,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Cafes, restaurants, craft shops",
+      "source": "https://en.wikipedia.org/wiki/Olinda,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Hillside town, shops, galleries",
+      "source": "https://en.wikipedia.org/wiki/Olinda,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 688/694/696; no station",
+      "source": "https://venturabus.com.au/live-tracking",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Botanic Garden, Hamer Arboretum",
+      "source": "https://en.wikipedia.org/wiki/Olinda,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Olinda Falls, Cascade Walk",
+      "source": "https://en.wikipedia.org/wiki/Olinda,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

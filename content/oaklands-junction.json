@@ -1,0 +1,44 @@
+{
+  "suburbId": "oaklands-junction",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small locality beyond the urban growth boundary, named after the 1888 Oaklands Hunt Club",
+    "source": "https://en.wikipedia.org/wiki/Oaklands_Junction",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Beyond urban growth boundary",
+      "source": "https://en.wikipedia.org/wiki/Oaklands_Junction",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Stud properties, quarry",
+      "source": "https://www.victorianplaces.com.au/greenvale",
+      "date": "2026-12-30"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No bus or train",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Oaklands Hunt Club",
+      "source": "https://en.wikipedia.org/wiki/Oaklands_Junction",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Oaklands Park housing estate",
+      "source": "https://en.wikipedia.org/wiki/Oaklands_Junction",
+      "date": "2026-12-29"
+    }
+  }
+}

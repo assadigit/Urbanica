@@ -1,0 +1,44 @@
+{
+  "suburbId": "officer-south",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb south of Officer with the developing Kaduna Park Estate",
+    "source": "https://en.wikipedia.org/wiki/Officer_South,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Kaduna Park Estate homes",
+      "source": "https://en.wikipedia.org/wiki/Officer_South,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Kaduna Park housing estate",
+      "source": "https://en.wikipedia.org/wiki/Officer_South,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Bus 925; Pakenham station",
+      "source": "https://en.wikipedia.org/wiki/List_of_bus_routes_in_Melbourne",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Boon wurrung traditional country",
+      "source": "https://en.wikipedia.org/wiki/Officer_South,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Kaduna Park Reserve playground",
+      "source": "https://www.cardinia.vic.gov.au/things-to-do/parks-and-reserves/kaduna-park-reserve",
+      "date": "2026-12-30"
+    }
+  }
+}

@@ -7,26 +7,34 @@
  * (docs/progress/A.md REQUEST C-2).
  *
  * Overlay mount order = collision registry order (src/map/overlay.ts):
- * point symbols → council names → CBD callout → centre names → locality
- * names → water → stations → parks → precincts → streets.
+ * point symbols → CBD callout → council names → centre names → locality
+ * names → water → stations → parks → precincts → streets → the sparse
+ * "Outside metropolitan Melbourne" lock markers (last: they yield to everything).
+ * Round 4 exception, in CentreLabels only: a SELECTED locality's bold
+ * label (the user's locked focus) is blocked against centre names, which
+ * then move to another slot of their marker or hide under it.
+ * SearchFocus (the search-result highlight dot) mounts right after
+ * FlyToEvents, before every label pass: it renders no label and joins no
+ * collision pass — its overlay z-index keeps the dot above the labels.
  */
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, type RefObject } from "react";
 import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
-import { useSelection } from "../core/store";
+import type { FeatureCollection } from "geojson";
+import { useSelection, useTransit } from "../core/store";
+import type { TransitMode } from "../core/contracts";
+import { LandmarkLabels, ShoppingLabels, StationLabels, StreetLabels } from "../layers/detail/Labels";
+import TransitLoader from "../layers/transit/Loader";
 import CbdCallout from "../layers/central-city/Callout";
 import CentreLabels from "../layers/centres/Labels";
 import CentreMarkers from "../layers/centres/Markers";
 import LgaLabels from "../layers/lgas/Labels";
 import ParkLabels from "../layers/parks/Labels";
 import PrecinctLabels from "../layers/precincts/Labels";
-import StationLabels from "../layers/stations/Labels";
-import StreetLabels from "../layers/streets/Labels";
-import {
-	suburbsFillLayerId,
-	suburbsSourceId,
-} from "../layers/suburbs";
+import RegionalLocks from "../layers/regional/Markers";
+import { suburbsFillLayerId, suburbsSourceId } from "../layers/suburbs";
+import SearchFocus from "./SearchFocus";
 import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
 import type { Camera } from "./bounds";
@@ -34,7 +42,12 @@ import type { MapData } from "./data";
 import FeatureStateSync from "./FeatureStateSync";
 import FlyToSelection from "./FlyToSelection";
 import { mapLib } from "./mapLib";
-import { FlyToEvents, RefineOpening, ZoomBandSync, type OpeningView } from "./MapSync";
+import {
+	FlyToEvents,
+	RefineOpening,
+	ZoomBandSync,
+	type OpeningView,
+} from "./MapSync";
 import { buildStyle, interactiveLayerIds } from "./style";
 import { setupMapLibreWorker } from "./worker";
 import { ZoomButtons } from "./ZoomButtons";
@@ -58,6 +71,11 @@ export type MapCanvasProps = {
 	/** the precise metropolitan fit once the boundary arrives (null: keep the opening) */
 	refinedOpening: Camera | null;
 	credits: string;
+	minZoom: number;
+	onReady?: () => void;
+	onError?: () => void;
+	/** a transit line file has landed (or failed: null) — the style adds its layers */
+	onTransitLoaded: (mode: TransitMode, lines: FeatureCollection | null) => void;
 };
 
 export default function MapCanvas({
@@ -65,14 +83,19 @@ export default function MapCanvas({
 	opening,
 	refinedOpening,
 	credits,
+	minZoom,
+	onReady,
+	onError,
+	onTransitLoaded,
 }: MapCanvasProps) {
 	const hover = useSelection((s) => s.hover);
+	const busRoutes = useTransit((s) => s.busRoutes);
 	const select = useSelection((s) => s.select);
 	const mapRef = useRef<MapRef | null>(null);
 	/** last pointer position on the canvas, for the hover re-query below */
 	const lastPointer = useRef<{ x: number; y: number } | null>(null);
 
-	const style = buildStyle(data);
+	const style = buildStyle(data, { busRoutes });
 
 	const setCursor = (id: string | null): void => {
 		const canvas = mapRef.current?.getCanvas();
@@ -113,25 +136,34 @@ export default function MapCanvas({
 			mapLib={mapLib}
 			mapStyle={style}
 			initialViewState={opening}
-			minZoom={7}
+			minZoom={minZoom}
 			maxZoom={16}
 			interactiveLayerIds={[...interactiveLayerIds]}
 			attributionControl={{
 				compact: true,
 				customAttribution: credits,
 			}}
+			onLoad={(event) => {
+				event.target.getContainer().closest(".map-shell")?.setAttribute("data-map-ready", "true");
+				onReady?.();
+			}}
+			onError={() => onError?.()}
 			onMouseMove={onMouseMove}
 			onMouseOut={onMouseOut}
 			onClick={onClick}
 		>
 			<FeatureStateSync />
+			<TestHook />
+			<TransitLoader onLoaded={onTransitLoaded} />
 			{data.suburbs ? <FlyToSelection suburbs={data.suburbs} /> : null}
 			<HoverAtPointer lastPointer={lastPointer} />
 			<AttributionCollapsed />
+			<MinZoomSync minZoom={minZoom} />
 			<ZoomBandSync />
 			<RefineOpening initial={opening} target={refinedOpening} />
 			<FlyToEvents lgas={data.lgas} strategicCentres={data.strategicCentres} />
-			<ZoomButtons />
+			<SearchFocus />
+			<ZoomButtons metro={data.metroBoundary} suburbs={data.suburbs} />
 			{/* registry order — point symbols first so no name covers a marker */}
 			{data.strategicCentres || data.centralCity ? (
 				<CentreMarkers
@@ -139,28 +171,54 @@ export default function MapCanvas({
 					centralCity={data.centralCity}
 				/>
 			) : null}
-			{data.lgas ? <LgaLabels lgas={data.lgas} /> : null}
+			{/* round 2: the callout precedes the council names so the pill sits
+			    beside its target (REQUEST to amend CONTRACTS §5.3's order) */}
 			{data.centralCity || data.strategicCentres ? (
 				<CbdCallout
 					centralCity={data.centralCity}
 					centres={data.strategicCentres}
 				/>
 			) : null}
+			{data.lgas ? <LgaLabels lgas={data.lgas} /> : null}
 			{data.strategicCentres ? (
-				<CentreLabels centres={data.strategicCentres} />
+				<CentreLabels centres={data.strategicCentres} suburbs={data.suburbs} />
 			) : null}
 			{data.suburbs ? <SuburbLabels suburbs={data.suburbs} /> : null}
 			{data.water ? <WaterLabels /> : null}
-			{data.stations ? (
-				<StationLabels stations={data.stations} />
-			) : null}
+			{data.detailTiles ? <StationLabels /> : null}
+			{data.detailTiles ? <LandmarkLabels /> : null}
 			{data.parks ? <ParkLabels parks={data.parks} /> : null}
 			{data.centralPrecincts ? (
 				<PrecinctLabels precincts={data.centralPrecincts} />
 			) : null}
-			<StreetLabels />
+			{data.detailTiles ? <ShoppingLabels /> : null}
+			{data.detailTiles ? <StreetLabels /> : null}
+			{data.regionalContext ? (
+				<RegionalLocks
+					metro={data.metroBoundary}
+					regional={data.regionalContext}
+				/>
+			) : null}
 		</MapCanvasGL>
 	);
+}
+
+/**
+ * The contract's test hook (CONTRACTS-DETAIL §6.1): the MapLibre instance
+ * on `window.__urbanicaMap` once the map has loaded. Nothing reads it.
+ */
+function TestHook() {
+	const { current: map } = useMap();
+	useEffect(() => {
+		if (!map) return;
+		const publish = () => {
+			window.__urbanicaMap = map.getMap() as unknown as typeof window.__urbanicaMap;
+		};
+		if (map.loaded()) publish();
+		else map.once("load", publish);
+		return () => { map.off("load", publish); };
+	}, [map]);
+	return null;
 }
 
 function HoverAtPointer({
@@ -209,14 +267,29 @@ function HoverAtPointer({
  * would cover the map. The ⓘ toggle still opens it; the footer credits carry
  * the full wording.
  */
+function MinZoomSync({ minZoom }: { minZoom: number }) {
+	const { current: map } = useMap();
+	useEffect(() => {
+		if (!map) return;
+		map.getMap().setMinZoom(minZoom);
+		if (map.getZoom() < minZoom) map.setZoom(minZoom);
+	}, [map, minZoom]);
+	return null;
+}
+
 function AttributionCollapsed() {
 	const { current: map } = useMap();
 
 	useEffect(() => {
 		if (!map) return;
-		map.getContainer()
-			.querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")
-			?.classList.remove("maplibregl-compact-show");
+		const collapse = () =>
+			map.getContainer().querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")?.classList.remove("maplibregl-compact-show");
+		collapse();
+		map.once("load", collapse);
+		const observer = new MutationObserver(collapse);
+		observer.observe(map.getContainer(), { subtree: true, attributes: true, attributeFilter: ["class"] });
+		const timer = window.setTimeout(() => observer.disconnect(), 10000);
+		return () => { observer.disconnect(); window.clearTimeout(timer); map.off("load", collapse); };
 	}, [map]);
 
 	return null;

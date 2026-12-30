@@ -11,9 +11,17 @@
  *    below it (areaSlots), so crowded inner councils can share the cluster;
  *  - a greedy pass places the largest on-screen council first and drops any
  *    name whose every slot would sit on an already-placed label;
- *  - this pass is the FIRST label pass in the registry (src/map/overlay.ts):
- *    it yields to no other label, only to the point symbols (centre dots
- *    and the CBD anchor) placed before it — a name never covers a marker.
+ *  - a council whose seven area slots are all taken (the small inner
+ *    councils at the metropolitan overview) tries rings of slots further
+ *    out, nearest first. No leader hairlines are drawn: at overview zooms
+ *    they read as random diagonal glitches crossing neighbouring councils
+ *    (owner report, Dec 2026), so a displaced name simply sits near home;
+ *  - the council picked in the index is always shown, bold and larger,
+ *    at any zoom, so the highlighted area is named where it is found;
+ *  - this pass yields to no other council or locality name: only to the
+ *    point symbols (centre dots and the CBD anchor) and — since round 2 —
+ *    to the central-city callout placed just before it (the pill must sit
+ *    beside its target; src/map/overlay.ts). A name never covers a marker.
  *
  * Zoom bands (src/map/zoomBands.ts): shown in the overview band at full
  * emphasis, fading linearly through the transition band (`is-dim`), hidden
@@ -35,6 +43,7 @@ import {
 } from "react";
 import { useMap } from "react-map-gl/maplibre";
 import {
+	CBD_CALLOUT_OWNER,
 	clearOwnLabels,
 	labelsOf,
 	placeLabel,
@@ -42,13 +51,20 @@ import {
 } from "../../map/overlay";
 import {
 	areaSlots,
+	calloutSlots,
 	measureLabel,
 	placeGreedy,
 	rectInsideViewport,
 	type Candidate,
 	type Slot,
 } from "../../map/labelPlacement";
-import { zoomBand, councilEmphasis, councilLabelsAllowed } from "../../map/zoomBands";
+import {
+	zoomBand,
+	councilEmphasis,
+	councilLabelsAllowed,
+} from "../../map/zoomBands";
+import { isPhone } from "../../map/motion";
+import { useCouncilSelection } from "../../core/store";
 import { toLgaLabels } from "./index";
 
 /** Registry owner of this pass (first label pass; see src/map/overlay.ts). */
@@ -57,6 +73,11 @@ export const LGA_LABELS_OWNER = "lgas";
 export const MARKERS_OWNER = "markers";
 
 const MARGIN = 60;
+/** Gap between a displaced council name and its anchor before the leader slots start. */
+const LEADER_GAP = 14;
+/** Leader rings a name may use: two on a phone (names stay near home), five on desktop. */
+const LEADER_RINGS_PHONE = 2;
+const LEADER_RINGS_DESKTOP = 3;
 
 /**
  * Names shown by the last council pass. Centre labels of the same name are
@@ -75,12 +96,13 @@ const px = (
 	return { width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y) };
 };
 
-	const hide = (element: HTMLDivElement): void => {
-		if (element.style.display !== "none") element.style.display = "none";
-	};
+const hide = (element: HTMLDivElement): void => {
+	if (element.style.display !== "none") element.style.display = "none";
+};
 
 export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 	const { current: map } = useMap();
+	const selectedLgaId = useCouncilSelection((s) => s.selectedLgaId);
 	const labels = useMemo(() => toLgaLabels(lgas), [lgas]);
 	const elements = useRef(new Map<string, HTMLDivElement>());
 	/** measured text sizes (offsetWidth is 0 while display:none) */
@@ -94,15 +116,20 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 		const height = map.getCanvas().clientHeight;
 		const zoom = map.getZoom();
 		const band = zoomBand(zoom);
-		if (!councilLabelsAllowed(band)) {
+		const allowed = councilLabelsAllowed(band);
+		if (!allowed && !selectedLgaId) {
 			for (const element of elements.current.values()) hide(element);
 			return;
 		}
 		const emphasis = councilEmphasis(zoom);
 		const opacity = emphasis.toFixed(2);
 		const dim = band === "transition";
-		// point symbols placed earlier this frame; never another label
-		const blocked = labelsOf(MARKERS_OWNER);
+		// point symbols and the central-city callout (placed before this pass
+		// since round 2: the pill must sit beside its target); never another label
+		const blocked = [
+			...labelsOf(MARKERS_OWNER),
+			...labelsOf(CBD_CALLOUT_OWNER),
+		];
 		visibleCouncilNames.clear();
 
 		// pass 1 — candidates: geometry and text sizes, no visibility writes
@@ -110,10 +137,13 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 			id: string;
 			name: string;
 			element: HTMLDivElement;
+			/** the council's interior anchor on screen (the leader line's start) */
+			anchor: { x: number; y: number };
 			candidate: Candidate<string>;
 		}[] = [];
 		const skipped: HTMLDivElement[] = [];
 		for (const label of labels) {
+			if (!allowed && label.id !== selectedLgaId) { const el = elements.current.get(label.id); if (el) skipped.push(el); continue; }
 			const element = elements.current.get(label.id);
 			if (!element || !label.anchor) continue;
 			const point = map.project(label.anchor);
@@ -127,21 +157,33 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 				continue;
 			}
 			const size = measureLabel(label.id, element, textSizes.current);
-			const slots: Slot[] = areaSlots(point, size.w, size.h).filter(
-				(slot) => rectInsideViewport(slot.rect, width, height),
-			);
+			// the seven area slots first; then rings of outer slots, so a small crowded council can still be named near home (no leader hairline: see header)
+			const slots: Slot[] = [
+				...areaSlots(point, size.w, size.h),
+				...calloutSlots(
+					point,
+					size.w,
+					size.h,
+					LEADER_GAP,
+					isPhone() ? LEADER_RINGS_PHONE : LEADER_RINGS_DESKTOP,
+				),
+			]
+				.map((slot, rank) => ({ ...slot, rank }))
+				.filter((slot) => rectInsideViewport(slot.rect, width, height));
 			if (slots.length === 0) {
 				skipped.push(element);
 				continue;
 			}
 			const box = label.box ? px(map, label.box) : { width: 0, height: 0 };
+			const isSelected = label.id === selectedLgaId;
 			entries.push({
 				id: label.id,
 				name: label.name,
 				element,
+				anchor: point,
 				candidate: {
 					key: label.id,
-					priority: box.width * box.height,
+					priority: isSelected ? Number.MAX_SAFE_INTEGER : box.width * box.height,
 					slots,
 				},
 			});
@@ -164,13 +206,15 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 			}
 			element.style.display = "";
 			element.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
-			element.style.opacity = opacity;
-			element.classList.toggle("is-dim", dim);
+			const isSelected = entry.id === selectedLgaId;
+			element.style.opacity = isSelected ? "1" : opacity;
+			element.classList.toggle("is-dim", dim && !isSelected);
+			element.classList.toggle("is-selected", isSelected);
 			visibleCouncilNames.add(entry.name);
 			// publish for every later pass (CBD callout, centre names, localities…)
 			placeLabel(LGA_LABELS_OWNER, slot.rect);
 		}
-	}, [map, labels]);
+	}, [map, labels, selectedLgaId]);
 
 	// seed text sizes before the first map update hides elements: hidden
 	// elements cannot be measured (offsetWidth is 0 while display:none), and
@@ -182,7 +226,8 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 			if (element) measureLabel(label.id, element, textSizes.current);
 		}
 		// nothing shows before the first placement pass (no flash at the origin)
-		for (const element of elements.current.values()) element.style.display = "none";
+		for (const element of elements.current.values())
+			element.style.display = "none";
 	}, [labels]);
 
 	useOverlayUpdate(map, update);
@@ -218,7 +263,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 						if (element) elements.current.set(label.id, element);
 						else elements.current.delete(label.id);
 					}}
-					className="lga-label"
+					className={label.id === selectedLgaId ? "lga-label is-selected" : "lga-label"}
 					data-lga-id={label.id}
 				>
 					{label.name}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "baxter",
+  "guideLine": {
+    "status": "draft",
+    "value": "Small town on the Stony Point line near Frankston, once the Mornington line junction",
+    "source": "https://en.wikipedia.org/wiki/Baxter,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Hotel; small shopping centre",
+      "source": "https://www.victorianplaces.com.au/baxter",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Small town",
+      "source": "https://en.wikipedia.org/wiki/Baxter,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Stony Point line station",
+      "source": "https://en.wikipedia.org/wiki/Baxter,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Sages Cottage homestead",
+      "source": "https://en.wikipedia.org/wiki/Baxter,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Mulberry Hill heritage house",
+      "source": "https://www.victorianplaces.com.au/baxter",
+      "date": "2026-12-29"
+    }
+  }
+}

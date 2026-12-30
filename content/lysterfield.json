@@ -1,0 +1,44 @@
+{
+  "suburbId": "lysterfield",
+  "guideLine": {
+    "status": "draft",
+    "value": "Suburb, 32 km south-east, around Lysterfield Lake Park with sailing, swimming and mountain biking",
+    "source": "https://en.wikipedia.org/wiki/Lysterfield,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Store and petrol station",
+      "source": "https://www.victorianplaces.com.au/lysterfield-and-lysterfield-south",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Mostly rural; 2000s estates",
+      "source": "https://www.victorianplaces.com.au/lysterfield-and-lysterfield-south",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 681/682; Westfield Knox",
+      "source": "https://en.wikipedia.org/wiki/List_of_bus_routes_in_Melbourne",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Lysterfield Lake Park",
+      "source": "https://en.wikipedia.org/wiki/Lysterfield,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Sailing, swimming, mountain biking",
+      "source": "https://en.wikipedia.org/wiki/Lysterfield,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

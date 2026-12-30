@@ -1,0 +1,44 @@
+{
+  "suburbId": "greenvale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Mickleham Road suburb mixing 1980s housing with new estates beside Woodlands Historic Park",
+    "source": "https://en.wikipedia.org/wiki/Greenvale,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Greenvale Village Shopping Centre",
+      "source": "https://en.wikipedia.org/wiki/Greenvale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Semi-rural residential estates",
+      "source": "https://en.wikipedia.org/wiki/Greenvale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "No station; buses",
+      "source": "https://en.wikipedia.org/wiki/Greenvale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Living Legends, Woodlands Homestead",
+      "source": "https://en.wikipedia.org/wiki/Greenvale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Woodlands Historic Park",
+      "source": "https://en.wikipedia.org/wiki/Greenvale,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "suburbId": "springvale",
+  "guideLine": {
+    "status": "draft",
+    "value": "Vietnamese shops and markets precinct on the Pakenham/Cranbourne line, with Sandown raceways",
+    "source": "https://en.wikipedia.org/wiki/Springvale,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Vietnamese shops and markets",
+      "source": "https://en.wikipedia.org/wiki/Springvale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Mostly residential housing",
+      "source": "https://en.wikipedia.org/wiki/Springvale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Pakenham/Cranbourne line; buses",
+      "source": "https://en.wikipedia.org/wiki/Springvale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "Sandown Raceway, Springvale Necropolis",
+      "source": "https://en.wikipedia.org/wiki/Springvale,_Victoria",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Springvale Road shopping district",
+      "source": "https://en.wikipedia.org/wiki/Springvale,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}

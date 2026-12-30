@@ -1,0 +1,44 @@
+{
+  "suburbId": "noble-park-north",
+  "guideLine": {
+    "status": "draft",
+    "value": "Residential suburb bounded by Princes Highway, EastLink and Springvale Crematorium",
+    "source": "https://en.wikipedia.org/wiki/Noble_Park_North,_Victoria",
+    "date": "2026-12-29"
+  },
+  "tiles": {
+    "lifestyle": {
+      "status": "draft",
+      "value": "Waverley Gardens shops nearby",
+      "source": "https://www.victorianplaces.com.au/noble-park",
+      "date": "2026-12-29"
+    },
+    "affordability": {
+      "status": "placeholder"
+    },
+    "areaType": {
+      "status": "draft",
+      "value": "Residential; Princes Highway industry",
+      "source": "https://www.victorianplaces.com.au/noble-park",
+      "date": "2026-12-29"
+    },
+    "transport": {
+      "status": "draft",
+      "value": "Buses 631/800/813/814/848/850/862/978",
+      "source": "https://data.ptv.vic.gov.au/downloads/gtfs.zip",
+      "date": "2026-12-30"
+    },
+    "knownFor": {
+      "status": "draft",
+      "value": "RACV head office",
+      "source": "https://www.victorianplaces.com.au/noble-park",
+      "date": "2026-12-29"
+    },
+    "essentials": {
+      "status": "draft",
+      "value": "Carwatha College, Silverton Primary",
+      "source": "https://en.wikipedia.org/wiki/Noble_Park_North,_Victoria",
+      "date": "2026-12-29"
+    }
+  }
+}
