@@ -47,7 +47,7 @@ describe("overlay store (contract §9, map-detail round)", () => {
     useOverlays.setState({ overlays: defaultOverlays() });
   });
 
-  it("covers exactly the seven contract groups", () => {
+  it("covers exactly the seven contract groups plus the two boundary overlays", () => {
     expect([...OVERLAY_IDS]).toEqual([
       "streets",
       "transit",
@@ -56,17 +56,25 @@ describe("overlay store (contract §9, map-detail round)", () => {
       "landmarks",
       "parks",
       "taxi",
+      "melbourneCity",
+      "greaterMelbourne",
     ]);
   });
 
-  it("defaults every group on, except bus off on phones (≤768px)", () => {
+  it("defaults every group on, except bus off on phones (≤768px) and the boundary overlays off everywhere", () => {
     vi.stubGlobal("matchMedia", () => ({ matches: true }));
     const phone = defaultOverlays();
     expect(phone.bus).toBe(false);
     expect(phone.streets && phone.transit && phone.shopping && phone.landmarks && phone.parks && phone.taxi).toBe(true);
+    /* the boundary overlays are opt-in emphases: off on first visit,
+       whatever the viewport (the owner's "off - on by toggle") */
+    expect(phone.melbourneCity).toBe(false);
+    expect(phone.greaterMelbourne).toBe(false);
     vi.stubGlobal("matchMedia", () => ({ matches: false }));
     const desktop = defaultOverlays();
     expect(desktop.bus).toBe(true);
+    expect(desktop.melbourneCity).toBe(false);
+    expect(desktop.greaterMelbourne).toBe(false);
   });
 
   it("falls back to the defaults without matchMedia (SSR-safe)", () => {
@@ -97,6 +105,16 @@ describe("overlay store (contract §9, map-detail round)", () => {
     // bus falls back to the default (desktop: on); unknown keys are ignored
     expect(restored.bus).toBe(true);
     expect(restored.shopping).toBe(true);
+    /* a stored choice from before the boundary overlays (no
+       melbourneCity / greaterMelbourne fields) falls back per field to
+       the off default — existing visitors never see them appear on */
+    expect(restored.melbourneCity).toBe(false);
+    expect(restored.greaterMelbourne).toBe(false);
+    localStorage.setItem(
+      OVERLAY_STORAGE_KEY,
+      JSON.stringify({ ...defaultOverlays(), greaterMelbourne: true }),
+    );
+    expect(readStoredOverlays().greaterMelbourne).toBe(true);
     localStorage.setItem(OVERLAY_STORAGE_KEY, "{not json");
     expect(readStoredOverlays()).toEqual(defaultOverlays());
     localStorage.removeItem(OVERLAY_STORAGE_KEY);

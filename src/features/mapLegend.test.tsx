@@ -33,8 +33,8 @@ afterEach(() => {
 	useLandUseLayer.setState({ on: false });
 });
 
-describe("the floating map key (§9 rows + the socio-economic group)", () => {
-	it("holds the round's overlay rows with the socio-economic group beneath them", () => {
+describe("the floating map key (§9 rows + the boundary group + the socio-economic group)", () => {
+	it("holds the round's overlay rows with the boundary and socio-economic groups beneath them", () => {
 		const { container } = render(<MapLegend />);
 		const body = container.querySelector<HTMLElement>(".u-map-legend-body");
 		expect(body).not.toBeNull();
@@ -47,13 +47,45 @@ describe("the floating map key (§9 rows + the socio-economic group)", () => {
 			"parks",
 			"taxi",
 		]);
-		/* the area-character group joins the key after the §9 rows: the
+		/* the Melbourne boundary group joins the key after the §9 rows
+		   (boundary-toggle feature), the area-character group after it: the
 		   land-use and socio-economic switches, one choropleth at a time */
 		const groups = [...(body?.querySelectorAll<HTMLElement>(".u-legend-group") ?? [])];
-		expect(groups.map((group) => group.dataset.group)).toEqual(["area-character"]);
-		expect(groups[0].querySelector("h3.u-legend-heading")?.textContent).toBe("Area character");
+		expect(groups.map((group) => group.dataset.group)).toEqual(["melbourne-boundaries", "area-character"]);
+		expect(groups[0].querySelector("h3.u-legend-heading")?.textContent).toBe("Melbourne boundaries");
+		expect(body?.querySelector<HTMLInputElement>('input[data-testid="overlay-melbourne-city"]')).not.toBeNull();
+		expect(body?.querySelector<HTMLInputElement>('input[data-testid="overlay-greater-melbourne"]')).not.toBeNull();
+		expect(groups[1].querySelector("h3.u-legend-heading")?.textContent).toBe("Area character");
 		expect(body?.querySelector<HTMLInputElement>('input[data-testid="land-use-switch"]')).not.toBeNull();
 		expect(body?.querySelector<HTMLInputElement>('input[data-testid="seifa-switch"]')).not.toBeNull();
+	});
+
+	it("the boundary switches are off by default; ticking one writes its store flag, persists it and shows its note", () => {
+		const { container } = render(<MapLegend />);
+		const body = container.querySelector<HTMLElement>(".u-map-legend-body");
+		/* off by default: the boundary overlays are opt-in emphases (the
+		   owner's "off - on by toggle") and the calm map opens clean */
+		expect(body?.querySelector('[data-entry="melbourne-city-note"]')).toBeNull();
+		expect(body?.querySelector('[data-entry="greater-melbourne-note"]')).toBeNull();
+		const melbourne = body?.querySelector<HTMLInputElement>('input[data-testid="overlay-melbourne-city"]');
+		const greater = body?.querySelector<HTMLInputElement>('input[data-testid="overlay-greater-melbourne"]');
+		if (!melbourne || !greater) throw new Error("the boundary switches did not render");
+		expect(melbourne.checked).toBe(false);
+		expect(greater.checked).toBe(false);
+		/* the City of Melbourne switch writes the store flag and persists
+		   the choice per device like every overlay group */
+		fireEvent.click(melbourne);
+		expect(useOverlays.getState().overlays.melbourneCity).toBe(true);
+		expect(useOverlays.getState().overlays.greaterMelbourne).toBe(false);
+		expect(JSON.parse(localStorage.getItem("urbanica.overlays.v1") ?? "null").melbourneCity).toBe(true);
+		/* the note explains what the overlay shows while it is on; the
+		   Greater Melbourne switch stays independent */
+		expect(body?.querySelector('[data-entry="melbourne-city-note"]')).not.toBeNull();
+		expect(body?.textContent).toContain("The City of Melbourne council boundary");
+		expect(body?.querySelector('[data-entry="greater-melbourne-note"]')).toBeNull();
+		fireEvent.click(greater as HTMLInputElement);
+		expect(useOverlays.getState().overlays.greaterMelbourne).toBe(true);
+		expect(body?.textContent).toContain("Greater Melbourne — tinted and edged more strongly");
 	});
 
 	it("the socio-economic switch is off by default; ticking it shows the five bands, the missing row and the note", () => {

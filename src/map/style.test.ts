@@ -420,6 +420,8 @@ describe("overlay groups (CONTRACTS-DETAIL §9)", () => {
 		landmarks: true,
 		parks: true,
 		taxi: true,
+		melbourneCity: true,
+		greaterMelbourne: true,
 		...over,
 	});
 
@@ -503,6 +505,111 @@ describe("overlay groups (CONTRACTS-DETAIL §9)", () => {
 		});
 		const style = buildStyle(full, { ...allTransit, overlays: everythingOff });
 		expect(visibility(style, "detail-water")).toBe("visible");
+	});
+});
+
+describe("the Melbourne boundary overlays (boundary-toggle feature)", () => {
+	const overlaysOn = (): Overlays => ({
+		streets: true,
+		transit: true,
+		bus: true,
+		shopping: true,
+		landmarks: true,
+		parks: true,
+		taxi: true,
+		melbourneCity: true,
+		greaterMelbourne: true,
+	});
+	const visibility = (style: ReturnType<typeof buildStyle>, id: string) => {
+		const layer = style.layers.find((l) => l.id === id);
+		if (!layer) throw new Error(`layer ${id} missing`);
+		const layout = layer.layout as { visibility?: string } | undefined;
+		return layout?.visibility ?? "visible";
+	};
+	const boundaryLayer = (style: ReturnType<typeof buildStyle>, id: string) => {
+		const layer = style.layers.find((l) => l.id === id);
+		if (!layer) throw new Error(`layer ${id} missing`);
+		return layer;
+	};
+
+	it("draws only the City of Melbourne (lga-343), never its neighbours", () => {
+		const style = buildStyle(full, allTransit);
+		for (const id of [
+			"melbourne-boundary-fill",
+			"melbourne-boundary-casing",
+			"melbourne-boundary-outline",
+		]) {
+			const filter = (boundaryLayer(style, id) as { filter?: unknown })
+				.filter as unknown as (string | string[])[];
+			expect(filter, id).toEqual(["==", ["get", "lgaId"], "lga-343"]);
+		}
+	});
+
+	it("hides every boundary layer while its flag is off, whatever the others say", () => {
+		const bothOff: Overlays = { ...overlaysOn(), melbourneCity: false, greaterMelbourne: false };
+		const style = buildStyle(full, { ...allTransit, overlays: bothOff });
+		for (const id of [
+			"melbourne-boundary-fill",
+			"melbourne-boundary-casing",
+			"melbourne-boundary-outline",
+			"metro-emphasis-fill",
+			"metro-emphasis-outline",
+		])
+			expect(visibility(style, id), id).toBe("none");
+		/* the always-drawn perimeter stays: the overlay is an emphasis,
+		   not the base coverage outline */
+		expect(visibility(style, "metro-perimeter")).toBe("visible");
+	});
+
+	it("the municipality reads under an active council selection, above the shopping labels", () => {
+		const style = buildStyle(full, {
+			...allTransit,
+			shopping: fixtureShopping,
+			overlays: overlaysOn(),
+		});
+		const order = style.layers.map((l) => l.id);
+		const at = (id: string) => order.indexOf(id);
+		/* the municipal tint sits beneath the picked council's tint and
+		   the hover/selection passes, so every interactive state reads on
+		   top of it (main's council-fill position, kept by the merge) */
+		expect(at("melbourne-boundary-fill")).toBeLessThan(at("lgas-selected-fill"));
+		expect(at("lgas-selected-fill")).toBeLessThan(at("suburbs-selected"));
+		/* the boundary pair sits above the shopping labels, beneath the
+		   picked council's casing+outline */
+		expect(at("detail-shopping-label")).toBeLessThan(at("melbourne-boundary-casing"));
+		expect(at("melbourne-boundary-casing")).toBeLessThan(at("melbourne-boundary-outline"));
+		expect(at("melbourne-boundary-outline")).toBeLessThan(at("lgas-selected-casing"));
+		/* the Greater Melbourne emphasis: the tint above the locality fills
+		   and under the scenery; the heavier line right over the perimeter */
+		expect(at("suburbs-outline")).toBeLessThan(at("metro-emphasis-fill"));
+		expect(at("metro-emphasis-fill")).toBeLessThan(at("detail-park"));
+		expect(at("metro-emphasis-fill")).toBeLessThan(at("water-fill"));
+		expect(at("metro-perimeter")).toBeLessThan(at("metro-emphasis-outline"));
+		expect(at("metro-emphasis-outline")).toBeLessThan(at("detail-stop-bus"));
+	});
+
+	it("omits the boundary layers with their datasets (fail-closed), source and layers together", () => {
+		const noLgas = buildStyle({ ...full, lgas: null }, allTransit);
+		for (const id of [
+			"melbourne-boundary-fill",
+			"melbourne-boundary-casing",
+			"melbourne-boundary-outline",
+		])
+			expect(noLgas.layers.map((l) => l.id), id).not.toContain(id);
+		const noMetro = buildStyle({ ...full, metroBoundary: null }, allTransit);
+		for (const id of ["metro-emphasis-fill", "metro-emphasis-outline"])
+			expect(noMetro.layers.map((l) => l.id), id).not.toContain(id);
+		expect(noMetro.layers.map((l) => l.id)).not.toContain("metro-perimeter");
+	});
+
+	it("paints the boundary overlays in their theme tokens", () => {
+		const style = buildStyle(full, allTransit);
+		const paint = (id: string, prop: string) => boundaryLayer(style, id).paint?.[prop as never];
+		expect(paint("melbourne-boundary-fill", "fill-color")).toBe(theme.melbourneBoundaryFill);
+		expect(paint("melbourne-boundary-outline", "line-color")).toBe(theme.melbourneBoundary);
+		expect(paint("melbourne-boundary-casing", "line-color")).toBe(theme.selectionCasing);
+		expect(paint("metro-emphasis-fill", "fill-color")).toBe(theme.metroEmphasisFill);
+		expect(paint("metro-emphasis-outline", "line-color")).toBe(theme.perimeter);
 	});
 });
 

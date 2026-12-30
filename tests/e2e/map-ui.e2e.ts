@@ -157,6 +157,9 @@ test("no horizontal scroll in suburb panel/sheet or legend (Mount Cottrell regre
     const landUse = page.getByTestId("land-use-character").filter({ visible: true }).first();
     await expect(landUse).toBeVisible();
     await expect(landUse).toContainText("Land-use character");
+    const walkability = page.getByTestId("walkability").filter({ visible: true }).first();
+    await expect(walkability).toBeVisible();
+    await expect(walkability).toContainText("Walkability");
     const report = await page.evaluate(() => {
       const visible = (el: Element | null): el is HTMLElement =>
         el instanceof HTMLElement && el.getClientRects().length > 0;
@@ -168,6 +171,8 @@ test("no horizontal scroll in suburb panel/sheet or legend (Mount Cottrell regre
       const legendLabel = legend?.querySelector('[data-entry="seifa-switch"] .u-switch-label > span');
       const landUseEl = [...document.querySelectorAll('[data-testid="land-use-character"]')].find(visible);
       const landUseLegendLabel = legend?.querySelector('[data-entry="land-use-switch"] .u-switch-label > span');
+      const walkEl = [...document.querySelectorAll('[data-testid="walkability"]')].find(visible);
+      const walkLegendLabel = legend?.querySelector('[data-entry="walkability-switch"] .u-switch-label > span');
       const box = (el: Element | null | undefined) => {
         if (!el) return null;
         const r = el.getBoundingClientRect();
@@ -197,6 +202,12 @@ test("no horizontal scroll in suburb panel/sheet or legend (Mount Cottrell regre
         landUseBar: box(landUseEl?.querySelector(".u-landuse-bar")),
         landUseParts: box(landUseEl?.querySelector(".u-landuse-parts")),
         landUseLegendLabel: box(landUseLegendLabel),
+        walkability: box(walkEl),
+        walkTitle: box(walkEl?.querySelector(".u-walk-title")),
+        walkGrade: box(walkEl?.querySelector(".u-walk-grade, .u-walk-missing")),
+        walkLegendLabel: box(walkLegendLabel),
+        walkLegendLabelWhiteSpace: style(walkLegendLabel)?.whiteSpace,
+        walkLegendLabelLineHeight: walkLegendLabel ? Number.parseFloat(style(walkLegendLabel)?.lineHeight ?? "0") : 0,
         landUseLegendLabelWhiteSpace: style(landUseLegendLabel)?.whiteSpace,
         landUseLegendLabelLineHeight: landUseLegendLabel ? Number.parseFloat(style(landUseLegendLabel)?.lineHeight ?? "0") : 0,
         legendLabelWhiteSpace: style(legendLabel)?.whiteSpace,
@@ -211,7 +222,7 @@ test("no horizontal scroll in suburb panel/sheet or legend (Mount Cottrell regre
       (report.container?.clientWidth ?? 0) + 1,
     );
     // Profile row, stars and grade fully inside the panel/sheet bounds.
-    for (const part of [report.profile, report.title, report.stars, report.grade, report.landUse, report.landUseTitle, report.landUseGrade, report.landUseBar, report.landUseParts]) {
+    for (const part of [report.profile, report.title, report.stars, report.grade, report.landUse, report.landUseTitle, report.landUseGrade, report.landUseBar, report.landUseParts, report.walkability, report.walkTitle, report.walkGrade]) {
       if (!part || !report.container?.box) continue;
       expect(part.left).toBeGreaterThanOrEqual(report.container.box.left - 1);
       expect(part.right).toBeLessThanOrEqual(report.container.box.right + 1);
@@ -224,6 +235,155 @@ test("no horizontal scroll in suburb panel/sheet or legend (Mount Cottrell regre
       expect(report.landUseLegendLabelWhiteSpace).toBe("nowrap");
       expect(report.landUseLegendLabel?.height ?? 999).toBeLessThanOrEqual(report.landUseLegendLabelLineHeight * 1.6);
       expect(report.landUseLegendLabel?.right ?? 9999).toBeLessThanOrEqual(report.legend.right + 1);
+      expect(report.walkLegendLabelWhiteSpace).toBe("nowrap");
+      expect(report.walkLegendLabel?.height ?? 999).toBeLessThanOrEqual(report.walkLegendLabelLineHeight * 1.6);
+      expect(report.walkLegendLabel?.right ?? 9999).toBeLessThanOrEqual(report.legend.right + 1);
     }
   }
+});
+
+test("walkability: stars row, layer off by default, one choropleth at a time", async ({ page }) => {
+  // Three choropleth switches with map-layer waits: slow on WebKit CI.
+  test.setTimeout(120_000);
+  await page.goto("/");
+  await waitForMap(page);
+  await searchSuburb(page, "carlton");
+  await expandSheet(page);
+  const row = page.getByTestId("walkability").filter({ visible: true }).first();
+  await expect(row).toContainText("Walkability");
+  await expect(row).toContainText("Exceptionally walkable");
+  // Row is heading + stars + grade only: no numbers until the ⓘ opens.
+  await expect(row).not.toContainText("/ 100");
+  await expect(row).not.toContainText("Daily destinations");
+  const title = row.locator(".u-walk-title");
+  const titleBox = await title.boundingBox();
+  const titleFont = await title.evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
+  expect(titleBox).not.toBeNull();
+  expect(titleBox?.height ?? 999).toBeLessThan(titleFont * 2.2);
+  expect(await title.evaluate((el) => getComputedStyle(el).whiteSpace)).toBe("nowrap");
+  await row.getByRole("button", { name: "About walkability" }).click();
+  await expect(row).toContainText("800 m");
+  await expect(row).toContainText("Daily destinations");
+  await expect(row).toContainText("measures access, not safety");
+  const sheet = page.getByTestId("bottom-sheet");
+  if (await sheet.isVisible().catch(() => false)) {
+    const sheetToggle = sheet.locator("button[aria-expanded]").first();
+    if ((await sheetToggle.getAttribute("aria-expanded")) === "true") await sheetToggle.click();
+  }
+  const legend = page.getByTestId("map-legend");
+  if ((await legend.getAttribute("data-open")) !== "true") {
+    await legend.getByRole("button", { name: /Map key/ }).click();
+  }
+  const walkToggle = page.getByTestId("walkability-switch");
+  const seifaToggle = page.getByTestId("seifa-switch");
+  const landUseToggle = page.getByTestId("land-use-switch");
+  await expect(walkToggle).not.toBeChecked();
+  await expect(legend).not.toContainText("Exceptionally walkable");
+  await walkToggle.check();
+  await expect(legend).toContainText("Exceptionally walkable");
+  await expect(legend).toContainText("Car-reliant");
+  await expect(legend).toContainText("Not rated — few residents");
+  await expect(legend).toContainText("Daily needs within 800 m");
+  // Legend grade labels stay on one line inside the legend.
+  const gradeLabel = legend.locator('[data-entry="walkability-exceptionally"] > span:last-child');
+  const gradeBox = await gradeLabel.boundingBox();
+  const gradeLineHeight = await gradeLabel.evaluate((el) =>
+    Number.parseFloat(getComputedStyle(el).lineHeight),
+  );
+  expect(gradeBox).not.toBeNull();
+  expect(gradeBox?.height ?? 999).toBeLessThanOrEqual(gradeLineHeight * 1.6);
+  await page.waitForFunction(() => {
+    const map = (window as unknown as { __urbanicaMap?: { getLayer(id: string): unknown } }).__urbanicaMap;
+    return Boolean(map?.getLayer("walkability-fill"));
+  });
+  // Switching choropleths swaps the legend and the map layer (three ways).
+  await seifaToggle.check();
+  await expect(walkToggle).not.toBeChecked();
+  await expect(legend).not.toContainText("Exceptionally walkable");
+  await page.waitForFunction(() => {
+    const map = (window as unknown as { __urbanicaMap?: { getLayer(id: string): unknown } }).__urbanicaMap;
+    return Boolean(map?.getLayer("socio-economic-profile-fill")) && !map?.getLayer("walkability-fill");
+  });
+  await walkToggle.check();
+  await expect(seifaToggle).not.toBeChecked();
+  await landUseToggle.check();
+  await expect(walkToggle).not.toBeChecked();
+  await page.waitForFunction(() => {
+    const map = (window as unknown as { __urbanicaMap?: { getLayer(id: string): unknown } }).__urbanicaMap;
+    return Boolean(map?.getLayer("land-use-character-fill")) && !map?.getLayer("walkability-fill");
+  });
+});
+
+test("Melbourne boundary overlays: off by default, the switches draw and hide the boundary layers", async ({ page }) => {
+  await page.goto("/");
+  await waitForMap(page);
+  const legend = page.getByTestId("map-legend");
+  if ((await legend.getAttribute("data-open")) !== "true") {
+    await legend.getByRole("button", { name: /Map key/ }).click();
+  }
+  /* the two switches sit in their own group under the detail rows, off
+     by default (the owner's "off - on by toggle"): the calm map opens
+     clean, and neither note row is rendered */
+  const city = page.getByTestId("overlay-melbourne-city");
+  const greater = page.getByTestId("overlay-greater-melbourne");
+  await expect(legend).toContainText("Melbourne boundaries");
+  await expect(city).not.toBeChecked();
+  await expect(greater).not.toBeChecked();
+  await expect(legend).not.toContainText("The City of Melbourne council boundary");
+
+  /* the layers' runtime visibility follows the switches through the
+     rebuilt style (the §9 mechanism), and the base map's own outlines —
+     the always-drawn perimeter and the central-city grid — never move */
+  const visibility = (ids: string[]) =>
+    page.evaluate((layerIds) => {
+      const map = (window as unknown as { __urbanicaMap: { getLayoutProperty(id: string, prop: string): string | undefined } }).__urbanicaMap;
+      const out: Record<string, string> = {};
+      for (const id of layerIds) out[id] = map.getLayoutProperty(id, "visibility") ?? "visible";
+      return out;
+    }, ids);
+  const boundaryIds = [
+    "melbourne-boundary-fill",
+    "melbourne-boundary-casing",
+    "melbourne-boundary-outline",
+    "metro-emphasis-fill",
+    "metro-emphasis-outline",
+  ];
+  const base = ["metro-perimeter", "central-city-outline"];
+  expect(await visibility(boundaryIds)).toEqual({
+    "melbourne-boundary-fill": "none",
+    "melbourne-boundary-casing": "none",
+    "melbourne-boundary-outline": "none",
+    "metro-emphasis-fill": "none",
+    "metro-emphasis-outline": "none",
+  });
+
+  /* switching the City of Melbourne on draws exactly its boundary — the
+     official lga-343 polygon, never its neighbours — and its note */
+  await city.check();
+  await expect(legend).toContainText("The City of Melbourne council boundary");
+  const cityOn = await visibility([...boundaryIds, ...base]);
+  expect(cityOn["melbourne-boundary-fill"]).toBe("visible");
+  expect(cityOn["melbourne-boundary-outline"]).toBe("visible");
+  expect(cityOn["metro-emphasis-fill"]).toBe("none");
+  /* Greater Melbourne is independent: the heavier perimeter and the
+     metropolitan tint, the base perimeter untouched beneath them */
+  await greater.check();
+  const bothOn = await visibility([...boundaryIds, ...base]);
+  expect(bothOn["metro-emphasis-fill"]).toBe("visible");
+  expect(bothOn["metro-emphasis-outline"]).toBe("visible");
+  expect(bothOn["metro-perimeter"]).toBe("visible");
+  expect(bothOn["central-city-outline"]).toBe("visible");
+
+  /* switching both off hides exactly the five overlay layers again */
+  await city.uncheck();
+  await greater.uncheck();
+  await expect(legend).not.toContainText("The City of Melbourne council boundary");
+  expect(await visibility(boundaryIds)).toEqual({
+    "melbourne-boundary-fill": "none",
+    "melbourne-boundary-casing": "none",
+    "melbourne-boundary-outline": "none",
+    "metro-emphasis-fill": "none",
+    "metro-emphasis-outline": "none",
+  });
+  expect(await visibility(base)).toEqual({ "metro-perimeter": "visible", "central-city-outline": "visible" });
 });

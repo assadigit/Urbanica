@@ -139,6 +139,43 @@ export const en = {
 	"legend.landUse.note": "Planning zones · Vicmap",
 	"credits.landUse":
 		"Land-use character: Vicmap Planning — Planning Scheme Zone Polygon, © The State of Victoria, Department of Transport and Planning 2026, CC BY 4.0. Shares are planning-zone area within each suburb; zones show permitted use, not observed use.",
+	/* Walkability: the Urbanica Walkability 2026 index — Urbanica's own
+	   measure from open data (OSM destinations and street network,
+	   Vicmap features of interest, DTP GTFS frequency, ABS SA1
+	   population), modelled on RMIT Australian Urban Observatory
+	   components and Plan Melbourne's 800 m daily needs. Absolute
+	   bands; stars are the nearest half of score/20. {date} is the
+	   OpenStreetMap snapshot date. */
+	"walkability.label": "Walkability",
+	"walkability.grade.exceptionally": "Exceptionally walkable",
+	"walkability.grade.very": "Very walkable",
+	"walkability.grade.walkable": "Walkable",
+	"walkability.grade.limited": "Limited walkability",
+	"walkability.grade.carReliant": "Car-reliant",
+	"walkability.notRated": "Not rated — few residents",
+	"walkability.notAvailable": "Not available",
+	"walkability.infoLabel": "About walkability",
+	"walkability.score": "{score} / 100 · {stars} / 5",
+	"walkability.aria": "Walkability: {grade}, {stars} out of 5 stars",
+	"walkability.ariaNotRated": "Walkability: not rated, too few residents",
+	"walkability.component.destinations": "Daily destinations {value}",
+	"walkability.component.connectivity": "Street connections {value}",
+	"walkability.component.transport": "Public transport {value}",
+	"walkability.component.density": "Residential density {value}",
+	"walkability.component.park": "Park access {value}",
+	"walkability.howToRead":
+		"Urbanica Walkability 2026 measures access on foot where people live: daily destinations (food shops, cafes, pharmacy and health, school and childcare, parks, library and community, shops and services) within an 800 m walk along streets and paths, street connections, public transport frequency, residential density and park access. It is measured at small Census areas (ABS SA1, 2021 population) and averaged by population. OpenStreetMap snapshot {date}; transport frequency from the Department of Transport and Planning GTFS timetable. It measures access, not safety: footpath quality, lighting, slope and traffic danger are not counted. Suburbs with too few residents to rate are not rated.",
+	"walkability.sourceLine":
+		"Sources: OpenStreetMap contributors (ODbL) via Protomaps · Vicmap Features of Interest (CC BY 4.0) · DTP GTFS Schedule (CC BY 4.0) · ABS Census 2021 SA1 (CC BY 4.0)",
+	"legend.walkability.exceptionally": "Exceptionally walkable",
+	"legend.walkability.very": "Very walkable",
+	"legend.walkability.walkable": "Walkable",
+	"legend.walkability.limited": "Limited walkability",
+	"legend.walkability.carReliant": "Car-reliant",
+	"legend.walkability.notRated": "Not rated — few residents",
+	"legend.walkability.note": "Daily needs within 800 m · Urbanica Walkability 2026",
+	"credits.walkability":
+		"Walkability: Urbanica Walkability 2026, Urbanica's own index from open data — OpenStreetMap destinations and street network (© OpenStreetMap contributors, ODbL, via the Protomaps daily build), Vicmap Features of Interest and DTP GTFS Schedule (© The State of Victoria, Department of Transport and Planning, CC BY 4.0), ABS Census 2021 SA1 population (© Australian Bureau of Statistics, CC BY 4.0). It measures access on foot, not footpath quality or safety.",
 	"content.placeholder": "Coming later",
 	"content.draftNote": "Not yet checked",
 	"content.sourceLabel": "Source",
@@ -229,6 +266,20 @@ export const en = {
 	"layers.shopping.supermarket": "Supermarket",
 	"layers.shopping.opShop": "Op shop",
 	"layers.shopping.logoNote": "Chains are drawn with their own brand logo; independent shops with a dot.",
+
+	/* ---- Melbourne boundary overlay (the boundary-toggle feature): two
+	   off-by-default switches in their own legend group — the City of
+	   Melbourne's municipal boundary set apart from its neighbouring
+	   councils, and the Greater Melbourne emphasis (the heavier perimeter
+	   and the pale tint over the 31 councils). The note under each row
+	   shows while the switch is on. ---- */
+	"layers.boundaries": "Melbourne boundaries",
+	"layers.melbourneCity": "City of Melbourne",
+	"layers.greaterMelbourne": "Greater Melbourne",
+	"legend.melbourneCity.note":
+		"The City of Melbourne council boundary — the same official Vicmap boundary its own map site shows — drawn over its neighbouring councils.",
+	"legend.greaterMelbourne.note":
+		"The extent of the 31 metropolitan councils — Greater Melbourne — tinted and edged more strongly.",
 
 	/* ---- Data & methodology (spec §2.2 wording; "locality" here) ---- */
 	"methodology.title": "Data & methodology",
