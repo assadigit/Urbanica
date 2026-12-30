@@ -9,7 +9,6 @@ import type { ShoppingIndex } from "../../core/contracts";
 import { theme } from "../../map/theme";
 import {
 	OWNER_NAMED_CHAINS,
-	PINNED_MARKET_NAMES,
 	SHOPPING_SPRITE_ID,
 	SHOPPING_ZOOMS,
 	chainSlug,
@@ -40,11 +39,14 @@ const index = (stores: ShoppingIndex["stores"]): ShoppingIndex => ({
 });
 
 describe("shoppingClass (contract §2)", () => {
-	it("the owner-named chains and the pinned markets are owner class", () => {
+	it("the owner-named chains and the pinned stores are owner class", () => {
 		for (const chain of OWNER_NAMED_CHAINS)
 			expect(shoppingClass(store({ chain, name: chain, category: "wholesale club" }))).toBe("owner");
-		for (const name of PINNED_MARKET_NAMES)
-			expect(shoppingClass(store({ chain: null, name, category: "market" }))).toBe("owner");
+		/* the pinned flag (A's Session-4 data) marks the owner-pinned places;
+		   a namesake market without the flag is an ordinary market */
+		expect(shoppingClass(store({ chain: null, name: "Footscray Market", category: "market", pinned: true }))).toBe("owner");
+		expect(shoppingClass(store({ chain: null, name: "Prahran Market", category: "market", pinned: true }))).toBe("owner");
+		expect(shoppingClass(store({ chain: null, name: "Footscray Market", category: "market", pinned: false }))).toBe("market");
 	});
 
 	it("the discount chains are discount class whatever their category says", () => {
@@ -85,7 +87,7 @@ describe("chainSlug and the collection", () => {
 		const collection = toShoppingCollection(
 			index([
 				store({ chain: "Costco", name: "Costco", category: "wholesale club" }),
-				store({ chain: null, name: "Footscray Market", category: "market" }),
+				store({ chain: null, name: "Footscray Market", category: "market", pinned: true }),
 				store({ chain: "Aldi", name: "Aldi", category: "discount supermarket" }),
 			]),
 		);
