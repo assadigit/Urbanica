@@ -24,6 +24,7 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { FeatureCollection } from "geojson";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { loadLandUse, useLandUseLayer, type LandUseData } from "../features/landUse";
 import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
 import { useOverlays, useSelection } from "../core/store";
@@ -147,6 +148,21 @@ export default function MapCanvas({
 		};
 	}, [seifaOn, seifa]);
 
+	/* Land-use character choropleth: likewise off by default and
+	   mutually exclusive with the socio-economic profile. */
+	const landUseOn = useLandUseLayer((s) => s.on);
+	const [landUse, setLandUse] = useState<LandUseData | null>(null);
+	useEffect(() => {
+		if (!landUseOn || landUse !== null) return;
+		let live = true;
+		loadLandUse().then((file) => {
+			if (live) setLandUse(file);
+		});
+		return () => {
+			live = false;
+		};
+	}, [landUseOn, landUse]);
+
 	const style = buildStyle(
 		// the lazy tile metadata joins the phased data here — whichever
 		// arrived, the style shows the source once detail.json validates
@@ -156,6 +172,7 @@ export default function MapCanvas({
 			shopping: lazy.shopping,
 			overlays,
 			seifa: seifaOn ? seifa : null,
+			landUse: landUseOn ? landUse : null,
 			// main's council-selection round: the picked council's stroke
 			// widths step down on narrow screens
 			phone: isPhone(),

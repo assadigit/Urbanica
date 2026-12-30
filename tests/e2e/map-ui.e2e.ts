@@ -90,6 +90,59 @@ test("socio-economic profile: stars row, layer off by default, legend bands when
   });
 });
 
+test("land-use character: composition row, layer off by default, one choropleth at a time", async ({ page }) => {
+  await page.goto("/");
+  await waitForMap(page);
+  await searchSuburb(page, "toorak");
+  await expandSheet(page);
+  const row = page.getByTestId("land-use-character").filter({ visible: true }).first();
+  await expect(row).toContainText("Land-use character");
+  await expect(row).toContainText("Mostly residential");
+  await expect(row).toContainText("Residential 88%");
+  await expect(row).not.toContainText("★");
+  const title = row.locator(".u-landuse-title");
+  const titleBox = await title.boundingBox();
+  const titleFont = await title.evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
+  expect(titleBox).not.toBeNull();
+  expect(titleBox?.height ?? 999).toBeLessThan(titleFont * 2.2);
+  expect(await title.evaluate((el) => getComputedStyle(el).whiteSpace)).toBe("nowrap");
+  await row.getByRole("button", { name: "About the land-use character" }).click();
+  await expect(row).toContainText("Planning zones show what use is permitted, not what is there now");
+  await expect(row).toContainText("half residential, half commercial");
+  const sheet = page.getByTestId("bottom-sheet");
+  if (await sheet.isVisible().catch(() => false)) {
+    const sheetToggle = sheet.locator("button[aria-expanded]").first();
+    if ((await sheetToggle.getAttribute("aria-expanded")) === "true") await sheetToggle.click();
+  }
+  const legend = page.getByTestId("map-legend");
+  if ((await legend.getAttribute("data-open")) !== "true") {
+    await legend.getByRole("button", { name: /Map key/ }).click();
+  }
+  const landUseToggle = page.getByTestId("land-use-switch");
+  const seifaToggle = page.getByTestId("seifa-switch");
+  await expect(landUseToggle).not.toBeChecked();
+  await expect(seifaToggle).not.toBeChecked();
+  await expect(legend).not.toContainText("Mostly residential");
+  await landUseToggle.check();
+  await expect(legend).toContainText("Mostly residential");
+  await expect(legend).toContainText("Mostly commercial");
+  await expect(legend).toContainText("Mostly green");
+  await expect(legend).toContainText("Planning zones · Vicmap");
+  await page.waitForFunction(() => {
+    const map = (window as unknown as { __urbanicaMap?: { getLayer(id: string): unknown } }).__urbanicaMap;
+    return Boolean(map?.getLayer("land-use-character-fill"));
+  });
+  // Switching choropleths swaps the legend and the map layer.
+  await seifaToggle.check();
+  await expect(landUseToggle).not.toBeChecked();
+  await expect(legend).not.toContainText("Mostly residential");
+  await expect(legend).toContainText("Upper-income · deciles 9–10");
+  await page.waitForFunction(() => {
+    const map = (window as unknown as { __urbanicaMap?: { getLayer(id: string): unknown } }).__urbanicaMap;
+    return Boolean(map?.getLayer("socio-economic-profile-fill")) && !map?.getLayer("land-use-character-fill");
+  });
+});
+
 test("no horizontal scroll in suburb panel/sheet or legend (Mount Cottrell regression)", async ({ page }) => {
   // Three suburbs on one page load: reloading + waiting for the map per
   // suburb timed out on WebKit CI (45 s test budget).
@@ -101,6 +154,9 @@ test("no horizontal scroll in suburb panel/sheet or legend (Mount Cottrell regre
     await expandSheet(page);
     const profile = page.getByTestId("socio-economic-profile").filter({ visible: true }).first();
     await expect(profile).toBeVisible();
+    const landUse = page.getByTestId("land-use-character").filter({ visible: true }).first();
+    await expect(landUse).toBeVisible();
+    await expect(landUse).toContainText("Land-use character");
     const report = await page.evaluate(() => {
       const visible = (el: Element | null): el is HTMLElement =>
         el instanceof HTMLElement && el.getClientRects().length > 0;
@@ -110,6 +166,8 @@ test("no horizontal scroll in suburb panel/sheet or legend (Mount Cottrell regre
         document.querySelector(".u-panel, .u-sheet");
       const legend = document.querySelector('[data-testid="map-legend"]');
       const legendLabel = legend?.querySelector('[data-entry="seifa-switch"] .u-switch-label > span');
+      const landUseEl = [...document.querySelectorAll('[data-testid="land-use-character"]')].find(visible);
+      const landUseLegendLabel = legend?.querySelector('[data-entry="land-use-switch"] .u-switch-label > span');
       const box = (el: Element | null | undefined) => {
         if (!el) return null;
         const r = el.getBoundingClientRect();
@@ -133,6 +191,14 @@ test("no horizontal scroll in suburb panel/sheet or legend (Mount Cottrell regre
         grade: box(profileEl?.querySelector(".u-seifa-grade")),
         legend: box(legend),
         legendLabel: box(legendLabel),
+        landUse: box(landUseEl),
+        landUseTitle: box(landUseEl?.querySelector(".u-landuse-title")),
+        landUseGrade: box(landUseEl?.querySelector(".u-landuse-grade")),
+        landUseBar: box(landUseEl?.querySelector(".u-landuse-bar")),
+        landUseParts: box(landUseEl?.querySelector(".u-landuse-parts")),
+        landUseLegendLabel: box(landUseLegendLabel),
+        landUseLegendLabelWhiteSpace: style(landUseLegendLabel)?.whiteSpace,
+        landUseLegendLabelLineHeight: landUseLegendLabel ? Number.parseFloat(style(landUseLegendLabel)?.lineHeight ?? "0") : 0,
         legendLabelWhiteSpace: style(legendLabel)?.whiteSpace,
         legendLabelLineHeight: legendLabel ? Number.parseFloat(style(legendLabel)?.lineHeight ?? "0") : 0,
       };
@@ -145,7 +211,7 @@ test("no horizontal scroll in suburb panel/sheet or legend (Mount Cottrell regre
       (report.container?.clientWidth ?? 0) + 1,
     );
     // Profile row, stars and grade fully inside the panel/sheet bounds.
-    for (const part of [report.profile, report.title, report.stars, report.grade]) {
+    for (const part of [report.profile, report.title, report.stars, report.grade, report.landUse, report.landUseTitle, report.landUseGrade, report.landUseBar, report.landUseParts]) {
       if (!part || !report.container?.box) continue;
       expect(part.left).toBeGreaterThanOrEqual(report.container.box.left - 1);
       expect(part.right).toBeLessThanOrEqual(report.container.box.right + 1);
@@ -155,6 +221,9 @@ test("no horizontal scroll in suburb panel/sheet or legend (Mount Cottrell regre
       expect(report.legendLabelWhiteSpace).toBe("nowrap");
       expect(report.legendLabel.height).toBeLessThanOrEqual(report.legendLabelLineHeight * 1.6);
       expect(report.legendLabel.right).toBeLessThanOrEqual(report.legend.right + 1);
+      expect(report.landUseLegendLabelWhiteSpace).toBe("nowrap");
+      expect(report.landUseLegendLabel?.height ?? 999).toBeLessThanOrEqual(report.landUseLegendLabelLineHeight * 1.6);
+      expect(report.landUseLegendLabel?.right ?? 9999).toBeLessThanOrEqual(report.legend.right + 1);
     }
   }
 });
