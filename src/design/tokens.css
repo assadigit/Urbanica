@@ -46,6 +46,44 @@
 	--u-size-small: 14px;
 	--u-size-tiny: 12px;
 
+	/* ---- map-detail round (orchestrator/CONTRACTS-DETAIL.md §7) ----
+	   The detail map's new colours, promoted to CSS variables so Agent B's
+	   layers (src/map/theme.ts mirrors them for the GL paint expressions)
+	   and Agent C's layer-control swatches read one source and cannot drift
+	   apart. Values are the contract's; B calibrates widths and may tune a
+	   value, then updates it here (the tokens.test.ts contract test fails
+	   on silent drift). Train-line colours are per line from GTFS (no
+	   single token); V/Line differs by dash pattern, not colour. */
+	--u-detail-freeway-casing: #d9d4c9;
+	--u-detail-arterial-casing: #dedad2;
+	--u-detail-street-casing: #e3e1dc;
+	/* the road centre line is white for freeway, arterial and street alike */
+	--u-detail-road-line: #ffffff;
+	--u-detail-lane: #e8e6e2;
+	--u-detail-footpath: #d8d6d2;
+	--u-detail-rail: #9a968f;
+	--u-detail-tram-track: #c47a5a;
+	--u-detail-tram-line: #00754a;
+	--u-detail-bus-line: #e87722;
+	--u-detail-station: #1d1d1f;
+	--u-detail-tram-stop: #00754a;
+	--u-detail-bus-stop: #e87722;
+	--u-detail-taxi: #f2b705;
+	/* affordable shopping: owner-named places (the pinned markets, Costco,
+	   Panda Mart) draw the larger dot with the white ring; every other shop
+	   the smaller one */
+	--u-detail-shopping-owner: #7a3ea1;
+	--u-detail-shopping-other: #b58ac9;
+	--u-detail-landmark: #5b6b7a;
+	--u-detail-landmark-label: #3f4247;
+	--u-detail-road-name-major: #7a7a78;
+	--u-detail-road-name-minor: #8b8b89;
+	/* small parks: one step lighter than the Vicmap park green (theme.park
+	   #cfe6c4, mirrored as --u-park-fill in MapView.css) — Agent B's
+	   calibrated value (src/map/theme.ts detailPark), checked against the
+	   tiles; the mirror test in tokens.test.ts fails if the two drift */
+	--u-detail-park-small: #d5e9cb;
+
 	color-scheme: light;
 }
 

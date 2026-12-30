@@ -38,5 +38,16 @@
 ## Not adopted
 "Report a mistake" button, safety ratings, a "How I built it" page in the MVP.
 
+## Map detail everywhere (Round 3, 29 December 2026)
+
+Owner decisions for the map-detail round (pack v1.3, `docs/map-detail-round/`); recorded by the orchestrator in Session 0.
+
+1. The detail layers are **interactive overlays**: every group is a tick-untick legend row with an icon — Streets & roads, Public transport (with a bus sub-toggle), Affordable shopping, Landmarks, Parks, Taxi ranks — above the unchanged base map. The choice persists per device (localStorage key `urbanica.overlays.v1`).
+2. Supermarkets and chains draw with their **own brand logos** (self-hosted MapLibre sprite built from `assets/shopping-logos/`), never labelled "affordable", and only while the shopping overlay is on; independents use class dots.
+3. Bus routes are a sub-toggle of the public-transport overlay: on by default on desktop, off on phones.
+4. Train lines are shown from zoom 11 in the locality band; V/Line lines are drawn dashed inside the metropolis; SkyBus is omitted.
+5. The 102 CBD-only street tiles are removed once the new metropolitan set is live; labels use the system font stack (no glyph server); the maximum zoom stays 16; tiles exist for zooms 14 and 15 only (zoom 16 overzooms them).
+6. Pinned places (missing from OpenStreetMap, coordinates checked against each place's own site): Footscray Market, Prahran Market, Costco branches, Panda Mart branches.
+
 ## Naming
 Melbourne-based suggestions were set aside; the repository uses Urbanica as a working name.

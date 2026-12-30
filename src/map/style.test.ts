@@ -1,179 +1,696 @@
-import type { FeatureCollection } from "geojson";
+import type { Feature, FeatureCollection } from "geojson";
+import type { LayerSpecification } from "maplibre-gl";
 import { describe, expect, it } from "vitest";
-import { fixtureCentralCity, fixtureCentralPrecincts, fixtureLgas, fixtureMetroBoundary, fixtureRegionalContext, fixtureStrategicCentres } from "./fixtures";
-import { DETAIL_TILE_LAYERS, emptyHierarchy, emptyTransit, type MapData } from "./data";
-import { evalZoomInterp } from "./expressions";
+import {
+	fixtureCentralCity,
+	fixtureCentralPrecincts,
+	fixtureLgas,
+	fixtureMetroBoundary,
+	fixtureRegionalContext,
+	fixtureStrategicCentres,
+} from "./fixtures";
+import {
+	emptyHierarchy,
+	emptyTransit,
+	type DetailTiles,
+	type MapData,
+	type TransitData,
+} from "./data";
+import { FIXTURE_NOTE } from "./fixtures";
 import { sampleParks, sampleSuburbs, sampleWater } from "./sample";
-import { buildStyle, interactiveLayerIds } from "./style";
+import { regionalFadeSource } from "../layers/regional";
+import { waterFillGeometryTypes } from "../layers/water";
+import { detailSourceId, detailSource } from "../layers/detail";
+import {
+	transitBusLineLayer,
+	transitTramLineLayer,
+	transitTrainLayers,
+} from "../layers/transit";
+import { OVERLAY_LAYERS, hiddenLayerIds } from "./overlayGroups";
+import type { Overlays } from "../core/store";
+import {
+	absoluteSpriteUrl,
+	buildStyle,
+	interactiveLayerIds,
+	layerOrder,
+} from "./style";
 import { theme } from "./theme";
 
-/** Synthetic, not geographic (CONTRACTS §8): one line per mode. */
-const lines = (mode: "train" | "tram" | "bus", operator: string): FeatureCollection => ({
-	type: "FeatureCollection",
-	features: [{ type: "Feature", properties: { id: `${mode}-x`, name: "X", mode, operator, routes: [] }, geometry: { type: "MultiLineString", coordinates: [[[144.9, -37.8], [144.95, -37.82]]] } }],
+/** Synthetic detail-tile metadata: the bounds are a test rectangle, not the tile set's. */
+const fixtureDetailTiles: DetailTiles = {
+	bounds: [144.9, -37.85, 144.97, -37.79],
+	minzoom: 14,
+	maxzoom: 15,
+};
+
+/** One synthetic transit line (CONTRACTS §8 note; `operator` only on trains). */
+const transitLine = (
+	id: string,
+	extra: { operator?: string } = {},
+): Feature => ({
+	type: "Feature",
+	properties: { id, name: id, colour: "#0b5cab", ...extra, note: FIXTURE_NOTE },
+	geometry: {
+		type: "MultiLineString",
+		coordinates: [[[144.95, -37.81], [144.96, -37.82]]],
+	},
 });
-const fullTransit = { train: lines("train", "metro"), tram: lines("tram", "ptv"), bus: lines("bus", "ptv") };
-const tiles = { template: "urbanica-tiles://detail/{z}/{x}/{y}.pbf", bounds: [144.77, -37.86, 145.05, -37.73] as [number, number, number, number], minzoom: 14, maxzoom: 15, layers: [...DETAIL_TILE_LAYERS] };
+
+/** The three line files, synthetic but shape-conformant (contract §3). */
+const fixtureTransit: TransitData = {
+	train: {
+		type: "FeatureCollection",
+		features: [
+			transitLine("train-fixture"),
+			transitLine("train-fixture-vline", { operator: "V/Line" }),
+		],
+	},
+	tram: {
+		type: "FeatureCollection",
+		features: [transitLine("tram-fixture")],
+	},
+	bus: {
+		type: "FeatureCollection",
+		features: [transitLine("bus-fixture")],
+	},
+};
 
 const full: MapData = {
 	...emptyHierarchy(),
-	lgas: fixtureLgas, metroBoundary: fixtureMetroBoundary, centralCity: fixtureCentralCity, strategicCentres: fixtureStrategicCentres, centralPrecincts: fixtureCentralPrecincts,
-	suburbs: sampleSuburbs, regionalContext: fixtureRegionalContext, water: sampleWater, parks: sampleParks,
-	detailTiles: tiles, transit: fullTransit,
-	standIn: { suburbs: true, water: true, parks: true },
-};
-const base: MapData = { ...full, ...emptyHierarchy(), suburbs: null, regionalContext: null, water: null, parks: null, detailTiles: null, transit: emptyTransit(), standIn: { suburbs: false, water: false, parks: false } };
-
-const ids = (data: MapData, busRoutes = true) => buildStyle(data, { busRoutes }).layers.map((l) => l.id);
-const at = (order: string[], id: string) => {
-	const index = order.indexOf(id);
-	if (index === -1) throw new Error(`no layer ${id}`);
-	return index;
-};
-const layer = (data: MapData, id: string) => {
-	const found = buildStyle(data, { busRoutes: true }).layers.find((l) => l.id === id);
-	if (!found) throw new Error(`layer ${id} missing`);
-	return found;
+	lgas: fixtureLgas,
+	metroBoundary: fixtureMetroBoundary,
+	centralCity: fixtureCentralCity,
+	strategicCentres: fixtureStrategicCentres,
+	centralPrecincts: fixtureCentralPrecincts,
+	suburbs: sampleSuburbs,
+	regionalContext: fixtureRegionalContext,
+	water: sampleWater,
+	parks: sampleParks,
+	detailTiles: fixtureDetailTiles,
+	standIn: {
+		suburbs: true,
+		water: true,
+		parks: true,
+	},
 };
 
-describe("layer order (CONTRACTS §5.1 with CONTRACTS-DETAIL's insertions)", () => {
-	it("keeps the existing order and inserts the detail and transit groups", () => {
-		const order = ids(full);
+/** One synthetic shopping store per class (CONTRACTS §8 note). */
+const fixtureShopping: FeatureCollection = {
+	type: "FeatureCollection",
+	features: [
+		{
+			type: "Feature",
+			properties: { name: "Fixture Costco", chain: "Costco", class: "owner", logo: "costco", note: FIXTURE_NOTE },
+			geometry: { type: "Point", coordinates: [144.95, -37.81] },
+		},
+		{
+			type: "Feature",
+			properties: { name: "Fixture Greengrocer", chain: null, class: "fruitVeg", note: FIXTURE_NOTE },
+			geometry: { type: "Point", coordinates: [144.951, -37.811] },
+		},
+	],
+};
+
+const allTransit = {
+	transit: fixtureTransit,
+};
+
+const ids = (data: MapData, transit: TransitData = emptyTransit()) =>
+	buildStyle(data, { transit }).layers.map((l) => l.id);
+
+describe("layer order (CONTRACTS §5.1, CONTRACTS-DETAIL §4)", () => {
+	it("follows the contract bottom-up with every dataset present", () => {
+		const everything = (shopping: FeatureCollection | null) =>
+			buildStyle(full, { transit: fixtureTransit, shopping }).layers.map(
+				(l) => l.id,
+			);
+		expect(everything(null)).toEqual(
+			layerOrder({
+				detail: true,
+				transit: { train: true, tram: true, bus: true },
+			}),
+		); // no canvas in node: no fade layer
+		expect(everything(fixtureShopping)).toEqual(
+			layerOrder({
+				detail: true,
+				transit: { train: true, tram: true, bus: true },
+				shopping: true,
+			}),
+		);
+		const order = layerOrder({
+			fade: true,
+			detail: true,
+			transit: { train: true, tram: true, bus: true },
+			shopping: true,
+		});
+		const at = (id: string) => order.indexOf(id);
 		expect(order[0]).toBe("background");
-		expect(at(order, "regional-context-outline")).toBeLessThan(at(order, "lgas-fill"));
-		expect(at(order, "lgas-outline")).toBeLessThan(at(order, "suburbs-outline"));
-		expect(at(order, "suburbs-outline")).toBeLessThan(at(order, "water-fill"));
-		expect(at(order, "water-fill")).toBeLessThan(at(order, "detail-water-fill"));
-		expect(at(order, "detail-water-fill")).toBeLessThan(at(order, "parks-fill"));
-		expect(at(order, "parks-fill")).toBeLessThan(at(order, "detail-parks-fill"));
-		expect(at(order, "detail-parks-fill")).toBeLessThan(at(order, "suburbs-hover"));
-		expect(at(order, "central-city-outline")).toBeLessThan(at(order, "detail-street-casing"));
-		expect(at(order, "detail-freeway-fill")).toBeLessThan(at(order, "detail-railway-line"));
-		expect(at(order, "detail-tram-line")).toBeLessThan(at(order, "transit-train-metro"));
-		expect(at(order, "transit-bus-line")).toBeLessThan(at(order, "metro-perimeter"));
-		expect(at(order, "metro-perimeter")).toBeLessThan(at(order, "detail-station-dot"));
-		expect(at(order, "detail-supermarket-dot")).toBeLessThan(at(order, "suburbs-selected-outline"));
+		expect(at("regional-context-outline")).toBeLessThan(at("regional-fade"));
+		expect(at("regional-fade")).toBeLessThan(at("lgas-fill"));
+		expect(at("lgas-outline")).toBeLessThan(at("suburbs-outline"));
+		expect(at("suburbs-outline")).toBeLessThan(at("detail-park"));
+		// detail parks and water sit under the Vicmap scenery (contract §4)
+		expect(at("detail-water")).toBeLessThan(at("water-fill"));
+		expect(at("parks-fill")).toBeLessThan(at("suburbs-hover"));
+		expect(at("suburbs-selected")).toBeLessThan(at("central-precincts-fill"));
+		expect(at("central-precincts-outline")).toBeLessThan(
+			at("central-city-fill"),
+		);
+		// the road hierarchy where streets-casing/streets-line were
+		expect(at("central-city-outline")).toBeLessThan(at("detail-highway-casing"));
+		expect(at("detail-highway")).toBeLessThan(at("detail-major-casing"));
+		expect(at("detail-major")).toBeLessThan(at("detail-minor-casing"));
+		expect(at("detail-minor")).toBeLessThan(at("detail-lane"));
+		expect(at("detail-lane")).toBeLessThan(at("detail-path"));
+		expect(at("detail-path")).toBeLessThan(at("detail-rail"));
+		expect(at("detail-tram-track")).toBeLessThan(at("transit-bus-line"));
+		// transit lines above the roads; road names above the lines they
+		// name; the perimeter between the names and the stops (contract §4)
+		expect(at("transit-train-line")).toBeLessThan(at("detail-road-name-major"));
+		expect(at("detail-road-name-major")).toBeLessThan(at("detail-road-name-minor"));
+		expect(at("detail-road-name-minor")).toBeLessThan(at("metro-perimeter"));
+		// stops, taxi, labels and landmarks above the perimeter, shopping
+		// above them, the selected outline last of all
+		expect(at("metro-perimeter")).toBeLessThan(at("detail-stop-bus"));
+		expect(at("detail-stop-bus")).toBeLessThan(at("detail-stop-tram"));
+		expect(at("detail-stop-tram")).toBeLessThan(at("detail-taxi"));
+		expect(at("detail-taxi")).toBeLessThan(at("detail-stop-tram-label"));
+		expect(at("detail-stop-tram-label")).toBeLessThan(at("detail-stop-station"));
+		expect(at("detail-stop-station")).toBeLessThan(at("transit-station-label"));
+		expect(at("transit-station-label")).toBeLessThan(at("detail-landmark-dot"));
+		expect(at("detail-landmark-label")).toBeLessThan(at("detail-shopping-dot"));
+		expect(at("detail-shopping-dot")).toBeLessThan(at("detail-shopping-label"));
+		expect(at("detail-shopping-label")).toBeLessThan(
+			at("suburbs-selected-outline"),
+		);
 		expect(order.at(-1)).toBe("suburbs-selected-outline");
 	});
+
+	it("keeps the perimeter above the fade and the regional context", () => {
+		// the fade needs a canvas, so its position is checked on the order model
+		const names = layerOrder({ fade: true });
+		expect(names.indexOf("regional-fade")).toBeGreaterThan(
+			names.indexOf("regional-context-outline"),
+		);
+		expect(names.indexOf("metro-perimeter")).toBeGreaterThan(
+			names.indexOf("regional-fade"),
+		);
+		expect(buildStyle(full).layers.map((l) => l.id)).not.toContain(
+			"regional-fade",
+		);
+		expect(names.indexOf("metro-perimeter")).toBeGreaterThan(
+			names.indexOf("regional-context-fill"),
+		);
+	});
+
+	it("has the contract source ids and no glyphs or third-party tiles", () => {
+		const style = buildStyle(full, {
+			transit: fixtureTransit,
+			shopping: fixtureShopping,
+		});
+		const sources = style.sources ?? {};
+		for (const id of [
+			"lgas",
+			"metro-boundary",
+			"regional-context",
+			"central-city",
+			"central-precincts",
+			"suburbs",
+			"detail",
+			"transit-train",
+			"transit-tram",
+			"transit-bus",
+			"shopping",
+		])
+			expect(sources[id], id).toBeDefined();
+		expect(sources["regional-fade"]).toBeUndefined(); // no canvas in node
+		expect(
+			regionalFadeSource(fixtureMetroBoundary, fixtureRegionalContext),
+		).toBeNull();
+		expect(style.glyphs).toBeUndefined();
+		// the old CBD street source is gone, replaced by the detail set
+		expect(sources.streets).toBeUndefined();
+		expect(sources.stations).toBeUndefined();
+	});
+
+	it("declares the shopping sprite only when the shopping data is in (spec §7.4)", () => {
+		// without data: no sprite — the opening view must not fetch it
+		expect(buildStyle(full).sprite).toBeUndefined();
+		expect(buildStyle(full, { shopping: null }).sprite).toBeUndefined();
+		// with data: the sprite array, the shopping id over its base URL
+		// (Node has no origin — the browser absolutizes, see the helper)
+		const sprite = buildStyle(full, { shopping: fixtureShopping }).sprite;
+		expect(sprite).toEqual([{ id: "shopping", url: "/sprites/shopping" }]);
+		expect(absoluteSpriteUrl("/sprites/shopping")).toBe("/sprites/shopping");
+	});
+
 	it("only suburbs-fill is interactive", () => {
 		expect(interactiveLayerIds).toEqual(["suburbs-fill"]);
 	});
-	it("has no glyphs and the detail source is the contract's shape", () => {
-		const style = buildStyle(full);
-		expect(style.glyphs).toBeUndefined();
-		expect(style.sources?.detail).toEqual({ type: "vector", tiles: ["urbanica-tiles://detail/{z}/{x}/{y}.pbf"], minzoom: 14, maxzoom: 15, bounds: tiles.bounds });
+});
+
+describe("fail-closed layers", () => {
+	const base: MapData = {
+		...emptyHierarchy(),
+		suburbs: sampleSuburbs,
+		regionalContext: null,
+		water: null,
+		parks: null,
+		detailTiles: null,
+		standIn: {
+			suburbs: false,
+			water: false,
+			parks: false,
+		},
+	};
+
+	it("omits every geographic layer while the hierarchy is in flight", () => {
+		const names = ids(base);
+		const sources = Object.keys(buildStyle(base).sources ?? {}).sort();
+		expect(sources).toEqual(["suburbs"]);
+		for (const id of [
+			"lgas-fill",
+			"metro-perimeter",
+			"regional-context-fill",
+			"central-city-outline",
+			"central-precincts-fill",
+			"detail-highway",
+			"detail-stop-station",
+			"transit-train-line",
+		])
+			expect(names).not.toContain(id);
+		expect(names.at(-1)).toBe("suburbs-selected-outline");
+	});
+
+	it.each([
+		["lgas", "lgas-fill", "lgas", []],
+		["metroBoundary", "metro-perimeter", "metro-boundary", []],
+		["centralCity", "central-city-outline", "central-city", []],
+		["centralPrecincts", "central-precincts-fill", "central-precincts", ["central-precincts-outline"]],
+		["detailTiles", "detail-minor", "detail", []],
+	] as const)(
+		"adds only %s when just that dataset arrives",
+		(key, layerId, sourceId, extraOwn) => {
+			const style = buildStyle({ ...base, [key]: full[key] }, allTransit);
+			expect(style.layers.map((l) => l.id)).toContain(layerId);
+			expect(style.sources?.[sourceId]).toBeDefined();
+			const own = new Set<string>([layerId, ...extraOwn]);
+			for (const other of ([
+				"lgas-fill",
+				"metro-perimeter",
+				"central-city-outline",
+				"central-precincts-outline",
+				"detail-minor",
+			] as string[]))
+				if (!own.has(other))
+					expect(style.layers.map((l) => l.id)).not.toContain(other);
+		},
+	);
+
+	it("uses the theme tokens for the new paint", () => {
+		const style = buildStyle(full, allTransit);
+		const paint = (id: string, prop: string) => {
+			const layer = style.layers.find((l) => l.id === id);
+			return layer?.paint?.[prop as never];
+		};
+		expect(paint("metro-perimeter", "line-color")).toBe(theme.perimeter);
+		expect(paint("lgas-outline", "line-color")).toBe(theme.lgaOutline);
+		expect(paint("regional-context-fill", "fill-color")).toBe(
+			theme.regionalLand,
+		);
+		expect(paint("central-city-outline", "line-color")).toBe(theme.centralCity);
+		expect(paint("central-city-fill", "fill-color")).toBe(
+			theme.centralCityFill,
+		);
+		expect(paint("background", "background-color")).toBe(theme.canvas);
+		expect(paint("suburbs-fill", "fill-color")).toBe(theme.land);
+		expect(paint("detail-park", "fill-color")).toBe(theme.detailPark);
+		expect(paint("detail-highway-casing", "line-color")).toBe(
+			theme.detailFreewayCasing,
+		);
+		expect(paint("detail-highway", "line-color")).toBe(theme.detailRoadLine);
+		expect(paint("transit-tram-line", "line-color")).toBe(theme.transitTram);
+		expect(paint("transit-bus-line", "line-opacity")).toBe(0.55);
 	});
 });
 
-describe("every layer references a registered source (regression: PR #37)", () => {
-	const orphanLayers = (data: MapData, busRoutes: boolean) => {
-		const style = buildStyle(data, { busRoutes });
-		const sources = new Set(Object.keys(style.sources ?? {}));
-		return style.layers.filter((l) => l.type !== "background" && !sources.has((l as { source?: string }).source ?? "")).map((l) => l.id);
-	};
-	it("for the full style, with and without buses", () => {
-		expect(orphanLayers(full, true)).toEqual([]);
-		expect(orphanLayers(full, false)).toEqual([]);
+describe("the detail tile source (CONTRACTS-DETAIL §1, §4)", () => {
+	it("is a bounded vector source through the urbanica-tiles protocol", () => {
+		const source = buildStyle(full).sources?.[detailSourceId];
+		expect(source).toBeDefined();
+		expect(source?.type).toBe("vector");
+		if (source?.type !== "vector") return;
+		expect(source.tiles).toEqual(["urbanica-tiles://{z}/{x}/{y}"]);
+		expect(source.bounds).toEqual(fixtureDetailTiles.bounds);
+		expect(source.minzoom).toBe(14);
+		// zoom 16 is the overzoom of the zoom-15 tiles, so maxzoom stays 15
+		expect(source.maxzoom).toBe(15);
+		// the exported source builder agrees with what the style registered
+		expect(detailSource(fixtureDetailTiles)).toEqual(source);
 	});
-	it("for every combination of the datasets", () => {
-		const keys = ["water", "parks", "suburbs", "lgas", "metroBoundary", "centralCity", "centralPrecincts", "detailTiles"] as const;
+
+	it("brings every detail layer in together — no metadata, no layers", () => {
+		const without = ids({ ...full, detailTiles: null });
+		for (const id of [
+			"detail-park",
+			"detail-water",
+			"detail-highway-casing",
+			"detail-minor",
+			"detail-lane",
+			"detail-path",
+			"detail-rail",
+			"detail-tram-track",
+			"detail-stop-bus",
+			"detail-stop-tram",
+			"detail-stop-station",
+		])
+			expect(without, id).not.toContain(id);
+		expect(buildStyle({ ...full, detailTiles: null }).sources?.detail).toBeUndefined();
+	});
+
+	it("the detail layers carry the tiles' source layers", () => {
+		const style = buildStyle(full);
+		const sourceLayer = (id: string) =>
+			(style.layers.find((l) => l.id === id) as { "source-layer"?: string })[
+				"source-layer"
+			];
+		expect(sourceLayer("detail-minor")).toBe("roads");
+		expect(sourceLayer("detail-park")).toBe("landuse");
+		expect(sourceLayer("detail-water")).toBe("water");
+		expect(sourceLayer("detail-stop-station")).toBe("pois");
+	});
+});
+
+describe("the transit line sources (CONTRACTS-DETAIL §3, §4)", () => {
+	it("each network's layers arrive only with its own file", () => {
+		// only the train file: train layers, no tram, no bus
+		let style = buildStyle(full, { transit: { ...emptyTransit(), train: fixtureTransit.train } });
+		expect(style.layers.map((l) => l.id)).toEqual(
+			layerOrder({ detail: true, transit: { train: true } }),
+		);
+		expect(style.sources?.["transit-train"]).toBeDefined();
+		expect(style.sources?.["transit-tram"]).toBeUndefined();
+		expect(style.sources?.["transit-bus"]).toBeUndefined();
+
+		// no transit data at all: not one transit layer, whatever the zoom
+		style = buildStyle(full);
+		for (const layer of [
+			transitBusLineLayer,
+			transitTramLineLayer,
+			...transitTrainLayers,
+		])
+			expect(style.layers.map((l) => l.id), layer.id).not.toContain(layer.id);
+	});
+
+	it("the train layers read each line's own colour", () => {
+		const style = buildStyle(full, allTransit);
+		const line = style.layers.find((l) => l.id === "transit-train-line");
+		if (line?.type !== "line") throw new Error("train line layer missing");
+		expect(line.paint?.["line-color"]).toEqual(["get", "colour"]);
+		expect(line.minzoom).toBe(11);
+	});
+});
+
+describe("overlay groups (CONTRACTS-DETAIL §9)", () => {
+	const overlays = (over: Partial<Overlays>): Overlays => ({
+		streets: true,
+		transit: true,
+		bus: true,
+		shopping: true,
+		landmarks: true,
+		parks: true,
+		taxi: true,
+		...over,
+	});
+
+	const visibility = (style: ReturnType<typeof buildStyle>, id: string) => {
+		const layer = style.layers.find((l) => l.id === id);
+		if (!layer) throw new Error(`layer ${id} missing`);
+		const layout = layer.layout as { visibility?: string } | undefined;
+		return layout?.visibility ?? "visible";
+	};
+
+	it("every group's layers are visible when every flag is on", () => {
+		const style = buildStyle(full, { ...allTransit, overlays: overlays({}) });
+		for (const layer of style.layers) {
+			const layout = layer.layout as { visibility?: string } | undefined;
+			expect(layout?.visibility ?? "visible", layer.id).toBe("visible");
+		}
+	});
+
+	it.each(Object.keys(OVERLAY_LAYERS) as (keyof typeof OVERLAY_LAYERS)[])(
+		"switching %s off hides exactly its layers",
+		(group) => {
+			const style = buildStyle(full, {
+				...allTransit,
+				shopping: fixtureShopping,
+				overlays: overlays({ [group]: false }),
+			});
+			const hidden = hiddenLayerIds(overlays({ [group]: false }));
+			for (const layer of style.layers) {
+				const expected = hidden.has(layer.id) ? "none" : "visible";
+				expect(visibility(style, layer.id), `${group} off: ${layer.id}`).toBe(
+					expected,
+				);
+			}
+			// the layers still exist with their sources — hidden, not removed
+			for (const id of OVERLAY_LAYERS[group])
+				expect(style.layers.map((l) => l.id), id).toContain(id);
+		},
+	);
+
+	it("the bus sub-toggle hides the bus line and the bus stops, not the trains", () => {
+		const style = buildStyle(full, {
+			...allTransit,
+			overlays: overlays({ bus: false }),
+		});
+		expect(visibility(style, "transit-bus-line")).toBe("none");
+		expect(visibility(style, "detail-stop-bus")).toBe("none");
+		expect(visibility(style, "transit-train-line")).toBe("visible");
+		expect(visibility(style, "detail-stop-station")).toBe("visible");
+	});
+
+	it("the bus sub-toggle follows its parent group: transit off hides the bus layers too (C-5)", () => {
+		const flags = overlays({ transit: false, bus: true });
+		const style = buildStyle(full, { ...allTransit, overlays: flags });
+		// the bus layers hide with either flag off (§9 sub-toggle semantics)
+		expect(visibility(style, "transit-bus-line")).toBe("none");
+		expect(visibility(style, "detail-stop-bus")).toBe("none");
+		// the parent group's own layers hide exactly as before
+		expect(visibility(style, "detail-stop-station")).toBe("none");
+		expect(visibility(style, "transit-train-line")).toBe("none");
+		// hiddenLayerIds is pure: the hidden set carries the bus layers, the
+		// store's bus flag survives untouched, and the bus group is exactly
+		// the line and the stops
+		const hidden = hiddenLayerIds(flags);
+		expect([...OVERLAY_LAYERS.bus]).toEqual([
+			"transit-bus-line",
+			"detail-stop-bus",
+		]);
+		for (const id of OVERLAY_LAYERS.bus) expect(hidden, id).toContain(id);
+		expect(flags.bus).toBe(true);
+	});
+
+	it("detail-water is a base layer: no group hides it", () => {
+		const everythingOff = overlays({
+			streets: false,
+			transit: false,
+			bus: false,
+			shopping: false,
+			landmarks: false,
+			parks: false,
+			taxi: false,
+		});
+		const style = buildStyle(full, { ...allTransit, overlays: everythingOff });
+		expect(visibility(style, "detail-water")).toBe("visible");
+	});
+});
+
+describe("the overview renders before the localities stream in", () => {
+	it("omits every suburbs layer (and source) while suburbs is null", () => {
+		const style = buildStyle({ ...full, suburbs: null }, allTransit);
+		const names = style.layers.map((l) => l.id);
+		expect(names).not.toContain("suburbs-fill");
+		expect(names).not.toContain("suburbs-selected-outline");
+		expect(style.sources?.suburbs).toBeUndefined();
+		for (const id of ["lgas-fill", "metro-perimeter", "regional-context-fill"])
+			expect(names).toContain(id);
+		/* with localities absent, the last layer is the picked council's
+		   outline (owner request, PR #86) — the suburbs' selected outline needs
+		   suburbs */
+		expect(names.at(-1)).toBe("lgas-selected-outline");
+	});
+});
+
+/**
+ * Round-2 regression (orchestrator/VISUAL-FIDELITY-ROUND.md §1): PR #37
+ * added the water and parks LAYERS to buildStyle() but never registered
+ * their SOURCES, so MapLibre rejected the diffed style ("layers[8]: source
+ * "water" not found") and the whole update aborted — the bays, every park,
+ * the regional context and the station dots stopped rendering. Every layer
+ * must reference a source of its own style, whatever subset has arrived.
+ */
+describe("every layer references a registered source (regression: PR #37)", () => {
+	const layerIds = (data: MapData, transit: TransitData = emptyTransit()) =>
+		buildStyle(data, { transit }).layers.map((l) => l.id);
+	/** layers whose `source` is not in the style's sources */
+	const sourceOf = (layer: LayerSpecification): string | undefined =>
+		"source" in layer ? layer.source : undefined;
+	const orphanLayers = (
+		data: MapData,
+		transit: TransitData = emptyTransit(),
+		shopping: FeatureCollection | null = null,
+	) => {
+		const style = buildStyle(data, { transit, shopping });
+		const sources = new Set(Object.keys(style.sources ?? {}));
+		return style.layers
+			.filter(
+				(layer) =>
+					layer.type !== "background" && !sources.has(sourceOf(layer) ?? ""),
+			)
+			.map((layer) => `${layer.id} → ${sourceOf(layer)}`);
+	};
+
+	it("registers a source for every layer of the full style", () => {
+		expect(full.water).not.toBeNull();
+		expect(full.parks?.features.length).toBeGreaterThan(0);
+		expect(full.regionalContext?.features.length).toBeGreaterThan(0);
+		expect(orphanLayers(full, fixtureTransit)).toEqual([]);
+		expect(orphanLayers(full, fixtureTransit, fixtureShopping)).toEqual([]);
+		const sources = Object.keys(buildStyle(full, allTransit).sources ?? {}).sort();
+		expect(sources).toEqual(
+			[
+				"central-city",
+				"central-precincts",
+				"detail",
+				"lgas",
+				"metro-boundary",
+				"parks",
+				"regional-context",
+				"suburbs",
+				"transit-bus",
+				"transit-tram",
+				"transit-train",
+				"water",
+			].sort(),
+		);
+	});
+
+	it("paints water, parks and the regional context when their data is present", () => {
+		for (const id of [
+			"water-fill",
+			"water-line",
+			"parks-fill",
+			"regional-context-fill",
+			"regional-context-outline",
+		])
+			expect(layerIds(full), id).toContain(id);
+		const style = buildStyle(full);
+		expect(style.sources?.water?.type).toBe("geojson");
+		expect(style.sources?.parks?.type).toBe("geojson");
+		const layer = (id: string) => {
+			const found = style.layers.find((l) => l.id === id);
+			if (!found) throw new Error(`layer ${id} missing`);
+			return found;
+		};
+		expect(sourceOf(layer("water-fill"))).toBe("water");
+		expect(sourceOf(layer("parks-fill"))).toBe("parks");
+	});
+
+	it.each([
+		["water", ["water-fill", "water-line"], "water"],
+		["parks", ["parks-fill"], "parks"],
+		["detailTiles", ["detail-park", "detail-minor", "detail-stop-station"], "detail"],
+		[
+			"regionalContext",
+			["regional-context-fill", "regional-context-outline"],
+			"regional-context",
+		],
+	] as const)(
+		"adds %s together with its source when just that dataset arrives",
+		(key, layers, sourceId) => {
+			const data: MapData = {
+				...emptyHierarchy(),
+				suburbs: null,
+				regionalContext: null,
+				water: null,
+				parks: null,
+				detailTiles: null,
+				standIn: {
+					suburbs: false,
+					water: false,
+					parks: false,
+				},
+				[key]: full[key],
+			};
+			expect(orphanLayers(data)).toEqual([]);
+			const style = buildStyle(data);
+			expect(style.sources?.[sourceId]).toBeDefined();
+			for (const id of layers)
+				expect(
+					style.layers.map((l) => l.id),
+					id,
+				).toContain(id);
+		},
+	);
+
+	it("omits the water and parks layers AND sources together while the scenery is in flight", () => {
+		const style = buildStyle({ ...full, water: null, parks: null });
+		expect(style.layers.map((l) => l.id)).not.toContain("water-fill");
+		expect(style.layers.map((l) => l.id)).not.toContain("parks-fill");
+		expect(style.sources?.water).toBeUndefined();
+		expect(style.sources?.parks).toBeUndefined();
+		expect(orphanLayers({ ...full, water: null, parks: null })).toEqual([]);
+	});
+
+	it("never leaves an orphan layer for any combination of the datasets", () => {
+		const keys = [
+			"water",
+			"parks",
+			"regionalContext",
+			"suburbs",
+			"lgas",
+			"metroBoundary",
+			"centralCity",
+			"centralPrecincts",
+			"detailTiles",
+		] as const;
 		for (let mask = 0; mask < 1 << keys.length; mask++) {
 			const data: MapData = { ...full };
-			keys.forEach((key, bit) => { if (!(mask & (1 << bit))) data[key] = null; });
-			for (const busRoutes of [true, false]) expect(orphanLayers(data, busRoutes), `mask ${mask} bus ${busRoutes}`).toEqual([]);
+			keys.forEach((key, bit) => {
+				if (!(mask & (1 << bit))) data[key] = null;
+			});
+			expect(
+				orphanLayers(data),
+				`datasets present: ${keys.filter((_, bit) => mask & (1 << bit)).join(", ") || "none"}`,
+			).toEqual([]);
+		}
+		// the same sweep across the three transit files and the shopping
+		// index (data and layers appear together, but the sweep proves it)
+		for (let mask = 0; mask < 16; mask++) {
+			const transit: TransitData = {
+				train: mask & 1 ? fixtureTransit.train : null,
+				tram: mask & 2 ? fixtureTransit.tram : null,
+				bus: mask & 4 ? fixtureTransit.bus : null,
+			};
+			const shopping = mask & 8 ? fixtureShopping : null;
+			expect(
+				orphanLayers(full, transit, shopping),
+				`transit/shopping mask ${mask}`,
+			).toEqual([]);
 		}
 	});
-	it("adds each detail group together with the source when the tiles arrive", () => {
-		const style = buildStyle({ ...base, detailTiles: tiles });
-		expect(style.sources?.detail).toBeDefined();
-		for (const id of ["detail-water-fill", "detail-street-fill", "detail-railway-line", "detail-station-dot", "detail-shopping-pin"]) expect(style.layers.map((l) => l.id)).toContain(id);
-		expect(Object.keys(style.sources ?? {})).toEqual(["detail"]);
-	});
-	it("omits the detail source and layers together while detail.json is missing", () => {
-		const style = buildStyle(base);
-		expect(style.sources?.detail).toBeUndefined();
-		expect(style.layers.some((l) => l.id.startsWith("detail-"))).toBe(false);
-	});
-});
 
-describe("bus routes (CONTRACTS-DETAIL §8)", () => {
-	it("draw bus layers and source only while the switch is on", () => {
-		expect(ids(full, true)).toContain("transit-bus-line");
-		expect(buildStyle(full, { busRoutes: true }).sources?.["transit-bus"]).toBeDefined();
-		expect(ids(full, false)).not.toContain("transit-bus-line");
-		expect(buildStyle(full, { busRoutes: false }).sources?.["transit-bus"]).toBeUndefined();
-		expect(buildStyle(full).layers.map((l) => l.id)).not.toContain("transit-bus-line");
-		expect(ids(full, false)).toEqual(expect.arrayContaining(["transit-train-metro", "transit-train-vline", "transit-tram-line"]));
-	});
-	it("draw nothing for a mode whose file has not loaded", () => {
-		const style = buildStyle({ ...base, transit: { train: fullTransit.train, tram: null, bus: fullTransit.bus } }, { busRoutes: true });
-		expect(style.layers.map((l) => l.id)).toEqual(["background", "transit-train-metro", "transit-train-vline", "transit-bus-line"]);
-		expect(Object.keys(style.sources ?? {})).toEqual(["transit-train", "transit-bus"]);
-	});
-});
-
-describe("thresholds equal the contract's (CONTRACTS-DETAIL §6)", () => {
-	it.each([
-		["detail-water-fill", 14], ["detail-parks-fill", 14], ["detail-waterway-line", 14],
-		["detail-freeway-fill", 14], ["detail-arterial-fill", 14], ["detail-street-fill", 14], ["detail-lane-fill", 14], ["detail-footpath-line", 15],
-		["detail-railway-line", 14], ["detail-tram-line", 14],
-		["detail-station-dot", 14], ["detail-tram-stop-dot", 15], ["detail-bus-stop-dot", 15], ["detail-taxi-rank-dot", 16],
-		["detail-landmark-dot", 14],
-		["detail-shopping-pin", 15], ["detail-fruit-veg-dot", 16], ["detail-supermarket-dot", 16],
-		["transit-train-metro", 11], ["transit-train-vline", 11], ["transit-tram-line", 12.5], ["transit-bus-line", 14.5],
-	])("%s draws from zoom %s", (id, minzoom) => {
-		expect(layer(full, id).minzoom).toBe(minzoom);
-	});
-	it("reads each layer from its own tile layer", () => {
-		expect((layer(full, "detail-station-dot") as { "source-layer"?: string })["source-layer"]).toBe("stops");
-		expect((layer(full, "detail-shopping-pin") as { "source-layer"?: string })["source-layer"]).toBe("shopping");
-		expect((layer(full, "detail-landmark-dot") as { "source-layer"?: string })["source-layer"]).toBe("landmarks");
-	});
-	it("omits a layer whose tile layer the set does not carry", () => {
-		const names = ids({ ...full, detailTiles: { ...tiles, layers: ["roads"] } });
-		expect(names).toContain("detail-street-fill");
-		expect(names).not.toContain("detail-station-dot");
-		expect(names).not.toContain("detail-water-fill");
-	});
-});
-
-describe("the road hierarchy at zoom 15 (§7.2 gate)", () => {
-	const width = (id: string, zoom: number) => {
-		const paint = layer(full, id).paint as Record<string, unknown>;
-		return evalZoomInterp(paint["line-width"] as never, zoom);
-	};
-	it("a freeway is wider than a street and a street wider than a lane, casings included", () => {
-		for (const zoom of [14, 15, 15.5, 16]) {
-			expect(width("detail-freeway-fill", zoom)).toBeGreaterThan(width("detail-street-fill", zoom));
-			expect(width("detail-street-fill", zoom)).toBeGreaterThan(width("detail-lane-fill", zoom));
-			expect(width("detail-freeway-casing", zoom)).toBeGreaterThan(width("detail-street-casing", zoom));
-		}
-	});
-	it("uses the §7.2 widths at 14 and 15.5", () => {
-		expect([width("detail-freeway-fill", 14), width("detail-freeway-fill", 15.5)]).toEqual([3.5, 8]);
-		expect([width("detail-arterial-fill", 14), width("detail-arterial-fill", 15.5)]).toEqual([2.5, 6]);
-		expect([width("detail-street-fill", 14), width("detail-street-fill", 15.5)]).toEqual([1, 4.5]);
-		expect([width("detail-lane-fill", 14), width("detail-lane-fill", 15.5)]).toEqual([0.5, 1.8]);
-		expect(width("detail-footpath-line", 15.5)).toBeCloseTo(1.2, 9);
-	});
-	it("paints with the §7.1 tokens and dashes what the contract dashes", () => {
-		const paint = (id: string) => layer(full, id).paint as Record<string, unknown>;
-		expect(paint("detail-freeway-fill")["line-color"]).toBe(theme.freeway);
-		expect(paint("detail-arterial-casing")["line-color"]).toBe(theme.arterialCasing);
-		expect(paint("detail-railway-line")["line-color"]).toBe(theme.railway);
-		expect(paint("detail-footpath-line")["line-dasharray"]).toBeDefined();
-		expect(paint("transit-train-vline")["line-dasharray"]).toBeDefined();
-		expect(paint("transit-train-metro")["line-dasharray"]).toBeUndefined();
-		// §7: the §7.1 opacity times a fade that is 1 up to 13.5 and 0 at 15
-		const opacity = (id: string, zoom: number) => evalZoomInterp(paint(id)["line-opacity"] as never, zoom);
-		expect(opacity("transit-train-metro", 12)).toBe(0.38);
-		expect(opacity("transit-train-metro", 13.5)).toBe(0.38);
-		expect(opacity("transit-tram-line", 12)).toBe(0.45);
-		// bus lines do not fade (contract correction, 27e0b22): 0.45 throughout
-		expect(opacity("transit-bus-line", 12)).toBe(0.45);
-		expect(opacity("transit-bus-line", 14.75)).toBe(0.45);
-		expect(opacity("transit-bus-line", 16)).toBe(0.45);
-		expect(opacity("transit-train-metro", 15)).toBe(0);
-		expect(opacity("transit-tram-line", 14.25)).toBeCloseTo(0.225, 9);
+	it("fills MultiPolygon water too — Port Phillip Bay ships as a MultiPolygon", () => {
+		const fill = buildStyle(full).layers.find((l) => l.id === "water-fill");
+		const filter = (fill && "filter" in fill
+			? fill.filter
+			: undefined) as unknown as [string, unknown, string[], boolean, boolean];
+		expect(filter[0]).toBe("match");
+		expect(filter[2]).toEqual([...waterFillGeometryTypes]);
+		expect(filter[2]).toContain("MultiPolygon");
+		expect(filter[2]).toContain("Polygon");
+		expect(filter[3]).toBe(true);
+		expect(filter[4]).toBe(false);
 	});
 });

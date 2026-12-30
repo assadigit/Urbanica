@@ -69,6 +69,25 @@ const KINDS = [
   "university",
   "arts_centre",
   "gallery",
+  // the round's full landmark vocabulary (CONTRACTS-DETAIL §2, the tile
+  // set's pois kinds): these carry the placeFallback glyph in the UI
+  // (searchIndex.ts kindIconName) — added when the round's tile schema
+  // replaced the pre-v1.3 curated classes
+  "theatre",
+  "memorial",
+  "college",
+  "townhall",
+  "bus_station",
+  "ferry_terminal",
+  "aerodrome",
+  "winery",
+  "landmark",
+  "lighthouse",
+  "botanical_garden",
+  "casino",
+  "conference_centre",
+  "exhibition_centre",
+  "aquarium",
   "park",
   "river",
   "canal",
@@ -78,7 +97,17 @@ const KINDS = [
 const KIND_INDEX = new Map(KINDS.map((kind, i) => [kind, i]));
 /** The road kinds the map labels (lanes and footpaths are never labelled, so their names are not visibly present). */
 const STREET_KINDS = ["freeway", "arterial", "street"];
-const STOP_KINDS = new Set(["station", "tram_stop", "taxi_rank", ...(includeBusStops ? ["bus_stop"] : [])]);
+/** The round's tile `kind` (CONTRACTS-DETAIL §1) → the index's street kind. */
+const ROAD_KIND = { highway: "freeway", major_road: "arterial", minor_road: "street" };
+/** `minor_road` kinds the map draws as lanes or alleys (B's street filter,
+ * contract §4): never labelled, so never searchable. */
+const LANE_KIND_DETAILS = new Set(["service", "alley", "laneway", "parking_aisle", "driveway"]);
+/** The pois `kind` (contract §1–§2) that pass into the index unchanged. */
+const POI_KIND_PASSTHROUGH = new Set([
+  "station", "tram_stop", "taxi",
+  ...KINDS.filter((kind) => !["river", "canal", "basin", "water", "park", "taxi_rank", "bus_stop", "supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg"].includes(kind)),
+]);
+/** The round's pois shop kinds are NOT read from the tiles: the affordable-shopping layer draws shopping.json (contract §2), so the index reads that file — see the shopping block below. */
 
 /**
  * Names normalize case, hyphen spacing and runs of spaces, so
@@ -211,7 +240,9 @@ for (const file of tileFiles) {
     const scale = metresPerUnit(z);
     for (let i = 0; i < roads.length; i++) {
       const p = roads.feature(i).properties;
-      if (!p.name || !STREET_KINDS.includes(p.kind)) continue;
+      if (!p.name || ROAD_KIND[p.kind] === undefined) continue;
+      if (p.kind === "minor_road" && LANE_KIND_DETAILS.has(p.kind_detail)) continue; // a lane or alley, never labelled
+      p.kind = ROAD_KIND[p.kind];
       const lines = roads.feature(i).loadGeometry();
       let units = 0;
       let longest = -1;
@@ -247,7 +278,9 @@ for (const file of tileFiles) {
     }
     for (let i = 0; i < roads.length; i++) {
       const p = roads.feature(i).properties;
-      if (!p.name || !STREET_KINDS.includes(p.kind)) continue;
+      if (!p.name || ROAD_KIND[p.kind] === undefined) continue;
+      if (p.kind === "minor_road" && LANE_KIND_DETAILS.has(p.kind_detail)) continue;
+      p.kind = ROAD_KIND[p.kind];
       const lines = roads.feature(i).loadGeometry();
       const street = streets.get(norm(p.name));
       if (!street) continue;
@@ -263,34 +296,19 @@ for (const file of tileFiles) {
     }
   }
 
-  // places: points (stops, landmarks, shopping) and water polygons
-  const stops = tile.layers.stops;
-  if (stops) {
-    for (let i = 0; i < stops.length; i++) {
-      const p = stops.feature(i).properties;
-      if (!p.name || !STOP_KINDS.has(p.kind)) continue;
-      const pt = stops.feature(i).loadGeometry()[0][0];
-      const [lng, lat] = tileToLngLat(z, x, y, pt.x, pt.y, stops.extent);
-      seePlace(p.kind, p.name, lng, lat);
-    }
-  }
-  const landmarks = tile.layers.landmarks;
-  if (landmarks) {
-    for (let i = 0; i < landmarks.length; i++) {
-      const p = landmarks.feature(i).properties;
-      if (!p.name) continue;
-      const pt = landmarks.feature(i).loadGeometry()[0][0];
-      const [lng, lat] = tileToLngLat(z, x, y, pt.x, pt.y, landmarks.extent);
-      seePlace(p.class, p.name, lng, lat);
-    }
-  }
-  const shopping = tile.layers.shopping;
-  if (shopping) {
-    for (let i = 0; i < shopping.length; i++) {
-      const p = shopping.feature(i).properties;
-      const pt = shopping.feature(i).loadGeometry()[0][0];
-      const [lng, lat] = tileToLngLat(z, x, y, pt.x, pt.y, shopping.extent);
-      seePlace(p.kind, p.name, lng, lat, p.brand);
+  // places: the pois layer (stops and landmarks — the round's tile schema,
+  // contract §1: one layer, `kind` + `name`). The affordable-shopping layer
+  // draws shopping.json, so its entries come from that file below, not from
+  // the tile shop kinds.
+  const pois = tile.layers.pois;
+  if (pois) {
+    for (let i = 0; i < pois.length; i++) {
+      const p = pois.feature(i).properties;
+      if (!p.name) continue; // unnamed bus stops and taxi ranks are not searchable
+      if (p.kind === "bus_stop" ? !includeBusStops : !POI_KIND_PASSTHROUGH.has(p.kind)) continue;
+      const pt = pois.feature(i).loadGeometry()[0][0];
+      const [lng, lat] = tileToLngLat(z, x, y, pt.x, pt.y, pois.extent);
+      seePlace(p.kind === "taxi" ? "taxi_rank" : p.kind, p.name, lng, lat);
     }
   }
   const water = tile.layers.water;
@@ -298,6 +316,9 @@ for (const file of tileFiles) {
     for (let i = 0; i < water.length; i++) {
       const p = water.feature(i).properties;
       if (!p.name) continue;
+      // the round's water vocabulary (contract §1: stream, water, drain, river,
+      // …) onto the index's four (§14) — an unmapped kind is generic water
+      p.kind = ({ river: "river", stream: "river", canal: "canal", drain: "canal", basin: "basin" })[p.kind] ?? "water";
       const ring = water.feature(i).loadGeometry()[0];
       let sx = 0;
       let sy = 0;
@@ -321,6 +342,34 @@ for (const file of tileFiles) {
   }
 }
 log(`street names: ${streets.size}; places: ${places.size}; tile water names: ${tileWater.size}`);
+
+// ---- affordable shopping: shopping.json (the layer the map draws) -------------
+// The shopping layer's data is the curated index (contract §2), not the raw
+// tile shop kinds — so the search index reads the same file. Category → the
+// index's shopping kind (§14); the chain, when one exists, is the brand.
+const SHOPPING_CATEGORY_KIND = {
+  "major supermarket": "supermarket",
+  "other supermarket": "supermarket",
+  "other supermarket chain": "supermarket",
+  "discount supermarket": "supermarket",
+  "ethnic supermarket": "supermarket",
+  "wholesale club": "supermarket",
+  "discount pharmacy": "chemist",
+  "fruit and vegetable shop": "fruit_veg",
+  market: "market",
+  "op shop / second-hand": "op_shop",
+  "discount department store": "discount_chain",
+  "discount variety store": "discount_chain",
+};
+{
+  const index = readJson("public/data/shopping.json");
+  for (const store of index.stores) {
+    const kind = SHOPPING_CATEGORY_KIND[store.category];
+    if (!kind) continue; // an uncategorized place is not on the map's shopping layer
+    seePlace(kind, store.name, store.lng, store.lat, store.chain || undefined);
+  }
+  log(`shopping.json places: ${index.stores.length}`);
+}
 
 // ---- streets: one entry per name, anchored at the top cluster ----------------
 // Points are sorted by longitude, then latitude; each joins the nearest
@@ -380,8 +429,42 @@ const collectPolygons = (file, skip) => {
   }
   return byName;
 };
+// The map's data reach: the detail bbox (contract §1) union the metro
+// coverage, plus one fringe tile. The Vicmap water and parks products reach
+// beyond the metropolitan coverage (creeks and reservoirs in Mitchell Shire
+// and the Yarra Ranges); a name outside the reach is not on the map and not
+// searchable.
+const reach = (() => {
+  const coverage = readJson("public/data/metro-boundary.geojson").features[0].geometry;
+  let south = 90;
+  let north = -90;
+  let west = 180;
+  let east = -180;
+  const walkB = (coords) => {
+    for (const c of coords) {
+      if (Array.isArray(c[0])) walkB(c);
+      else {
+        if (c[0] < west) west = c[0];
+        if (c[0] > east) east = c[0];
+        if (c[1] < south) south = c[1];
+        if (c[1] > north) north = c[1];
+      }
+    }
+  };
+  walkB(coverage.coordinates);
+  const [dWest, dSouth, dEast, dNorth] = readJson("public/data/detail.json").bounds;
+  const FRINGE = 0.03; // one zoom-14 tile
+  return (lng, lat) =>
+    lng >= Math.min(west, dWest - FRINGE) && lng <= Math.max(east, dEast + FRINGE) &&
+    lat >= Math.min(south, dSouth - FRINGE) && lat <= Math.max(north, dNorth + FRINGE);
+})();
 const parks = collectPolygons("public/data/parks.geojson");
 const bays = collectPolygons("public/data/water.geojson", new Set(tileWater.keys()));
+for (const [byName, what] of [[parks, "parks"], [bays, "water names"]]) {
+  const before = byName.size;
+  for (const [key, entry] of byName) if (!reach(entry.lng, entry.lat)) byName.delete(key);
+  if (byName.size !== before) log(`${what} outside the map's reach dropped: ${before - byName.size}`);
+}
 log(`parks: ${parks.size}; water names added from water.geojson: ${bays.size}`);
 
 // ---- near: the suburb each anchor lies in ------------------------------------

@@ -38,6 +38,16 @@ describe("Methodology", () => {
 		expect(container.textContent).not.toMatch(/suburb/i);
 	});
 
+	it("states where the map-detail data comes from and how often it is rebuilt (map-detail round)", () => {
+		const { container, getByRole } = render(<Methodology generatedAt={null} localities={546} covered />);
+		fireEvent.click(getByRole("button", { name: "Data & methodology" }));
+		expect(container.textContent).toContain("Urbanica's own map tiles, built from OpenStreetMap");
+		expect(container.textContent).toContain("Department of Transport and Planning's GTFS Schedule (CC BY 4.0)");
+		expect(container.textContent).toContain("about four times a year");
+		/* still no "suburb" anywhere in the methodology */
+		expect(container.textContent).not.toMatch(/suburb/i);
+	});
+
 	it("shows the build date only when metadata.json provided one", () => {
 		const dated = render(<Methodology generatedAt="29 December 2026" localities={546} covered />);
 		fireEvent.click(dated.getByRole("button", { name: "Data & methodology" }));

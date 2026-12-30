@@ -111,3 +111,16 @@ describe("rent", () => {
 	});
 });
 
+describe("street tiles (retired by the detail set)", () => {
+	/**
+	 * The CBD-only street set retired with the detail tiles (PR #73); the
+	 * retirement must stay clean — the whole `public/data/streets/` tree is
+	 * gone, not half-deleted — and the constant itself retired with A's
+	 * Session-4 REQUEST (tests/data/ has no reader left). Street-detail
+	 * coverage lives in the detail gates of tests/e2e/detail.e2e.ts
+	 * (CONTRACTS-DETAIL §1/§7).
+	 */
+	it("the retired set stays fully retired", () => {
+		expect(existsSync(file("public/data/streets")), "no half-deleted streets tree may ship").toBe(false);
+	});
+});

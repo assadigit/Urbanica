@@ -2,22 +2,15 @@ import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { Chevron } from "../design/Chevron";
 import { PinIcon } from "../design/Pin";
 import { Skyline } from "../design/Skyline";
-import { useTransit } from "../core/store";
 import { t } from "../i18n";
-import { theme } from "../map/theme";
 import { CouncilIndex } from "./CouncilIndex";
-import { SEIFA_BANDS, SEIFA_MISSING_COLOR, useSeifaLayer } from "./seifa";
 import { KeyCentres } from "./KeyCentres";
+import { LayerRows } from "./LayerControl";
 import { Methodology } from "./Methodology";
+import { SEIFA_BANDS, SEIFA_MISSING_COLOR, useSeifaLayer } from "./seifa";
 import type { ScopeData } from "./scope";
 
-/**
- * The shapes a legend swatch can take. The coverage shapes are the
- * geographic-integrity round's (orchestrator/CONTRACTS.md §6); the line,
- * railway, dot and pin shapes are the map-detail round's
- * (orchestrator/CONTRACTS-DETAIL.md §7): a line symbol is drawn as a line,
- * a point as a dot or a pin of the layer's colour.
- */
+
 export type SwatchKind =
 	| "perimeter"
 	| "regional"
@@ -119,37 +112,9 @@ function LegendGroup({ id, title, children }: { id: string; title: string; child
 }
 
 /**
- * The bus-route row (CONTRACTS-DETAIL §8): the bus-line swatch, then the
- * switch that shows or hides the bus lines. One row for one concept — the
- * symbol and the control of the same layer — so the key never says "Bus
- * route" and "Bus routes" twice. A native checkbox: the label text is its
- * accessible name, Space toggles it, and the state lives in the transit
- * store, which Agent B's layers read. Shown at every zoom.
- */
-function BusRoutesRow() {
-	const busRoutes = useTransit((s) => s.busRoutes);
-	const setBusRoutes = useTransit((s) => s.setBusRoutes);
-	return (
-		<li className="u-legend-row u-legend-row-switch" data-entry="bus-route">
-			<Swatch kind="line" color={theme.busLine} weight={1.2} opacity={0.45} />
-			<label className="u-switch-label">
-				<input
-					type="checkbox"
-					className="u-switch"
-					data-testid="bus-routes-switch"
-					checked={busRoutes}
-					onChange={(event) => setBusRoutes(event.target.checked)}
-				/>
-				<span>{t("legend.busRoutes")}</span>
-			</label>
-		</li>
-	);
-}
-
-/**
- * Socio-economic profile layer control: the switch is always in the key
- * (like bus routes); the band rows appear only while the layer is on.
- * Off by default.
+ * Socio-economic profile layer control (main's SEIFA round, kept whole in
+ * the release merge): the switch is always in the key; the band rows
+ * appear only while the layer is on. Off by default.
  */
 function SeifaLegendGroup() {
 	const on = useSeifaLayer((s) => s.on);
@@ -196,135 +161,48 @@ function SeifaLegendGroup() {
 	);
 }
 
-/** Floating compact map key, bottom-right (owner request): roads, transport, stops, places. Collapsed by default on phones. */
+/**
+ * Floating map key, bottom-right (the owner's PR #86 placement): the
+ * map-detail round's overlay control (CONTRACTS-DETAIL §9) — one
+ * tick-untick row per detail layer group, each with its cartographic
+ * swatch (the road hierarchy, the rail/tram/station trio, the shopping
+ * dots and logo tile, the park green, the taxi dot), the bus sub-toggle
+ * inside public transport and the affordable-shopping symbol list. The
+ * rows both switch the layers and explain the symbols, in the tokens the
+ * map paints (tokens.test.ts's mirror). Collapsed by default on phones.
+ *
+ * Beneath the round's rows sits the socio-economic profile group (the
+ * SEIFA round on main, kept whole by the release merge): its own switch
+ * and, while on, the five band rows and the missing-data row. The
+ * pre-v1.3 static symbol groups stay retired (the release merge,
+ * `b70b8e0e`: the round's swatches already explain the symbols the map
+ * paints, and the retired rows described a palette this round replaced).
+ */
 export function MapLegend() {
 	const [open, setOpen] = useState(() => typeof window === "undefined" || window.innerWidth > 768);
 	const bodyId = useId();
-	const halo = theme.stationDotCasing;
 	return (
 		<section className="u-map-legend" data-testid="map-legend" data-open={open}>
 			<button type="button" className="u-map-legend-toggle" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
 				<span>{t("scope.legendLabel")}</span><Chevron className="u-chevron" />
 			</button>
 			<div id={bodyId} className="u-map-legend-body" hidden={!open}>
-			{/* The grouped key. The wrapper is one named group ("Map key");
-			    each group is named by its heading. */}
-			{/* biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls; role="group" is the right semantics for a titled set of legend rows */}
-			<div className="u-legend" role="group" aria-label={t("scope.legendLabel")}>
+				<LayerRows />
 				<SeifaLegendGroup />
-
-				{/* CONTRACTS-DETAIL §6–§7: roads of every kind from zoom 14
-				    (footpaths from 15, dashed). Widths follow §7.2's order
-				    freeway > arterial > street > lane; the casings are the
-				    tokens the map paints. */}
-				<LegendGroup id="roads" title={t("legend.group.roads")}>
-					<LegendRow entry="freeway" swatch={<Swatch kind="line" color={theme.freeway} second={theme.freewayCasing} weight={6} />}>
-						{t("legend.freeway")}
-					</LegendRow>
-					<LegendRow entry="arterial" swatch={<Swatch kind="line" color={theme.arterial} second={theme.arterialCasing} weight={5} />}>
-						{t("legend.arterial")}
-					</LegendRow>
-					<LegendRow entry="street" swatch={<Swatch kind="line" color={theme.street} second={theme.streetCasing} weight={4} />}>
-						{t("legend.street")}
-					</LegendRow>
-					<LegendRow entry="lane" swatch={<Swatch kind="line" color={theme.lane} second={theme.streetCasing} weight={2} />}>
-						{t("legend.lane")}
-					</LegendRow>
-					<LegendRow entry="footpath" swatch={<Swatch kind="line-dashed" color={theme.footpath} weight={2} />}>
-						{t("legend.footpath")}
-					</LegendRow>
-				</LegendGroup>
-
-				{/* The rail of the tiles (railway, tram track) and the
-				    transit lines of the GTFS build. The line swatches
-				    carry the opacities the map paints them with (§7.1:
-				    train 0.55, tram 0.6, bus 0.45 — the same numbers as
-				    TRANSIT_LINE in src/layers/transit/index.ts, which
-				    legendDetail.test.tsx checks) at twice the zoom-12
-				    width, so a 1–2 px line stays legible in the key.
-				    V/Line trains are the train-line colour, dashed
-				    [3, 2] like the map (§3.2). */}
-				<LegendGroup id="transit" title={t("legend.group.transit")}>
-					<LegendRow entry="railway" swatch={<Swatch kind="railway" color={theme.railway} />}>
-						{t("legend.railway")}
-					</LegendRow>
-					<LegendRow entry="tram-track" swatch={<Swatch kind="line" color={theme.tramTrack} weight={2} />}>
-						{t("legend.tramTrack")}
-					</LegendRow>
-					<LegendRow entry="train-line" swatch={<Swatch kind="line" color={theme.trainLine} weight={1.6} opacity={0.38} />}>
-						{t("legend.trainLine")}
-					</LegendRow>
-					<LegendRow entry="vline" swatch={<Swatch kind="line-dashed" color={theme.trainLine} weight={1.6} opacity={0.38} />}>
-						{t("legend.vline")}
-					</LegendRow>
-					<LegendRow entry="tram-line" swatch={<Swatch kind="line" color={theme.tramLine} weight={1.4} opacity={0.45} />}>
-						{t("legend.tramLine")}
-					</LegendRow>
-					<BusRoutesRow />
-				</LegendGroup>
-
-				{/* Stops: stations from zoom 14 (the only named stops,
-				    from 15.5), tram and bus stops from 15, taxi ranks from
-				    16. Every stop dot carries a white halo on the map
-				    (src/layers/detail/index.ts `halo`). */}
-				<LegendGroup id="stops" title={t("legend.group.stops")}>
-					<LegendRow entry="station" swatch={<Swatch kind="dot" color={theme.stationDot} second={halo} />}>
-						{t("legend.station")}
-					</LegendRow>
-					<LegendRow entry="tram-stop" swatch={<Swatch kind="dot" color={theme.tramStopDot} second={halo} />}>
-						{t("legend.tramStop")}
-					</LegendRow>
-					<LegendRow entry="bus-stop" swatch={<Swatch kind="dot" color={theme.busStopDot} second={halo} />}>
-						{t("legend.busStop")}
-					</LegendRow>
-					<LegendRow entry="taxi-rank" swatch={<Swatch kind="dot" color={theme.taxiRankDot} second={halo} />}>
-						{t("legend.taxiRank")}
-					</LegendRow>
-				</LegendGroup>
-
-				{/* Places: landmarks (dots with a halo, named from
-				    15.5) and the affordable-shopping layer — pins for
-				    the named kinds (a disc with a white rim and core on
-				    the map), a haloed dot for fruit and vegetable shops
-				    (named), a plain dot for supermarkets (never named,
-				    §6). */}
-				<LegendGroup id="places" title={t("legend.group.places")}>
-					<LegendRow entry="landmark" swatch={<Swatch kind="dot" color={theme.landmarkDot} second={halo} />}>
-						{t("legend.landmark")}
-					</LegendRow>
-					<LegendRow entry="market" swatch={<Swatch kind="pin" color={theme.marketPin} />}>
-						{t("legend.market")}
-					</LegendRow>
-					<LegendRow entry="discount-chain" swatch={<Swatch kind="pin" color={theme.discountPin} />}>
-						{t("legend.discountStore")}
-					</LegendRow>
-					<LegendRow entry="op-shop" swatch={<Swatch kind="pin" color={theme.opShopPin} />}>
-						{t("legend.opShop")}
-					</LegendRow>
-					<LegendRow entry="chemist" swatch={<Swatch kind="pin" color={theme.chemistPin} />}>
-						{t("legend.chemist")}
-					</LegendRow>
-					<LegendRow entry="fruit-veg" swatch={<Swatch kind="dot" color={theme.fruitVegDot} second={halo} />}>
-						{t("legend.fruitVeg")}
-					</LegendRow>
-					<LegendRow entry="supermarket" swatch={<Swatch kind="dot" color={theme.supermarketDot} />} note={t("legend.supermarketNote")}>
-						{t("legend.supermarket")}
-					</LegendRow>
-				</LegendGroup>
-			</div>
 			</div>
 		</section>
 	);
 }
 
 /**
- * The scope card (orchestrator/CONTRACTS.md §6, spec §9.5, and for the
- * map-detail groups CONTRACTS-DETAIL.md §6–§8): the grouped map key — the
- * coverage, the regional context, the central-city overlay and the
- * strategic-centre markers, then every symbol the map draws from zoom 14
- * (roads, public transport, stops, places) — plus the council index, the
- * key-centres list and the methodology. Entries whose data is absent are
- * omitted — the card never describes a layer the map is not drawing:
+ * The scope card (orchestrator/CONTRACTS.md §6, spec §9.5): the council
+ * index, the key-centres list and the methodology. The map key — the
+ * map-detail round's overlay control (CONTRACTS-DETAIL §9) and every
+ * symbol the map draws from zoom 14 — floats at the map's bottom-right
+ * (MapLegend above, the owner's PR #86 placement), and the coverage and
+ * centre entries were trimmed from the card with it (owner request).
+ * Entries whose data are absent are omitted — the card never describes a
+ * layer the map is not drawing:
  *
  * - the top of the open card is a decorative skyline strip (aria-hidden,
  *   no text) and a "{count} council areas" pill with a location pin. The
@@ -333,18 +211,8 @@ export function MapLegend() {
  *   keeps the legend's neutral copy and counts nothing (spec §9.5).
  * - "31 council areas" is said only when the council index holds exactly
  *   the 31 metropolitan LGAs (scope.covered); otherwise neutral copy.
- * - the central-city entry is named from the data ("Hoddle Grid (CBD
- *   core)") and says official or indicative from `geometryStatus`. While
- *   central-city-context.geojson is absent, no outline exists, so the
- *   card instead names the central-city strategic centre as a locality
- *   anchor point — never a Hoddle Grid or CBD boundary claim.
- * - the existing-centre entry needs at least one existing centre, the
- *   future-centre entry at least one `status: "future"` feature.
- * - there is no Urban Growth Boundary entry.
- * - the map-detail groups (CONTRACTS-DETAIL §6) are unconditional: the
- *   layers are part of the product's map from zoom 14, so their rows
- *   describe the map whether or not the tiles have loaded yet. Every
- *   swatch colour is a §7 token of `src/map/theme.ts`.
+ * - there is no Urban Growth Boundary entry. Every legend swatch colour
+ *   is a §7 token of `src/map/theme.ts`.
  */
 export function ScopeCard({
 	scope,

@@ -46,12 +46,27 @@ import {
  * The six suburb-tile keys are the tile ids of src/core/contracts.ts, so a Tile
  * can take `icon={tile}` and the compiler checks that every tile has a glyph.
  *
+ * The map-detail round (Round 3) appends the overlay layer control's group
+ * icons (orchestrator/CONTRACTS-DETAIL.md §9). The Bus routes sub-row reuses
+ * `transport` (the bus glyph) rather than carrying its own key: one glyph,
+ * two meanings — the Transport tile and the Bus routes row.
+ *
  * The `kind*` keys name the search index's data-contract kinds (one glyph per
  * kind — the search rows and the focus card take `name={kindIconName(kind)}`,
  * src/features/searchIndex.ts), `placeFallback` covers unknown kinds and
  * `suburb` marks a suburb row. They follow the kind mapping the owner fixed:
  * transport (train/bus/car), shopping (cart/tags/basket/bag/pill/apple) and
  * the landmark/park/water families.
+ *
+ * Substitutions recorded against the pinned @tabler/icons-react 3.63.0
+ * (docs/ICON-SYSTEM-SPEC.md §4: use the closest accurate Tabler glyph, never
+ * invent one):
+ * - "taxi" → IconCar / "kindTaxiRank" → IconCar — the pinned package ships no
+ *   taxi glyph (verified: no export matching /taxi|cab/i); a car is the
+ *   closest accurate glyph for a taxi rank, and the row's yellow-dot swatch
+ *   carries the map symbol.
+ * - "parks" (contract §9) → IconTrees — the icon spec's own direction for
+ *   "parks / green space".
  */
 export const registry = {
 	lifestyle: IconCoffee,
@@ -64,6 +79,14 @@ export const registry = {
 	close: IconX,
 	back: IconArrowLeft,
 	chevronDown: IconChevronDown,
+	/* ---- overlay layer control (map-detail round, CONTRACTS-DETAIL §9) ---- */
+	roads: IconRoad,
+	publicTransport: IconTrain,
+	affordableShopping: IconShoppingBag,
+	landmark: IconStar,
+	parks: IconTrees,
+	taxiRank: IconCar,
+	/* ---- search index kinds (the search-everything round) ---- */
 	kindFreeway: IconRoad,
 	kindArterial: IconRoute,
 	kindStreet: IconBuildingCommunity,

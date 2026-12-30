@@ -1,469 +1,752 @@
 /**
- * The detail set (orchestrator/CONTRACTS-DETAIL.md §2, §6, §7): the
- * self-hosted OpenStreetMap tiles behind "roads of every kind, railway lines
- * and tram tracks, every station, tram stop and bus stop, taxi ranks, rivers,
- * parks and landmarks" plus affordable shopping (docs/SPEC.md).
+ * Detail layers (orchestrator/CONTRACTS-DETAIL.md §4): the road hierarchy,
+ * water and small parks of the zoom 14–15 detail tile set, drawn through
+ * the `detail` vector source over the unchanged base map. Layer ids, draw
+ * order, filters, zoom thresholds, colours and widths are the contract's;
+ * the thresholds are Agent B's to calibrate (contract §5) — see
+ * docs/progress/B-MAP-LAYERS.md for the calibration record.
  *
- * One vector source — `detail`, tiles through the urbanica-tiles protocol
- * (src/map/protocol.ts), zooms 14 and 15, zoom 16 overzooms — feeds every
- * layer here. Layers come in groups so style.ts can slot them around the
- * existing Vicmap scenery and the metro perimeter (CONTRACTS §5.1 order):
+ * The tile set (contract §1) carries four source layers — `roads`, `pois`,
+ * `water`, `landuse` — with `kind` / `kind_detail` properties. The road
+ * hierarchy is a classification of those two properties:
  *
- *   water group   detail-water-fill              beside the Vicmap water
- *   park group    detail-parks-fill,             beside the Vicmap parks;
- *                 detail-waterway-line           a creek stays visible through a park
- *   road group    casings → fills → footpath     above the land and scenery
- *   rail group    railway + white breaks, tram   above the roads
- *   point group   stops, landmarks, shopping     above the transit lines and the perimeter
+ *   freeway    kind highway
+ *   arterial   kind major_road
+ *   street     kind minor_road, kind_detail outside the lane list
+ *   lane       kind minor_road, kind_detail in the lane list
+ *   footpath   kind path
+ *   railway    kind rail, kind_detail rail
+ *   tram track kind rail, kind_detail tram
  *
- * Thresholds are the contract's (§6): lower bounds, inclusive. Widths are
- * §7.2 (zoom 14 → 15.5), colours §7.1 from src/map/theme.ts. Every property
- * is a string; a feature without one omits it, so filters use `kind`/`class`
- * equality and never a truthiness test. Each layer is emitted only when its
- * own tile layer is listed in detail.json, so a set without a layer never
- * produces a layer that references it.
- *
- * Nothing here names anything: street, station, landmark and shopping names
- * are HTML overlays (./Labels.tsx) that read these layers back through
- * queryRenderedFeatures — there is no glyph server.
+ * Anything else in `roads` (ferries, disused tracks, …) draws nothing.
+ * The names (road, stop, landmark labels — the shopping labels live in
+ * src/layers/shopping) are native MapLibre symbol layers drawn with the
+ * BROWSER's fonts: the style declares no `glyphs` URL, so MapLibre's
+ * GlyphManager rasterises each grapheme locally through TinySDF with the
+ * `text-font` array as a CSS font-family fallback list (maplibre-gl
+ * 6.23, `_getTinySDF`; the stack string is the array joined with ",").
  */
 import type {
-	CircleLayerSpecification,
-	ExpressionSpecification,
-	FillLayerSpecification,
 	FilterSpecification,
-	LineLayerSpecification,
-	SourceSpecification,
+	LayerSpecification,
 	VectorSourceSpecification,
 } from "maplibre-gl";
-import type { DetailTiles } from "../../core/contracts";
-import type { DetailTileLayer } from "../../map/data";
-import { zoomInterp } from "../../map/expressions";
+import type { DetailTiles } from "../../map/data";
+import { URBANICA_TILES_TEMPLATE } from "../../map/tileProtocol";
 import { theme } from "../../map/theme";
 
+/** The one vector source every layer below draws from (contract §4). */
 export const detailSourceId = "detail" as const;
 
-/** The zooms the tile set covers (CONTRACTS-DETAIL §1, §6). */
-export const DETAIL_MIN_ZOOM = 14;
-export const DETAIL_MAX_ZOOM = 15;
-/** The zoom §7.2's widths end at. */
-export const ROAD_WIDTH_MAX_ZOOM = 15.5;
-
-/** The contract's source shape (§9): bounds stay on it so no tile is asked for outside the set. */
-export const detailSource = (tiles: DetailTiles): VectorSourceSpecification => ({
+/** The source: bounded by detail.json so no tile is fetched outside the set. */
+export const detailSource = (
+	tiles: DetailTiles,
+): VectorSourceSpecification => ({
 	type: "vector",
-	tiles: [tiles.template],
-	minzoom: tiles.minzoom,
-	maxzoom: tiles.maxzoom,
+	tiles: [URBANICA_TILES_TEMPLATE],
 	bounds: tiles.bounds,
+	minzoom: tiles.minzoom,
+	// zoom 16 is the overzoom of the zoom-15 tiles (spec §1)
+	maxzoom: tiles.maxzoom,
 });
 
-const has = (tiles: DetailTiles, layer: DetailTileLayer): boolean =>
-	tiles.layers.includes(layer);
+/** Tile source layers (contract §1): nothing else is written to the tiles. */
+export const DETAIL_SOURCE_LAYERS = {
+	roads: "roads",
+	pois: "pois",
+	water: "water",
+	landuse: "landuse",
+} as const;
 
-/** A detail line layer; every line of the set draws from zoom 14 unless `minzoom` says later. */
-const line = (
-	id: string,
-	layer: DetailTileLayer,
-	filter: FilterSpecification,
-	paint: LineLayerSpecification["paint"],
-	minzoom: number = DETAIL_MIN_ZOOM,
-): LineLayerSpecification => ({
-	id,
-	type: "line",
-	source: detailSourceId,
-	"source-layer": layer,
-	filter,
-	minzoom,
-	layout: { "line-cap": "round", "line-join": "round" },
-	paint,
-});
+/**
+ * Zoom thresholds (contract §5, Agent B calibrates). Fractional values are
+ * deliberate: MapLibre interpolates layer opacity across the minzoom edge,
+ * so a stop appearing at 14.6 fades in through 14.6–15.6 rather than
+ * popping in at the integer step.
+ */
+export const DETAIL_ZOOMS = {
+	/** the camera zoom the tile-set metadata loads at (DetailLoader) — one zoom ahead of the first tile request */
+	meta: 13,
+	/** parks, water, roads, railways, tram tracks */
+	base: 14,
+	/** the camera zoom shopping.json and its sprite load at (DetailLoader) — the first pin draws at 14.6 */
+	shopping: 14.6,
+	/** station dots (headliner treatment, contract §2) */
+	station: 14.6,
+	/** headliner landmark dots; owner-named shopping dots draw at the same zoom */
+	landmarkHeadliner: 14.6,
+	/** lanes and alleys, footpaths, tram-stop dots */
+	lane: 15,
+	footpath: 15,
+	tramStop: 15,
+	/** arterial road names, headliner landmark labels, station labels */
+	roadNameMajor: 15,
+	stationLabel: 15,
+	landmarkHeadlinerLabel: 15,
+	/** minor road names, civic landmarks, tram-stop names, taxi ranks */
+	roadNameMinor: 15.6,
+	tramStopLabel: 15.6,
+	taxi: 15.6,
+	landmarkCivic: 15.6,
+	/** bus-stop dots */
+	busStop: 16,
+	/** station labels on the network view (min_zoom ≤ 13 stations only) */
+	networkStationLabel: 12,
+} as const;
 
-const circle = (
-	id: string,
-	layer: DetailTileLayer,
-	filter: FilterSpecification,
-	paint: CircleLayerSpecification["paint"],
-	minzoom: number,
-): CircleLayerSpecification => ({
-	id,
-	type: "circle",
-	source: detailSourceId,
-	"source-layer": layer,
-	filter,
-	minzoom,
-	paint,
-});
+/* ------------------------------------------------------------------ *
+ * Road classification (contract §4) — one place, used by both the    *
+ * layer filters and the tests, so the two cannot drift apart.        *
+ * ------------------------------------------------------------------ */
 
-const isKind = (...kinds: string[]): FilterSpecification => [
+/** `kind_detail` values that make a minor road a lane or alley. */
+export const LANE_KIND_DETAILS = [
+	"service",
+	"alley",
+	"laneway",
+	"parking_aisle",
+	"driveway",
+] as const;
+
+/** `landuse` kinds that draw as small parks (contract §1). */
+export const PARK_KINDS = [
+	"park",
+	"garden",
+	"playground",
+	"nature_reserve",
+	"zoo",
+] as const;
+
+export type RoadClass =
+	| "highway"
+	| "arterial"
+	| "street"
+	| "lane"
+	| "footpath"
+	| "railway"
+	| "tram";
+
+/**
+ * The pure classification behind the layer filters. `null` (draw nothing)
+ * for every combination outside the contract — ferries, disused tracks,
+ * unknown kinds. The filters below are its expression-form twin.
+ */
+export const roadClass = (
+	kind: unknown,
+	kindDetail: unknown,
+): RoadClass | null => {
+	if (kind === "highway") return "highway";
+	if (kind === "major_road") return "arterial";
+	if (kind === "minor_road") {
+		const lane = (LANE_KIND_DETAILS as readonly string[]).includes(
+			kindDetail as string,
+		);
+		return lane ? "lane" : "street";
+	}
+	if (kind === "path") return "footpath";
+	if (kind === "rail") {
+		if (kindDetail === "rail") return "railway";
+		if (kindDetail === "tram") return "tram";
+	}
+	return null;
+};
+
+/** `["==", ["get", prop], value]` — the common comparison shape. */
+const is = (prop: string, value: string): FilterSpecification =>
+	["==", ["get", prop], value] as unknown as FilterSpecification;
+
+/** A minor road whose kind_detail is one of the lane list (or not). */
+const laneKindDetail = [
 	"match",
-	["get", "kind"],
-	kinds,
+	["get", "kind_detail"],
+	[...LANE_KIND_DETAILS],
 	true,
 	false,
-];
+] as unknown as FilterSpecification;
 
-/* ---- scenery --------------------------------------------------------- */
+export const highwayFilter = is("kind", "highway");
+export const arterialFilter = is("kind", "major_road");
+export const streetFilter = [
+	"all",
+	is("kind", "minor_road"),
+	["!", laneKindDetail],
+] as unknown as FilterSpecification;
+export const laneFilter = [
+	"all",
+	is("kind", "minor_road"),
+	laneKindDetail,
+] as unknown as FilterSpecification;
+export const footpathFilter = is("kind", "path");
+export const railwayFilter = [
+	"all",
+	is("kind", "rail"),
+	is("kind_detail", "rail"),
+] as unknown as FilterSpecification;
+export const tramTrackFilter = [
+	"all",
+	is("kind", "rail"),
+	is("kind_detail", "tram"),
+] as unknown as FilterSpecification;
 
-export const detailWaterLayers = (tiles: DetailTiles): FillLayerSpecification[] =>
-	has(tiles, "water")
-		? [
-				{
-					id: "detail-water-fill",
-					type: "fill",
-					source: detailSourceId,
-					"source-layer": "water",
-					minzoom: DETAIL_MIN_ZOOM,
-					// the Vicmap water tone: the tile polygons (ponds, canals,
-					// river reaches Vicmap lacks) complete the picture in one blue
-					paint: { "fill-color": theme.water, "fill-antialias": false },
-				},
-			]
-		: [];
+/** The landuse kinds that draw a park fill (contract §1). */
+export const parkFilter = [
+	"match",
+	["get", "kind"],
+	[...PARK_KINDS],
+	true,
+	false,
+] as unknown as FilterSpecification;
 
-export const detailParkLayers = (
-	tiles: DetailTiles,
-): (FillLayerSpecification | LineLayerSpecification)[] => {
-	const layers: (FillLayerSpecification | LineLayerSpecification)[] = [];
-	if (has(tiles, "parks")) {
-		const fill: FillLayerSpecification = {
-			id: "detail-parks-fill",
-			type: "fill",
-			source: detailSourceId,
-			"source-layer": "parks",
-			minzoom: DETAIL_MIN_ZOOM,
-			paint: { "fill-color": theme.park, "fill-antialias": false },
-		};
-		layers.push(fill);
-	}
-	// above every fill: a creek through a park stays a creek
-	if (has(tiles, "waterway")) {
-		layers.push(
-			line("detail-waterway-line", "waterway", true, {
-				"line-color": theme.waterLine,
-				"line-width": zoomInterp(DETAIL_MIN_ZOOM, 1, ROAD_WIDTH_MAX_ZOOM, 2),
-			}),
-		);
-	}
-	return layers;
-};
+/** Water fills: areal water only — rivers-as-lines stay with Vicmap water. */
+export const waterFilter = [
+	"match",
+	["geometry-type"],
+	["Polygon", "MultiPolygon"],
+	true,
+	false,
+] as unknown as FilterSpecification;
 
-/* ---- roads (§7.2 widths) ---------------------------------------------- */
+/* ------------------------------------------------------------------ *
+ * Width ramps (contract §7 gives a range per class; the ramps below  *
+ * interpolate zoom 14 → 16 across exactly those ranges)             *
+ * ------------------------------------------------------------------ */
 
-/** Casing and fill widths at zoom 14 → 15.5, per kind (§7.2). */
-export const ROAD_WIDTH = {
-	freeway: { casing: [5, 10], fill: [3.5, 8] },
-	arterial: { casing: [4, 7.5], fill: [2.5, 6] },
-	street: { casing: [2.5, 7], fill: [1, 4.5] },
-	lane: { casing: [1.2, 3], fill: [0.5, 1.8] },
+/** `["interpolate", ["linear"], ["zoom"], z0, v0, z1, v1]` as data. */
+const ramp = (z0: number, v0: number, z1: number, v1: number) =>
+	["interpolate", ["linear"], ["zoom"], z0, v0, z1, v1] as unknown;
+
+/** The contract's width ranges, bottom-up in the draw order. */
+export const ROAD_WIDTHS = {
+	highwayCasing: ramp(DETAIL_ZOOMS.base, 5, 16, 9),
+	highway: ramp(DETAIL_ZOOMS.base, 3.5, 16, 6.5),
+	arterialCasing: ramp(DETAIL_ZOOMS.base, 3, 16, 6),
+	arterial: ramp(DETAIL_ZOOMS.base, 2, 16, 4),
+	streetCasing: ramp(DETAIL_ZOOMS.base, 2, 16, 4),
+	street: ramp(DETAIL_ZOOMS.base, 1.2, 16, 2.4),
+	lane: ramp(DETAIL_ZOOMS.lane, 1, 16, 1.5),
+	footpath: 1,
+	rail: ramp(DETAIL_ZOOMS.base, 1.5, 16, 2.5),
+	tram: 1.5,
 } as const;
-/** The zooms of the §7.2 table. */
-export const ROAD_WIDTH_ZOOMS = [DETAIL_MIN_ZOOM, ROAD_WIDTH_MAX_ZOOM] as const;
-export const ROAD_KINDS = ["freeway", "arterial", "street", "lane"] as const;
-export type RoadKind = (typeof ROAD_KINDS)[number];
-/** Lanes and footpaths are never named (CONTRACTS-DETAIL §4 of the brief). */
-export const FOOTPATH_MIN_ZOOM = 15;
 
-const roadWidth = (kind: RoadKind, part: "casing" | "fill") => {
-	const [w14, w15] = ROAD_WIDTH[kind][part];
-	return zoomInterp(ROAD_WIDTH_ZOOMS[0], w14, ROAD_WIDTH_ZOOMS[1], w15);
-};
-
-/**
- * Bottom → top: every casing first, then every fill, so no fill is cut by a
- * casing drawn above it. Freeways get the widest casing and the top fill.
- */
-export const detailRoadLayers = (tiles: DetailTiles): LineLayerSpecification[] =>
-	has(tiles, "roads")
-		? [
-				line("detail-lane-casing", "roads", isKind("lane"), {
-					"line-color": theme.streetCasing,
-					"line-width": roadWidth("lane", "casing"),
-				}),
-				line("detail-street-casing", "roads", isKind("street"), {
-					"line-color": theme.streetCasing,
-					"line-width": roadWidth("street", "casing"),
-				}),
-				line("detail-arterial-casing", "roads", isKind("arterial"), {
-					"line-color": theme.arterialCasing,
-					"line-width": roadWidth("arterial", "casing"),
-				}),
-				// the freeway casing is white at zoom 14 and takes its own
-				// edge colour from zoom 15 (§7.1 "freeway edge at zoom ≥ 15")
-				line("detail-freeway-casing", "roads", isKind("freeway"), {
-					"line-color": [
-						"step",
-						["zoom"],
-						theme.streetCasing,
-						15,
-						theme.freewayCasing,
-					],
-					"line-width": roadWidth("freeway", "casing"),
-				}),
-				line("detail-lane-fill", "roads", isKind("lane"), {
-					"line-color": theme.lane,
-					"line-width": roadWidth("lane", "fill"),
-				}),
-				line("detail-street-fill", "roads", isKind("street"), {
-					"line-color": theme.street,
-					"line-width": roadWidth("street", "fill"),
-				}),
-				line("detail-arterial-fill", "roads", isKind("arterial"), {
-					"line-color": theme.arterial,
-					"line-width": roadWidth("arterial", "fill"),
-				}),
-				line("detail-freeway-fill", "roads", isKind("freeway"), {
-					"line-color": theme.freeway,
-					"line-width": roadWidth("freeway", "fill"),
-				}),
-				// footpaths from zoom 15, dashed (dash lengths are multiples
-				// of the line width)
-				line(
-					"detail-footpath-line",
-					"roads",
-					isKind("footpath"),
-					{
-						"line-color": theme.footpath,
-						"line-width": zoomInterp(FOOTPATH_MIN_ZOOM, 0.6, ROAD_WIDTH_MAX_ZOOM, 1.2),
-						"line-dasharray": [3, 2],
-					},
-					FOOTPATH_MIN_ZOOM,
-				),
-			]
-		: [];
-
-/** The road layers the street-name overlay reads (named freeways, arterials and streets). */
-export const roadLabelLayerIds = [
-	"detail-freeway-fill",
-	"detail-arterial-fill",
-	"detail-street-fill",
-] as const;
-
-/* ---- rail -------------------------------------------------------------- */
-
-export const detailRailLayers = (tiles: DetailTiles): LineLayerSpecification[] =>
-	has(tiles, "rail")
-		? [
-				line("detail-railway-line", "rail", isKind("railway"), {
-					"line-color": theme.railway,
-					"line-width": zoomInterp(DETAIL_MIN_ZOOM, 1.5, ROAD_WIDTH_MAX_ZOOM, 2.5),
-				}),
-				// white dashes over the grey: the railway's "white dash breaks" (§7.1)
-				line("detail-railway-break", "rail", isKind("railway"), {
-					"line-color": theme.streetCasing,
-					"line-width": zoomInterp(DETAIL_MIN_ZOOM, 0.75, ROAD_WIDTH_MAX_ZOOM, 1.25),
-					"line-dasharray": [3, 3],
-				}),
-				line("detail-tram-line", "rail", isKind("tram"), {
-					"line-color": theme.tramTrack,
-					"line-width": zoomInterp(DETAIL_MIN_ZOOM, 1, ROAD_WIDTH_MAX_ZOOM, 1.5),
-				}),
-			]
-		: [];
-
-/* ---- points (§6 thresholds, §7.1 colours) ------------------------------ */
-
-/** Stops: stations from 14, tram and bus stops from 15, taxi ranks from 16 (§6). */
-export const STOP_MIN_ZOOM = {
-	station: 14,
-	tram_stop: 15,
-	bus_stop: 15,
-	taxi_rank: 16,
+/** Shared line layout: casings and lines are round, dashes are butt. */
+const roundLine = {
+	layout: { "line-cap": "round", "line-join": "round" },
 } as const;
-export const LANDMARK_MIN_ZOOM = 14;
-/** Shopping: pins from 15, fruit-vegetable shops and supermarkets from 16 (§6). */
-export const SHOPPING_MIN_ZOOM = { pin: 15, dot: 16 } as const;
-/** The kinds drawn as pins (named from 15.5). */
-export const SHOPPING_PIN_KINDS = [
-	"market",
-	"discount_chain",
-	"op_shop",
-	"chemist",
-] as const;
-/** The kinds drawn as dots from zoom 16: fruit_veg is named, supermarket never is. */
-export const SHOPPING_DOT_KINDS = ["fruit_veg", "supermarket"] as const;
+const buttLine = { layout: { "line-cap": "butt", "line-join": "round" } } as const;
 
-/** A dot with a white halo, growing with zoom between `z` and `z + 2`. */
-const halo = (
-	colour: string,
-	radius: number,
-	grown: number,
-	stroke: number,
-	z = DETAIL_MIN_ZOOM,
-) => ({
-	"circle-color": colour,
-	"circle-stroke-color": theme.stationDotCasing,
-	"circle-stroke-width": stroke,
-	"circle-radius": zoomInterp(z, radius, z + 2, grown),
-});
-
-/**
- * A pin: a coloured disc with a white rim and a white core — visibly a
- * marker, where a dot is a plain disc. Two circle layers, no image asset.
- */
-const pin = (
-	id: string,
+/** A casing + line pair for one road class, bottom-up in the contract's order. */
+const roadPair = (
+	id: "highway" | "major" | "minor",
 	filter: FilterSpecification,
-	colour: ExpressionSpecification | string,
-	minzoom: number,
-): CircleLayerSpecification[] => [
-	circle(
-		id,
-		"shopping",
+	casingColour: string,
+	lineColour: string,
+	casingWidth: unknown,
+	lineWidth: unknown,
+): LayerSpecification[] => [
+	{
+		id: `detail-${id}-casing`,
+		type: "line",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.roads,
 		filter,
-		{
-			"circle-color": colour,
-			"circle-stroke-color": theme.stationDotCasing,
-			"circle-stroke-width": 1.5,
-			"circle-radius": zoomInterp(SHOPPING_MIN_ZOOM.pin, 5.5, SHOPPING_MIN_ZOOM.pin + 1, 6.5),
+		minzoom: DETAIL_ZOOMS.base,
+		...roundLine,
+		paint: {
+			"line-color": casingColour,
+			"line-width": casingWidth as number,
 		},
-		minzoom,
-	),
-	circle(
-		`${id}-core`,
-		"shopping",
+	},
+	{
+		id: `detail-${id}`,
+		type: "line",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.roads,
 		filter,
-		{
-			"circle-color": theme.stationDotCasing,
-			"circle-radius": zoomInterp(SHOPPING_MIN_ZOOM.pin, 1.6, SHOPPING_MIN_ZOOM.pin + 1, 2),
+		minzoom: DETAIL_ZOOMS.base,
+		...roundLine,
+		paint: {
+			"line-color": lineColour,
+			"line-width": lineWidth as number,
 		},
-		minzoom,
-	),
+	},
 ];
 
-export const detailPointLayers = (tiles: DetailTiles): CircleLayerSpecification[] => [
-	// stations keep the dark dot and white halo they already had
-	...(has(tiles, "stops")
-		? [
-				circle(
-					"detail-station-dot",
-					"stops",
-					isKind("station"),
-					halo(theme.stationDot, 2.5, 4.5, 1.5),
-					STOP_MIN_ZOOM.station,
-				),
-				circle(
-					"detail-tram-stop-dot",
-					"stops",
-					isKind("tram_stop"),
-					halo(theme.tramStopDot, 2, 3, 1, STOP_MIN_ZOOM.tram_stop),
-					STOP_MIN_ZOOM.tram_stop,
-				),
-				circle(
-					"detail-bus-stop-dot",
-					"stops",
-					isKind("bus_stop"),
-					halo(theme.busStopDot, 2, 3, 1, STOP_MIN_ZOOM.bus_stop),
-					STOP_MIN_ZOOM.bus_stop,
-				),
-				circle(
-					"detail-taxi-rank-dot",
-					"stops",
-					isKind("taxi_rank"),
-					halo(theme.taxiRankDot, 3, 3.5, 1, STOP_MIN_ZOOM.taxi_rank),
-					STOP_MIN_ZOOM.taxi_rank,
-				),
-			]
-		: []),
-	...(has(tiles, "landmarks")
-		? [
-				circle(
-					"detail-landmark-dot",
-					"landmarks",
-					["has", "name"],
-					halo(theme.landmarkDot, 2.5, 4, 1.5),
-					LANDMARK_MIN_ZOOM,
-				),
-			]
-		: []),
-	...(has(tiles, "shopping")
-		? [
-				...pin(
-					"detail-shopping-pin",
-					[
-						"all",
-						["match", ["get", "kind"], [...SHOPPING_PIN_KINDS], true, false],
-						["has", "name"],
-					],
-					[
-						"match",
-						["get", "kind"],
-						"market",
-						theme.marketPin,
-						"discount_chain",
-						theme.discountPin,
-						"op_shop",
-						theme.opShopPin,
-						theme.chemistPin,
-					],
-					SHOPPING_MIN_ZOOM.pin,
-				),
-				circle(
-					"detail-fruit-veg-dot",
-					"shopping",
-					isKind("fruit_veg"),
-					{
-						"circle-color": theme.fruitVegDot,
-						"circle-stroke-color": theme.stationDotCasing,
-						"circle-stroke-width": 1,
-						"circle-radius": zoomInterp(SHOPPING_MIN_ZOOM.dot, 2.5, SHOPPING_MIN_ZOOM.dot + 1, 3),
-					},
-					SHOPPING_MIN_ZOOM.dot,
-				),
-				// supermarkets: plain dots, never named (§6) — no halo, no core
-				circle(
-					"detail-supermarket-dot",
-					"shopping",
-					isKind("supermarket"),
-					{
-						"circle-color": theme.supermarketDot,
-						"circle-radius": zoomInterp(SHOPPING_MIN_ZOOM.dot, 2.5, SHOPPING_MIN_ZOOM.dot + 1, 3),
-					},
-					SHOPPING_MIN_ZOOM.dot,
-				),
-			]
-		: []),
+/**
+ * Parks and water from the tiles, drawn under the Vicmap scenery (the
+ * Vicmap polygons stay authoritative; the detail set adds the small
+ * features Vicmap does not carry). `detail-water` is a base layer, not an
+ * overlay (contract §9); `detail-park` is the `parks` overlay group.
+ */
+export const detailSurfaceLayers: LayerSpecification[] = [
+	{
+		id: "detail-park",
+		type: "fill",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.landuse,
+		filter: parkFilter,
+		minzoom: DETAIL_ZOOMS.base,
+		paint: { "fill-color": theme.detailPark },
+	},
+	{
+		id: "detail-water",
+		type: "fill",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.water,
+		filter: waterFilter,
+		minzoom: DETAIL_ZOOMS.base,
+		paint: { "fill-color": theme.water },
+	},
 ];
 
-/** Every layer id of this module, bottom → top within its group (handy in tests). */
-export const detailLayerIds = {
-	water: ["detail-water-fill"],
-	parks: ["detail-parks-fill", "detail-waterway-line"],
-	roads: [
-		"detail-lane-casing",
-		"detail-street-casing",
-		"detail-arterial-casing",
-		"detail-freeway-casing",
-		"detail-lane-fill",
-		"detail-street-fill",
-		"detail-arterial-fill",
-		"detail-freeway-fill",
-		"detail-footpath-line",
-	],
-	rail: ["detail-railway-line", "detail-railway-break", "detail-tram-line"],
-	points: [
-		"detail-station-dot",
-		"detail-tram-stop-dot",
-		"detail-bus-stop-dot",
-		"detail-taxi-rank-dot",
-		"detail-landmark-dot",
-		"detail-shopping-pin",
-		"detail-shopping-pin-core",
-		"detail-fruit-veg-dot",
-		"detail-supermarket-dot",
-	],
-} as const;
+/**
+ * The road hierarchy where `streets-casing` / `streets-line` were: above
+ * the precincts and the central-city layers, below the transit lines
+ * (contract §4). Freeway casing #d9d4c9 / line #ffffff, arterial
+ * #dedad2 / #ffffff, street #e3e1dc / #ffffff, lane #e8e6e2, footpath
+ * #d8d6d2 dashed, railway #9a968f, tram track #c47a5a with a white dash
+ * (the gaps show the white street line beneath).
+ */
+export const detailRoadLayers: LayerSpecification[] = [
+	...roadPair(
+		"highway",
+		highwayFilter,
+		theme.detailFreewayCasing,
+		theme.detailRoadLine,
+		ROAD_WIDTHS.highwayCasing,
+		ROAD_WIDTHS.highway,
+	),
+	...roadPair(
+		"major",
+		arterialFilter,
+		theme.detailArterialCasing,
+		theme.detailRoadLine,
+		ROAD_WIDTHS.arterialCasing,
+		ROAD_WIDTHS.arterial,
+	),
+	...roadPair(
+		"minor",
+		streetFilter,
+		theme.detailStreetCasing,
+		theme.detailRoadLine,
+		ROAD_WIDTHS.streetCasing,
+		ROAD_WIDTHS.street,
+	),
+	{
+		id: "detail-lane",
+		type: "line",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.roads,
+		filter: laneFilter,
+		minzoom: DETAIL_ZOOMS.lane,
+		...buttLine,
+		paint: {
+			"line-color": theme.detailLane,
+			"line-width": ROAD_WIDTHS.lane as number,
+		},
+	},
+	{
+		id: "detail-path",
+		type: "line",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.roads,
+		filter: footpathFilter,
+		minzoom: DETAIL_ZOOMS.footpath,
+		...buttLine,
+		paint: {
+			"line-color": theme.detailFootpath,
+			"line-width": ROAD_WIDTHS.footpath,
+			"line-dasharray": [2, 1.5],
+		},
+	},
+	{
+		id: "detail-rail",
+		type: "line",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.roads,
+		filter: railwayFilter,
+		minzoom: DETAIL_ZOOMS.base,
+		...roundLine,
+		paint: {
+			"line-color": theme.detailRail,
+			"line-width": ROAD_WIDTHS.rail as number,
+		},
+	},
+	{
+		id: "detail-tram-track",
+		type: "line",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.roads,
+		filter: tramTrackFilter,
+		minzoom: DETAIL_ZOOMS.base,
+		...buttLine,
+		paint: {
+			"line-color": theme.detailTramTrack,
+			"line-width": ROAD_WIDTHS.tram,
+			"line-dasharray": [2, 2],
+		},
+	},
+];
 
-/** The source as style.ts registers it (only once detail.json has arrived). */
-export const detailSourceEntry = (
-	tiles: DetailTiles,
-): Record<string, SourceSpecification> => ({ [detailSourceId]: detailSource(tiles) });
+/* ------------------------------------------------------------------ *
+ * Stop dots, taxi ranks and native labels (contract §2, §4, §7).     *
+ * Stations are headliner-dark with a white ring, tram stops green,   *
+ * bus stops orange, taxi ranks yellow with a dark outline — each at  *
+ * its zoom. Station labels show on the network view from zoom 12 for *
+ * stations with min_zoom ≤ 13 and for every station from zoom 15.    *
+ * ------------------------------------------------------------------ */
 
-/** The layers of one group, or none while the tile layer they read is absent from the set. */
-export const detailLayers = {
-	water: detailWaterLayers,
-	parks: detailParkLayers,
-	roads: detailRoadLayers,
-	rail: detailRailLayers,
-	points: detailPointLayers,
+/** kind filters for the pois source layer. */
+export const stationFilter = is("kind", "station");
+export const tramStopFilter = is("kind", "tram_stop");
+export const busStopFilter = is("kind", "bus_stop");
+export const taxiFilter = is("kind", "taxi");
+
+/**
+ * The browser's font stack as a `text-font` fallback list (contract §7).
+ * MapLibre joins the array into one CSS font-family string for the local
+ * glyph rasteriser — no `glyphs` URL exists, so this is the whole type
+ * mechanism.
+ */
+export const DETAIL_FONT_STACK = [
+	"-apple-system",
+	"BlinkMacSystemFont",
+	"Inter",
+	"sans-serif",
+] as const;
+
+/**
+ * The station label stack: the leading "bold " is not a family but a
+ * weight marker — MapLibre sniffs `bold` in the first entry to weight 700
+ * (`GlyphManager._fontWeight`) while the browser falls through the
+ * remaining families, exactly like the CSS `bold` keyword the DOM labels
+ * used (contract §7: "label 12 px bold").
+ */
+const BOLD_FONT_STACK = [
+	"bold -apple-system",
+	"BlinkMacSystemFont",
+	"Inter",
+	"sans-serif",
+] as const;
+
+/** The station dot grows a little with zoom, like the road widths do. */
+const stationRadius = ramp(DETAIL_ZOOMS.station, 2.5, 16, 3.5);
+const stationRing = ramp(DETAIL_ZOOMS.station, 1.5, 16, 2);
+
+/** A label that only exists on features that carry a name. */
+const hasName = ["has", "name"] as unknown as FilterSpecification;
+
+/** Shared symbol paint: dark ink on a white halo. */
+const haloPaint = (colour: string) =>
+	({ "text-color": colour, "text-halo-color": "#ffffff", "text-halo-width": 1.5 }) as const;
+
+/**
+ * The taxi rank: a 4 px yellow dot with a dark outline from zoom 15.6,
+ * named when the tile carries a name (§2: 21 of 73 are). The label layer
+ * id `detail-taxi-label` is a REQUEST addition to the contract's §4 list
+ * (a circle layer cannot carry text) — see docs/progress/B-MAP-LAYERS.md.
+ */
+const taxiLayers: LayerSpecification[] = [
+	{
+		id: "detail-taxi",
+		type: "circle",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.pois,
+		filter: taxiFilter,
+		minzoom: DETAIL_ZOOMS.taxi,
+		paint: {
+			"circle-color": theme.detailTaxi,
+			"circle-stroke-color": theme.detailTaxiOutline,
+			"circle-stroke-width": 1,
+			"circle-radius": 2,
+		},
+	},
+	{
+		id: "detail-taxi-label",
+		type: "symbol",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.pois,
+		filter: ["all", taxiFilter, hasName] as unknown as FilterSpecification,
+		minzoom: DETAIL_ZOOMS.taxi,
+		layout: {
+			"text-field": ["get", "name"],
+			"text-font": [...DETAIL_FONT_STACK],
+			"text-size": 10,
+			"text-anchor": "top",
+			"text-offset": [0, 0.8],
+		},
+		paint: haloPaint(theme.detailTaxiLabel),
+	},
+];
+
+/**
+ * Tram-stop names from zoom 15.6 (the dot draws from 15): the PTV tram
+ * green with a white halo, 10.5 px.
+ */
+const tramStopLabelLayer: LayerSpecification = {
+	id: "detail-stop-tram-label",
+	type: "symbol",
+	source: detailSourceId,
+	"source-layer": DETAIL_SOURCE_LAYERS.pois,
+	filter: ["all", tramStopFilter, hasName] as unknown as FilterSpecification,
+	minzoom: DETAIL_ZOOMS.tramStopLabel,
+	layout: {
+		"text-field": ["get", "name"],
+		"text-font": [...DETAIL_FONT_STACK],
+		"text-size": 10.5,
+		"text-anchor": "top",
+		"text-offset": [0, 0.7],
+	},
+	paint: haloPaint(theme.detailTramStopLabel),
 };
+
+/**
+ * Station names: every station from zoom 15, and from zoom 12 — the
+ * network view, where the train lines draw — for stations the tiles mark
+ * `min_zoom` ≤ 13 (the major stations, contract §2). One layer holds both
+ * rules: the `minzoom` is the earliest either needs and the filter carries
+ * the zoom test.
+ */
+export const stationLabelFilter = [
+	"all",
+	stationFilter,
+	["any", ["<=", ["get", "min_zoom"], 13], [">=", ["zoom"], DETAIL_ZOOMS.stationLabel]],
+] as unknown as FilterSpecification;
+
+const stationLabelLayer: LayerSpecification = {
+	id: "transit-station-label",
+	type: "symbol",
+	source: detailSourceId,
+	"source-layer": DETAIL_SOURCE_LAYERS.pois,
+	filter: stationLabelFilter,
+	minzoom: DETAIL_ZOOMS.networkStationLabel,
+	layout: {
+		"text-field": ["get", "name"],
+		"text-font": [...BOLD_FONT_STACK],
+		"text-size": 12,
+		"text-anchor": "top",
+		"text-offset": [0, 0.9],
+	},
+	paint: haloPaint(theme.stationDot),
+};
+
+/* -------------------------- landmarks ----------------------------- */
+
+/** Headliner landmark kinds (contract §2): the dot arrives at 14.6. */
+export const HEADLINER_LANDMARK_KINDS = [
+	"stadium",
+	"museum",
+	"arts_centre",
+	"casino",
+	"conference_centre",
+	"exhibition_centre",
+	"market",
+	"zoo",
+	"aquarium",
+] as const;
+
+/**
+ * Civic landmark kinds (contract §2): dots and labels from 15.6. An
+ * `attraction` outside the headliner rule draws nothing.
+ */
+export const CIVIC_LANDMARK_KINDS = [
+	"gallery",
+	"theatre",
+	"monument",
+	"memorial",
+	"library",
+	"university",
+	"college",
+	"hospital",
+	"townhall",
+	"bus_station",
+	"ferry_terminal",
+	"aerodrome",
+	"winery",
+	"landmark",
+	"lighthouse",
+	"botanical_garden",
+] as const;
+
+const isHeadliner = [
+	"any",
+	["match", ["get", "kind"], [...HEADLINER_LANDMARK_KINDS], true, false],
+	[
+		"all",
+		is("kind", "attraction"),
+		["<=", ["get", "min_zoom"], 14],
+	],
+] as unknown as FilterSpecification;
+
+const isCivic = [
+	"match",
+	["get", "kind"],
+	[...CIVIC_LANDMARK_KINDS],
+	true,
+	false,
+] as unknown as FilterSpecification;
+
+/**
+ * The landmark filter of the dot layer: headliners from 14.6, civic
+ * landmarks from 15.6 — one layer, the class threshold inside the filter
+ * (a `minzoom` cannot be per-feature).
+ */
+export const landmarkDotFilter = [
+	"any",
+	isHeadliner,
+	["all", [">=", ["zoom"], DETAIL_ZOOMS.landmarkCivic], isCivic],
+] as unknown as FilterSpecification;
+
+/** The same two-step rule for the labels (15.0 headliner / 15.6 civic). */
+export const landmarkLabelFilter = [
+	"all",
+	hasName,
+	[
+		"any",
+		["all", [">=", ["zoom"], DETAIL_ZOOMS.landmarkHeadlinerLabel], isHeadliner],
+		["all", [">=", ["zoom"], DETAIL_ZOOMS.landmarkCivic], isCivic],
+	],
+] as unknown as FilterSpecification;
+
+/** 12 px for headliners, 11 px for civic landmarks (contract §7: 11–12 px). */
+const landmarkTextSize = [
+	"match",
+	["get", "kind"],
+	[...HEADLINER_LANDMARK_KINDS],
+	12,
+	11,
+] as unknown;
+
+const landmarkLayers: LayerSpecification[] = [
+	{
+		id: "detail-landmark-dot",
+		type: "circle",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.pois,
+		filter: landmarkDotFilter,
+		minzoom: DETAIL_ZOOMS.landmarkHeadliner,
+		paint: {
+			"circle-color": theme.detailLandmarkDot,
+			"circle-radius": 2.5,
+		},
+	},
+	{
+		id: "detail-landmark-label",
+		type: "symbol",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.pois,
+		filter: landmarkLabelFilter,
+		minzoom: DETAIL_ZOOMS.landmarkHeadlinerLabel,
+		layout: {
+			"text-field": ["get", "name"],
+			"text-font": [...DETAIL_FONT_STACK],
+			"text-size": landmarkTextSize as number,
+			"text-anchor": "top",
+			"text-offset": [0, 0.7],
+		},
+		paint: haloPaint(theme.detailLandmarkLabel),
+	},
+];
+
+/**
+ * Every stop, taxi and landmark layer, bottom-up in the contract §4 order
+ * (the shopping layers of src/layers/shopping follow them):
+ * bus-stop, tram-stop, taxi, tram-stop-label, station, station-label,
+ * landmark-dot, landmark-label.
+ */
+export const detailStopLayers: LayerSpecification[] = [
+	{
+		id: "detail-stop-bus",
+		type: "circle",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.pois,
+		filter: busStopFilter,
+		minzoom: DETAIL_ZOOMS.busStop,
+		paint: {
+			"circle-color": theme.detailBusStop,
+			"circle-radius": 1,
+		},
+	},
+	{
+		id: "detail-stop-tram",
+		type: "circle",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.pois,
+		filter: tramStopFilter,
+		minzoom: DETAIL_ZOOMS.tramStop,
+		paint: {
+			"circle-color": theme.detailTramStop,
+			"circle-radius": 1.5,
+		},
+	},
+	...taxiLayers,
+	tramStopLabelLayer,
+	{
+		id: "detail-stop-station",
+		type: "circle",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.pois,
+		filter: stationFilter,
+		minzoom: DETAIL_ZOOMS.station,
+		paint: {
+			"circle-color": theme.stationDot,
+			"circle-stroke-color": theme.stationDotCasing,
+			"circle-stroke-width": stationRing as number,
+			"circle-radius": stationRadius as number,
+		},
+	},
+	stationLabelLayer,
+	...landmarkLayers,
+];
+
+/* --------------------- native road names -------------------------- */
+
+/**
+ * Road names along the lines (contract §4/§7): arterials from zoom 15,
+ * streets from 15.6, `symbol-placement: line` so the name follows the
+ * street's own bearing. Lanes, alleys and footpaths stay nameless.
+ */
+export const detailRoadNameLayers: LayerSpecification[] = [
+	{
+		id: "detail-road-name-major",
+		type: "symbol",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.roads,
+		filter: ["all", arterialFilter, hasName] as unknown as FilterSpecification,
+		minzoom: DETAIL_ZOOMS.roadNameMajor,
+		layout: {
+			"symbol-placement": "line",
+			"text-field": ["get", "name"],
+			"text-font": [...DETAIL_FONT_STACK],
+			"text-size": 11,
+		},
+		paint: haloPaint(theme.detailRoadNameMajor),
+	},
+	{
+		id: "detail-road-name-minor",
+		type: "symbol",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.roads,
+		filter: ["all", streetFilter, hasName] as unknown as FilterSpecification,
+		minzoom: DETAIL_ZOOMS.roadNameMinor,
+		layout: {
+			"symbol-placement": "line",
+			"text-field": ["get", "name"],
+			"text-font": [...DETAIL_FONT_STACK],
+			"text-size": 10,
+		},
+		paint: haloPaint(theme.detailRoadNameMinor),
+	},
+];
+
+/**
+ * Every detail layer, bottom-up in the contract §4 order (transit line
+ * layers slot between `detail-tram-track` and the road names — see
+ * src/layers/transit — and the shopping layers after the landmarks).
+ */
+export const detailLayers: LayerSpecification[] = [
+	...detailSurfaceLayers,
+	...detailRoadLayers,
+	...detailRoadNameLayers,
+	...detailStopLayers,
+];

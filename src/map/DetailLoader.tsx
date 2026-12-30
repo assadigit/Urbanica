@@ -1,0 +1,71 @@
+/**
+ * Lazy loading of the detail set's data files (spec §7.4, feasibility
+ * study §2: "the opening view loads no tiles and no line files"): the
+ * tile-set metadata (detail.json) fetches from zoom 13 — one zoom before
+ * the first tile is needed, so the `detail` source exists when MapLibre
+ * first asks for zoom-14 tiles — and the shopping index (shopping.json,
+ * with its sprite) from zoom 14.6 while the `shopping` overlay group is
+ * on. The transit line files have their own watcher
+ * (src/map/TransitLoader.tsx).
+ *
+ * The pattern is TransitLoader's: the zoom check runs on every move and
+ * once per flag change, each file loads at most once per page, and a
+ * failed file keeps its layers off (fail-closed, like every dataset).
+ */
+import type { FeatureCollection } from "geojson";
+import { useEffect, useRef } from "react";
+import { useMap } from "react-map-gl/maplibre";
+import { useOverlays } from "../core/store";
+import { loadDetailTiles, loadShopping, type DetailTiles } from "./data";
+import { DETAIL_ZOOMS } from "../layers/detail";
+import { SHOPPING_LOAD_ZOOM } from "../layers/shopping";
+
+export type DetailLoaderProps = {
+	/** the tile-set metadata, once detail.json validates (null keeps every detail layer off) */
+	onDetailTiles: (tiles: DetailTiles | null) => void;
+	/** the shopping collection, once shopping.json validates (null keeps the shopping layers off) */
+	onShopping: (shopping: FeatureCollection | null) => void;
+};
+
+export default function DetailLoader({
+	onDetailTiles,
+	onShopping,
+}: DetailLoaderProps) {
+	const { current: map } = useMap();
+	const shoppingOn = useOverlays((s) => s.overlays.shopping);
+	/** each file loads at most once per page, whatever the camera does */
+	const started = useRef({ detailTiles: false, shopping: false });
+	/** the latest callbacks, read through refs so the map listener is stable */
+	const latestTiles = useRef(onDetailTiles);
+	const latestShopping = useRef(onShopping);
+	latestTiles.current = onDetailTiles;
+	latestShopping.current = onShopping;
+
+	useEffect(() => {
+		if (!map) return;
+		const check = (): void => {
+			const zoom = map.getZoom();
+			if (!started.current.detailTiles && zoom >= DETAIL_ZOOMS.meta) {
+				started.current.detailTiles = true;
+				void loadDetailTiles().then((tiles) => latestTiles.current(tiles));
+			}
+			if (
+				shoppingOn &&
+				!started.current.shopping &&
+				zoom >= SHOPPING_LOAD_ZOOM
+			) {
+				started.current.shopping = true;
+				void loadShopping().then((shopping) =>
+					latestShopping.current(shopping),
+				);
+			}
+		};
+		map.on("move", check);
+		check(); // a group switched on at an eligible zoom loads at once
+		return () => {
+			map.off("move", check);
+		};
+	}, [map, shoppingOn]);
+
+	return null;
+}
