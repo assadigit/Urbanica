@@ -9,6 +9,11 @@ import { KeyCentres } from "./KeyCentres";
 import { LayerRows } from "./LayerControl";
 import { Methodology } from "./Methodology";
 import { SEIFA_BANDS, SEIFA_MISSING_COLOR, useSeifaLayer } from "./seifa";
+import {
+	WALKABILITY_BANDS,
+	WALKABILITY_NOT_RATED_COLOR,
+	useWalkabilityLayer,
+} from "./walkability";
 import type { ScopeData } from "./scope";
 
 
@@ -114,24 +119,34 @@ function LegendGroup({ id, title, children }: { id: string; title: string; child
 
 /**
 /**
- * Area-character layer controls: the socio-economic profile and
- * land-use character choropleths shade the same suburb polygons, so
- * they share one group and only one is ever on (turning one on
- * turns the other off — src/features/choropleth.ts). Both switches
- * are always in the key (like bus routes); the legend rows below
- * them belong to whichever layer is on. Both off by default.
+ * Area-character layer controls: the socio-economic profile,
+ * land-use character and walkability choropleths shade the same
+ * suburb polygons, so they share one group and only one is ever on
+ * (turning one on turns the others off — src/features/choropleth.ts).
+ * The switches are always in the key (like bus routes); the legend
+ * rows below them belong to whichever layer is on. All off by
+ * default.
  */
 function AreaCharacterLegendGroup() {
 	const seifaOn = useSeifaLayer((s) => s.on);
 	const setSeifaOn = useSeifaLayer((s) => s.setOn);
 	const landUseOn = useLandUseLayer((s) => s.on);
 	const setLandUseOn = useLandUseLayer((s) => s.setOn);
+	const walkabilityOn = useWalkabilityLayer((s) => s.on);
+	const setWalkabilityOn = useWalkabilityLayer((s) => s.setOn);
 	const bandRows = [
 		{ entry: "seifa-highest", band: SEIFA_BANDS[4], label: t("legend.seifa.highest") },
 		{ entry: "seifa-upper-middle", band: SEIFA_BANDS[3], label: t("legend.seifa.upperMiddle") },
 		{ entry: "seifa-middle", band: SEIFA_BANDS[2], label: t("legend.seifa.middle") },
 		{ entry: "seifa-lower-middle", band: SEIFA_BANDS[1], label: t("legend.seifa.lowerMiddle") },
 		{ entry: "seifa-lowest", band: SEIFA_BANDS[0], label: t("legend.seifa.lowest") },
+	];
+	const walkabilityRows = [
+		{ entry: "walkability-exceptionally", band: WALKABILITY_BANDS[4], label: t("legend.walkability.exceptionally") },
+		{ entry: "walkability-very", band: WALKABILITY_BANDS[3], label: t("legend.walkability.very") },
+		{ entry: "walkability-walkable", band: WALKABILITY_BANDS[2], label: t("legend.walkability.walkable") },
+		{ entry: "walkability-limited", band: WALKABILITY_BANDS[1], label: t("legend.walkability.limited") },
+		{ entry: "walkability-car-reliant", band: WALKABILITY_BANDS[0], label: t("legend.walkability.carReliant") },
 	];
 	const landUseRows = [
 		{ entry: "land-use-residential", color: LAND_USE_COLORS.residential, label: t("legend.landUse.residential") },
@@ -170,6 +185,35 @@ function AreaCharacterLegendGroup() {
 					<span>{t("seifa.label")}</span>
 				</label>
 			</li>
+			<li className="u-legend-row u-legend-row-switch" data-entry="walkability-switch">
+				<Swatch kind="fill" color={WALKABILITY_BANDS[4].color} />
+				<label className="u-switch-label">
+					<input
+						type="checkbox"
+						className="u-switch"
+						data-testid="walkability-switch"
+						checked={walkabilityOn}
+						onChange={(event) => setWalkabilityOn(event.target.checked)}
+					/>
+					<span>{t("walkability.label")}</span>
+				</label>
+			</li>
+			{walkabilityOn && (
+				<>
+					{walkabilityRows.map((row) => (
+						<LegendRow key={row.entry} entry={row.entry} swatch={<Swatch kind="fill" color={row.band.color} />}>
+							{row.label}
+						</LegendRow>
+					))}
+					<LegendRow entry="walkability-not-rated" swatch={<Swatch kind="fill" color={WALKABILITY_NOT_RATED_COLOR} />}>
+						{t("legend.walkability.notRated")}
+					</LegendRow>
+					<li className="u-legend-row" data-entry="walkability-note">
+						<span aria-hidden="true" />
+						<span className="u-legend-sub">{t("legend.walkability.note")}</span>
+					</li>
+				</>
+			)}
 			{landUseOn && (
 				<>
 					{landUseRows.map((row) => (

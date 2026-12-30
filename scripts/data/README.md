@@ -271,6 +271,31 @@ counts as other. The raw download caches in
 run re-downloads). Fetch Esri JSON, not GeoJSON: the service's GeoJSON
 conversion turns holes into filled parts for some polygons.
 
+## Walkability
+
+`node scripts/data/build-walkability.mjs` builds
+`public/data/walkability.json` — the Urbanica Walkability 2026 index
+(Urbanica's own measure from open data; not Walk Score or Australian
+Urban Observatory data). ABS SA1 sample points (2021 Census
+population) are snapped to the OpenStreetMap pedestrian network from
+a pinned Protomaps daily build (zoom-15 extract, metropolitan bbox
+plus buffer; bump `PROTOMAPS_BUILD` in the script to refresh), with
+daily destinations from OSM plus Vicmap Features of Interest,
+public-transport frequency from the DTP GTFS Schedule, and
+components destinations 45 / connectivity 20 / transport 15 /
+density 10 / park 10 under absolute bands (80/65/50/35). Vector-tile
+simplification drops junction vertices from straight through-roads,
+so the build conflates T-junctions and at-grade crossings back into
+the graph (never across bridges or tunnels) before measuring network
+distances. Downloads cache in
+`node_modules/.cache/urbanica-walkability/` (`--use-cache` reuses the
+Vicmap/ABS tables too; `--report` prints the calibration
+distribution, extremes and spot checks without writing). A full run
+takes a few minutes. Scoring units are pinned in
+`scripts/data/walkability.test.mjs`; the shipped file's contract,
+coverage and grade/star consistency in
+`src/features/walkability.test.tsx`.
+
 ## Tests
 
 Data gates are split by lane, both run with `npm test` (vitest; no network,
