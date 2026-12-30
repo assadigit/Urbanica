@@ -32,7 +32,7 @@
 | Branch / HEAD | `integration/map-detail` @ `787caa2a5e9b7674c2b89fa2b3378ebc23e7614f` (+ this report's commit on top) |
 | Remote | `origin` = `https://github.com/assadigit/Urbanica.git`; branch in-sync before this commit; re-verified after push (§4) |
 | Release PR | **#61 open** (`integration/map-detail → main`); `mergeable_state: unknown` — GitHub had not recomputed after `main` advanced (see §3) |
-| Lane branches | `agent/a-tiles`, `agent/b-map-layers`, `agent/c-ui-shell`: everything on them is merged into integration (verified: `git log integration..origin/<branch>` empty for A and B/C in-sync; A's remote adds nothing new). `agent/e-qa`: **ahead** — PR #81 open, preserved on the remote, unmerged |
+| Lane branches | `agent/a-tiles`, `agent/b-map-layers`, `agent/c-ui-shell`: all round work merged into integration (verified: `git log integration..origin/<branch>` empty at audit time). A and E each later pushed a **docs-only finalization-audit commit** on their own branches (`c30bf64d` on A, `951400f6` on E — the owner ran the finalization protocol across the parallel sessions); preserved on the remote, unmerged, safe to merge or archive next session. `agent/e-qa` is additionally **ahead with E's Session-3/RC work** — PR #81 open, preserved, unmerged |
 | Archive | `archive/map-detail-pre-v1.3` on the remote @ `e53add2c` (verified via `git ls-remote`) |
 | Worktrees | `worktrees/{a-tiles,b-map-layers,c-ui-shell,e-qa}` — all clean, zero unpushed commits (a-tiles carries an untracked `node_modules` symlink; never committed, by rule `de09c4c3`) |
 | Stashes / submodules / detached HEADs | none |
