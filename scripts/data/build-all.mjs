@@ -1,6 +1,8 @@
-// Build every public/data file: geography -> water -> parks -> stations -> landmarks
-// -> detail tiles + shopping index -> transit lines -> shopping sprite.
-// Run: node scripts/data/build-all.mjs [--only geography|water|parks|stations|landmarks|detail|transit|sprite]
+// Build every public/data file: geography -> water -> parks -> detail tiles +
+// shopping index -> transit lines -> shopping sprite. (The CBD-only stations
+// and landmarks builds are retired with the CBD street tiles: brief item 6 —
+// the metropolitan detail set carries every station and landmark.)
+// Run: node scripts/data/build-all.mjs [--only geography|water|parks|detail|transit|sprite]
 // ("suburbs" is accepted as an alias of "geography": the step builds suburbs.geojson and the
 // LGA, perimeter, regional-context, metadata and QA products the later steps clip against.)
 // Knobs: config/city.json (sources, thresholds, simplification, tile zooms, kind lists, budgets).
@@ -10,8 +12,6 @@ const steps = {
   geography: "build-geography.mjs",
   water: "build-water.mjs",
   parks: "build-parks.mjs",
-  stations: "build-stations.mjs",
-  landmarks: "build-landmarks.mjs",
   detail: "build-detail-tiles.mjs",
   transit: "build-transit.mjs",
   sprite: "build-shopping-sprite.mjs",

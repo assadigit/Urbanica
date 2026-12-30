@@ -97,27 +97,26 @@ describe("config/city.json against config/city.schema.json", () => {
     withStreets.streets = { label: "CBD and Southbank", bboxWgs84: [144.9405, -37.8358, 144.9758, -37.8015], osmGrid: { cols: 3, rows: 4 }, osmApi: "https://api.openstreetmap.org/api/0.6/map", tileZooms: [13, 16], sourceLayer: "streets", highwayValues: ["residential"] };
     expect(validate(schema, withStreets).some((e) => e.includes('unexpected property "streets"'))).toBe(true);
     const withStreetsSource = structuredClone(config);
-    withStreetsSource.sources.streets = config.sources.stations;
+    withStreetsSource.sources.streets = config.sources.water;
     expect(validate(schema, withStreetsSource).some((e) => e.includes('unexpected property "streets"'))).toBe(true);
     const withStreetsPercent = structuredClone(config);
     withStreetsPercent.simplify.streetsPercent = 100;
     expect(validate(schema, withStreetsPercent).some((e) => e.includes('unexpected property "streetsPercent"'))).toBe(true);
-    // remove a required knob
-    const noStations = structuredClone(config);
-    delete noStations.stations;
-    expect(validate(schema, noStations).some((e) => e.includes('missing required property "stations"'))).toBe(true);
-    // remove the landmarks knob
-    const noLandmarks = structuredClone(config);
-    delete noLandmarks.landmarks;
-    expect(validate(schema, noLandmarks).some((e) => e.includes('missing required property "landmarks"'))).toBe(true);
-    // a class rule with no tags at all
-    const emptyTags = structuredClone(config);
-    emptyTags.landmarks.classRules[0].tags = {};
-    expect(validate(schema, emptyTags).some((e) => e.includes("fewer than minProperties 1"))).toBe(true);
-    // a class outside the plan's fixed enum (a library, say)
-    const badClass = structuredClone(config);
-    badClass.landmarks.classRules[0].class = "library";
-    expect(validate(schema, badClass).some((e) => e.includes("not in enum"))).toBe(true);
+    // the retired CBD stations and landmarks blocks can never come back either
+    // (brief item 6, second half: B's native station labels are merged, so
+    // stations.geojson and landmarks.geojson are deleted with their builders)
+    const withStations = structuredClone(config);
+    withStations.stations = { label: "CBD and Southbank", bboxWgs84: [144.9405, -37.8358, 144.9758, -37.8015], osmGrid: { cols: 3, rows: 4 }, osmApi: "https://api.openstreetmap.org/api/0.6/map", railwayValues: ["station"] };
+    expect(validate(schema, withStations).some((e) => e.includes('unexpected property "stations"'))).toBe(true);
+    const withLandmarks = structuredClone(config);
+    withLandmarks.landmarks = { label: "CBD and Southbank", bboxWgs84: [144.9405, -37.8358, 144.9758, -37.8015], osmGrid: { cols: 3, rows: 4 }, osmApi: "https://api.openstreetmap.org/api/0.6/map" };
+    expect(validate(schema, withLandmarks).some((e) => e.includes('unexpected property "landmarks"'))).toBe(true);
+    const withStationsSource = structuredClone(config);
+    withStationsSource.sources.stations = config.sources.water;
+    expect(validate(schema, withStationsSource).some((e) => e.includes('unexpected property "stations"'))).toBe(true);
+    const withLandmarksSource = structuredClone(config);
+    withLandmarksSource.sources.landmarks = config.sources.water;
+    expect(validate(schema, withLandmarksSource).some((e) => e.includes('unexpected property "landmarks"'))).toBe(true);
     // typo in a knob name (additionalProperties: false)
     const typo = structuredClone(config);
     typo.simplify.suburbPercent = typo.simplify.suburbsPercent;
@@ -150,7 +149,7 @@ describe("config/city.json against config/city.schema.json", () => {
   });
 
   it("bboxes are ordered and zooms ascend (beyond what JSON Schema can express)", () => {
-    for (const [label, bbox] of [["water", config.water.bboxWgs84], ["parks", config.parks.bboxWgs84], ["stations", config.stations.bboxWgs84], ["landmarks", config.landmarks.bboxWgs84]]) {
+    for (const [label, bbox] of [["water", config.water.bboxWgs84], ["parks", config.parks.bboxWgs84]]) {
       const [xmin, ymin, xmax, ymax] = bbox;
       expect(xmin, `${label} bbox xmin < xmax`).toBeLessThan(xmax);
       expect(ymin, `${label} bbox ymin < ymax`).toBeLessThan(ymax);
@@ -422,8 +421,8 @@ describe("public/data/shopping.json (affordable-shopping index, CONTRACTS-DETAIL
       expect(kinds.has(store.kind), `${store.name}: kind ${store.kind}`).toBe(true);
       expect(typeof store.name, `${store.name}: name`).toBe("string");
       expect(typeof store.suburb, `${store.name}: suburb`).toBe("string");
-      expect(typeof store.pinned, `${store.name}: pinned is an explicit boolean`).toBe("boolean");
       expect(store.suburb.length, `${store.name}: suburb not empty`).toBeGreaterThan(0);
+      expect(typeof store.pinned, `${store.name}: pinned is an explicit boolean`).toBe("boolean");
     }
     expect(index.categories).toEqual([...new Set(index.stores.map((s) => s.category))].sort());
   });
@@ -444,6 +443,7 @@ describe("public/data/shopping.json (affordable-shopping index, CONTRACTS-DETAIL
       expect(index.stores.some((s) => s.chain === chain), `${chain} branch present`).toBe(true);
     }
   });
+
   it("flags exactly the owner-pinned places as pinned === true, at their checked coordinates", () => {
     // FINALIZATION-DETAIL §6 item 4: the pinned flag replaces B's
     // PINNED_MARKET_NAMES name-list stand-in. The owner-pinned places are the
@@ -464,7 +464,6 @@ describe("public/data/shopping.json (affordable-shopping index, CONTRACTS-DETAIL
       expect(hits[0].chain, `${pin.name} is a chain-less place`).toBeNull();
     }
   });
-
 
   it("is a small file", () => {
     expect(statSync(path.join(DATA, "shopping.json")).size).toBeLessThanOrEqual(shopping.maxBytes);
@@ -490,45 +489,6 @@ describe("public/sprites/shopping (brand-logo sprite, CONTRACTS-DETAIL section 9
       total += statSync(path.join(ROOT, "public", "sprites", `${base}.png`)).size;
     }
     expect(total, "sprite files within 150 KB").toBeLessThanOrEqual(150 * 1024);
-  });
-});
-
-describe("public/data/stations.geojson (CBD and Southbank stations)", () => {
-  const stations = readJson("public/data/stations.geojson");
-  const [xmin, ymin, xmax, ymax] = config.stations.bboxWgs84;
-
-  it("carries exactly {name, class} on Point features", () => {
-    expect(stations.type).toBe("FeatureCollection");
-    for (const feature of stations.features) {
-      expect(feature.geometry.type).toBe("Point");
-      expect(Object.keys(feature.properties).sort()).toEqual(["class", "name"]);
-      expect(feature.properties.name.length).toBeGreaterThan(0);
-      expect(config.stations.railwayValues).toContain(feature.properties.class);
-    }
-  });
-
-  it("sits inside the CBD and Southbank box (the detail area the stations cover)", () => {
-    for (const feature of stations.features) {
-      const [lon, lat] = feature.geometry.coordinates;
-      expect(lon, `${feature.properties.name} lon in box`).toBeGreaterThanOrEqual(xmin);
-      expect(lon, `${feature.properties.name} lon in box`).toBeLessThanOrEqual(xmax);
-      expect(lat, `${feature.properties.name} lat in box`).toBeGreaterThanOrEqual(ymin);
-      expect(lat, `${feature.properties.name} lat in box`).toBeLessThanOrEqual(ymax);
-    }
-  });
-
-  it("pins the five CBD railway stations and stays a curated handful", () => {
-    const names = new Set(stations.features.map((f) => f.properties.name));
-    for (const station of ["Flinders Street", "Southern Cross", "Parliament", "Melbourne Central", "Flagstaff"]) {
-      expect(names.has(station), `${station} must be present`).toBe(true);
-    }
-    expect(stations.features.length).toBeGreaterThanOrEqual(5);
-    expect(stations.features.length).toBeLessThanOrEqual(20);
-  });
-
-  it("is a tiny file", () => {
-    const bytes = statSync(path.join(DATA, "stations.geojson")).size;
-    expect(bytes).toBeLessThan(100 * 1024);
   });
 });
 
@@ -576,87 +536,5 @@ describe("scripts/data/lib/shared.mjs parseOsmXml", () => {
     expect(ways[0].id).toBe("10");
     expect(ways[0].nds).toEqual(["1", "2", "3", "1"]);
     expect(ways[0].tags).toEqual({ tourism: "museum", name: "Fixture Museum" });
-  });
-});
-
-describe("public/data/landmarks.geojson (CBD and Southbank landmarks)", () => {
-  const landmarks = readJson("public/data/landmarks.geojson");
-  const [xmin, ymin, xmax, ymax] = config.landmarks.bboxWgs84;
-  const CLASSES = ["attraction", "museum", "gallery", "market", "monument", "place-of-worship"];
-
-  it("carries {name, class} and an optional wikidata id on Point features", () => {
-    expect(landmarks.type).toBe("FeatureCollection");
-    for (const feature of landmarks.features) {
-      expect(feature.geometry.type).toBe("Point");
-      const keys = Object.keys(feature.properties);
-      expect(keys.every((k) => ["name", "class", "wikidata"].includes(k)), "no properties beyond name/class/wikidata").toBe(true);
-      expect(keys).toContain("name");
-      expect(keys).toContain("class");
-      expect(feature.properties.name.length).toBeGreaterThan(0);
-      expect(CLASSES).toContain(feature.properties.class);
-      if ("wikidata" in feature.properties) {
-        expect(feature.properties.wikidata).toMatch(/^Q\d+$/);
-      }
-      // the parser decodes XML entities; none may leak into the shipped names
-      expect(feature.properties.name).not.toMatch(/&(amp|lt|gt|quot|apos|#\d+);/);
-    }
-  });
-
-  it("sits inside the same box as the stations (the CBD and Southbank detail area)", () => {
-    expect(config.landmarks.bboxWgs84).toEqual(config.stations.bboxWgs84);
-    for (const feature of landmarks.features) {
-      const [lon, lat] = feature.geometry.coordinates;
-      expect(lon, `${feature.properties.name} lon in box`).toBeGreaterThanOrEqual(xmin);
-      expect(lon, `${feature.properties.name} lon in box`).toBeLessThanOrEqual(xmax);
-      expect(lat, `${feature.properties.name} lat in box`).toBeGreaterThanOrEqual(ymin);
-      expect(lat, `${feature.properties.name} lat in box`).toBeLessThanOrEqual(ymax);
-    }
-  });
-
-  it("pins the plan's confirmed landmarks with their classes", () => {
-    // PLAN 4.4 pins Queen Victoria Market, State Library of Victoria and the
-    // Royal Exhibition Building, "confirmed to carry the chosen tags". OSM
-    // confirms all three carry them — but the State Library building
-    // (way 22820458, OSM name "State Library Victoria") carries only
-    // amenity=library, which is not one of the six classes; the attraction
-    // OSM gives the library is its La Trobe Reading Room (node 9858417037,
-    // tourism=attraction). Pinned accordingly; REQUEST in docs/progress/B.md.
-    const byName = new Map(landmarks.features.map((f) => [f.properties.name, f.properties.class]));
-    expect(byName.get("Queen Victoria Market")).toBe("market");
-    expect(byName.get("Royal Exhibition Building")).toBe("attraction");
-    expect(byName.get("La Trobe Reading Room")).toBe("attraction");
-  });
-
-  it("keeps every promoted headliner (they carry no wikidata in OSM, so the cap cannot cut them)", () => {
-    const names = new Set(landmarks.features.map((f) => f.properties.name));
-    for (const name of config.landmarks.promoteNames) {
-      expect(names.has(name), `${name} must be present`).toBe(true);
-    }
-  });
-
-  it("stays within the feature cap and above a floor of real data", () => {
-    expect(landmarks.features.length).toBeLessThanOrEqual(config.landmarks.maxFeatures);
-    expect(landmarks.features.length).toBeGreaterThanOrEqual(30);
-  });
-
-  it("has no same-name same-class pair closer than the dedup radius", () => {
-    const mPerDegLat = 111132;
-    const mPerDegLon = (lat) => 111320 * Math.cos((lat * Math.PI) / 180);
-    const distanceM = (a, b) => Math.hypot((a[0] - b[0]) * mPerDegLon((a[1] + b[1]) / 2), (a[1] - b[1]) * mPerDegLat);
-    const features = landmarks.features;
-    for (let i = 0; i < features.length; i++) {
-      for (let j = i + 1; j < features.length; j++) {
-        const a = features[i];
-        const b = features[j];
-        if (a.properties.name !== b.properties.name || a.properties.class !== b.properties.class) continue;
-        const d = distanceM(a.geometry.coordinates, b.geometry.coordinates);
-        expect(d, `${a.properties.name} appears twice within ${config.landmarks.dedupRadiusM} m`).toBeGreaterThanOrEqual(config.landmarks.dedupRadiusM);
-      }
-    }
-  });
-
-  it("is a tiny file", () => {
-    const bytes = statSync(path.join(DATA, "landmarks.geojson")).size;
-    expect(bytes).toBeLessThan(100 * 1024);
   });
 });

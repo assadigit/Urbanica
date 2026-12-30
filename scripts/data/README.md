@@ -2,8 +2,11 @@
 
 Builds the files served from `public/data/`: the geographic products (locality
 boundaries, the 31 LGA polygons, the derived metropolitan perimeter, regional
-context LGAs, build metadata and the QA report), water, parks, CBD+Southbank
-street tiles, CBD+Southbank railway stations, and CBD+Southbank landmarks.
+context LGAs, build metadata and the QA report), water, parks, the
+metropolitan detail tiles, the affordable-shopping index, the transit line
+files and the brand-logo sprite. (The CBD-only street tiles, railway stations
+and landmarks of the MVP are retired — brief item 6 of the map-detail round:
+the metropolitan detail set carries every station and landmark.)
 The geographic step is owned by Agent A (geography) in the geographic-integrity
 pack; the scope it implements is `docs/GEOGRAPHIC-SCOPE.md`. Repeatable —
 every knob lives in
@@ -19,8 +22,6 @@ npm install                      # mapshaper, geojson-vt, vt-pbf (all in devDepe
 node scripts/data/build-geography.mjs  # geographic products first: parks clips to this coverage
 node scripts/data/build-water.mjs
 node scripts/data/build-parks.mjs
-node scripts/data/build-stations.mjs   # same OSM grid, railway stations only
-node scripts/data/build-landmarks.mjs  # same OSM grid, landmark points only
 node scripts/data/build-detail-tiles.mjs  # detail tiles + shopping index; ~11 s from the cached extract
 node scripts/data/build-transit.mjs       # GTFS line files; ~40 s from the cached zip
 node scripts/data/build-shopping-sprite.mjs  # brand-logo sprite from assets/shopping-logos/
@@ -43,11 +44,9 @@ go to `/tmp`, nothing large lands in the repo.
 | `public/data/qa-report.json` | every gate with its numbers, per-source completeness proofs, logged slivers and partial localities, the independent dissolve comparison, fringe results | 23 KB |
 | `public/data/water.geojson` | 932 polygons: bays, rivers, lakes | 817 KB |
 | `public/data/parks.geojson` | 2450 park polygons | 787 KB |
-| `public/data/stations.geojson` | 9 railway stations (Point, properties `{name, class}`): the five CBD classics plus the Metro Tunnel stations (State Library, Town Hall, Anzac, North Melbourne) | 1.4 KB |
-| `public/data/landmarks.geojson` | 80 landmark points (Point, properties `{name, class, wikidata?}`): the best-known attractions, museums, galleries, markets, monuments and places of worship in the box | 13 KB raw / 2.2 KB gzipped |
 | `public/data/detail/{z}/{x}/{y}.pbf` | 12,446 MVT version 2 tiles at zooms 14 and 15, layers `roads` (with `kind_detail`), `pois` (26 landmark kinds, `station`/`tram_stop`/`bus_stop`/`taxi`, 16 shop kinds), `water`, `landuse` — every tile whose square touches the 31-council perimeter | 42.2 MB total, largest 75,823 B |
 | `public/data/detail.json` | tile-set metadata (bounds, zooms, layers, tiles, bytes, largestTileBytes, source, stop counts) in the `detailTilesMeta` shape (`src/core/contracts.ts`) | 2.6 KB |
-| `public/data/shopping.json` | the affordable-shopping index: `{generated, categories, stores: [{category, chain, name, kind, lng, lat, suburb}]}` — 1,889 places matched by the rules in `config/city.json` → `shopping`, plus the pinned markets and owner-named chain safeguards | 362 KB |
+| `public/data/shopping.json` | the affordable-shopping index: `{generated, categories, stores: [{category, chain, name, kind, lng, lat, suburb, pinned}]}` — 1,889 places matched by the rules in `config/city.json` → `shopping`, plus the pinned markets and owner-named chain safeguards; `pinned` is an explicit boolean on every store, `true` exactly on the owner-pinned places (the config pins without a chain: Footscray Market, Prahran Market, any the owner adds — chain safeguards like Costco and Panda Mart stay ordinary entries, owner-named via `chain`) | 400 KB |
 | `public/data/transit/train-lines.geojson` | 31 train lines: the 18 metropolitan lines (PTV line colours from GTFS `route_color`, operator `Metro`) and the V/Line routes inside the metropolis (operator `V/Line`); properties `{id, name, colour, operator}` | 90 KB |
 | `public/data/transit/tram-lines.geojson` | the 24 tram routes, properties `{id, name, colour}` | 47 KB |
 | `public/data/transit/bus-lines.geojson` | 540 metropolitan bus routes, properties `{id, name, colour}` | 836 KB |
@@ -134,42 +133,6 @@ areas. They are context only; none has any area inside the coverage.
 - **Bays**: Vicmap Hydro covers rivers and lakes but not open marine water
   (LGA polygons are land-only). Port Phillip and Western Port polygons come
   from OSM `natural=bay` relations via Nominatim (ODbL).
-- **Streets**: Overpass mirrors were busy/refusing; the pipeline uses the OSM
-  main API `/map` endpoint in a 3×4 grid (each cell well under the 50k-node
-  limit), 1.2 s sleep between cells.
-- **Stations**: the same OSM `/map` grid fetch over the CBD and Southbank box the retired streets build used. Only
-  `railway=station` features are kept: nodes become points directly, station
-  ways (the CBD stations are mapped as building footprints) become polygon
-  centroids. `public_transport=station` without a railway tag is excluded —
-  that is the Southern Cross Coach Terminal (buses). Coordinates are rounded
-  to the same ~1 m precision as the polygon files.
-- **Stations parse fix (29 December 2026)**: the first stations build read
-  paired `<node>…</node>` tags with a regex that could attach them to a
-  preceding self-closing `<node/>`, relocating the feature to that node's
-  coordinates. Exactly one station was hit: North Melbourne was shipped
-  ~790 m east of the station (144.951, -37.810 instead of 144.942, -37.808).
-  Node and way parsing now lives in `parseOsmXml` in `lib/shared.mjs`, with a
-  unit test pinning the failing shape; the rebuilt file moves that one point
-  and is byte-identical for the other eight.
-- **Landmarks**: the same OSM `/map` grid fetch as stations (same
-  licence). Nodes and ways only — relations are not parsed, like the stations
-  build; the five relation-only candidates in the box (Arts Centre and Royal
-  Exhibition Building multipolygons, a fire-show "attraction", two minor
-  sites) are all covered by a nearby node or way, or are events rather than
-  places. `railway=station` features are excluded — they have their own layer.
-  Features are classed by the ordered `classRules` (first rule wins; specific
-  classes before the generic `attraction`), so a marketplace that is also an
-  attraction is a market. Same-name same-class features within
-  `dedupRadiusM` collapse into one (a site mapped as node and way, or a
-  market mapped as several sections). For the `maxFeatures` cap, ranking is:
-  `promoteNames` first (headliners OSM carries no wikidata tag for — the
-  build fails loudly if one disappears from the data), then the ordered
-  `rankTags` (wikidata, then wikipedia — a linked article is the same
-  notability signal), then name. **Known data gap**: the State Library
-  building (way 22820458, "State Library Victoria") carries only
-  `amenity=library` — not one of the six landmark classes — so the library
-  appears through its La Trobe Reading Room (`tourism=attraction`), the
-  attraction OSM actually gives it. REQUEST logged in `docs/progress/B.md`.
 - **Shared borders**: suburbs, LGAs and regional LGAs are each simplified in
   one mapshaper pass, so adjacent polygons of the same layer share identical
   border vertices.
@@ -187,25 +150,16 @@ metropolitan tile set in `public/data/detail/` (see "Detail tiles" below), and
 `streets` block of `config/city.json` are gone with them; nothing in the
 pipeline references either again.
 
-## Station consumption (for Agent C)
+## Stations and landmarks — retired with the CBD street tiles
 
-`public/data/stations.geojson` is a plain GeoJSON FeatureCollection of
-Points: properties `{name, class}` (class is always `"station"` today —
-`config.stations.railwayValues` drives it). Fetch it from
-`/data/stations.geojson`; every point sits inside the CBD and Southbank box
-(`config.stations.bboxWgs84`, the same box the landmarks cover), so it can
-ride the same zoom visibility window the street layer used.
-
-## Landmark consumption (for a later round; no map layer uses it yet)
-
-`public/data/landmarks.geojson` is a plain GeoJSON FeatureCollection of
-Points: properties `{name, class, wikidata?}` — `class` is one of
-`attraction`, `museum`, `gallery`, `market`, `monument`, `place-of-worship`
-(driven by `config.landmarks.classRules`), and `wikidata` is present only
-where OSM carries one. Fetch it from `/data/landmarks.geojson`; every point
-sits inside the CBD and Southbank box (`config.landmarks.bboxWgs84`, the
-same box the stations cover), and there are at most
-`config.landmarks.maxFeatures` (80) features.
+The CBD-only `public/data/stations.geojson` and `public/data/landmarks.geojson`
+are **deleted** too (brief item 6, second half): Agent B's native station
+labels are merged (the station names come from the detail tiles' `pois` layer
+— 279 stations across the metropolis, with the landmark kinds beside them), so
+`src/map` fetches neither file and no test gates them. `build-stations.mjs`,
+`build-landmarks.mjs`, the `stations`/`landmarks` blocks of
+`config/city.json` and their schema entries are gone with them; a config
+carrying either block is rejected.
 
 ## Detail tiles, shopping index and transit lines (map-detail round)
 
@@ -234,7 +188,12 @@ contract: `orchestrator/CONTRACTS-DETAIL.md` sections 1–2):
    and `stopCounts` for the data gates) and `shopping.json` — every named
    affordable place matched by the `shopping.categories` rules from the
    zoom-15 pois, clipped to the metropolitan perimeter, with the locality from
-   `suburbs.geojson`. The build fails if a required place or chain is missing
+   `suburbs.geojson`. Every store carries `pinned` (an explicit boolean):
+   `true` exactly on the owner-pinned places — the config pins without a
+   chain (the pinned markets: Footscray Market, Prahran Market, any the owner
+   adds); the chain-safeguard pins (Costco, Panda Mart) are ordinary entries
+   whose owner-naming flows through `chain`, so every branch of the chain is
+   treated alike. The build fails if a required place or chain is missing
    or below the 1,800 floor.
 
 Measured 29 December 2026 (Protomaps 20261228): 12,446 tiles, 42,154,203
@@ -293,8 +252,9 @@ no build):
     the canonical 31 metro LGAs and nothing else under `metro`, inner LGAs ⊆
     metro LGAs); the retired knobs (`metro.extraLgasInsideUrbanGrowthBoundary`,
     `metro.bboxWgs84`, `dropBelowAreaM2`, `sources.urbanGrowthArea`, the
-    `streets` block, `sources.streets`, `simplify.streetsPercent`) and a 32nd
-    LGA are rejected by the schema;
+    `streets` block, `sources.streets`, `simplify.streetsPercent`, the
+    `stations` and `landmarks` blocks, `sources.stations`,
+    `sources.landmarks`) and a 32nd LGA are rejected by the schema;
   - `scripts/data/geography.test.mjs` — the geographic gates of spec §6.1–§6.3
     on the shipped files: 31 LGAs with the canonical names, the perimeter equals
     the LGA union and is derived from `LGA_POLYGON`, Mitchell and every other
@@ -304,16 +264,16 @@ no build):
     = intersecting), no blanket minimum area, unique ids, the fringe localities
     present and the regional ones absent, provenance and the independent
     dissolve within tolerance, size budgets, content ids and the 35 inner flags.
-  - `parseOsmXml` (the shared OSM XML parser) pins the shape that
-    displaced a station in the first stations build: a self-closing
-    `<node/>` directly before a paired `<node>…</node>` must not steal
-    the paired node's tags;
+  - `parseOsmXml` (the shared OSM XML parser, kept as a tested utility now
+    that its builders are retired) pins the shape that displaced a station
+    in the first stations build: a self-closing `<node/>` directly before a
+    paired `<node>…</node>` must not steal the paired node's tags;
   - the `inner` flags match the SPEC's inner set (the four extra inner
-    suburbs present and inner, `suburbId` format, flagship parks present),
-    the five CBD railway stations are pinned in `stations.geojson`, and
-    the confirmed landmarks (Queen Victoria Market, Royal Exhibition
-    Building, La Trobe Reading Room) plus every promoted headliner are
-    pinned in `landmarks.geojson`;
+    suburbs present and inner, `suburbId` format, flagship parks present);
+  - `shopping.json` carries `pinned` (an explicit boolean on every store):
+    exactly the owner-pinned places — the config pins without a chain
+    (Footscray Market, Prahran Market, any the owner adds) — are
+    `pinned === true`, each exactly once at its checked coordinate;
   - sizes: the map-detail contract §6 budgets — every file under 1 MB, at
     most 15,000 files under `public/data/`, the detail set under 70 MB,
     transit under 3 MB, `shopping.json` under 500 KB, zooms 14–15 only under
