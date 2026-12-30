@@ -30,11 +30,11 @@ Three phases, in order:
 
 ## C. Preservation result
 
-- **Full commit SHA:** `9f2b55c24710d05a54090099882ba13ab8e9cb1e` (the layer; the docs-preservation follow-up rides the same branch — see below)
-- **Short commit SHA:** `9f2b55c2`
-- **Branch:** `feature/round4-newcomer-layer` (based on `main` at `20de4e38`)
+- **Full commit SHA (the branch tip, all gates green):** `2972b81c` — see the CI record; the layer commit is `9f2b55c24710d05a54090099882ba13ab8e9cb1e`, the finalization-report and evidence commit `d1e96ce9bdb378d2ee2fbb4ec375fba1d6f79273`, the e2e gate fix `2972b81c` (this report's update rides the same branch)
+- **Short commit SHA:** `2972b81c`
+- **Branch:** `feature/round4-newcomer-layer` (based on `main` at `20de4e38`, the branch base verified at close)
 - **Remote repository and branch:** `github.com/assadigit/Urbanica` → `feature/round4-newcomer-layer` (PR #116 → `main`)
-- **Remote verification:** push confirmed by `git push -u` (`* [new branch]`), PR #116 head checked against the local SHA at open time; CI watched to completion (see the CI record below)
+- **Remote verification:** local HEAD and `origin/feature/round4-newcomer-layer` compared after every push (matching SHAs); the branch and its three preserved siblings confirmed present on the remote via `git ls-remote`
 - **Workspace audit:** working tree clean and in sync with the remote; **no stashes; no local-only commits; no detached-HEAD work; no submodules**. Untracked workspace files outside the repo: `scripts/watch-ci.mjs` (session CI-polling tooling, no secrets — it reads the token from the git remote at runtime and never writes it anywhere) and two files under `download/` (the recon report — now also preserved in-repo at `docs/progress/evidence/ROUND-4/osm-recon-category-ideas.md` — and a byte-identical stale copy of the research JSON whose canonical home is in-repo). Nothing of value exists only in the sandbox.
 - **Also preserved (the pre-v1.3 record):** `feature/round4-a-retail` @ `6c8b1ce`, `feature/round4-b-services` @ `a40527b`, `feature/round4-c-curated` @ `8c6d233f` — all pushed, all 6/6 CI-green at their final heads (PRs #101/#105/#106; superseded for merging, kept as the record). Recommended: close those PRs once #116 merges (the branches stay).
 - **Unpreserved work:** none.
@@ -58,5 +58,7 @@ Three phases, in order:
 
 ## CI record (this branch)
 
-- Local gates at `9f2b55c2`: `tsc --noEmit` clean · biome lint clean · vitest **1,251 passed / 2 skipped** (84 files) · `vite build` OK · `lane-check` OK.
-- CI on the pushed head: the full matrix (lint/test/build/lane-check + Chromium/Firefox/WebKit × desktop/phone + the budget and deploy jobs) — result recorded below when complete. Local browser e2e is disk-blocked in this sandbox (the chromium headless-shell extraction does not fit the shared rootfs); the browser gates therefore run in CI only, as disclosed in the PR body.
+- Local gates at every commit: `tsc --noEmit` clean · biome lint clean · vitest **1,251 passed / 2 skipped** (84 files) · `vite build` OK · `lane-check` OK.
+- **CI green at the tip `2972b81c`: all six checks** — lint/test/build/lane-check, Playwright Chromium, Firefox and WebKit at desktop and phone sizes, the main-content budget and the Cloudflare deploy (skipped pre-merge, as designed). The first CI run taught the gate its physics: the saffron pin measures exactly one pure pixel (a 2 px-radius dot centred at a pixel corner), so the gate now counts presence with a +40 px offset control on both pins — the fix is commit `2972b81c`, and the passing run followed it.
+- Local browser e2e is disk-blocked in this sandbox (the chromium headless-shell extraction does not fit the shared rootfs); the browser gates therefore ran in CI only, as disclosed in the PR body.
+- The pre-v1.3 branches' CI (all 6/6 at their final heads): `feature/round4-a-retail` `6c8b1ce` · `feature/round4-b-services` `a40527b` · `feature/round4-c-curated` `8c6d233f` — watched to completion earlier in the session.
