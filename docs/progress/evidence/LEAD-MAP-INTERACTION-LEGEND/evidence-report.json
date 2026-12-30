@@ -1,0 +1,229 @@
+{
+  "target": "https://urbanica.urbanica.workers.dev",
+  "capturedAt": "2026-12-30T02:28:05.946Z",
+  "checks": [
+    {
+      "name": "lgaIds resolved",
+      "pass": true,
+      "detail": "Dandenong=lga-326 Casey=lga-312"
+    },
+    {
+      "name": "opening zoom equals the floor (the fit is as far out as the map goes)",
+      "pass": true,
+      "detail": "zoom=8.337 minZoom=8.337"
+    },
+    {
+      "name": "camera cannot cross the floor",
+      "pass": true,
+      "detail": "setZoom(min-2) landed at 8.337"
+    },
+    {
+      "name": "zoom-out button disabled at the floor",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "zoom-out enabled after zooming in",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "floating map legend is visible on desktop",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legend does not overlap the zoom column",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legend does not overlap the attribution",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legend does not overlap the left panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legend sits in the bottom-right region",
+      "pass": true,
+      "detail": "box={\"x\":1014,\"y\":142.46875,\"width\":198,\"height\":613.53125}"
+    },
+    {
+      "name": "legend carries no coverage/centres group",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot session3-desktop-opening-floor-legend-1280x800.png under 400 KB",
+      "pass": true,
+      "detail": "385 KB"
+    },
+    {
+      "name": "selected council feature-state is set",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "selected council name pill visible (bold, larger)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "selected vs neighbour pixel contrast is measurable",
+      "pass": true,
+      "detail": "selected mean RGB (187.0,211.0,210.3) vs neighbour (238.5,240.5,233.6); max channel delta 51.5; differing pixels 95%"
+    },
+    {
+      "name": "screenshot session3-desktop-council-dandenong-1280x800.png under 400 KB",
+      "pass": true,
+      "detail": "248 KB"
+    },
+    {
+      "name": "selection visible after the camera movement",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot session3-desktop-council-zoomed-pill-1280x800.png under 400 KB",
+      "pass": true,
+      "detail": "119 KB"
+    },
+    {
+      "name": "another council transfers the highlight",
+      "pass": true,
+      "detail": "Dandenong state now {\"selected\":false}"
+    },
+    {
+      "name": "suburb selection clears the council highlight",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "metropolitan reset restores the overview band",
+      "pass": true,
+      "detail": "band=overview"
+    },
+    {
+      "name": "metropolitan reset preserves the council highlight (the landed clearing rule)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "z16 CBD shows street labels",
+      "pass": true,
+      "detail": "31 street labels"
+    },
+    {
+      "name": "screenshot session3-desktop-z16-cbd-street-labels-1280x800.png under 400 KB",
+      "pass": true,
+      "detail": "302 KB"
+    },
+    {
+      "name": "rent tile labelled Rent on the preview",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot session3-desktop-rent-label-1280x800.png under 400 KB",
+      "pass": true,
+      "detail": "90 KB"
+    },
+    {
+      "name": "phone legend is a collapsed trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "phone legend sits clear of the sheet's primary controls (peek toggle)",
+      "pass": true,
+      "detail": "legend bottom=732, peek toggle top=733; the sheet's outer box starts at 720 — only the decorative grabber strip shares 12 px, behind the sheet (z 40 > 25)"
+    },
+    {
+      "name": "screenshot session3-phone-opening-legend-collapsed-390x844.png under 400 KB",
+      "pass": true,
+      "detail": "150 KB"
+    },
+    {
+      "name": "phone legend opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "phone legend body is scrollable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot session3-phone-legend-open-390x844.png under 400 KB",
+      "pass": true,
+      "detail": "94 KB"
+    },
+    {
+      "name": "opened phone legend stays clear of the sheet's primary controls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "phone legend dismisses",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "phone shows the selected council highlight",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "screenshot session3-phone-council-dandenong-390x844.png under 400 KB",
+      "pass": true,
+      "detail": "111 KB"
+    }
+  ],
+  "files": [
+    {
+      "file": "session3-desktop-opening-floor-legend-1280x800.png",
+      "bytes": 394365
+    },
+    {
+      "file": "session3-desktop-council-dandenong-1280x800.png",
+      "bytes": 253613
+    },
+    {
+      "file": "session3-desktop-council-zoomed-pill-1280x800.png",
+      "bytes": 122055
+    },
+    {
+      "file": "session3-desktop-z16-cbd-street-labels-1280x800.png",
+      "bytes": 309348
+    },
+    {
+      "file": "session3-desktop-rent-label-1280x800.png",
+      "bytes": 91961
+    },
+    {
+      "file": "session3-phone-opening-legend-collapsed-390x844.png",
+      "bytes": 153259
+    },
+    {
+      "file": "session3-phone-legend-open-390x844.png",
+      "bytes": 96389
+    },
+    {
+      "file": "session3-phone-council-dandenong-390x844.png",
+      "bytes": 113998
+    }
+  ],
+  "pixelContrast": {
+    "selectedMean": "187.0,211.0,210.3",
+    "neighbourMean": "238.5,240.5,233.6",
+    "maxChannelDelta": "51.5",
+    "differingPixelShare": "95%"
+  },
+  "summary": "36/36 checks passed",
+  "deployedCommit": "b22c894 (PR #86 merge, deployed by CI at 2026-12-30T01:05:41Z)",
+  "viewportNote": "1280x800 desktop and 390x844 phone, DPR 1, Playwright Chromium 1.66.1 against the live deployment"
+}
