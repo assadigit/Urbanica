@@ -134,11 +134,10 @@ export type StyleInputs = {
 	/** the socio-economic choropleth (main's SEIFA round, kept whole by
 	 * the release merge): null until its legend switch loads the file */
 	seifa?: SeifaData | null;
-	/** main's council-selection round: the picked council's stroke widths
-	 * step down on narrow screens */
+	/** the picked council's stroke widths step down on narrow screens
+	 * (the council-selection round on main) */
 	phone?: boolean;
 };
-
 /** Sources of the style: only those whose data has arrived. */
 const sources = (
 	data: MapData,
@@ -186,8 +185,7 @@ export function buildStyle(
 ): StyleSpecification {
 	const transit = inputs.transit ?? { train: null, tram: null, bus: null };
 	const shopping = inputs.shopping ?? null;
-	// main's council-selection round: the picked council's stroke widths
-	// step down on narrow screens
+	// the picked council's stroke widths step down on narrow screens
 	const phone = inputs.phone ?? false;
 	const builtSources = sources(data, transit, shopping);
 	const layers: LayerSpecification[] = [
@@ -211,11 +209,10 @@ export function buildStyle(
 		// the socio-economic choropleth (main's SEIFA round): above the
 		// land and parks, below hover/selection tints, roads and labels
 		...(data.suburbs && inputs.seifa ? [seifaLayer(inputs.seifa)] : []),
-		...(data.suburbs ? suburbsHighlightLayers : []),
-		// a picked council's highlight (owner request, PR #86): the fill
-		// sits with the other emphasis fills, the outline above the
-		// perimeter with the selected locality's
+		// the picked council's tint joins the land stack — below the
+		// locality hover/selection passes so those stay readable on it
 		...(data.lgas ? [lgasSelectedFillLayer] : []),
+		...(data.suburbs ? suburbsHighlightLayers : []),
 		...(data.centralPrecincts ? precinctsLayers : []),
 		...(data.centralCity ? centralCityLayers : []),
 		// the road hierarchy where streets-casing/streets-line were
@@ -231,14 +228,12 @@ export function buildStyle(
 		// shopping last of the detail overlays, under the selected outline
 		...(shopping ? shoppingLayers : []),
 		// the picked council's blue outline is the strongest geographic
-		// outline (main's council-selection round); only a selected
-		// locality's outline sits above it
+		// outline; only a selected locality's outline sits above it
 		...(data.lgas
 			? [lgasSelectedCasingLayer(phone), lgasSelectedOutlineLayer(phone)]
 			: []),
 		...(data.suburbs ? [suburbsSelectedOutlineLayer] : []),
-	];
-	return {
+	];	return {
 		version: 8,
 		// the shopping sprite, declared only when its data is — MapLibre
 		// would otherwise fetch it for the opening view, where no shopping
@@ -307,9 +302,10 @@ export const layerOrder = (options: LayerOrderOptions = {}): string[] => {
 			: []),
 		...waterLayers.map((layer) => layer.id),
 		...parksLayers.map((layer) => layer.id),
-		...suburbsHighlightLayers.map((layer) => layer.id),
-		// the picked council's highlight (owner request, PR #86)
+		// the picked council's tint joins the land stack — below the
+		// locality hover/selection passes so those stay readable on it
 		lgasSelectedFillLayer.id,
+		...suburbsHighlightLayers.map((layer) => layer.id),
 		...precinctsLayers.map((layer) => layer.id),
 		...centralCityLayers.map((layer) => layer.id),
 		...(options.detail ? detailRoadLayers.map((layer) => layer.id) : []),
@@ -328,7 +324,6 @@ export const layerOrder = (options: LayerOrderOptions = {}): string[] => {
 		metroPerimeterLayer.id,
 		...(options.detail ? detailStopLayers.map((layer) => layer.id) : []),
 		...(options.shopping ? shoppingLayers.map((layer) => layer.id) : []),
-		// main's council-selection pair (the casing under the outline)
 		lgasSelectedCasingLayerId,
 		lgasSelectedOutlineLayerId,
 		suburbsSelectedOutlineLayer.id,
