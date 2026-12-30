@@ -1,10 +1,11 @@
 /**
  * The GL canvas itself: MapLibre, the worker shim, the layer overlays
- * and the pointer behaviours. MapView loads this module dynamically so
- * the ~500 KB of maplibre code (plus its worker asset, see worker.ts)
- * streams in parallel with the suburbs fetch instead of blocking the
- * first paint — the main-content budget on a throttled phone
- * (docs/progress/A.md REQUEST C-2).
+ * and the pointer behaviours. MapView loads this module dynamically: the
+ * map code (maplibre, which the entry carries) is on the wire from the
+ * first byte, this chunk and its worker asset follow at entry evaluation,
+ * and the 655 KB suburbs fetch is held back until it lands — the
+ * main-content budget on a throttled phone (docs/progress/A.md REQUEST
+ * C-2; the bootstrapping order lives in src/map/MapView.tsx).
  *
  * Overlay mount order = collision registry order (src/map/overlay.ts):
  * point symbols → CBD callout → council names → centre names → locality

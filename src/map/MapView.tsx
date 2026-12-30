@@ -6,15 +6,18 @@
  * MapCanvas (loaded on demand so the heavy map code does not block the
  * first paint).
  *
- * Phases: the map opens as soon as the suburbs resolve (their bbox stands in
- * for the metropolitan extent); once the canvas module and the suburbs have
- * landed, the overview hierarchy (councils, perimeter, CBD, centres) streams
- * in and the camera is refined to the derived boundary in place; the scenery
- * (regional context, water, parks) follows. The detail set loads lazily from
- * the camera (tile metadata from zoom 13, the tiles themselves from 14;
- * 11 / 12.5 / 14.5 for train / tram / bus lines while their overlay groups
- * are on; the shopping index and its sprite from 14.6) — the opening view
- * downloads nothing of it (spec §7.4).
+ * Phases: the map opens as soon as the overview hierarchy resolves — the
+ * small, preloaded files whose council labels and CBD callout ARE the main
+ * content (docs/SPEC.md "Quality gates") — so the 655 KB localities file
+ * never blocks them; the suburbs then stream in behind through the diffed
+ * setStyle, and the scenery (regional context, water, parks) follows once
+ * the canvas module and the localities have landed. A deep link (a
+ * selection that predates the canvas) still waits for the localities, which
+ * its selection camera needs. The detail set loads lazily from the camera
+ * (tile metadata from zoom 13, the tiles themselves from 14; 11 / 12.5 /
+ * 14.5 for train / tram / bus lines while their overlay groups are on; the
+ * shopping index and its sprite from 14.6) — the opening view downloads
+ * nothing of it (spec §7.4).
  */
 import type { FeatureCollection } from "geojson";
 import {
@@ -49,7 +52,24 @@ import {
 	suburbCorners,
 } from "./selection";
 import type MapCanvas from "./MapCanvas";
+import workerAssetUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "./MapView.css";
+
+// MapLibre's worker asset (~500 KB raw) is fetched by the Worker
+// constructor at Map construction — after the MapCanvas chunk has landed
+// AND parsed, the busiest moment of the throttled opening. A ?worker&url
+// import is only the hashed asset reference — it pulls no maplibre code
+// into this chunk — so kicking the download here, at entry evaluation,
+// puts the worker's bytes on the wire while the entry script itself is
+// still streaming: the constructor then hits the HTTP cache instead of
+// paying its own late round trip (the main-content budget,
+// tests/e2e/budget.e2e.ts; the URL import and the PROD guard mirror
+// src/map/worker.ts, which installs the URL the map will use). In dev the
+// middleware serves nothing for ?url on node_modules files, and a failed
+// warm-up is ignored — the map's own fetch is the fallback.
+if (import.meta.env.PROD && typeof fetch === "function") {
+	fetch(workerAssetUrl).catch(() => {});
+}
 
 /**
  * Attributions per docs/13-data-sources.md and public/data/SOURCES.md;
@@ -143,8 +163,15 @@ export default function MapView() {
 		};
 	}, []);
 
-	// phase 2 — the localities stream in behind the overview
+	// phase 2 — the localities stream in behind the overview, their fetch
+	// held back until the map code has landed: the 169 KB of suburb
+	// boundaries are strictly second-phase content now (the map opens on
+	// the hierarchy), and racing them onto the wire alongside the entry
+	// script costs the main content ~1 s of pipe on the throttled phone
+	// profile. Deferred this far they still arrive before the outlines
+	// could have drawn under the old suburbs-gated bootstrapping.
 	useEffect(() => {
+		if (!mapCanvas) return;
 		let alive = true;
 		loadOpening().then((loaded) => {
 			if (alive) setOpeningData(loaded);
@@ -152,7 +179,7 @@ export default function MapView() {
 		return () => {
 			alive = false;
 		};
-	}, []);
+	}, [mapCanvas]);
 
 	/**
 	 * Phase 3 — the scenery waits for the canvas module and the localities
@@ -256,9 +283,14 @@ export default function MapView() {
 		);
 	}, [hierarchy, openingData, openedOnSelection]);
 
-	/** The full data shape for MapCanvas; nulls until the streams land. */
+	/** The full data shape for MapCanvas. The hierarchy alone mounts the
+	 * map — the metropolitan overview (council boundaries, perimeter, CBD
+	 * callout, council labels) is the main content, and none of it needs
+	 * the localities: the 655 KB suburbs file streams in behind through
+	 * the diffed setStyle (its MapLibre ingestion never sits on the
+	 * main-content path, data.ts phase 1–2), with the scenery behind it. */
 	const data = useMemo<MapData | null>(() => {
-		if (!openingData) return null;
+		if (!hierarchy) return null;
 		return {
 			lgas: hierarchy?.lgas ?? null,
 			metroBoundary: hierarchy?.metroBoundary ?? null,
@@ -288,7 +320,7 @@ export default function MapView() {
 	);
 
 	const failed = canvasFailed || mapError;
-	if (!openingData || !data || !opening || !mapCanvas) {
+	if (!data || !opening || !mapCanvas) {
 		return (
 			<div data-testid="map" className="map-shell" data-map-ready="false">
 				<MapLoading failed={failed} />

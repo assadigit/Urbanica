@@ -546,8 +546,13 @@ export async function loadMapData(): Promise<MapData> {
 }
 
 /**
- * The opening view paints from the suburb boundaries alone (REQUEST C-2):
- * `loadOpening()` resolves on the suburbs, `loadHierarchy()` and
- * `loadDetail()` stream the rest in behind, and the shared core loader makes
- * any re-read a cache hit — nothing is downloaded twice.
+ * The opening view paints from the overview hierarchy alone (REQUEST C-2's
+ * architecture, restored by the map-detail round's budget fix): the map
+ * mounts when `loadHierarchy()` resolves — the council labels and the CBD
+ * callout it carries are the main content (docs/SPEC.md "Quality gates") —
+ * and `loadOpening()` (whose fetch MapView holds back until the map code
+ * has landed, so the 655 KB of localities never contend the throttled pipe
+ * with it) plus `loadDetail()` stream the rest in behind through the
+ * diffed setStyle. The shared core loader makes any re-read a cache hit —
+ * nothing is downloaded twice.
  */
