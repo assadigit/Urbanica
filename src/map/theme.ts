@@ -217,6 +217,12 @@ export const theme = {
 	detailShoppingOther: "#b58ac9",
 	/** shopping name label */
 	detailShoppingLabel: "#3f4247",
+	/** newcomer layer, the curated Iranian groceries (saffron, white ring — the owner-named shopping treatment) */
+	detailNewcomerIranian: "#c79127",
+	/** newcomer layer, the curated government service centres (deep navy, white ring) */
+	detailNewcomerGovernment: "#1d2f4e",
+	/** newcomer name label */
+	detailNewcomerLabel: "#3f4247",
 	/**
 	 * Melbourne boundary overlay (the boundary-toggle feature): the tones
 	 * for the two off-by-default overlays — the City of Melbourne's

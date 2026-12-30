@@ -5,7 +5,7 @@
   "description": "Every knob of the data pipeline in scripts/data/. The build scripts contain pipeline logic only; source URLs, licences, thresholds and zooms live here. Semantic invariants that plain JSON Schema cannot express (bbox ordering, tileZooms[0] <= tileZooms[1], the 31 metro names being unique) are checked by scripts/data/data.test.mjs. The retired coverage knobs (metro.extraLgasInsideUrbanGrowthBoundary, metro.bboxWgs84, dropBelowAreaM2, sources.urbanGrowthArea) are rejected: the active coverage is the dissolve of the 31 complete LGA polygons (docs/GEOGRAPHIC-SCOPE.md).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["city", "metro", "geography", "inner", "water", "parks", "detail", "search", "transit", "shopping", "userAgent", "simplify", "sources"],
+  "required": ["city", "metro", "geography", "inner", "water", "parks", "detail", "search", "transit", "shopping", "newcomer", "userAgent", "simplify", "sources"],
   "properties": {
     "$schema": { "type": "string" },
     "city": { "type": "string", "minLength": 1 },
@@ -354,6 +354,110 @@
         "maxBytes": { "type": "integer", "minimum": 1, "description": "shopping.json budget (contract: 500 KB)." }
       },
       "description": "The affordable-shopping index (orchestrator/CONTRACTS-DETAIL.md section 2): matching rules, chains and pinned places of scripts/data/build-detail-tiles.mjs; the chain list also drives scripts/data/build-shopping-sprite.mjs."
+    },
+    "newcomer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "file",
+        "indexZoom",
+        "minPlaces",
+        "maxBytes",
+        "places"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The newcomer places index: the curated Round 4 directory (Iranian groceries, government service centres) drawn as its own layer over the established set."
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "description": "public/data/newcomer.json, written by scripts/data/build-newcomer.mjs."
+        },
+        "indexZoom": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 15,
+          "description": "The zoom the layer first draws pins at (the loader threshold)."
+        },
+        "minPlaces": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Data gate floor for the published index."
+        },
+        "maxBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Size gate for the published index."
+        },
+        "places": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "category",
+              "chain",
+              "kind",
+              "lng",
+              "lat",
+              "sourceUrl",
+              "checkedOn"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "category": {
+                "type": "string",
+                "minLength": 1
+              },
+              "chain": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "null throughout — every newcomer place is a curated pin, never a chain safeguard."
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1,
+                "description": "iranian_grocer or government_service; the published index carries it unchanged."
+              },
+              "lng": {
+                "type": "number",
+                "minimum": 144,
+                "maximum": 147
+              },
+              "lat": {
+                "type": "number",
+                "minimum": -39,
+                "maximum": -37
+              },
+              "sourceUrl": {
+                "$ref": "#/$defs/httpUrl",
+                "description": "Where the place and its coordinates were verified."
+              },
+              "checkedOn": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "note": {
+                "type": "string",
+                "description": "The coordinate derivation and what the place is."
+              }
+            }
+          },
+          "description": "Curated places the tile set does not carry (Round 4, the owner priority): Iranian groceries verified from each business own site or a community directory (never a map scraper), and Centrelink / Medicare / Services Australia sites from OpenStreetMap office=government data (ODbL). Every entry records its source URL and coordinate derivation; nothing here is matched automatically."
+        }
+      },
+      "description": "The newcomer places layer (Round 4 enrichment): a curated index that adds to the map without touching the established tile set, shopping index or search index."
     },
     "userAgent": {
       "type": "string",

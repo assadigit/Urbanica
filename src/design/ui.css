@@ -1092,6 +1092,18 @@
 	box-shadow: 0 0 0 2px var(--u-surface);
 }
 
+/* the newcomer layer's curated pins (Round 4): saffron Iranian groceries,
+   navy government service centres — both the white-ringed owner treatment */
+.u-lswatch-dot.is-iranian {
+	background: var(--u-detail-newcomer-iranian);
+	box-shadow: 0 0 0 2px var(--u-surface);
+}
+
+.u-lswatch-dot.is-government {
+	background: var(--u-detail-newcomer-government);
+	box-shadow: 0 0 0 2px var(--u-surface);
+}
+
 .u-lswatch-dot.is-other {
 	background: var(--u-detail-shopping-other);
 }

@@ -49,6 +49,14 @@ const SHOPPING_KINDS: readonly { key: string; label: () => string; swatch: React
 	{ key: "opShop", label: () => t("layers.shopping.opShop"), swatch: <DotSwatch size={8} tone="other" /> },
 ];
 
+/** The newcomer layer's curated pins (Round 4 enrichment, always on — no
+ * switch): each kind's row sits beneath the shopping symbols, in the
+ * layer's own saffron and navy. */
+const NEWCOMER_KINDS: readonly { key: string; label: () => string; swatch: ReactNode }[] = [
+	{ key: "iranian", label: () => t("layers.newcomer.iranian"), swatch: <DotSwatch size={10} tone="iranian" /> },
+	{ key: "government", label: () => t("layers.newcomer.government"), swatch: <DotSwatch size={10} tone="government" /> },
+];
+
 /** The group's swatch, in the contract colours (§7). */
 function GroupSwatch({ id }: { id: OverlayId }) {
 	switch (id) {
@@ -164,6 +172,27 @@ function ShoppingKinds() {
 	);
 }
 
+/** The newcomer layer's symbols (Round 4): beneath the shopping kinds —
+ * the curated pins draw from zoom 14.6 with no switch to turn off. */
+function NewcomerKinds() {
+	return (
+		<ul
+			className="u-layer-kinds"
+			// biome-ignore lint/a11y/noRedundantRoles: required for VoiceOver once list-style is none
+			role="list"
+			aria-label={t("layers.newcomer.kinds")}
+		>
+			{NEWCOMER_KINDS.map((kind) => (
+				<li className="u-layer-kind" key={kind.key}>
+					<span className="u-layer-kind-swatch">{kind.swatch}</span>
+					<span>{kind.label()}</span>
+				</li>
+			))}
+			<li className="u-layer-kind-note">{t("layers.newcomer.note")}</li>
+		</ul>
+	);
+}
+
 /**
  * The overlay rows (contract §9) without any disclosure of their own: the
  * floating map key (`MapLegend` in ScopeCard.tsx) provides the toggle, and
@@ -182,7 +211,12 @@ export function LayerRows() {
 			{GROUPS.map((group) => (
 				<GroupRow key={group.id} id={group.id} icon={group.icon} label={group.label}>
 					{group.id === "transit" && <BusRow />}
-					{group.id === "shopping" && <ShoppingKinds />}
+					{group.id === "shopping" && (
+						<>
+							<ShoppingKinds />
+							<NewcomerKinds />
+						</>
+					)}
 				</GroupRow>
 			))}
 		</ul>

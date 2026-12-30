@@ -82,9 +82,11 @@ const featureSuburbId = (
 const emptyDetailLazy = (): {
 	detailTiles: DetailTiles | null;
 	shopping: FeatureCollection | null;
+	newcomer: FeatureCollection | null;
 } => ({
 	detailTiles: null,
 	shopping: null,
+	newcomer: null,
 });
 
 const suburbIdOf = (event: MapLayerMouseEvent): string | null =>
@@ -135,6 +137,9 @@ export default function MapCanvas({
 	}, []);
 	const onShopping = useCallback((shopping: FeatureCollection | null) => {
 		setLazy((previous) => ({ ...previous, shopping }));
+	}, []);
+	const onNewcomer = useCallback((newcomer: FeatureCollection | null) => {
+		setLazy((previous) => ({ ...previous, newcomer }));
 	}, []);
 
 	/* Socio-economic profile choropleth (main's SEIFA round, kept whole by
@@ -190,6 +195,7 @@ export default function MapCanvas({
 		{
 			transit,
 			shopping: lazy.shopping,
+			newcomer: lazy.newcomer,
 			overlays,
 			seifa: seifaOn ? seifa : null,
 			landUse: landUseOn ? landUse : null,
@@ -288,7 +294,11 @@ export default function MapCanvas({
 			{/* the detail set's own files: tile metadata from zoom 13, the
 			    shopping index (and its sprite) from 14.6 while the group is
 			    on (src/map/DetailLoader.tsx) */}
-			<DetailLoader onDetailTiles={onDetailTiles} onShopping={onShopping} />
+			<DetailLoader
+				onDetailTiles={onDetailTiles}
+				onShopping={onShopping}
+				onNewcomer={onNewcomer}
+			/>
 			{/* registry order — point symbols first so no name covers a marker */}
 			{data.strategicCentres || data.centralCity ? (
 				<CentreMarkers

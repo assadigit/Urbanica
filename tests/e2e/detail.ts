@@ -28,6 +28,9 @@
  * coordinates.
  */
 import { expect, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { sampleDetailPatches, setCanvasOnlyDeep } from "../../scripts/e2e/lib/dom.mjs";
 import { waitForMap } from "./helpers";
 import {
@@ -40,6 +43,8 @@ import {
   distanceM,
   roadClassOf,
 } from "../lib/fixtureTiles";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 /* ---------------------------- camera ---------------------------- */
 
@@ -487,6 +492,27 @@ export const shoppingPins = () => {
     footscrayMarket: stores.find((s) => s.name === "Footscray Market") ?? null,
     greengrocer: nearestInView("greengrocer"),
     supermarket: nearestInView("supermarket"),
+  };
+};
+
+/** The curated newcomer pins of the published index (Round 4 enrichment
+ * layer): newcomer.json is small and committed, so the gate reads the real
+ * public file — no fixture cut-out exists (the GeoJSON source renders the
+ * pins wherever the camera goes; only the base tiles are fixtures). */
+export const newcomerPins = () => {
+  const places = JSON.parse(
+    readFileSync(path.join(ROOT, "public", "data", "newcomer.json"), "utf8"),
+  ).places as { category: string; kind: string; name: string; lng: number; lat: number }[];
+  // the Iranian pin inside the Box Hill camera's reach (the index's
+  // closest to the box-hill centre) and the government pin at the CBD
+  // (Medicare Service Centre Melbourne, 219 m from the melbourne-central-city point)
+  const nearest = (kind: string, to: [number, number]) =>
+    places
+      .filter((p) => p.kind === kind)
+      .sort((a, b) => distanceM([a.lng, a.lat], to) - distanceM([b.lng, b.lat], to))[0] ?? null;
+  return {
+    iranian: nearest("iranian_grocer", [145.12406, -37.82129]),
+    government: nearest("government_service", [144.9643, -37.81329]),
   };
 };
 

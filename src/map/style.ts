@@ -84,6 +84,11 @@ import {
 	regionalSourceId,
 } from "../layers/regional";
 import {
+	newcomerLayers,
+	newcomerSource,
+	newcomerSourceId,
+} from "../layers/newcomer";
+import {
 	shoppingLayers,
 	shoppingSource,
 	shoppingSourceId,
@@ -148,6 +153,9 @@ export type StyleInputs = {
 	transit?: TransitData;
 	/** the lazily loaded shopping index (null until zoom 14.6 with the group on) */
 	shopping?: FeatureCollection | null;
+	/** the curated newcomer places (Round 4 enrichment layer): null until
+	 * zoom 14.6 — always on, 46 curated pins (src/layers/newcomer) */
+	newcomer?: FeatureCollection | null;
 	/** the overlay flags; a group's layers draw only while it is on */
 	overlays?: Overlays;
 	/** the socio-economic choropleth (main's SEIFA round, kept whole by
@@ -166,6 +174,7 @@ const sources = (
 	data: MapData,
 	transit: TransitData,
 	shopping: FeatureCollection | null,
+	newcomer: FeatureCollection | null,
 ): StyleSpecification["sources"] => {
 	const result: StyleSpecification["sources"] = {};
 	if (data.suburbs) result[suburbsSourceId] = suburbsSource(data.suburbs);
@@ -192,6 +201,9 @@ const sources = (
 	// in buildStyle — a sprite without its layers would be bytes for
 	// nothing at the opening view)
 	if (shopping) result[shoppingSourceId] = shoppingSource(shopping);
+	// the newcomer layer (Round 4 enrichment): one source, only once loaded —
+	// the layer adds to the established set without touching it
+	if (newcomer) result[newcomerSourceId] = newcomerSource(newcomer);
 	// the scenery: water and parks paint above the land (and the fade) as soon
 	// as each collection arrives. Both sources must be registered in the same
 	// style as their layers — a layer whose source is missing makes MapLibre
@@ -208,9 +220,10 @@ export function buildStyle(
 ): StyleSpecification {
 	const transit = inputs.transit ?? { train: null, tram: null, bus: null };
 	const shopping = inputs.shopping ?? null;
+	const newcomer = inputs.newcomer ?? null;
 	// the picked council's stroke widths step down on narrow screens
 	const phone = inputs.phone ?? false;
-	const builtSources = sources(data, transit, shopping);
+	const builtSources = sources(data, transit, shopping, newcomer);
 	const layers: LayerSpecification[] = [
 		{
 			id: "background",
@@ -265,8 +278,11 @@ export function buildStyle(
 		// stops, taxi ranks, stop and station labels and landmarks above
 		// the perimeter (contract §4); the shopping pair follows them
 		...(data.detailTiles ? detailStopLayers : []),
-		// shopping last of the detail overlays, under the selected outline
+		// shopping last of the detail overlays, under the selected outline;
+		// the newcomer pins (Round 4 enrichment) follow the shopping pair —
+		// same symbol treatment, above the detail dots, under the outlines
 		...(shopping ? shoppingLayers : []),
+		...(newcomer ? newcomerLayers : []),
 		// the City of Melbourne's municipal boundary (boundary-toggle
 		// feature): beneath the picked council's blue pair, above the
 		// shopping labels, so the municipality reads against its neighbours

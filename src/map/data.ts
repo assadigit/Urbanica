@@ -37,10 +37,13 @@ import type { FeatureCollection } from "geojson";
 import {
 	DATA,
 	detailTilesMeta,
+	newcomerIndex,
 	shoppingIndex,
+	type NewcomerIndex,
 	type ShoppingIndex,
 } from "../core/contracts";
 import { fetchDataJson as fetchJson } from "../core/loader";
+import { toNewcomerCollection } from "../layers/newcomer";
 import { toShoppingCollection } from "../layers/shopping";
 import { sampleParks, sampleSuburbs, sampleWater } from "./sample";
 
@@ -246,6 +249,22 @@ export async function loadShopping(): Promise<FeatureCollection | null> {
 	const parsed = shoppingIndex.safeParse(json);
 	if (!parsed.success) return null;
 	return toShoppingCollection(parsed.data as ShoppingIndex);
+}
+
+/**
+ * The curated newcomer places (Round 4 enrichment layer): newcomer.json
+ * through the `newcomerIndex` Zod schema, flattened into the GeoJSON the
+ * `newcomer` source draws (one point per place, its class on board —
+ * src/layers/newcomer). Fail-closed like everything else: a missing or
+ * malformed file keeps the newcomer layers off. Loaded lazily from the
+ * camera (zoom ≥ 14.6 — the same threshold as the shopping index, but
+ * always on: 46 curated pins are landmark-scale, not a dense overlay).
+ */
+export async function loadNewcomer(): Promise<FeatureCollection | null> {
+	const json = await fetchJson(DATA.newcomer);
+	const parsed = newcomerIndex.safeParse(json);
+	if (!parsed.success) return null;
+	return toNewcomerCollection(parsed.data as NewcomerIndex);
 }
 
 const isCollection = (value: unknown): value is FeatureCollection =>

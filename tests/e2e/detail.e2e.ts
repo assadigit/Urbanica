@@ -45,6 +45,7 @@ import {
 	expandLayerControl,
 	PLACES,
 	sampleAt,
+	newcomerPins,
 	shoppingPins,
 	stepZoom,
 	trainLineSample,
@@ -544,6 +545,69 @@ test.describe("shopping pins (green since B's PR #78; binds every merge)", () =>
 			`a supermarket dot renders at zoom 16 — plain class dot (§2: from 15.6); classes: ${JSON.stringify(market.classes)}`,
 		).toBe(true);
 		expect(errors, "no console error at zoom 16").toEqual([]);
+	});
+});
+
+test.describe("newcomer pins (Round 4 enrichment layer — the curated directory; binds every merge)", () => {
+	test("the curated Iranian and government pins render at their newcomer.json coordinates", async ({
+		page,
+	}, testInfo) => {
+		test.skip(
+			testInfo.project.name !== "chromium-desktop",
+			"pixel gates — desktop only (see file header)",
+		);
+		test.setTimeout(120_000);
+		const errors = watchConsole(page);
+		const pins = newcomerPins();
+		expect(pins.iranian, "the index's Iranian pin nearest Box Hill").not.toBeNull();
+		expect(pins.government, "the Medicare service centre at the CBD").not.toBeNull();
+
+		// the Iranian pin (Box Hill North's Station Street strip), centred
+		// through the Box Hill camera at zoom 15 — the pin draws from 14.6,
+		// its name from 15.0
+		const base = await centreCamera(
+			page,
+			PLACES.boxHill.centreId,
+			PLACES.boxHill.point,
+			[pins.iranian.lng, pins.iranian.lat],
+		);
+		await stepZoom(page, 3);
+		const camera = afterSteps(base, 3);
+		expect(camera.zoom).toBe(15);
+		const at = camera.project([pins.iranian.lng, pins.iranian.lat]);
+		const [iranian, iranianOff] = await sampleAt(page, [
+			{ id: "iranian", x: at.x, y: at.y, r: 7 },
+			{ id: "iranian-off", x: at.x + 40, y: at.y + 40, r: 7 },
+		]);
+		expect(
+			(iranian.classes.newcomerIranian ?? 0) > 2,
+			`the curated Iranian pin renders at its newcomer.json coordinate — detail-newcomer-dot, saffron #c79127 with the white ring (from 14.6); classes: ${JSON.stringify(iranian.classes)} (offset control: ${JSON.stringify(iranianOff.classes)})`,
+		).toBe(true);
+		expect(
+			(iranianOff.classes.newcomerIranian ?? 0) === 0 || (iranianOff.classes.newcomerIranian ?? 0) < (iranian.classes.newcomerIranian ?? 0),
+			"the offset control holds less saffron ink than the pin itself",
+		).toBe(true);
+
+		// the government pin at the CBD (Medicare Service Centre Melbourne,
+		// 219 m from the melbourne-central-city point), the same treatment
+		const cbdBase = await centreCamera(
+			page,
+			PLACES.cbd.centreId,
+			PLACES.cbd.point,
+			[pins.government.lng, pins.government.lat],
+		);
+		await stepZoom(page, 3);
+		const cbdCamera = afterSteps(cbdBase, 3);
+		expect(cbdCamera.zoom).toBe(15);
+		const govAt = cbdCamera.project([pins.government.lng, pins.government.lat]);
+		const [government] = await sampleAt(page, [
+			{ id: "government", x: govAt.x, y: govAt.y, r: 7 },
+		]);
+		expect(
+			(government.classes.newcomerGovernment ?? 0) > 2,
+			`the curated government pin renders at its newcomer.json coordinate — detail-newcomer-dot, navy #1d2f4e (from 14.6); classes: ${JSON.stringify(government.classes)}`,
+		).toBe(true);
+		expect(errors, "no console error at the newcomer zooms").toEqual([]);
 	});
 });
 
