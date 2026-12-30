@@ -10,6 +10,8 @@
 
 .u-media {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-inline-size: 0;
 	gap: 2px;
 	/* A quiet fade when the facts and photo arrive; tokens.css already
 	   zeroes animation time under reduced motion. */
@@ -34,12 +36,14 @@
 /* ---- the two fact lines ---- */
 
 .u-media-facts {
+	overflow-wrap: anywhere;
 	font-size: var(--u-size-small); /* 14 px */
 	line-height: 1.35;
 	color: var(--u-text);
 }
 
 .u-media-facts-small {
+	overflow-wrap: anywhere;
 	font-size: var(--u-size-tiny); /* 12 px */
 	line-height: 1.35;
 	color: var(--u-text-muted);
@@ -54,6 +58,7 @@
    became one overflowing line). */
 
 .u-media-credit {
+	overflow-wrap: anywhere;
 	margin-block-start: 4px;
 	font-size: var(--u-size-tiny);
 	line-height: 1.2;
@@ -70,6 +75,7 @@
 .u-media-image {
 	display: block;
 	inline-size: 100%;
+	max-inline-size: 100%;
 	block-size: auto;
 	aspect-ratio: 2.2 / 1;
 	margin-block-start: 6px;

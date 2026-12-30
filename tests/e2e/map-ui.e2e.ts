@@ -89,3 +89,69 @@ test("socio-economic profile: stars row, layer off by default, legend bands when
     return Boolean(map?.getLayer("socio-economic-profile-fill"));
   });
 });
+
+test("no horizontal scroll in suburb panel/sheet or legend (Mount Cottrell regression)", async ({ page }) => {
+  for (const suburb of ["mount cottrell", "toorak", "koo wee rup north"]) {
+    await page.goto("/");
+    await waitForMap(page);
+    await searchSuburb(page, suburb);
+    await expandSheet(page);
+    const profile = page.getByTestId("socio-economic-profile").filter({ visible: true }).first();
+    await expect(profile).toBeVisible();
+    const report = await page.evaluate(() => {
+      const visible = (el: Element | null): el is HTMLElement =>
+        el instanceof HTMLElement && el.getClientRects().length > 0;
+      const profileEl = [...document.querySelectorAll('[data-testid="socio-economic-profile"]')].find(visible);
+      const container =
+        profileEl?.closest(".u-panel, .u-sheet, .u-page-inner") ??
+        document.querySelector(".u-panel, .u-sheet");
+      const legend = document.querySelector('[data-testid="map-legend"]');
+      const legendLabel = legend?.querySelector('[data-entry="seifa-switch"] .u-switch-label > span');
+      const box = (el: Element | null | undefined) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { left: r.left, right: r.right, width: r.width, height: r.height };
+      };
+      const style = (el: Element | null | undefined) => (el ? getComputedStyle(el) : null);
+      return {
+        docScrollWidth: document.documentElement.scrollWidth,
+        docClientWidth: document.documentElement.clientWidth,
+        container: visible(container)
+          ? {
+              scrollWidth: container.scrollWidth,
+              clientWidth: container.clientWidth,
+              overflowX: style(container)?.overflowX,
+              box: box(container),
+            }
+          : null,
+        profile: box(profileEl),
+        title: box(profileEl?.querySelector(".u-seifa-title")),
+        stars: box(profileEl?.querySelector(".u-stars")),
+        grade: box(profileEl?.querySelector(".u-seifa-grade")),
+        legend: box(legend),
+        legendLabel: box(legendLabel),
+        legendLabelWhiteSpace: style(legendLabel)?.whiteSpace,
+        legendLabelLineHeight: legendLabel ? Number.parseFloat(style(legendLabel)?.lineHeight ?? "0") : 0,
+      };
+    });
+    expect(report.docScrollWidth, `${suburb}: document horizontal overflow`).toBeLessThanOrEqual(
+      report.docClientWidth + 1,
+    );
+    expect(report.container, `${suburb}: panel/sheet present`).not.toBeNull();
+    expect(report.container?.scrollWidth ?? 9999, `${suburb}: panel/sheet horizontal scroll`).toBeLessThanOrEqual(
+      (report.container?.clientWidth ?? 0) + 1,
+    );
+    // Profile row, stars and grade fully inside the panel/sheet bounds.
+    for (const part of [report.profile, report.title, report.stars, report.grade]) {
+      if (!part || !report.container?.box) continue;
+      expect(part.left).toBeGreaterThanOrEqual(report.container.box.left - 1);
+      expect(part.right).toBeLessThanOrEqual(report.container.box.right + 1);
+    }
+    // Legend: socio-economic switch label on one line, inside the legend.
+    if (report.legend && report.legendLabel && report.legend.width > 120) {
+      expect(report.legendLabelWhiteSpace).toBe("nowrap");
+      expect(report.legendLabel.height).toBeLessThanOrEqual(report.legendLabelLineHeight * 1.6);
+      expect(report.legendLabel.right).toBeLessThanOrEqual(report.legend.right + 1);
+    }
+  }
+});
