@@ -509,7 +509,7 @@ Checks (final tree, verbatim): data gates **34 passed (34)** · `npm run lint` *
 
 ## Session 7 — REQUEST 4 re-checked, merged state verified (30 December 2026, UTC)
 
-**AGENT A — DONE** (verification session; nothing was assigned). Branch `agent/a-tiles`; `origin/integration/map-detail` merged first as prescribed — **clean this time, `fb72c4ee`** (integration's advance since the Session-6 push is the release-preparation wave: the second main re-merge `10a868cc` carrying the measure-tools, socio-economic and map-interaction-legend rounds, the orchestrator's Session-4 release sign-off `77aeed44`, and the e2e helpers fix `bf0efe7d`). This session changed only this progress file — no data, source, test, sprite or config file was touched, and no rebuild ran.
+**AGENT A — DONE** (verification session; nothing was assigned). Branch `agent/a-tiles`; `origin/integration/map-detail` merged as prescribed — twice: `fb72c4ee` (clean; integration's advance since the Session-6 push was the release-preparation wave: the second main re-merge `10a868cc` carrying the measure-tools, socio-economic and map-interaction-legend rounds, the orchestrator's Session-4 release sign-off `77aeed44`, and the e2e helpers fix `bf0efe7d`), then `f17bc9b2` after the orchestrator **force-rewrote the tip** mid-session (`bf0efe7d` → `ac8452f8`, same message — see "Post-push developments" below). This session changed only this progress file — no data, source, test, sprite or config file was touched, and no rebuild ran.
 
 ### REQUEST 4 (Panda Mart) — re-checked fresh, still the owner's, no sprite rebuild
 
@@ -526,13 +526,14 @@ Checks (final tree, verbatim): data gates **34 passed (34)** · `npm run lint` *
 - **Retirement complete**: `public/data/stations.geojson`, `public/data/landmarks.geojson`, `scripts/data/build-stations.mjs`, `scripts/data/build-landmarks.mjs` all absent; no `stations`/`landmarks` blocks or sources in `config/city.json` (the schema rejects both — the negative gates green inside the 34); both absent from `dist/` after the build.
 - **Session-6 residual resolved by the orchestrator**: CONTRACTS-DETAIL §2's store-shape text now reads `stores: [{ category, chain, name, kind, lng, lat, suburb, pinned }]` — applied in `77aeed44` ("CONTRACTS-DETAIL §2 amended: the store shape carries the pinned boolean (Agent A's REQUEST residual, noted in #99)"). All three pieces of Session-4 REQUEST 1 are now in: the zod field, the refreshed fixture, and the contract text. **No lane-A REQUEST remains except REQUEST 4 (the owner's).**
 
-### Commands run (verbatim results — first on the merged tree, then re-run on the final tree including this file's edit; identical both times)
+### Commands run (verbatim results — run three times: on the merged tree, on the tree with this record's edit, and on the second merged tree after the integration rewrite; identical every time)
 
 - `npm run lint` → `Checked 269 files. No fixes applied.` — **0 warnings, 0 errors**.
 - `npx vitest run scripts/data/data.test.mjs` → **34 passed (34)**, 10.42 s.
-- `npm test` → Test Files **80 passed (80)**, Tests **1194 passed | 2 skipped (1196)**, 61.35 s (re-run 56.81 s). (Session 6's tip measured 69 files / 967; the growth is the parallel rounds' additions riding the integration merges, all green.)
-- `npm run build` → exit 0 (`✓ built in 4.44s`; re-run `✓ built in 3.60s`); `dist/data/shopping.json` carries the 1,889 stores with exactly 2 pinned; `stations.geojson`/`landmarks.geojson` absent from `dist/`; `dist/sprites/` shipped; `dist/data/search-index.json` 2,609,040 B.
-- `GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs` → exit 0 (both runs).
+- `npm test` → Test Files **80 passed (80)**, Tests **1194 passed | 2 skipped (1196)**, 61.35 s / 56.81 s / third run same. (Session 6's tip measured 69 files / 967; the growth is the parallel rounds' additions riding the integration merges, all green.)
+- `npm run build` → exit 0 (`✓ built in 4.44s`, `3.60s`, `3.71s`); `dist/data/shopping.json` carries the 1,889 stores with exactly 2 pinned; `stations.geojson`/`landmarks.geojson` absent from `dist/`; `dist/sprites/` shipped; `dist/data/search-index.json` 2,609,040 B.
+- `GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs` → exit 0 (all three runs).
+- `esbuild` module-load smoke on the merged `tests/e2e/helpers.ts` → parses and builds clean, no duplicate-export error (the failure mode of the rewritten-away `bf0efe7d`).
 
 ### Counts and bytes (merged tree; data dates unchanged — Protomaps 20261228, GTFS 2026-12-26)
 
@@ -545,6 +546,16 @@ PR **#103** (this lane's docs-only Session-6 audit) is **open** against `integra
 ### REQUESTs
 
 None new. **REQUEST 4 (Panda Mart) remains the only open lane-A item — the owner's decision**: supply the official `assets/shopping-logos/panda-mart.png`, or accept main's recreated badge for the map sprite; then this lane reruns `node scripts/data/build-shopping-sprite.mjs` and commits `public/sprites/`. Until then the documented placeholder stands; the "official marks only" standard is the owner's to change, not this lane's.
+
+### Post-push developments: the orchestrator force-rewrote the integration tip mid-session
+
+After this session's first push (`f48f2b80`: the merge `fb72c4ee` + the Session-7 record, PR #103's head), GitHub reported the PR `mergeable_state: dirty`. The cause: the orchestrator **rewrote the tip commit** — `bf0efe7d` ("fix(e2e): restore the helpers re-exports…") became `ac8452f8` with the same message and force-updated the branch. Why: the E2E workflow on `bf0efe7d` **failed at module load** — its restoration of the dom.mjs observer re-exports at the end of `tests/e2e/helpers.ts` **duplicated the mid-file re-export block** that the #95/#90 merge resolutions had already restored at line 192 (the block there also carries `zoomBand`), and a module with two `export { contrastRatio, … }` blocks fails every Playwright project at import. `ac8452f8` deletes the duplicate (−16 lines, `tests/e2e/helpers.ts` only; verified by `git diff bf0efe7d ac8452f8`).
+
+The lane's prescribed response was applied: **merge the new tip, never rebase, never force-push** — `git merge origin/integration/map-detail` produced exactly one conflict (`tests/e2e/helpers.ts`, the only file both sides touch), resolved by taking integration's side verbatim (`git checkout --theirs`; verified `git diff origin/integration/map-detail HEAD -- tests/e2e/helpers.ts` is empty; the only remaining diff vs integration is this progress file, +179/−0). The new merge commit: **`f17bc9b2`**. No lane-A file changed in it; `tests/e2e/**` is outside this lane's ownership (lane E / orchestrator) and the resolution is their content byte-for-byte.
+
+Gates re-run on the second merged tree (identical to the first): lint **269 files, 0 warnings** · data gates **34 passed (34)** · `npm test` **80 files, 1194 passed | 2 skipped** · build exit 0 (`✓ built in 3.71s`) · lane-check exit 0 · plus a local module-load smoke check: `esbuild` parses and builds `tests/e2e/helpers.ts` with no duplicate-export error (the exact failure mode that killed `bf0efe7d`'s E2E run). The authoritative check is the E2E workflow on the pushed head — polled below.
+
+A note for the record: this session's first merge `fb72c4ee` carries `bf0efe7d` in its history (now off-integration). It stays in the branch's history by design — no rebase, no force-push; the second merge supersedes its content exactly as git intends.
 
 ### Next step for the lane
 
@@ -573,7 +584,7 @@ Agent A (tiles), Round 3 "map detail" (pack v1.3), Session 7. Spec: `docs/map-de
 
 ### Session result
 
-Nothing was assigned and nothing blocked the lane: REQUEST 4 remains undecided (no file, no comment, no docs record), and the Session-6 residual (the §2 store-shape text) turned out resolved by the orchestrator in `77aeed44`. The session merged `origin/integration/map-detail` as prescribed (clean, `fb72c4ee`), verified the merged state end to end — the pinned flag through data, zod schema, fixture and B's consumer; the retirement; the unchanged sprite; the budgets — ran every gate green, recorded Session 7, pushed, and updated PR #103 (open, docs-only, now carrying the Session-6 audit and the Session-7 record). Lane verdict: **Agent A is finished**.
+Nothing was assigned and nothing blocked the lane: REQUEST 4 remains undecided (no file, no comment, no docs record), and the Session-6 residual (the §2 store-shape text) turned out resolved by the orchestrator in `77aeed44`. The session merged `origin/integration/map-detail` as prescribed (twice — the second after the orchestrator force-rewrote the tip `bf0efe7d` → `ac8452f8`, the duplicate-re-export fix; the one conflict, `tests/e2e/helpers.ts`, resolved to integration's side byte-for-byte), verified the merged state end to end — the pinned flag through data, zod schema, fixture and B's consumer; the retirement; the unchanged sprite; the budgets — ran every gate green on every tree, recorded Session 7, pushed, and updated PR #103 (open, docs-only, carrying the Session-6 audit and the Session-7 record). Lane verdict: **Agent A is finished**.
 
 ### Requirement status (lane A scope → round)
 
@@ -593,9 +604,9 @@ Nothing was assigned and nothing blocked the lane: REQUEST 4 remains undecided (
 
 ### Deliverables and verification
 
-Files changed this session: `docs/progress/A-TILES.md` only (the Session 7 record + this audit). Commits: `fb72c4ee` (the prescribed integration merge) and the progress commit on top. No data, source, test, sprite or config file changed; no rebuild ran.
+Files changed this session: `docs/progress/A-TILES.md` only (the Session 7 record + this audit). Commits: `fb72c4ee` and `f17bc9b2` (the two prescribed integration merges — the second resolved the orchestrator's mid-session tip rewrite to integration's side, `tests/e2e/helpers.ts` byte-identical to `ac8452f8`, a non-lane file) plus the progress commits on top. No data, source, test, sprite or config file changed by the lane; no rebuild ran.
 
-Checks (run this session on the merged tree, verbatim numbers in the Session 7 section above): `npm run lint` (269 files, 0 warnings, 0 errors) · `npx vitest run scripts/data/data.test.mjs` (34 passed) · `npm test` (80 files, 1194 passed | 2 skipped) · `npm run build` (exit 0; dist verified: 1,889 stores / 2 pinned, no stations/landmarks, sprites and search-index shipped) · lane-check (exit 0) · programmatic verification of `shopping.json`, the fixture and the sprite bytes (all matching the recorded numbers).
+Checks (run three times this session — merged tree, post-edit tree, second merged tree — verbatim numbers in the Session 7 section above): `npm run lint` (269 files, 0 warnings, 0 errors) · `npx vitest run scripts/data/data.test.mjs` (34 passed) · `npm test` (80 files, 1194 passed | 2 skipped) · `npm run build` (exit 0; dist verified: 1,889 stores / 2 pinned, no stations/landmarks, sprites and search-index shipped) · lane-check (exit 0) · programmatic verification of `shopping.json`, the fixture and the sprite bytes (all matching the recorded numbers) · the esbuild module-load smoke on the merged `tests/e2e/helpers.ts`.
 
 ### Preservation evidence
 
