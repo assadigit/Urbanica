@@ -190,6 +190,10 @@ export const shoppingStore = z.object({
   lng: z.number(),
   lat: z.number(),
   suburb: z.string(),
+  /** the pinned markets and any owner-pinned place (contract §2: the build
+   * injects `shopping.pinned`; Agent A exposes it per store — optional so the
+   * layer's name-list stand-in keeps validating until the flag lands). */
+  pinned: z.boolean().optional(),
 });
 export const shoppingIndex = z.object({
   generated: z.iso.datetime(),
