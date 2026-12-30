@@ -70,6 +70,24 @@ The §5 measure-file edits only; no other existing file touched.
 
 **Gates:** `npm run lint` clean; `npm test` 81 files / 1,173 passed + 2 skipped (+15); `npm run build` OK — MapCanvas JS 302.89 → **303.12 KB gzip (+0.23)**, CSS unchanged; `npx playwright test tests/e2e/measure.e2e.ts --project=chromium-desktop --project=chromium-phone`: **14/14 passed, true exit 0** — the 12 pre-existing measure tests green with the bearing pill live, plus the new meridian test (`· 180° S`, and a second eastward segment's compass form) on both viewports. (Playwright's chromium had to be installed in the fresh sandbox first; the first run's "passed" tail hid a missing-executable failure — the piped-exit house rule caught it.)
 
+## Phase 3 — the corridor buffer — built (30 December 2026, hybrid part 1)
+
+All new code in `src/toolkit/` — no existing file touched.
+
+| File | What it is |
+|---|---|
+| `corridor.ts` | `corridorRing(points, width)`: every offset is `destinationPoint(vertex, bearing ± 90°, width)` (bevel joins — both the incoming and outgoing offsets at interior vertices), round caps as 16-segment arcs, one closed ring. **The end cap must sweep decreasing angles through the direction of travel** — the first draft swept it through the back, carving the start cap's area out again and landing exactly the 200 000 m² strip; the §6 area gate caught it. |
+| `CorridorTool.tsx` | The card (centred above the bar): width `<select>` (50 m…2 km, the circles pattern), Wider/Narrower step buttons, Undo, Done, ×; `describeCorridor` gives length + area (formatDistance/formatArea) for the card and the live region. |
+| `ToolkitBar.tsx` (grown) | The corridor button (`CorridorGlyph`, aria-pressed), the SVG drawing overlay (`buildToolkitScene`, pure + exported: ring with evenodd teal fill, dashed navy centerline, dots and crosshair while active), and the full map bridge in the MeasureTools pattern: `makeToolkitTap` (add/move/finish with the measure `layout.ts` rules imported), the window capture-phase keyboard (`decideToolkitKey`), double-click zoom off through `map.getMap()`, the shared `is-measuring` container class, canvas focus tracking. Cards sit in a `.toolkit-stack` flex column above the bar — the card rides the bar's real height however the bar wraps. |
+| `toolkit.css` (grown) | The stack, the tool button (44 px), the overlay drawings (corridor fill teal 12 % + evenodd, dashed centerline, profile line), the card in the measure card's language, the phone row layout (row 2 wraps further rather than reaching the zoom column; the stack stays clear of the zoom column with `max-inline-size: calc(100% − 80px)`). Every control is 44 px per §3.1 — the format toggle grew from 28 px to 44 px with this phase. |
+| `store.ts` | (from Phase 1, exercised now) `toggleTool` calls the measure `turnOff()` per §3.2's letter; drawings persist across tool switches; width steps clamped. |
+
+Store interpretation recorded: pressing the active tool's button again = × = Esc (drawing removed); a measure tool activating = `deactivate()` (drawing kept, card hidden, dots hidden); re-activating keeps the existing drawing and width (the measure toggle rule). The toolkit has no Clear-all of its own — a corridor left by a measure takeover is removed by re-activating corridor and pressing × (the measure Clear-all clears measure drawings only, per its own spec).
+
+Tests beside the code: 45 new (corridor §6 closed form incl. the 250 m row and a bend; store 16; ToolkitBar 17 incl. the §3.2 coordination both ways, Esc/×, taps, widths, keyboard; keyboard 6). The fakeMap's canvas is attached to `document.body` in the test setup — the measure tests' own trick; without it jsdom's `focus()` is a no-op and the map-focused Enter test lies.
+
+**Gates:** `npm run lint` clean; `npm test` 85 files / 1,218 passed + 2 skipped (+45); `npm run build` OK — MapCanvas chunk unchanged at 303.12 KB gzip (still awaiting the MapCanvas integration); lane-check OK. The phase's e2e (draw, change width, area text, Esc leaves nothing) is deferred to the integration round with the other mounted-bar gates.
+
 ## How to resume (for a fresh session)
 
 1. `git fetch --prune`; re-check the open pull requests against the file list in spec §5. Proceed only when none touches those files (or record and wait — never force).

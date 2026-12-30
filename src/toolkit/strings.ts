@@ -20,6 +20,10 @@ export const toolkitStrings = {
 	"tk.corridorHelp":
 		"Tap the map to add points. Tap the last point again or press Done to finish.",
 	"tk.width": "Buffer width",
+	"tk.widthUp": "Wider buffer",
+	"tk.widthDown": "Narrower buffer",
+	"tk.done": "Done",
+	"tk.undo": "Undo last point",
 	"tk.noPoints": "No points yet",
 	"tk.onePoint": "1 point",
 	"tk.pointCount": "{count} points",

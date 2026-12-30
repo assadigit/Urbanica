@@ -21,12 +21,23 @@
 	font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
 }
 
-/* The bar: centred, floating, one row on desktop. */
-.toolkit-bar {
+/* The stack: the cards sit directly above the bar, whatever the bar's
+   height (it wraps on narrow screens). */
+.toolkit-stack {
 	position: absolute;
 	left: 50%;
 	transform: translateX(-50%);
 	bottom: 12px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	max-inline-size: calc(100% - 24px);
+	pointer-events: none;
+}
+
+/* The bar: centred, floating, one row on desktop. */
+.toolkit-bar {
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
@@ -41,8 +52,6 @@
 	box-shadow: var(--u-shadow);
 	font-size: 12px;
 	min-inline-size: 0;
-	/* shrink before overlapping the zoom buttons or the legend (§3.1) */
-	max-inline-size: calc(100% - 24px);
 	pointer-events: auto;
 }
 
@@ -83,7 +92,7 @@
 
 .toolkit-format-button {
 	min-inline-size: 44px;
-	block-size: 28px;
+	block-size: 44px;
 	padding-inline: 8px;
 	border: 0;
 	background-color: #ffffff;
@@ -143,12 +152,285 @@
 	white-space: nowrap;
 }
 
+/* ---- the tool buttons (§3.1: every control 44 px) -------------------- */
+
+.toolkit-tools {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.toolkit-button {
+	inline-size: 44px;
+	block-size: 44px;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: 1px solid var(--u-border);
+	border-radius: 50%;
+	background-color: var(--u-panel);
+	box-shadow: var(--u-shadow);
+	color: var(--u-text);
+	cursor: pointer;
+	transition:
+		background-color 150ms ease-out,
+		border-color 150ms ease-out;
+}
+
+.toolkit-button svg {
+	width: 20px;
+	height: 20px;
+	display: block;
+}
+
+.toolkit-button:hover {
+	background-color: #ffffff;
+	border-color: var(--u-accent);
+}
+
+.toolkit-button[aria-pressed="true"] {
+	background-color: var(--u-accent);
+	border-color: var(--u-accent);
+	color: #ffffff;
+}
+
+.toolkit-button:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: 2px;
+}
+
+/* ---- the drawing overlay (§4.2) -------------------------------------- */
+
+.toolkit-overlay {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	pointer-events: none;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+/* The corridor: the measure fill tokens — teal at ~12 %, evenodd so a
+   self-overlapping bend does not double-darken (§4.2). */
+.toolkit-corridor-fill {
+	fill: var(--u-perimeter);
+	fill-opacity: 0.12;
+	fill-rule: evenodd;
+	stroke: var(--u-perimeter);
+	stroke-width: 1.5;
+	stroke-opacity: 0.5;
+}
+
+.toolkit-corridor-line {
+	fill: none;
+	stroke: var(--u-water);
+	stroke-width: 2;
+	stroke-dasharray: 6 4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.toolkit-profile-line {
+	fill: none;
+	stroke: var(--u-water);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.toolkit-dot {
+	fill: #ffffff;
+	stroke: var(--u-water);
+	stroke-width: 2;
+}
+
+.toolkit-crosshair line {
+	stroke: var(--u-water);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+}
+
+.toolkit-crosshair circle {
+	fill: none;
+	stroke: var(--u-water);
+	stroke-width: 1.5;
+}
+
+/* ---- the cards above the bar (the measure card's language) ----------- */
+
+.toolkit-card {
+	position: relative;
+	inline-size: max-content;
+	min-inline-size: 240px;
+	max-inline-size: min(400px, calc(100vw - 24px));
+	padding: 12px 14px;
+	border: 1px solid var(--u-border);
+	border-radius: 12px;
+	background-color: var(--u-panel);
+	box-shadow: var(--u-shadow);
+	font-size: 13px;
+	line-height: 1.4;
+	pointer-events: auto;
+	animation: toolkit-card-in 150ms ease-out;
+}
+
+@keyframes toolkit-card-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.toolkit-card-close {
+	position: absolute;
+	top: 6px;
+	inset-inline-end: 6px;
+	inline-size: 28px;
+	block-size: 28px;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background-color: transparent;
+	color: var(--u-label);
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.toolkit-card-close:hover {
+	background-color: #f5f5f7;
+	color: var(--u-text);
+}
+
+.toolkit-card-close:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: 1px;
+}
+
+.toolkit-result {
+	padding-inline-end: 24px;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--u-text);
+}
+
+.toolkit-result-secondary {
+	display: block;
+	margin-block-start: 2px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--u-label);
+}
+
+.toolkit-help {
+	margin-block: 4px 10px;
+	font-size: 12px;
+	color: var(--u-label);
+}
+
+.toolkit-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.toolkit-controls button {
+	min-inline-size: 44px;
+	block-size: 44px;
+	padding-inline: 12px;
+	border: 1px solid var(--u-border);
+	border-radius: 999px;
+	background-color: #ffffff;
+	color: var(--u-text);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.toolkit-controls button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.toolkit-controls button:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: 2px;
+}
+
+.toolkit-controls button:hover:not(:disabled) {
+	border-color: var(--u-accent);
+	color: var(--u-accent);
+}
+
+.toolkit-step {
+	inline-size: 44px;
+	min-inline-size: 44px;
+	padding-inline: 0;
+	font-size: 18px;
+	line-height: 1;
+}
+
+.toolkit-width {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+	color: var(--u-label);
+}
+
+.toolkit-width select {
+	block-size: 44px;
+	padding-inline: 8px;
+	border: 1px solid var(--u-border);
+	border-radius: 8px;
+	background-color: #ffffff;
+	color: var(--u-text);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.toolkit-width select:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: 2px;
+}
+
+/* Screen readers only: the live region (the measure pattern). */
+.toolkit-live {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
 /* ---- phones (§3.1): two rows, above the collapsed sheet ------------- */
 
 @media (max-width: 768px) {
-	.toolkit-bar {
+	.toolkit-stack {
 		bottom: 110px;
-		/* two rows: the readout block, then the scale and the tools */
+		/* stay clear of the zoom column (12 px margin + 44 px button) */
+		max-inline-size: calc(100% - 80px);
+	}
+
+	.toolkit-bar {
+		/* two rows: the readout block, then the scale and the tools (the
+		   second row wraps further on the narrowest phones rather than
+		   reaching the zoom column) */
 		display: grid;
 		grid-template-columns: auto auto;
 		justify-content: center;
@@ -159,6 +441,11 @@
 
 	.toolkit-readout-block {
 		grid-column: 1 / -1;
+		justify-content: center;
+	}
+
+	.toolkit-tools {
+		flex-wrap: wrap;
 		justify-content: center;
 	}
 
@@ -173,7 +460,12 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.toolkit-format-button,
-	.toolkit-scale-bar {
+	.toolkit-scale-bar,
+	.toolkit-button {
 		transition: none;
+	}
+
+	.toolkit-card {
+		animation: none;
 	}
 }
