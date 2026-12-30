@@ -252,6 +252,69 @@ Progress file for the map-detail round (spec `docs/map-detail-round/map-detail-p
 
 ---
 
+## Session 4 (release-merge follow-ups) — AGENT B — DONE
+
+The final lane-B fix session of the round: the release merge `b70b8e0e` is the base, and the finalization audit's two open items — **REQUEST C-5** (the bus sub-toggle's map semantics, filed by Agent C's session-2 addendum with pixel evidence) and the one lint warning the second main integration left in B's shopping layers — are closed. **C-6 needed no work: the release merge had already resolved it** (§4).
+
+### 1. Status
+
+Both items fixed, every gate green, zero warnings, PR open. No REQUESTs — B's ledger is clear after this session.
+
+### 2. Base commit, branch
+
+- Base: `b70b8e0e` (the round's second release merge: main's search-everything + PR #86 map-UI fixes, reconciled with the round)
+- Branch `agent/b-map-layers`, created fresh from `origin/integration/map-detail` (no rebase, no force-push); code commits `de285a11` (C-5) and `7856ab3d` (lint), then this record.
+
+### 3. Files created / modified (Agent B paths only)
+
+- `src/map/overlayGroups.ts` — `hiddenLayerIds`: the bus group hides when EITHER flag is off
+- `src/map/TransitLoader.tsx` — the bus branch of `check()` gates on `transitOn && busOn`
+- `src/map/style.test.ts` — the C-5 regression case beside the existing sub-toggle test
+- `src/layers/shopping/index.ts` — the dead `SUPERMARKET_CATEGORIES` list removed
+- `docs/progress/B-MAP-LAYERS.md` + `docs/progress/evidence/B-MAP-LAYERS/` — this record, the probe and its results; the folder pruned back to the §4 cap
+
+### 4. The fixes
+
+**C-5 — the bus sub-toggle follows its parent group.** The defect (C's session-2 addendum, pixel-proven): with the `transit` group unticked and the stored `bus` flag still on, `hiddenLayerIds` checked each group's own flag only, so `transit-bus-line` and `detail-stop-bus` kept drawing (C measured the bus colour at 117→120 px unchanged while the tram lines went 12,016→0), and `TransitLoader`'s bus branch fetched the 1 MB `bus-lines.geojson` at zoom ≥ 14.5 on `busOn` alone (measured: 1 fetch). Bus is a SUB-toggle of public transport (contract §9): the layers draw only while BOTH flags are on. Both sites fixed exactly as C proposed:
+
+- `hiddenLayerIds`: `const on = id === "bus" ? overlays.bus && overlays.transit : overlays[id]` — the bus group's layers join the hidden set when the parent is off, whatever the stored bus flag says. The stored flag is untouched — the function is pure (it never reads or writes the store), C's control keeps showing the row disabled with `data-parent-off` while the stored choice survives, and switching the parent back on restores the bus routes the visitor had.
+- `TransitLoader.check()`: the bus branch now reads `transitOn && busOn`, so the 1 MB file never loads while the parent group is off.
+- The unit case beside "the bus sub-toggle hides the bus line and the bus stops, not the trains": with `overlays({ transit: false, bus: true })` `buildStyle` bakes `visibility: none` on `transit-bus-line` and `detail-stop-bus` while `detail-stop-station` and the trains hide as before, `OVERLAY_LAYERS.bus` is exactly `["transit-bus-line", "detail-stop-bus"]`, and the input flags' `bus` is still `true` after the `hiddenLayerIds` call (purity asserted).
+
+**The lint warning.** `SUPERMARKET_CATEGORIES` in `src/layers/shopping/index.ts:98` was dead: it arrived with the second main integration, but the supermarket class is now `shoppingClass`'s fallback branch, so the list had no reader (`grep -rn SUPERMARKET_CATEGORIES src/ tests/ scripts/` → the definition only). Definition removed; `npm run lint` is 0 errors / 0 warnings.
+
+**C-6 — already resolved by the release merge; no B work, recorded for the ledger.** Verified by grep: "Streets, stations, landmarks and bays" appears in `src/map/MapView.tsx` only inside the explanatory comment ("the stale … segment is retired with the CBD street tiles (C-6, resolved in the round's release merge)") — no attribution string carries it. The live credit now reads: **"Detail map (roads, railway lines, tram tracks, stops, rivers, small parks, landmarks and affordable shopping): © OpenStreetMap contributors (ODbL)"** — the detail-map coverage extended to the round's landmarks and affordable shopping.
+
+### 5. Commands run and results
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — `Checked 245 files in 850ms. No fixes applied.` (**0 errors, 0 warnings**) |
+| `npm test` | exit 0 — `Test Files 69 passed (69)`, `Tests 971 passed \| 2 skipped (973)` (the merge's numbers + the new C-5 case) |
+| `npm run build` | exit 0 — `tsc --noEmit` clean, `vite build` `✓ built in 5.12s` |
+| `GITHUB_HEAD_REF=agent/b-map-layers GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs` | exit 0 — no out-of-lane path touched |
+| `npm run build` then `node scripts/e2e/serve.mjs --port 4175 --fixture tests/fixtures/detail-tiles` + `node docs/progress/evidence/B-MAP-LAYERS/s4-c5-probe.mjs` | **`C-5 probe: ALL PASS` (20 checks, exit 0)** — verbatim lines in §6 |
+
+**Browser probe** (Playwright Chromium, desktop 1280×800; both phases drive only the public UI — the search box, the zoom buttons, the floating legend's "Map layers" button and its rows — plus the `window.__urbanicaMap` hook; every line below is the probe's own output, full log in `s4-c5-probe-results.json`):
+
+- **Phase A — the parent off before the climb (the loader gate):** bus stored on and transit unticked through the legend at the opening view (the bus row goes `data-parent-off`, input disabled and unchecked while the stored flag survives), then search "Footscray" + the + button to zoom 15.77. `PASS [A] (a) zero requests for bus-lines.geojson — 0 request(s)` (no transit line file at all); `PASS [A] (b) detail-stop-bus visibility is none — getLayoutProperty → none` and `PASS [A] (b) transit-bus-line never entered the style (never loaded) — in style: false`; `PASS [A] (c) stored bus flag still true at the detail band — {"streets":true,"transit":false,"bus":true,…}` — pre-fix, C measured the 1 MB fetch and the layers drawing at exactly this camera.
+- **Phase B — the loaded line, then the untick (C's keep-drawing repro):** both flags on at the same camera — `PASS [B] the bus file loaded exactly once with both flags on — 1 request(s)`, the layers draw (`line null, stops null` — MapLibre's unset visibility is the default `visible`); untick transit → `PASS [B] the untick hides the loaded bus line (C-5's keep-drawing repro) — getLayoutProperty → none` and `PASS [B] the untick hides the bus stops too — getLayoutProperty → none`, no second fetch, the stored bus flag survives.
+
+### 6. Evidence (`docs/progress/evidence/B-MAP-LAYERS/` — 10 files, the AGENT-RULES §4 cap, each < 400 KB)
+
+- `s4-c5-probe.mjs` — the probe (reproducible; drives the public UI only)
+- `s4-c5-probe-results.json` — all 20 checks with their measured values
+- `s4-1280x800-footscray-detail-transit-off.png` — the transit-off state at the detail band over Footscray, the bus row disabled in the floating legend (310 KB, desktop 1280×800 — the all-viewports note: this fix is viewport-independent, and C's phone-path finding was bus-off-by-default, where zero bus bytes were already fetched)
+- The folder is pruned back to the cap the way Session 4 of the visual-fidelity round did it: the round's Session-2 calibration captures (7 `s2-*` PNGs) stay, and the superseded sets (rounds 1–2 `r2-*`/`r4-*`, the map-detail Session 1 captures, the s2 probe script) stay in git history at `b70b8e0e`, the round's tip.
+
+### 7. REQUESTs
+
+None. C-5 is closed (both sites fixed as proposed, unit + browser verified); C-6 was already resolved by the release merge; nothing new from this session.
+
+### 8. Next step
+
+None pending on this lane — merge the PR and lane B is finished for the round.
+
 ## Session 2 addendum (30 December 2026, later) — branch reconciliation
 
 The branch carried TWO Session-2 implementations: the merged line below (from
