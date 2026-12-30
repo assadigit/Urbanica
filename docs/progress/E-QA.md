@@ -47,7 +47,7 @@ No geographic claims. PR/merge states read from the GitHub API 2026-12-30 UTC. L
 
 ### 8. Commits and PR
 
-`agent/e-qa` (fast-forward from the merged `94041791`): the fix commit(s) + this record; PR pending in §11 — targeting `integration/map-detail`, the pattern of #81/#98.
+`agent/e-qa` (fast-forward from the merged `94041791`): `4fc6730f` (the two fixes) + `9dd8b19e` (this record), pushed to origin. **The PR could not be opened from this sandbox**: both available fine-grained tokens answer `POST /pulls` with 404 (GitHub's response for a missing pull-requests write permission — the same blocker the finalization audit recorded for the Session-3 token). The orchestrator opens it (one click: `https://github.com/assadigit/Urbanica/compare/integration/map-detail...agent/e-qa`) or re-sends a token with pull-requests write; the PR body is prepared in this session's report.
 
 ### 9. REQUESTs and proposed shared-doc text
 
