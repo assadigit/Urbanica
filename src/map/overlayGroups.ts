@@ -57,11 +57,22 @@ export const OVERLAY_LAYERS: Record<OverlayId, readonly string[]> = {
 	taxi: ["detail-taxi", "detail-taxi-label"],
 };
 
-/** The layer ids hidden by the current flags (empty: everything draws). */
+/**
+ * The layer ids hidden by the current flags (empty: everything draws).
+ *
+ * `bus` is a SUB-TOGGLE of public transport (contract §9): its layers draw
+ * only while BOTH flags are on, so a parent group that is off hides them
+ * whatever the stored bus flag says (REQUEST C-5). The stored flag itself
+ * survives untouched — the control shows the bus row disabled with
+ * `data-parent-off`, and switching the parent back on restores the stored
+ * choice. Pure in the flags: it never reads or writes the store.
+ */
 export const hiddenLayerIds = (overlays: Overlays): Set<string> => {
 	const hidden = new Set<string>();
 	for (const id of Object.keys(OVERLAY_LAYERS) as OverlayId[]) {
-		if (overlays[id]) continue;
+		const on =
+			id === "bus" ? overlays.bus && overlays.transit : overlays[id];
+		if (on) continue;
 		for (const layer of OVERLAY_LAYERS[id]) hidden.add(layer);
 	}
 	return hidden;

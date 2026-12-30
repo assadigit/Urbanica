@@ -470,6 +470,27 @@ describe("overlay groups (CONTRACTS-DETAIL §9)", () => {
 		expect(visibility(style, "detail-stop-station")).toBe("visible");
 	});
 
+	it("the bus sub-toggle follows its parent group: transit off hides the bus layers too (C-5)", () => {
+		const flags = overlays({ transit: false, bus: true });
+		const style = buildStyle(full, { ...allTransit, overlays: flags });
+		// the bus layers hide with either flag off (§9 sub-toggle semantics)
+		expect(visibility(style, "transit-bus-line")).toBe("none");
+		expect(visibility(style, "detail-stop-bus")).toBe("none");
+		// the parent group's own layers hide exactly as before
+		expect(visibility(style, "detail-stop-station")).toBe("none");
+		expect(visibility(style, "transit-train-line")).toBe("none");
+		// hiddenLayerIds is pure: the hidden set carries the bus layers, the
+		// store's bus flag survives untouched, and the bus group is exactly
+		// the line and the stops
+		const hidden = hiddenLayerIds(flags);
+		expect([...OVERLAY_LAYERS.bus]).toEqual([
+			"transit-bus-line",
+			"detail-stop-bus",
+		]);
+		for (const id of OVERLAY_LAYERS.bus) expect(hidden, id).toContain(id);
+		expect(flags.bus).toBe(true);
+	});
+
 	it("detail-water is a base layer: no group hides it", () => {
 		const everythingOff = overlays({
 			streets: false,

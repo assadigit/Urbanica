@@ -3,7 +3,9 @@
  * §9): nothing is fetched until the camera reaches the network's zoom —
  * train 11, tram 12.5, bus 14.5 (src/layers/transit TRANSIT_ZOOMS) — AND
  * the network's overlay group is on (train/tram: `transit`; bus: the `bus`
- * sub-toggle). The opening view therefore downloads no line bytes at all
+ * sub-toggle AND its `transit` parent — a sub-toggle draws only while both
+ * flags are on, so a parent group that is off never fetches the 1 MB bus
+ * file, REQUEST C-5). The opening view therefore downloads no line bytes at all
  * (spec §2), and a phone with bus routes off never fetches the 1 MB bus
  * file.
  *
@@ -50,7 +52,12 @@ export default function TransitLoader({ onLoad }: TransitLoaderProps) {
 				started.current.tram = true;
 				void loadTransitTram().then((tram) => latest.current({ tram }));
 			}
-			if (busOn && !started.current.bus && zoom >= TRANSIT_ZOOMS.bus) {
+			if (
+				transitOn &&
+				busOn &&
+				!started.current.bus &&
+				zoom >= TRANSIT_ZOOMS.bus
+			) {
 				started.current.bus = true;
 				void loadTransitBus().then((bus) => latest.current({ bus }));
 			}
