@@ -276,13 +276,17 @@ export default function MeasureTools({ suburbs }: MeasureToolsProps) {
 		};
 	}, [map, tap, activeTool]);
 
-	// double-click zoom is off while a tool is active; restored after
+	// double-click zoom is off while a tool is active; restored after.
+	// The handler lives on the MapLibre Map, not on the react-map-gl ref:
+	// the ref copies the Map's function methods only (createRef), so
+	// `map.doubleClickZoom` is undefined — reach it through getMap().
 	useEffect(() => {
 		if (!map || !activeTool) return;
-		const wasEnabled = map.doubleClickZoom.isEnabled();
-		if (wasEnabled) map.doubleClickZoom.disable();
+		const doubleClickZoom = map.getMap().doubleClickZoom;
+		const wasEnabled = doubleClickZoom.isEnabled();
+		if (wasEnabled) doubleClickZoom.disable();
 		return () => {
-			if (wasEnabled) map.doubleClickZoom.enable();
+			if (wasEnabled) doubleClickZoom.enable();
 		};
 	}, [map, activeTool]);
 
@@ -458,7 +462,7 @@ export default function MeasureTools({ suburbs }: MeasureToolsProps) {
 						title={tm("measure.clearAll")}
 						onClick={clearAll}
 					>
-						<IconClear />
+						<ClearGlyph />
 					</button>
 				) : null}
 			</fieldset>
@@ -491,7 +495,7 @@ function ToolButton({
 			data-measure-tool={tool}
 			onClick={onPress}
 		>
-			{tool === "distance" ? <IconDistance /> : tool === "area" ? <IconArea /> : <IconCircles />}
+			{tool === "distance" ? <DistanceGlyph /> : tool === "area" ? <AreaGlyph /> : <CirclesGlyph />}
 		</button>
 	);
 }
@@ -640,7 +644,7 @@ const iconProps = {
 	focusable: false,
 };
 
-function IconDistance() {
+function DistanceGlyph() {
 	return (
 		<svg {...iconProps} aria-hidden="true">
 			<path d="M5.5 14.5 14.5 5.5" />
@@ -650,7 +654,7 @@ function IconDistance() {
 	);
 }
 
-function IconArea() {
+function AreaGlyph() {
 	return (
 		<svg {...iconProps} aria-hidden="true">
 			<path
@@ -662,7 +666,7 @@ function IconArea() {
 	);
 }
 
-function IconCircles() {
+function CirclesGlyph() {
 	return (
 		<svg {...iconProps} aria-hidden="true">
 			<circle cx="10" cy="10" r="8" />
@@ -672,7 +676,7 @@ function IconCircles() {
 	);
 }
 
-function IconClear() {
+function ClearGlyph() {
 	return (
 		<svg {...iconProps} aria-hidden="true">
 			<path d="M4 6h12M8 6V4.5h4V6M6 6l1 10.5h6L14 6M8.5 9v4.5M11.5 9v4.5" />

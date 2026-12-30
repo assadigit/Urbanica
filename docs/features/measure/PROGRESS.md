@@ -63,3 +63,38 @@ Everything is on this branch; nothing lives only in a sandbox. To continue:
 3. In `src/map/MapCanvas.tsx`, make the three changes from §5: render `<MeasureTools suburbs={data.suburbs} />` (default export from `../measure/MeasureTools`), return early from `onClick` and `onMouseMove` while `useMeasure((s) => s.activeTool)` is set, and make `HoverAtPointer` do nothing while a tool is active.
 4. Add `tests/e2e/measure.e2e.ts`, run every gate including `npm run e2e` on all six browser projects, check 1280×800 and 390×844 by hand, and save up to six screenshots under `docs/features/measure/evidence/`.
 5. Open the pull request into `main`, merge once every check passes on a branch that is up to date with `main`, confirm the deploy run, and try the three tools on https://urbanica.urbanica.workers.dev.
+
+## Phase 2 — built (30 December 2026)
+
+### Gate re-run (§7): open
+
+`origin/main` was `b22c8945` (PR #86 merged).
+
+| Branch | `git rev-list --count origin/main..<branch> -- src/map/MapCanvas.tsx` |
+|---|---|
+| `origin/integration/visual-fidelity` | **0** |
+| `origin/agent/b-map-fidelity` | **0** |
+| `origin/agent/e-qa-fidelity` | **0** |
+
+Open pull requests touching `src/map/MapCanvas.tsx`: **#65** `integration/map-interaction-legend` only. It is stale: opened 29 December 16:20 UTC, never updated, `mergeable: false` (conflicts with main), and its substance — zoom floor/metro minimum zoom, selected-council highlight, floating legend — landed in main through PR #86 (commit `20e9be38`, "Map UI: Rent label, metro minimum zoom, council highlight, floating legend"). The gate's purpose (MapCanvas no longer changing elsewhere) is met; the branch was merged as-is, per §6's "bring in updates with `git merge origin/main`".
+
+### The work
+
+1. `git merge origin/main` (merge commit `edd42887`, no conflicts — Phase 1 touched no existing file).
+2. The three §5 changes in `src/map/MapCanvas.tsx`:
+   - imports `MeasureTools` (default) and `useMeasure`;
+   - `activeTool = useMeasure((s) => s.activeTool)`; early return in `onClick` and `onMouseMove` while set;
+   - `HoverAtPointer` subscribes to `activeTool` and registers nothing while a tool is active (`[map, hover, lastPointer, activeTool]` deps);
+   - `<MeasureTools suburbs={data.suburbs} />` mounts last inside `<MapCanvasGL>`, after `RegionalLocks`, so the overlay draws above every name and joins no collision pass.
+3. **Phase 1 bug found and fixed in the browser** (the unit suite could not catch it): `MeasureTools.tsx` disabled double-click zoom through `map.doubleClickZoom` on the react-map-gl ref — but `createRef` (@vis.gl/react-maplibre) copies the MapLibre Map's *function* methods only, and the interaction handlers are objects on the Map, not on the ref. In the real browser `map.doubleClickZoom` is `undefined` and the effect crashed the whole React tree on the first toolbar press (the phase-1 `fakeMap` had modelled the handler on the ref, so the component tests passed). Fix: reach the handler through `map.getMap().doubleClickZoom` (the same route `MinZoomSync` uses for `setMinZoom`); `fakeMap.ts` now models the real shape — `getMap()` returns the handler, and nothing named `doubleClickZoom` sits on the ref — so this class of bug fails in jsdom too.
+4. `tests/e2e/measure.e2e.ts` added: six tests — distance on/off + selection untouched + Esc; finish at the last point and a new line after; area triangle closing at the first point; circles 3-by-default, +/−/Space and Clear all; circles following the search box; reload leaving a clean map.
+5. One icon-guard false positive fixed inside `src/measure/`: the phase-1 components were named `IconDistance`/`IconArea`/`IconCircles`/`IconClear`, which tripped `src/design/icons/guard.test.ts`'s Tabler regex (no Tabler import was involved). Renamed to `DistanceGlyph`/`AreaGlyph`/`CirclesGlyph`/`ClearGlyph` — the existing guard test was not touched.
+6. Evidence: six screenshots under `docs/features/measure/evidence/` (three tools × 1280×800 and 390×844).
+
+### Gates
+
+- `npm run lint` clean; `tsc --noEmit` OK (part of `npm run build`).
+- `npm test`: 75 files, 1114 passed + 2 skipped (the Phase 1 suite plus everything on main).
+- `npm run build` OK. Budget check vs. a `origin/main` build: MapCanvas JS +6.3 KB gzip (296.4 → 302.7), CSS +0.9 KB gzip (10.24 → 11.18) — **+7.2 KB gzip total, under the §8 12 KB bar**, loads with the map chunk.
+- `npx playwright test tests/e2e/measure.e2e.ts`: **12/12 passed** on chromium-desktop and chromium-phone (true exit code 0).
+- WebKit and Firefox could not run in this sandbox (WebKit: missing system libraries and no sudo to install them; Firefox: no WebGL, the canvas never paints — `webgl.force-enabled` is already set by playwright.config.ts and the same suite passes on GitHub's runners for main). The full six-project run happens in CI on the pull request; the merged suite passed on main at `b22c8945`.

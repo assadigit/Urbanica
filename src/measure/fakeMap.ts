@@ -19,10 +19,20 @@ export type FakeMap = {
 	/** one real, focusable element for the whole test */
 	getCanvas: () => HTMLCanvasElement;
 	getContainer: () => { classList: { add: (name: string) => void; remove: (name: string) => void } };
-	doubleClickZoom: {
-		isEnabled: () => boolean;
-		disable: () => void;
-		enable: () => void;
+	/**
+	 * The MapLibre Map, as the real react-map-gl ref exposes it: the ref
+	 * copies the Map's function methods only, and the interaction handlers
+	 * (doubleClickZoom & co) live on the Map itself — they are NOT on the
+	 * ref (createRef in @vis.gl/react-maplibre). The double reproduces that
+	 * shape so a component reaching for `ref.doubleClickZoom` fails here
+	 * exactly as it would in the browser.
+	 */
+	getMap: () => {
+		doubleClickZoom: {
+			isEnabled: () => boolean;
+			disable: () => void;
+			enable: () => void;
+		};
 	};
 	getCenter: () => { lng: number; lat: number };
 	/** test access: the listeners registered through on() */
@@ -68,17 +78,19 @@ export function createFakeMap(): FakeMap {
 				},
 			},
 		}),
-		doubleClickZoom: {
-			isEnabled: () => enabled,
-			disable: () => {
-				enabled = false;
-				calls.disable += 1;
+		getMap: () => ({
+			doubleClickZoom: {
+				isEnabled: () => enabled,
+				disable: () => {
+					enabled = false;
+					calls.disable += 1;
+				},
+				enable: () => {
+					enabled = true;
+					calls.enable += 1;
+				},
 			},
-			enable: () => {
-				enabled = true;
-				calls.enable += 1;
-			},
-		},
+		}),
 		getCenter: () => ({ lng: 0.4, lat: -0.3 }),
 	};
 	return map;

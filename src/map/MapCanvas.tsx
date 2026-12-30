@@ -23,6 +23,8 @@ import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
 import type { FeatureCollection } from "geojson";
 import { useSelection, useTransit } from "../core/store";
+import MeasureTools from "../measure/MeasureTools";
+import { useMeasure } from "../measure/store";
 import type { TransitMode } from "../core/contracts";
 import { LandmarkLabels, ShoppingLabels, StationLabels, StreetLabels } from "../layers/detail/Labels";
 import TransitLoader from "../layers/transit/Loader";
@@ -91,6 +93,8 @@ export default function MapCanvas({
 	const hover = useSelection((s) => s.hover);
 	const busRoutes = useTransit((s) => s.busRoutes);
 	const select = useSelection((s) => s.select);
+	/** a measuring tool is active: taps belong to it, not to selection */
+	const activeTool = useMeasure((s) => s.activeTool);
 	const mapRef = useRef<MapRef | null>(null);
 	/** last pointer position on the canvas, for the hover re-query below */
 	const lastPointer = useRef<{ x: number; y: number } | null>(null);
@@ -103,6 +107,8 @@ export default function MapCanvas({
 	};
 
 	const onMouseMove = (event: MapLayerMouseEvent) => {
+		// a measure tool owns the pointer: no hover highlight, no cursor change
+		if (activeTool) return;
 		lastPointer.current = { x: event.point.x, y: event.point.y };
 		const id = suburbIdOf(event);
 		hover(id);
@@ -121,6 +127,8 @@ export default function MapCanvas({
 	};
 
 	const onClick = (event: MapLayerMouseEvent) => {
+		// a measure tool owns the tap: it never selects or clears a suburb
+		if (activeTool) return;
 		const id = suburbIdOf(event);
 		// clicking a suburb locks it; clicking bare map (water, background) clears
 		if (id) select(id);
@@ -199,6 +207,9 @@ export default function MapCanvas({
 					regional={data.regionalContext}
 				/>
 			) : null}
+			{/* the measure tools mount last so their overlay sits above every
+			    name; they join no collision pass (docs/features/measure/SPEC.md §5) */}
+			<MeasureTools suburbs={data.suburbs} />
 		</MapCanvasGL>
 	);
 }
@@ -228,9 +239,11 @@ function HoverAtPointer({
 }) {
 	const { current: map } = useMap();
 	const hover = useSelection((s) => s.hover);
+	/** a measure tool is active: the re-query must not restore the hover */
+	const activeTool = useMeasure((s) => s.activeTool);
 
 	useEffect(() => {
-		if (!map) return;
+		if (!map || activeTool) return;
 		const hoverAtPointer = (): void => {
 			const point = lastPointer.current;
 			if (!point) return;
@@ -256,7 +269,7 @@ function HoverAtPointer({
 			map.off("sourcedata", onSourceData);
 			map.off("idle", hoverAtPointer);
 		};
-	}, [map, hover, lastPointer]);
+	}, [map, hover, lastPointer, activeTool]);
 
 	return null;
 }
