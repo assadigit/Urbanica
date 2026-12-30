@@ -217,6 +217,19 @@ export const theme = {
 	detailShoppingOther: "#b58ac9",
 	/** shopping name label */
 	detailShoppingLabel: "#3f4247",
+	/**
+	 * Melbourne boundary overlay (the boundary-toggle feature): the tones
+	 * for the two off-by-default overlays — the City of Melbourne's
+	 * municipal edge set apart from its neighbouring councils, and the
+	 * Greater Melbourne emphasis. The legend swatches import them so map
+	 * and legend cannot drift apart.
+	 */
+	/** the City of Melbourne's boundary — the council navy, a step quieter than the picked council's blue selection */
+	melbourneBoundary: "#1f3a5f",
+	/** the municipality's tint over the land, paler than the selection tint */
+	melbourneBoundaryFill: "rgba(31, 58, 95, 0.08)",
+	/** the Greater Melbourne emphasis — the metropolitan tint while the overlay is on (the perimeter tone, washed) */
+	metroEmphasisFill: "rgba(31, 122, 140, 0.07)",
 } as const;
 
 export const mapTypography = {

@@ -8,12 +8,15 @@
  * (orchestrator/CONTRACTS.md §5.1, CONTRACTS-DETAIL.md §4):
  *
  *   background → regional context → regional fade → active councils (land
- *   + internal edges) → locality outlines/fill → detail parks and water
- *   → water → parks → hover/selected tints → precincts → central city →
+ *   + internal edges) → locality outlines/fill → the Greater Melbourne
+ *   tint (while its overlay is on) → detail parks and water
+ *   → water → parks → hover/selected tints → the City of Melbourne's
+ *   tint → precincts → central city →
  *   detail roads (freeway…tram track) → transit lines (bus, tram, train)
- *   → road names (arterial, street) → metro perimeter → detail stops,
+ *   → road names (arterial, street) → metro perimeter → the emphasised
+ *   perimeter (while its overlay is on) → detail stops,
  *   taxi ranks, stop and station labels, landmarks → shopping (dot,
- *   label) → selected outline.
+ *   label) → the City of Melbourne's boundary → selected outline.
  *
  * The metro perimeter sits above the fade, the regional context and the
  * roads, so it stays continuous and crisp wherever the surroundings
@@ -97,6 +100,18 @@ import {
 } from "../layers/suburbs";
 import { landUseLayer } from "../layers/land-use";
 import { seifaLayer } from "../layers/socio-economic";
+import {
+	melbourneCasingLayer,
+	melbourneCasingLayerId,
+	melbourneFillLayer,
+	melbourneFillLayerId,
+	melbourneOutlineLayer,
+	melbourneOutlineLayerId,
+	metroEmphasisFillLayer,
+	metroEmphasisFillLayerId,
+	metroEmphasisOutlineLayer,
+	metroEmphasisOutlineLayerId,
+} from "../layers/boundaries";
 import type { LandUseData } from "../features/landUse";
 import type { SeifaData } from "../features/seifa";
 import {
@@ -206,6 +221,10 @@ export function buildStyle(
 		...(data.lgas ? lgasLayers : []),
 		// localities stream in behind the overview (phase 2)
 		...(data.suburbs ? suburbsBaseLayers : []),
+		// the Greater Melbourne tint (boundary-toggle feature): above the
+		// locality fills, below the scenery — water and parks keep their
+		// own colours; hidden while the greaterMelbourne flag is off
+		...(data.metroBoundary ? [metroEmphasisFillLayer] : []),
 		// detail parks and water: above the land, below the Vicmap scenery
 		// (contract §4) — the Vicmap polygons stay authoritative, the tile
 		// set adds the small features Vicmap does not carry
@@ -218,6 +237,10 @@ export function buildStyle(
 		// the land-use character choropleth, in the same slot (one at a time)
 		...(data.suburbs && inputs.landUse ? [landUseLayer(inputs.landUse)] : []),
 		...(data.suburbs ? suburbsHighlightLayers : []),
+		// the City of Melbourne's tint (boundary-toggle feature): with the
+		// emphasis fills, under the picked council's blue so an active
+		// selection still reads first; hidden while melbourneCity is off
+		...(data.lgas ? [melbourneFillLayer] : []),
 		// a picked council's highlight (owner request, PR #86): the fill
 		// sits with the other emphasis fills, the outline above the
 		// perimeter with the selected locality's
@@ -231,11 +254,22 @@ export function buildStyle(
 		// road names above the coloured lines they name (contract §4 order)
 		...(data.detailTiles ? detailRoadNameLayers : []),
 		...(data.metroBoundary ? [metroPerimeterLayer] : []),
+		// the emphasised perimeter (boundary-toggle feature): the same
+		// teal, heavier, right over the always-drawn line while the
+		// greaterMelbourne flag is on
+		...(data.metroBoundary ? [metroEmphasisOutlineLayer] : []),
 		// stops, taxi ranks, stop and station labels and landmarks above
 		// the perimeter (contract §4); the shopping pair follows them
 		...(data.detailTiles ? detailStopLayers : []),
 		// shopping last of the detail overlays, under the selected outline
 		...(shopping ? shoppingLayers : []),
+		// the City of Melbourne's municipal boundary (boundary-toggle
+		// feature): beneath the picked council's blue pair, above the
+		// shopping labels, so the municipality reads against its neighbours
+		// while the melbourneCity flag is on
+		...(data.lgas
+			? [melbourneCasingLayer(phone), melbourneOutlineLayer(phone)]
+			: []),
 		// the picked council's blue outline is the strongest geographic
 		// outline (main's council-selection round); only a selected
 		// locality's outline sits above it
@@ -308,12 +342,18 @@ export const layerOrder = (options: LayerOrderOptions = {}): string[] => {
 		...(options.fade ? [regionalFadeLayerId] : []),
 		...lgasLayers.map((layer) => layer.id),
 		...suburbsBaseLayers.map((layer) => layer.id),
+		// the boundary-toggle overlays (unconditional like the lgas entries:
+		// the model is compared against a style whose datasets have arrived)
+		metroEmphasisFillLayerId,
 		...(options.detail
 			? detailSurfaceLayers.map((layer) => layer.id)
 			: []),
 		...waterLayers.map((layer) => layer.id),
 		...parksLayers.map((layer) => layer.id),
 		...suburbsHighlightLayers.map((layer) => layer.id),
+		// the City of Melbourne's tint (boundary-toggle feature), under the
+		// picked council's
+		melbourneFillLayerId,
 		// the picked council's highlight (owner request, PR #86)
 		lgasSelectedFillLayer.id,
 		...precinctsLayers.map((layer) => layer.id),
@@ -332,8 +372,14 @@ export const layerOrder = (options: LayerOrderOptions = {}): string[] => {
 			? detailRoadNameLayers.map((layer) => layer.id)
 			: []),
 		metroPerimeterLayer.id,
+		// the emphasised perimeter (boundary-toggle feature), right over it
+		metroEmphasisOutlineLayerId,
 		...(options.detail ? detailStopLayers.map((layer) => layer.id) : []),
 		...(options.shopping ? shoppingLayers.map((layer) => layer.id) : []),
+		// the City of Melbourne's boundary pair (boundary-toggle feature),
+		// beneath the picked council's
+		melbourneCasingLayerId,
+		melbourneOutlineLayerId,
 		// main's council-selection pair (the casing under the outline)
 		lgasSelectedCasingLayerId,
 		lgasSelectedOutlineLayerId,

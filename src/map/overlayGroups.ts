@@ -55,6 +55,15 @@ export const OVERLAY_LAYERS: Record<OverlayId, readonly string[]> = {
 	// label twin of the §4 list's `detail-taxi` (a circle layer cannot
 	// carry text) — the same stand-in pattern as `transit-train-line-vline`
 	taxi: ["detail-taxi", "detail-taxi-label"],
+	/* The boundary-toggle feature (src/layers/boundaries): two groups that
+	 * default OFF, so they arrive hidden and a legend switch draws them —
+	 * the inverse of the detail groups above, through the same flag. */
+	melbourneCity: [
+		"melbourne-boundary-fill",
+		"melbourne-boundary-casing",
+		"melbourne-boundary-outline",
+	],
+	greaterMelbourne: ["metro-emphasis-fill", "metro-emphasis-outline"],
 };
 
 /**

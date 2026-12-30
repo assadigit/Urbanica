@@ -53,8 +53,12 @@ describe("LayerControl (CONTRACTS-DETAIL §9)", () => {
 			expect(container.textContent).toContain(GROUP_LABELS[id]);
 		}
 		/* every row is a real checkbox inside its label, so the accessible
-		   name is the row's text and the whole row is the target */
-		for (const id of OVERLAY_IDS) {
+		   name is the row's text and the whole row is the target. The two
+		   boundary overlays (melbourneCity, greaterMelbourne) render in the
+		   floating map key's own group (ScopeCard's MapLegend, pinned in
+		   mapLegend.test.tsx), not in this card-embedded form */
+		const cardIds = OVERLAY_IDS.filter((id) => id !== "melbourneCity" && id !== "greaterMelbourne");
+		for (const id of cardIds) {
 			const input = checkbox(container, id === "bus" ? "bus" : id);
 			expect(input, `overlay-${id} checkbox`).not.toBeNull();
 			expect(input?.type).toBe("checkbox");

@@ -16,9 +16,16 @@ export const useSelection = create<S>((set) => ({
  * Every detail layer group is an interactive overlay: Agent C's legend rows write
  * these flags, Agent B applies them to the group's MapLibre layer visibility and
  * lazy-loads the transit line files only while their group is on. The choice
- * persists per device in localStorage, key `urbanica.overlays.v1`. */
+ * persists per device in localStorage, key `urbanica.overlays.v1`.
+ *
+ * The boundary-toggle feature adds two groups that default OFF (the owner's
+ * ask: "off - on by toggle"): `melbourneCity` — the City of Melbourne's
+ * municipal boundary set apart from its neighbouring councils — and
+ * `greaterMelbourne` — the metropolitan emphasis (the heavier perimeter and
+ * the pale tint over the 31 councils). Stored overlays from before the
+ * feature fall back per field, so existing visitors see them off. */
 export const OVERLAY_STORAGE_KEY = "urbanica.overlays.v1";
-export const OVERLAY_IDS = ["streets", "transit", "bus", "shopping", "landmarks", "parks", "taxi"] as const;
+export const OVERLAY_IDS = ["streets", "transit", "bus", "shopping", "landmarks", "parks", "taxi", "melbourneCity", "greaterMelbourne"] as const;
 export type OverlayId = (typeof OVERLAY_IDS)[number];
 export type Overlays = Record<OverlayId, boolean>;
 
@@ -27,13 +34,14 @@ export type Overlays = Record<OverlayId, boolean>;
  * docs/DECISIONS.md "Map detail everywhere", item 3). */
 const PHONE_QUERY = "(max-width: 768px)";
 
-/** First-visit defaults: every group on, except bus on phones only. */
+/** First-visit defaults: every group on, except bus on phones only and the
+ * two boundary overlays off everywhere (they are opt-in emphases). */
 export const defaultOverlays = (): Overlays => {
   const phone =
     typeof window !== "undefined" && window.matchMedia !== undefined
       ? window.matchMedia(PHONE_QUERY).matches
       : false;
-  return { streets: true, transit: true, bus: !phone, shopping: true, landmarks: true, parks: true, taxi: true };
+  return { streets: true, transit: true, bus: !phone, shopping: true, landmarks: true, parks: true, taxi: true, melbourneCity: false, greaterMelbourne: false };
 };
 
 /** The stored flags if the key holds a readable object, otherwise the defaults;
