@@ -719,7 +719,7 @@ export const toggleBusRoutes = async (page: Page, on?: boolean): Promise<BusSwit
   const control = page.getByTestId("bus-routes-switch");
   if ((await control.count()) === 0) throw new Error(BUS_SWITCH_MISSING);
   const visibleControl = () => control.filter({ visible: true }).first();
-  if (!(await visibleControl().isVisible().catch(() => false))) await openSurface(page, "scope-card");
+  if (!(await visibleControl().isVisible().catch(() => false))) await openSurface(page, "map-legend");
   await expect(visibleControl(), "the bus-route switch is reachable (CONTRACTS-DETAIL §8: a checkbox in the legend)").toBeVisible();
   const before = await busSwitch(page);
   const target = on ?? !before.checked;

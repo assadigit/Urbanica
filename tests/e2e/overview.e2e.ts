@@ -264,26 +264,21 @@ test.describe("zoom bands (CONTRACTS §5.3)", () => {
 });
 
 test.describe("interface contract (CONTRACTS §6)", () => {
-  test("the scope card states the coverage and context entries with the data's names, and no UGB entry", async ({ page }) => {
-    const [lgas, centres] = await Promise.all([
-      fetchData<LgaFile>(page, "/data/lgas.geojson"),
-      fetchData<CentresFile>(page, "/data/strategic-centres.geojson"),
-    ]);
+  test("the scope card lists councils/centres without legend coverage rows; legend floats bottom-right", async ({ page }) => {
     await openOverview(page);
     const card = await openSurface(page, "scope-card");
     const text = (await card.textContent()) ?? "";
-    expect(text).toContain(`Metropolitan Melbourne — ${lgas.features.length} council areas (active coverage)`);
-    expect(text).toContain("Outside MVP coverage — regional context");
-    const calloutName = (await listVisible(page, ".cbd-callout"))[0]?.text;
-    expect(text, "the central-city entry names the displayed geometry").toContain(calloutName ?? "");
-    const outlineResponse = await page.request.get("/data/central-city-context.geojson");
-    const hasOutline = outlineResponse.status() === 200 && /json/.test(outlineResponse.headers()["content-type"] ?? ""); // a missing file is the page, not JSON
-    if (hasOutline) expect(text, "and says whether it is official or indicative").toMatch(/Official source geometry|Indicative derived extent/);
-    else expect(text, "the anchor entry says it is a point, not a boundary").toContain("locality anchor point, not a boundary");
-    expect(text).toContain("Metropolitan Activity Centre — strategic place marker, not a boundary");
-    const hasFuture = centres.features.some((f) => f.properties.status === "future");
-    expect(/Future Metropolitan Activity Centre/.test(text), "a Future centre entry only when the data has future features").toBe(hasFuture);
+    expect(text).toContain("31 council areas");
+    expect(text).not.toContain("Coverage and centres");
+    expect(text).not.toContain("Outside MVP coverage");
+    expect(text).not.toContain("Metropolitan Activity Centre — strategic place marker");
     expect(text, "no Urban Growth Boundary entry").not.toMatch(/Urban Growth Boundary/i);
+    const legend = page.getByTestId("map-legend");
+    await expect(legend).toBeVisible();
+    const box = await legend.boundingBox(); const size = page.viewportSize();
+    expect(box).not.toBeNull();
+    if (box && size) { expect(box.x + box.width).toBeGreaterThan(size.width - 120); expect(box.y + box.height).toBeGreaterThan(size.height - 220); }
+    await expect(page.locator(".lga-leader-line")).toHaveCount(0);
   });
 
   test("choosing a council flies to its LGA without changing the selection", async ({ page }) => {
@@ -319,6 +314,9 @@ test.describe("interface contract (CONTRACTS §6)", () => {
       }
     }
     await expect(page.locator(".suburb-label.is-selected"), "fly-to-lga does not touch the selection store").toHaveCount(0);
+    await expect(label).toHaveClass(/is-selected/);
+    const state = await page.evaluate(() => (window as unknown as { __urbanicaMap?: { getFeatureState: (t: unknown) => unknown } }).__urbanicaMap?.getFeatureState({ source: "lgas", id: "lga-377" }));
+    expect(state).toMatchObject({ selected: true });
   });
 
   test("choosing a key centre flies to it (zoom ≈ 12) without changing the selection", async ({ page }) => {

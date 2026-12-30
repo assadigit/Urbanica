@@ -60,6 +60,7 @@ export const en = {
 	"map.zoomIn": "Zoom in",
 	"map.zoomOut": "Zoom out",
 	"map.loading": "Loading the map…",
+	"map.loadError": "The map could not load. Check your connection and reload.",
 	"sheet.expand": "Show suburb details",
 	"sheet.collapse": "Hide suburb details",
 	/* Empty state: no suburb is selected, so the sheet holds the guide's
@@ -85,6 +86,7 @@ export const en = {
 	"page.back": "Back to the map",
 	"page.loading": "Loading…",
 	"credits.title": "Credits",
+	"credits.info": "Data sources & credits",
 	/* Locality boundaries moved to the LGA line below (Agent A's row);
 	   water and parks stay DEECA. */
 	"credits.vicmap": "Water and parks: Vicmap (© The State of Victoria, Department of Energy, Environment and Climate Action 2026), CC BY 4.0",
@@ -108,20 +110,11 @@ export const en = {
 	   never counts. The central-city entry's name comes from the data
 	   (e.g. "Hoddle Grid (CBD core)") and its status from geometryStatus.
 	   There is deliberately no Urban Growth Boundary entry. */
-	"scope.title": "Map key & coverage",
+	"scope.title": "Councils & centres",
 	"scope.legendLabel": "Map key",
-	"scope.active": "Metropolitan Melbourne — {count} council areas (active coverage)",
-	"scope.activeUncounted": "Metropolitan Melbourne (active coverage)",
-	"scope.regional": "Outside MVP coverage — regional context",
-	"scope.centralCity": "{name} — central-city overlay",
-	"scope.geometryOfficial": "Official source geometry",
-	"scope.geometryIndicative": "Indicative derived extent",
-	"scope.centre": "Metropolitan Activity Centre — strategic place marker, not a boundary",
-	"scope.centreFuture": "Future Metropolitan Activity Centre — planned place marker, not a boundary",
 	/* Shown only while central-city-context.geojson is absent: the
 	   central-city strategic centre is a locality anchor point, so the
 	   legend must not claim a Hoddle Grid or CBD outline. */
-	"scope.centralCityAnchor": "{name} — locality anchor point, not a boundary",
 	/* The pill at the top of the scope card (visual-fidelity round). It is
 	   rendered only while the council index holds exactly the 31
 	   metropolitan LGAs, so the count is always the data's. */
@@ -132,7 +125,6 @@ export const en = {
 	   first group holds the coverage and centre rows above; the others
 	   name the map-detail layers by their kind. "Bus routes" is both the
 	   bus-line row and the label of the switch that shows them (§8). ---- */
-	"legend.group.coverage": "Coverage and centres",
 	"legend.group.roads": "Roads",
 	"legend.group.transit": "Public transport",
 	"legend.group.stops": "Stops",
@@ -198,8 +190,8 @@ export const en = {
 	/* Visual-fidelity round (VISUAL-FIDELITY-ROUND.md §3, Agent B): the
 	   reset button's accessible name and the lock marker's text. */
 	"map.resetView": "Metropolitan view",
-	"map.lockOutsideCoverage": "Outside MVP coverage",
-	"map.lockAriaLabel": "Outside current MVP coverage",
+	"map.lockOutsideCoverage": "Outside metropolitan Melbourne",
+	"map.lockAriaLabel": "Outside metropolitan Melbourne",
 } as const;
 
 export type StringKey = keyof typeof en;
@@ -207,7 +199,7 @@ export type StringKey = keyof typeof en;
 /** Display labels for the six content tiles (SPEC tile order). */
 export const tileLabels: Record<(typeof TILES)[number], string> = {
 	lifestyle: "Lifestyle",
-	affordability: "Affordability",
+	affordability: "Rent",
 	areaType: "Area type",
 	transport: "Transport",
 	knownFor: "Known for",

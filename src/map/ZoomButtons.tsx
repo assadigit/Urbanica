@@ -11,7 +11,7 @@
  * never touches the selection store (Escape clears a selection).
  */
 import type { FeatureCollection } from "geojson";
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useMap } from "react-map-gl/maplibre";
 import { t } from "../i18n";
 import { metroOpeningCamera } from "./bounds";
@@ -53,6 +53,14 @@ export function ZoomButtons({
 	suburbs: FeatureCollection | null;
 }) {
 	const { current: map } = useMap();
+	const [atMin, setAtMin] = useState(false);
+	useEffect(() => {
+		if (!map) return;
+		const sync = () => setAtMin(map.getZoom() <= map.getMinZoom() + 0.001);
+		sync();
+		map.on("move", sync); map.on("zoom", sync); map.on("resize", sync);
+		return () => { map.off("move", sync); map.off("zoom", sync); map.off("resize", sync); };
+	}, [map]);
 
 	const step = useCallback(
 		(direction: 1 | -1) => {
@@ -94,6 +102,7 @@ export function ZoomButtons({
 				className="zoom-button"
 				aria-label={t("map.zoomOut")}
 				title={t("map.zoomOut")}
+				disabled={atMin}
 				onClick={() => step(-1)}
 			>
 				<span aria-hidden="true">&minus;</span>

@@ -9,7 +9,7 @@
  * Overlay mount order = collision registry order (src/map/overlay.ts):
  * point symbols → CBD callout → council names → centre names → locality
  * names → water → stations → parks → precincts → streets → the sparse
- * "Outside MVP coverage" lock markers (last: they yield to everything).
+ * "Outside metropolitan Melbourne" lock markers (last: they yield to everything).
  * Round 4 exception, in CentreLabels only: a SELECTED locality's bold
  * label (the user's locked focus) is blocked against centre names, which
  * then move to another slot of their marker or hide under it.
@@ -71,6 +71,9 @@ export type MapCanvasProps = {
 	/** the precise metropolitan fit once the boundary arrives (null: keep the opening) */
 	refinedOpening: Camera | null;
 	credits: string;
+	minZoom: number;
+	onReady?: () => void;
+	onError?: () => void;
 	/** a transit line file has landed (or failed: null) — the style adds its layers */
 	onTransitLoaded: (mode: TransitMode, lines: FeatureCollection | null) => void;
 };
@@ -80,6 +83,9 @@ export default function MapCanvas({
 	opening,
 	refinedOpening,
 	credits,
+	minZoom,
+	onReady,
+	onError,
 	onTransitLoaded,
 }: MapCanvasProps) {
 	const hover = useSelection((s) => s.hover);
@@ -130,13 +136,18 @@ export default function MapCanvas({
 			mapLib={mapLib}
 			mapStyle={style}
 			initialViewState={opening}
-			minZoom={7}
+			minZoom={minZoom}
 			maxZoom={16}
 			interactiveLayerIds={[...interactiveLayerIds]}
 			attributionControl={{
 				compact: true,
 				customAttribution: credits,
 			}}
+			onLoad={(event) => {
+				event.target.getContainer().closest(".map-shell")?.setAttribute("data-map-ready", "true");
+				onReady?.();
+			}}
+			onError={() => onError?.()}
 			onMouseMove={onMouseMove}
 			onMouseOut={onMouseOut}
 			onClick={onClick}
@@ -147,6 +158,7 @@ export default function MapCanvas({
 			{data.suburbs ? <FlyToSelection suburbs={data.suburbs} /> : null}
 			<HoverAtPointer lastPointer={lastPointer} />
 			<AttributionCollapsed />
+			<MinZoomSync minZoom={minZoom} />
 			<ZoomBandSync />
 			<RefineOpening initial={opening} target={refinedOpening} />
 			<FlyToEvents lgas={data.lgas} strategicCentres={data.strategicCentres} />
@@ -255,15 +267,29 @@ function HoverAtPointer({
  * would cover the map. The ⓘ toggle still opens it; the footer credits carry
  * the full wording.
  */
+function MinZoomSync({ minZoom }: { minZoom: number }) {
+	const { current: map } = useMap();
+	useEffect(() => {
+		if (!map) return;
+		map.getMap().setMinZoom(minZoom);
+		if (map.getZoom() < minZoom) map.setZoom(minZoom);
+	}, [map, minZoom]);
+	return null;
+}
+
 function AttributionCollapsed() {
 	const { current: map } = useMap();
 
 	useEffect(() => {
 		if (!map) return;
-		map
-			.getContainer()
-			.querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")
-			?.classList.remove("maplibregl-compact-show");
+		const collapse = () =>
+			map.getContainer().querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")?.classList.remove("maplibregl-compact-show");
+		collapse();
+		map.once("load", collapse);
+		const observer = new MutationObserver(collapse);
+		observer.observe(map.getContainer(), { subtree: true, attributes: true, attributeFilter: ["class"] });
+		const timer = window.setTimeout(() => observer.disconnect(), 10000);
+		return () => { observer.disconnect(); window.clearTimeout(timer); map.off("load", collapse); };
 	}, [map]);
 
 	return null;

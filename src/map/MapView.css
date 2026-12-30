@@ -48,12 +48,16 @@
 	font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
 }
 
-.map-loading {
-	margin-block-start: 40vh;
-	text-align: center;
-	color: var(--u-label);
-	font-size: 14px;
-}
+.map-loading { margin-block-start: 40vh; text-align: center; color: var(--u-label); font-size: 14px; }
+.map-loading-overlay { position:absolute; inset:0; z-index:4; display:grid; place-content:center; justify-items:center; gap:14px; background:rgba(255,255,255,0.72); pointer-events:none; }
+.map-spinner { inline-size:36px; block-size:36px; border-radius:50%; border:3px solid #d8e6e8; border-block-start-color:var(--u-accent-teal); animation:map-spin 900ms linear infinite; }
+@keyframes map-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .map-spinner { animation:none; } }
+.map-loading-text { color:var(--u-label); font-size:14px; margin:0; }
+/* Attribution never spills: hidden until the map is ready, then a compact
+   capped control (the long credit line scrolls inside its own box). */
+.map-shell .maplibregl-ctrl-attrib { max-inline-size:min(420px, calc(100vw - 24px)); max-block-size:40dvh; overflow:auto; font-size:11px; line-height:1.45; }
+.map-shell[data-map-ready="false"] .maplibregl-ctrl-attrib { display:none; }
 
 /* ---- name overlays -------------------------------------------------- */
 
@@ -326,6 +330,15 @@
 	transition: opacity 180ms ease-out;
 }
 
+.lga-label.is-selected {
+	font-size: 17px;
+	font-weight: 800;
+	padding: 3px 8px;
+	border-radius: 999px;
+	background: rgba(255,255,255,0.88);
+	box-shadow: 0 1px 4px rgba(29,47,78,0.18);
+}
+
 .lga-label.is-dim {
 	letter-spacing: 0.005em;
 }
@@ -335,23 +348,6 @@
 		font-size: 12px;
 		font-weight: 600;
 	}
-}
-
-/* Leader lines for council names shifted well away from their anchor
-   (the small inner councils): a hairline in the council tone from the
-   text to the interior point, so a displaced name still reads as theirs. */
-.lga-leaders {
-	position: absolute;
-	inset: 0;
-	overflow: visible;
-	pointer-events: none;
-}
-
-.lga-leader-line {
-	stroke: var(--u-council-label);
-	stroke-width: 0.75;
-	stroke-opacity: 0.55;
-	stroke-linecap: round;
 }
 
 /* Central city: a target-style marker (a navy ring with a navy dot) on the
@@ -516,7 +512,7 @@
 	will-change: transform;
 }
 
-/* "Outside MVP coverage" lock markers (spec §9.2, §10): a small padlock and
+/* "Outside metropolitan Melbourne" lock markers (spec §9.2, §10): a small padlock and
    a short caption on a white pill, placed on regional councils next to the
    perimeter where the regional context is still faintly visible. Grey on
    white (6.11:1); never inside active coverage; at most three. */
@@ -568,3 +564,5 @@
 .map-shell {
 	isolation: isolate;
 }
+
+.zoom-button:disabled { opacity:0.38; cursor:default; }

@@ -34,9 +34,9 @@ export const transitSourceId = (mode: TransitMode): string => `transit-${mode}`;
 
 /** §7.1: widths at zoom 12 → 15 and the line opacities, per mode. */
 export const TRANSIT_LINE = {
-	train: { color: theme.trainLine, width: [1.5, 3], opacity: 0.55 },
-	tram: { color: theme.tramLine, width: [1, 2], opacity: 0.6 },
-	bus: { color: theme.busLine, width: [0.8, 1.5], opacity: 0.45 },
+	train: { color: theme.trainLine, width: [0.8, 1.6], opacity: 0.38 },
+	tram: { color: theme.tramLine, width: [0.7, 1.3], opacity: 0.45 },
+	bus: { color: theme.busLine, width: [0.6, 1.1], opacity: 0.45 },
 } as const;
 /** The zooms of the §7.1 width table. */
 export const TRANSIT_WIDTH_ZOOMS = [12, 14] as const;

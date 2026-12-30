@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { en } from "../i18n/en";
 import { Credits } from "./Credits";
@@ -43,9 +43,13 @@ describe("Credits (CONTRACTS-DETAIL §11)", () => {
 		expect(container.querySelector(".u-credit-line")?.textContent).toBe(en["credits.summary"]);
 	});
 
-	it('can carry the "Credits" heading', () => {
+	it("is collapsed behind an information disclosure until opened", () => {
 		const { container, getByRole } = render(<Credits titled />);
-		expect(getByRole("heading", { level: 2, name: "Credits" })).toBeTruthy();
+		const toggle = getByRole("button", { name: "Data sources & credits" });
+		expect(toggle.getAttribute("aria-expanded")).toBe("false");
+		expect(container.querySelector("[hidden]")).not.toBeNull();
+		fireEvent.click(toggle);
+		expect(toggle.getAttribute("aria-expanded")).toBe("true");
 		expect(paragraphs(container)).toHaveLength(7);
 	});
 });

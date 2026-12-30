@@ -14,7 +14,7 @@ import { t } from "../i18n/index";
 
 /** Keys still requested from Agent C, with the literal used until each lands. */
 export const requestedMapStrings = {
-	"map.lockAriaLabel": "Outside current MVP coverage",
+	"map.lockAriaLabel": "Outside metropolitan Melbourne",
 } as const;
 
 export type RequestedMapKey = keyof typeof requestedMapStrings;

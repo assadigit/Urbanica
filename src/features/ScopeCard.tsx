@@ -8,7 +8,7 @@ import { theme } from "../map/theme";
 import { CouncilIndex } from "./CouncilIndex";
 import { KeyCentres } from "./KeyCentres";
 import { Methodology } from "./Methodology";
-import { centralCityAnchor, hasExistingCentre, hasFutureCentre, type ScopeData } from "./scope";
+import type { ScopeData } from "./scope";
 
 /**
  * The shapes a legend swatch can take. The coverage shapes are the
@@ -128,7 +128,7 @@ function BusRoutesRow() {
 	const setBusRoutes = useTransit((s) => s.setBusRoutes);
 	return (
 		<li className="u-legend-row u-legend-row-switch" data-entry="bus-route">
-			<Swatch kind="line" color={theme.busLine} weight={1.6} opacity={0.45} />
+			<Swatch kind="line" color={theme.busLine} weight={1.2} opacity={0.45} />
 			<label className="u-switch-label">
 				<input
 					type="checkbox"
@@ -140,6 +140,126 @@ function BusRoutesRow() {
 				<span>{t("legend.busRoutes")}</span>
 			</label>
 		</li>
+	);
+}
+
+/** Floating compact map key, bottom-right (owner request): roads, transport, stops, places. Collapsed by default on phones. */
+export function MapLegend() {
+	const [open, setOpen] = useState(() => typeof window === "undefined" || window.innerWidth > 768);
+	const bodyId = useId();
+	const halo = theme.stationDotCasing;
+	return (
+		<section className="u-map-legend" data-testid="map-legend" data-open={open}>
+			<button type="button" className="u-map-legend-toggle" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
+				<span>{t("scope.legendLabel")}</span><Chevron className="u-chevron" />
+			</button>
+			<div id={bodyId} className="u-map-legend-body" hidden={!open}>
+			{/* The grouped key. The wrapper is one named group ("Map key");
+			    each group is named by its heading. */}
+			{/* biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls; role="group" is the right semantics for a titled set of legend rows */}
+			<div className="u-legend" role="group" aria-label={t("scope.legendLabel")}>
+
+				{/* CONTRACTS-DETAIL §6–§7: roads of every kind from zoom 14
+				    (footpaths from 15, dashed). Widths follow §7.2's order
+				    freeway > arterial > street > lane; the casings are the
+				    tokens the map paints. */}
+				<LegendGroup id="roads" title={t("legend.group.roads")}>
+					<LegendRow entry="freeway" swatch={<Swatch kind="line" color={theme.freeway} second={theme.freewayCasing} weight={6} />}>
+						{t("legend.freeway")}
+					</LegendRow>
+					<LegendRow entry="arterial" swatch={<Swatch kind="line" color={theme.arterial} second={theme.arterialCasing} weight={5} />}>
+						{t("legend.arterial")}
+					</LegendRow>
+					<LegendRow entry="street" swatch={<Swatch kind="line" color={theme.street} second={theme.streetCasing} weight={4} />}>
+						{t("legend.street")}
+					</LegendRow>
+					<LegendRow entry="lane" swatch={<Swatch kind="line" color={theme.lane} second={theme.streetCasing} weight={2} />}>
+						{t("legend.lane")}
+					</LegendRow>
+					<LegendRow entry="footpath" swatch={<Swatch kind="line-dashed" color={theme.footpath} weight={2} />}>
+						{t("legend.footpath")}
+					</LegendRow>
+				</LegendGroup>
+
+				{/* The rail of the tiles (railway, tram track) and the
+				    transit lines of the GTFS build. The line swatches
+				    carry the opacities the map paints them with (§7.1:
+				    train 0.55, tram 0.6, bus 0.45 — the same numbers as
+				    TRANSIT_LINE in src/layers/transit/index.ts, which
+				    legendDetail.test.tsx checks) at twice the zoom-12
+				    width, so a 1–2 px line stays legible in the key.
+				    V/Line trains are the train-line colour, dashed
+				    [3, 2] like the map (§3.2). */}
+				<LegendGroup id="transit" title={t("legend.group.transit")}>
+					<LegendRow entry="railway" swatch={<Swatch kind="railway" color={theme.railway} />}>
+						{t("legend.railway")}
+					</LegendRow>
+					<LegendRow entry="tram-track" swatch={<Swatch kind="line" color={theme.tramTrack} weight={2} />}>
+						{t("legend.tramTrack")}
+					</LegendRow>
+					<LegendRow entry="train-line" swatch={<Swatch kind="line" color={theme.trainLine} weight={1.6} opacity={0.38} />}>
+						{t("legend.trainLine")}
+					</LegendRow>
+					<LegendRow entry="vline" swatch={<Swatch kind="line-dashed" color={theme.trainLine} weight={1.6} opacity={0.38} />}>
+						{t("legend.vline")}
+					</LegendRow>
+					<LegendRow entry="tram-line" swatch={<Swatch kind="line" color={theme.tramLine} weight={1.4} opacity={0.45} />}>
+						{t("legend.tramLine")}
+					</LegendRow>
+					<BusRoutesRow />
+				</LegendGroup>
+
+				{/* Stops: stations from zoom 14 (the only named stops,
+				    from 15.5), tram and bus stops from 15, taxi ranks from
+				    16. Every stop dot carries a white halo on the map
+				    (src/layers/detail/index.ts `halo`). */}
+				<LegendGroup id="stops" title={t("legend.group.stops")}>
+					<LegendRow entry="station" swatch={<Swatch kind="dot" color={theme.stationDot} second={halo} />}>
+						{t("legend.station")}
+					</LegendRow>
+					<LegendRow entry="tram-stop" swatch={<Swatch kind="dot" color={theme.tramStopDot} second={halo} />}>
+						{t("legend.tramStop")}
+					</LegendRow>
+					<LegendRow entry="bus-stop" swatch={<Swatch kind="dot" color={theme.busStopDot} second={halo} />}>
+						{t("legend.busStop")}
+					</LegendRow>
+					<LegendRow entry="taxi-rank" swatch={<Swatch kind="dot" color={theme.taxiRankDot} second={halo} />}>
+						{t("legend.taxiRank")}
+					</LegendRow>
+				</LegendGroup>
+
+				{/* Places: landmarks (dots with a halo, named from
+				    15.5) and the affordable-shopping layer — pins for
+				    the named kinds (a disc with a white rim and core on
+				    the map), a haloed dot for fruit and vegetable shops
+				    (named), a plain dot for supermarkets (never named,
+				    §6). */}
+				<LegendGroup id="places" title={t("legend.group.places")}>
+					<LegendRow entry="landmark" swatch={<Swatch kind="dot" color={theme.landmarkDot} second={halo} />}>
+						{t("legend.landmark")}
+					</LegendRow>
+					<LegendRow entry="market" swatch={<Swatch kind="pin" color={theme.marketPin} />}>
+						{t("legend.market")}
+					</LegendRow>
+					<LegendRow entry="discount-chain" swatch={<Swatch kind="pin" color={theme.discountPin} />}>
+						{t("legend.discountStore")}
+					</LegendRow>
+					<LegendRow entry="op-shop" swatch={<Swatch kind="pin" color={theme.opShopPin} />}>
+						{t("legend.opShop")}
+					</LegendRow>
+					<LegendRow entry="chemist" swatch={<Swatch kind="pin" color={theme.chemistPin} />}>
+						{t("legend.chemist")}
+					</LegendRow>
+					<LegendRow entry="fruit-veg" swatch={<Swatch kind="dot" color={theme.fruitVegDot} second={halo} />}>
+						{t("legend.fruitVeg")}
+					</LegendRow>
+					<LegendRow entry="supermarket" swatch={<Swatch kind="dot" color={theme.supermarketDot} />} note={t("legend.supermarketNote")}>
+						{t("legend.supermarket")}
+					</LegendRow>
+				</LegendGroup>
+			</div>
+			</div>
+		</section>
 	);
 }
 
@@ -186,12 +306,6 @@ export function ScopeCard({
 }) {
 	const [open, setOpen] = useState(defaultOpen);
 	const bodyId = useId();
-	const future = hasFutureCentre(scope.centres);
-	/* No central-city geometry → fall back to the central-city centre as an
-	   anchor point, with the same accent the outline would use. */
-	const anchor = scope.centralCity.length === 0 ? centralCityAnchor(scope.centres) : undefined;
-	/* The white halo of the dots on the map (the station dot's casing token). */
-	const halo = theme.stationDotCasing;
 
 	return (
 		<section className="u-scope" data-testid="scope-card" data-open={open}>
@@ -218,149 +332,6 @@ export function ScopeCard({
 							{t("scope.pillCount", { count: scope.councils.length })}
 						</span>
 					)}
-				</div>
-				{/* The grouped key. The wrapper is one named group ("Map key");
-				    each group is named by its heading. */}
-				{/* biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls; role="group" is the right semantics for a titled set of legend rows */}
-				<div className="u-legend" role="group" aria-label={t("scope.legendLabel")}>
-					<LegendGroup id="coverage" title={t("legend.group.coverage")}>
-						<LegendRow entry="active" swatch={<Swatch kind="perimeter" color={theme.perimeter} />}>
-							{scope.covered
-								? t("scope.active", { count: scope.councils.length })
-								: t("scope.activeUncounted")}
-						</LegendRow>
-						<LegendRow
-							entry="regional"
-							swatch={<Swatch kind="regional" color={theme.regionalLand} second={theme.regionalOutline} />}
-						>
-							{t("scope.regional")}
-						</LegendRow>
-						{scope.centralCity.map((entry) => (
-							<LegendRow
-								key={entry.name}
-								entry="central-city"
-								geometryStatus={entry.geometryStatus}
-								note={entry.geometryStatus === "official_source" ? t("scope.geometryOfficial") : t("scope.geometryIndicative")}
-								swatch={<Swatch kind="central-city" color={theme.centralCity} second={theme.centralCityFill} />}
-							>
-								{t("scope.centralCity", { name: entry.name })}
-							</LegendRow>
-						))}
-						{anchor !== undefined && (
-							<LegendRow entry="central-city" geometryStatus="anchor" swatch={<Swatch kind="centre" color={theme.centralCity} />}>
-								{t("scope.centralCityAnchor", { name: anchor.name })}
-							</LegendRow>
-						)}
-						{hasExistingCentre(scope.centres) && (
-							<LegendRow entry="centre" swatch={<Swatch kind="centre" color={theme.centreDot} />}>
-								{t("scope.centre")}
-							</LegendRow>
-						)}
-						{future && (
-							<LegendRow entry="centre-future" swatch={<Swatch kind="centre-future" color={theme.centreFuture} />}>
-								{t("scope.centreFuture")}
-							</LegendRow>
-						)}
-					</LegendGroup>
-
-					{/* CONTRACTS-DETAIL §6–§7: roads of every kind from zoom 14
-					    (footpaths from 15, dashed). Widths follow §7.2's order
-					    freeway > arterial > street > lane; the casings are the
-					    tokens the map paints. */}
-					<LegendGroup id="roads" title={t("legend.group.roads")}>
-						<LegendRow entry="freeway" swatch={<Swatch kind="line" color={theme.freeway} second={theme.freewayCasing} weight={6} />}>
-							{t("legend.freeway")}
-						</LegendRow>
-						<LegendRow entry="arterial" swatch={<Swatch kind="line" color={theme.arterial} second={theme.arterialCasing} weight={5} />}>
-							{t("legend.arterial")}
-						</LegendRow>
-						<LegendRow entry="street" swatch={<Swatch kind="line" color={theme.street} second={theme.streetCasing} weight={4} />}>
-							{t("legend.street")}
-						</LegendRow>
-						<LegendRow entry="lane" swatch={<Swatch kind="line" color={theme.lane} second={theme.streetCasing} weight={2} />}>
-							{t("legend.lane")}
-						</LegendRow>
-						<LegendRow entry="footpath" swatch={<Swatch kind="line-dashed" color={theme.footpath} weight={2} />}>
-							{t("legend.footpath")}
-						</LegendRow>
-					</LegendGroup>
-
-					{/* The rail of the tiles (railway, tram track) and the
-					    transit lines of the GTFS build. The line swatches
-					    carry the opacities the map paints them with (§7.1:
-					    train 0.55, tram 0.6, bus 0.45 — the same numbers as
-					    TRANSIT_LINE in src/layers/transit/index.ts, which
-					    legendDetail.test.tsx checks) at twice the zoom-12
-					    width, so a 1–2 px line stays legible in the key.
-					    V/Line trains are the train-line colour, dashed
-					    [3, 2] like the map (§3.2). */}
-					<LegendGroup id="transit" title={t("legend.group.transit")}>
-						<LegendRow entry="railway" swatch={<Swatch kind="railway" color={theme.railway} />}>
-							{t("legend.railway")}
-						</LegendRow>
-						<LegendRow entry="tram-track" swatch={<Swatch kind="line" color={theme.tramTrack} weight={2} />}>
-							{t("legend.tramTrack")}
-						</LegendRow>
-						<LegendRow entry="train-line" swatch={<Swatch kind="line" color={theme.trainLine} weight={3} opacity={0.55} />}>
-							{t("legend.trainLine")}
-						</LegendRow>
-						<LegendRow entry="vline" swatch={<Swatch kind="line-dashed" color={theme.trainLine} weight={3} opacity={0.55} />}>
-							{t("legend.vline")}
-						</LegendRow>
-						<LegendRow entry="tram-line" swatch={<Swatch kind="line" color={theme.tramLine} weight={2} opacity={0.6} />}>
-							{t("legend.tramLine")}
-						</LegendRow>
-						<BusRoutesRow />
-					</LegendGroup>
-
-					{/* Stops: stations from zoom 14 (the only named stops,
-					    from 15.5), tram and bus stops from 15, taxi ranks from
-					    16. Every stop dot carries a white halo on the map
-					    (src/layers/detail/index.ts `halo`). */}
-					<LegendGroup id="stops" title={t("legend.group.stops")}>
-						<LegendRow entry="station" swatch={<Swatch kind="dot" color={theme.stationDot} second={halo} />}>
-							{t("legend.station")}
-						</LegendRow>
-						<LegendRow entry="tram-stop" swatch={<Swatch kind="dot" color={theme.tramStopDot} second={halo} />}>
-							{t("legend.tramStop")}
-						</LegendRow>
-						<LegendRow entry="bus-stop" swatch={<Swatch kind="dot" color={theme.busStopDot} second={halo} />}>
-							{t("legend.busStop")}
-						</LegendRow>
-						<LegendRow entry="taxi-rank" swatch={<Swatch kind="dot" color={theme.taxiRankDot} second={halo} />}>
-							{t("legend.taxiRank")}
-						</LegendRow>
-					</LegendGroup>
-
-					{/* Places: landmarks (dots with a halo, named from
-					    15.5) and the affordable-shopping layer — pins for
-					    the named kinds (a disc with a white rim and core on
-					    the map), a haloed dot for fruit and vegetable shops
-					    (named), a plain dot for supermarkets (never named,
-					    §6). */}
-					<LegendGroup id="places" title={t("legend.group.places")}>
-						<LegendRow entry="landmark" swatch={<Swatch kind="dot" color={theme.landmarkDot} second={halo} />}>
-							{t("legend.landmark")}
-						</LegendRow>
-						<LegendRow entry="market" swatch={<Swatch kind="pin" color={theme.marketPin} />}>
-							{t("legend.market")}
-						</LegendRow>
-						<LegendRow entry="discount-chain" swatch={<Swatch kind="pin" color={theme.discountPin} />}>
-							{t("legend.discountStore")}
-						</LegendRow>
-						<LegendRow entry="op-shop" swatch={<Swatch kind="pin" color={theme.opShopPin} />}>
-							{t("legend.opShop")}
-						</LegendRow>
-						<LegendRow entry="chemist" swatch={<Swatch kind="pin" color={theme.chemistPin} />}>
-							{t("legend.chemist")}
-						</LegendRow>
-						<LegendRow entry="fruit-veg" swatch={<Swatch kind="dot" color={theme.fruitVegDot} second={halo} />}>
-							{t("legend.fruitVeg")}
-						</LegendRow>
-						<LegendRow entry="supermarket" swatch={<Swatch kind="dot" color={theme.supermarketDot} />} note={t("legend.supermarketNote")}>
-							{t("legend.supermarket")}
-						</LegendRow>
-					</LegendGroup>
 				</div>
 				<div className="u-scope-tools">
 					<CouncilIndex councils={scope.councils} onPick={onPickLga} />
