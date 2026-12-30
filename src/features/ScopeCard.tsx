@@ -184,7 +184,7 @@ export function MapLegend() {
 	return (
 		<section className="u-map-legend" data-testid="map-legend" data-open={open}>
 			<button type="button" className="u-map-legend-toggle" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
-				<span>{t("layers.title")}</span><Chevron className="u-chevron" />
+				<span>{t("scope.legendLabel")}</span><Chevron className="u-chevron" />
 			</button>
 			<div id={bodyId} className="u-map-legend-body" hidden={!open}>
 				<LayerRows />
