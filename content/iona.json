@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "240 residents, mostly farmland",
+      "source": "https://en.wikipedia.org/wiki/Iona,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

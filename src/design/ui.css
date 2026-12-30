@@ -269,6 +269,183 @@
 	color: var(--u-text-muted);
 }
 
+/* ---- search-everything option rows (the search-index round) ----
+   A place row is [kind icon] [name over context] [type badge]: the icon
+   is the kind's Tabler glyph, tinted with the kind's map-theme colour
+   inline (no per-kind class), the context is the near suburb, the badge
+   the kind's label. Suburb rows take the same 22 px slot with a map-pin
+   glyph. The round's golden rule: a shopping brand icon
+   (public/brand-icons/<slug>.png) paints over the glyph once it decodes;
+   a failed decode — no icon shipped yet, the dev server's SPA fallback
+   answers 200 text/html — leaves the glyph alone. */
+
+.u-option-icon {
+	position: relative;
+	flex: none;
+	display: grid;
+	place-items: center;
+	inline-size: 22px;
+	block-size: 22px;
+}
+
+.u-option-icon img {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: contain;
+	border-radius: 6px;
+}
+
+.u-option-icon img.is-loaded {
+	background: var(--u-surface);
+}
+
+.u-option-main {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	text-align: start;
+}
+
+.u-option-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.u-option-context {
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+	line-height: 1.35;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* The popup's non-interactive footers: the "+n more" line under the list
+   and the places-loading hint (the popup itself scrolls, so they share
+   the list's scroll). */
+.u-search-more,
+.u-search-hint {
+	padding: 8px 16px;
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+	line-height: 1.4;
+}
+
+/* ---- the search-result focus pin and its info card (a map overlay) ----
+   The owner's red teardrop pin replaces the old accent dot: one wrapper
+   holds the card above the pin, positioned with its bottom centre — the
+   pin's tip — on the projected point (the transform is rewritten on every
+   map move by SearchFocus, so the entrance animation only touches the
+   pin's own scale, never the wrapper's transform). The wrapper is the
+   Labels.tsx pattern (position absolute, inset 0, pointer-events none);
+   the z-index sits above every label overlay; the global reduced-motion
+   rule kills the entrance animations. */
+.u-search-focus-overlay {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.u-search-pin-anchor {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	will-change: transform;
+}
+
+.u-search-pin {
+	display: block;
+	inline-size: 38px;
+	block-size: 54px;
+	filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+	transform-origin: 50% 100%;
+	animation: u-search-pin-in 200ms ease-out;
+}
+
+@keyframes u-search-pin-in {
+	from {
+		opacity: 0;
+		scale: 0.6;
+	}
+}
+
+/* The card above the pin: the same soft-white panel as the search popup,
+   the place's name beside its icon slot (the golden rule again — brand
+   logo or the kind's glyph) and the Australian address form under it
+   (street, suburb VIC). */
+.u-focus-card {
+	min-inline-size: 120px;
+	max-inline-size: 240px;
+	display: grid;
+	gap: 2px;
+	padding: 8px 12px;
+	border-radius: var(--u-radius-control);
+	background: var(--u-panel);
+	border: 1px solid var(--u-divider);
+	box-shadow: var(--u-shadow);
+	animation: u-focus-card-in 200ms ease-out;
+}
+
+@keyframes u-focus-card-in {
+	from {
+		opacity: 0;
+		translate: 0 6px;
+	}
+}
+
+.u-focus-card-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-inline-size: 0;
+}
+
+.u-focus-card-icon {
+	position: relative;
+	flex: none;
+	display: grid;
+	place-items: center;
+	inline-size: 22px;
+	block-size: 22px;
+}
+
+.u-focus-card-icon img {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: contain;
+	border-radius: 6px;
+}
+
+.u-focus-card-icon img.is-loaded {
+	background: var(--u-surface);
+}
+
+.u-focus-card-name {
+	font-weight: 600;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.u-focus-card-context {
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
 /* ---- floating left panel (desktop) ---- */
 
 .u-panel {
@@ -1387,3 +1564,25 @@
 	text-align: center;
 	color: var(--u-text-muted);
 }
+
+/* Floating compact legend (bottom-right, left of zoom controls) */
+.u-map-legend { position:fixed; inset-inline-end:68px; bottom:44px; z-index:25; inline-size:198px; max-block-size:calc(100dvh - 170px); overflow:auto; border-radius:14px; background:var(--u-panel); border:1px solid var(--u-divider); box-shadow:var(--u-shadow); padding:6px 12px 10px; }
+.u-map-legend-toggle { display:flex; align-items:center; justify-content:space-between; gap:8px; inline-size:100%; min-block-size:44px; padding:4px 0; background:none; border:none; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--u-text); cursor:pointer; }
+.u-map-legend-toggle[aria-expanded="true"] .u-chevron { transform:rotate(180deg); }
+.u-map-legend .u-legend { gap:2px; }
+.u-map-legend .u-legend-heading { padding-block:5px 1px; font-size:10px; }
+.u-map-legend .u-legend-row { grid-template-columns:24px minmax(0,1fr); column-gap:7px; padding-block:1.5px; font-size:11.5px; line-height:1.3; }
+.u-map-legend .u-swatch { inline-size:20px; }
+.u-map-legend .u-swatch-dot { inline-size:10px; margin-inline-start:5px; }
+.u-map-legend .u-swatch-pin { inline-size:12px; margin-inline-start:4px; }
+.u-map-legend .u-switch-label { min-block-size:36px; }
+@media (max-width:768px) {
+  .u-map-legend { inset-inline-end:68px; bottom:112px; inline-size:min(204px, calc(100vw - 92px)); max-block-size:48dvh; }
+  .u-map-legend[data-open="false"] { inline-size:auto; padding:2px 12px; }
+}
+/* Credits behind an information disclosure */
+.u-credits-info { margin-block-start:14px; padding-block-start:8px; border-block-start:1px solid var(--u-divider); }
+.u-credits-info-toggle { display:inline-flex; align-items:center; gap:7px; min-block-size:44px; padding:6px 4px; background:none; border:none; color:var(--u-text-muted); font-size:var(--u-size-small); font-weight:600; cursor:pointer; }
+.u-credits-info-toggle:hover { color:var(--u-text); }
+.u-info-icon { display:inline-grid; place-items:center; inline-size:20px; block-size:20px; border:1.5px solid currentColor; border-radius:50%; font-size:12px; font-style:italic; font-weight:700; line-height:1; }
+.u-credits-info .u-credits { margin-block-start:4px; padding-block-start:6px; border-block-start:none; }

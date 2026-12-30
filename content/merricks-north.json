@@ -35,7 +35,10 @@
       "date": "2026-12-30"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Southern peninsula locality",
+      "source": "https://en.wikipedia.org/wiki/Merricks_North",
+      "date": "2026-12-29"
     }
   }
 }

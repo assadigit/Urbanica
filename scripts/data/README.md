@@ -3,7 +3,11 @@
 Builds the files served from `public/data/`: the geographic products (locality
 boundaries, the 31 LGA polygons, the derived metropolitan perimeter, regional
 context LGAs, build metadata and the QA report), water, parks, CBD+Southbank
-street tiles, CBD+Southbank railway stations, and CBD+Southbank landmarks.
+railway stations, CBD+Southbank landmarks, and the map-detail round's
+metropolitan sets: OpenStreetMap detail tiles with the shopping index, the
+GTFS train, tram and bus lines, the brand-logo sprite and the searchable
+index of every named map feature (`orchestrator/CONTRACTS-DETAIL.md`). The
+CBD-only street tiles are retired.
 The geographic step is owned by Agent A (geography) in the geographic-integrity
 pack; the scope it implements is `docs/GEOGRAPHIC-SCOPE.md`. Repeatable —
 every knob lives in
@@ -22,6 +26,7 @@ node scripts/data/build-parks.mjs
 node scripts/data/build-stations.mjs   # same OSM grid, railway stations only
 node scripts/data/build-landmarks.mjs  # same OSM grid, landmark points only
 node scripts/data/build-detail-tiles.mjs  # detail tiles + shopping index; ~11 s from the cached extract
+node scripts/data/build-search-index.mjs  # the detail tiles + geography → search-index.json; ~2 s, after the detail build
 node scripts/data/build-transit.mjs       # GTFS line files; ~40 s from the cached zip
 node scripts/data/build-shopping-sprite.mjs  # brand-logo sprite from assets/shopping-logos/
 # or all at once:
@@ -186,6 +191,20 @@ metropolitan tile set in `public/data/detail/` (see "Detail tiles" below), and
 `src/map` no longer reads `/data/streets/*`. `build-streets.mjs` and the
 `streets` block of `config/city.json` are gone with them; nothing in the
 pipeline references either again.
+
+## search-index.json consumption (for Agent B/C)
+
+`public/data/search-index.json` (CONTRACTS-DETAIL §14) is the
+search-everything index: `{v, generated, source, kinds, near, entries}` with
+one `[name, kindIndex, lng, lat, nearIndex, brand?]` tuple per named feature
+(56,086 entries on 30 December 2026). Fetch it through
+`fetchDataJson(DATA.searchIndex)` on the **first search focus only** — never at
+page load: the budget and e2e gates assert the opening view requests nothing
+extra — and fail closed: a missing or malformed file leaves the search box at
+suburb-only search. `kinds[kindIndex]` is the entry's kind, `near[nearIndex]`
+the suburb its anchor lies in (`-1` outside every suburb), and the sixth field
+is a brand, present on shopping entries only. Coordinates are 4-decimal
+degrees.
 
 ## Station consumption (for Agent C)
 

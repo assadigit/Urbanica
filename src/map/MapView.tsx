@@ -27,6 +27,7 @@ import {
 import { useSelection } from "../core/store";
 import { t } from "../i18n";
 import {
+	metroFitZoom,
 	metroOpeningCamera,
 	type Camera,
 	type Corners,
@@ -54,7 +55,10 @@ import "./MapView.css";
  * Attributions per docs/13-data-sources.md and public/data/SOURCES.md;
  * shown once real data loads. Parks are Vicmap Features of Interest
  * reserves; water is Vicmap Hydro plus OSM bays; the detail tiles (roads,
- * stops, small parks, water) AND stations are OSM; the train, tram and bus
+ * stops, small parks, landmarks and affordable shopping) are OSM — the
+ * stale "Streets, stations, landmarks and bays" segment is retired with
+ * the CBD street tiles (C-6, resolved in the round's release merge); the
+ * train, tram and bus
  * lines are the Department of Transport and Planning's GTFS data (CC BY
  * 4.0, contract §3 — the map-detail round's new attribution). The council
  * boundaries, the derived perimeter and the regional context are Vicmap
@@ -65,7 +69,7 @@ import "./MapView.css";
  * at Map construction, so the line is static.
  */
 const credits = {
-	live: "Locality, council and metropolitan perimeter boundaries: Vicmap (© The State of Victoria, Department of Transport and Planning 2026), CC BY 4.0. The metropolitan perimeter is derived by dissolving the boundaries of the 31 metropolitan councils · Regional context: same source, context only · Water: Vicmap Hydro · Parks: Vicmap Features of Interest (© The State of Victoria, DEECA 2026, CC BY 4.0) · Detail map (roads, railway lines, tram tracks, stops, rivers, small parks): © OpenStreetMap contributors (ODbL) · Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning (CC BY 4.0) · Streets, stations, landmarks and bays: © OpenStreetMap contributors (ODbL) · Metropolitan Activity Centre markers: © The State of Victoria, Department of Transport and Planning 2026 (Vicmap Planning — activity centre zones), CC BY 4.0; centre names and status from Plan for Victoria (Victorian Government, 2025) · Box Hill, Broadmeadows, Dandenong, Cobblebank and Melbourne central city markers: interior points of the gazetted localities of the same name, © The State of Victoria, Department of Energy, Environment and Climate Action 2026 (Vicmap Admin), CC BY 4.0 — locality anchors, not activity-centre or central-city boundaries · CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary",
+	live: "Locality, council and metropolitan perimeter boundaries: Vicmap (© The State of Victoria, Department of Transport and Planning 2026), CC BY 4.0. The metropolitan perimeter is derived by dissolving the boundaries of the 31 metropolitan councils · Regional context: same source, context only · Water: Vicmap Hydro · Parks: Vicmap Features of Interest (© The State of Victoria, DEECA 2026, CC BY 4.0) · Detail map (roads, railway lines, tram tracks, stops, rivers, small parks, landmarks and affordable shopping): © OpenStreetMap contributors (ODbL) · Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning (CC BY 4.0) · Metropolitan Activity Centre markers: © The State of Victoria, Department of Transport and Planning 2026 (Vicmap Planning — activity centre zones), CC BY 4.0; centre names and status from Plan for Victoria (Victorian Government, 2025) · Box Hill, Broadmeadows, Dandenong, Cobblebank and Melbourne central city markers: interior points of the gazetted localities of the same name, © The State of Victoria, Department of Energy, Environment and Climate Action 2026 (Vicmap Admin), CC BY 4.0 — locality anchors, not activity-centre or central-city boundaries · CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary",
 	standIn: "Preview map: stand-in sample geometry",
 } as const;
 
@@ -80,10 +84,9 @@ const creditsLine = (
 
 type MapCanvasComponent = ComponentType<ComponentProps<typeof MapCanvas>>;
 
-function useMapCanvas(): MapCanvasComponent | null {
-	const [component, setComponent] = useState<MapCanvasComponent | null>(
-		null,
-	);
+function useMapCanvas(): [MapCanvasComponent | null, boolean] {
+	const [component, setComponent] = useState<MapCanvasComponent | null>(null);
+	const [failed, setFailed] = useState(false);
 
 	useEffect(() => {
 		let alive = true;
@@ -99,6 +102,7 @@ function useMapCanvas(): MapCanvasComponent | null {
 						return;
 					}
 					console.error(error);
+					if (alive) setFailed(true);
 				});
 		};
 		load(0);
@@ -107,7 +111,7 @@ function useMapCanvas(): MapCanvasComponent | null {
 		};
 	}, []);
 
-	return component;
+	return [component, failed];
 }
 
 export default function MapView() {
@@ -118,7 +122,15 @@ export default function MapView() {
 	> | null>(null);
 	const [hierarchy, setHierarchy] = useState<HierarchyData | null>(null);
 	const [detail, setDetail] = useState<DetailData | null>(null);
-	const mapCanvas = useMapCanvas();
+	const [mapCanvas, canvasFailed] = useMapCanvas();
+	const [mapReady, setMapReady] = useState(false);
+	const [mapError, setMapError] = useState(false);
+	const [viewport, setViewport] = useState(() => ({ width: window.innerWidth, height: window.innerHeight }));
+	useEffect(() => {
+		const onResize = () => setViewport({ width: window.innerWidth, height: window.innerHeight });
+		window.addEventListener("resize", onResize);
+		return () => window.removeEventListener("resize", onResize);
+	}, []);
 
 		// phase 1 — the overview hierarchy (small, preloaded): the map opens on it
 	useEffect(() => {
@@ -228,7 +240,7 @@ export default function MapView() {
 				};
 		}
 		return target;
-	}, [openingData, hierarchy, openedOnSelection]);
+	}, [openingData, hierarchy, openedOnSelection]); // viewport deliberately excluded: the opening is computed once
 
 	/** The precise fit once the derived boundary lands (skipped after a deep link). */
 	const refinedOpening = useMemo<Camera | null>(() => {
@@ -266,23 +278,54 @@ export default function MapView() {
 		};
 	}, [openingData, hierarchy, detail]);
 
+	/** The map's zoom floor (owner request, PR #86): the opening metropolitan
+	 * fit itself, so the visitor cannot zoom out past the metropolis. */
+	const minZoom = useMemo(
+		() => metroFitZoom(hierarchy?.metroBoundary ?? null, openingData?.suburbs ?? EMPTY, viewport, isPhone()),
+		[hierarchy, openingData, viewport],
+	);
+
+	const failed = canvasFailed || mapError;
 	if (!openingData || !data || !opening || !mapCanvas) {
 		return (
-			<div data-testid="map" className="map-shell">
-				<p className="map-loading">{t("map.loading")}</p>
+			<div data-testid="map" className="map-shell" data-map-ready="false">
+				<MapLoading failed={failed} />
 			</div>
 		);
 	}
 
 	const Canvas = mapCanvas;
 	return (
-		<div data-testid="map" className="map-shell">
+		<div data-testid="map" className="map-shell" data-map-ready={mapReady ? "true" : "false"}>
 			<Canvas
 				data={data}
 				opening={opening}
 				refinedOpening={refinedOpening}
-					credits={creditsLine(openingData?.standIn ?? false, detail)}
+				credits={creditsLine(openingData?.standIn ?? false, detail)}
+				minZoom={minZoom}
+				onReady={() => setMapReady(true)}
+				onError={() => setMapError(true)}
 			/>
+			{!mapReady && <MapLoading failed={failed} />}
+		</div>
+	);
+}
+
+/** The loading state (owner request, PR #86): a quiet spinner with an
+ * accessible status while the map chunk and its data arrive, the failure
+ * message when the chunk or the map itself fails — never a flash of
+ * attribution text where the map will be. */
+function MapLoading({ failed }: { failed: boolean }) {
+	return (
+		<div className="map-loading-overlay" role={failed ? "alert" : "status"}>
+			{failed ? (
+				<p className="map-loading-text">{t("map.loadError")}</p>
+			) : (
+				<>
+					<span className="map-spinner" aria-hidden="true" />
+					<p className="map-loading-text">{t("map.loading")}</p>
+				</>
+			)}
 		</div>
 	);
 }

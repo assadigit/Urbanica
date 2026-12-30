@@ -190,6 +190,10 @@ export const shoppingStore = z.object({
   lng: z.number(),
   lat: z.number(),
   suburb: z.string(),
+  /** the pinned markets and any owner-pinned place (contract §2: the build
+   * injects `shopping.pinned`; Agent A exposes it per store — optional so the
+   * layer's name-list stand-in keeps validating until the flag lands). */
+  pinned: z.boolean().optional(),
 });
 export const shoppingIndex = z.object({
   generated: z.iso.datetime(),
@@ -223,4 +227,7 @@ export const DATA = {
   /** MapLibre sprite base for the shopping brand logos: `shopping.json` + `shopping.png`
    * and `shopping@2x.{json,png}` (CONTRACTS-DETAIL §9); MapLibre appends the extensions */
   shoppingSprite: "/sprites/shopping",
+  /** the searchable index of every named map feature (orchestrator/CONTRACTS-DETAIL §14),
+   * fetched on the first search focus only — never on the opening view */
+  searchIndex: "/data/search-index.json",
 } as const;

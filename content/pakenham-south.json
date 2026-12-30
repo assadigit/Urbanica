@@ -35,7 +35,10 @@
       "date": "2026-12-30"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Hall, picnic areas, toilets",
+      "source": "https://www.cardinia.vic.gov.au/things-to-do/halls-and-spaces/pakenham-south-community-hall",
+      "date": "2026-12-30"
     }
   }
 }

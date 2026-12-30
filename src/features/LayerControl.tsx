@@ -164,6 +164,35 @@ function ShoppingKinds() {
 	);
 }
 
+/**
+ * The overlay rows (contract §9) without any disclosure of their own: the
+ * floating map key (`MapLegend` in ScopeCard.tsx) provides the toggle, and
+ * these rows are its body. Extracted from `LayerControl` when the legend
+ * moved to the floating box (the owner's PR #86 placement) so the round's
+ * §9 mechanism keeps its own surface.
+ */
+export function LayerRows() {
+	return (
+		<ul
+			className="u-layers"
+			// biome-ignore lint/a11y/noRedundantRoles: required for VoiceOver once list-style is none
+			role="list"
+			aria-label={t("layers.listLabel")}
+		>
+			{GROUPS.map((group) => (
+				<GroupRow key={group.id} id={group.id} icon={group.icon} label={group.label}>
+					{group.id === "transit" && <BusRow />}
+					{group.id === "shopping" && <ShoppingKinds />}
+				</GroupRow>
+			))}
+		</ul>
+	);
+}
+
+/** The in-card disclosure form of the overlay control (the map-detail round's
+ * Session 1–3 placement). The legend now floats (PR #86, owner request); this
+ * component keeps the card-embedded shape for the unit tests and any future
+ * surface that wants the control inside a panel again. */
 export function LayerControl() {
 	const compact = useCompactPanel();
 	const phone = usePhoneLayout();
@@ -183,19 +212,7 @@ export function LayerControl() {
 				<Chevron className="u-chevron" />
 			</button>
 			<div id={bodyId} hidden={!open}>
-				<ul
-					className="u-layers"
-					// biome-ignore lint/a11y/noRedundantRoles: required for VoiceOver once list-style is none
-					role="list"
-					aria-label={t("layers.listLabel")}
-				>
-					{GROUPS.map((group) => (
-						<GroupRow key={group.id} id={group.id} icon={group.icon} label={group.label}>
-							{group.id === "transit" && <BusRow />}
-							{group.id === "shopping" && <ShoppingKinds />}
-						</GroupRow>
-					))}
-				</ul>
+				<LayerRows />
 			</div>
 		</div>
 	);

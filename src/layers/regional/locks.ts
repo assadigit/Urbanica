@@ -1,5 +1,5 @@
 /**
- * "Outside MVP coverage" lock markers (spec §9.2, §10; UI-UX-LAWS §2):
+ * "Outside metropolitan Melbourne" lock markers (spec §9.2, §10; UI-UX-LAWS §2):
  * up to three restrained markers on the regional councils next to the
  * metropolitan perimeter, where the regional context is still faintly
  * visible before it dissolves to white. Pure placement maths — no DOM, no

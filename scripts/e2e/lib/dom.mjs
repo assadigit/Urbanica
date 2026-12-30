@@ -80,7 +80,7 @@ export function zoomBand() {
  */
 export function mapReady() {
   const canvas = document.querySelector(".maplibregl-canvas");
-  return canvas !== null && canvas.width > 0 && document.querySelector(".map-loading") === null;
+  return canvas !== null && canvas.width > 0 && document.querySelector(".map-loading-overlay") === null;
 }
 
 /**
@@ -596,3 +596,14 @@ export function setCanvasOnlyDeep(on) {
   }
   return restored;
 }
+
+/**
+ * Whether the contract's test hook is on the page (CONTRACTS-DETAIL §6.1:
+ * `window.__urbanicaMap`, published by MapCanvas's TestHook once the map
+ * has loaded).
+ * @returns {boolean}
+ */
+export function hasMapHook() {
+  return typeof window.__urbanicaMap === "object" && window.__urbanicaMap !== null;
+}
+

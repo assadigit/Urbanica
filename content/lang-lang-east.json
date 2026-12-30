@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "94 residents, Cardinia locality",
+      "source": "https://en.wikipedia.org/wiki/Lang_Lang_East",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
@@ -26,10 +29,16 @@
       "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Heathland plant zone",
+      "source": "https://www.cardinia.vic.gov.au/cardinia-plant-zone-guide",
+      "date": "2026-12-30"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Post office replaced 1890",
+      "source": "https://en.wikipedia.org/wiki/Lang_Lang_East",
+      "date": "2026-12-29"
     }
   }
 }

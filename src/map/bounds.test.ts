@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
 	boundsOf,
+	metroFitZoom,
 	metroOpeningCamera,
 	OPENING_MAX_ZOOM,
 	openingBounds,
@@ -186,6 +187,13 @@ describe("metropolitan opening camera (CONTRACTS §5.4)", () => {
 		expect(metroOpeningCamera(null, { type: "FeatureCollection", features: [] }, { width: 1280, height: 800 }, false)).toBeNull();
 	});
 
+	it("metroFitZoom is the opening fit per viewport (the zoom floor)", () => {
+		const desktop = metroFitZoom(metro, sampleSuburbs, { width: 1280, height: 800 }, false);
+		const phone = metroFitZoom(metro, sampleSuburbs, { width: 390, height: 844 }, true);
+		expect(desktop).toBeCloseTo(metroOpeningCamera(metro, sampleSuburbs, { width: 1280, height: 800 }, false)?.zoom ?? -1, 10);
+		expect(phone).toBeLessThan(desktop);
+		expect(phone).toBeGreaterThan(7);
+	});
 	it("sameCamera tolerates sub-pixel differences only", () => {
 		const a = { center: [145, -37.8] as [number, number], zoom: 8.4 };
 		expect(sameCamera(a, { center: [145.001, -37.8] as [number, number], zoom: 8.41 })).toBe(true);

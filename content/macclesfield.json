@@ -8,7 +8,10 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Rural fire brigade, hall",
+      "source": "https://en.wikipedia.org/wiki/Macclesfield,_Victoria",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"

@@ -12,7 +12,7 @@ describe("t", () => {
 	it("fills placeholders with variables", () => {
 		expect(t("home.count", { count: 489 })).toBe("489 suburbs across Metropolitan Melbourne");
 		expect(t("search.noResults", { query: "Brunswick" })).toContain("Brunswick");
-		expect(t("scope.active", { count: 31 })).toBe("Metropolitan Melbourne — 31 council areas (active coverage)");
+		expect(t("scope.pillCount", { count: 31 })).toBe("31 council areas");
 		expect(t("methodology.generated", { date: "29 December 2026" })).toContain("29 December 2026");
 	});
 });
@@ -21,6 +21,7 @@ describe("tileLabels", () => {
 	it("labels every tile in the contract order", () => {
 		for (const tile of TILES) {
 			expect(tileLabels[tile].length).toBeGreaterThan(0);
+		expect(tileLabels.affordability).toBe("Rent");
 		}
 	});
 });
@@ -82,8 +83,8 @@ describe("i18n key completeness", () => {
 		"map.centreFuture": "Future metropolitan activity centre",
 		"map.leader": "Central city",
 		"map.resetView": "Metropolitan view",
-		"map.lockOutsideCoverage": "Outside MVP coverage",
-		"map.lockAriaLabel": "Outside current MVP coverage",
+		"map.lockOutsideCoverage": "Outside metropolitan Melbourne",
+		"map.lockAriaLabel": "Outside metropolitan Melbourne",
 	};
 
 	it("pins the keys Agent B consumes to their agreed text", () => {
@@ -109,14 +110,11 @@ describe("i18n key completeness", () => {
 		   owns: the placeholders in the strings match the vars the
 		   components pass (read from the source calls). */
 		const placeholders = (key: string) => [...en[key as keyof typeof en].matchAll(/\{([a-zA-Z]+)\}/g)].map((m) => m[1]);
-		expect(placeholders("scope.active")).toEqual(["count"]);
-		expect(placeholders("scope.centralCity")).toEqual(["name"]);
 		expect(placeholders("councils.noMatch")).toEqual(["query"]);
 		expect(placeholders("councils.show")).toEqual(["name"]);
 		expect(placeholders("centres.show")).toEqual(["name"]);
 		expect(placeholders("methodology.generated")).toEqual(["date"]);
 		expect(placeholders("methodology.localityCount")).toEqual(["count"]);
-		expect(placeholders("scope.centralCityAnchor")).toEqual(["name"]);
 		expect(placeholders("scope.pillCount")).toEqual(["count"]);
 	});
 });

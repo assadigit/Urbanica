@@ -1,6 +1,6 @@
 // Build every public/data file: geography -> water -> parks -> stations -> landmarks
-// -> detail tiles + shopping index -> transit lines -> shopping sprite.
-// Run: node scripts/data/build-all.mjs [--only geography|water|parks|stations|landmarks|detail|transit|sprite]
+// -> detail tiles + shopping index -> search index -> transit lines -> shopping sprite.
+// Run: node scripts/data/build-all.mjs [--only geography|water|parks|stations|landmarks|detail|search|transit|sprite]
 // ("suburbs" is accepted as an alias of "geography": the step builds suburbs.geojson and the
 // LGA, perimeter, regional-context, metadata and QA products the later steps clip against.)
 // Knobs: config/city.json (sources, thresholds, simplification, tile zooms, kind lists, budgets).
@@ -13,6 +13,7 @@ const steps = {
   stations: "build-stations.mjs",
   landmarks: "build-landmarks.mjs",
   detail: "build-detail-tiles.mjs",
+  search: "build-search-index.mjs",
   transit: "build-transit.mjs",
   sprite: "build-shopping-sprite.mjs",
 };
