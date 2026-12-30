@@ -203,6 +203,7 @@ Grep-verified first: `src/map` fetches neither file (B's native station labels m
 - `npm run lint` → `Checked 232 files. No fixes applied. Found 1 warning.` (233 files on the final merged tip, same warning) — the warning (`SUPERMARKET_CATEGORIES` unused) is in `src/layers/shopping/index.ts`, **B's file, byte-identical on the integration tip** (verified by diff against `git show origin/integration/map-detail:…`) — pre-existing, not introduced by this branch.
 - `npm run build` → exit 0 (`✓ built in 4.98s`; `✓ built in 2.98s` on the final merged tip); `dist/data/shopping.json` carries the 1,889 places / 2 pinned; `stations.geojson`/`landmarks.geojson` absent from `dist/`.
 - `GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs` → exit 0.
+- **CI on PR #89 (all four jobs green)**: lint/test/build/lane-check **pass** (53 s); Playwright Chromium **pass** (6m27s — the project that carried the six expected-red detail gates, green with E's #81 in the base); Firefox **pass** (4m59s); WebKit **pass** (14m34s); budget and deploy jobs skipping as designed for lane PRs.
 
 ### REQUESTs
 
