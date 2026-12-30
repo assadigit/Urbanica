@@ -1,6 +1,6 @@
 # Round 4: practical places for newcomers
 
-**Status:** in progress (PR A shipped first; PR B and PR C follow). · **Base:** `main` at `ef188e5d` (the deployed 8,223-tile detail set). · **Prompt:** the Round 4 kickoff (newcomer-practical categories), implementing the recon of `download/urbanica-osm-recon-category-ideas.md` (30 December 2026).
+**Status:** implemented and green on the pre-v1.3 tree (PRs #101/#105/#106); superseded by the #61 release merge — see §7's state note and the coordination record on #101 for the port to the release tree. · **Base:** `main` at `ef188e5d` → `2df7b81` (the retired 8,223-tile detail set). · **Prompt:** the Round 4 kickoff (newcomer-practical categories), implementing the recon of `download/urbanica-osm-recon-category-ideas.md` (30 December 2026).
 
 ## 1. Goal
 
@@ -33,6 +33,8 @@ ATMs (fee-free status is not derivable), bulk-billing claims (the label says "me
 `scripts/data/data.test.mjs` gains per-kind minimums (metropolitan only): >2,500 cheap_eats, >250 budget_supermarket, >180 discount_chemist, >40 middle_east_grocer, >30 iranian_grocer (raised from >0 by PR C), >80 printing, >100 bicycle_shop, >300 op_shop, >800 medical_centre, >350 bank, >400 community_centre, >700 bbq, >250 outdoor_gym. `tests/e2e/detail.e2e.ts` gains the newcomer pin/dot gates at the contract zooms. `tests/assets-budget.test.ts` is unchanged — the budgets hold by construction.
 
 ## 7. Verification record
+
+> **State at close of session (30 December 2026):** the round is implemented in full and green on the pre-v1.3 detail tree (PRs #101 → #105 → #106, all local and CI gates passing), but the #61 release merge landed the authoritative Round 3 while these were in review — a different tile set (12,446 tiles, `roads`/`pois`/`water`/`landuse`), a separate shopping index with the chain-logo sprite, and native MapLibre labels. The three diffs enrich the retired tree and must not be merged as-is; the coordination record on #101 carries the two REQUESTs that unlock the re-landing on the release tree (pois kinds for the newcomer set; a services index). Everything below — the measured yields, the classification rules and their guards, the curated directories with sources, the gate calibration — is the asset base for that port. The label-infrastructure fixes (stable keys, measure-then-hide, the one fractional ruler, the priority-ordered cap) live in the retired DOM-overlay system, but their lessons apply wherever DOM-measured boxes meet a pixel-exact overlap gate.
 
 ### PR A — the retail kinds (#101)
 
