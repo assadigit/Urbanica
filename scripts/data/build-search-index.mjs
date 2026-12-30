@@ -155,7 +155,10 @@ const addStreetSegment = (a, b, street) => {
     for (let cy = Math.min(y1, y2); cy <= Math.max(y1, y2); cy++) {
       const key = `${cx}:${cy}`;
       let cell = grid.get(key);
-      if (!cell) grid.set(key, (cell = []));
+      if (!cell) {
+        cell = [];
+        grid.set(key, cell);
+      }
       cell.push(segment);
     }
   }
