@@ -38,6 +38,8 @@ Round 3 "map detail". Branch `agent/e-qa` · worktree `worktrees/e-qa` · base: 
 | `npm run build` (final verification) | exit 0 (tsc clean, `✓ built in 4.09s`) |
 | `app.e2e.ts` (chromium-desktop, sanity after the helpers import cleanup) | **5/5 green** (43.9 s) |
 | `GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs` | OK — only E's paths touched |
+| CI on the PR push (`b39dafe0`, run 52670394995) | **success** — lint, test, build, lane check |
+| E2E on the PR push (`b39dafe0`, run 52670395010) | **success** — Chromium, Firefox and WebKit at desktop and phone sizes all green; the budget job skipped on a PR run (CI measures the authority number on the main push by the workflow's own rule) |
 
 Note: Session 4 measured 175 ink boxes, this run 153 — the only per-screen deltas are two z15 desktop screens that raced the lazily loaded label placement inside the fixed 600 ms settle (cbd z15: 16 this run vs 37 then; footscray z15: 1 vs 2), both with 0 DOM labels in every run so no overlap is measurable either way; every screen holding DOM labels measured the identical ink-box count, and the DOM-label counts are identical on all 48 screens.
 
