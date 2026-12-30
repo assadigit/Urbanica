@@ -428,7 +428,7 @@ After this session's pushes (and after CI completed **all four substantive jobs 
 
 ### Next step for the lane
 
-None assigned. **Agent A is finished** unless a condition fires: the owner decides Panda Mart (REQUEST 4 — official mark or acceptance of main's recreated badge → rerun `node scripts/data/build-shopping-sprite.mjs` and commit `public/sprites/`), or the orchestrator asks for the §2 store-shape text amendment to be reflected somewhere in lane A's paths (it is not: the gap is in their file), or a change request arrives on a lane-A PR. Round Sessions 4–5 (release verification, merge #61 → main, deploy) remain the orchestrator's.
+None assigned. **This session's record rides PR #99** (https://github.com/assadigit/Urbanica/pull/99 — docs-only: the Session 6 close-out and the gate numbers; opened because #89 is merged and cannot be reopened; CI green on `4aaa2009` — all four substantive jobs success, budget/deploy skipped as designed). **Agent A is finished** unless a condition fires: the owner decides Panda Mart (REQUEST 4 — official mark or acceptance of main's recreated badge → rerun `node scripts/data/build-shopping-sprite.mjs` and commit `public/sprites/`), or the orchestrator asks for the §2 store-shape text amendment to be reflected somewhere in lane A's paths (it is not: the gap is in their file), or a change request arrives on a lane-A PR. Round Sessions 4–5 (release verification, merge #61 → main, deploy) remain the orchestrator's.
 
 ### Ready-to-paste prompt for the next session
 
