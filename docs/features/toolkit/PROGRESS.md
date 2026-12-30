@@ -122,6 +122,16 @@ Tests beside the code: 33 new (tiles 12: the three §6 decode vectors, the CBD t
 
 **Gates:** `npm run lint` clean; `npm test` 89 files / 1,262 passed + 2 skipped (+28 over Phases 4+5's own count, 123 of them in `src/toolkit/`); `tsc --noEmit` OK; `npm run build` OK — MapCanvas chunk unchanged at 303.12 KB gzip.
 
+## Main moved; merged — 30 December 2026 (after Phase 5)
+
+`origin/main` advanced `8d7c253b` → `fd37064b` (PRs #104 and #107: sidebar/legend overflow fixes; then the council-selection round: the picked council in blue, `src/map/CouncilSelection.tsx`, `MapCanvas.tsx` +13/−1). `git merge origin/main` — no conflicts (this branch has never touched a file outside `src/toolkit/` + the §5 measure list). PR #61 remains **open** (still changing `MapCanvas.tsx` at `d15acecf`), so per the owner's hybrid decision the MapCanvas render and the e2e stay deferred.
+
+The merged tree re-gated: `npm run lint` clean; `npm test` 89 files / 1,264 passed + 2 skipped; `npm run build` OK — MapCanvas JS 303.32 KB gzip, CSS 11.63 KB (main's council work, the new pre-integration baseline); `npx playwright test tests/e2e/measure.e2e.ts` both chromium projects **14/14, true exit 0** — the council-selection overlay does not disturb the measure tools. Main's MapCanvas change is orthogonal to the toolkit's integration points (the `MeasureTools` render, the `onClick`/`onMouseMove` early returns and `HoverAtPointer` are untouched; a `CouncilSelection` sibling and a `phone` flag in `buildStyle` were added).
+
+Budget projection ahead of integration: `src/toolkit/`'s shipped sources total ~38 KB gzip *raw* (ToolkitBar 7.0, scene 3.4, css 3.4, store 2.6, profile 2.4, Chart 2.3, tiles 2.2, compose-png 1.9, the rest under 1.8 each). That number is pre-minification — the sources are comment-heavy, and Phase 2's bearing edits (~2 KB of source) landed as +0.23 KB on the chunk — so the honest expectation is well under the 20 KB gate. The measured delta is recorded after the MapCanvas integration, per the budget rule.
+
+**State of the round:** Phases 1–5 built, gated and pushed (`a8596bc1` phase 1 → `5cd93fde` bearings → `00c3320a` corridor → `8f79d924` export → `5897e83a` elevation, plus this merge). 123 unit/component tests in `src/toolkit/`, the measure suite's 14 e2e green with the bearing pill live. What remains, all gated on PR #61 merging: the one `MapCanvas.tsx` integration (render `<MapToolkit credits={credits} suburbs={data.suburbs} />` after `MeasureTools`; widen the `onClick`/`onMouseMove`/`HoverAtPointer` early returns to `useToolkit.getState().activeTool`), `tests/e2e/toolkit.e2e.ts` (SPEC §7's per-phase e2e gates: bar visible at both viewports, format toggle, scale form, no overlap; corridor draw/width/Esc; export download events + print media; elevation chart-or-message with attribution), the chunk-delta measurement, the six-engine PR, the merge with a merge commit, the deploy watch, the live check on https://urbanica.urbanica.workers.dev and up to six screenshots under `docs/features/toolkit/evidence/`.
+
 ## How to resume (for a fresh session)
 
 1. `git fetch --prune`; re-check the open pull requests against the file list in spec §5. Proceed only when none touches those files (or record and wait — never force).
