@@ -24,6 +24,9 @@ const expectedKeys: MeasureStringKey[] = [
 	"measure.areaResult",
 	"measure.perimeter",
 	"measure.selfCrossing",
+	/* the bearing pill (the toolkit round's §4.1) */
+	"measure.segment",
+	"measure.bearing",
 	"measure.circleCount",
 	"measure.oneCircle",
 	"measure.radii",

@@ -11,6 +11,7 @@ import {
 	layoutCircleLabels,
 	nearestPoint,
 	ringFitsViewport,
+	segmentLabelText,
 	segmentLabels,
 } from "./layout";
 
@@ -300,5 +301,67 @@ describe("constants", () => {
 		expect(estimateTextWidth("1 km")).toBe(39);
 		expect(estimateTextWidth("250 m")).toBe(45);
 		expect(estimateTextWidth("1.5 km")).toBe(51);
+	});
+});
+
+/* ---- the bearing pill (the toolkit round's SPEC §4.1) ---- */
+
+describe("segmentLabels with bearings", () => {
+	it("carries the bearing alongside the length when one is given", () => {
+		const points = [
+			{ x: 0, y: 0 },
+			{ x: 100, y: 0 },
+			{ x: 100, y: 100 },
+		];
+		const labels = segmentLabels(points, [1234, 567], [343.55, 180]);
+		expect(labels[0]).toEqual({
+			x: 50,
+			y: 0,
+			lengthM: 1234,
+			bearing: 343.55,
+			shown: true,
+		});
+		expect(labels[1].bearing).toBe(180);
+	});
+
+	it("keeps the two-argument output shape byte-identical (no bearing key)", () => {
+		const points = [
+			{ x: 0, y: 0 },
+			{ x: 100, y: 0 },
+		];
+		expect(segmentLabels(points, [12])).toEqual([
+			{ x: 50, y: 0, lengthM: 12, shown: true },
+		]);
+		expect("bearing" in segmentLabels(points, [12])[0]).toBe(false);
+	});
+
+	it("maps a missing bearing to null, not undefined", () => {
+		const points = [
+			{ x: 0, y: 0 },
+			{ x: 100, y: 0 },
+		];
+		expect(segmentLabels(points, [12], [])[0].bearing).toBeNull();
+	});
+});
+
+describe("segmentLabelText (§4.1: `1.24 km · 344° NNW`)", () => {
+	it("composes distance, middot, integer degrees and the compass point", () => {
+		expect(segmentLabelText(1240, 343.55)).toBe("1.24 km · 344° NNW");
+	});
+
+	it("renders the §6 display rows exactly", () => {
+		expect(segmentLabelText(111000, 180)).toMatch(/· 180° S$/);
+		expect(segmentLabelText(111000, 0)).toMatch(/· 0° N$/);
+		expect(segmentLabelText(88000, 90.3)).toMatch(/· 90° E$/);
+	});
+
+	it("rounds degrees to the nearest integer, never padding", () => {
+		expect(segmentLabelText(500, 4.6)).toContain("5° N");
+		expect(segmentLabelText(500, 359.7)).toContain("0° N");
+	});
+
+	it("falls back to the distance alone without a bearing", () => {
+		expect(segmentLabelText(850, null)).toBe("850 m");
+		expect(segmentLabelText(850, undefined)).toBe("850 m");
 	});
 });

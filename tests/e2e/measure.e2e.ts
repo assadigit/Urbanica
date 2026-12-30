@@ -155,3 +155,25 @@ test("a reload leaves a clean map: no drawing, no active tool", async ({ page })
   await expect(page.locator('[data-measure-card]')).toHaveCount(0);
   await expect(control(page, "Measure distance")).toHaveAttribute("aria-pressed", "false");
 });
+
+test("every segment pill carries its bearing; a meridian reads exactly 180° S (toolkit §4.1)", async ({ page }) => {
+  await openOverview(page);
+  await control(page, "Measure distance").click();
+  const centre = await suburbPixel(page);
+  expect(centre).not.toBeNull();
+  // two taps straight down a screen meridian (same x): the first point is
+  // the northern one, so the segment's great-circle bearing is due south
+  await page.mouse.click(centre.x, centre.y - 60);
+  await page.mouse.click(centre.x, centre.y + 60);
+  const label = page.locator(".measure-label");
+  await expect(label).toHaveCount(1);
+  await expect(label).toContainText("· 180° S");
+  // a distance is still in front of the bearing (§4.1's pill form)
+  await expect(label).toContainText(/(m|km) · 180° S$/);
+
+  // a second, eastward segment adds its own bearing; north reads 0° N
+  await page.mouse.click(centre.x + 160, centre.y + 60);
+  await expect(page.locator(".measure-label")).toHaveCount(2);
+  const second = page.locator(".measure-label").nth(1);
+  await expect(second).toContainText(/· \d{1,3}° (N|NNE|NE|ENE|E|ESE|SE|SSE|S|SSW|SW|WSW|W|WNW|NW|NNW)$/);
+});

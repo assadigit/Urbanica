@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
 	EARTH_RADIUS_M,
 	circleOutline,
+	compass16,
 	destinationPoint,
 	haversine,
+	initialBearing,
 	pathLength,
 	ringPerimeter,
 	ringSelfIntersects,
@@ -266,5 +268,58 @@ describe("ringSelfIntersects", () => {
 				[-1, 1],
 			]),
 		).toBe(false);
+	});
+});
+
+/* ---- the bearing pill (the toolkit round's SPEC §4.1 and §6 vectors) ---- */
+
+describe("initialBearing", () => {
+	it("reads 180° due south along a meridian", () => {
+		expect(initialBearing([145, -37], [145, -38])).toBeCloseTo(180, 2);
+	});
+
+	it("reads 0° due north along a meridian", () => {
+		expect(initialBearing([145, -38], [145, -37])).toBeCloseTo(0, 2);
+	});
+
+	it("reads the spec's CBD vector as 343.55°", () => {
+		const got = initialBearing([144.9671, -37.8183], [144.9631, -37.8076]);
+		expect(got).toBeCloseTo(343.55, 2);
+	});
+
+	it("is honest about great-circle vs rhumb along a parallel: 90.30°, not 90°", () => {
+		// the vector that catches a rhumb-line implementation (§6)
+		expect(initialBearing([145, -37], [146, -37])).toBeCloseTo(90.3, 2);
+		expect(initialBearing([145, -37], [146, -37])).not.toBeCloseTo(90, 3);
+	});
+
+	it("normalises to 0–360", () => {
+		// a westward line along a parallel: ~270°
+		const west = initialBearing([146, -37], [145, -37]);
+		expect(west).toBeGreaterThan(269);
+		expect(west).toBeLessThan(272);
+		// the antipode of north is exactly 0 after normalisation
+		expect(initialBearing([145, -37], [145, -37.0001])).toBeCloseTo(180, 1);
+		expect(initialBearing([145, -37.0001], [145, -37])).toBeCloseTo(0, 1);
+	});
+});
+
+describe("compass16", () => {
+	it("names the cardinal and intercardinal points (§6's display rows)", () => {
+		expect(compass16(0)).toBe("N");
+		expect(compass16(180)).toBe("S");
+		expect(compass16(90)).toBe("E");
+		expect(compass16(270)).toBe("W");
+		expect(compass16(112)).toBe("ESE");
+		expect(compass16(343.55)).toBe("NNW");
+	});
+
+	it("uses round(deg / 22.5) % 16, wrapping at north", () => {
+		// 11.25° is the N/NNE boundary: round(0.5) rounds up
+		expect(compass16(11.24)).toBe("N");
+		expect(compass16(11.3)).toBe("NNE");
+		// 360 wraps to N
+		expect(compass16(359.9)).toBe("N");
+		expect(compass16(-0.1)).toBe("N");
 	});
 });

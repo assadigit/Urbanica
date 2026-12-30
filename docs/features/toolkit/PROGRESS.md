@@ -56,6 +56,20 @@ Tests beside the code: 34 so far (mg94 §6 vectors incl. CM easting = 500 000 ex
 
 **Gates:** `npm run lint` clean; `npm test` 81 files / 1,158 passed + 2 skipped (was 77/1,124); `npm run build` OK; lane-check OK. **Chunk delta: 0** — the MapCanvas chunk hash is byte-identical to baseline (the toolkit joins the bundle only at the MapCanvas integration). Phase-1 source: ~12.9 KB gzip raw (mg94 1.6 + scale 1.2 + store 2.6 + strings 1.3 + keyboard 0.9 + readout 1.8 + ScaleBar 1.0 + ToolkitBar 0.9 + css 1.6), which minifies well under that before tree-shaking — the real delta is measured at integration. The phase's e2e (bar visible at both viewports, no overlap) waits for the MapCanvas render with the other e2e gates.
 
+## Phase 2 — bearings — built and e2e-gated (30 December 2026, hybrid part 1)
+
+The §5 measure-file edits only; no other existing file touched.
+
+- `src/measure/geodesy.ts` — `initialBearing` (the §4.1 atan2 great-circle azimuth, normalised 0–360) and `compass16` (the 16-point abbreviation, `round(deg/22.5) % 16`). The §6 vectors pass to ±0.005°, including the 90.30° along-parallel row that catches a rhumb-line implementation.
+- `src/measure/layout.ts` — `segmentLabels` gains an optional third `bearings` parameter; the `bearing` key is **present only when bearings were passed**, so the original two-argument output shape (and the existing `toEqual` assertions) is byte-identical. New `segmentLabelText` composes the pill: `1.24 km · 344° NNW` (distance, middot, integer degrees, compass).
+- `src/measure/strings.ts` — `measure.segment` ("{distance} · {bearing}") and `measure.bearing` ("{deg}° {compass}").
+- `src/measure/MeasureOverlay.tsx` — `buildScene` computes per-segment bearings (distance and area both) and the pill renders `segmentLabelText`. The 48 px show/hide rule, the total pill and the card are untouched.
+- Interpretation, recorded: §4.1 says "degrees true as a 3-digit integer" but §6's display rows and §8's done-check show `0° N` / `90° E` — the vectors win, degrees are **not zero-padded**.
+- One existing assertion amended, unavoidably: `strings.test.ts`'s exact-key-list test gained the two new keys (its intent — the table holds exactly the keys the code uses — is unchanged; there is no way to add spec-mandated strings without listing them). Every other existing assertion passed untouched.
+- **Degrees display**: `Math.round(bearing) % 360` (359.7° shows `0° N`); the compass index uses the unrounded bearing.
+
+**Gates:** `npm run lint` clean; `npm test` 81 files / 1,173 passed + 2 skipped (+15); `npm run build` OK — MapCanvas JS 302.89 → **303.12 KB gzip (+0.23)**, CSS unchanged; `npx playwright test tests/e2e/measure.e2e.ts --project=chromium-desktop --project=chromium-phone`: **14/14 passed, true exit 0** — the 12 pre-existing measure tests green with the bearing pill live, plus the new meridian test (`· 180° S`, and a second eastward segment's compass form) on both viewports. (Playwright's chromium had to be installed in the fresh sandbox first; the first run's "passed" tail hid a missing-executable failure — the piped-exit house rule caught it.)
+
 ## How to resume (for a fresh session)
 
 1. `git fetch --prune`; re-check the open pull requests against the file list in spec §5. Proceed only when none touches those files (or record and wait — never force).

@@ -4,6 +4,9 @@
  * projects and draws; these decide what is hit, what fits and what is labelled.
  * See docs/features/measure/SPEC.md §3.3 and §3.5.
  */
+import { compass16 } from "./geodesy";
+import { formatDistance } from "./format";
+import { tm } from "./strings";
 
 export type ScreenPoint = { x: number; y: number };
 export type Viewport = { width: number; height: number };
@@ -143,17 +146,25 @@ export type SegmentLabel = {
 	x: number;
 	y: number;
 	lengthM: number;
+	/**
+	 * The segment's initial great-circle bearing, degrees true — present
+	 * only when the caller passed bearings (the toolkit round's §4.1); the
+	 * two-argument output shape is unchanged so existing assertions hold.
+	 */
+	bearing?: number | null;
 	shown: boolean;
 };
 
 /**
  * One label per consecutive pair of points: at the midpoint, carrying
  * `lengthsM[i]` (0 when absent) and shown only when the segment is at least
- * `MIN_LABEL_PX` long on screen (spec §3.3).
+ * `MIN_LABEL_PX` long on screen (spec §3.3). `bearings[i]` (degrees true,
+ * null when unknown) rides along for the pill text when given.
  */
 export function segmentLabels(
 	points: readonly ScreenPoint[],
 	lengthsM: readonly number[],
+	bearings?: readonly (number | null)[],
 ): SegmentLabel[] {
 	const labels: SegmentLabel[] = [];
 	for (let i = 0; i + 1 < points.length; i++) {
@@ -163,8 +174,30 @@ export function segmentLabels(
 			x: (a.x + b.x) / 2,
 			y: (a.y + b.y) / 2,
 			lengthM: lengthsM[i] ?? 0,
+			...(bearings ? { bearing: bearings[i] ?? null } : {}),
 			shown: Math.hypot(b.x - a.x, b.y - a.y) >= MIN_LABEL_PX,
 		});
 	}
 	return labels;
+}
+
+/**
+ * The segment pill's text (the toolkit round's §4.1): `1.24 km · 344° NNW`
+ * — the measure distance, a middot, degrees true as an integer, then the
+ * 16-point compass abbreviation. Without a bearing it is the distance
+ * alone (the pre-bearing pill).
+ */
+export function segmentLabelText(
+	lengthM: number,
+	bearing: number | null | undefined,
+): string {
+	const distance = formatDistance(lengthM);
+	if (bearing == null) return distance;
+	return tm("measure.segment", {
+		distance,
+		bearing: tm("measure.bearing", {
+			deg: Math.round(bearing) % 360,
+			compass: compass16(bearing),
+		}),
+	});
 }

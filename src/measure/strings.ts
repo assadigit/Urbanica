@@ -36,6 +36,10 @@ export const measureStrings = {
 	"measure.areaResult": "Area {area}",
 	"measure.perimeter": "Perimeter {perimeter}",
 	"measure.selfCrossing": "Shape crosses itself",
+	/* The segment pill with its bearing (the toolkit round's §4.1):
+	   distance, a middot, degrees true and the 16-point compass. */
+	"measure.segment": "{distance} · {bearing}",
+	"measure.bearing": "{deg}° {compass}",
 	/* The caller passes 2 or more; one circle is measure.oneCircle. */
 	"measure.circleCount": "{count} circles",
 	"measure.oneCircle": "1 circle",
