@@ -812,3 +812,86 @@ While this session's report was being pushed, the orchestrator's release wave la
 - **Gates on `7ff4b830`:** `npm run lint` exit 0 — **269 files, 0 errors, 0 warnings** (the merge brought main's measure/SEIFA/test files) · `npm test` exit 0 — **80 files, 1,194 passed, 2 skipped** (the merged rounds added 225 tests — all green, including the resolved `credits.test.tsx`) · `npm run build` exit 0 — `index-Bf3REklz.js` 1,523.03 kB / 416.08 kB gzip; `MapCanvas-B6POBZrT.js` 86.50 kB (grew with main's SEIFA + measure code) · lane-check exit 0.
 - **Commits:** `7ff4b830` (the merge, conflict resolved as above) plus this addendum's commit, pushed to `agent/c-ui-shell`; PR #102 carries all of it (its `dirty` state is expected to clear once GitHub recomputes — the branch now contains the full base tip).
 - **CI on `ce660d9b` (the pushed head):** `CI` (lint, test, build, lane check) — **success**. `E2E` — **119 passed, 1 failed**: `tests/e2e/map-ui.e2e.ts:45` "socio-economic profile: stars row, layer off by default, legend bands when on" on `chromium-phone` (45 s locator timeout at the legend toggle, retried once). **Pre-existing on the base, not this branch**: the integration tip `ac8452f8` itself fails the identical test (119 passed / 1 failed, run 52686678878), as do `main@2df7b817` and `agent/a-tiles@0babc2e6`; the fix is being worked outside this lane (`agent/fix-sidebar-overflow@834a6fb8` passed the full matrix; `agent/fix-overflow-test-timeout` was running at session close). This session changed no source file — docs, evidence and one unit-test conflict resolution only — so nothing here can affect that e2e. Filed for the orchestrator's release wave as a PR #102 comment (id 8211641712): that SEIFA phone test needs the other lane's fix before the release PR's matrix is green.
+
+## Session 6 (2026-12-30) — AGENT C — DONE (C-8 re-verified live and re-filed; C-7 still without a ruling; the round not yet on main; gates green)
+
+### 1. Status
+
+**AGENT C — DONE** for the session-6 scope: **C-8 re-checked — the guard is still absent from the code and the defect reproduces live on the new integration tip on both viewports** (fresh repro below; re-filed §9 — the lane's oldest open map defect, now confirmed live in four consecutive sessions); **C-7 — no ruling received** (no mention anywhere: B's and E's progress files, `orchestrator/FINALIZATION-DETAIL.md`, `docs/PROGRESS.md` including the orchestrator's 0705116d update, and PR #102's comments — the REQUEST stands unchanged); **the round has not fully merged to main** (release PR #61 open, and C-side work remains), so the gates ran and this session reports. No source, test or config file changed — verification and records only; PR #102 carries it.
+
+### 2. Base / branch / worktree / environment (disclosed in full)
+
+Base: `agent/c-ui-shell` @ `6bf17f2b` merged with `origin/integration/map-detail` @ `d15acecf` → `e4d501f8` (clean, fetched first). The tip advanced past session 5's base twice: the orchestrator's Panda Mart wave — `0705116d` (docs: the owner closed the decision, stale PRs #62/#65 reconciled as superseded) and `d15acecf` (the owner-supplied official mark `d4177cbd` in the sprite, fixture byte-copy refreshed, `tests/e2e` capture-harness alignment) — plus the earlier `main` merges (`a7e0adb5`, `7045ced5`) that brought main's owner-approved PR #104 (sidebar horizontal scroll, legend label wrap, legend height cap) into C-owned paths (`src/design/ui.css`, `src/features/ScopeCard.tsx`, `src/i18n/en.ts`, `credits.test.tsx`, `preview.test.tsx`) and `323dfd67` (the floating map-key toggle copy). All of that merged cleanly and every gate was re-run green on the merged tree (§5). The clone lives in this session's project directory (not `/tmp`); the branch is checked out in the main checkout (this sandbox mounts `/home/z/my-project` as an alias path of the same filesystem, which blocks the pack's `worktrees/c-ui-shell` registration — as in session 5, no second checkout was created).
+
+**Environment: this sandbox finished `npm ci`.** `npm ci --ignore-scripts` completed in 12 s, exit 0, 440 packages — the first session of this class to get a clean install (the disk held 5.4 GB free at install; sessions 4–5 had ~1.35 GB writable and completed the tree by hand). No hand-completion, no integrity sweep, no disk workaround was needed; the lockfile is untouched (`git status` clean before and after). CI on the PR remains the authoritative check regardless.
+
+### 3. Files created / modified (all inside the C row of the manifest)
+
+Modified: `docs/progress/C-UI-SHELL.md` (this report).
+Created: `docs/progress/evidence/C-UI-SHELL/s6/*.png` (4 files, §6).
+No source, test or config file changed — nothing in C's paths needed a fix.
+
+### 4. Summary and measured findings
+
+**C-8 — code UNFIXED on `d15acecf`, defect LIVE, re-filed (§9).** Code: `src/map/MapCanvas.tsx`'s `onClick` (line 180) still carries only the measure-tool guard (`if (activeTool) return`); no down/up distance tracking exists anywhere in `src/map/**` (no `mousedown`/`pointerdown` position tracking feeds the click handler). No lane records a fix: no mention of C-8 in `docs/progress/B-DETAIL.md`, `B-MAP-LAYERS.md`, `E-DETAIL.md`, `E-QA.md`, `orchestrator/FINALIZATION-DETAIL.md`, `docs/PROGRESS.md` or PR #102's comments, and B's branches carry no unmerged commits (`git log origin/integration/map-detail..origin/agent/b-map-layers` and `..origin/agent/b-detail` both empty). Live repro — session 5's methodology verbatim, **fresh context per viewport**, Chromium 1.66.1, DPR 1, the production build of `e4d501f8` served with `serve.mjs --port 4199 --fixture tests/fixtures/detail-tiles`, driven through public controls only (search box, Escape, a real mouse pan-drag); the camera read only through the contract §6.1 hook `window.__urbanicaMap`:
+
+- **The search path:** "Flinders Street" → the first hit is the station (badge "Railway station") → the place flight (`PLACE_FLY_ZOOM`) lands **exactly 16.0000**, centre `[144.9665, −37.81844]` (the contract §14 anchor), on both viewports. `Escape` dismisses the search popup (verified closed — it stays open after a place pick by design).
+- **Pre-drag state — no selection:** desktop panel shows the intro ("A calm guide to metropolitan Melbourne.", `.u-intro-title` present, `.u-display` absent); phone sheet title reads "Metropolitan Melbourne"; `selectedId` null on both.
+- **The drag** (mouse down at the canvas centre, ten interpolated moves, +260 px east at 1280×800 / +150 px at 390×844): the release **selects suburb "Melbourne" on both viewports** — desktop `.u-display` "Melbourne" (the panel switches from the scope-card intro to the suburb preview), phone `.u-sheet-title` "Melbourne". The camera panned by the drag (desktop centre → `[144.96167, −37.8184]`) and stayed there — no selection flight followed in this run (the settled read at +3.3 s is identical, zoom still 16.0000) — the selection is purely the release event, exactly the filed C-8 shape.
+- **Console:** **0 JS page errors** on every context; one resource-404 per context (`/data/central-precincts.geojson`, the contract's optional dataset the fixture does not carry — fail-closed by design, unchanged since session 3).
+
+**C-7 — no ruling received; REQUEST stands.** Checked every place a ruling could land: `B-DETAIL.md`, `B-MAP-LAYERS.md`, `E-DETAIL.md`, `E-QA.md`, `orchestrator/FINALIZATION-DETAIL.md`, `docs/PROGRESS.md` (including the orchestrator's `0705116d` update) and PR #102's comment thread — no mention of C-7 since it was filed (session 3 §9, re-stated sessions 4 and 5). The five constants (`detailTaxiOutline`, `detailTaxiLabel`, `detailShoppingLabel`, `detailTramStopLabel`, `transitTrainCasing`) still have no `--u-detail-*` twin and no DOM swatch reads them, so per the round's rule nothing was added unilaterally. The REQUEST is unchanged: say the word and C adds the variables + both table rows (`tokens.css` CONTRACT_COLOURS + `tokens.test.ts` MIRROR) in one change, contract §7 amended first if any value is contract-quoted.
+
+**World state at session close.** The release PR **#61 (`integration/map-detail` → `main`) is open**, so the round has not fully merged to main and this lane is not finished. New since session 5: the owner closed the Panda Mart decision (the official mark joined the sprite, `d4177cbd`; the fixture byte-copy refreshed so e2e measures the shipped 14-mark sprite, `d15acecf`) — the round's last documented open decision; PRs #62 and #65 were closed as superseded; PR #107 (the WebKit-safe overflow regression test, the follow-through of the SEIFA phone e2e fix) is open against main in the other lane. Remaining beyond the C lane: the main-content budget re-measurement on the main push, E's release verification (the round's Session 4), the orchestrator's Session 5 (merge #61, deploy, live checks), token rotations.
+
+### 5. Commands run and results (final tree `e4d501f8`, 2 CPUs)
+
+| Command | Result |
+|---|---|
+| `npm ci --ignore-scripts` | **exit 0** — 440 packages in 12 s (first clean install in this sandbox class; §2) |
+| `npm run lint` | exit 0 — 269 files, **0 errors, 0 warnings** |
+| `npm test` | exit 0 — **80 files, 1,194 passed, 2 skipped** (identical counts to session 5's addendum on `7ff4b830` — the new merges change no test count) |
+| `npm run build` | exit 0 — `index-BjwI3GCo.js` 1,523.06 kB / 420.86 kB gzip |
+| `GITHUB_BASE_REF=origin/integration/map-detail node scripts/ci/lane-check.mjs` | exit 0 — no out-of-lane path touched (re-run after the commit: same) |
+| `node scripts/e2e/serve.mjs --port 4199 --fixture tests/fixtures/detail-tiles` + the C-8 probe (both viewports, fresh contexts) | the numbers of §4; 0 JS page errors |
+
+### 6. Evidence (`docs/progress/evidence/C-UI-SHELL/s6/`, Chromium DPR 1, tree `e4d501f8`, each < 400 KB, each pixel-verified on the committed file)
+
+Four files — the before-drag and after-drag frame at both viewports, so each pair carries the defect's whole story (no selection → the release selects "Melbourne"):
+
+- `s6-1280x800-c8-before-drag-e4d501f.png` (325 KB) — the z16.0000 CBD view, popup dismissed, panel in the no-selection intro state.
+- `s6-1280x800-c8-after-drag-e4d501f.png` (352 KB) — after the pure 260 px pan-drag: the panel shows suburb "Melbourne" selected.
+- `s6-390x844-c8-before-drag-e4d501f.png` (239 KB) — the phone's z16 view, sheet title "Metropolitan Melbourne", nothing selected.
+- `s6-390x844-c8-after-drag-e4d501f.png` (206 KB) — after the 150 px drag: the sheet title reads "Melbourne".
+
+The two desktop files are **top-anchored 72 % crops (1280×576)** of the raw 1280×800 canvas captures (sessions 3–5's convention — the raw frames exceeded the 400 KB cap); the phone files are the full raw frames. Pixel verification (map area with chrome rects excluded — desktop x ≥ 376 right of the panel, phone y < 742 above the sheet): **before-drag desktop tram `#00754a` 11,252 / street casing `#e3e1dc` 3,031 / station `#1d1d1f` 924 px** (the z16 detail view draws); after-drag 14,492 / 1,708 / 873 (the same view shifted by the pan); phone before 7,639 / 1,615 / 665, after 6,431 / 630 / 622. Before-vs-after pixel diffs: **496,234 px desktop / 216,407 px phone in the map area** (the 260/150 px pan), **650,694 / 219,985 px whole-frame** (the pan plus the panel/sheet switching to the "Melbourne" preview). The committed crops were re-counted independently (desktop before 10,960 tram px / after 13,425; the phone committed files match the raw map-area counts plus the sheet's own dark ink below y=742 — disclosed). The raw full-canvas frames and the probe's machine-readable `results-e4d501f.json` are preserved in the session scratch dir outside the repo, per the round's scratch convention.
+
+### 7. Sources
+
+Interface lane — no geographic claim. The browser runs used the committed fixture (24 tiles, PTV-line transit cut-outs, 281-store shopping cut, and — since `d15acecf` — the published 14-mark brand-logo sprite) plus the real `public/data` search index (not fixture-mapped), exactly as sessions 4–5. Camera reads were read-only access through the contract §6.1 hook; no test hook, camera set or store write outside the public UI.
+
+### 8. Commits and pull request
+
+`e4d501f8` (merge `origin/integration/map-detail` `d15acecf`), plus this report's commit. **PR #102** carries the session-4/5 work and this session: https://github.com/assadigit/Urbanica/pull/102 (the session report is commented there; CI on the PR head is the authoritative check).
+
+### 9. REQUESTs
+
+- **REQUEST C-8 (Agent B, re-filed — the lane's only open map defect, live for four consecutive sessions).** Unfixed on `d15acecf` (code: `src/map/MapCanvas.tsx:180`, only the measure-tool guard; live: the 260/150 px pan-drag's release selects "Melbourne" on both viewports, fresh screenshots §6). Proposed unchanged: track `mousedown`/`pointerdown` in `MapCanvas` and ignore `onClick` when the pointer moved beyond a few px (MapLibre's DOM click fires after drags). Any user panning by drag gets an unintended selection at the release point.
+- **REQUEST C-7 (orchestrator / B — awaiting the ruling, unchanged).** The five constants without `--u-detail-*` twins; one change adds variables + both table rows (`tokens.css` CONTRACT_COLOURS + `tokens.test.ts` MIRROR). No swatch reads them today, so C has not invented the variables unilaterally.
+
+### 10. Risks and follow-ups
+
+- C-8 now bites every user who pans the map by drag at any zoom (the release point selects a suburb) — three sessions old, re-filed each time with a fresh repro; it is the only remaining C-side map defect and blocks nothing else in this lane.
+- The round's remaining non-C work is the orchestrator's: merge PR #61, deploy, live checks, the budget re-measurement on the main push, the token rotations; PR #107 (other lane) should land before the release matrix is green on WebKit.
+- The phone committed frames include the sheet's own dark ink in the station-colour count below y=742 (disclosed in §6); the map-area numbers exclude it.
+- This sandbox completed `npm ci` cleanly (§2); the class's disk arithmetic (session 4 §2) still stands as the warning for tighter instances.
+
+### 11. Next step for this lane
+
+1. When B lands the C-8 guard: merge integration, re-run this session's check (fresh contexts, CBD z16 via the search path "Flinders Street", Escape, the 260/150 px drag, expect **no** selection) and close C-8 in this file.
+2. When the orchestrator rules on C-7: add the twin variables + both table rows in one change (or record the decline).
+3. If the round fully merges to main with no C-side work left, the next session says "Agent C is finished"; otherwise it runs the gates and comments on the PR.
+
+### Ready-to-paste prompt for the next session
+
+> You are Agent C (interface) for Round 3 "map detail" of github.com/assadigit/Urbanica (pack v1.3; orchestrator/CONTRACTS-DETAIL.md). Read, in order: agents/AGENT-C-UI-SHELL.md, docs/progress/C-UI-SHELL.md (sessions 1–6 are DONE — do not repeat them; session 6 re-verified C-8 live and re-filed it, and C-7 remains without a ruling), orchestrator/AGENT-RULES.md (§6 is the session report format), CONTRACTS-DETAIL.md §7/§9 and the ownership manifest's C rows. Environment: keep the clone OUT of /tmp; this class of sandbox may or may not finish npm ci (session 6 §2 records a clean install on a roomy disk; session 4 §2 records the arithmetic and the integrity-verified completion procedure for tight ones — budget the disk, and never wholesale-replace a package with a nested node_modules). Merge origin/integration/map-detail (fetch first; never rebase, never force-push, never weaken a test). Session 7 work: (1) re-check C-8 (the drag-release guard, REQUEST in session 6 §9) for B's fix — if fixed, re-run the session-6 C-8 check (fresh contexts, CBD z16 via the search path "Flinders Street", Escape to dismiss the search popup, a 260 px desktop / 150 px phone pan-drag, expect NO selection) and close it in the progress file; if not, re-file; (2) check for the orchestrator's C-7 ruling (the five constants without --u-detail-* twins) and act — variables + both table rows in one change if approved, or record the decline; (3) if the round has fully merged to main with no C-side work left, say "Agent C is finished"; otherwise run the gates (npm run lint · npm test · npm run build · GITHUB_BASE_REF=origin/integration/map-detail node scripts/ci/lane-check.mjs), update docs/progress/C-UI-SHELL.md (AGENT-RULES §6 report; evidence ≤ 10 files per subfolder, < 400 KB each, pixel-verified — s6/ has 4, s7/ is free), commit, push (PR #102 or its successor) and comment the session report there. End with the AGENT-RULES §6 report as your final message (AGENT C — DONE or AGENT C — BLOCKED), and print the next session's ready-to-paste prompt — or say "Agent C is finished".
