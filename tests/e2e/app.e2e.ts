@@ -214,6 +214,13 @@ test("a deep link straight to a suburb page loads the app (SPA fallback)", async
 
 test("attributions mention the data sources", async ({ page }) => {
 	await page.goto("/");
+	// attribution is hidden behind the loading spinner until the map is
+	// ready (owner request); WebKit CI can take >10s to reach load
+	await expect(page.getByTestId("map")).toHaveAttribute(
+		"data-map-ready",
+		"true",
+		{ timeout: 30_000 },
+	);
 	const attribution = page.locator(".maplibregl-ctrl-attrib");
 	await expect(attribution).toBeVisible();
 	// the exact wording switches between live and stand-in credits while

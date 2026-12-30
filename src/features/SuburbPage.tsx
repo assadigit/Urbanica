@@ -13,6 +13,7 @@ import { Credits } from "./Credits";
 import { formatDate, loadContent, placeholderContent, sourceHost } from "./content";
 import { fieldText } from "./fields";
 import { rentView, useRent } from "./rent";
+import { SocioEconomicProfile } from "./SocioEconomicProfile";
 import { FULL_PAGE_IDS, loadSuburbIndex, type SuburbMeta } from "./suburbs";
 
 /**
@@ -97,6 +98,7 @@ export default function SuburbPage() {
 						</>
 					)}
 				</p>
+				<SocioEconomicProfile suburbId={suburbId} />
 				<div className="u-tile-grid u-tile-grid-wide">
 					{TILES.map((tile) => {
 						if (tile === "affordability" && officialRent !== null) {

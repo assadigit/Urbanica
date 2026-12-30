@@ -18,6 +18,7 @@ Licence summaries; the licence text governs.
 | shopping.json | OpenStreetMap contributors; Urbanica (derived) | The affordable-shopping index: supermarkets, fruit and vegetable shops, markets (the pinned Footscray and Prahran markets carry coordinates checked against each market's own site), discount chains, op shops and discount chemists, matched by name and shop kind from the detail tiles; suburbs from Vicmap localities | ODbL 1.0 | https://build.protomaps.com/20261228.pmtiles, https://nominatim.openstreetmap.org |
 | search-index.json | OpenStreetMap contributors; Department of Transport and Planning / DEECA (Vicmap) | The searchable index of every named feature on the map — streets, shops, stops, landmarks, parks and water — derived from the detail tile set (Protomaps daily build of 28 December 2026) and the Vicmap parks, water and locality products; one entry per street name and per deduplicated place, with the nearest labelled street and suburb as each place's address | ODbL 1.0; CC BY 4.0 (Vicmap) | https://build.protomaps.com/20261228.pmtiles, https://discover.data.vic.gov.au/dataset/vicmap-features-of-interest-rest-api, https://discover.data.vic.gov.au/dataset/vicmap-hydro-rest-api, https://discover.data.vic.gov.au/dataset/vicmap-admin-rest-api |
 | transit/ (train-, tram- and bus-lines.geojson, transit.json) | Department of Transport and Planning, Victoria | GTFS Schedule, feed of 26 December 2026: metropolitan train lines (with the PTV line colours) and V/Line routes inside the metropolis, tram routes and metropolitan bus routes, de-duplicated per route from the official route shapes | CC BY 4.0 | https://discover.data.vic.gov.au/dataset/gtfs-schedule |
+| seifa.json | Australian Bureau of Statistics | SEIFA 2021 Index of Relative Socio-economic Advantage and Disadvantage (IRSAD) decile and score by Suburb and Locality (SAL), via the ABS ArcGIS web service for the Digital Atlas of Australia; joined to suburbIds by normalised name with two council-suffix overrides (Bellfield, Hillside); 533 of 546 suburbs have a score, 13 listed as missing in the file | CC BY 4.0 | https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021 |
 
 Attribution requested by the licences, shown in the app footer:
 
@@ -29,6 +30,7 @@ Attribution requested by the licences, shown in the app footer:
 - "Bays: © OpenStreetMap contributors, ODbL"
 - "Detail map (roads, rail, stops, landmarks, shops, water and parks): © OpenStreetMap contributors, ODbL, via the Protomaps daily build"
 - "Public transport lines: Department of Transport and Planning (GTFS Schedule), CC BY 4.0"
+- "Socio-economic profile: ABS Socio-Economic Indexes for Areas (SEIFA) 2021, IRSAD by suburb and locality, © Australian Bureau of Statistics, CC BY 4.0"
 - "CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary"
 
 Built by `scripts/data/` from these sources; knobs in `config/city.json`.

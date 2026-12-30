@@ -92,6 +92,8 @@ import {
 	suburbsSource,
 	suburbsSourceId,
 } from "../layers/suburbs";
+import { seifaLayer } from "../layers/socio-economic";
+import type { SeifaData } from "../features/seifa";
 import {
 	transitLayers,
 	transitSource,
@@ -126,6 +128,9 @@ export type StyleInputs = {
 	shopping?: FeatureCollection | null;
 	/** the overlay flags; a group's layers draw only while it is on */
 	overlays?: Overlays;
+	/** the socio-economic choropleth (main's SEIFA round, kept whole by
+	 * the release merge): null until its legend switch loads the file */
+	seifa?: SeifaData | null;
 };
 
 /** Sources of the style: only those whose data has arrived. */
@@ -194,6 +199,9 @@ export function buildStyle(
 		...(data.detailTiles ? detailSurfaceLayers : []),
 		...(data.water ? waterLayers : []),
 		...(data.parks ? parksLayers : []),
+		// the socio-economic choropleth (main's SEIFA round): above the
+		// land and parks, below hover/selection tints, roads and labels
+		...(data.suburbs && inputs.seifa ? [seifaLayer(inputs.seifa)] : []),
 		...(data.suburbs ? suburbsHighlightLayers : []),
 		// a picked council's highlight (owner request, PR #86): the fill
 		// sits with the other emphasis fills, the outline above the
