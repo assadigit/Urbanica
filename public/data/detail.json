@@ -16,7 +16,7 @@
  "tiles": 12446,
  "bytes": 42154203,
  "largestTileBytes": 75823,
- "generated": "2026-12-29T16:34:15.980Z",
+ "generated": "2026-12-30T01:14:36.885Z",
  "source": {
   "name": "OpenStreetMap via the Protomaps daily build",
   "url": "https://build.protomaps.com/20261228.pmtiles",

@@ -47,33 +47,6 @@
     "lgaNames": ["MELBOURNE", "PORT PHILLIP", "YARRA"],
     "extraSuburbNames": ["SOUTH YARRA", "PRAHRAN", "WINDSOR", "TOORAK"]
   },
-  "stations": {
-    "label": "CBD and Southbank",
-    "bboxWgs84": [144.9405, -37.8358, 144.9758, -37.8015],
-    "osmGrid": { "cols": 3, "rows": 4 },
-    "osmApi": "https://api.openstreetmap.org/api/0.6/map",
-    "railwayValues": ["station"]
-  },
-  "landmarks": {
-    "label": "CBD and Southbank",
-    "bboxWgs84": [144.9405, -37.8358, 144.9758, -37.8015],
-    "osmGrid": { "cols": 3, "rows": 4 },
-    "osmApi": "https://api.openstreetmap.org/api/0.6/map",
-    "maxFeatures": 80,
-    "dedupRadiusM": 300,
-    "minNodesPerWay": 3,
-    "rankTags": ["wikidata", "wikipedia"],
-    "promoteNames": ["Queen Victoria Market", "Royal Exhibition Building", "La Trobe Reading Room", "Melbourne Skydeck"],
-    "classRules": [
-      { "class": "market", "tags": { "amenity": ["marketplace"] } },
-      { "class": "museum", "tags": { "tourism": ["museum"] } },
-      { "class": "gallery", "tags": { "tourism": ["gallery"] } },
-      { "class": "monument", "tags": { "historic": ["monument", "memorial"] } },
-      { "class": "place-of-worship", "tags": { "amenity": ["place_of_worship"] } },
-      { "class": "attraction", "tags": { "tourism": ["attraction"] } }
-    ],
-    "excludeTags": { "railway": ["station"] }
-  },
   "water": {
     "bboxWgs84": [144.53, -38.35, 145.55, -37.3],
     "minAreaM2": 50000,
@@ -99,7 +72,7 @@
     "extractZooms": [12, 15],
     "cacheDir": "/tmp/urbanica-detail",
     "pmtilesCli": "auto",
-    "pmtilesReleaseUrl": "https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_linux_x86_64.tar.gz",
+    "pmtilesReleaseUrl": "https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Linux_x86_64.tar.gz",
     "concurrency": 8,
     "clipGrid": 4,
     "layers": ["roads", "pois", "water", "landuse"],
@@ -383,24 +356,6 @@
       "catalog": "https://discover.data.vic.gov.au/dataset/vicmap-features-of-interest-rest-api",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
-    },
-    "stations": {
-      "id": "openstreetmap",
-      "publisher": "OpenStreetMap contributors",
-      "title": "OpenStreetMap railway stations in the CBD and Southbank",
-      "url": "https://api.openstreetmap.org/api/0.6/map",
-      "catalog": "https://www.openstreetmap.org/copyright",
-      "licence": "ODbL 1.0",
-      "licenceUrl": "https://opendatacommons.org/licenses/odbl/"
-    },
-    "landmarks": {
-      "id": "openstreetmap",
-      "publisher": "OpenStreetMap contributors",
-      "title": "OpenStreetMap landmarks in the CBD and Southbank (attractions, museums, galleries, markets, monuments, places of worship)",
-      "url": "https://api.openstreetmap.org/api/0.6/map",
-      "catalog": "https://www.openstreetmap.org/copyright",
-      "licence": "ODbL 1.0",
-      "licenceUrl": "https://opendatacommons.org/licenses/odbl/"
     },
     "detail": {
       "id": "protomaps-daily-build",
