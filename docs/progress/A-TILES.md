@@ -399,6 +399,10 @@ Two completeness fixes the merge exposed (both in lane-A paths, small): `public/
 
 `public/data/` **12,466 files** of the 15,000 budget (12,465 + the `search-index.json` that came with the merge) · detail set 12,446 tiles / 42,154,203 B of 70 MB / largest tile 75,823 B · `shopping.json` 1,889 places / 400,093 B of 500 KB / 2 pinned · `search-index.json` 57,592 entries / 2,609,040 B, within its §6 budget exception of 3 MB (the only file over the 1 MB row) · transit 31/24/540 lines / 996,811 B of 3 MB · sprite 35,043 B of 153,600 (14 icons; panda-mart on the documented placeholder).
 
+### CI on this session's head `0e687bc1` (pushed and polled to completion)
+
+All four substantive jobs **success**: lint/test/build/lane check (53 s), Playwright Chromium, Playwright Firefox, Playwright WebKit; budget and deploy **skipped** as designed for lane PRs. The push moved PR #89 from `mergeable_state: dirty` (integration had advanced past the branch) to **mergeable, 13 commits** — the merge conflict with integration is resolved. No reviews; no change requests.
+
 ### Remote activity observed, untouched (parallel lanes, order E → B → A → C)
 
 New open PRs into integration since Session 5: **#95** (B's C-5: the bus sub-toggle follows its parent group) and **#92** (C's §9 full-matrix recheck). New open PR into main: **#96** (a socio-economic-profile round on `agent/socio-economic-profile`). `main` advanced `b22c8945 → ef188e5d`. PRs #61, #62, #88, #90 remain open. PR #89: still open, no reviews, no change requests — the only comments are this lane's own verification records.
