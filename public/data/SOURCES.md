@@ -18,6 +18,8 @@ Licence summaries; the licence text governs.
 | rent-index.json | Urbanica (derived from Homes Victoria data) | Rent ratio index: each of the 110 Melbourne report rows' median rent ÷ the rental-weighted metro mean × 100, for June 2026 and 5/10/20 years earlier, with 2000-2026 stability measures; `suburbs` maps every suburbId to its row and match basis. A durable relative measure — see `method` in the file | CC BY 4.0 (derived from the Homes Victoria report) | https://www.dffh.vic.gov.au/moving-annual-median-rent-suburb-and-town-june-quarter-2026 |
 | rent.json | Homes Victoria, Victorian Government (Department of Families, Fairness and Housing) | Moving annual median rent by suburb and town, June quarter 2026 (sheet "All properties"); the report groups suburbs, so each of the 110 Melbourne rows is matched to the map's suburbIds by one table — the suburb is named in the row, shares its postcode, or is adjacent (an estimate) — recorded in the PR that ships the file | CC BY 4.0 | https://www.dffh.vic.gov.au/moving-annual-median-rent-suburb-and-town-june-quarter-2026 |
 
+| seifa.json | Australian Bureau of Statistics | SEIFA 2021 Index of Relative Socio-economic Advantage and Disadvantage (IRSAD) decile and score by Suburb and Locality (SAL), via the ABS ArcGIS web service for the Digital Atlas of Australia; joined to suburbIds by normalised name with two council-suffix overrides (Bellfield, Hillside); 533 of 546 suburbs have a score, 13 listed as missing in the file | CC BY 4.0 | https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021 |
+
 Attribution requested by the licences, shown in the app footer:
 
 - "Locality, council and metropolitan perimeter boundaries: Vicmap (© The State of Victoria, Department of Transport and Planning 2026), CC BY 4.0. The metropolitan perimeter is derived by dissolving the boundaries of the 31 metropolitan councils."
@@ -27,6 +29,7 @@ Attribution requested by the licences, shown in the app footer:
 - "Map detail, public-transport stop locations and affordable shopping: © OpenStreetMap contributors, ODbL 1.0 (Protomaps daily build of 28 December 2026)."
 - "Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning, Victoria 2026, CC BY 4.0."
 - "Median rent: Homes Victoria, Victorian Government (Moving annual median rent by suburb and town, June quarter 2026), CC BY 4.0"
+- "Socio-economic profile: ABS Socio-Economic Indexes for Areas (SEIFA) 2021, IRSAD by suburb and locality, © Australian Bureau of Statistics, CC BY 4.0"
 - "CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary"
 
 Built by `scripts/data/` from these sources; knobs in `config/city.json`.

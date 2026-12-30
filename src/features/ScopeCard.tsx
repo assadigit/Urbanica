@@ -6,6 +6,7 @@ import { useTransit } from "../core/store";
 import { t } from "../i18n";
 import { theme } from "../map/theme";
 import { CouncilIndex } from "./CouncilIndex";
+import { SEIFA_BANDS, SEIFA_MISSING_COLOR, useSeifaLayer } from "./seifa";
 import { KeyCentres } from "./KeyCentres";
 import { Methodology } from "./Methodology";
 import type { ScopeData } from "./scope";
@@ -32,7 +33,9 @@ export type SwatchKind =
 	/** a dot; `second` paints its halo */
 	| "dot"
 	/** a pin — the map's marker for a named place: a disc of the layer's colour with a white rim and core */
-	| "pin";
+	| "pin"
+	/** a filled area swatch: the socio-economic profile choropleth bands */
+	| "fill";
 
 /**
  * A legend swatch (decorative: the entry's text carries the meaning, so
@@ -143,6 +146,56 @@ function BusRoutesRow() {
 	);
 }
 
+/**
+ * Socio-economic profile layer control: the switch is always in the key
+ * (like bus routes); the band rows appear only while the layer is on.
+ * Off by default.
+ */
+function SeifaLegendGroup() {
+	const on = useSeifaLayer((s) => s.on);
+	const setOn = useSeifaLayer((s) => s.setOn);
+	const bandRows = [
+		{ entry: "seifa-highest", band: SEIFA_BANDS[4], label: t("legend.seifa.highest") },
+		{ entry: "seifa-upper-middle", band: SEIFA_BANDS[3], label: t("legend.seifa.upperMiddle") },
+		{ entry: "seifa-middle", band: SEIFA_BANDS[2], label: t("legend.seifa.middle") },
+		{ entry: "seifa-lower-middle", band: SEIFA_BANDS[1], label: t("legend.seifa.lowerMiddle") },
+		{ entry: "seifa-lowest", band: SEIFA_BANDS[0], label: t("legend.seifa.lowest") },
+	];
+	return (
+		<LegendGroup id="seifa" title={t("legend.group.seifa")}>
+			<li className="u-legend-row u-legend-row-switch" data-entry="seifa-switch">
+				<Swatch kind="fill" color={SEIFA_BANDS[4].color} />
+				<label className="u-switch-label">
+					<input
+						type="checkbox"
+						className="u-switch"
+						data-testid="seifa-switch"
+						checked={on}
+						onChange={(event) => setOn(event.target.checked)}
+					/>
+					<span>{t("seifa.label")}</span>
+				</label>
+			</li>
+			{on && (
+				<>
+					{bandRows.map((row) => (
+						<LegendRow key={row.entry} entry={row.entry} swatch={<Swatch kind="fill" color={row.band.color} />}>
+							{row.label}
+						</LegendRow>
+					))}
+					<LegendRow entry="seifa-missing" swatch={<Swatch kind="fill" color={SEIFA_MISSING_COLOR} />}>
+						{t("legend.seifa.missing")}
+					</LegendRow>
+					<li className="u-legend-row" data-entry="seifa-note">
+						<span aria-hidden="true" />
+						<span className="u-legend-sub">{t("legend.seifa.note")}</span>
+					</li>
+				</>
+			)}
+		</LegendGroup>
+	);
+}
+
 /** Floating compact map key, bottom-right (owner request): roads, transport, stops, places. Collapsed by default on phones. */
 export function MapLegend() {
 	const [open, setOpen] = useState(() => typeof window === "undefined" || window.innerWidth > 768);
@@ -158,6 +211,7 @@ export function MapLegend() {
 			    each group is named by its heading. */}
 			{/* biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls; role="group" is the right semantics for a titled set of legend rows */}
 			<div className="u-legend" role="group" aria-label={t("scope.legendLabel")}>
+				<SeifaLegendGroup />
 
 				{/* CONTRACTS-DETAIL §6–§7: roads of every kind from zoom 14
 				    (footpaths from 15, dashed). Widths follow §7.2's order

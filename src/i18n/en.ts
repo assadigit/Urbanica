@@ -80,6 +80,33 @@ export const en = {
 	"credits.summary": "Vicmap (CC BY 4.0) · © OpenStreetMap contributors (ODbL) · GTFS: Department of Transport and Planning (CC BY 4.0)",
 	/* {index} is the suburb's rent as a ratio to metro Melbourne (= 100). */
 	"rent.index": "Rent index {index} (metro = 100)",
+	/* Socio-economic profile (owner-approved Option A): ABS SEIFA 2021
+	   IRSAD deciles shown as stars. Measured, neutral wording only —
+	   never a class label. {stars} is decile/2, e.g. "4.5". */
+	"seifa.label": "Socio-economic profile",
+	"seifa.subtitle": "Income, education, occupation & housing · ABS 2021",
+	"seifa.score": "{stars} / 5 · decile {decile}/10",
+	"seifa.aria": "Socio-economic profile: {stars} out of 5 stars, decile {decile} of 10",
+	"seifa.band.lowest": "Lowest fifth nationally",
+	"seifa.band.lowerMiddle": "Lower-middle fifth nationally",
+	"seifa.band.middle": "Middle fifth nationally",
+	"seifa.band.upperMiddle": "Upper-middle fifth nationally",
+	"seifa.band.highest": "Highest fifth nationally",
+	"seifa.notAvailable": "Not available for this suburb",
+	"seifa.infoLabel": "About the socio-economic profile",
+	"seifa.howToRead":
+		"Relative socio-economic advantage and disadvantage of the area in 2021, from Census income, education, occupation and housing. Decile 10 is the most advantaged tenth of Australian suburbs and localities; decile 1 the least. It is a relative ranking of areas, not a score for individual residents.",
+	"seifa.sourceLine": "Source: ABS SEIFA 2021 (IRSAD), CC BY 4.0",
+	"legend.group.seifa": "Socio-economic profile, 2021",
+	"legend.seifa.highest": "Highest fifth · deciles 9–10",
+	"legend.seifa.upperMiddle": "Deciles 7–8",
+	"legend.seifa.middle": "Middle fifth · 5–6",
+	"legend.seifa.lowerMiddle": "Deciles 3–4",
+	"legend.seifa.lowest": "Lowest fifth · 1–2",
+	"legend.seifa.missing": "No ABS score",
+	"legend.seifa.note": "Relative to Australian suburbs · ABS SEIFA IRSAD",
+	"credits.seifa":
+		"Socio-economic profile: ABS Socio-Economic Indexes for Areas (SEIFA) 2021, Index of Relative Socio-economic Advantage and Disadvantage by suburb and locality, © Australian Bureau of Statistics, CC BY 4.0",
 	"content.placeholder": "Coming later",
 	"content.draftNote": "Not yet checked",
 	"content.sourceLabel": "Source",

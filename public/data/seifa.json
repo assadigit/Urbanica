@@ -1,0 +1,3229 @@
+{
+  "measure": "IRSAD",
+  "year": 2021,
+  "geography": "Suburbs and Localities (SAL), 2021",
+  "source": "https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021",
+  "service": "https://services-ap1.arcgis.com/ypkPEy1AmwPKGNNv/ArcGIS/rest/services/ABS_Socio_Economic_Indexes_for_Areas_SEIFA_by_2021_SAL/FeatureServer/0",
+  "publisher": "Australian Bureau of Statistics",
+  "licence": "CC BY 4.0",
+  "generated": "2026-12-30T02:42:05.068Z",
+  "coverage": {
+    "covered": 533,
+    "total": 546
+  },
+  "missing": [
+    "braeside",
+    "calder-park",
+    "cambarville",
+    "cocoroc",
+    "essendon-fields",
+    "fernshaw",
+    "fieldstone",
+    "moorabbin-airport",
+    "quandong",
+    "ravenhall",
+    "somerton",
+    "toorongo",
+    "tottenham"
+  ],
+  "suburbs": {
+    "abbotsford": {
+      "decile": 10,
+      "score": 1127,
+      "salCode": "20002",
+      "salName": "Abbotsford (Vic.)"
+    },
+    "aberfeldie": {
+      "decile": 10,
+      "score": 1101,
+      "salCode": "20003",
+      "salName": "Aberfeldie"
+    },
+    "aintree": {
+      "decile": 9,
+      "score": 1054,
+      "salCode": "20011",
+      "salName": "Aintree"
+    },
+    "airport-west": {
+      "decile": 7,
+      "score": 1018,
+      "salCode": "20015",
+      "salName": "Airport West"
+    },
+    "albanvale": {
+      "decile": 1,
+      "score": 865,
+      "salCode": "20017",
+      "salName": "Albanvale"
+    },
+    "albert-park": {
+      "decile": 10,
+      "score": 1132,
+      "salCode": "20018",
+      "salName": "Albert Park (Vic.)"
+    },
+    "albion": {
+      "decile": 3,
+      "score": 937,
+      "salCode": "20021",
+      "salName": "Albion (Vic.)"
+    },
+    "alphington": {
+      "decile": 10,
+      "score": 1128,
+      "salCode": "20034",
+      "salName": "Alphington"
+    },
+    "altona": {
+      "decile": 9,
+      "score": 1046,
+      "salCode": "20035",
+      "salName": "Altona (Vic.)"
+    },
+    "altona-meadows": {
+      "decile": 4,
+      "score": 967,
+      "salCode": "20036",
+      "salName": "Altona Meadows"
+    },
+    "altona-north": {
+      "decile": 6,
+      "score": 990,
+      "salCode": "20037",
+      "salName": "Altona North"
+    },
+    "ardeer": {
+      "decile": 2,
+      "score": 921,
+      "salCode": "20062",
+      "salName": "Ardeer"
+    },
+    "armadale": {
+      "decile": 10,
+      "score": 1130,
+      "salCode": "20066",
+      "salName": "Armadale (Vic.)"
+    },
+    "arthurs-creek": {
+      "decile": 10,
+      "score": 1088,
+      "salCode": "20071",
+      "salName": "Arthurs Creek"
+    },
+    "arthurs-seat": {
+      "decile": 10,
+      "score": 1104,
+      "salCode": "20072",
+      "salName": "Arthurs Seat"
+    },
+    "ascot-vale": {
+      "decile": 9,
+      "score": 1062,
+      "salCode": "20075",
+      "salName": "Ascot Vale"
+    },
+    "ashburton": {
+      "decile": 10,
+      "score": 1126,
+      "salCode": "20077",
+      "salName": "Ashburton"
+    },
+    "ashwood": {
+      "decile": 9,
+      "score": 1062,
+      "salCode": "20078",
+      "salName": "Ashwood"
+    },
+    "aspendale": {
+      "decile": 10,
+      "score": 1087,
+      "salCode": "20079",
+      "salName": "Aspendale"
+    },
+    "aspendale-gardens": {
+      "decile": 9,
+      "score": 1063,
+      "salCode": "20080",
+      "salName": "Aspendale Gardens"
+    },
+    "attwood": {
+      "decile": 8,
+      "score": 1036,
+      "salCode": "20082",
+      "salName": "Attwood"
+    },
+    "avondale-heights": {
+      "decile": 7,
+      "score": 1012,
+      "salCode": "20089",
+      "salName": "Avondale Heights"
+    },
+    "avonsleigh": {
+      "decile": 8,
+      "score": 1039,
+      "salCode": "20091",
+      "salName": "Avonsleigh"
+    },
+    "badger-creek": {
+      "decile": 3,
+      "score": 945,
+      "salCode": "20097",
+      "salName": "Badger Creek"
+    },
+    "balaclava": {
+      "decile": 10,
+      "score": 1102,
+      "salCode": "20105",
+      "salName": "Balaclava (Vic.)"
+    },
+    "balnarring": {
+      "decile": 10,
+      "score": 1073,
+      "salCode": "20120",
+      "salName": "Balnarring"
+    },
+    "balnarring-beach": {
+      "decile": 9,
+      "score": 1067,
+      "salCode": "20121",
+      "salName": "Balnarring Beach"
+    },
+    "balwyn": {
+      "decile": 10,
+      "score": 1105,
+      "salCode": "20123",
+      "salName": "Balwyn"
+    },
+    "balwyn-north": {
+      "decile": 10,
+      "score": 1115,
+      "salCode": "20124",
+      "salName": "Balwyn North"
+    },
+    "bangholme": {
+      "decile": 1,
+      "score": 863,
+      "salCode": "20131",
+      "salName": "Bangholme"
+    },
+    "baxter": {
+      "decile": 4,
+      "score": 958,
+      "salCode": "20169",
+      "salName": "Baxter"
+    },
+    "bayles": {
+      "decile": 6,
+      "score": 994,
+      "salCode": "20171",
+      "salName": "Bayles"
+    },
+    "bayswater": {
+      "decile": 5,
+      "score": 986,
+      "salCode": "20173",
+      "salName": "Bayswater (Vic.)"
+    },
+    "bayswater-north": {
+      "decile": 6,
+      "score": 992,
+      "salCode": "20174",
+      "salName": "Bayswater North"
+    },
+    "beaconsfield": {
+      "decile": 9,
+      "score": 1044,
+      "salCode": "20175",
+      "salName": "Beaconsfield (Vic.)"
+    },
+    "beaconsfield-upper": {
+      "decile": 10,
+      "score": 1086,
+      "salCode": "20176",
+      "salName": "Beaconsfield Upper"
+    },
+    "beaumaris": {
+      "decile": 10,
+      "score": 1134,
+      "salCode": "20182",
+      "salName": "Beaumaris (Vic.)"
+    },
+    "beenak": {
+      "decile": 9,
+      "score": 1042,
+      "salCode": "20187",
+      "salName": "Beenak"
+    },
+    "belgrave": {
+      "decile": 9,
+      "score": 1054,
+      "salCode": "20188",
+      "salName": "Belgrave"
+    },
+    "belgrave-heights": {
+      "decile": 9,
+      "score": 1049,
+      "salCode": "20189",
+      "salName": "Belgrave Heights"
+    },
+    "belgrave-south": {
+      "decile": 9,
+      "score": 1062,
+      "salCode": "20190",
+      "salName": "Belgrave South"
+    },
+    "bellfield-greater-melbourne": {
+      "decile": 6,
+      "score": 995,
+      "salCode": "20198",
+      "salName": "Bellfield (Banyule - Vic.)"
+    },
+    "bend-of-islands": {
+      "decile": 10,
+      "score": 1089,
+      "salCode": "20207",
+      "salName": "Bend Of Islands"
+    },
+    "bentleigh": {
+      "decile": 10,
+      "score": 1103,
+      "salCode": "20214",
+      "salName": "Bentleigh"
+    },
+    "bentleigh-east": {
+      "decile": 10,
+      "score": 1090,
+      "salCode": "20215",
+      "salName": "Bentleigh East"
+    },
+    "berwick": {
+      "decile": 9,
+      "score": 1043,
+      "salCode": "20224",
+      "salName": "Berwick"
+    },
+    "beveridge": {
+      "decile": 7,
+      "score": 1020,
+      "salCode": "20233",
+      "salName": "Beveridge"
+    },
+    "big-pats-creek": {
+      "decile": 4,
+      "score": 955,
+      "salCode": "20237",
+      "salName": "Big Pats Creek"
+    },
+    "bittern": {
+      "decile": 6,
+      "score": 992,
+      "salCode": "20248",
+      "salName": "Bittern"
+    },
+    "black-rock": {
+      "decile": 10,
+      "score": 1131,
+      "salCode": "20251",
+      "salName": "Black Rock (Vic.)"
+    },
+    "blackburn": {
+      "decile": 10,
+      "score": 1095,
+      "salCode": "20252",
+      "salName": "Blackburn"
+    },
+    "blackburn-north": {
+      "decile": 9,
+      "score": 1071,
+      "salCode": "20253",
+      "salName": "Blackburn North"
+    },
+    "blackburn-south": {
+      "decile": 9,
+      "score": 1071,
+      "salCode": "20254",
+      "salName": "Blackburn South"
+    },
+    "blairgowrie": {
+      "decile": 9,
+      "score": 1056,
+      "salCode": "20257",
+      "salName": "Blairgowrie"
+    },
+    "blind-bight": {
+      "decile": 4,
+      "score": 955,
+      "salCode": "20260",
+      "salName": "Blind Bight"
+    },
+    "bonbeach": {
+      "decile": 8,
+      "score": 1041,
+      "salCode": "20278",
+      "salName": "Bonbeach"
+    },
+    "boneo": {
+      "decile": 8,
+      "score": 1034,
+      "salCode": "20280",
+      "salName": "Boneo"
+    },
+    "bonnie-brook": {
+      "decile": 6,
+      "score": 1000,
+      "salCode": "20282",
+      "salName": "Bonnie Brook"
+    },
+    "boronia": {
+      "decile": 6,
+      "score": 992,
+      "salCode": "20304",
+      "salName": "Boronia"
+    },
+    "botanic-ridge": {
+      "decile": 9,
+      "score": 1062,
+      "salCode": "20307",
+      "salName": "Botanic Ridge"
+    },
+    "box-hill": {
+      "decile": 7,
+      "score": 1019,
+      "salCode": "20314",
+      "salName": "Box Hill (Vic.)"
+    },
+    "box-hill-north": {
+      "decile": 9,
+      "score": 1055,
+      "salCode": "20315",
+      "salName": "Box Hill North"
+    },
+    "box-hill-south": {
+      "decile": 10,
+      "score": 1079,
+      "salCode": "20316",
+      "salName": "Box Hill South"
+    },
+    "braybrook": {
+      "decile": 2,
+      "score": 917,
+      "salCode": "20324",
+      "salName": "Braybrook"
+    },
+    "briar-hill": {
+      "decile": 9,
+      "score": 1053,
+      "salCode": "20331",
+      "salName": "Briar Hill"
+    },
+    "brighton": {
+      "decile": 10,
+      "score": 1145,
+      "salCode": "20337",
+      "salName": "Brighton (Vic.)"
+    },
+    "brighton-east": {
+      "decile": 10,
+      "score": 1127,
+      "salCode": "20338",
+      "salName": "Brighton East"
+    },
+    "broadmeadows": {
+      "decile": 1,
+      "score": 833,
+      "salCode": "20346",
+      "salName": "Broadmeadows (Vic.)"
+    },
+    "brookfield": {
+      "decile": 3,
+      "score": 937,
+      "salCode": "20351",
+      "salName": "Brookfield (Vic.)"
+    },
+    "brooklyn": {
+      "decile": 7,
+      "score": 1011,
+      "salCode": "20352",
+      "salName": "Brooklyn (Vic.)"
+    },
+    "brunswick": {
+      "decile": 10,
+      "score": 1106,
+      "salCode": "20361",
+      "salName": "Brunswick (Vic.)"
+    },
+    "brunswick-east": {
+      "decile": 10,
+      "score": 1117,
+      "salCode": "20362",
+      "salName": "Brunswick East"
+    },
+    "brunswick-west": {
+      "decile": 10,
+      "score": 1075,
+      "salCode": "20363",
+      "salName": "Brunswick West"
+    },
+    "bulla": {
+      "decile": 6,
+      "score": 995,
+      "salCode": "20381",
+      "salName": "Bulla (Vic.)"
+    },
+    "bulleen": {
+      "decile": 9,
+      "score": 1061,
+      "salCode": "20386",
+      "salName": "Bulleen"
+    },
+    "bundoora": {
+      "decile": 7,
+      "score": 1015,
+      "salCode": "20399",
+      "salName": "Bundoora (Vic.)"
+    },
+    "bunyip": {
+      "decile": 6,
+      "score": 1002,
+      "salCode": "20411",
+      "salName": "Bunyip"
+    },
+    "bunyip-north": {
+      "decile": 9,
+      "score": 1052,
+      "salCode": "20412",
+      "salName": "Bunyip North"
+    },
+    "burnley": {
+      "decile": 10,
+      "score": 1140,
+      "salCode": "20418",
+      "salName": "Burnley"
+    },
+    "burnside": {
+      "decile": 5,
+      "score": 982,
+      "salCode": "20419",
+      "salName": "Burnside (Vic.)"
+    },
+    "burnside-heights": {
+      "decile": 7,
+      "score": 1007,
+      "salCode": "20420",
+      "salName": "Burnside Heights"
+    },
+    "burwood": {
+      "decile": 9,
+      "score": 1060,
+      "salCode": "20426",
+      "salName": "Burwood (Vic.)"
+    },
+    "burwood-east": {
+      "decile": 9,
+      "score": 1047,
+      "salCode": "20427",
+      "salName": "Burwood East"
+    },
+    "cairnlea": {
+      "decile": 4,
+      "score": 968,
+      "salCode": "20441",
+      "salName": "Cairnlea"
+    },
+    "caldermeade": {
+      "decile": 6,
+      "score": 994,
+      "salCode": "20443",
+      "salName": "Caldermeade"
+    },
+    "camberwell": {
+      "decile": 10,
+      "score": 1137,
+      "salCode": "20453",
+      "salName": "Camberwell (Vic.)"
+    },
+    "campbellfield": {
+      "decile": 1,
+      "score": 845,
+      "salCode": "20455",
+      "salName": "Campbellfield"
+    },
+    "cannons-creek": {
+      "decile": 4,
+      "score": 962,
+      "salCode": "20466",
+      "salName": "Cannons Creek"
+    },
+    "canterbury": {
+      "decile": 10,
+      "score": 1146,
+      "salCode": "20468",
+      "salName": "Canterbury (Vic.)"
+    },
+    "cape-schanck": {
+      "decile": 9,
+      "score": 1058,
+      "salCode": "20474",
+      "salName": "Cape Schanck"
+    },
+    "capel-sound": {
+      "decile": 2,
+      "score": 911,
+      "salCode": "20476",
+      "salName": "Capel Sound"
+    },
+    "cardinia": {
+      "decile": 6,
+      "score": 992,
+      "salCode": "20487",
+      "salName": "Cardinia"
+    },
+    "carlton": {
+      "decile": 9,
+      "score": 1052,
+      "salCode": "20495",
+      "salName": "Carlton (Vic.)"
+    },
+    "carlton-north": {
+      "decile": 10,
+      "score": 1146,
+      "salCode": "20496",
+      "salName": "Carlton North"
+    },
+    "carnegie": {
+      "decile": 10,
+      "score": 1088,
+      "salCode": "20498",
+      "salName": "Carnegie"
+    },
+    "caroline-springs": {
+      "decile": 7,
+      "score": 1012,
+      "salCode": "20500",
+      "salName": "Caroline Springs"
+    },
+    "carrum": {
+      "decile": 7,
+      "score": 1015,
+      "salCode": "20507",
+      "salName": "Carrum"
+    },
+    "carrum-downs": {
+      "decile": 3,
+      "score": 950,
+      "salCode": "20508",
+      "salName": "Carrum Downs"
+    },
+    "catani": {
+      "decile": 5,
+      "score": 975,
+      "salCode": "20517",
+      "salName": "Catani"
+    },
+    "caulfield": {
+      "decile": 10,
+      "score": 1106,
+      "salCode": "20521",
+      "salName": "Caulfield"
+    },
+    "caulfield-east": {
+      "decile": 10,
+      "score": 1081,
+      "salCode": "20522",
+      "salName": "Caulfield East"
+    },
+    "caulfield-north": {
+      "decile": 10,
+      "score": 1127,
+      "salCode": "20523",
+      "salName": "Caulfield North"
+    },
+    "caulfield-south": {
+      "decile": 10,
+      "score": 1126,
+      "salCode": "20524",
+      "salName": "Caulfield South"
+    },
+    "chadstone": {
+      "decile": 9,
+      "score": 1059,
+      "salCode": "20528",
+      "salName": "Chadstone"
+    },
+    "chelsea": {
+      "decile": 8,
+      "score": 1034,
+      "salCode": "20537",
+      "salName": "Chelsea"
+    },
+    "chelsea-heights": {
+      "decile": 8,
+      "score": 1024,
+      "salCode": "20538",
+      "salName": "Chelsea Heights"
+    },
+    "cheltenham": {
+      "decile": 9,
+      "score": 1063,
+      "salCode": "20539",
+      "salName": "Cheltenham (Vic.)"
+    },
+    "chirnside-park": {
+      "decile": 8,
+      "score": 1037,
+      "salCode": "20556",
+      "salName": "Chirnside Park"
+    },
+    "christmas-hills": {
+      "decile": 10,
+      "score": 1088,
+      "salCode": "20559",
+      "salName": "Christmas Hills (Vic.)"
+    },
+    "chum-creek": {
+      "decile": 6,
+      "score": 997,
+      "salCode": "20560",
+      "salName": "Chum Creek"
+    },
+    "clarinda": {
+      "decile": 5,
+      "score": 982,
+      "salCode": "20566",
+      "salName": "Clarinda"
+    },
+    "clarkefield": {
+      "decile": 8,
+      "score": 1026,
+      "salCode": "20567",
+      "salName": "Clarkefield"
+    },
+    "clayton": {
+      "decile": 7,
+      "score": 1013,
+      "salCode": "20569",
+      "salName": "Clayton"
+    },
+    "clayton-south": {
+      "decile": 5,
+      "score": 979,
+      "salCode": "20570",
+      "salName": "Clayton South"
+    },
+    "clematis": {
+      "decile": 8,
+      "score": 1032,
+      "salCode": "20572",
+      "salName": "Clematis"
+    },
+    "clifton-hill": {
+      "decile": 10,
+      "score": 1147,
+      "salCode": "20574",
+      "salName": "Clifton Hill"
+    },
+    "clyde": {
+      "decile": 8,
+      "score": 1030,
+      "salCode": "20581",
+      "salName": "Clyde (Vic.)"
+    },
+    "clyde-north": {
+      "decile": 8,
+      "score": 1040,
+      "salCode": "20582",
+      "salName": "Clyde North"
+    },
+    "cobblebank": {
+      "decile": 5,
+      "score": 975,
+      "salCode": "20590",
+      "salName": "Cobblebank"
+    },
+    "coburg": {
+      "decile": 9,
+      "score": 1065,
+      "salCode": "20596",
+      "salName": "Coburg"
+    },
+    "coburg-north": {
+      "decile": 8,
+      "score": 1042,
+      "salCode": "20597",
+      "salName": "Coburg North"
+    },
+    "cockatoo": {
+      "decile": 6,
+      "score": 995,
+      "salCode": "20600",
+      "salName": "Cockatoo (Vic.)"
+    },
+    "coldstream": {
+      "decile": 6,
+      "score": 1000,
+      "salCode": "20613",
+      "salName": "Coldstream (Vic.)"
+    },
+    "collingwood": {
+      "decile": 9,
+      "score": 1045,
+      "salCode": "20616",
+      "salName": "Collingwood (Vic.)"
+    },
+    "coolaroo": {
+      "decile": 1,
+      "score": 822,
+      "salCode": "20624",
+      "salName": "Coolaroo"
+    },
+    "cora-lynn": {
+      "decile": 6,
+      "score": 998,
+      "salCode": "20633",
+      "salName": "Cora Lynn"
+    },
+    "cottles-bridge": {
+      "decile": 10,
+      "score": 1086,
+      "salCode": "20654",
+      "salName": "Cottles Bridge"
+    },
+    "craigieburn": {
+      "decile": 4,
+      "score": 956,
+      "salCode": "20661",
+      "salName": "Craigieburn"
+    },
+    "cranbourne": {
+      "decile": 2,
+      "score": 906,
+      "salCode": "20662",
+      "salName": "Cranbourne"
+    },
+    "cranbourne-east": {
+      "decile": 5,
+      "score": 985,
+      "salCode": "20663",
+      "salName": "Cranbourne East"
+    },
+    "cranbourne-north": {
+      "decile": 5,
+      "score": 973,
+      "salCode": "20664",
+      "salName": "Cranbourne North"
+    },
+    "cranbourne-south": {
+      "decile": 8,
+      "score": 1036,
+      "salCode": "20665",
+      "salName": "Cranbourne South"
+    },
+    "cranbourne-west": {
+      "decile": 4,
+      "score": 966,
+      "salCode": "20666",
+      "salName": "Cranbourne West"
+    },
+    "cremorne": {
+      "decile": 10,
+      "score": 1175,
+      "salCode": "20670",
+      "salName": "Cremorne (Vic.)"
+    },
+    "crib-point": {
+      "decile": 3,
+      "score": 940,
+      "salCode": "20674",
+      "salName": "Crib Point"
+    },
+    "croydon": {
+      "decile": 7,
+      "score": 1008,
+      "salCode": "20682",
+      "salName": "Croydon (Vic.)"
+    },
+    "croydon-hills": {
+      "decile": 10,
+      "score": 1080,
+      "salCode": "20683",
+      "salName": "Croydon Hills"
+    },
+    "croydon-north": {
+      "decile": 9,
+      "score": 1058,
+      "salCode": "20684",
+      "salName": "Croydon North"
+    },
+    "croydon-south": {
+      "decile": 8,
+      "score": 1023,
+      "salCode": "20685",
+      "salName": "Croydon South"
+    },
+    "dallas": {
+      "decile": 1,
+      "score": 831,
+      "salCode": "20702",
+      "salName": "Dallas"
+    },
+    "dalmore": {
+      "decile": 4,
+      "score": 963,
+      "salCode": "20703",
+      "salName": "Dalmore"
+    },
+    "dandenong": {
+      "decile": 1,
+      "score": 870,
+      "salCode": "20707",
+      "salName": "Dandenong"
+    },
+    "dandenong-north": {
+      "decile": 3,
+      "score": 934,
+      "salCode": "20708",
+      "salName": "Dandenong North"
+    },
+    "dandenong-south": {
+      "decile": 1,
+      "score": 870,
+      "salCode": "20709",
+      "salName": "Dandenong South"
+    },
+    "deanside": {
+      "decile": 7,
+      "score": 1018,
+      "salCode": "20724",
+      "salName": "Deanside"
+    },
+    "deepdene": {
+      "decile": 10,
+      "score": 1132,
+      "salCode": "20728",
+      "salName": "Deepdene (Vic.)"
+    },
+    "deer-park": {
+      "decile": 2,
+      "score": 911,
+      "salCode": "20729",
+      "salName": "Deer Park"
+    },
+    "delahey": {
+      "decile": 2,
+      "score": 902,
+      "salCode": "20731",
+      "salName": "Delahey"
+    },
+    "derrimut": {
+      "decile": 6,
+      "score": 995,
+      "salCode": "20743",
+      "salName": "Derrimut"
+    },
+    "devon-meadows": {
+      "decile": 5,
+      "score": 984,
+      "salCode": "20748",
+      "salName": "Devon Meadows"
+    },
+    "dewhurst": {
+      "decile": 9,
+      "score": 1068,
+      "salCode": "20750",
+      "salName": "Dewhurst"
+    },
+    "diamond-creek": {
+      "decile": 10,
+      "score": 1072,
+      "salCode": "20752",
+      "salName": "Diamond Creek"
+    },
+    "diggers-rest": {
+      "decile": 6,
+      "score": 1001,
+      "salCode": "20754",
+      "salName": "Diggers Rest"
+    },
+    "dingley-village": {
+      "decile": 9,
+      "score": 1048,
+      "salCode": "20758",
+      "salName": "Dingley Village"
+    },
+    "dixons-creek": {
+      "decile": 9,
+      "score": 1044,
+      "salCode": "20762",
+      "salName": "Dixons Creek"
+    },
+    "docklands": {
+      "decile": 10,
+      "score": 1109,
+      "salCode": "20766",
+      "salName": "Docklands"
+    },
+    "don-valley": {
+      "decile": 4,
+      "score": 969,
+      "salCode": "20769",
+      "salName": "Don Valley"
+    },
+    "doncaster": {
+      "decile": 9,
+      "score": 1057,
+      "salCode": "20771",
+      "salName": "Doncaster"
+    },
+    "doncaster-east": {
+      "decile": 9,
+      "score": 1064,
+      "salCode": "20772",
+      "salName": "Doncaster East"
+    },
+    "donnybrook": {
+      "decile": 9,
+      "score": 1042,
+      "salCode": "20773",
+      "salName": "Donnybrook (Vic.)"
+    },
+    "donvale": {
+      "decile": 10,
+      "score": 1086,
+      "salCode": "20774",
+      "salName": "Donvale"
+    },
+    "doreen": {
+      "decile": 8,
+      "score": 1025,
+      "salCode": "20779",
+      "salName": "Doreen"
+    },
+    "doveton": {
+      "decile": 1,
+      "score": 854,
+      "salCode": "20783",
+      "salName": "Doveton"
+    },
+    "dromana": {
+      "decile": 5,
+      "score": 978,
+      "salCode": "20788",
+      "salName": "Dromana"
+    },
+    "eaglemont": {
+      "decile": 10,
+      "score": 1144,
+      "salCode": "20825",
+      "salName": "Eaglemont"
+    },
+    "east-melbourne": {
+      "decile": 10,
+      "score": 1156,
+      "salCode": "20830",
+      "salName": "East Melbourne"
+    },
+    "east-warburton": {
+      "decile": 3,
+      "score": 948,
+      "salCode": "20833",
+      "salName": "East Warburton"
+    },
+    "eden-park": {
+      "decile": 8,
+      "score": 1027,
+      "salCode": "20843",
+      "salName": "Eden Park"
+    },
+    "edithvale": {
+      "decile": 9,
+      "score": 1065,
+      "salCode": "20848",
+      "salName": "Edithvale"
+    },
+    "elsternwick": {
+      "decile": 10,
+      "score": 1121,
+      "salCode": "20864",
+      "salName": "Elsternwick"
+    },
+    "eltham": {
+      "decile": 10,
+      "score": 1096,
+      "salCode": "20865",
+      "salName": "Eltham (Vic.)"
+    },
+    "eltham-north": {
+      "decile": 10,
+      "score": 1111,
+      "salCode": "20866",
+      "salName": "Eltham North"
+    },
+    "elwood": {
+      "decile": 10,
+      "score": 1117,
+      "salCode": "20867",
+      "salName": "Elwood"
+    },
+    "emerald": {
+      "decile": 8,
+      "score": 1037,
+      "salCode": "20868",
+      "salName": "Emerald (Vic.)"
+    },
+    "endeavour-hills": {
+      "decile": 6,
+      "score": 987,
+      "salCode": "20871",
+      "salName": "Endeavour Hills"
+    },
+    "epping": {
+      "decile": 4,
+      "score": 955,
+      "salCode": "20878",
+      "salName": "Epping (Vic.)"
+    },
+    "essendon": {
+      "decile": 10,
+      "score": 1092,
+      "salCode": "20885",
+      "salName": "Essendon"
+    },
+    "essendon-north": {
+      "decile": 9,
+      "score": 1043,
+      "salCode": "20887",
+      "salName": "Essendon North"
+    },
+    "essendon-west": {
+      "decile": 10,
+      "score": 1096,
+      "salCode": "20888",
+      "salName": "Essendon West"
+    },
+    "eumemmerring": {
+      "decile": 1,
+      "score": 883,
+      "salCode": "20889",
+      "salName": "Eumemmerring"
+    },
+    "exford": {
+      "decile": 6,
+      "score": 1000,
+      "salCode": "20898",
+      "salName": "Exford"
+    },
+    "eynesbury": {
+      "decile": 9,
+      "score": 1059,
+      "salCode": "20899",
+      "salName": "Eynesbury"
+    },
+    "fairfield": {
+      "decile": 10,
+      "score": 1102,
+      "salCode": "20901",
+      "salName": "Fairfield (Vic.)"
+    },
+    "fawkner": {
+      "decile": 3,
+      "score": 950,
+      "salCode": "20909",
+      "salName": "Fawkner"
+    },
+    "ferntree-gully": {
+      "decile": 7,
+      "score": 1005,
+      "salCode": "20917",
+      "salName": "Ferntree Gully"
+    },
+    "ferny-creek": {
+      "decile": 10,
+      "score": 1097,
+      "salCode": "20918",
+      "salName": "Ferny Creek"
+    },
+    "fingal": {
+      "decile": 9,
+      "score": 1047,
+      "salCode": "20920",
+      "salName": "Fingal (Vic.)"
+    },
+    "fitzroy": {
+      "decile": 9,
+      "score": 1066,
+      "salCode": "20924",
+      "salName": "Fitzroy (Vic.)"
+    },
+    "fitzroy-north": {
+      "decile": 10,
+      "score": 1125,
+      "salCode": "20925",
+      "salName": "Fitzroy North"
+    },
+    "flemington": {
+      "decile": 5,
+      "score": 976,
+      "salCode": "20929",
+      "salName": "Flemington"
+    },
+    "flinders": {
+      "decile": 10,
+      "score": 1111,
+      "salCode": "20930",
+      "salName": "Flinders (Vic.)"
+    },
+    "footscray": {
+      "decile": 8,
+      "score": 1030,
+      "salCode": "20935",
+      "salName": "Footscray"
+    },
+    "forest-hill": {
+      "decile": 8,
+      "score": 1036,
+      "salCode": "20937",
+      "salName": "Forest Hill (Vic.)"
+    },
+    "frankston": {
+      "decile": 4,
+      "score": 953,
+      "salCode": "20947",
+      "salName": "Frankston"
+    },
+    "frankston-north": {
+      "decile": 1,
+      "score": 838,
+      "salCode": "20948",
+      "salName": "Frankston North"
+    },
+    "frankston-south": {
+      "decile": 9,
+      "score": 1062,
+      "salCode": "20949",
+      "salName": "Frankston South"
+    },
+    "fraser-rise": {
+      "decile": 8,
+      "score": 1038,
+      "salCode": "20950",
+      "salName": "Fraser Rise"
+    },
+    "gardenvale": {
+      "decile": 10,
+      "score": 1094,
+      "salCode": "20965",
+      "salName": "Gardenvale"
+    },
+    "garfield": {
+      "decile": 5,
+      "score": 984,
+      "salCode": "20966",
+      "salName": "Garfield"
+    },
+    "garfield-north": {
+      "decile": 8,
+      "score": 1029,
+      "salCode": "20967",
+      "salName": "Garfield North"
+    },
+    "gembrook": {
+      "decile": 7,
+      "score": 1014,
+      "salCode": "20979",
+      "salName": "Gembrook"
+    },
+    "gilderoy": {
+      "decile": 5,
+      "score": 976,
+      "salCode": "20995",
+      "salName": "Gilderoy"
+    },
+    "gisborne": {
+      "decile": 9,
+      "score": 1067,
+      "salCode": "21001",
+      "salName": "Gisborne"
+    },
+    "gladstone-park": {
+      "decile": 4,
+      "score": 953,
+      "salCode": "21004",
+      "salName": "Gladstone Park"
+    },
+    "gladysdale": {
+      "decile": 5,
+      "score": 985,
+      "salCode": "21005",
+      "salName": "Gladysdale"
+    },
+    "glen-huntly": {
+      "decile": 10,
+      "score": 1083,
+      "salCode": "21009",
+      "salName": "Glen Huntly"
+    },
+    "glen-iris": {
+      "decile": 10,
+      "score": 1144,
+      "salCode": "21010",
+      "salName": "Glen Iris (Vic.)"
+    },
+    "glen-waverley": {
+      "decile": 10,
+      "score": 1079,
+      "salCode": "21013",
+      "salName": "Glen Waverley"
+    },
+    "glenroy": {
+      "decile": 5,
+      "score": 977,
+      "salCode": "21047",
+      "salName": "Glenroy (Vic.)"
+    },
+    "gowanbrae": {
+      "decile": 9,
+      "score": 1067,
+      "salCode": "21079",
+      "salName": "Gowanbrae"
+    },
+    "grangefields": {
+      "decile": 3,
+      "score": 942,
+      "salCode": "21087",
+      "salName": "Grangefields"
+    },
+    "greensborough": {
+      "decile": 9,
+      "score": 1060,
+      "salCode": "21104",
+      "salName": "Greensborough"
+    },
+    "greenvale": {
+      "decile": 8,
+      "score": 1034,
+      "salCode": "21105",
+      "salName": "Greenvale (Vic.)"
+    },
+    "gruyere": {
+      "decile": 9,
+      "score": 1070,
+      "salCode": "21115",
+      "salName": "Gruyere"
+    },
+    "guys-hill": {
+      "decile": 10,
+      "score": 1119,
+      "salCode": "21121",
+      "salName": "Guys Hill"
+    },
+    "hadfield": {
+      "decile": 5,
+      "score": 977,
+      "salCode": "21124",
+      "salName": "Hadfield"
+    },
+    "hallam": {
+      "decile": 2,
+      "score": 925,
+      "salCode": "21125",
+      "salName": "Hallam"
+    },
+    "hampton": {
+      "decile": 10,
+      "score": 1132,
+      "salCode": "21131",
+      "salName": "Hampton (Vic.)"
+    },
+    "hampton-east": {
+      "decile": 9,
+      "score": 1067,
+      "salCode": "21132",
+      "salName": "Hampton East"
+    },
+    "hampton-park": {
+      "decile": 2,
+      "score": 907,
+      "salCode": "21133",
+      "salName": "Hampton Park"
+    },
+    "harkaway": {
+      "decile": 10,
+      "score": 1093,
+      "salCode": "21139",
+      "salName": "Harkaway"
+    },
+    "harkness": {
+      "decile": 3,
+      "score": 935,
+      "salCode": "21140",
+      "salName": "Harkness"
+    },
+    "hastings": {
+      "decile": 2,
+      "score": 907,
+      "salCode": "21145",
+      "salName": "Hastings (Vic.)"
+    },
+    "hawthorn": {
+      "decile": 10,
+      "score": 1128,
+      "salCode": "21152",
+      "salName": "Hawthorn (Vic.)"
+    },
+    "hawthorn-east": {
+      "decile": 10,
+      "score": 1132,
+      "salCode": "21153",
+      "salName": "Hawthorn East"
+    },
+    "healesville": {
+      "decile": 5,
+      "score": 983,
+      "salCode": "21158",
+      "salName": "Healesville"
+    },
+    "heath-hill": {
+      "decile": 7,
+      "score": 1015,
+      "salCode": "21159",
+      "salName": "Heath Hill"
+    },
+    "heatherton": {
+      "decile": 9,
+      "score": 1061,
+      "salCode": "21163",
+      "salName": "Heatherton"
+    },
+    "heathmont": {
+      "decile": 9,
+      "score": 1068,
+      "salCode": "21165",
+      "salName": "Heathmont"
+    },
+    "heidelberg": {
+      "decile": 10,
+      "score": 1085,
+      "salCode": "21167",
+      "salName": "Heidelberg"
+    },
+    "heidelberg-heights": {
+      "decile": 8,
+      "score": 1031,
+      "salCode": "21168",
+      "salName": "Heidelberg Heights"
+    },
+    "heidelberg-west": {
+      "decile": 2,
+      "score": 923,
+      "salCode": "21169",
+      "salName": "Heidelberg West"
+    },
+    "highett": {
+      "decile": 10,
+      "score": 1084,
+      "salCode": "21185",
+      "salName": "Highett"
+    },
+    "hillside-greater-melbourne": {
+      "decile": 7,
+      "score": 1009,
+      "salCode": "21193",
+      "salName": "Hillside (Melton - Vic.)"
+    },
+    "hmas-cerberus": {
+      "decile": 10,
+      "score": 1090,
+      "salCode": "21195",
+      "salName": "Hmas Cerberus"
+    },
+    "hoddles-creek": {
+      "decile": 8,
+      "score": 1024,
+      "salCode": "21196",
+      "salName": "Hoddles Creek"
+    },
+    "hoppers-crossing": {
+      "decile": 3,
+      "score": 945,
+      "salCode": "21203",
+      "salName": "Hoppers Crossing"
+    },
+    "hughesdale": {
+      "decile": 10,
+      "score": 1073,
+      "salCode": "21214",
+      "salName": "Hughesdale"
+    },
+    "humevale": {
+      "decile": 9,
+      "score": 1054,
+      "salCode": "21215",
+      "salName": "Humevale"
+    },
+    "huntingdale": {
+      "decile": 9,
+      "score": 1062,
+      "salCode": "21218",
+      "salName": "Huntingdale (Vic.)"
+    },
+    "hurstbridge": {
+      "decile": 9,
+      "score": 1048,
+      "salCode": "21223",
+      "salName": "Hurstbridge"
+    },
+    "iona": {
+      "decile": 6,
+      "score": 1001,
+      "salCode": "21238",
+      "salName": "Iona"
+    },
+    "ivanhoe": {
+      "decile": 10,
+      "score": 1113,
+      "salCode": "21246",
+      "salName": "Ivanhoe (Vic.)"
+    },
+    "ivanhoe-east": {
+      "decile": 10,
+      "score": 1150,
+      "salCode": "21247",
+      "salName": "Ivanhoe East"
+    },
+    "jacana": {
+      "decile": 2,
+      "score": 897,
+      "salCode": "21248",
+      "salName": "Jacana"
+    },
+    "junction-village": {
+      "decile": 1,
+      "score": 890,
+      "salCode": "21277",
+      "salName": "Junction Village"
+    },
+    "kalkallo": {
+      "decile": 7,
+      "score": 1013,
+      "salCode": "21284",
+      "salName": "Kalkallo"
+    },
+    "kallista": {
+      "decile": 9,
+      "score": 1071,
+      "salCode": "21286",
+      "salName": "Kallista"
+    },
+    "kalorama": {
+      "decile": 9,
+      "score": 1069,
+      "salCode": "21287",
+      "salName": "Kalorama"
+    },
+    "kangaroo-ground": {
+      "decile": 10,
+      "score": 1130,
+      "salCode": "21294",
+      "salName": "Kangaroo Ground"
+    },
+    "kealba": {
+      "decile": 4,
+      "score": 959,
+      "salCode": "21312",
+      "salName": "Kealba"
+    },
+    "keilor": {
+      "decile": 9,
+      "score": 1060,
+      "salCode": "21314",
+      "salName": "Keilor"
+    },
+    "keilor-downs": {
+      "decile": 4,
+      "score": 959,
+      "salCode": "21315",
+      "salName": "Keilor Downs"
+    },
+    "keilor-east": {
+      "decile": 8,
+      "score": 1031,
+      "salCode": "21316",
+      "salName": "Keilor East"
+    },
+    "keilor-lodge": {
+      "decile": 8,
+      "score": 1036,
+      "salCode": "21317",
+      "salName": "Keilor Lodge"
+    },
+    "keilor-north": {
+      "decile": 10,
+      "score": 1100,
+      "salCode": "21318",
+      "salName": "Keilor North"
+    },
+    "keilor-park": {
+      "decile": 5,
+      "score": 978,
+      "salCode": "21319",
+      "salName": "Keilor Park"
+    },
+    "kensington": {
+      "decile": 10,
+      "score": 1097,
+      "salCode": "21327",
+      "salName": "Kensington (Vic.)"
+    },
+    "kew": {
+      "decile": 10,
+      "score": 1134,
+      "salCode": "21336",
+      "salName": "Kew (Vic.)"
+    },
+    "kew-east": {
+      "decile": 10,
+      "score": 1123,
+      "salCode": "21337",
+      "salName": "Kew East"
+    },
+    "keysborough": {
+      "decile": 6,
+      "score": 999,
+      "salCode": "21339",
+      "salName": "Keysborough"
+    },
+    "kilsyth": {
+      "decile": 5,
+      "score": 985,
+      "salCode": "21354",
+      "salName": "Kilsyth"
+    },
+    "kilsyth-south": {
+      "decile": 8,
+      "score": 1031,
+      "salCode": "21355",
+      "salName": "Kilsyth South"
+    },
+    "kinglake": {
+      "decile": 5,
+      "score": 986,
+      "salCode": "21358",
+      "salName": "Kinglake"
+    },
+    "kinglake-west": {
+      "decile": 7,
+      "score": 1015,
+      "salCode": "21360",
+      "salName": "Kinglake West"
+    },
+    "kings-park": {
+      "decile": 1,
+      "score": 846,
+      "salCode": "21362",
+      "salName": "Kings Park (Vic.)"
+    },
+    "kingsbury": {
+      "decile": 5,
+      "score": 972,
+      "salCode": "21363",
+      "salName": "Kingsbury"
+    },
+    "kingsville": {
+      "decile": 10,
+      "score": 1093,
+      "salCode": "21365",
+      "salName": "Kingsville"
+    },
+    "knoxfield": {
+      "decile": 8,
+      "score": 1027,
+      "salCode": "21374",
+      "salName": "Knoxfield"
+    },
+    "koo-wee-rup": {
+      "decile": 3,
+      "score": 948,
+      "salCode": "21380",
+      "salName": "Koo Wee Rup"
+    },
+    "koo-wee-rup-north": {
+      "decile": 5,
+      "score": 986,
+      "salCode": "21381",
+      "salName": "Koo Wee Rup North"
+    },
+    "kooyong": {
+      "decile": 10,
+      "score": 1172,
+      "salCode": "21393",
+      "salName": "Kooyong"
+    },
+    "kurunjang": {
+      "decile": 2,
+      "score": 915,
+      "salCode": "21411",
+      "salName": "Kurunjang"
+    },
+    "lalor": {
+      "decile": 2,
+      "score": 918,
+      "salCode": "21452",
+      "salName": "Lalor"
+    },
+    "lang-lang": {
+      "decile": 4,
+      "score": 963,
+      "salCode": "21459",
+      "salName": "Lang Lang"
+    },
+    "lang-lang-east": {
+      "decile": 7,
+      "score": 1018,
+      "salCode": "21460",
+      "salName": "Lang Lang East"
+    },
+    "langwarrin": {
+      "decile": 6,
+      "score": 1001,
+      "salCode": "21467",
+      "salName": "Langwarrin"
+    },
+    "langwarrin-south": {
+      "decile": 10,
+      "score": 1075,
+      "salCode": "21468",
+      "salName": "Langwarrin South"
+    },
+    "launching-place": {
+      "decile": 5,
+      "score": 986,
+      "salCode": "21473",
+      "salName": "Launching Place"
+    },
+    "laverton": {
+      "decile": 2,
+      "score": 921,
+      "salCode": "21476",
+      "salName": "Laverton (Vic.)"
+    },
+    "laverton-north": {
+      "decile": 1,
+      "score": 497,
+      "salCode": "21477",
+      "salName": "Laverton North"
+    },
+    "lilydale": {
+      "decile": 7,
+      "score": 1006,
+      "salCode": "21504",
+      "salName": "Lilydale (Vic.)"
+    },
+    "little-river": {
+      "decile": 6,
+      "score": 996,
+      "salCode": "21520",
+      "salName": "Little River (Vic.)"
+    },
+    "longwarry": {
+      "decile": 2,
+      "score": 924,
+      "salCode": "21538",
+      "salName": "Longwarry"
+    },
+    "longwarry-north": {
+      "decile": 3,
+      "score": 946,
+      "salCode": "21539",
+      "salName": "Longwarry North"
+    },
+    "lower-plenty": {
+      "decile": 10,
+      "score": 1092,
+      "salCode": "21547",
+      "salName": "Lower Plenty"
+    },
+    "lynbrook": {
+      "decile": 6,
+      "score": 993,
+      "salCode": "21554",
+      "salName": "Lynbrook"
+    },
+    "lyndhurst": {
+      "decile": 9,
+      "score": 1059,
+      "salCode": "21555",
+      "salName": "Lyndhurst (Vic.)"
+    },
+    "lysterfield": {
+      "decile": 10,
+      "score": 1088,
+      "salCode": "21558",
+      "salName": "Lysterfield"
+    },
+    "lysterfield-south": {
+      "decile": 10,
+      "score": 1118,
+      "salCode": "21559",
+      "salName": "Lysterfield South"
+    },
+    "macclesfield": {
+      "decile": 9,
+      "score": 1054,
+      "salCode": "21561",
+      "salName": "Macclesfield (Vic.)"
+    },
+    "macleod": {
+      "decile": 10,
+      "score": 1074,
+      "salCode": "21564",
+      "salName": "Macleod (Vic.)"
+    },
+    "maidstone": {
+      "decile": 7,
+      "score": 1014,
+      "salCode": "21575",
+      "salName": "Maidstone"
+    },
+    "main-ridge": {
+      "decile": 10,
+      "score": 1102,
+      "salCode": "21578",
+      "salName": "Main Ridge"
+    },
+    "malvern": {
+      "decile": 10,
+      "score": 1145,
+      "salCode": "21586",
+      "salName": "Malvern (Vic.)"
+    },
+    "malvern-east": {
+      "decile": 10,
+      "score": 1128,
+      "salCode": "21587",
+      "salName": "Malvern East"
+    },
+    "mambourin": {
+      "decile": 9,
+      "score": 1065,
+      "salCode": "21588",
+      "salName": "Mambourin"
+    },
+    "manor-lakes": {
+      "decile": 8,
+      "score": 1028,
+      "salCode": "21597",
+      "salName": "Manor Lakes"
+    },
+    "maribyrnong": {
+      "decile": 9,
+      "score": 1063,
+      "salCode": "21604",
+      "salName": "Maribyrnong"
+    },
+    "maryknoll": {
+      "decile": 9,
+      "score": 1050,
+      "salCode": "21619",
+      "salName": "Maryknoll"
+    },
+    "matlock": {
+      "decile": 2,
+      "score": 922,
+      "salCode": "21623",
+      "salName": "Matlock"
+    },
+    "mccrae": {
+      "decile": 7,
+      "score": 1016,
+      "salCode": "21625",
+      "salName": "McCrae"
+    },
+    "mckinnon": {
+      "decile": 10,
+      "score": 1112,
+      "salCode": "21629",
+      "salName": "McKinnon"
+    },
+    "mcmahons-creek": {
+      "decile": 2,
+      "score": 893,
+      "salCode": "21631",
+      "salName": "McMahons Creek"
+    },
+    "meadow-heights": {
+      "decile": 1,
+      "score": 845,
+      "salCode": "21635",
+      "salName": "Meadow Heights"
+    },
+    "melbourne": {
+      "decile": 10,
+      "score": 1076,
+      "salCode": "21640",
+      "salName": "Melbourne"
+    },
+    "melbourne-airport": {
+      "decile": 9,
+      "score": 1053,
+      "salCode": "21641",
+      "salName": "Melbourne Airport"
+    },
+    "melton": {
+      "decile": 1,
+      "score": 845,
+      "salCode": "21642",
+      "salName": "Melton (Vic.)"
+    },
+    "melton-south": {
+      "decile": 1,
+      "score": 856,
+      "salCode": "21643",
+      "salName": "Melton South"
+    },
+    "melton-west": {
+      "decile": 2,
+      "score": 900,
+      "salCode": "21644",
+      "salName": "Melton West"
+    },
+    "mentone": {
+      "decile": 10,
+      "score": 1072,
+      "salCode": "21648",
+      "salName": "Mentone"
+    },
+    "menzies-creek": {
+      "decile": 9,
+      "score": 1070,
+      "salCode": "21649",
+      "salName": "Menzies Creek"
+    },
+    "mernda": {
+      "decile": 7,
+      "score": 1009,
+      "salCode": "21659",
+      "salName": "Mernda"
+    },
+    "merricks": {
+      "decile": 10,
+      "score": 1124,
+      "salCode": "21662",
+      "salName": "Merricks"
+    },
+    "merricks-beach": {
+      "decile": 10,
+      "score": 1084,
+      "salCode": "21663",
+      "salName": "Merricks Beach"
+    },
+    "merricks-north": {
+      "decile": 10,
+      "score": 1118,
+      "salCode": "21664",
+      "salName": "Merricks North"
+    },
+    "mickleham": {
+      "decile": 6,
+      "score": 992,
+      "salCode": "21675",
+      "salName": "Mickleham"
+    },
+    "middle-park": {
+      "decile": 10,
+      "score": 1147,
+      "salCode": "21677",
+      "salName": "Middle Park (Vic.)"
+    },
+    "mill-park": {
+      "decile": 5,
+      "score": 985,
+      "salCode": "21683",
+      "salName": "Mill Park"
+    },
+    "millgrove": {
+      "decile": 1,
+      "score": 889,
+      "salCode": "21685",
+      "salName": "Millgrove"
+    },
+    "mitcham": {
+      "decile": 10,
+      "score": 1075,
+      "salCode": "21706",
+      "salName": "Mitcham (Vic.)"
+    },
+    "modella": {
+      "decile": 7,
+      "score": 1006,
+      "salCode": "21714",
+      "salName": "Modella"
+    },
+    "monbulk": {
+      "decile": 7,
+      "score": 1011,
+      "salCode": "21727",
+      "salName": "Monbulk"
+    },
+    "monomeith": {
+      "decile": 6,
+      "score": 994,
+      "salCode": "21731",
+      "salName": "Monomeith"
+    },
+    "mont-albert": {
+      "decile": 10,
+      "score": 1123,
+      "salCode": "21732",
+      "salName": "Mont Albert"
+    },
+    "mont-albert-north": {
+      "decile": 10,
+      "score": 1116,
+      "salCode": "21733",
+      "salName": "Mont Albert North"
+    },
+    "montmorency": {
+      "decile": 10,
+      "score": 1072,
+      "salCode": "21735",
+      "salName": "Montmorency"
+    },
+    "montrose": {
+      "decile": 8,
+      "score": 1034,
+      "salCode": "21736",
+      "salName": "Montrose (Vic.)"
+    },
+    "moonee-ponds": {
+      "decile": 10,
+      "score": 1097,
+      "salCode": "21742",
+      "salName": "Moonee Ponds"
+    },
+    "moorabbin": {
+      "decile": 9,
+      "score": 1068,
+      "salCode": "21746",
+      "salName": "Moorabbin"
+    },
+    "moorooduc": {
+      "decile": 10,
+      "score": 1073,
+      "salCode": "21754",
+      "salName": "Moorooduc"
+    },
+    "mooroolbark": {
+      "decile": 7,
+      "score": 1009,
+      "salCode": "21755",
+      "salName": "Mooroolbark"
+    },
+    "mordialloc": {
+      "decile": 10,
+      "score": 1072,
+      "salCode": "21760",
+      "salName": "Mordialloc"
+    },
+    "mornington": {
+      "decile": 7,
+      "score": 1012,
+      "salCode": "21763",
+      "salName": "Mornington (Vic.)"
+    },
+    "mount-burnett": {
+      "decile": 8,
+      "score": 1033,
+      "salCode": "21779",
+      "salName": "Mount Burnett"
+    },
+    "mount-cottrell": {
+      "decile": 3,
+      "score": 938,
+      "salCode": "21786",
+      "salName": "Mount Cottrell"
+    },
+    "mount-dandenong": {
+      "decile": 10,
+      "score": 1075,
+      "salCode": "21787",
+      "salName": "Mount Dandenong"
+    },
+    "mount-eliza": {
+      "decile": 10,
+      "score": 1115,
+      "salCode": "21793",
+      "salName": "Mount Eliza"
+    },
+    "mount-evelyn": {
+      "decile": 7,
+      "score": 1014,
+      "salCode": "21795",
+      "salName": "Mount Evelyn"
+    },
+    "mount-martha": {
+      "decile": 9,
+      "score": 1068,
+      "salCode": "21803",
+      "salName": "Mount Martha"
+    },
+    "mount-toolebewong": {
+      "decile": 8,
+      "score": 1038,
+      "salCode": "21814",
+      "salName": "Mount Toolebewong"
+    },
+    "mount-waverley": {
+      "decile": 10,
+      "score": 1092,
+      "salCode": "21816",
+      "salName": "Mount Waverley"
+    },
+    "mulgrave": {
+      "decile": 9,
+      "score": 1043,
+      "salCode": "21827",
+      "salName": "Mulgrave (Vic.)"
+    },
+    "murrumbeena": {
+      "decile": 10,
+      "score": 1096,
+      "salCode": "21849",
+      "salName": "Murrumbeena"
+    },
+    "nangana": {
+      "decile": 9,
+      "score": 1043,
+      "salCode": "21872",
+      "salName": "Nangana"
+    },
+    "nar-nar-goon": {
+      "decile": 4,
+      "score": 962,
+      "salCode": "21878",
+      "salName": "Nar Nar Goon"
+    },
+    "nar-nar-goon-north": {
+      "decile": 8,
+      "score": 1037,
+      "salCode": "21879",
+      "salName": "Nar Nar Goon North"
+    },
+    "narre-warren": {
+      "decile": 4,
+      "score": 962,
+      "salCode": "21893",
+      "salName": "Narre Warren"
+    },
+    "narre-warren-east": {
+      "decile": 10,
+      "score": 1083,
+      "salCode": "21894",
+      "salName": "Narre Warren East"
+    },
+    "narre-warren-north": {
+      "decile": 9,
+      "score": 1061,
+      "salCode": "21895",
+      "salName": "Narre Warren North"
+    },
+    "narre-warren-south": {
+      "decile": 6,
+      "score": 993,
+      "salCode": "21896",
+      "salName": "Narre Warren South"
+    },
+    "newport": {
+      "decile": 10,
+      "score": 1107,
+      "salCode": "21934",
+      "salName": "Newport (Vic.)"
+    },
+    "niddrie": {
+      "decile": 9,
+      "score": 1066,
+      "salCode": "21942",
+      "salName": "Niddrie"
+    },
+    "noble-park": {
+      "decile": 2,
+      "score": 901,
+      "salCode": "21952",
+      "salName": "Noble Park"
+    },
+    "noble-park-north": {
+      "decile": 3,
+      "score": 936,
+      "salCode": "21953",
+      "salName": "Noble Park North"
+    },
+    "north-melbourne": {
+      "decile": 9,
+      "score": 1054,
+      "salCode": "21966",
+      "salName": "North Melbourne"
+    },
+    "north-warrandyte": {
+      "decile": 10,
+      "score": 1119,
+      "salCode": "21969",
+      "salName": "North Warrandyte"
+    },
+    "northcote": {
+      "decile": 10,
+      "score": 1117,
+      "salCode": "21971",
+      "salName": "Northcote"
+    },
+    "notting-hill": {
+      "decile": 9,
+      "score": 1059,
+      "salCode": "21974",
+      "salName": "Notting Hill"
+    },
+    "nunawading": {
+      "decile": 9,
+      "score": 1059,
+      "salCode": "21985",
+      "salName": "Nunawading"
+    },
+    "nutfield": {
+      "decile": 9,
+      "score": 1054,
+      "salCode": "21991",
+      "salName": "Nutfield"
+    },
+    "nyora": {
+      "decile": 5,
+      "score": 981,
+      "salCode": "21996",
+      "salName": "Nyora (Vic.)"
+    },
+    "oak-park": {
+      "decile": 9,
+      "score": 1068,
+      "salCode": "21998",
+      "salName": "Oak Park"
+    },
+    "oaklands-junction": {
+      "decile": 8,
+      "score": 1038,
+      "salCode": "21999",
+      "salName": "Oaklands Junction"
+    },
+    "oakleigh": {
+      "decile": 9,
+      "score": 1061,
+      "salCode": "22000",
+      "salName": "Oakleigh"
+    },
+    "oakleigh-east": {
+      "decile": 9,
+      "score": 1052,
+      "salCode": "22001",
+      "salName": "Oakleigh East"
+    },
+    "oakleigh-south": {
+      "decile": 8,
+      "score": 1038,
+      "salCode": "22002",
+      "salName": "Oakleigh South"
+    },
+    "officer": {
+      "decile": 8,
+      "score": 1034,
+      "salCode": "22006",
+      "salName": "Officer"
+    },
+    "officer-south": {
+      "decile": 9,
+      "score": 1067,
+      "salCode": "22007",
+      "salName": "Officer South"
+    },
+    "olinda": {
+      "decile": 9,
+      "score": 1062,
+      "salCode": "22009",
+      "salName": "Olinda (Vic.)"
+    },
+    "ormond": {
+      "decile": 10,
+      "score": 1095,
+      "salCode": "22016",
+      "salName": "Ormond"
+    },
+    "pakenham": {
+      "decile": 4,
+      "score": 958,
+      "salCode": "22027",
+      "salName": "Pakenham"
+    },
+    "pakenham-south": {
+      "decile": 5,
+      "score": 978,
+      "salCode": "22028",
+      "salName": "Pakenham South"
+    },
+    "pakenham-upper": {
+      "decile": 10,
+      "score": 1073,
+      "salCode": "22029",
+      "salName": "Pakenham Upper"
+    },
+    "panton-hill": {
+      "decile": 10,
+      "score": 1088,
+      "salCode": "22032",
+      "salName": "Panton Hill"
+    },
+    "park-orchards": {
+      "decile": 10,
+      "score": 1130,
+      "salCode": "22036",
+      "salName": "Park Orchards"
+    },
+    "parkdale": {
+      "decile": 10,
+      "score": 1090,
+      "salCode": "22037",
+      "salName": "Parkdale"
+    },
+    "parkville": {
+      "decile": 10,
+      "score": 1102,
+      "salCode": "22038",
+      "salName": "Parkville (Vic.)"
+    },
+    "parwan": {
+      "decile": 5,
+      "score": 970,
+      "salCode": "22039",
+      "salName": "Parwan"
+    },
+    "pascoe-vale": {
+      "decile": 9,
+      "score": 1051,
+      "salCode": "22041",
+      "salName": "Pascoe Vale"
+    },
+    "pascoe-vale-south": {
+      "decile": 10,
+      "score": 1076,
+      "salCode": "22042",
+      "salName": "Pascoe Vale South"
+    },
+    "patterson-lakes": {
+      "decile": 9,
+      "score": 1042,
+      "salCode": "22047",
+      "salName": "Patterson Lakes"
+    },
+    "pearcedale": {
+      "decile": 7,
+      "score": 1009,
+      "salCode": "22050",
+      "salName": "Pearcedale"
+    },
+    "plenty": {
+      "decile": 10,
+      "score": 1118,
+      "salCode": "22084",
+      "salName": "Plenty (Vic.)"
+    },
+    "plumpton": {
+      "decile": 4,
+      "score": 969,
+      "salCode": "22085",
+      "salName": "Plumpton (Vic.)"
+    },
+    "point-cook": {
+      "decile": 9,
+      "score": 1066,
+      "salCode": "22086",
+      "salName": "Point Cook"
+    },
+    "point-leo": {
+      "decile": 9,
+      "score": 1055,
+      "salCode": "22087",
+      "salName": "Point Leo"
+    },
+    "port-melbourne": {
+      "decile": 10,
+      "score": 1112,
+      "salCode": "22107",
+      "salName": "Port Melbourne"
+    },
+    "portsea": {
+      "decile": 10,
+      "score": 1136,
+      "salCode": "22113",
+      "salName": "Portsea"
+    },
+    "powelltown": {
+      "decile": 1,
+      "score": 866,
+      "salCode": "22115",
+      "salName": "Powelltown"
+    },
+    "prahran": {
+      "decile": 10,
+      "score": 1129,
+      "salCode": "22118",
+      "salName": "Prahran"
+    },
+    "preston": {
+      "decile": 8,
+      "score": 1040,
+      "salCode": "22121",
+      "salName": "Preston (Vic.)"
+    },
+    "princes-hill": {
+      "decile": 10,
+      "score": 1103,
+      "salCode": "22122",
+      "salName": "Princes Hill"
+    },
+    "red-hill": {
+      "decile": 10,
+      "score": 1079,
+      "salCode": "22148",
+      "salName": "Red Hill (Vic.)"
+    },
+    "red-hill-south": {
+      "decile": 10,
+      "score": 1109,
+      "salCode": "22149",
+      "salName": "Red Hill South"
+    },
+    "reefton": {
+      "decile": 2,
+      "score": 893,
+      "salCode": "22159",
+      "salName": "Reefton (Vic.)"
+    },
+    "research": {
+      "decile": 10,
+      "score": 1107,
+      "salCode": "22160",
+      "salName": "Research"
+    },
+    "reservoir": {
+      "decile": 6,
+      "score": 988,
+      "salCode": "22161",
+      "salName": "Reservoir (Vic.)"
+    },
+    "richmond": {
+      "decile": 10,
+      "score": 1104,
+      "salCode": "22170",
+      "salName": "Richmond (Vic.)"
+    },
+    "ringwood": {
+      "decile": 7,
+      "score": 1022,
+      "salCode": "22174",
+      "salName": "Ringwood (Vic.)"
+    },
+    "ringwood-east": {
+      "decile": 8,
+      "score": 1033,
+      "salCode": "22175",
+      "salName": "Ringwood East"
+    },
+    "ringwood-north": {
+      "decile": 10,
+      "score": 1086,
+      "salCode": "22176",
+      "salName": "Ringwood North"
+    },
+    "ripponlea": {
+      "decile": 10,
+      "score": 1102,
+      "salCode": "22179",
+      "salName": "Ripponlea"
+    },
+    "rockbank": {
+      "decile": 5,
+      "score": 978,
+      "salCode": "22186",
+      "salName": "Rockbank"
+    },
+    "rosanna": {
+      "decile": 10,
+      "score": 1093,
+      "salCode": "22194",
+      "salName": "Rosanna"
+    },
+    "rosebud": {
+      "decile": 3,
+      "score": 945,
+      "salCode": "22198",
+      "salName": "Rosebud"
+    },
+    "rowville": {
+      "decile": 9,
+      "score": 1056,
+      "salCode": "22207",
+      "salName": "Rowville"
+    },
+    "roxburgh-park": {
+      "decile": 2,
+      "score": 907,
+      "salCode": "22208",
+      "salName": "Roxburgh Park"
+    },
+    "rye": {
+      "decile": 6,
+      "score": 994,
+      "salCode": "22220",
+      "salName": "Rye"
+    },
+    "rythdale": {
+      "decile": 5,
+      "score": 978,
+      "salCode": "22221",
+      "salName": "Rythdale"
+    },
+    "safety-beach": {
+      "decile": 7,
+      "score": 1013,
+      "salCode": "22222",
+      "salName": "Safety Beach (Vic.)"
+    },
+    "sandhurst": {
+      "decile": 10,
+      "score": 1105,
+      "salCode": "22232",
+      "salName": "Sandhurst"
+    },
+    "sandringham": {
+      "decile": 10,
+      "score": 1122,
+      "salCode": "22234",
+      "salName": "Sandringham (Vic.)"
+    },
+    "sassafras": {
+      "decile": 10,
+      "score": 1074,
+      "salCode": "22239",
+      "salName": "Sassafras (Vic.)"
+    },
+    "scoresby": {
+      "decile": 8,
+      "score": 1026,
+      "salCode": "22242",
+      "salName": "Scoresby"
+    },
+    "seabrook": {
+      "decile": 7,
+      "score": 1006,
+      "salCode": "22247",
+      "salName": "Seabrook"
+    },
+    "seaford": {
+      "decile": 5,
+      "score": 979,
+      "salCode": "22249",
+      "salName": "Seaford (Vic.)"
+    },
+    "seaholme": {
+      "decile": 9,
+      "score": 1061,
+      "salCode": "22250",
+      "salName": "Seaholme"
+    },
+    "seddon": {
+      "decile": 10,
+      "score": 1109,
+      "salCode": "22256",
+      "salName": "Seddon (Vic.)"
+    },
+    "selby": {
+      "decile": 9,
+      "score": 1053,
+      "salCode": "22258",
+      "salName": "Selby"
+    },
+    "seville": {
+      "decile": 7,
+      "score": 1016,
+      "salCode": "22263",
+      "salName": "Seville"
+    },
+    "seville-east": {
+      "decile": 7,
+      "score": 1006,
+      "salCode": "22264",
+      "salName": "Seville East"
+    },
+    "sherbrooke": {
+      "decile": 10,
+      "score": 1101,
+      "salCode": "22278",
+      "salName": "Sherbrooke"
+    },
+    "shoreham": {
+      "decile": 10,
+      "score": 1119,
+      "salCode": "22279",
+      "salName": "Shoreham"
+    },
+    "silvan": {
+      "decile": 8,
+      "score": 1041,
+      "salCode": "22281",
+      "salName": "Silvan"
+    },
+    "skye": {
+      "decile": 5,
+      "score": 979,
+      "salCode": "22291",
+      "salName": "Skye (Vic.)"
+    },
+    "smiths-gully": {
+      "decile": 10,
+      "score": 1105,
+      "salCode": "22295",
+      "salName": "Smiths Gully"
+    },
+    "somers": {
+      "decile": 9,
+      "score": 1071,
+      "salCode": "22303",
+      "salName": "Somers"
+    },
+    "somerville": {
+      "decile": 6,
+      "score": 1000,
+      "salCode": "22305",
+      "salName": "Somerville (Vic.)"
+    },
+    "sorrento": {
+      "decile": 10,
+      "score": 1099,
+      "salCode": "22306",
+      "salName": "Sorrento (Vic.)"
+    },
+    "south-kingsville": {
+      "decile": 10,
+      "score": 1086,
+      "salCode": "22309",
+      "salName": "South Kingsville"
+    },
+    "south-melbourne": {
+      "decile": 10,
+      "score": 1093,
+      "salCode": "22310",
+      "salName": "South Melbourne"
+    },
+    "south-morang": {
+      "decile": 7,
+      "score": 1015,
+      "salCode": "22311",
+      "salName": "South Morang"
+    },
+    "south-wharf": {
+      "decile": 10,
+      "score": 1132,
+      "salCode": "22313",
+      "salName": "South Wharf"
+    },
+    "south-yarra": {
+      "decile": 10,
+      "score": 1124,
+      "salCode": "22314",
+      "salName": "South Yarra"
+    },
+    "southbank": {
+      "decile": 10,
+      "score": 1106,
+      "salCode": "22315",
+      "salName": "Southbank"
+    },
+    "spotswood": {
+      "decile": 10,
+      "score": 1095,
+      "salCode": "22319",
+      "salName": "Spotswood"
+    },
+    "springvale": {
+      "decile": 2,
+      "score": 900,
+      "salCode": "22328",
+      "salName": "Springvale (Vic.)"
+    },
+    "springvale-south": {
+      "decile": 1,
+      "score": 877,
+      "salCode": "22329",
+      "salName": "Springvale South"
+    },
+    "st-albans": {
+      "decile": 1,
+      "score": 866,
+      "salCode": "22330",
+      "salName": "St Albans (Vic.)"
+    },
+    "st-andrews": {
+      "decile": 9,
+      "score": 1052,
+      "salCode": "22332",
+      "salName": "St Andrews (Vic.)"
+    },
+    "st-andrews-beach": {
+      "decile": 9,
+      "score": 1048,
+      "salCode": "22333",
+      "salName": "St Andrews Beach"
+    },
+    "st-helena": {
+      "decile": 9,
+      "score": 1066,
+      "salCode": "22339",
+      "salName": "St Helena"
+    },
+    "st-kilda": {
+      "decile": 10,
+      "score": 1083,
+      "salCode": "22343",
+      "salName": "St Kilda (Vic.)"
+    },
+    "st-kilda-east": {
+      "decile": 10,
+      "score": 1103,
+      "salCode": "22344",
+      "salName": "St Kilda East"
+    },
+    "st-kilda-west": {
+      "decile": 10,
+      "score": 1114,
+      "salCode": "22345",
+      "salName": "St Kilda West"
+    },
+    "steels-creek": {
+      "decile": 9,
+      "score": 1053,
+      "salCode": "22355",
+      "salName": "Steels Creek"
+    },
+    "strathewen": {
+      "decile": 9,
+      "score": 1057,
+      "salCode": "22375",
+      "salName": "Strathewen"
+    },
+    "strathmore": {
+      "decile": 10,
+      "score": 1106,
+      "salCode": "22380",
+      "salName": "Strathmore (Vic.)"
+    },
+    "strathmore-heights": {
+      "decile": 9,
+      "score": 1042,
+      "salCode": "22381",
+      "salName": "Strathmore Heights"
+    },
+    "strathtulloh": {
+      "decile": 8,
+      "score": 1024,
+      "salCode": "22382",
+      "salName": "Strathtulloh"
+    },
+    "sunbury": {
+      "decile": 6,
+      "score": 1000,
+      "salCode": "22391",
+      "salName": "Sunbury"
+    },
+    "sunshine": {
+      "decile": 4,
+      "score": 957,
+      "salCode": "22395",
+      "salName": "Sunshine (Vic.)"
+    },
+    "sunshine-north": {
+      "decile": 2,
+      "score": 904,
+      "salCode": "22396",
+      "salName": "Sunshine North"
+    },
+    "sunshine-west": {
+      "decile": 2,
+      "score": 906,
+      "salCode": "22397",
+      "salName": "Sunshine West"
+    },
+    "surrey-hills": {
+      "decile": 10,
+      "score": 1138,
+      "salCode": "22399",
+      "salName": "Surrey Hills"
+    },
+    "sydenham": {
+      "decile": 5,
+      "score": 970,
+      "salCode": "22414",
+      "salName": "Sydenham (Vic.)"
+    },
+    "tarneit": {
+      "decile": 7,
+      "score": 1010,
+      "salCode": "22451",
+      "salName": "Tarneit"
+    },
+    "tarrawarra": {
+      "decile": 9,
+      "score": 1058,
+      "salCode": "22457",
+      "salName": "Tarrawarra"
+    },
+    "taylors-hill": {
+      "decile": 8,
+      "score": 1025,
+      "salCode": "22473",
+      "salName": "Taylors Hill"
+    },
+    "taylors-lakes": {
+      "decile": 8,
+      "score": 1024,
+      "salCode": "22474",
+      "salName": "Taylors Lakes"
+    },
+    "tecoma": {
+      "decile": 8,
+      "score": 1041,
+      "salCode": "22476",
+      "salName": "Tecoma"
+    },
+    "templestowe": {
+      "decile": 10,
+      "score": 1094,
+      "salCode": "22483",
+      "salName": "Templestowe"
+    },
+    "templestowe-lower": {
+      "decile": 9,
+      "score": 1071,
+      "salCode": "22484",
+      "salName": "Templestowe Lower"
+    },
+    "the-basin": {
+      "decile": 8,
+      "score": 1024,
+      "salCode": "22496",
+      "salName": "The Basin (Vic.)"
+    },
+    "the-patch": {
+      "decile": 9,
+      "score": 1067,
+      "salCode": "22501",
+      "salName": "The Patch"
+    },
+    "thomastown": {
+      "decile": 2,
+      "score": 900,
+      "salCode": "22504",
+      "salName": "Thomastown"
+    },
+    "thornbury": {
+      "decile": 10,
+      "score": 1083,
+      "salCode": "22508",
+      "salName": "Thornbury"
+    },
+    "thornhill-park": {
+      "decile": 7,
+      "score": 1010,
+      "salCode": "22509",
+      "salName": "Thornhill Park"
+    },
+    "three-bridges": {
+      "decile": 5,
+      "score": 976,
+      "salCode": "22514",
+      "salName": "Three Bridges"
+    },
+    "tonimbuk": {
+      "decile": 9,
+      "score": 1052,
+      "salCode": "22531",
+      "salName": "Tonimbuk"
+    },
+    "toolangi": {
+      "decile": 7,
+      "score": 1004,
+      "salCode": "22536",
+      "salName": "Toolangi"
+    },
+    "toolern-vale": {
+      "decile": 6,
+      "score": 998,
+      "salCode": "22537",
+      "salName": "Toolern Vale"
+    },
+    "tooradin": {
+      "decile": 5,
+      "score": 983,
+      "salCode": "22546",
+      "salName": "Tooradin"
+    },
+    "toorak": {
+      "decile": 10,
+      "score": 1150,
+      "salCode": "22547",
+      "salName": "Toorak"
+    },
+    "tootgarook": {
+      "decile": 3,
+      "score": 946,
+      "salCode": "22550",
+      "salName": "Tootgarook"
+    },
+    "travancore": {
+      "decile": 9,
+      "score": 1070,
+      "salCode": "22572",
+      "salName": "Travancore"
+    },
+    "tremont": {
+      "decile": 10,
+      "score": 1102,
+      "salCode": "22576",
+      "salName": "Tremont"
+    },
+    "truganina": {
+      "decile": 7,
+      "score": 1020,
+      "salCode": "22582",
+      "salName": "Truganina"
+    },
+    "tuerong": {
+      "decile": 10,
+      "score": 1088,
+      "salCode": "22584",
+      "salName": "Tuerong"
+    },
+    "tullamarine": {
+      "decile": 4,
+      "score": 952,
+      "salCode": "22586",
+      "salName": "Tullamarine"
+    },
+    "tyabb": {
+      "decile": 6,
+      "score": 1001,
+      "salCode": "22594",
+      "salName": "Tyabb"
+    },
+    "tynong": {
+      "decile": 6,
+      "score": 989,
+      "salCode": "22598",
+      "salName": "Tynong"
+    },
+    "tynong-north": {
+      "decile": 8,
+      "score": 1041,
+      "salCode": "22599",
+      "salName": "Tynong North"
+    },
+    "upper-ferntree-gully": {
+      "decile": 8,
+      "score": 1027,
+      "salCode": "22614",
+      "salName": "Upper Ferntree Gully"
+    },
+    "upwey": {
+      "decile": 9,
+      "score": 1052,
+      "salCode": "22620",
+      "salName": "Upwey"
+    },
+    "vermont": {
+      "decile": 9,
+      "score": 1071,
+      "salCode": "22627",
+      "salName": "Vermont"
+    },
+    "vermont-south": {
+      "decile": 10,
+      "score": 1073,
+      "salCode": "22628",
+      "salName": "Vermont South"
+    },
+    "vervale": {
+      "decile": 6,
+      "score": 1001,
+      "salCode": "22629",
+      "salName": "Vervale"
+    },
+    "viewbank": {
+      "decile": 10,
+      "score": 1077,
+      "salCode": "22633",
+      "salName": "Viewbank"
+    },
+    "wandin-east": {
+      "decile": 8,
+      "score": 1038,
+      "salCode": "22672",
+      "salName": "Wandin East"
+    },
+    "wandin-north": {
+      "decile": 7,
+      "score": 1007,
+      "salCode": "22673",
+      "salName": "Wandin North"
+    },
+    "wantirna": {
+      "decile": 9,
+      "score": 1045,
+      "salCode": "22685",
+      "salName": "Wantirna"
+    },
+    "wantirna-south": {
+      "decile": 9,
+      "score": 1057,
+      "salCode": "22686",
+      "salName": "Wantirna South"
+    },
+    "warburton": {
+      "decile": 3,
+      "score": 946,
+      "salCode": "22689",
+      "salName": "Warburton (Vic.)"
+    },
+    "warneet": {
+      "decile": 4,
+      "score": 958,
+      "salCode": "22695",
+      "salName": "Warneet"
+    },
+    "warrandyte": {
+      "decile": 10,
+      "score": 1110,
+      "salCode": "22702",
+      "salName": "Warrandyte"
+    },
+    "warrandyte-south": {
+      "decile": 10,
+      "score": 1129,
+      "salCode": "22703",
+      "salName": "Warrandyte South"
+    },
+    "warranwood": {
+      "decile": 10,
+      "score": 1097,
+      "salCode": "22704",
+      "salName": "Warranwood"
+    },
+    "waterways": {
+      "decile": 10,
+      "score": 1123,
+      "salCode": "22720",
+      "salName": "Waterways"
+    },
+    "watsonia": {
+      "decile": 8,
+      "score": 1027,
+      "salCode": "22721",
+      "salName": "Watsonia"
+    },
+    "watsonia-north": {
+      "decile": 9,
+      "score": 1046,
+      "salCode": "22722",
+      "salName": "Watsonia North"
+    },
+    "watsons-creek": {
+      "decile": 10,
+      "score": 1091,
+      "salCode": "22723",
+      "salName": "Watsons Creek (Vic.)"
+    },
+    "wattle-glen": {
+      "decile": 9,
+      "score": 1052,
+      "salCode": "22727",
+      "salName": "Wattle Glen"
+    },
+    "weir-views": {
+      "decile": 3,
+      "score": 937,
+      "salCode": "22740",
+      "salName": "Weir Views"
+    },
+    "werribee": {
+      "decile": 3,
+      "score": 951,
+      "salCode": "22750",
+      "salName": "Werribee"
+    },
+    "werribee-south": {
+      "decile": 6,
+      "score": 995,
+      "salCode": "22751",
+      "salName": "Werribee South"
+    },
+    "wesburn": {
+      "decile": 4,
+      "score": 953,
+      "salCode": "22753",
+      "salName": "Wesburn"
+    },
+    "west-footscray": {
+      "decile": 9,
+      "score": 1046,
+      "salCode": "22756",
+      "salName": "West Footscray"
+    },
+    "west-melbourne": {
+      "decile": 10,
+      "score": 1100,
+      "salCode": "22757",
+      "salName": "West Melbourne"
+    },
+    "westmeadows": {
+      "decile": 3,
+      "score": 944,
+      "salCode": "22761",
+      "salName": "Westmeadows"
+    },
+    "wheelers-hill": {
+      "decile": 10,
+      "score": 1080,
+      "salCode": "22766",
+      "salName": "Wheelers Hill"
+    },
+    "whittlesea": {
+      "decile": 5,
+      "score": 972,
+      "salCode": "22775",
+      "salName": "Whittlesea"
+    },
+    "wildwood": {
+      "decile": 8,
+      "score": 1041,
+      "salCode": "22784",
+      "salName": "Wildwood"
+    },
+    "williams-landing": {
+      "decile": 10,
+      "score": 1080,
+      "salCode": "22791",
+      "salName": "Williams Landing"
+    },
+    "williamstown": {
+      "decile": 10,
+      "score": 1107,
+      "salCode": "22792",
+      "salName": "Williamstown (Vic.)"
+    },
+    "williamstown-north": {
+      "decile": 9,
+      "score": 1044,
+      "salCode": "22793",
+      "salName": "Williamstown North"
+    },
+    "windsor": {
+      "decile": 10,
+      "score": 1111,
+      "salCode": "22805",
+      "salName": "Windsor (Vic.)"
+    },
+    "wollert": {
+      "decile": 6,
+      "score": 1002,
+      "salCode": "22820",
+      "salName": "Wollert"
+    },
+    "wonga-park": {
+      "decile": 10,
+      "score": 1103,
+      "salCode": "22825",
+      "salName": "Wonga Park"
+    },
+    "woodstock": {
+      "decile": 6,
+      "score": 992,
+      "salCode": "22843",
+      "salName": "Woodstock (Vic.)"
+    },
+    "woori-yallock": {
+      "decile": 3,
+      "score": 951,
+      "salCode": "22857",
+      "salName": "Woori Yallock"
+    },
+    "wyndham-vale": {
+      "decile": 4,
+      "score": 956,
+      "salCode": "22883",
+      "salName": "Wyndham Vale"
+    },
+    "yallambie": {
+      "decile": 10,
+      "score": 1076,
+      "salCode": "22892",
+      "salName": "Yallambie"
+    },
+    "yan-yean": {
+      "decile": 9,
+      "score": 1049,
+      "salCode": "22898",
+      "salName": "Yan Yean"
+    },
+    "yannathan": {
+      "decile": 7,
+      "score": 1011,
+      "salCode": "22906",
+      "salName": "Yannathan"
+    },
+    "yarra-glen": {
+      "decile": 8,
+      "score": 1028,
+      "salCode": "22910",
+      "salName": "Yarra Glen"
+    },
+    "yarra-junction": {
+      "decile": 3,
+      "score": 944,
+      "salCode": "22911",
+      "salName": "Yarra Junction"
+    },
+    "yarrambat": {
+      "decile": 10,
+      "score": 1083,
+      "salCode": "22916",
+      "salName": "Yarrambat"
+    },
+    "yarraville": {
+      "decile": 10,
+      "score": 1109,
+      "salCode": "22917",
+      "salName": "Yarraville"
+    },
+    "yellingbo": {
+      "decile": 8,
+      "score": 1039,
+      "salCode": "22925",
+      "salName": "Yellingbo"
+    },
+    "yering": {
+      "decile": 9,
+      "score": 1069,
+      "salCode": "22930",
+      "salName": "Yering"
+    },
+    "yuroke": {
+      "decile": 5,
+      "score": 981,
+      "salCode": "22941",
+      "salName": "Yuroke"
+    }
+  }
+}
