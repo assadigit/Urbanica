@@ -30,8 +30,8 @@ Three phases, in order:
 
 ## C. Preservation result
 
-- **Full commit SHA (the branch tip, all gates green):** `2972b81c` — see the CI record; the layer commit is `9f2b55c24710d05a54090099882ba13ab8e9cb1e`, the finalization-report and evidence commit `d1e96ce9bdb378d2ee2fbb4ec375fba1d6f79273`, the e2e gate fix `2972b81c` (this report's update rides the same branch)
-- **Short commit SHA:** `2972b81c`
+- **Full commit SHA (the branch tip, all gates green):** `1ce33ab1cd5f69c790e7dddc7087d331059d13b9` — the ladder: `9f2b55c2` the layer · `d1e96ce9` the finalization report + recon evidence · `2972b81c` the e2e gate fix · `ebdd5d34` the CI-record close-out · `1ce33ab1` the close-out addendum. CI green at every head (6/6: lint/test/build/lane-check + Chromium/Firefox/WebKit; the budget and deploy jobs run on main only, skipped pre-merge by design). This final ladder update rides the branch after them.
+- **Short commit SHA:** `1ce33ab1`
 - **Branch:** `feature/round4-newcomer-layer` (based on `main` at `20de4e38`, the branch base verified at close)
 - **Remote repository and branch:** `github.com/assadigit/Urbanica` → `feature/round4-newcomer-layer` (PR #116 → `main`)
 - **Remote verification:** local HEAD and `origin/feature/round4-newcomer-layer` compared after every push (matching SHAs); the branch and its three preserved siblings confirmed present on the remote via `git ls-remote`
