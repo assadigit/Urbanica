@@ -214,16 +214,21 @@ export const afterSteps = (base: Composed, steps: number): Composed => ({
 });
 
 /**
- * Opens the overlay layer control's disclosure (Agent C's LayerControl is a
- * real <button aria-expanded> that defaults collapsed on the compact panel
+ * Opens the map legend's disclosure (the floating map-legend is a real
+ * <button aria-expanded> that defaults collapsed on the compact panel
  * — every window ≤ 880 px tall, which includes the 1280×800 desktop — and
  * on phones; its checkbox rows are in the DOM but `hidden`, so getByRole
- * excludes them). Public interface only: the button's accessible name
- * "Map layers" (`layers.title`). Idempotent — a click only when collapsed.
+ * excludes them). Public interface only: the map-legend testid and the
+ * toggle's accessible name "Map key" (`scope.legendLabel`) — the same
+ * selector main's suites use, so the merged wording cannot drift again
+ * (the release merge briefly renamed this toggle "Map layers", which
+ * broke main's socio-economic gate). Idempotent — a click only when
+ * collapsed.
  */
 export const expandLayerControl = async (page: Page) => {
-  const toggle = page.getByRole("button", { name: "Map layers" });
-  await expect(toggle, "the overlay layer control exists (CONTRACTS-DETAIL §9)").toHaveCount(1);
+  const legend = page.getByTestId("map-legend");
+  const toggle = legend.getByRole("button", { name: /Map key/ });
+  await expect(toggle, "the map legend exists (CONTRACTS-DETAIL §9, map-legend)").toHaveCount(1);
   if ((await toggle.getAttribute("aria-expanded")) === "false") {
     await toggle.click();
   }
