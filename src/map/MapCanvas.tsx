@@ -19,6 +19,7 @@
  */
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { loadLandUse, useLandUseLayer, type LandUseData } from "../features/landUse";
 import { loadSeifa, useSeifaLayer, type SeifaData } from "../features/seifa";
 import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
@@ -117,11 +118,27 @@ export default function MapCanvas({
 		};
 	}, [seifaOn, seifa]);
 
+	/* Land-use character choropleth: likewise off by default and
+	   mutually exclusive with the socio-economic profile. */
+	const landUseOn = useLandUseLayer((s) => s.on);
+	const [landUse, setLandUse] = useState<LandUseData | null>(null);
+	useEffect(() => {
+		if (!landUseOn || landUse !== null) return;
+		let live = true;
+		loadLandUse().then((file) => {
+			if (live) setLandUse(file);
+		});
+		return () => {
+			live = false;
+		};
+	}, [landUseOn, landUse]);
+
 	const style = buildStyle(data, {
 		busRoutes,
 		// the picked council's stroke widths step down on narrow screens
 		phone: isPhone(),
 		seifa: seifaOn ? seifa : null,
+		landUse: landUseOn ? landUse : null,
 	});
 
 	const setCursor = (id: string | null): void => {

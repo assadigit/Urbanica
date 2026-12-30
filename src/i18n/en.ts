@@ -101,7 +101,7 @@ export const en = {
 	"seifa.howToRead":
 		"Based on income, education, occupation and housing in the 2021 Census (ABS SEIFA IRSAD). The grade summarises that full profile — the “income” wording is shorthand, not income alone. It is relative to Australian suburbs and localities: decile 10 is the most advantaged tenth, decile 1 the least. It describes the area overall, not individual residents.",
 	"seifa.sourceLine": "Source: ABS SEIFA 2021 (IRSAD), CC BY 4.0",
-	"legend.group.seifa": "Socio-economic profile, 2021",
+	"legend.group.areaCharacter": "Area character",
 	"legend.seifa.highest": "Upper-income · deciles 9–10",
 	"legend.seifa.upperMiddle": "Upper-middle-income · 7–8",
 	"legend.seifa.middle": "Middle-income · 5–6",
@@ -111,6 +111,36 @@ export const en = {
 	"legend.seifa.note": "Relative to Australian suburbs · ABS SEIFA IRSAD",
 	"credits.seifa":
 		"Socio-economic profile: ABS Socio-Economic Indexes for Areas (SEIFA) 2021, Index of Relative Socio-economic Advantage and Disadvantage by suburb and locality, © Australian Bureau of Statistics, CC BY 4.0",
+	/* Land-use character: Vicmap Planning zone area shares by suburb.
+	   Planning zones are permitted use, not observed use; the row is a
+	   composition bar, never stars. {date} is the retrieval date. */
+	"landUse.label": "Land-use character",
+	"landUse.mostly": "Mostly {category}",
+	"landUse.largely": "Largely {category}",
+	"landUse.mixed": "Mixed",
+	"landUse.category.residential": "Residential",
+	"landUse.category.commercial": "Commercial",
+	"landUse.category.green": "Green",
+	"landUse.category.industrial": "Industrial",
+	"landUse.category.rural": "Rural",
+	"landUse.category.other": "Other",
+	"landUse.share": "{category} {share}%",
+	"landUse.aria": "Land-use character: {label}. {shares}",
+	"landUse.notAvailable": "Not available",
+	"landUse.infoLabel": "About the land-use character",
+	"landUse.howToRead":
+		"Planning zones show what use is permitted, not what is there now. Shares are of the suburb’s area in Vicmap Planning zones, updated weekly and retrieved {date}. Mixed-use and precinct zones count half residential, half commercial. “Mostly” means at least half the suburb is one use; “Largely” means at least 35% and well ahead of the next use; otherwise “Mixed”. Other includes public and special uses, future urban land, transport corridors, water and unzoned land.",
+	"landUse.sourceLine": "Source: Vicmap Planning — Planning Scheme Zone Polygon, CC BY 4.0",
+	"legend.landUse.residential": "Mostly residential",
+	"legend.landUse.commercial": "Mostly commercial",
+	"legend.landUse.green": "Mostly green",
+	"legend.landUse.mixed": "Mixed",
+	"legend.landUse.industrial": "Industrial",
+	"legend.landUse.rural": "Rural",
+	"legend.landUse.other": "Mostly other",
+	"legend.landUse.note": "Planning zones · Vicmap",
+	"credits.landUse":
+		"Land-use character: Vicmap Planning — Planning Scheme Zone Polygon, © The State of Victoria, Department of Transport and Planning 2026, CC BY 4.0. Shares are planning-zone area within each suburb; zones show permitted use, not observed use.",
 	"content.placeholder": "Coming later",
 	"content.draftNote": "Not yet checked",
 	"content.sourceLabel": "Source",

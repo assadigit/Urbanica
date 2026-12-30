@@ -303,6 +303,19 @@ ABS SEIFA 2021 IRSAD web service (Suburbs and Localities): Victorian SAL rows
 joined to suburbIds by normalised name, two council-suffix overrides, suburbs
 with no ABS score listed as `missing` (533 of 546 covered at build time).
 
+## Land-use character
+
+`node scripts/data/build-land-use.mjs` builds `public/data/land-use.json`
+from Vicmap Planning PLAN_ZONE (CC BY 4.0, weekly): every zone polygon in
+the 31 metropolitan LGAs plus the Port of Melbourne scheme is mapped to a
+character category (the script fails on an unmapped zone code) and
+intersected with `suburbs.geojson` by mapshaper union in EPSG:7855.
+Mixed-use/precinct zones split 50/50 residential/commercial; unzoned land
+counts as other. The raw download caches in
+`node_modules/.cache/urbanica-land-use/` (`--use-cache` reuses it; a plain
+run re-downloads). Fetch Esri JSON, not GeoJSON: the service's GeoJSON
+conversion turns holes into filled parts for some polygons.
+
 ## Tests
 
 Data gates are split by lane, both run with `npm test` (vitest; no network,

@@ -48,7 +48,9 @@ import {
 	suburbsSource,
 	suburbsSourceId,
 } from "../layers/suburbs";
+import { landUseLayer } from "../layers/land-use";
 import { seifaLayer } from "../layers/socio-economic";
+import type { LandUseData } from "../features/landUse";
 import type { SeifaData } from "../features/seifa";
 import { transitLayers, transitSources } from "../layers/transit";
 import { waterLayers, waterSource, waterSourceId } from "../layers/water";
@@ -58,7 +60,12 @@ import { theme } from "./theme";
 /** The only interactive layers: hover, click and selection of localities. */
 export const interactiveLayerIds = [suburbsFillLayerId] as const;
 
-export type StyleOptions = { busRoutes?: boolean; phone?: boolean; seifa?: SeifaData | null };
+export type StyleOptions = {
+	busRoutes?: boolean;
+	phone?: boolean;
+	seifa?: SeifaData | null;
+	landUse?: LandUseData | null;
+};
 
 /** Sources of the style: only those whose data has arrived. */
 const sources = (data: MapData, busRoutes: boolean): StyleSpecification["sources"] => {
@@ -101,6 +108,7 @@ export function buildStyle(data: MapData, options: StyleOptions = {}): StyleSpec
 			...(data.parks ? parksLayers : []),
 			...(tiles ? detailLayers.parks(tiles) : []),
 			...(data.suburbs && options.seifa ? [seifaLayer(options.seifa)] : []),
+			...(data.suburbs && options.landUse ? [landUseLayer(options.landUse)] : []),
 			// the picked council's tint joins the land stack — below the
 			// locality hover/selection passes so those stay readable on it
 			...(data.lgas ? [lgasSelectedFillLayer] : []),

@@ -23,7 +23,7 @@ describe("Credits (CONTRACTS-DETAIL §11)", () => {
 		}
 		/* the GTFS line is its own paragraph, after the OpenStreetMap line */
 		const list = paragraphs(container);
-		expect(list).toHaveLength(8);
+		expect(list).toHaveLength(9);
 		expect(list[4]).toBe(en["credits.osm"]);
 		expect(list[5]).toBe(en["credits.gtfs"]);
 		expect(list[5]).toContain("Train, tram and bus lines");
@@ -50,6 +50,6 @@ describe("Credits (CONTRACTS-DETAIL §11)", () => {
 		expect(container.querySelector("[hidden]")).not.toBeNull();
 		fireEvent.click(toggle);
 		expect(toggle.getAttribute("aria-expanded")).toBe("true");
-		expect(paragraphs(container)).toHaveLength(8);
+		expect(paragraphs(container)).toHaveLength(9);
 	});
 });

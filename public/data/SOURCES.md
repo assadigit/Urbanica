@@ -19,6 +19,7 @@ Licence summaries; the licence text governs.
 | rent.json | Homes Victoria, Victorian Government (Department of Families, Fairness and Housing) | Moving annual median rent by suburb and town, June quarter 2026 (sheet "All properties"); the report groups suburbs, so each of the 110 Melbourne rows is matched to the map's suburbIds by one table — the suburb is named in the row, shares its postcode, or is adjacent (an estimate) — recorded in the PR that ships the file | CC BY 4.0 | https://www.dffh.vic.gov.au/moving-annual-median-rent-suburb-and-town-june-quarter-2026 |
 
 | seifa.json | Australian Bureau of Statistics | SEIFA 2021 Index of Relative Socio-economic Advantage and Disadvantage (IRSAD) decile and score by Suburb and Locality (SAL), via the ABS ArcGIS web service for the Digital Atlas of Australia; joined to suburbIds by normalised name with two council-suffix overrides (Bellfield, Hillside); 533 of 546 suburbs have a score, 13 listed as missing in the file | CC BY 4.0 | https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021 |
+| land-use.json | Department of Transport and Planning (Vicmap Planning), Victoria | Vicmap Planning — Planning Scheme Zone Polygon, PLAN_ZONE (31 metropolitan LGAs plus the Port of Melbourne scheme, lga_code 998), intersected with the suburb polygons at build time in EPSG:7855; zone codes grouped residential/commercial/green/industrial/rural/other, mixed-use and precinct zones (MUZ, PDZ, PRZ, CDZ) split 50/50 residential/commercial, unzoned land counted as other; retrieved 30 December 2026, service data last edited 26 December 2026, updated weekly; all 546 suburbs covered. Zones are permitted use, not observed use | CC BY 4.0 | https://discover.data.vic.gov.au/dataset/vicmap-planning-planning-scheme-zone-polygon |
 
 Attribution requested by the licences, shown in the app footer:
 
@@ -30,6 +31,7 @@ Attribution requested by the licences, shown in the app footer:
 - "Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning, Victoria 2026, CC BY 4.0."
 - "Median rent: Homes Victoria, Victorian Government (Moving annual median rent by suburb and town, June quarter 2026), CC BY 4.0"
 - "Socio-economic profile: ABS Socio-Economic Indexes for Areas (SEIFA) 2021, IRSAD by suburb and locality, © Australian Bureau of Statistics, CC BY 4.0"
+- "Land-use character: Vicmap Planning — Planning Scheme Zone Polygon, © The State of Victoria, Department of Transport and Planning 2026, CC BY 4.0. Shares are planning-zone area within each suburb; zones show permitted use, not observed use."
 - "CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary"
 
 Built by `scripts/data/` from these sources; knobs in `config/city.json`.
