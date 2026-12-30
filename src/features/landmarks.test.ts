@@ -116,12 +116,12 @@ describe("landmark helpers", () => {
 		expect(landmarkMatchTier(byId("melbourne-museum"), "carlton")).toBeNull();
 	});
 
-	it("illustrations grow from about 44 px at the overview to 88 px at street zoom", () => {
+	it("illustrations grow from about 44 px at the overview towards street zoom", () => {
 		expect(iconHeightForZoom(8.4)).toBe(44);
 		expect(iconHeightForZoom(10.5)).toBeGreaterThan(44);
 		expect(iconHeightForZoom(13)).toBeGreaterThan(iconHeightForZoom(10.5));
-		expect(iconHeightForZoom(15.5)).toBe(88);
-		expect(iconHeightForZoom(16)).toBe(88);
+		expect(iconHeightForZoom(15.5)).toBe(79);
+		expect(iconHeightForZoom(16)).toBe(82);
 	});
 });
 

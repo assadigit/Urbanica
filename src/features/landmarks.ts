@@ -99,8 +99,8 @@ export function iconHeightForZoom(zoom: number): number {
 	   project within about 30 px of each other there, so a bigger
 	   picture would cover whole council areas), growing to 88 px at
 	   street zoom where the picture sits on its own building. */
-	const height = 44 + (zoom - 8.5) * (44 / 7);
-	return Math.round(Math.min(88, Math.max(44, height)));
+	const height = 44 + (zoom - 8.5) * 5;
+	return Math.round(Math.min(84, Math.max(44, height)));
 }
 
 /**

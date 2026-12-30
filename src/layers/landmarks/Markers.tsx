@@ -8,7 +8,7 @@
  * Zoom tiers come from the data (`minZoom`): three landmarks at the
  * metropolitan overview, eleven from the locality band, all eighteen
  * at street zoom. The illustration grows with zoom (about 44 px at the
- * overview to about 88 px at street zoom, features/landmarks.ts).
+ * overview to about 80 px at street zoom, features/landmarks.ts).
  * Illustrations load only once their tier arrives, so the opening
  * view pays for three pictures, not eighteen.
  *
@@ -43,7 +43,7 @@ import { t } from "../../i18n";
 import { placeGreedy, rectAround, rectInsideViewport, type Candidate } from "../../map/labelPlacement";
 import { clearOwnLabels, LANDMARKS_OWNER, labelsOf, placeLabel, useOverlayUpdate } from "../../map/overlay";
 import { MARKERS_OWNER } from "../lgas/Labels";
-import { SUBURB_LABELS_OWNER } from "../suburbs/Labels";
+import { suburbNameRects } from "../suburbs/Labels";
 
 /** Breathing room around the illustration + label in the collision rectangle. */
 const RECT_PAD = 4;
@@ -53,7 +53,12 @@ const MARGIN = 90;
 /** The zoom tier whose illustrations may load: 0, 10.5 or 13 (the data's tiers). */
 const tierForZoom = (zoom: number): number => (zoom >= 13 ? 13 : zoom >= 10.5 ? 10.5 : 0);
 
-export default function LandmarkMarkers() {
+export default function LandmarkMarkers({
+	suburbs,
+}: {
+	/** for suburb-name rectangles the pictures step aside for */
+	suburbs?: Parameters<typeof suburbNameRects>[1] | null;
+}) {
 	const { current: map } = useMap();
 	const overlayOn = useOverlays((s) => s.overlays.landmarks);
 	const landmarks = useLandmarksData(overlayOn);
@@ -113,7 +118,12 @@ export default function LandmarkMarkers() {
 		   and centre names yield to landmarks
 		   at every zoom. */
 		const blocked =
-			zoom < 9.5 ? [] : [...labelsOf(MARKERS_OWNER), ...labelsOf(SUBURB_LABELS_OWNER)];
+			zoom < 9.5
+				? []
+				: [
+						...labelsOf(MARKERS_OWNER),
+						...(suburbs ? suburbNameRects(map, suburbs) : []),
+					];
 		const candidates: { landmark: Landmark; element: HTMLButtonElement; candidate: Candidate<string> }[] = [];
 		for (const landmark of landmarks) {
 			const element = elements.current.get(landmark.id);
@@ -147,7 +157,12 @@ export default function LandmarkMarkers() {
 				};
 				sizes.current.set(landmark.id, size);
 			}
-			const { w, h } = size;
+			/* The collision box is a little smaller than the button: the
+			   cut-outs have transparent corners, and a full-size box at
+			   city zoom suppresses suburb names the picture never
+			   actually covers. */
+			const w = size.w * 0.82;
+			const h = size.h * 0.88;
 			/* Displacement is capped in pixels: at the overview a whole
 			   icon-width step would move a landmark tens of kilometres
 			   into the wrong council area. */
@@ -221,7 +236,7 @@ export default function LandmarkMarkers() {
 			entry.element.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
 			placeLabel(LANDMARKS_OWNER, slot.rect);
 		}
-	}, [map, landmarks, overlayOn, openId]);
+	}, [map, landmarks, overlayOn, openId, suburbs]);
 
 	useOverlayUpdate(map, update);
 

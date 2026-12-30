@@ -301,7 +301,7 @@ export default function MapCanvas({
 			{/* the curated landmark illustrations run before every name pass
 			    so names yield to them (see LANDMARKS_OWNER in overlay.ts);
 			    the tap card joins no collision pass and rides along. */}
-			<LandmarkMarkers />
+			<LandmarkMarkers suburbs={data.suburbs} />
 			<LandmarkCard />
 			{/* round 2: the callout precedes the council names so the pill sits
 			    beside its target (REQUEST to amend CONTRACTS §5.3's order) */}

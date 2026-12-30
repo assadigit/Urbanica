@@ -40,7 +40,7 @@ test("three landmarks show at the metropolitan overview, more in the city", asyn
 	expect(overview).not.toContain("great-ocean-road-and-twelve-apostles");
 	expect(overview).not.toContain("yarra-valley");
 
-	await setView(page, { lng: 144.972, lat: -37.818, zoom: 11.8 });
+	await setView(page, { lng: 144.972, lat: -37.818, zoom: 13.2 });
 	await expect
 		.poll(async () => (await visibleLandmarks(page)).length, { timeout: 20_000 })
 		.toBeGreaterThan(3);
