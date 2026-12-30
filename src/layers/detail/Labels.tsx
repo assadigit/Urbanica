@@ -92,14 +92,29 @@ export function PointLabels({ owner, layers, rank, className, max = MAX_POINTS, 
 		}
 		const placed = placeGreedy(candidates, blocked);
 		for (const element of skipped) element.style.display = "none";
+		const byKey = new Map(candidates.map((candidate) => [candidate.key, candidate]));
+		// The cap keeps the names that matter: `placed` iterates in placement
+		// order (forced first, then priority — placeGreedy's own sort), so its
+		// first `max` entries are the highest-priority names on screen. The
+		// candidates array is in query order (tile-load order, which nothing
+		// controls), and capping that list hid a pinned Iranian grocer —
+		// second-highest priority — behind a Brunswick Street strip's fast
+		// food while the gate waited ten seconds for its name.
 		let shown = 0;
-		for (const candidate of candidates) {
-			const slot = placed.get(candidate.key);
-			if (!slot || shown >= max) { candidate.element.style.display = "none"; continue; }
+		for (const [key, slot] of placed) {
+			const candidate = byKey.get(key);
+			if (!candidate) continue;
+			if (shown >= max) {
+				candidate.element.style.display = "none";
+				continue;
+			}
 			shown += 1;
 			candidate.element.style.display = "";
 			candidate.element.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
 			placeLabel(owner, slot.rect);
+		}
+		for (const candidate of candidates) {
+			if (!placed.has(candidate.key)) candidate.element.style.display = "none";
 		}
 	}, [map, owner, points, max, recompute]);
 
