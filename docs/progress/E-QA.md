@@ -3,6 +3,70 @@
 
 Round 3 "map detail". Branch `agent/e-qa` · worktree `worktrees/e-qa` · base: Session-0 tip `b46c6d3` on `integration/map-detail`. Report format: `orchestrator/AGENT-RULES.md` §6.
 
+## Round 3 — Session 5 (2026-12-30): the post-merge verification found PR #61 red — the release-merge casualties diagnosed and fixed
+
+### 1. Status
+
+**AGENT E — DONE (Session 5: the CI unblock).** The briefed post-merge verification could not start: **PR #81 is merged** (2026-12-30 01:15 UTC, head `951400f6`) but **PR #61 (`integration/map-detail` → `main`) is open and red** — all three Playwright matrix jobs fail on its head `77aeed44` while the quality job passes. Diagnosis and fix are this session's work; the round is **not yet in main**, so the in-main verification (§11) is still owed.
+
+### 2. Base / branch / worktree
+
+`agent/e-qa` = `origin/integration/map-detail` `77aeed44` (the release tree PR #61 carries: the round + main's measure/socio-economic/map-interaction rounds + PR #90's WebKit attribution fix) + this session's commits. This sandbox: a fresh workspace-root clone (the round's worktrees no longer exist — the sandbox was recycled); `node_modules` from a lockfile-exact `npm ci`.
+
+### 3. Files created / modified
+
+`scripts/e2e/lib/dom.mjs` (restored `renderedFeatures`, verbatim from main), `tests/e2e/helpers.ts` (restored the minimal hook-query closure: `MapHookMissingError`, `RenderedQuery`/`RenderedFeature`, `rendered`, `findRenderedPixel` — verbatim from main), `tests/e2e/map-ui.e2e.ts` (the socio-economic test opens the legend through the suite's own `expandLayerControl`), `docs/progress/E-QA.md` (this record).
+
+### 4. Summary and decisions
+
+- **Casualty 1 — every Playwright job died at collection** (`SyntaxError: The requested module './helpers' does not provide an export named 'findRenderedPixel'`): the release merge `10a868cc` kept main's `measure.e2e.ts` (the measure round) while the round's rework had trimmed `helpers.ts`/`dom.mjs` of the hook-query family — the same crash class 7d7d2a3f fixed once before, reintroduced by taking main's test without its helper. Not caught by lint/vitest/tsc because `tsconfig.json` includes only `src` (biome does not resolve cross-module types; vitest ignores `*.e2e.ts`; tsc never sees the file) — only Playwright's runtime ESM loader catches it. **Fix: restore the minimal closure verbatim from main** (`renderedFeatures` in dom.mjs; the four names in helpers.ts) — no reimplementation, no reformatting; `measure.e2e.ts` itself is untouched (its gate is main's, not weakened).
+- **Casualty 2 — the socio-economic test red on phone** (after casualty 1, 119 passed / 1 failed / 10 skipped): `map-ui.e2e.ts:78` opened the legend by main's older "Map key" toggle label; the round's `ScopeCard.tsx` (CONTRACTS-DETAIL §9, the layer control) names the toggle "Map layers" (`layers.title`). Desktop passed only because the legend defaults open above 768 px — on the 390×844 phone project the stale locator timed out (45 s). **Fix: open the legend through the suite's own idempotent `expandLayerControl` (`tests/e2e/detail.ts`, already used by the round's detail gates)** — the test's assertions (stars row, switch off by default, the bands, the fill layer) are unchanged. The product is the merge's intended reconciliation (main's `SeifaLegendGroup` renders inside the round's legend); only the locator was stale.
+- The two REQUESTs from the finalization audit are closed by the continuation sessions (checked, not assumed): the fixture sprite refresh landed in `768bf51e` ("the published brand-logo set"), and MD-8 (the CBD label overlaps) was ruled and measured green in the Session-4 addendum (PR #98).
+
+### 5. Commands run and results
+
+| Command | Result |
+|---|---|
+| GitHub API PR checks (PR #81, #61, #87) | #81 merged 2026-12-30T01:15:16Z · #87 merged 01:15:23Z · #61 open, head `77aeed44`, Playwright Chromium/Firefox/WebKit all **failure**, quality **success** |
+| `npx tsc --noEmit -p <e2e-only tsconfig>` (diagnosis) | exactly one missing-export error: `measure.e2e.ts(12,10): TS2305 ... 'findRenderedPixel'` (and none after the fix) |
+| `npx playwright test --project=chromium-desktop --project=chromium-phone --grep-invert "main content"` (before the locator fix) | **119 passed, 1 failed, 10 skipped** (19.9 min) — the import crash gone; the failure: `map-ui.e2e.ts:45` socio-economic on chromium-phone (45.9 s timeout waiting for the "Map key" button) |
+| `npx playwright test tests/e2e/map-ui.e2e.ts -g "socio-economic" --project=chromium-desktop --project=chromium-phone` (after the locator fix) | **2 passed** (9.2 s / 10.1 s) |
+| `npm run lint` | exit 0 — 269 files, 0 errors, 0 warnings |
+| `npm test` | exit 0 — 1194 passed, 2 skipped |
+| `npm run build` | exit 0 — built in 4.13 s |
+| `node scripts/ci/lane-check.mjs` (vs the integration base) | exit 0 — all changed paths in E's lane |
+| full e2e rerun after both fixes | **120 passed, 0 failed, 10 skipped** (18.9 min, exit 0) — both Chromium projects |
+
+### 6. Tests, screenshots and evidence
+
+`/tmp/e2e-run.log` + `/tmp/e2e-run2.log` (this sandbox, not committed — the numbers are in §5); the PR carries the same commands and will run the six-project matrix in CI.
+
+### 7. Sources, retrieval dates, limitations
+
+No geographic claims. PR/merge states read from the GitHub API 2026-12-30 UTC. Limitations: Firefox and WebKit are **not** run in this sandbox (CI covers them — the same import crash was engine-independent, and both fixes are loader-level, but the CI matrix is the authority); the 10 skips are the suite's own `test.skip` cases (fixture/hook-dependent), consistent with the round's 92/10/0-class baseline on the pre-round-5a tree.
+
+### 8. Commits and PR
+
+`agent/e-qa` (fast-forward from the merged `94041791`): the fix commit(s) + this record; PR pending in §11 — targeting `integration/map-detail`, the pattern of #81/#98.
+
+### 9. REQUESTs and proposed shared-doc text
+
+- **REQUEST (orchestrator, tsconfig):** include `tests/e2e` in type checking (or add a `tsc -p tests/e2e` step) — this crash class (a missing cross-file export in a `*.e2e.ts`) is invisible to lint/vitest/build and red only in the Playwright jobs, 10+ minutes into CI. A one-line `tsconfig.e2e.json` + a CI step would have caught both casualties at the quality job. Proposed: extend the quality job with `npx tsc --noEmit -p tsconfig.e2e.json` where that config extends the base and includes `tests/e2e/**/*.ts` (strict-null complaints need `skipLibCheck`-style loosening or the existing files' `as` casts — E can prepare the config in a follow-up if ruled).
+
+### 10. Risks and follow-up
+
+- The release tree `77aeed44` never ran a green Playwright suite locally before this session — the sign-off commit's "§7 gate table green" covered the unit/data gates only. The e2e crash means **no e2e ran anywhere on that tree**; this session's 120/0/10 is the first complete e2e verdict on the release candidate.
+- PR #61 stays red until this fix merges into `integration/map-detail`; Round 4 PRs (#101–#105) are already queued behind it.
+- The live site (`urbanica.workers.dev`) still serves pre-round main; the round's live-site spot-check is owed only after #61 merges.
+
+### 11. Exact next step once this PR merges
+
+1. The orchestrator merges this PR into `integration/map-detail` → CI's six-project matrix runs on PR #61's branch; expect 120/10/0-class Chromium numbers locally confirmed here and the same in CI.
+2. The orchestrator merges **PR #61** into main (its conflicts were already resolved; the branch is mergeable).
+3. Then E's briefed post-merge verification, on main: `git fetch origin`, verify `9e97b2cb` and PR #81's commits are ancestors of main; `npm run lint && npm test && npm run build`; `E2E_PORT=4180 npx playwright test --project=chromium-desktop --project=chromium-phone --grep-invert "main content"` (expect the 120/10/0 class — the tree now also carries main's round-5a tests); the budget gate solo ×3 (the CI main-push run is the authority); the live-site spot-check (zoom hierarchy, the six places, the overlays) against `docs/qa/manifest.json`; update `docs/QA-REPORT.md` and this file with the in-main numbers; `AGENT E is finished` only when the round is verified in main.
+
+---
+
 ## Round 3 — Session 4 addendum (2026-12-30): the orchestrator's MD-8 ruling, the ink-not-bounding-boxes refinement, the 48-screen re-measurement
 
 ### 1. Status
