@@ -34,6 +34,7 @@ import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import { Map as MapCanvasGL, useMap } from "react-map-gl/maplibre";
 import { useOverlays, useSelection } from "../core/store";
 import { loadSeifa, type SeifaData, useSeifaLayer } from "../features/seifa";
+import { loadLandUse, type LandUseData, useLandUseLayer } from "../features/landUse";
 import CbdCallout from "../layers/central-city/Callout";
 import CentreLabels from "../layers/centres/Labels";
 import CentreMarkers from "../layers/centres/Markers";
@@ -156,6 +157,21 @@ export default function MapCanvas({
 		};
 	}, [seifaOn, seifa]);
 
+	/* Land-use character choropleth (main's round): likewise off by default
+	   and mutually exclusive with the socio-economic profile. */
+	const landUseOn = useLandUseLayer((s) => s.on);
+	const [landUse, setLandUse] = useState<LandUseData | null>(null);
+	useEffect(() => {
+		if (!landUseOn || landUse !== null) return;
+		let live = true;
+		loadLandUse().then((file) => {
+			if (live) setLandUse(file);
+		});
+		return () => {
+			live = false;
+		};
+	}, [landUseOn, landUse]);
+
 	const style = buildStyle(
 		// the lazy tile metadata joins the phased data here — whichever
 		// arrived, the style shows the source once detail.json validates
@@ -165,6 +181,7 @@ export default function MapCanvas({
 			shopping: lazy.shopping,
 			overlays,
 			seifa: seifaOn ? seifa : null,
+			landUse: landUseOn ? landUse : null,
 			// the picked council's stroke widths step down on narrow screens
 			phone: isPhone(),
 		},

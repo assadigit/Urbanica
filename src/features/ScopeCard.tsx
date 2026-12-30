@@ -4,6 +4,7 @@ import { PinIcon } from "../design/Pin";
 import { Skyline } from "../design/Skyline";
 import { t } from "../i18n";
 import { CouncilIndex } from "./CouncilIndex";
+import { LAND_USE_COLORS, useLandUseLayer } from "./landUse";
 import { KeyCentres } from "./KeyCentres";
 import { LayerRows } from "./LayerControl";
 import { Methodology } from "./Methodology";
@@ -112,13 +113,19 @@ function LegendGroup({ id, title, children }: { id: string; title: string; child
 }
 
 /**
- * Socio-economic profile layer control (main's SEIFA round, kept whole in
- * the release merge): the switch is always in the key; the band rows
- * appear only while the layer is on. Off by default.
+/**
+ * Area-character layer controls: the socio-economic profile and
+ * land-use character choropleths shade the same suburb polygons, so
+ * they share one group and only one is ever on (turning one on
+ * turns the other off — src/features/choropleth.ts). Both switches
+ * are always in the key (like bus routes); the legend rows below
+ * them belong to whichever layer is on. Both off by default.
  */
-function SeifaLegendGroup() {
-	const on = useSeifaLayer((s) => s.on);
-	const setOn = useSeifaLayer((s) => s.setOn);
+function AreaCharacterLegendGroup() {
+	const seifaOn = useSeifaLayer((s) => s.on);
+	const setSeifaOn = useSeifaLayer((s) => s.setOn);
+	const landUseOn = useLandUseLayer((s) => s.on);
+	const setLandUseOn = useLandUseLayer((s) => s.setOn);
 	const bandRows = [
 		{ entry: "seifa-highest", band: SEIFA_BANDS[4], label: t("legend.seifa.highest") },
 		{ entry: "seifa-upper-middle", band: SEIFA_BANDS[3], label: t("legend.seifa.upperMiddle") },
@@ -126,8 +133,30 @@ function SeifaLegendGroup() {
 		{ entry: "seifa-lower-middle", band: SEIFA_BANDS[1], label: t("legend.seifa.lowerMiddle") },
 		{ entry: "seifa-lowest", band: SEIFA_BANDS[0], label: t("legend.seifa.lowest") },
 	];
+	const landUseRows = [
+		{ entry: "land-use-residential", color: LAND_USE_COLORS.residential, label: t("legend.landUse.residential") },
+		{ entry: "land-use-commercial", color: LAND_USE_COLORS.commercial, label: t("legend.landUse.commercial") },
+		{ entry: "land-use-green", color: LAND_USE_COLORS.green, label: t("legend.landUse.green") },
+		{ entry: "land-use-mixed", color: LAND_USE_COLORS.mixed, label: t("legend.landUse.mixed") },
+		{ entry: "land-use-industrial", color: LAND_USE_COLORS.industrial, label: t("legend.landUse.industrial") },
+		{ entry: "land-use-rural", color: LAND_USE_COLORS.rural, label: t("legend.landUse.rural") },
+		{ entry: "land-use-other", color: LAND_USE_COLORS.other, label: t("legend.landUse.other") },
+	];
 	return (
-		<LegendGroup id="seifa" title={t("legend.group.seifa")}>
+		<LegendGroup id="area-character" title={t("legend.group.areaCharacter")}>
+			<li className="u-legend-row u-legend-row-switch" data-entry="land-use-switch">
+				<Swatch kind="fill" color={LAND_USE_COLORS.residential} />
+				<label className="u-switch-label">
+					<input
+						type="checkbox"
+						className="u-switch"
+						data-testid="land-use-switch"
+						checked={landUseOn}
+						onChange={(event) => setLandUseOn(event.target.checked)}
+					/>
+					<span>{t("landUse.label")}</span>
+				</label>
+			</li>
 			<li className="u-legend-row u-legend-row-switch" data-entry="seifa-switch">
 				<Swatch kind="fill" color={SEIFA_BANDS[4].color} />
 				<label className="u-switch-label">
@@ -135,13 +164,26 @@ function SeifaLegendGroup() {
 						type="checkbox"
 						className="u-switch"
 						data-testid="seifa-switch"
-						checked={on}
-						onChange={(event) => setOn(event.target.checked)}
+						checked={seifaOn}
+						onChange={(event) => setSeifaOn(event.target.checked)}
 					/>
 					<span>{t("seifa.label")}</span>
 				</label>
 			</li>
-			{on && (
+			{landUseOn && (
+				<>
+					{landUseRows.map((row) => (
+						<LegendRow key={row.entry} entry={row.entry} swatch={<Swatch kind="fill" color={row.color} />}>
+							{row.label}
+						</LegendRow>
+					))}
+					<li className="u-legend-row" data-entry="land-use-note">
+						<span aria-hidden="true" />
+						<span className="u-legend-sub">{t("legend.landUse.note")}</span>
+					</li>
+				</>
+			)}
+			{seifaOn && (
 				<>
 					{bandRows.map((row) => (
 						<LegendRow key={row.entry} entry={row.entry} swatch={<Swatch kind="fill" color={row.band.color} />}>
@@ -171,9 +213,9 @@ function SeifaLegendGroup() {
  * rows both switch the layers and explain the symbols, in the tokens the
  * map paints (tokens.test.ts's mirror). Collapsed by default on phones.
  *
- * Beneath the round's rows sits the socio-economic profile group (the
- * SEIFA round on main, kept whole by the release merge): its own switch
- * and, while on, the five band rows and the missing-data row. The
+ * Beneath the round's rows sits the area-character group: the
+ * socio-economic profile and land-use character switches (one
+ * choropleth at a time) and, while one is on, its legend rows. The
  * pre-v1.3 static symbol groups stay retired (the release merge,
  * `b70b8e0e`: the round's swatches already explain the symbols the map
  * paints, and the retired rows described a palette this round replaced).
@@ -188,7 +230,7 @@ export function MapLegend() {
 			</button>
 			<div id={bodyId} className="u-map-legend-body" hidden={!open}>
 				<LayerRows />
-				<SeifaLegendGroup />
+				<AreaCharacterLegendGroup />
 			</div>
 		</section>
 	);

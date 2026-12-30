@@ -96,6 +96,8 @@ import {
 	suburbsSourceId,
 } from "../layers/suburbs";
 import { seifaLayer } from "../layers/socio-economic";
+import { landUseLayer } from "../layers/land-use";
+import type { LandUseData } from "../features/landUse";
 import type { SeifaData } from "../features/seifa";
 import {
 	transitLayers,
@@ -137,6 +139,9 @@ export type StyleInputs = {
 	/** the picked council's stroke widths step down on narrow screens
 	 * (the council-selection round on main) */
 	phone?: boolean;
+	/** the land-use character choropleth (main's round): likewise null
+	 * until its switch loads the file */
+	landUse?: LandUseData | null;
 };
 /** Sources of the style: only those whose data has arrived. */
 const sources = (
@@ -209,6 +214,8 @@ export function buildStyle(
 		// the socio-economic choropleth (main's SEIFA round): above the
 		// land and parks, below hover/selection tints, roads and labels
 		...(data.suburbs && inputs.seifa ? [seifaLayer(inputs.seifa)] : []),
+		// the land-use character choropleth, in the same slot (one at a time)
+		...(data.suburbs && inputs.landUse ? [landUseLayer(inputs.landUse)] : []),
 		// the picked council's tint joins the land stack — below the
 		// locality hover/selection passes so those stay readable on it
 		...(data.lgas ? [lgasSelectedFillLayer] : []),
