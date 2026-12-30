@@ -1,0 +1,76 @@
+# AGENTS.md — Urbanica
+
+*Created 2026-12-30 by the owner's instruction, as the routing entry point for AI coding
+agents. This file routes you to the project's real systems and deliberately adds no
+rules of its own except the workflow-kit pointers below.*
+
+## Read this first
+
+1. **`README.md`** — what this repository is and how to run the gates
+   (`npm ci` · `npm run lint` · `npm test` · `npm run build` · `npm run e2e`).
+2. **`docs/SPEC.md`** — the only specification. Read it first among the docs.
+3. **`spec.md`** (repo root) — the geographic-integrity round spec, including its §15
+   session protocol, when working that round.
+4. **`orchestrator/AGENT-RULES.md`**, **`orchestrator/ORCHESTRATION.md`**,
+   **`orchestrator/OWNERSHIP-MANIFEST.md`**, **`orchestrator/CONTRACTS.md`** — the
+   five-agent ownership and integration system. These are THE authority for lane work.
+5. **`docs/PLAN.md`** (when present) and the relevant **`docs/progress/<letter>.md`**.
+6. `docs/UI-UX-LAWS.md`, `docs/GEOGRAPHIC-BOUNDARIES.md`,
+   `docs/PHASING-AND-SESSIONS.md` as relevant to the assignment.
+
+## The five-agent system is the authority for lanes
+
+The orchestrator system (`orchestrator/` + `agents/` + `docs/prompts/`) governs all
+parallel lane work and stays exactly as it is: exactly one owner per path
+(`scripts/ci/lane-check.mjs` enforces it in CI), isolated worktrees on
+`agent/<letter>-<role>` branches, PRs targeting the integration branch (merge order
+A → D → B → C → E), the `REQUEST:` protocol for cross-lane paths, evidence standards
+(no geographic claim from a picture), and the mandatory session reports ending in
+`AGENT <X> — DONE` or `AGENT <X> — BLOCKED`. No force-push, no direct pushes to
+`main` or integration branches, no deploy from agent branches (deploys fire
+automatically from `main`).
+
+## Multi-agent workflow kit (owner-authorized)
+
+Two owner-authorized folders were installed 2026-12-30 — do not remove, relocate, or
+tidy them away:
+
+- **`.agent-workflow/`** — the Multi-Agent Git Workflow Kit: `README.md` (start
+  there), `QUICK_REFERENCE_FLASHCARD.md`, `prompts/` (seven protocol prompts) and
+  `templates/` (session tracker, agent handoff report).
+- **`coordination/`** — `trackers/` (one tracker per development programme),
+  `reports/` (finalization / handoff / integration / tidy-up reports), `templates/`.
+
+What every session does with it:
+
+1. The reading order above stays exactly as it is; after it, read
+   `.agent-workflow/README.md`.
+2. Follow `.agent-workflow/prompts/PARALLEL_AGENT_PROTOCOL.md` throughout — one
+   agent = one assignment = one isolated writable workspace = one dedicated branch
+   (the lane branches already implement this); separate browser sessions are NOT
+   separate workspaces; never assume your sandbox or local changes persist.
+3. Use `.agent-workflow/prompts/SESSION_TASK_PROMPT.md` when assigning a new task to
+   a new agent/session.
+4. Follow `.agent-workflow/prompts/SESSION_FINALIZATION_PROTOCOL.md` before ending
+   ANY session (including lane sessions): inspect staged and unstaged changes,
+   untracked files, relevant ignored files, local commits, stashes, worktrees,
+   subagent outputs and deliverables outside the repository — then commit, push,
+   and verify the commit on the remote, and report full commit SHAs + verification
+   status (`coordination/reports/`).
+5. Use `SESSION_CONTINUATION_PROMPT.md` only when concrete unfinished work remains —
+   never invent a continuation when requirements are genuinely complete (the spec's
+   session-handoff protocol stays in force).
+6. Follow `INTEGRATION_PROMPT.md` when combining completed work (the orchestrator
+   remains the sole integrator for lane rounds); `REPOSITORY_TIDY_UP_PROMPT.md` for
+   maintenance; `PROMPT_LIBRARY_MAINTENANCE.md` to improve the kit.
+
+**Preservation rules (non-negotiable):** important work must be committed, pushed,
+AND remotely verified; every finalization report carries full commit SHAs + remote
+verification status; a clean `git status` proves nothing; session / preservation /
+integration / programme completion are separate statuses; no destructive Git cleanup
+without the tidy-up safeguards; never merge unfinished work just to reduce branch
+count.
+
+**Precedence:** where this file or the kit conflicts with `docs/SPEC.md`,
+`spec.md`, or the orchestrator documents, those documents win for their programmes;
+the kit governs coordination and preservation only.
