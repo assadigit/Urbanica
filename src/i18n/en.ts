@@ -267,6 +267,20 @@ export const en = {
 	"layers.shopping.opShop": "Op shop",
 	"layers.shopping.logoNote": "Chains are drawn with their own brand logo; independent shops with a dot.",
 
+	/* ---- Melbourne boundary overlay (the boundary-toggle feature): two
+	   off-by-default switches in their own legend group — the City of
+	   Melbourne's municipal boundary set apart from its neighbouring
+	   councils, and the Greater Melbourne emphasis (the heavier perimeter
+	   and the pale tint over the 31 councils). The note under each row
+	   shows while the switch is on. ---- */
+	"layers.boundaries": "Melbourne boundaries",
+	"layers.melbourneCity": "City of Melbourne",
+	"layers.greaterMelbourne": "Greater Melbourne",
+	"legend.melbourneCity.note":
+		"The City of Melbourne council boundary — the same official Vicmap boundary its own map site shows — drawn over its neighbouring councils.",
+	"legend.greaterMelbourne.note":
+		"The extent of the 31 metropolitan councils — Greater Melbourne — tinted and edged more strongly.",
+
 	/* ---- Data & methodology (spec §2.2 wording; "locality" here) ---- */
 	"methodology.title": "Data & methodology",
 	"methodology.perimeter":

@@ -1,8 +1,10 @@
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
+import { useOverlays } from "../core/store";
 import { Chevron } from "../design/Chevron";
 import { PinIcon } from "../design/Pin";
 import { Skyline } from "../design/Skyline";
 import { t } from "../i18n";
+import { theme } from "../map/theme";
 import { CouncilIndex } from "./CouncilIndex";
 import { LAND_USE_COLORS, useLandUseLayer } from "./landUse";
 import { KeyCentres } from "./KeyCentres";
@@ -248,6 +250,65 @@ function AreaCharacterLegendGroup() {
 }
 
 /**
+ * Melbourne boundary overlays (the boundary-toggle feature): two
+ * off-by-default switches in their own group, under the detail rows —
+ * the City of Melbourne's municipal boundary set apart from its
+ * neighbouring councils, and Greater Melbourne, the metropolitan
+ * emphasis (the heavier perimeter and the pale tint over the 31
+ * councils). Like every overlay group the switches write the store's
+ * flags (persisted per device under `urbanica.overlays.v1`), and the
+ * note under each row shows while its overlay is on, so the group never
+ * adds rows to the closed legend.
+ */
+function BoundaryLegendGroup() {
+	const melbourneOn = useOverlays((s) => s.overlays.melbourneCity);
+	const greaterOn = useOverlays((s) => s.overlays.greaterMelbourne);
+	const setOverlay = useOverlays((s) => s.setOverlay);
+	return (
+		<LegendGroup id="melbourne-boundaries" title={t("layers.boundaries")}>
+			<li className="u-legend-row u-legend-row-switch" data-entry="melbourne-city-switch">
+				<Swatch kind="central-city" color={theme.melbourneBoundary} second={theme.melbourneBoundaryFill} />
+				<label className="u-switch-label">
+					<input
+						type="checkbox"
+						className="u-switch"
+						data-testid="overlay-melbourne-city"
+						checked={melbourneOn}
+						onChange={(event) => setOverlay("melbourneCity", event.target.checked)}
+					/>
+					<span>{t("layers.melbourneCity")}</span>
+				</label>
+			</li>
+			{melbourneOn && (
+				<li className="u-legend-row" data-entry="melbourne-city-note">
+					<span aria-hidden="true" />
+					<span className="u-legend-sub">{t("legend.melbourneCity.note")}</span>
+				</li>
+			)}
+			<li className="u-legend-row u-legend-row-switch" data-entry="greater-melbourne-switch">
+				<Swatch kind="perimeter" color={theme.perimeter} />
+				<label className="u-switch-label">
+					<input
+						type="checkbox"
+						className="u-switch"
+						data-testid="overlay-greater-melbourne"
+						checked={greaterOn}
+						onChange={(event) => setOverlay("greaterMelbourne", event.target.checked)}
+					/>
+					<span>{t("layers.greaterMelbourne")}</span>
+				</label>
+			</li>
+			{greaterOn && (
+				<li className="u-legend-row" data-entry="greater-melbourne-note">
+					<span aria-hidden="true" />
+					<span className="u-legend-sub">{t("legend.greaterMelbourne.note")}</span>
+				</li>
+			)}
+		</LegendGroup>
+	);
+}
+
+/**
  * Floating map key, bottom-right (the owner's PR #86 placement): the
  * map-detail round's overlay control (CONTRACTS-DETAIL §9) — one
  * tick-untick row per detail layer group, each with its cartographic
@@ -257,7 +318,8 @@ function AreaCharacterLegendGroup() {
  * rows both switch the layers and explain the symbols, in the tokens the
  * map paints (tokens.test.ts's mirror). Collapsed by default on phones.
  *
- * Beneath the round's rows sits the area-character group: the
+ * Beneath the round's rows sits the Melbourne boundary group (the two
+ * off-by-default switches above), then the area-character group: the
  * socio-economic profile and land-use character switches (one
  * choropleth at a time) and, while one is on, its legend rows. The
  * pre-v1.3 static symbol groups stay retired (the release merge,
@@ -274,6 +336,7 @@ export function MapLegend() {
 			</button>
 			<div id={bodyId} className="u-map-legend-body" hidden={!open}>
 				<LayerRows />
+				<BoundaryLegendGroup />
 				<AreaCharacterLegendGroup />
 			</div>
 		</section>

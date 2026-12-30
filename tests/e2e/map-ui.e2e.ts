@@ -313,3 +313,77 @@ test("walkability: stars row, layer off by default, one choropleth at a time", a
     return Boolean(map?.getLayer("land-use-character-fill")) && !map?.getLayer("walkability-fill");
   });
 });
+
+test("Melbourne boundary overlays: off by default, the switches draw and hide the boundary layers", async ({ page }) => {
+  await page.goto("/");
+  await waitForMap(page);
+  const legend = page.getByTestId("map-legend");
+  if ((await legend.getAttribute("data-open")) !== "true") {
+    await legend.getByRole("button", { name: /Map key/ }).click();
+  }
+  /* the two switches sit in their own group under the detail rows, off
+     by default (the owner's "off - on by toggle"): the calm map opens
+     clean, and neither note row is rendered */
+  const city = page.getByTestId("overlay-melbourne-city");
+  const greater = page.getByTestId("overlay-greater-melbourne");
+  await expect(legend).toContainText("Melbourne boundaries");
+  await expect(city).not.toBeChecked();
+  await expect(greater).not.toBeChecked();
+  await expect(legend).not.toContainText("The City of Melbourne council boundary");
+
+  /* the layers' runtime visibility follows the switches through the
+     rebuilt style (the §9 mechanism), and the base map's own outlines —
+     the always-drawn perimeter and the central-city grid — never move */
+  const visibility = (ids: string[]) =>
+    page.evaluate((layerIds) => {
+      const map = (window as unknown as { __urbanicaMap: { getLayoutProperty(id: string, prop: string): string | undefined } }).__urbanicaMap;
+      const out: Record<string, string> = {};
+      for (const id of layerIds) out[id] = map.getLayoutProperty(id, "visibility") ?? "visible";
+      return out;
+    }, ids);
+  const boundaryIds = [
+    "melbourne-boundary-fill",
+    "melbourne-boundary-casing",
+    "melbourne-boundary-outline",
+    "metro-emphasis-fill",
+    "metro-emphasis-outline",
+  ];
+  const base = ["metro-perimeter", "central-city-outline"];
+  expect(await visibility(boundaryIds)).toEqual({
+    "melbourne-boundary-fill": "none",
+    "melbourne-boundary-casing": "none",
+    "melbourne-boundary-outline": "none",
+    "metro-emphasis-fill": "none",
+    "metro-emphasis-outline": "none",
+  });
+
+  /* switching the City of Melbourne on draws exactly its boundary — the
+     official lga-343 polygon, never its neighbours — and its note */
+  await city.check();
+  await expect(legend).toContainText("The City of Melbourne council boundary");
+  const cityOn = await visibility([...boundaryIds, ...base]);
+  expect(cityOn["melbourne-boundary-fill"]).toBe("visible");
+  expect(cityOn["melbourne-boundary-outline"]).toBe("visible");
+  expect(cityOn["metro-emphasis-fill"]).toBe("none");
+  /* Greater Melbourne is independent: the heavier perimeter and the
+     metropolitan tint, the base perimeter untouched beneath them */
+  await greater.check();
+  const bothOn = await visibility([...boundaryIds, ...base]);
+  expect(bothOn["metro-emphasis-fill"]).toBe("visible");
+  expect(bothOn["metro-emphasis-outline"]).toBe("visible");
+  expect(bothOn["metro-perimeter"]).toBe("visible");
+  expect(bothOn["central-city-outline"]).toBe("visible");
+
+  /* switching both off hides exactly the five overlay layers again */
+  await city.uncheck();
+  await greater.uncheck();
+  await expect(legend).not.toContainText("The City of Melbourne council boundary");
+  expect(await visibility(boundaryIds)).toEqual({
+    "melbourne-boundary-fill": "none",
+    "melbourne-boundary-casing": "none",
+    "melbourne-boundary-outline": "none",
+    "metro-emphasis-fill": "none",
+    "metro-emphasis-outline": "none",
+  });
+  expect(await visibility(base)).toEqual({ "metro-perimeter": "visible", "central-city-outline": "visible" });
+});
