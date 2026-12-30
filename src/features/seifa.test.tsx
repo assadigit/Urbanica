@@ -8,6 +8,7 @@ import { SocioEconomicProfile } from "./SocioEconomicProfile";
 import {
 	__resetSeifaForTests,
 	bandForDecile,
+	gradeForDecile,
 	seifaData,
 	seifaView,
 	starsForDecile,
@@ -66,10 +67,20 @@ describe("stars and bands", () => {
 		expect(bandForDecile(1).maxDecile).toBe(2);
 	});
 
-	it("builds the score, band and accessible label", () => {
+	it("maps every decile to its income grade", () => {
+		expect([10, 9].map(gradeForDecile)).toEqual(["Upper-income", "Upper-income"]);
+		expect([8, 7].map(gradeForDecile)).toEqual(["Upper-middle-income", "Upper-middle-income"]);
+		expect([6, 5].map(gradeForDecile)).toEqual(["Middle-income", "Middle-income"]);
+		expect([4, 3].map(gradeForDecile)).toEqual(["Lower-middle-income", "Lower-middle-income"]);
+		expect([2, 1].map(gradeForDecile)).toEqual(["Lower-income", "Lower-income"]);
+	});
+
+	it("builds the grade, detail and accessible label", () => {
 		const view = seifaView(seifaData.parse(sample), "carlton");
+		expect(view?.grade).toBe("Upper-income");
 		expect(view?.scoreLine).toBe("4.5 / 5 · decile 9/10");
 		expect(view?.bandLine).toBe("Highest fifth nationally");
+		expect(view?.ariaLabel).toContain("Upper-income");
 		expect(view?.ariaLabel).toContain("4.5 out of 5 stars");
 		expect(seifaView(seifaData.parse(sample), "fieldstone")).toBeNull();
 	});
@@ -92,20 +103,27 @@ describe("the real data file", () => {
 });
 
 describe("the profile row", () => {
-	it("shows label, subtitle, stars and score; how-to-read behind the info button", async () => {
-		render(<SocioEconomicProfile suburbId="toorak" />);
-		expect(screen.getByText("Socio-economic profile")).toBeTruthy();
-		expect(screen.getByText("Income, education, occupation & housing · ABS 2021")).toBeTruthy();
-		await waitFor(() => expect(screen.getByText("5 / 5 · decile 10/10")).toBeTruthy());
-		expect(screen.getByText("Highest fifth nationally")).toBeTruthy();
-		expect(screen.getByRole("img", { name: /5 out of 5 stars/ })).toBeTruthy();
+	it("shows one-line heading, stars and grade only; explanation and numbers behind ⓘ", async () => {
+		const { container } = render(<SocioEconomicProfile suburbId="toorak" />);
+		const title = container.querySelector(".u-seifa-title");
+		expect(title?.textContent).toContain("Socio-economic profile");
+		await waitFor(() => expect(screen.getByText("Upper-income")).toBeTruthy());
+		// No subtitle, numeric score or fifth wording visible in the row.
+		expect(screen.queryByText(/Income, education, occupation/)).toBeNull();
+		expect(screen.queryByText("5 / 5 · decile 10/10")).toBeNull();
+		expect(screen.queryByText("Highest fifth nationally")).toBeNull();
+		expect(screen.getByRole("img", { name: /Upper-income, 5 out of 5 stars, decile 10 of 10/ })).toBeTruthy();
 		fireEvent.click(screen.getByRole("button", { name: "About the socio-economic profile" }));
-		expect(screen.getByText(/relative ranking of areas, not a score for individual residents/)).toBeTruthy();
+		expect(screen.getByText(/income, education, occupation and housing in the 2021 Census/)).toBeTruthy();
+		expect(screen.getByText(/“income” wording is shorthand/)).toBeTruthy();
+		expect(screen.getByText(/describes the area overall, not individual residents/)).toBeTruthy();
+		expect(screen.getByText(/Upper-income · 5 \/ 5 · decile 10\/10 · Highest fifth nationally/)).toBeTruthy();
 	});
 
 	it("shows an honest not-available state with no stars for a missing suburb", async () => {
 		render(<SocioEconomicProfile suburbId="fieldstone" />);
-		await waitFor(() => expect(screen.getByText("Not available for this suburb")).toBeTruthy());
+		await waitFor(() => expect(screen.getByText("Not available")).toBeTruthy());
+		expect(screen.queryByText(/-income/)).toBeNull();
 		expect(screen.queryByRole("img", { name: /stars/ })).toBeNull();
 	});
 });
@@ -115,11 +133,14 @@ describe("the legend layer control", () => {
 		render(<MapLegend />);
 		const toggle = screen.getByTestId("seifa-switch") as HTMLInputElement;
 		expect(toggle.checked).toBe(false);
-		expect(screen.queryByText("Highest fifth · deciles 9–10")).toBeNull();
+		expect(screen.queryByText("Upper-income · deciles 9–10")).toBeNull();
 		fireEvent.click(toggle);
 		expect(useSeifaLayer.getState().on).toBe(true);
-		expect(screen.getByText("Highest fifth · deciles 9–10")).toBeTruthy();
-		expect(screen.getByText("Lowest fifth · 1–2")).toBeTruthy();
+		expect(screen.getByText("Upper-income · deciles 9–10")).toBeTruthy();
+		expect(screen.getByText("Upper-middle-income · 7–8")).toBeTruthy();
+		expect(screen.getByText("Middle-income · 5–6")).toBeTruthy();
+		expect(screen.getByText("Lower-middle-income · 3–4")).toBeTruthy();
+		expect(screen.getByText("Lower-income · 1–2")).toBeTruthy();
 		expect(screen.getByText("No ABS score")).toBeTruthy();
 		expect(screen.getByText("Relative to Australian suburbs · ABS SEIFA IRSAD")).toBeTruthy();
 	});

@@ -1303,19 +1303,17 @@
 /* Socio-economic profile row + stars (owner-approved Option A) */
 .u-seifa { border:1px solid var(--u-divider); border-radius:12px; padding:10px 12px; }
 .u-seifa-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-.u-seifa-label { display:grid; gap:2px; min-inline-size:0; flex:1; }
-.u-seifa-title { display:inline-flex; align-items:center; gap:6px; font-weight:700; }
-.u-seifa-subtitle { font-size:var(--u-size-small); color:var(--u-text-muted); }
+.u-seifa-label { min-inline-size:0; flex:1 1 auto; }
+.u-seifa-title { display:inline-flex; align-items:center; gap:4px; font-weight:700; white-space:nowrap; font-size:clamp(13px, 3.9vw, 16px); }
 .u-seifa-info { display:inline-grid; place-items:center; min-inline-size:36px; min-block-size:36px; margin:-8px -6px; background:none; border:none; color:var(--u-text-muted); cursor:pointer; }
 .u-seifa-info:hover { color:var(--u-text); }
 .u-seifa-score { display:grid; justify-items:end; gap:1px; flex:none; }
-.u-stars { display:inline-flex; gap:2px; font-size:20px; line-height:1; }
+.u-stars { display:inline-flex; gap:2px; font-size:clamp(17px, 5vw, 20px); line-height:1; }
 .u-star { position:relative; display:inline-block; }
 .u-star-empty { color:var(--u-divider); }
 .u-star-fill { position:absolute; inset-inline-start:0; top:0; overflow:hidden; color:#d97706; }
-.u-seifa-score-line { font-size:var(--u-size-small); font-weight:600; }
-.u-seifa-band { font-size:var(--u-size-small); color:var(--u-text-muted); }
-.u-seifa-missing { color:var(--u-text-muted); font-size:var(--u-size-small); }
+.u-seifa-grade { font-size:var(--u-size-small); font-weight:600; color:var(--u-text-muted); white-space:nowrap; text-align:end; }
+.u-seifa-missing { color:var(--u-text-muted); font-size:var(--u-size-small); white-space:nowrap; flex:none; }
 .u-seifa-howto { margin-block-start:8px; font-size:var(--u-size-small); color:var(--u-text-muted); line-height:1.5; }
 .u-seifa-howto p { margin:4px 0; }
 .u-swatch-fill { block-size:12px; border-radius:3px; background:var(--u-swatch); border:1px solid var(--u-divider); }
