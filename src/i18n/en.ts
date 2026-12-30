@@ -152,6 +152,7 @@ export const en = {
 	   (e.g. "Hoddle Grid (CBD core)") and its status from geometryStatus.
 	   There is deliberately no Urban Growth Boundary entry. */
 	"scope.title": "Councils & centres",
+	"scope.legendLabel": "Map key",
 	/* Shown only while central-city-context.geojson is absent: the
 	   central-city strategic centre is a locality anchor point, so the
 	   legend must not claim a Hoddle Grid or CBD outline. */
