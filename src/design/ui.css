@@ -1302,8 +1302,10 @@
 	color: var(--u-text-muted);
 }
 
-/* Floating compact legend (bottom-right, left of zoom controls) */
-.u-map-legend { position:fixed; inset-inline-end:68px; bottom:44px; z-index:25; inline-size:236px; max-inline-size:calc(100vw - 84px); max-block-size:calc(100dvh - 170px); overflow:auto; border-radius:14px; background:var(--u-panel); border:1px solid var(--u-divider); box-shadow:var(--u-shadow); padding:6px 12px 10px; }
+/* Floating compact legend (bottom-right, left of zoom controls).
+   Height capped so its top stays below the measure card (top:80px,
+   same right inset): a taller key covered the card's controls. */
+.u-map-legend { position:fixed; inset-inline-end:68px; bottom:44px; z-index:25; inline-size:236px; max-inline-size:calc(100vw - 84px); max-block-size:min(720px, calc(100dvh - 340px)); overflow:auto; border-radius:14px; background:var(--u-panel); border:1px solid var(--u-divider); box-shadow:var(--u-shadow); padding:6px 12px 10px; }
 .u-map-legend-toggle { display:flex; align-items:center; justify-content:space-between; gap:8px; inline-size:100%; min-block-size:44px; padding:4px 0; background:none; border:none; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--u-text); cursor:pointer; }
 .u-map-legend-toggle[aria-expanded="true"] .u-chevron { transform:rotate(180deg); }
 .u-map-legend .u-legend { gap:2px; }
