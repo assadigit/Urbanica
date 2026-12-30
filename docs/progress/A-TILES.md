@@ -545,7 +545,8 @@ PR **#103** (this lane's docs-only Session-6 audit) is **open** against `integra
 
 ### REQUESTs
 
-None new. **REQUEST 4 (Panda Mart) remains the only open lane-A item — the owner's decision**: supply the official `assets/shopping-logos/panda-mart.png`, or accept main's recreated badge for the map sprite; then this lane reruns `node scripts/data/build-shopping-sprite.mjs` and commits `public/sprites/`. Until then the documented placeholder stands; the "official marks only" standard is the owner's to change, not this lane's.
+1. **REQUEST (informational, to lane E / the orchestrator): `tests/e2e/map-ui.e2e.ts:45 › socio-economic profile` fails on every phone project** (chromium-phone, firefox-phone, webkit-phone — 45 s timeout at `map-legend`'s "Map key" button, attempt + retry, all three browsers) **on the integration tip `ac8452f8` itself** (E2E run 52686678878) and on this lane's docs-only PR alike. The test arrived with main's socio-economic round (PRs #96/#100); the phone-legend area is under repair in the open PR #104 ("Fix sidebar horizontal scroll and legend label wrap"). Nothing lane A can do — the diff is docs-only — so this rides as evidence: the phone variant needs stabilization (or #104's fix re-merged) before the Round-3 release matrix can be called green.
+2. **REQUEST 4 (Panda Mart) remains the only open lane-A work item — the owner's decision**: supply the official `assets/shopping-logos/panda-mart.png`, or accept main's recreated badge for the map sprite; then this lane reruns `node scripts/data/build-shopping-sprite.mjs` and commits `public/sprites/`. Until then the documented placeholder stands; the "official marks only" standard is the owner's to change, not this lane's.
 
 ### Post-push developments: the orchestrator force-rewrote the integration tip mid-session
 
@@ -557,9 +558,15 @@ Gates re-run on the second merged tree (identical to the first): lint **269 file
 
 A note for the record: this session's first merge `fb72c4ee` carries `bf0efe7d` in its history (now off-integration). It stays in the branch's history by design — no rebase, no force-push; the second merge supersedes its content exactly as git intends.
 
+### CI and E2E on this session's heads (pushed and polled to completion)
+
+- **Head `0babc2e6` (the final tree, PR #103's head)** — CI: **"lint, test, build, lane check" success** (run 52687780523); the deploy job skipped as designed for lane PRs. E2E (run 52687780536): **Chromium 119 passed / 1 failed · Firefox 110 passed / 1 failed · WebKit 110 passed / 1 failed** — every failure is the *same single test*, `tests/e2e/map-ui.e2e.ts:45 › socio-economic profile: stars row, layer off by default, legend bands when on`, **phone variant only** (all three browsers), a 45 s timeout waiting for `getByTestId('map-legend').getByRole('button', { name: /Map key/ })` (both the attempt and the retry fail, on all three browsers — deterministic, not a flake).
+- **The failure is pre-existing on the base, proven**: the **integration tip `ac8452f8`'s own E2E run (52686678878, no lane-A content in it) failed the same test the same window** — `webkit-phone`, same 45 s timeout at the same locator, attempt + retry. This lane's diff is `docs/progress/A-TILES.md` only (+190/−0); the failing test reads no docs. **Not a lane-A regression; not this lane's to fix.** The test came with main's socio-economic round (PRs #96/#100); PR #104 ("Fix sidebar horizontal scroll and legend label wrap", open → main) is repairing the phone-legend area it exercises. See REQUEST below.
+- For comparison, the earlier head `f48f2b80` never got its CI runs (GitHub reported the PR `dirty` the moment integration rewrote its tip; the runs were superseded by the second push's — its tree differs from `0babc2e6` only by this file's postscript).
+
 ### Next step for the lane
 
-None assigned. **Agent A is finished** unless REQUEST 4 is decided (sprite rebuild + a new PR), a change request arrives on PR #103 or earlier lane-A work, or the orchestrator assigns new work. Round 3 Session 5 (merge PR #61 → main, deploy, live checks) remains the orchestrator's; Session 4 exited green on the orchestrator's sign-off `77aeed44`.
+None assigned. **Agent A is finished** unless REQUEST 4 is decided (sprite rebuild + a new PR), a change request arrives on PR #103 or earlier lane-A work, or the orchestrator assigns new work. The E2E red on this lane's head is the pre-existing phone-project failure of the socio-economic test (the REQUEST above) — E's/orchestrator's, proven on the integration tip's own run; do not chase it as a lane-A regression. Round 3 Session 5 (merge PR #61 → main, deploy, live checks) remains the orchestrator's; Session 4 exited green on the orchestrator's sign-off `77aeed44`.
 
 ### Ready-to-paste prompt for the next session
 
@@ -571,6 +578,8 @@ None assigned. **Agent A is finished** unless REQUEST 4 is decided (sprite rebui
 > Your work: nothing is assigned. Check the owner's Panda Mart decision (REQUEST 4): if assets/shopping-logos/panda-mart.png (official mark) was supplied or main's recreated badge was accepted for the map sprite, rerun node scripts/data/build-shopping-sprite.mjs and commit public/sprites/. Otherwise verify the merged state (pinned flag consumed by the layer, stations/landmarks artifacts gone), run npm run lint, npm test, npm run build and GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs only if you changed anything, and say "Agent A is finished".
 >
 > Ending a session: update docs/progress/A-TILES.md (done, next, blockers, counts and bytes, REQUESTs) and print a ready-to-paste prompt for your next session (it must tell the next session to read agents/AGENT-A-TILES.md and your progress file).
+>
+> Note: the E2E workflow on lane heads is red on exactly one pre-existing phone test — tests/e2e/map-ui.e2e.ts:45 "socio-economic profile" (45 s timeout at the map-legend "Map key" button), which fails on the integration tip ac8452f8's own run too (Session 7's REQUEST 1); do not treat it as a lane-A regression. If integration's tip has been force-moved again, the PR will report dirty: merge the new tip, resolve non-lane conflicts to integration's side, re-run the gates.
 
 ---
 
@@ -584,7 +593,7 @@ Agent A (tiles), Round 3 "map detail" (pack v1.3), Session 7. Spec: `docs/map-de
 
 ### Session result
 
-Nothing was assigned and nothing blocked the lane: REQUEST 4 remains undecided (no file, no comment, no docs record), and the Session-6 residual (the §2 store-shape text) turned out resolved by the orchestrator in `77aeed44`. The session merged `origin/integration/map-detail` as prescribed (twice — the second after the orchestrator force-rewrote the tip `bf0efe7d` → `ac8452f8`, the duplicate-re-export fix; the one conflict, `tests/e2e/helpers.ts`, resolved to integration's side byte-for-byte), verified the merged state end to end — the pinned flag through data, zod schema, fixture and B's consumer; the retirement; the unchanged sprite; the budgets — ran every gate green on every tree, recorded Session 7, pushed, and updated PR #103 (open, docs-only, carrying the Session-6 audit and the Session-7 record). Lane verdict: **Agent A is finished**.
+Nothing was assigned and nothing blocked the lane: REQUEST 4 remains undecided (no file, no comment, no docs record), and the Session-6 residual (the §2 store-shape text) turned out resolved by the orchestrator in `77aeed44`. The session merged `origin/integration/map-detail` as prescribed (twice — the second after the orchestrator force-rewrote the tip `bf0efe7d` → `ac8452f8`, the duplicate-re-export fix; the one conflict, `tests/e2e/helpers.ts`, resolved to integration's side byte-for-byte), verified the merged state end to end — the pinned flag through data, zod schema, fixture and B's consumer; the retirement; the unchanged sprite; the budgets — ran every gate green on every tree, recorded Session 7, pushed, and updated PR #103 (open, docs-only, carrying the Session-6 audit and the Session-7 record). CI on the final head `0babc2e6` is green; the E2E matrix is red on exactly one pre-existing phone test that fails on the integration tip's own run as well (evidence in the Session 7 section; REQUEST filed, not lane A's). Lane verdict: **Agent A is finished**.
 
 ### Requirement status (lane A scope → round)
 
@@ -606,7 +615,7 @@ Nothing was assigned and nothing blocked the lane: REQUEST 4 remains undecided (
 
 Files changed this session: `docs/progress/A-TILES.md` only (the Session 7 record + this audit). Commits: `fb72c4ee` and `f17bc9b2` (the two prescribed integration merges — the second resolved the orchestrator's mid-session tip rewrite to integration's side, `tests/e2e/helpers.ts` byte-identical to `ac8452f8`, a non-lane file) plus the progress commits on top. No data, source, test, sprite or config file changed by the lane; no rebuild ran.
 
-Checks (run three times this session — merged tree, post-edit tree, second merged tree — verbatim numbers in the Session 7 section above): `npm run lint` (269 files, 0 warnings, 0 errors) · `npx vitest run scripts/data/data.test.mjs` (34 passed) · `npm test` (80 files, 1194 passed | 2 skipped) · `npm run build` (exit 0; dist verified: 1,889 stores / 2 pinned, no stations/landmarks, sprites and search-index shipped) · lane-check (exit 0) · programmatic verification of `shopping.json`, the fixture and the sprite bytes (all matching the recorded numbers) · the esbuild module-load smoke on the merged `tests/e2e/helpers.ts`.
+Checks (run three times this session — merged tree, post-edit tree, second merged tree — verbatim numbers in the Session 7 section above): `npm run lint` (269 files, 0 warnings, 0 errors) · `npx vitest run scripts/data/data.test.mjs` (34 passed) · `npm test` (80 files, 1194 passed | 2 skipped) · `npm run build` (exit 0; dist verified: 1,889 stores / 2 pinned, no stations/landmarks, sprites and search-index shipped) · lane-check (exit 0) · programmatic verification of `shopping.json`, the fixture and the sprite bytes (all matching the recorded numbers) · the esbuild module-load smoke on the merged `tests/e2e/helpers.ts`. Remote: CI green on `0babc2e6` (lint/test/build/lane check success, deploy skipped); E2E red on the one pre-existing phone test (`map-ui.e2e.ts:45` socio-economic — fails on `ac8452f8`'s own run too; every other E2E test passed: 119/110/110).
 
 ### Preservation evidence
 
@@ -620,12 +629,13 @@ Checks (run three times this session — merged tree, post-edit tree, second mer
 ### Remaining tasks, dependencies, blockers
 
 1. **Owner** decides Panda Mart (REQUEST 4): official `assets/shopping-logos/panda-mart.png`, or accepts main's recreated badge → then this lane reruns `node scripts/data/build-shopping-sprite.mjs` and commits `public/sprites/`. **Blocker: owner decision, none recorded.**
-2. **Orchestrator**: Round 3 Session 5 — merge PR #61 → main, deploy to Cloudflare, live checks (Cloudflare token rotation first); reconcile #65, #88, #102 at release; sequence Round 4 (#101, #104, #105).
-3. Housekeeping: GitHub token rotation after the round merges (owner; both tokens were pasted in chat).
+2. **Lane E / orchestrator**: stabilize `tests/e2e/map-ui.e2e.ts:45` on the phone projects (the socio-economic test fails deterministically on all three phone browsers on the integration tip `ac8452f8` itself — Session 7's REQUEST 1), or land PR #104's phone-legend fix and re-merge main; until then every lane PR's E2E matrix carries this one red.
+3. **Orchestrator**: Round 3 Session 5 — merge PR #61 → main, deploy to Cloudflare, live checks (Cloudflare token rotation first); reconcile #65, #88, #102 at release; sequence Round 4 (#101, #104, #105).
+4. Housekeeping: GitHub token rotation after the round merges (owner; both tokens were pasted in chat).
 
 ### Continuation decision
 
-**NEXT SESSION REQUIRED** (program-level): items 1–3 above are concrete work that remains. Lane A's own next session is **conditional** (item 1 fires, or a change request arrives on PR #103 or earlier lane-A work); its self-contained continuation prompt is the "Ready-to-paste prompt" in the Session 7 section above.
+**NEXT SESSION REQUIRED** (program-level): items 1–4 above are concrete work that remains. Lane A's own next session is **conditional** (item 1 fires, or a change request arrives on PR #103 or earlier lane-A work); its self-contained continuation prompt is the "Ready-to-paste prompt" in the Session 7 section above.
 
 ### Final verdict
 
