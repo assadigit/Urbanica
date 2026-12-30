@@ -17,7 +17,7 @@ The chain logos of the affordable-shopping overlay (contract `orchestrator/CONTR
 | `target.png` | Target | "Target Australia" app artwork, by Target Australia Pty. Limited (App Store) | official brand asset |
 | `the-reject-shop.png` | The Reject Shop | the chain's official social card (`/images/ogImage.png`, rejectshop.com.au): the logo on its brand red, cropped to the mark | official brand asset |
 | `woolworths.png` | Woolworths | "Woolworths" app artwork, by Woolworths Group Limited (App Store) | official brand asset |
-| `panda-mart.png` | Panda Mart | **not yet supplied** — every official channel was unreachable on 30 December 2026 (pandamart.com.au in maintenance and not answering, the online store a Shopify placeholder with no brand assets, no archived copy, social accounts walled); the build ships the documented neutral placeholder until the file arrives | — |
+| `panda-mart.png` | Panda Mart | the owner-supplied official mark (`logo-extractpics.svg`, committed on `main` 30 December 2026 — Adobe Illustrator export, black lettering + brand red #CB1E2B; rasterised to a 40 px 8-bit RGBA PNG at preparation) | official brand asset (owner-supplied) |
 
 ## Preparation (no alteration of the marks)
 
@@ -29,6 +29,6 @@ The chain logos of the affordable-shopping overlay (contract `orchestrator/CONTR
 
 ## Verification (this set, 30 December 2026)
 
-- The sprite build packs 13 logos + the Panda Mart placeholder: **35,043 bytes of the 153,600-byte budget** (contract §6).
+- The sprite build packs all 14 chain logos (the owner supplied Panda Mart official mark on 30 December 2026, closing the one documented gap): **36,681 bytes of the 153,600-byte budget** (contract §6).
 - Every icon cell in `shopping@2x.png` was pixel-checked against the chain's known brand colour (Coles red, Woolworths green-on-white, ALDI navy/orange, BIG W blue, FoodWorks orange, The Reject Shop red plate with yellow mark, …).
 - A full render probe at detail zoom over Ardeer (real data, not the fixture) drew the icons with zero page errors; the unit suite (918 tests), lint and build all pass.
