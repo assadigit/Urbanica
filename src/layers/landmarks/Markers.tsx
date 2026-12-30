@@ -5,12 +5,14 @@
  * Landmarks in the map key hides these and the detail landmark dots
  * together, one row, one flag.
  *
- * Zoom tiers come from the data (`minZoom`): three landmarks at the
- * metropolitan overview, eleven from the locality band, all eighteen
- * at street zoom. The illustration grows with zoom (about 44 px at the
- * overview to about 80 px at street zoom, features/landmarks.ts).
- * Illustrations load only once their tier arrives, so the opening
- * view pays for three pictures, not eighteen.
+ * Zoom tiers come from the data (`minZoom`): NO landmark shows at
+ * the metropolitan overview or transition band (owner correction,
+ * 2026-12-31). Eleven appear at zoom 12.5 — roughly a place plus its
+ * surrounding suburbs on screen — and all eighteen from 13.5. The
+ * illustration grows with zoom (about 64 px at first appearance to
+ * about 82 px at street zoom, features/landmarks.ts). Illustrations
+ * load only once their tier arrives, so the opening view pays for
+ * none of them.
  *
  * Collision: this pass mounts right after the centre markers in
  * MapCanvas, before the CBD callout and the council, centre and suburb
@@ -19,9 +21,9 @@
  * never overlaps a suburb name because the suburb pass blocks on these
  * rectangles. Landmarks yield to the centre marker dots and to
  * higher-priority landmarks; a landmark that loses is hidden for that
- * pass. The one exception is
- * the landmark whose tap card is open: it is forced, so the highlight
- * never vanishes under its own card. Visible rectangles are published
+ * pass. The landmark whose tap card is open is forced past collisions
+ * (never past its zoom floor), so the highlight does not vanish under
+ * its own card while zoomed in. Visible rectangles are published
  * to the registry, so water, park and precinct names yield to the
  * illustrations. Hidden markers use `visibility: hidden` rather than
  * `display: none`: they stay measurable for the next pass, and
@@ -50,8 +52,8 @@ const RECT_PAD = 4;
 /** How far off-canvas a marker centre may sit before it is skipped outright. */
 const MARGIN = 90;
 
-/** The zoom tier whose illustrations may load: 0, 10.5 or 13 (the data's tiers). */
-const tierForZoom = (zoom: number): number => (zoom >= 13 ? 13 : zoom >= 10.5 ? 10.5 : 0);
+/** The zoom tier whose illustrations may load: 0, 12.5 or 13.5 (the data's tiers). */
+const tierForZoom = (zoom: number): number => (zoom >= 13.5 ? 13.5 : zoom >= 12.5 ? 12.5 : 0);
 
 export default function LandmarkMarkers({
 	suburbs,
@@ -85,10 +87,7 @@ export default function LandmarkMarkers({
 			tierRef.current = nextTier;
 			setTier(nextTier);
 		}
-		/* On a phone the overview cluster has far less room, so the
-		   pictures step down a size until the city band. */
-		const phoneOverview = map.getCanvas().clientWidth <= 768 && zoom < 9.5;
-		const iconH = phoneOverview ? 36 : iconHeightForZoom(zoom);
+		const iconH = iconHeightForZoom(zoom);
 		if (container.current)
 			container.current.style.setProperty("--u-landmark-icon-h", `${iconH}px`);
 		const hide = (element: HTMLButtonElement) => {
@@ -101,35 +100,26 @@ export default function LandmarkMarkers({
 		}
 		const width = map.getCanvas().clientWidth;
 		const height = map.getCanvas().clientHeight;
-		/* Yield only to the centre marker dots (the one pass before this
-		   one). Every name pass after this one blocks on the rectangles
-		   published below, so names move or hide for an illustration
-		   instead of an illustration vanishing under a name. */
-		/* At the overview the centre dots sit exactly on the tier-0
-		   cluster and would hide it (on a phone, all of it); a picture
-		   covering a 10 px dot there is the lesser evil, and the CBD
-		   pill still names the centre. From the transition band up,
-		   suburb names are the map's primary labels and landmarks
-		   yield to them (the suburb pass runs after this one, so these
-		   are last frame's rectangles — one frame of lag while panning,
+		/* Landmarks yield to the centre marker dots and to suburb
+		   names (the suburb pass runs after this one, so these are
+		   last frame's rectangles — one frame of lag while panning,
 		   settled at rest; the suburb pass blocks on the fresh
 		   landmark rectangles in return, so the yielding is mutual —
 		   the picture steps aside, the name keeps a slot). Council
-		   and centre names yield to landmarks
-		   at every zoom. */
-		const blocked =
-			zoom < 9.5
-				? []
-				: [
-						...labelsOf(MARKERS_OWNER),
-						...(suburbs ? suburbNameRects(map, suburbs) : []),
-					];
+		   and centre names yield to landmarks. */
+		const blocked = [
+			...labelsOf(MARKERS_OWNER),
+			...(suburbs ? suburbNameRects(map, suburbs) : []),
+		];
 		const candidates: { landmark: Landmark; element: HTMLButtonElement; candidate: Candidate<string> }[] = [];
 		for (const landmark of landmarks) {
 			const element = elements.current.get(landmark.id);
 			if (!element) continue;
 			const forced = landmark.id === openId;
-			if (!forced && !visibleAtZoom(landmark, zoom)) {
+			/* The zoom floor is absolute (owner correction): even the
+			   landmark whose card is open hides below its tier, so
+			   zooming back out to the overview clears every picture. */
+			if (!visibleAtZoom(landmark, zoom)) {
 				hide(element);
 				continue;
 			}
@@ -141,13 +131,11 @@ export default function LandmarkMarkers({
 			/* The button is the illustration over its one-line label; its
 			   measured box (visibility-hidden elements still measure) is
 			   the collision rectangle, padded a little. The true point is
-			   the first slot; displaced slots follow because at the
-			   metropolitan overview Flinders Street Station, the MCG and
-			   Luna Park project within about 30 px of each other — three
-			   big illustrations cannot all sit on their true points, so
-			   (like Google Maps) the lower-priority ones step aside
-			   instead of vanishing. At city and street zoom the true
-			   point almost always wins. */
+			   the first slot; displaced slots follow because neighbouring
+			   landmarks (Fed Square/ACMI, NGV/Arts Centre) sit close
+			   enough that two big illustrations cannot both sit on their
+			   true points at first-appearance zoom — the lower-priority
+			   one steps aside instead of vanishing. */
 			let size = sizes.current.get(landmark.id);
 			if (!size || size.iconH !== iconH) {
 				size = {
@@ -163,30 +151,11 @@ export default function LandmarkMarkers({
 			   actually covers. */
 			const w = size.w * 0.82;
 			const h = size.h * 0.88;
-			/* Displacement is capped in pixels: at the overview a whole
-			   icon-width step would move a landmark tens of kilometres
-			   into the wrong council area. */
+			/* Displacement is capped in pixels so a stepped-aside
+			   landmark still reads as belonging to its own area. */
 			const dx = Math.min(w * 0.8, 64);
 			const dy = Math.min(h * 0.75, 52);
-			/* At the overview the three tier-0 landmarks form one tight
-			   cluster around the CBD point, each stepped in a fixed
-			   direction so the cluster reads as "the city's landmarks"
-			   rather than three pictures scattered over council areas. */
-			const phone = width <= 768;
-			const overviewStep: Record<string, [number, number]> = phone
-				? {
-						"flinders-street-station": [-48, -30],
-						"melbourne-cricket-ground": [48, -30],
-						"luna-park": [0, 46],
-					}
-				: {
-						"flinders-street-station": [-62, -36],
-						"melbourne-cricket-ground": [62, -36],
-						"luna-park": [0, 54],
-					};
-			const step = zoom < 9.5 ? overviewStep[landmark.id] : undefined;
 			const offsets: [number, number][] = [
-				...(step ? [step] : []),
 				[0, 0],
 				[-dx, -dy],
 				[dx, -dy],

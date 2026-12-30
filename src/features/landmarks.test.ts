@@ -34,15 +34,17 @@ describe("landmarks.json (the curated file)", () => {
 		]);
 	});
 
-	it("tiers: 3 at the overview, 11 from the locality band, 18 at street zoom", () => {
+	it("tiers: none at the overview, 11 from zoom 12.5, 18 from 13.5", () => {
 		const atZoom = (zoom: number) => metro.filter((landmark) => visibleAtZoom(landmark, zoom));
-		expect(atZoom(8.4).map((landmark) => landmark.id).sort()).toEqual([
-			"flinders-street-station",
-			"luna-park",
-			"melbourne-cricket-ground",
-		]);
-		expect(atZoom(10.5)).toHaveLength(11);
-		expect(atZoom(13)).toHaveLength(18);
+		/* owner correction 2026-12-31: the opening metropolitan view
+		   (and the whole overview + transition bands) shows NO landmark */
+		expect(atZoom(8.4)).toHaveLength(0);
+		expect(atZoom(9.5)).toHaveLength(0);
+		expect(atZoom(10.5)).toHaveLength(0);
+		expect(atZoom(12.4)).toHaveLength(0);
+		expect(atZoom(12.5)).toHaveLength(11);
+		expect(atZoom(13.4)).toHaveLength(11);
+		expect(atZoom(13.5)).toHaveLength(18);
 		expect(atZoom(16)).toHaveLength(18);
 		/* the regional records never show, at any zoom */
 		for (const landmark of regional) expect(visibleAtZoom(landmark, 16)).toBe(false);
@@ -116,10 +118,9 @@ describe("landmark helpers", () => {
 		expect(landmarkMatchTier(byId("melbourne-museum"), "carlton")).toBeNull();
 	});
 
-	it("illustrations grow from about 44 px at the overview towards street zoom", () => {
-		expect(iconHeightForZoom(8.4)).toBe(44);
-		expect(iconHeightForZoom(10.5)).toBeGreaterThan(44);
-		expect(iconHeightForZoom(13)).toBeGreaterThan(iconHeightForZoom(10.5));
+	it("illustrations grow from about 64 px at first appearance towards street zoom", () => {
+		expect(iconHeightForZoom(12.5)).toBe(64);
+		expect(iconHeightForZoom(13.5)).toBeGreaterThan(iconHeightForZoom(12.5));
 		expect(iconHeightForZoom(15.5)).toBe(79);
 		expect(iconHeightForZoom(16)).toBe(82);
 	});

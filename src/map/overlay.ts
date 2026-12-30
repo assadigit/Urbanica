@@ -80,8 +80,8 @@ export const rectsOverlap = (a: LabelRect, b: LabelRect): boolean =>
  * markers (centre dots and the CBD anchor — labels never cover a symbol),
  * the curated landmark illustrations (src/layers/landmarks — every name
  * pass below blocks on their rectangles, so a name moves or hides for an
- * illustration instead of covering it; at the overview the CBD callout
- * and council names otherwise hid all three tier-0 landmarks), the
+ * illustration instead of covering it; they only render from zoom 12.5,
+ * never at the metropolitan overview), the
  * central-city callout (round 2: it is the second half of the central-
  * city marker — target plus pill — and must sit beside its target, so it
  * now precedes the council names; REQUEST to amend CONTRACTS §5.3), council
@@ -107,8 +107,8 @@ export const CBD_CALLOUT_OWNER = "cbd";
  * right after the centre markers — before the CBD callout, council,
  * centre and suburb name passes — so those names yield to (move or hide
  * for) an illustration instead of the illustration vanishing under a
- * name: at the metropolitan overview the CBD callout and council names
- * otherwise hid all three tier-0 landmarks. Landmarks still yield to the
+ * name. Landmarks render only from zoom 12.5 (never the overview) and
+ * still yield to the
  * centre marker dots and to higher-priority landmarks, and a name never
  * overlaps an illustration because every later name pass blocks on these
  * rectangles.

@@ -12,10 +12,13 @@ import { fetchDataJson } from "../core/loader";
  * searchable — the loader drops them, so nothing downstream can show
  * one by accident.
  *
- * Zoom tiers are baked into the data (`minZoom`): 0 = the three
- * overview landmarks (Flinders Street Station, MCG, Luna Park),
- * 10.5 = eight city landmarks, 13 = seven street landmarks. `priority`
- * decides collisions (higher wins) after suburb and council names.
+ * Zoom tiers are baked into the data (`minZoom`): NO landmark shows
+ * at the metropolitan overview or transition band (owner correction,
+ * 2026-12-31 — the opening view stays clean). The first eleven appear
+ * at zoom 12.5, when the visible map is roughly a place plus its
+ * surrounding suburbs (about 14 km across on desktop, 4 km on a
+ * phone); the remaining seven join at 13.5. `priority` decides
+ * collisions (higher wins) after suburb and council names.
  *
  * Loading is non-blocking and fail-closed, like seifa.ts: the file is
  * fetched through the shared core loader only when first needed (the
@@ -43,7 +46,7 @@ export const landmarkRecord = z.object({
 	scope: z.enum(["metropolitan", "regional"]),
 	/** higher wins a collision against another landmark */
 	priority: z.number(),
-	/** first zoom the marker may show at (0, 10.5 or 13 in the data) */
+	/** first zoom the marker may show at (12.5 or 13.5 in the data; never the overview) */
 	minZoom: z.number().nonnegative(),
 	/** the trimmed illustration cut-out under public/landmarks/ */
 	image: z.string().regex(/^\/landmarks\/[a-z0-9-]+\.webp$/),
@@ -89,16 +92,14 @@ export const visibleAtZoom = (landmark: Landmark, zoom: number): boolean =>
 	landmark.scope === "metropolitan" && zoom >= landmark.minZoom;
 
 /**
- * Illustration height on the map: about 56 px at the metropolitan
- * overview, growing to about 88 px at street zoom (the owner picked
- * the bigger illustrated style, so the growth is gentle and capped —
- * the label underneath stays one line at every zoom).
+ * Illustration height on the map: about 64 px when landmarks first
+ * appear at zoom 12.5, growing to about 82 px at street zoom (the
+ * owner picked the bigger illustrated style, so the growth is gentle
+ * and capped — the label underneath stays one line at every zoom).
  */
 export function iconHeightForZoom(zoom: number): number {
-	/* 44 px at the metropolitan overview (the three tier-0 landmarks
-	   project within about 30 px of each other there, so a bigger
-	   picture would cover whole council areas), growing to 88 px at
-	   street zoom where the picture sits on its own building. */
+	/* Landmarks never render below zoom 12.5; the 44 px floor only
+	   keeps the formula total for callers measuring ahead of tier. */
 	const height = 44 + (zoom - 8.5) * 5;
 	return Math.round(Math.min(84, Math.max(44, height)));
 }

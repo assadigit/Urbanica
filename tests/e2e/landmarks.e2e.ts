@@ -1,9 +1,11 @@
 /**
- * Curated landmarks gates: the illustrated Top-20 landmarks are on by
- * default at the metropolitan overview (three of them), more appear as
- * the visitor zooms into the city, the map-key Landmarks row hides and
- * shows them, and searching an alias ("MCG") flies to the landmark and
- * opens its tap card. The two regional extras never render.
+ * Curated landmarks gates: NO landmark shows at the opening
+ * metropolitan overview (owner correction, 2026-12-31) — the first
+ * illustrations appear only once zoomed to roughly a place plus its
+ * surrounding suburbs (zoom 12.5), more join at street zoom (13.5),
+ * the map-key Landmarks row hides and shows them, and searching an
+ * alias ("MCG") from the overview flies to the landmark and opens its
+ * tap card. The two regional extras never render.
  */
 import { expect, test, type Page } from "@playwright/test";
 import { failOnPageError, mapHookPresent, setView, skipWithoutMapHook, waitForMap } from "./helpers";
@@ -28,27 +30,42 @@ const visibleLandmarks = (page: Page) =>
 			.map((element) => element.dataset.landmarkId),
 	);
 
-test("three landmarks show at the metropolitan overview, more in the city", async ({ page }) => {
-	await openMap(page);
-	await expect
-		.poll(() => visibleLandmarks(page), { timeout: 20_000 })
-		.toEqual(
-			expect.arrayContaining(["flinders-street-station", "melbourne-cricket-ground", "luna-park"]),
-		);
-	const overview = await visibleLandmarks(page);
-	expect(overview).toHaveLength(3);
-	expect(overview).not.toContain("great-ocean-road-and-twelve-apostles");
-	expect(overview).not.toContain("yarra-valley");
+/** All 18 metropolitan markers are in the DOM once the data loads. */
+const loadedLandmarks = (page: Page) =>
+	page.evaluate(() => document.querySelectorAll(".landmark-marker").length);
 
-	await setView(page, { lng: 144.972, lat: -37.818, zoom: 13.2 });
+test("no landmarks at the overview; first appear at place-plus-neighbours zoom", async ({ page }) => {
+	await openMap(page);
+	/* the data is loaded, yet the opening metropolitan view is clean */
+	await expect.poll(() => loadedLandmarks(page), { timeout: 20_000 }).toBe(18);
+	expect(await visibleLandmarks(page)).toHaveLength(0);
+
+	/* just below the first tier, centred on the city: still none */
+	await setView(page, { lng: 144.972, lat: -37.818, zoom: 12.4 });
+	await expect.poll(() => visibleLandmarks(page), { timeout: 20_000 }).toHaveLength(0);
+
+	/* just above it: the first landmarks appear, regional extras never */
+	await setView(page, { lng: 144.972, lat: -37.818, zoom: 12.6 });
 	await expect
 		.poll(async () => (await visibleLandmarks(page)).length, { timeout: 20_000 })
-		.toBeGreaterThan(3);
+		.toBeGreaterThan(0);
+	const first = await visibleLandmarks(page);
+	expect(first).not.toContain("great-ocean-road-and-twelve-apostles");
+	expect(first).not.toContain("yarra-valley");
+
+	/* street zoom shows more of them */
+	await setView(page, { lng: 144.972, lat: -37.818, zoom: 13.6 });
+	await expect
+		.poll(async () => (await visibleLandmarks(page)).length, { timeout: 20_000 })
+		.toBeGreaterThan(first.length);
 });
 
 test("the map-key Landmarks row hides and shows the illustrations", async ({ page }) => {
 	await openMap(page);
-	await expect.poll(async () => (await visibleLandmarks(page)).length).toBe(3);
+	await setView(page, { lng: 144.972, lat: -37.818, zoom: 13.6 });
+	await expect
+		.poll(async () => (await visibleLandmarks(page)).length, { timeout: 20_000 })
+		.toBeGreaterThan(0);
 	const legend = page.getByTestId("map-legend");
 	if (!(await legend.getByTestId("overlay-landmarks").isVisible().catch(() => false))) {
 		await page.getByRole("button", { name: /map key/i }).first().click();
@@ -58,11 +75,16 @@ test("the map-key Landmarks row hides and shows the illustrations", async ({ pag
 	await toggle.uncheck();
 	await expect.poll(async () => (await visibleLandmarks(page)).length).toBe(0);
 	await toggle.check();
-	await expect.poll(async () => (await visibleLandmarks(page)).length).toBe(3);
+	/* they come back (exact count is collision-settled, not the gate) */
+	await expect
+		.poll(async () => (await visibleLandmarks(page)).length, { timeout: 20_000 })
+		.toBeGreaterThan(0);
 });
 
-test("searching MCG flies to the landmark and opens its card", async ({ page }) => {
+test("searching MCG from the overview flies to the landmark and opens its card", async ({ page }) => {
 	await openMap(page);
+	await expect.poll(() => loadedLandmarks(page), { timeout: 20_000 }).toBe(18);
+	expect(await visibleLandmarks(page)).toHaveLength(0);
 	const input = page.getByTestId("search-box").locator("input");
 	await input.click();
 	await input.fill("MCG");
