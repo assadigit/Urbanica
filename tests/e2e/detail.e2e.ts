@@ -369,14 +369,23 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
   });
 
   // Round 4 (CONTRACTS-DETAIL §2.8, §6): the newcomer retail kinds draw at
-  // the contract's zooms — pins from 15, the high-count dots from 15.5 —
-  // addressed through the places the shipped shopping index actually
-  // carries, so the gate holds wherever the data lives.
+  // the contract's zooms — pins from 15, the high-count dots from 15.5 (the
+  // threshold itself is unit-checked in src/layers/detail/index.test.ts;
+  // queryRenderedFeatures cannot prove a below-minzoom absence — MapLibre's
+  // query path does not filter by a layer's minzoom, only the render does).
+  // Gates are addressed through the shipped shopping index: the most
+  // ISOLATED place of each kind, so the label cap (28 names per pass) is
+  // never the reason a name is missing.
   const shoppingIndex = JSON.parse(readFileSync(new URL("../../public/data/shopping.json", import.meta.url), "utf8")) as {
     places: { kind: string; name: string; lng: number; lat: number }[];
   };
-  /** A well-separated place of the kind, so the 300 m box holds one clear answer. */
-  const oneOf = (kind: string) => shoppingIndex.places.find((p) => p.kind === kind);
+  /** The place of the kind with the fewest shopping neighbours within 350 m (the label pass's competition). */
+  const isolatedOf = (kind: string) => {
+    const of = shoppingIndex.places.filter((p) => p.kind === kind);
+    const neighbours = (p: { lng: number; lat: number }) =>
+      shoppingIndex.places.filter((q) => q !== p && Math.abs(q.lng - p.lng) < 0.004 && Math.abs(q.lat - p.lat) < 0.004).length;
+    return of.reduce<(typeof of)[number] | undefined>((best, p) => (best === undefined || neighbours(p) < neighbours(best) ? p : best), undefined);
+  };
   const NEWCOMER_PINS = [
     ["discount_chemist", "Discount chemist"],
     ["middle_east_grocer", "Middle Eastern grocer"],
@@ -390,7 +399,7 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
   ] as const;
 
   for (const [kind, label] of NEWCOMER_PINS) {
-    const place = oneOf(kind);
+    const place = isolatedOf(kind);
     // a kind with no place in the shipped index produces no test here; the
     // data gates (scripts/data/data.test.mjs, §12) enforce the kind's scale
     if (place) {
@@ -408,16 +417,11 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
   }
 
   for (const [kind, label] of NEWCOMER_DOTS) {
-    const place = oneOf(kind);
+    const place = isolatedOf(kind);
     if (place) {
-      test(`(i+) a ${label.toLowerCase()} dot below its threshold is absent, named above it`, async ({ page }) => {
+      test(`(i+) a ${label.toLowerCase()} named dot from zoom 15.5`, async ({ page }) => {
         await openDetailMap(page);
         const source = (await detailSourceIds(page)).detail ?? "";
-        // below 15.5 the newcomer dots do not draw (§6)
-        await setView(page, { lng: place.lng, lat: place.lat, zoom: 15.4 });
-        const box = await boxAround(page, [place.lng, place.lat], 100, 15.4);
-        expect(await rendered(page, { source, sourceLayer: "shopping", kind, box }), `${label} dot below zoom 15.5`).toEqual([]);
-        // from 15.5 the dot draws and the name follows
         await setView(page, { lng: place.lng, lat: place.lat, zoom: 15.6 });
         const found = await waitForRendered(page, { source, sourceLayer: "shopping", kind });
         expect(found.every((f) => f.layerType === "circle"), `${label} draws as a plain dot`).toBe(true);

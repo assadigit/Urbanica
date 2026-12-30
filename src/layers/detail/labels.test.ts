@@ -42,6 +42,14 @@ describe("point name ranking", () => {
 		expect(points.map((p) => p.name)).toEqual(["Southern Cross"]);
 		expect(points[0].lng).toBe(144.95);
 	});
+	it("keys a place identically wherever the query lists it (Round 4: an index in the key remade every element on every late tile)", () => {
+		const a = { geometry: { type: "Point", coordinates: [144.902, -37.801] }, properties: { name: "Footscray Market", kind: "market" } };
+		const b = { geometry: { type: "Point", coordinates: [144.9, -37.8] }, properties: { name: "Elsewhere", kind: "chemist" } };
+		const first = toNamePoints([a, b], () => 0).map((p) => p.key).sort();
+		const second = toNamePoints([b, a], () => 0).map((p) => p.key).sort();
+		expect(first).toEqual(second);
+		expect(new Set(first).size).toBe(first.length);
+	});
 });
 
 describe("stations duplicated across tile edges", () => {

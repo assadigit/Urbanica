@@ -126,15 +126,29 @@ export const dropNearDuplicates = <T extends { lng: number; lat: number }>(point
 	return kept;
 };
 
+/** Service kinds by importance to a newcomer (lower first): health and money before community and fitness. */
+export const SERVICE_KIND_RANK = ["medical_centre", "bank", "government_service", "aquatic_centre", "community_centre", "budget_gym"] as const;
+export const serviceRank = (kind: unknown): number => {
+	const index = (SERVICE_KIND_RANK as readonly string[]).indexOf(kind as string);
+	return index === -1 ? SERVICE_KIND_RANK.length : index;
+};
+
 export const toNamePoints = (
 	features: { geometry?: { type: string; coordinates?: unknown }; properties?: Record<string, unknown> }[],
 	rank: (properties: Record<string, unknown>) => number,
 	minSeparationM = 0,
 ): NamePoint[] =>
-	dropNearDuplicates(features.flatMap((feature, index) => {
+	dropNearDuplicates(features.flatMap((feature) => {
 		const name = feature.properties?.name;
 		if (typeof name !== "string" || name === "" || feature.geometry?.type !== "Point") return [];
 		const [lng, lat] = feature.geometry.coordinates as number[];
 		if (typeof lng !== "number" || typeof lat !== "number") return [];
-		return [{ key: `${feature.properties?.kind ?? feature.properties?.class ?? "p"}-${index}-${name}`, name, lng, lat, priority: rank(feature.properties ?? {}) }];
+		// The key must be STABLE across recomputes (a place keeps its element,
+		// its measured size and its slot): queryRenderedFeatures returns
+		// features in tile-load order, so an index in the key remakes every
+		// element on every late tile — each new element measures 0 px while
+		// hidden, places at its home slot as a zero-size rectangle that
+		// collides with nothing, and the CBD floods with overlapping names.
+		// Kind + quantised coordinates + name identify a place exactly.
+		return [{ key: `${feature.properties?.kind ?? feature.properties?.class ?? "p"}-${lng.toFixed(4)}-${lat.toFixed(4)}-${name}`, name, lng, lat, priority: rank(feature.properties ?? {}) }];
 	}), minSeparationM);
