@@ -355,3 +355,72 @@ Checks (all run this session, verbatim numbers in the Session 5 section above): 
 ### Final verdict
 
 **PRESERVED — SAFE TO CLOSE.** Every durable artifact of this session is committed and pushed to GitHub on `agent/a-tiles`; the lane's unmerged work rides PR #89 (open, mergeable, CI green). Nothing of value remains only in this sandbox.
+
+---
+
+## Session 6 — the main merge resolved over the retirement (30 December 2026, UTC)
+
+**AGENT A — DONE** (no new assignment; this session's work is the prescribed integration merge — which needed real conflict resolution this time — plus the verification the brief asks for). Branch `agent/a-tiles`; `origin/integration/map-detail` merged **twice**: `b70b8e0e` (the orchestrator's main merge: search-everything, brand logos, map-UI fixes #86) and, mid-session, `2b8d26e9` (the e2e helpers import fix; clean, `tests/e2e/helpers.ts` only). PR #89 had been reported `mergeable_state: dirty` — integration had advanced past the branch; this session's first merge resolves that.
+
+### What the merge needed (all four conflicts in lane-A files, both sides legitimate)
+
+`origin/integration/map-detail` at `b70b8e0e` still carries the `stations`/`landmarks` blocks (PR #89 was open when the orchestrator merged `main` in) **and** gained main's search-index round (CONTRACTS-DETAIL §14: `build-search-index.mjs`, the `search` config block, seven new §14 gates in `data.test.mjs`, the consumption docs). The merge therefore conflicted where main's new code touched the same files the retirement deleted from:
+
+- `scripts/data/data.test.mjs` — the merge re-introduced the `landmarks.geojson` describe inside the conflict hunk that also carried the whole new §14 search section. Resolution: **the search section kept, the landmarks describe dropped** (it gates a file this PR deletes; the stations describe had already merged away cleanly). Result: 27 + 7 §14 gates = **34 passed (34)**.
+- `config/city.schema.json` — the `required` array: main added `search`, the retirement removed `stations`/`landmarks`. Resolution keeps `"search"` and drops both retired names; the retired property blocks stayed deleted and the negative gates (a config carrying either block is rejected) re-verified green.
+- `scripts/data/build-all.mjs` — resolution keeps main's `search` step (the steps object itself had merged cleanly: `stations`/`landmarks` gone) and the retirement's header.
+- `scripts/data/README.md` — resolution keeps main's `search-index.json` consumption section and run line, and the retirement's intro and "Stations and landmarks — retired" section (main's "Station consumption (for Agent C)" heading dropped: the body under it is the retirement text).
+
+Safety re-verification before resolving (the retirement was greenlit against `768bf51e`; integration has since merged `main`): `src/` still reads neither retired file (grep-verified; only the known dead `DATA.stations` constant remains — REQUEST 3), and `build-search-index.mjs` derives from the detail tiles + parks/water/suburbs only, never from `stations.geojson`/`landmarks.geojson` — the retirement stays safe on the merged tree.
+
+Two completeness fixes the merge exposed (both in lane-A paths, small): `public/data/SOURCES.md` had no `search-index.json` row on **any** branch (main, integration or here) although the file ships — added the row and the data-date mention (ODbL + Vicmap CC BY 4.0, derivedFrom the detail tiles and the parks/water/suburbs products); `scripts/data/README.md`'s outputs table gained the same row (2.6 MB, 57,592 entries, rebuilt 30 December 2026).
+
+### REQUESTs 1–4 — checked fresh, none answered
+
+1. `shoppingStore.pinned` (orchestrator, sequenced on PR #89's merge): **unapplied** — `src/core/contracts.ts` lines 185–193 still the seven pre-flag fields; `tests/fixtures/detail-tiles/shopping.json` still parses 281 stores without a `pinned` key; CONTRACTS-DETAIL §2's store shape still unamended.
+2. B's switch from `PINNED_MARKET_NAMES` to `store.pinned === true`: **unapplied** — the name list still selects at `src/layers/shopping/index.ts` lines 78/128.
+3. Dead `DATA.stations`/`DATA.streets` constants: **unapplied** — still at `src/core/contracts.ts` lines 211–212 ("at leisure").
+4. Panda Mart: **no decision** — `assets/shopping-logos/panda-mart.png` still absent (13 logo files + README); no acceptance of main's recreated badge recorded anywhere (docs/PROGRESS.md's round paragraph unchanged, docs/DECISIONS.md unchanged, no PR #89 feedback). The sprite's documented placeholder stands; **no sprite rebuild this session** (nothing to rebuild: the sprite is unchanged at 35,043 B).
+
+### The two Session-4 items verified on the merged tree
+
+- *Pinned flag*: `public/data/shopping.json` — 1,889 stores, 400,093 B; an explicit boolean `pinned` on every store (programmatically re-verified); exactly **2 `pinned === true`** (Footscray Market, Prahran Market). The three data gates green inside the 34.
+- *Retirement*: `public/data/stations.geojson`, `public/data/landmarks.geojson`, `scripts/data/build-stations.mjs`, `scripts/data/build-landmarks.mjs` all absent; no `stations`/`landmarks` blocks or sources in `config/city.json`; the schema rejects both (negative gates green).
+
+### Commands run (verbatim results, on the final tree after both merges)
+
+- `npx vitest run scripts/data/data.test.mjs` → **34 passed (34)** (27 + the seven new §14 search gates that arrived with the merge), 10.2 s.
+- `npm run lint` → `Checked 243 files. No fixes applied. Found 3 warnings.` — **all three pre-existing on the integration tip** (verified by linting `origin/integration/map-detail` in this session): `src/layers/shopping/index.ts:98` (B's known `SUPERMARKET_CATEGORIES` warning) and `tests/e2e/helpers.ts:10,12` (unused imports in the orchestrator's own `2b8d26e9` fix). Exit 0.
+- `npm test` → Test Files **69 passed (69)**, Tests **960 passed | 2 skipped (962)**. Baseline re-measured on the integration tip this session: **970 passed | 2 skipped (972)** — the delta is exactly −11 (the station/landmark describes that gate the files this PR deletes) + 1 (the pinned gate) = −10. No test weakened; the other 960 are shared with the integration tip.
+- `npm run build` → exit 0 (`✓ built in 4.84s`); `dist/data/shopping.json` carries the 1,889 stores with exactly 2 pinned; `dist/data/search-index.json` shipped (2.6 MB); `stations.geojson`/`landmarks.geojson` absent from `dist/`; `dist/sprites/` shipped.
+- `GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs` → exit 0.
+
+### Counts and bytes (merged tree; data dates unchanged — Protomaps 20261228, GTFS 2026-12-26)
+
+`public/data/` **12,466 files** of the 15,000 budget (12,465 + the `search-index.json` that came with the merge) · detail set 12,446 tiles / 42,154,203 B of 70 MB / largest tile 75,823 B · `shopping.json` 1,889 places / 400,093 B of 500 KB / 2 pinned · `search-index.json` 57,592 entries / 2,609,040 B, within its §6 budget exception of 3 MB (the only file over the 1 MB row) · transit 31/24/540 lines / 996,811 B of 3 MB · sprite 35,043 B of 153,600 (14 icons; panda-mart on the documented placeholder).
+
+### Remote activity observed, untouched (parallel lanes, order E → B → A → C)
+
+New open PRs into integration since Session 5: **#95** (B's C-5: the bus sub-toggle follows its parent group) and **#92** (C's §9 full-matrix recheck). New open PR into main: **#96** (a socio-economic-profile round on `agent/socio-economic-profile`). `main` advanced `b22c8945 → ef188e5d`. PRs #61, #62, #88, #90 remain open. PR #89: still open, no reviews, no change requests — the only comments are this lane's own verification records.
+
+### REQUESTs (unchanged, re-issued)
+
+1. **`shoppingStore.pinned` in `src/core/contracts.ts` + the CONTRACTS-DETAIL §2 store-shape amendment + the `tests/fixtures/detail-tiles/shopping.json` refresh** — orchestrator, sequenced on PR #89's merge (proposed diff in Session 4's REQUEST 1).
+2. **B's switch from `PINNED_MARKET_NAMES` to `store.pinned === true`** in `src/layers/shopping/index.ts` — after 1 + the fixture refresh.
+3. **Drop the dead `DATA.stations`/`DATA.streets` constants** in `src/core/contracts.ts` — orchestrator, at leisure.
+4. **Panda Mart** — owner decision: official `assets/shopping-logos/panda-mart.png`, or accept main's recreated badge for the map sprite; then this lane reruns `node scripts/data/build-shopping-sprite.mjs` and commits `public/sprites/`.
+
+### Next step for the lane
+
+None assigned. **Agent A is finished** unless a condition fires: the orchestrator merges PR #89 (then REQUEST 1 + the fixture refresh; REQUEST 2 follows by B, REQUEST 3 at leisure), or the owner decides Panda Mart (REQUEST 4), or PR #89 draws change requests. A follow-on session would also re-verify B's #95 and C's #92 interactions with the retirement once they merge (both touch B/C paths, not lane A's).
+
+### Ready-to-paste prompt for the next session
+
+> You are Agent A (tiles) for Round 3 "map detail" of github.com/assadigit/Urbanica.
+> Read AGENTS.md (if present), spec-map-detail.md (docs/map-detail-round/map-detail-pack/), agents/AGENT-A-TILES.md, orchestrator/AGENT-RULES.md, orchestrator/CONTRACTS-DETAIL.md, orchestrator/FINALIZATION-DETAIL.md and your progress file docs/progress/A-TILES.md — the "Session 6" section holds the verified state (the main merge resolved over the retirement, all gates green, REQUESTs 1–4 still open) and the "Session 4" section the shipped work with the REQUEST diffs. Check you can clone, run, push and open pull requests; if not, say so and stop. Never claim work you did not run.
+>
+> Other agents work at the same time; the round's order is E → B → A → C. Their branches and commits are expected: leave them alone. Use your own worktree and branch agent/a-tiles (merge origin/integration/map-detail first — git merge, never rebase, never force-push; PRs #70, #73, #87 and #89 come from this branch — never reopen a merged PR; if PR #89 is still open, continue committing on it; if it is merged, open a NEW pull request). Change only what the ownership manifest lists for Agent A. Never weaken a test. Work autonomously; ask only when blocked, in simple English with your suggestion.
+>
+> Your work: check the orchestrator's answers to Session 4's REQUESTs 1–4 in docs/progress/A-TILES.md (REQUEST 1 — shoppingStore.pinned + CONTRACTS-DETAIL §2 + the fixture refresh — is sequenced on PR #89's merge; REQUEST 2 is B's after that; REQUEST 3 is the orchestrator's at leisure; REQUEST 4 is the owner's Panda Mart decision). If PR #89 is unmerged and the orchestrator asks for changes, make them. If the owner supplied assets/shopping-logos/panda-mart.png (official mark) or accepted main's recreated badge for the map sprite, rerun node scripts/data/build-shopping-sprite.mjs and commit public/sprites/. Otherwise there is nothing assigned: verify the merged state of the two Session-4 items (pinned flag in shopping.json, stations/landmarks artifacts gone), run npm run lint, npm test, npm run build and GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs only if you changed anything, and say "Agent A is finished".
+>
+> Ending a session: update docs/progress/A-TILES.md (done, next, blockers, counts and bytes, REQUESTs) and print a ready-to-paste prompt for your next session (it must tell the next session to read agents/AGENT-A-TILES.md and your progress file).
