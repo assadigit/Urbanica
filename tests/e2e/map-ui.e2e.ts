@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expandLayerControl } from "./detail";
 import { expandSheet, openOverview, searchSuburb, waitForMap } from "./helpers";
 
 test("opening view is the minimum zoom: zoom-out disabled, map cannot go further out", async ({ page }) => {
@@ -73,10 +74,14 @@ test("socio-economic profile: stars row, layer off by default, legend bands when
     const sheetToggle = sheet.locator("button[aria-expanded]").first();
     if ((await sheetToggle.getAttribute("aria-expanded")) === "true") await sheetToggle.click();
   }
+  // The legend disclosure is the round's layer control (CONTRACTS-DETAIL §9):
+  // the toggle's accessible name is "Map layers" (`layers.title`). Main's
+  // socio-economic round opened it by main's older "Map key" label; the
+  // release merge (10a868cc) kept the round's ScopeCard, so the locator
+  // follows the product. The shared idempotent helper also asserts the
+  // control exists and the rows unhide.
+  await expandLayerControl(page);
   const legend = page.getByTestId("map-legend");
-  if ((await legend.getAttribute("data-open")) !== "true") {
-    await legend.getByRole("button", { name: /Map key/ }).click();
-  }
   const toggle = page.getByTestId("seifa-switch");
   await expect(toggle).not.toBeChecked();
   await expect(legend).not.toContainText("Upper-income · deciles 9–10");

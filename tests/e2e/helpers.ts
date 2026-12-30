@@ -16,6 +16,7 @@ import {
   markerAnchors,
   minContrastAgainst,
   overlaySnapshot,
+  renderedFeatures,
   runningOverlayAnimations,
   samplePatches,
   setCanvasOnly,
@@ -443,6 +444,53 @@ export const mapHookPresent = (page: Page) => page.evaluate(hasMapHook);
 /** Skips the running test with the contract reference when the hook is not on the page. */
 export const skipWithoutMapHook = async (page: Page) => {
   test.skip(!(await page.evaluate(hasMapHook)), MAP_HOOK_MISSING);
+};
+
+/** Thrown by the hook-query helpers below when the test hook is missing. */
+export class MapHookMissingError extends Error {
+  constructor() {
+    super(MAP_HOOK_MISSING);
+    this.name = "MapHookMissingError";
+  }
+}
+
+/**
+ * What the hook's map has painted, narrowed to a source, a source layer,
+ * a kind, layers and a screen box (CSS px [x1, y1, x2, y2]). Restored
+ * from main (the release merge 10a868cc kept main's measure.e2e.ts,
+ * whose `findRenderedPixel` walks these queries) after the round's rework
+ * had dropped the hook-query family from this file.
+ */
+export type RenderedQuery = { source?: string; sourceLayer?: string; kind?: string; layers?: string[]; box?: number[] };
+export type RenderedFeature = { layer: string; layerType: string; source: string; sourceLayer: string | null; properties: Record<string, unknown> };
+
+export const rendered = async (page: Page, input: RenderedQuery): Promise<RenderedFeature[]> => {
+  const hits = await page.evaluate(renderedFeatures, input);
+  if (hits === null) throw new MapHookMissingError();
+  return hits as RenderedFeature[];
+};
+
+/**
+ * A screen point (CSS px) where the map renders a feature matching
+ * `input`: a square grid of point queries around the screen centre,
+ * `step` px apart out to `radius`. Null when nothing matches — the view
+ * shows none of it, or the layer is out of its zoom range.
+ */
+export const findRenderedPixel = async (page: Page, input: Omit<RenderedQuery, "box">, radius = 240, step = 16) => {
+  const size = page.viewportSize() ?? { width: 1280, height: 800 };
+  const cx = size.width / 2;
+  const cy = size.height / 2;
+  for (let ring = 0; ring <= radius; ring += step) {
+    for (let dy = -ring; dy <= ring; dy += step) {
+      for (let dx = -ring; dx <= ring; dx += step) {
+        if (ring > 0 && Math.abs(dx) !== ring && Math.abs(dy) !== ring) continue; // the edge of the ring only
+        const x = cx + dx;
+        const y = cy + dy;
+        if ((await rendered(page, { ...input, box: [x - 1, y - 1, x + 1, y + 1] })).length > 0) return { x, y };
+      }
+    }
+  }
+  return null;
 };
 
 /* ---- the request log (the search round's gates) ---- */

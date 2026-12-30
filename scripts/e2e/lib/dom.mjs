@@ -607,3 +607,46 @@ export function hasMapHook() {
   return typeof window.__urbanicaMap === "object" && window.__urbanicaMap !== null;
 }
 
+/**
+ * What the hook's map has painted, narrowed to a source, a source layer
+ * and a kind, optionally inside a screen box. `queryRenderedFeatures`
+ * returns a feature only when its rendered geometry — line, dot, pin or
+ * label glyphs — meets the query, so a hit is something on screen at the
+ * current zoom; a layer below its minzoom yields nothing.
+ * Restored from main for the measure round's gates (the release merge
+ * 10a868cc kept main's measure.e2e.ts while the round's rework had
+ * dropped the hook-query family from these files).
+ * @param {{source?: string, sourceLayer?: string, kind?: string, layers?: string[], box?: number[]}} input
+ *   `box` is a screen rectangle in CSS px [x1, y1, x2, y2]
+ * @returns {{layer: string, layerType: string, source: string, sourceLayer: string|null, properties: object}[]|null}
+ */
+export function renderedFeatures(input) {
+  const map = window.__urbanicaMap;
+  if (!map) return null;
+  const options = {};
+  if (input.layers) options.layers = input.layers;
+  const styleLayers = new Map(map.getStyle().layers.map((layer) => [layer.id, layer]));
+  const geometry = input.box
+    ? [
+        [input.box[0], input.box[1]],
+        [input.box[2], input.box[3]],
+      ]
+    : undefined;
+  const out = [];
+  for (const feature of map.queryRenderedFeatures(geometry, options)) {
+    const layer = styleLayers.get(feature.layer?.id);
+    if (!layer) continue;
+    if (input.source && feature.source !== input.source) continue;
+    if (input.sourceLayer && feature.sourceLayer !== input.sourceLayer) continue;
+    if (input.kind && feature.properties?.kind !== input.kind) continue;
+    out.push({
+      layer: layer.id,
+      layerType: layer.type,
+      source: feature.source,
+      sourceLayer: feature.sourceLayer ?? null,
+      properties: { ...feature.properties },
+    });
+  }
+  return out;
+}
+
