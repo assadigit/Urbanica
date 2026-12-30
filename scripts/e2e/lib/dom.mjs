@@ -805,11 +805,14 @@ export async function sampleDetailPatches({ b64, patches }) {
     if (Math.abs(r - 122) <= 40 && Math.abs(g - 62) <= 40 && Math.abs(b - 161) <= 40 && b > g + 30) return "shoppingOwner";
     if (Math.abs(r - 181) <= 45 && Math.abs(g - 138) <= 45 && Math.abs(b - 201) <= 45) return "shoppingOther";
     // the newcomer layer's curated pins (Round 4): saffron #c79127 (before
-    // busOrange, which its r channel borders) and navy #1d2f4e (before
-    // trainBlue, which would otherwise claim it: b 78 > r+30). Neither
-    // window reaches another layer's paint (train core #152c6b sits 29
-    // blue units above navy; bus core #e87722, 33 red above saffron).
-    if (Math.abs(r - 199) <= 25 && Math.abs(g - 145) <= 25 && Math.abs(b - 39) <= 25) return "newcomerIranian";
+    // busOrange, which its r channel borders — the r/g windows keep the bus
+    // core out, the b window wider to catch the ring's anti-aliased inner
+    // pixels) and navy #1d2f4e (before trainBlue, which would otherwise
+    // claim it: b 78 > r+30; the ±20 keeps the train core #152c6b out —
+    // its b sits 29 blue units above navy). A 2 px-radius dot centred at a
+    // pixel corner leaves only a pixel or two of pure colour — the pins'
+    // gates count ≥1 with an offset control, not core-area counts.
+    if (Math.abs(r - 199) <= 25 && Math.abs(g - 145) <= 25 && Math.abs(b - 39) <= 35) return "newcomerIranian";
     if (Math.abs(r - 29) <= 20 && Math.abs(g - 47) <= 20 && Math.abs(b - 78) <= 20) return "newcomerGovernment";
     // shoppingLogo: the brand-logo palette of public/sprites/shopping.png,
     // measured per icon — before the transit tests so a chain logo never

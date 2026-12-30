@@ -579,13 +579,16 @@ test.describe("newcomer pins (Round 4 enrichment layer — the curated directory
 			{ id: "iranian", x: at.x, y: at.y, r: 7 },
 			{ id: "iranian-off", x: at.x + 40, y: at.y + 40, r: 7 },
 		]);
+		// a 2 px-radius dot at a pixel corner leaves a pixel or two of pure
+		// saffron (measured in CI: exactly 1, deterministic) — presence plus
+		// the offset control discriminates, not a core-area count
 		expect(
-			(iranian.classes.newcomerIranian ?? 0) > 2,
+			(iranian.classes.newcomerIranian ?? 0) >= 1,
 			`the curated Iranian pin renders at its newcomer.json coordinate — detail-newcomer-dot, saffron #c79127 with the white ring (from 14.6); classes: ${JSON.stringify(iranian.classes)} (offset control: ${JSON.stringify(iranianOff.classes)})`,
 		).toBe(true);
 		expect(
-			(iranianOff.classes.newcomerIranian ?? 0) === 0 || (iranianOff.classes.newcomerIranian ?? 0) < (iranian.classes.newcomerIranian ?? 0),
-			"the offset control holds less saffron ink than the pin itself",
+			(iranian.classes.newcomerIranian ?? 0) > (iranianOff.classes.newcomerIranian ?? 0),
+			"the saffron ink sits at the pin, not at the offset control",
 		).toBe(true);
 
 		// the government pin at the CBD (Medicare Service Centre Melbourne,
@@ -600,12 +603,17 @@ test.describe("newcomer pins (Round 4 enrichment layer — the curated directory
 		const cbdCamera = afterSteps(cbdBase, 3);
 		expect(cbdCamera.zoom).toBe(15);
 		const govAt = cbdCamera.project([pins.government.lng, pins.government.lat]);
-		const [government] = await sampleAt(page, [
+		const [government, governmentOff] = await sampleAt(page, [
 			{ id: "government", x: govAt.x, y: govAt.y, r: 7 },
+			{ id: "government-off", x: govAt.x + 40, y: govAt.y + 40, r: 7 },
 		]);
 		expect(
-			(government.classes.newcomerGovernment ?? 0) > 2,
-			`the curated government pin renders at its newcomer.json coordinate — detail-newcomer-dot, navy #1d2f4e (from 14.6); classes: ${JSON.stringify(government.classes)}`,
+			(government.classes.newcomerGovernment ?? 0) >= 1,
+			`the curated government pin renders at its newcomer.json coordinate — detail-newcomer-dot, navy #1d2f4e (from 14.6); classes: ${JSON.stringify(government.classes)} (offset control: ${JSON.stringify(governmentOff.classes)})`,
+		).toBe(true);
+		expect(
+			(government.classes.newcomerGovernment ?? 0) > (governmentOff.classes.newcomerGovernment ?? 0),
+			"the navy ink sits at the pin, not at the offset control",
 		).toBe(true);
 		expect(errors, "no console error at the newcomer zooms").toEqual([]);
 	});
