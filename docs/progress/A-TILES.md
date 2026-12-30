@@ -296,3 +296,62 @@ None assigned. On PR #89's merge: REQUEST 1 with the fixture refresh, then REQUE
 > Your work: check the orchestrator's answers to Session 4's REQUESTs 1–4 in docs/progress/A-TILES.md (REQUEST 1 — shoppingStore.pinned + CONTRACTS-DETAIL §2 + the fixture refresh — is sequenced on PR #89's merge; REQUEST 2 is B's after that; REQUEST 3 is the orchestrator's at leisure; REQUEST 4 is the owner's Panda Mart decision). If PR #89 is unmerged and the orchestrator asks for changes, make them. If the owner supplied assets/shopping-logos/panda-mart.png (official mark) or accepted main's recreated badge for the map sprite, rerun node scripts/data/build-shopping-sprite.mjs and commit public/sprites/. Otherwise there is nothing assigned: verify the merged state of the two Session-4 items (pinned flag in shopping.json, stations/landmarks artifacts gone), run npm run lint, npm test, npm run build and GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs only if you changed anything, and say "Agent A is finished".
 >
 > Ending a session: update docs/progress/A-TILES.md (done, next, blockers, counts and bytes, REQUESTs) and print a ready-to-paste prompt for your next session (it must tell the next session to read agents/AGENT-A-TILES.md and your progress file).
+
+---
+
+## Session 5 finalization audit (30 December 2026, UTC)
+
+Mandatory finalization and preservation audit for Agent A's Session 5 (the verification session above).
+
+### Identity
+
+Agent A (tiles), Round 3 "map detail" (pack v1.3), Session 5. Spec: `docs/map-detail-round/spec-map-detail.md` (v1.3, sessions table §5, acceptance criteria §7) · contracts: `orchestrator/CONTRACTS-DETAIL.md` · brief: `agents/AGENT-A-TILES.md` · trackers: this file, `orchestrator/FINALIZATION-DETAIL.md` (§1 requirements, §6 remaining work), `docs/PROGRESS.md`. Environment: a fresh clone in an isolated session sandbox (not a worktree; no other agent works in this sandbox); the four lanes share only the remote.
+
+### Session result
+
+Nothing was assigned: no orchestrator answers to Session 4's REQUESTs 1–4, no change requests on PR #89, no Panda Mart asset or owner decision. The session verified the lane's state end to end (both Session-4 items intact, all gates green, PR #89 open/mergeable/CI-green on every head), recorded Session 5 in this file, and pushed. Lane verdict: **Agent A is finished** unless a condition in "Remaining" fires.
+
+### Requirement status (lane A scope → round)
+
+| Requirement (brief / FINALIZATION §1) | Status |
+|---|---|
+| Detail tiles z14–15, self-hosted (12,446 files, 42.15 MB) | Complete, merged (#70, #73) |
+| GTFS transit lines (31/24/540, 996,811 B, real PTV colours) | Complete, merged (#70) |
+| Shopping index (1,889 places; `pinned` flag, 2 owner-pinned) | Complete; the flag and the stations/landmarks retirement ride **PR #89, open** |
+| Sprite (14 icons, 35,043 B; 13 official marks) | Complete; panda-mart on the documented placeholder — owner decision pending |
+| Old CBD set retired | Streets merged (#73); stations/landmarks in PR #89 (open) |
+| Data gates (`scripts/data/data.test.mjs`) | Green — 27 passed (27) |
+| Round Sessions 4–5 (release verification, merge #61 → main, deploy) | Not done — orchestrator; blocked on PR #89 merge + main re-merge |
+| Other lanes' remainders (C-5/C-6, §9 recheck, B's flag switch) | Not lane A's — REQUESTs 1–3 sequenced, open |
+
+**Current session: COMPLETE. Overall program (Round 3): INCOMPLETE** — Sessions 4–5, the REQUEST applications and the Panda Mart decision remain.
+
+### Deliverables and verification
+
+Files changed this session: `docs/progress/A-TILES.md` only (Session 5 section + this audit). Commits: `05ff20e9` (Session 5 record), `1deca72d` (both-heads CI record) — both docs-only, plus this audit's commit. No data, source or test file changed; no rebuild ran.
+
+Checks (all run this session, verbatim numbers in the Session 5 section above): `npm run lint` (233 files, 1 pre-existing warning in B's file) · `npm test` (66 files, 912 passed | 2 skipped) · `npm run build` (exit 0) · lane-check (exit 0) · PR #89 CI green on `53046c0d`, `05ff20e9` and `1deca72d` (all four substantive jobs success, budget/deploy skip as designed).
+
+### Preservation evidence
+
+- Branch `agent/a-tiles`; remote `origin` = github.com/assadigit/Urbanica; PR #89 → `integration/map-detail` (base still `768bf51e`).
+- Local HEAD == `origin/agent/a-tiles` (SHA compared after each push; `git log origin/agent/a-tiles..HEAD` empty).
+- Working tree clean; no staged/unstaged/untracked files; no stashes; no detached HEADs; no nested repos; only this session's branch created (the clone's untouched `main` tracks `origin/main`).
+- Ignored, not deliverables: `node_modules/` (984 MB, `npm ci`), `dist/` (121 MB, `npm run build`); `/tmp` holds no data caches this session (no rebuild ran). The session-held credentials (GitHub PAT, Cloudflare token, supplied in the prompt) live only in the ephemeral sandbox and the chat, never printed or committed; the clone's remote URL embeds the PAT and dies with the sandbox.
+- Nothing of value exists only in this sandbox.
+
+### Remaining tasks, dependencies, blockers
+
+1. **Orchestrator merges PR #89** and applies REQUEST 1 (`shoppingStore.pinned` in `src/core/contracts.ts`, CONTRACTS-DETAIL §2 amendment, fixture `tests/fixtures/detail-tiles/shopping.json` refresh) — sequenced on the merge.
+2. **Agent B** applies REQUEST 2 (name list → `store.pinned === true`) after 1.
+3. **Orchestrator** drops the dead `DATA.stations`/`DATA.streets` constants (REQUEST 3) at leisure.
+4. **Owner** decides Panda Mart (REQUEST 4): official `assets/shopping-logos/panda-mart.png`, or accepts main's recreated badge → then this lane reruns `node scripts/data/build-shopping-sprite.mjs` and commits `public/sprites/`.
+5. Round Sessions 4–5 (release verification; merge #61 → main, deploy, live checks) — orchestrator; Cloudflare token rotation first. Housekeeping: PRs #62/#65 (#86, #90, #91 since), GitHub token rotation after the round merges.
+
+### Continuation decision
+
+**NEXT SESSION REQUIRED** (program-level): the round's Sessions 4–5 and items 1–5 above are concrete, assigned work that remains. Lane A's own next session is conditional (merge-time changes on PR #89, or the Panda Mart decision); its self-contained continuation prompt is the "Ready-to-paste prompt" in the Session 5 section above.
+
+### Final verdict
+
+**PRESERVED — SAFE TO CLOSE.** Every durable artifact of this session is committed and pushed to GitHub on `agent/a-tiles`; the lane's unmerged work rides PR #89 (open, mergeable, CI green). Nothing of value remains only in this sandbox.
