@@ -1,5 +1,28 @@
 # QA Report — Geographic Integrity & Map Experience pack (Agent E)
 
+## Map-detail round — RELEASED (2026-12-30, Session 5/6): live on https://urbanica.urbanica.workers.dev
+
+**The merge.** PR #61 (integration/map-detail → main) merged at 07:01 UTC, merge commit `475974c2`, by the owner account on the clean, all-green head `0be26a8c` — the full six-project Playwright matrix (Chromium/WebKit/Firefox × desktop/phone), lint, unit (1,196 passed | 2 skipped), build and the lane check all green on that tree. The release carries the four lanes (A #70/#73/#89, B #68/#78/#95, C #69/#74/#92, E #76/#81/#98, plus #99's session record), every main round integrated through the Session-5 prerequisite series (measure tools #97, ABS SEIFA #96/#100, the WebKit attribution fix #90, the sidebar-overflow fix #104, the council-selection finalization #108, the map-interaction records #93, the e2e attribution wait #91), and the owner's Panda Mart mark closing the round's one open decision.
+
+**Live verification (the orchestrator, 30 December 2026, spec Session 6).**
+
+*Data files (curl):* `detail.json`, `transit.json`, `shopping.json` (400 KB), `search-index.json` (2.6 MB), the three transit line files (train 91,689 B, tram 48,237 B, bus 855,635 B), the sprite layout and ten real tiles across the metropolis — every one HTTP 200 with bytes, none falling back to the SPA HTML. One probe note, recorded honestly: one of the ten tile probes (a z15 tile at Footscray's edge) answered 839 B — a real, small near-water tile, not a failure; the same size as the bay tiles at St Kilda and the inner-east edge.
+
+*The six test places (Chromium on the live site, the round's own camera model, the overlay control OPEN in every screen):*
+
+| Place | Rendered detail features | Legend | Console errors |
+|---|---|---|---|
+| CBD (z15) | 1,576 | open, all §9 rows | 0 |
+| Footscray (z15) | 1,345 | open | 0 |
+| St Kilda (z15) | 485 | open | 0 |
+| Box Hill (z15) | 571 | open | 0 |
+| Frankston (z15) | 917 | open | 0 |
+| coastal screen (z15) | 147 — water only | open | 0 |
+
+**Rollback.** `git revert -m 1 475974c2` on `main` — the whole round is one merge away; no data file outside `public/data/` and no external service is involved.
+
+**Follow-up riding the next PR:** the council-selection tint's position (below the locality hover/selection passes, as its own e2e verified on main) is `0052e347` on integration — the release head `0be26a8c` resolved it to the older PR #86 placement during the same-hour race between two parallel merge resolutions. The live effect is sub-visible (a 0.14-opacity tint's stacking order against the hover tint); the correction ships with the next integration merge.
+
 ## Map-detail round — orchestrator release sign-off (2026-12-30, Session 4 exit)
 
 **Tree.** `integration/map-detail` carrying the round's four lanes (A #70/#73/#89, B #68/#78/#95, C #69/#74/#92, E #76/#81/#98) plus the orchestrator's release merges: `b70b8e0e` (main's search-everything + PR #86 reconciled with the round), the fixture sprite refresh `768bf51e`, and the Session-5 prerequisite series — `10a868cc` (main's measure-tools #97, ABS SEIFA #96/#100, map-interaction records #93 and the e2e attribution wait #91 integrated; the floating key keeps the round's §9 rows with main's socio-economic group appended beneath them) and `d4efb5eb` (PR #90's WebKit attribution fix riding with the release). PR #99 (Agent A's Session-6 record) and PR #81 (Agent E's Session-4 capture round) are merged. PR #62 is closed unmerged — its content rides in #61.
