@@ -27,7 +27,7 @@ import {
 	centralCitySourceId,
 } from "../layers/central-city";
 import { detailLayers, detailSourceEntry } from "../layers/detail";
-import { lgasLayers, lgasSource, lgasSourceId } from "../layers/lgas";
+import { lgasLayers, lgasSelectedFillLayer, lgasSelectedOutlineLayer, lgasSource, lgasSourceId } from "../layers/lgas";
 import { metroPerimeterLayer, metroSource, metroSourceId } from "../layers/metro";
 import { parksLayers, parksSource, parksSourceId } from "../layers/parks";
 import { precinctsLayers, precinctsSource, precinctsSourceId } from "../layers/precincts";
@@ -97,6 +97,7 @@ export function buildStyle(data: MapData, options: StyleOptions = {}): StyleSpec
 			...(data.parks ? parksLayers : []),
 			...(tiles ? detailLayers.parks(tiles) : []),
 			...(data.suburbs ? suburbsHighlightLayers : []),
+			...(data.lgas ? [lgasSelectedFillLayer] : []),
 			...(data.centralPrecincts ? precinctsLayers : []),
 			...(data.centralCity ? centralCityLayers : []),
 			...(tiles ? detailLayers.roads(tiles) : []),
@@ -104,6 +105,7 @@ export function buildStyle(data: MapData, options: StyleOptions = {}): StyleSpec
 			...transitLayers(data.transit, busRoutes),
 			...(data.metroBoundary ? [metroPerimeterLayer] : []),
 			...(tiles ? detailLayers.points(tiles) : []),
+			...(data.lgas ? [lgasSelectedOutlineLayer] : []),
 			...(data.suburbs ? [suburbsSelectedOutlineLayer] : []),
 		],
 	};

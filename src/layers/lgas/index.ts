@@ -16,8 +16,15 @@ export const lgasSource = (
 	data: FeatureCollection,
 ): SourceSpecification => ({
 	type: "geojson",
+	promoteId: "lgaId",
 	data,
 });
+export const lgasSelectedFillLayerId = "lgas-selected-fill" as const;
+export const lgasSelectedOutlineLayerId = "lgas-selected-outline" as const;
+const selectedOpacity=(on:number)=>["case",["boolean",["feature-state","selected"],false],on,0] as unknown as number;
+/** Picked council: teal tint (above scenery) + strong outline (above transit). */
+export const lgasSelectedFillLayer: LayerSpecification={id:lgasSelectedFillLayerId,type:"fill",source:lgasSourceId,paint:{"fill-color":theme.perimeter,"fill-opacity":selectedOpacity(0.14)}};
+export const lgasSelectedOutlineLayer: LayerSpecification={id:lgasSelectedOutlineLayerId,type:"line",source:lgasSourceId,layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":theme.perimeter,"line-width":["interpolate",["linear"],["zoom"],8,2.5,12,3.5],"line-opacity":selectedOpacity(1)}};
 
 /**
  * Active land, painted over the fade so nothing inside the perimeter is

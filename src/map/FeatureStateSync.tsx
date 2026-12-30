@@ -7,7 +7,8 @@
  */
 import { useEffect, useRef } from "react";
 import { useMap } from "react-map-gl/maplibre";
-import { useSelection } from "../core/store";
+import { useCouncilSelection, useSelection } from "../core/store";
+import { lgasSourceId } from "../layers/lgas";
 import { suburbsSourceId } from "../layers/suburbs";
 
 const paint = (
@@ -15,10 +16,11 @@ const paint = (
 	id: string | null,
 	key: "hover" | "selected",
 	value: boolean,
+	source: string = suburbsSourceId,
 ) => {
 	if (!id) return;
 	try {
-		map.setFeatureState({ source: suburbsSourceId, id }, { [key]: value });
+		map.setFeatureState({ source, id }, { [key]: value });
 	} catch {
 		// style not loaded yet or feature id unknown; next store change retries
 	}
@@ -28,9 +30,11 @@ export default function FeatureStateSync() {
 	const { current: map } = useMap();
 	const hoveredId = useSelection((s) => s.hoveredId);
 	const selectedId = useSelection((s) => s.selectedId);
-	const previous = useRef<{ hover: string | null; selected: string | null }>({
+	const selectedLgaId = useCouncilSelection((s) => s.selectedLgaId);
+	const previous = useRef<{ hover: string | null; selected: string | null; council: string | null }>({
 		hover: null,
 		selected: null,
+		council: null,
 	});
 
 	useEffect(() => {
@@ -51,6 +55,15 @@ export default function FeatureStateSync() {
 		}
 	}, [map, selectedId]);
 
+	useEffect(() => {
+		if (!map) return;
+		if (previous.current.council !== selectedLgaId) {
+			paint(map, previous.current.council, "selected", false, lgasSourceId);
+			paint(map, selectedLgaId, "selected", true, lgasSourceId);
+			previous.current.council = selectedLgaId;
+		}
+	}, [map, selectedLgaId]);
+
 	/**
 	 * The suburbs-first load (REQUEST C-2) swaps in the full style once
 	 * water/parks/streets arrive. If that rebuilds the sources, MapLibre
@@ -63,12 +76,13 @@ export default function FeatureStateSync() {
 		const reapply = () => {
 			paint(map, hoveredId, "hover", true);
 			paint(map, selectedId, "selected", true);
+			paint(map, selectedLgaId, "selected", true, lgasSourceId);
 		};
 		map.on("styledata", reapply);
 		return () => {
 			map.off("styledata", reapply);
 		};
-	}, [map, hoveredId, selectedId]);
+	}, [map, hoveredId, selectedId, selectedLgaId]);
 
 	return null;
 }

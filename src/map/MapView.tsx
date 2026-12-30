@@ -26,6 +26,7 @@ import {
 import { useSelection } from "../core/store";
 import { t } from "../i18n";
 import {
+	metroFitZoom,
 	metroOpeningCamera,
 	type Camera,
 	type Corners,
@@ -78,10 +79,9 @@ const creditsLine = (
 
 type MapCanvasComponent = ComponentType<ComponentProps<typeof MapCanvas>>;
 
-function useMapCanvas(): MapCanvasComponent | null {
-	const [component, setComponent] = useState<MapCanvasComponent | null>(
-		null,
-	);
+function useMapCanvas(): [MapCanvasComponent | null, boolean] {
+	const [component, setComponent] = useState<MapCanvasComponent | null>(null);
+	const [failed, setFailed] = useState(false);
 
 	useEffect(() => {
 		let alive = true;
@@ -97,6 +97,7 @@ function useMapCanvas(): MapCanvasComponent | null {
 						return;
 					}
 					console.error(error);
+					if (alive) setFailed(true);
 				});
 		};
 		load(0);
@@ -105,7 +106,7 @@ function useMapCanvas(): MapCanvasComponent | null {
 		};
 	}, []);
 
-	return component;
+	return [component, failed];
 }
 
 export default function MapView() {
@@ -117,7 +118,11 @@ export default function MapView() {
 	const [hierarchy, setHierarchy] = useState<HierarchyData | null>(null);
 	const [detail, setDetail] = useState<DetailData | null>(null);
 	const [transit, setTransit] = useState<TransitData>(emptyTransit);
-	const mapCanvas = useMapCanvas();
+	const [mapCanvas, canvasFailed] = useMapCanvas();
+	const [mapReady, setMapReady] = useState(false);
+	const [mapError, setMapError] = useState(false);
+	const [viewport, setViewport] = useState(() => ({ width: window.innerWidth, height: window.innerHeight }));
+	useEffect(() => { const onResize=()=>setViewport({width:window.innerWidth,height:window.innerHeight}); window.addEventListener("resize",onResize); return ()=>window.removeEventListener("resize",onResize); }, []);
 
 		// phase 1 — the overview hierarchy (small, preloaded): the map opens on it
 	useEffect(() => {
@@ -189,12 +194,9 @@ export default function MapView() {
 		// a deep link (a selection that predates the canvas) opens ON the suburb:
 		// wait for the localities rather than flashing the overview first (§5.4)
 		if (openedOnSelection && !suburbs) return null;
-		const viewport = {
-			width: window.innerWidth,
-			height: window.innerHeight,
-		};
+		const view = { width: window.innerWidth, height: window.innerHeight };
 		const phone = isPhone();
-		const camera = metroOpeningCamera(metro, suburbs ?? EMPTY, viewport, phone);
+		const camera = metroOpeningCamera(metro, suburbs ?? EMPTY, view, phone);
 		if (!camera) return null;
 		let target = {
 			longitude: camera.center[0],
@@ -213,8 +215,8 @@ export default function MapView() {
 						{
 							center: camera.center,
 							zoom: camera.zoom,
-							width: viewport.width,
-							height: viewport.height,
+							width: view.width,
+							height: view.height,
 						},
 						selectionPadding(phone),
 					)
@@ -227,7 +229,7 @@ export default function MapView() {
 				};
 		}
 		return target;
-	}, [openingData, hierarchy, openedOnSelection]);
+	}, [openingData, hierarchy, openedOnSelection]); // viewport deliberately excluded: opening is computed once
 
 	/** The precise fit once the derived boundary lands (skipped after a deep link). */
 	const refinedOpening = useMemo<Camera | null>(() => {
@@ -247,6 +249,8 @@ export default function MapView() {
 		},
 		[],
 	);
+
+	const minZoom = useMemo(() => metroFitZoom(hierarchy?.metroBoundary ?? null, openingData?.suburbs ?? EMPTY, viewport, isPhone()), [hierarchy, openingData, viewport]);
 
 	/** The full data shape for MapCanvas; nulls until the streams land. */
 	const data = useMemo<MapData | null>(() => {
@@ -271,24 +275,37 @@ export default function MapView() {
 		};
 	}, [openingData, hierarchy, detail, transit]);
 
+	const failed = canvasFailed || mapError;
 	if (!openingData || !data || !opening || !mapCanvas) {
 		return (
-			<div data-testid="map" className="map-shell">
-				<p className="map-loading">{t("map.loading")}</p>
+			<div data-testid="map" className="map-shell" data-map-ready="false">
+				<MapLoading failed={failed} />
 			</div>
 		);
 	}
 
 	const Canvas = mapCanvas;
 	return (
-		<div data-testid="map" className="map-shell">
+		<div data-testid="map" className="map-shell" data-map-ready={mapReady ? "true" : "false"}>
 			<Canvas
 				data={data}
 				opening={opening}
 				refinedOpening={refinedOpening}
-					credits={creditsLine(openingData?.standIn ?? false, detail)}
-					onTransitLoaded={onTransitLoaded}
+				credits={creditsLine(openingData?.standIn ?? false, detail)}
+				minZoom={minZoom}
+				onReady={() => setMapReady(true)}
+				onError={() => setMapError(true)}
+				onTransitLoaded={onTransitLoaded}
 			/>
+			{!mapReady && <MapLoading failed={failed} />}
+		</div>
+	);
+}
+
+function MapLoading({ failed }: { failed: boolean }) {
+	return (
+		<div className="map-loading-overlay" role={failed ? "alert" : "status"}>
+			{failed ? <p className="map-loading-text">{t("map.loadError")}</p> : (<><span className="map-spinner" aria-hidden="true" /><p className="map-loading-text">{t("map.loading")}</p></>)}
 		</div>
 	);
 }

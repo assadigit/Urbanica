@@ -48,8 +48,9 @@ describe("Home", () => {
 		expect(cards).toHaveLength(2);
 		expect(panel.contains(cards[0])).toBe(true);
 		expect(sheet.contains(cards[1])).toBe(true);
-		expect(panel.textContent).toContain("Metropolitan Melbourne (active coverage)");
-		expect(panel.textContent).toContain("Outside MVP coverage");
+		expect(panel.textContent).not.toContain("Coverage and centres");
+		expect(panel.querySelector(".u-legend")).toBeNull();
+		expect(container.querySelector('[data-testid="map-legend"]')).not.toBeNull();
 		expect(panel.textContent).not.toContain("council areas");
 		/* the sheet body (which holds its card) is collapsed until expanded */
 		expect(sheet.querySelector(".u-sheet-body")?.hasAttribute("hidden")).toBe(true);

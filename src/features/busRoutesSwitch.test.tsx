@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { ScopeData } from "./scope";
 
 /**
  * The bus-route switch of the legend (orchestrator/CONTRACTS-DETAIL.md §8):
@@ -12,14 +11,6 @@ import type { ScopeData } from "./scope";
  * browser would evaluate them on a phone or a desktop.
  */
 
-const scope: ScopeData = {
-	councils: [],
-	centres: [],
-	centralCity: [],
-	generatedAt: null,
-	localities: null,
-	covered: false,
-};
 
 const setViewport = (width: number) => {
 	vi.resetModules();
@@ -30,8 +21,10 @@ const setViewport = (width: number) => {
 const mount = async (width: number) => {
 	setViewport(width);
 	const { useTransit } = await import("../core/store");
-	const { ScopeCard } = await import("./ScopeCard");
-	const view = render(<ScopeCard scope={scope} />);
+	const { MapLegend } = await import("./ScopeCard");
+	const view = render(<MapLegend />);
+	const toggle = view.container.querySelector(".u-map-legend-toggle");
+	if (toggle?.getAttribute("aria-expanded") === "false") fireEvent.click(toggle);
 	const box = () => view.getByTestId("bus-routes-switch") as HTMLInputElement;
 	return { view, box, useTransit };
 };

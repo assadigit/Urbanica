@@ -80,7 +80,7 @@ export function zoomBand() {
  */
 export function mapReady() {
   const canvas = document.querySelector(".maplibregl-canvas");
-  return canvas !== null && canvas.width > 0 && document.querySelector(".map-loading") === null;
+  return canvas !== null && canvas.width > 0 && document.querySelector(".map-loading-overlay") === null;
 }
 
 /**

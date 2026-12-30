@@ -4,8 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { ROAD_WIDTH } from "../layers/detail/index";
 import { TRANSIT_LINE } from "../layers/transit/index";
 import { theme } from "../map/theme";
-import { ScopeCard } from "./ScopeCard";
-import type { ScopeData } from "./scope";
+import { MapLegend } from "./ScopeCard";
 
 /**
  * The grouped map key of the map-detail round (orchestrator/CONTRACTS-DETAIL
@@ -16,14 +15,6 @@ import type { ScopeData } from "./scope";
  * unchanged when Agent B calibrates a value.
  */
 
-const full: ScopeData = {
-	councils: [],
-	centres: [],
-	centralCity: [],
-	generatedAt: null,
-	localities: null,
-	covered: false,
-};
 
 type ThemeToken = keyof typeof theme;
 /** The contract's symbols by group: [row entry, theme token, casing or halo token?]. */
@@ -113,14 +104,13 @@ const SHAPE: Record<string, string> = {
 };
 
 const TITLES: Record<string, string> = {
-	coverage: "Coverage and centres",
 	roads: "Roads",
 	transit: "Public transport",
 	stops: "Stops",
 	places: "Places",
 };
 
-const card = () => render(<ScopeCard scope={full} />);
+const card = () => render(<MapLegend />);
 const row = (container: HTMLElement, group: string, entry: string) =>
 	container.querySelector<HTMLElement>(`[data-group="${group}"] [data-entry="${entry}"]`);
 const swatchOf = (container: HTMLElement, group: string, entry: string) =>
@@ -130,13 +120,13 @@ const custom = (el: HTMLElement | null | undefined, prop: string) => el?.style.g
 afterEach(cleanup);
 
 describe("grouped map key — structure (CONTRACTS-DETAIL §6)", () => {
-	it('is one group named "Map key" holding the five titled groups in order', () => {
+	it('is one group named "Map key" holding the four titled groups in order', () => {
 		const { container } = card();
 		const key = container.querySelector<HTMLElement>(".u-legend");
 		expect(key?.getAttribute("role")).toBe("group");
 		expect(key?.getAttribute("aria-label")).toBe("Map key");
 		const groups = [...container.querySelectorAll<HTMLElement>(".u-legend-group")];
-		expect(groups.map((group) => group.dataset.group)).toEqual(["coverage", "roads", "transit", "stops", "places"]);
+		expect(groups.map((group) => group.dataset.group)).toEqual(["roads", "transit", "stops", "places"]);
 		for (const group of groups) {
 			/* each group is named by its own heading */
 			const heading = group.querySelector<HTMLHeadingElement>("h3.u-legend-heading");
@@ -149,15 +139,7 @@ describe("grouped map key — structure (CONTRACTS-DETAIL §6)", () => {
 		}
 	});
 
-	it("keeps the coverage rows in the first group and adds the detail groups whatever the scope data", () => {
-		/* with no scope data at all the coverage group shrinks to its two
-		   unconditional rows; the detail groups are not data-dependent */
-		const { container } = card();
-		expect([...container.querySelectorAll<HTMLElement>('[data-group="coverage"] .u-legend-row')].map((el) => el.dataset.entry)).toEqual(["active", "regional"]);
-		for (const group of ["roads", "transit", "stops", "places"]) {
-			expect(container.querySelectorAll(`[data-group="${group}"] .u-legend-row`).length, group).toBe(SYMBOLS[group as keyof typeof SYMBOLS].length);
-		}
-	});
+	it("has no coverage/centres group (owner request)", () => { const { container } = card(); expect(container.querySelector('[data-group="coverage"]')).toBeNull(); expect(container.textContent).not.toContain("Coverage and centres"); });
 });
 
 describe("grouped map key — every contract symbol with its §7 colour", () => {

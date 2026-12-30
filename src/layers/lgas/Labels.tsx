@@ -12,10 +12,12 @@
  *  - a greedy pass places the largest on-screen council first and drops any
  *    name whose every slot would sit on an already-placed label;
  *  - a council whose seven area slots are all taken (the small inner
- *    councils at the metropolitan overview) tries rings of leader slots
- *    further out, nearest first, and a hairline leader from its anchor to
- *    the name keeps the association readable (round-2 stretch: ≥ 29 names
- *    at 1280×800 without shrinking the type);
+ *    councils at the metropolitan overview) tries rings of slots further
+ *    out, nearest first. No leader hairlines are drawn: at overview zooms
+ *    they read as random diagonal glitches crossing neighbouring councils
+ *    (owner report, Dec 2026), so a displaced name simply sits near home;
+ *  - the council picked in the index is always shown, bold and larger,
+ *    at any zoom, so the highlighted area is named where it is found;
  *  - this pass yields to no other council or locality name: only to the
  *    point symbols (centre dots and the CBD anchor) and — since round 2 —
  *    to the central-city callout placed just before it (the pill must sit
@@ -50,7 +52,6 @@ import {
 import {
 	areaSlots,
 	calloutSlots,
-	leaderEnd,
 	measureLabel,
 	placeGreedy,
 	rectInsideViewport,
@@ -63,6 +64,7 @@ import {
 	councilLabelsAllowed,
 } from "../../map/zoomBands";
 import { isPhone } from "../../map/motion";
+import { useCouncilSelection } from "../../core/store";
 import { toLgaLabels } from "./index";
 
 /** Registry owner of this pass (first label pass; see src/map/overlay.ts). */
@@ -73,8 +75,6 @@ export const MARKERS_OWNER = "markers";
 const MARGIN = 60;
 /** Gap between a displaced council name and its anchor before the leader slots start. */
 const LEADER_GAP = 14;
-/** How many area slots a name tries before it falls back to leader slots (areaSlots). */
-const AREA_SLOT_COUNT = 7;
 /** Leader rings a name may use: two on a phone (names stay near home), five on desktop. */
 const LEADER_RINGS_PHONE = 2;
 const LEADER_RINGS_DESKTOP = 3;
@@ -102,9 +102,9 @@ const hide = (element: HTMLDivElement): void => {
 
 export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 	const { current: map } = useMap();
+	const selectedLgaId = useCouncilSelection((s) => s.selectedLgaId);
 	const labels = useMemo(() => toLgaLabels(lgas), [lgas]);
 	const elements = useRef(new Map<string, HTMLDivElement>());
-	const leaders = useRef(new Map<string, SVGLineElement>());
 	/** measured text sizes (offsetWidth is 0 while display:none) */
 	const textSizes = useRef(new Map<string, { w: number; h: number }>());
 
@@ -116,9 +116,9 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 		const height = map.getCanvas().clientHeight;
 		const zoom = map.getZoom();
 		const band = zoomBand(zoom);
-		if (!councilLabelsAllowed(band)) {
+		const allowed = councilLabelsAllowed(band);
+		if (!allowed && !selectedLgaId) {
 			for (const element of elements.current.values()) hide(element);
-			for (const line of leaders.current.values()) line.style.display = "none";
 			return;
 		}
 		const emphasis = councilEmphasis(zoom);
@@ -143,6 +143,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 		}[] = [];
 		const skipped: HTMLDivElement[] = [];
 		for (const label of labels) {
+			if (!allowed && label.id !== selectedLgaId) { const el = elements.current.get(label.id); if (el) skipped.push(el); continue; }
 			const element = elements.current.get(label.id);
 			if (!element || !label.anchor) continue;
 			const point = map.project(label.anchor);
@@ -156,9 +157,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 				continue;
 			}
 			const size = measureLabel(label.id, element, textSizes.current);
-			// the seven area slots first; then rings of leader slots (the
-			// CBD callout's geometry), so a small crowded council can still
-			// be named — with a hairline back to its anchor
+			// the seven area slots first; then rings of outer slots, so a small crowded council can still be named near home (no leader hairline: see header)
 			const slots: Slot[] = [
 				...areaSlots(point, size.w, size.h),
 				...calloutSlots(
@@ -176,6 +175,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 				continue;
 			}
 			const box = label.box ? px(map, label.box) : { width: 0, height: 0 };
+			const isSelected = label.id === selectedLgaId;
 			entries.push({
 				id: label.id,
 				name: label.name,
@@ -183,7 +183,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 				anchor: point,
 				candidate: {
 					key: label.id,
-					priority: box.width * box.height,
+					priority: isSelected ? Number.MAX_SAFE_INTEGER : box.width * box.height,
 					slots,
 				},
 			});
@@ -197,38 +197,24 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 
 		// pass 3 — one write per element (31 elements: no write cache needed)
 		for (const element of skipped) hide(element);
-		for (const line of leaders.current.values()) line.style.display = "none";
 		for (const entry of entries) {
 			const slot = placed.get(entry.id);
 			const element = entry.element;
-			const line = leaders.current.get(entry.id);
 			if (!slot) {
 				hide(element);
 				continue;
 			}
 			element.style.display = "";
 			element.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
-			element.style.opacity = opacity;
-			element.classList.toggle("is-dim", dim);
+			const isSelected = entry.id === selectedLgaId;
+			element.style.opacity = isSelected ? "1" : opacity;
+			element.classList.toggle("is-dim", dim && !isSelected);
+			element.classList.toggle("is-selected", isSelected);
 			visibleCouncilNames.add(entry.name);
-			// a name in a leader slot (beyond the seven area slots) gets its
-			// hairline from the anchor to the near edge of the text
-			if (line) {
-				if (slot.rank >= AREA_SLOT_COUNT) {
-					const end = leaderEnd(slot, entry.anchor);
-					line.style.display = "";
-					line.setAttribute("x1", String(entry.anchor.x));
-					line.setAttribute("y1", String(entry.anchor.y));
-					line.setAttribute("x2", String(end.x));
-					line.setAttribute("y2", String(end.y));
-				} else {
-					line.style.display = "none";
-				}
-			}
 			// publish for every later pass (CBD callout, centre names, localities…)
 			placeLabel(LGA_LABELS_OWNER, slot.rect);
 		}
-	}, [map, labels]);
+	}, [map, labels, selectedLgaId]);
 
 	// seed text sizes before the first map update hides elements: hidden
 	// elements cannot be measured (offsetWidth is 0 while display:none), and
@@ -270,25 +256,6 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 
 	return (
 		<div className="lga-labels" aria-hidden="true">
-			<svg
-				className="lga-leaders"
-				width="100%"
-				height="100%"
-				aria-hidden="true"
-				focusable="false"
-			>
-				{labels.map((label) => (
-					<line
-						key={label.id}
-						ref={(element) => {
-							if (element) leaders.current.set(label.id, element);
-							else leaders.current.delete(label.id);
-						}}
-						className="lga-leader-line"
-						style={{ display: "none" }}
-					/>
-				))}
-			</svg>
 			{labels.map((label) => (
 				<div
 					key={label.id}
@@ -296,7 +263,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 						if (element) elements.current.set(label.id, element);
 						else elements.current.delete(label.id);
 					}}
-					className="lga-label"
+					className={label.id === selectedLgaId ? "lga-label is-selected" : "lga-label"}
 					data-lga-id={label.id}
 				>
 					{label.name}
