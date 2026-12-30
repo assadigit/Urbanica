@@ -3,6 +3,55 @@
 
 Round 3 "map detail". Branch `agent/e-qa` · worktree `worktrees/e-qa` · base: Session-0 tip `b46c6d3` on `integration/map-detail`. Report format: `orchestrator/AGENT-RULES.md` §6.
 
+## Round 3 — Session 4 addendum (2026-12-30): the orchestrator's MD-8 ruling, the ink-not-bounding-boxes refinement, the 48-screen re-measurement
+
+### 1. Status
+
+**AGENT E — DONE (Session 4 addendum; the round's closing QA).** The orchestrator ruled on Session-4 finding #1 (the Labels gate's two CBD named overlaps), the instrument was refined to the ruling, the 48 screens were re-measured on the release-candidate tree (`origin/integration/map-detail` `2b8d26e9` + the refinement), and **MD-8 is GREEN: 0 named overlaps and 0 street-name overlaps on every screen** — both Session-4 findings were bounding-box grazes of merged clusters with no ink pixel inside the DOM label's rectangle. No threshold tuned, no gate weakened; the two CBD screens' pixel-level verdicts are recorded below and in `docs/QA-REPORT.md`'s addendum. PR #81's successor (this session's PR) carries it to `integration/map-detail`.
+
+### 2. Base / branch / worktree
+
+`agent/e-qa` = `origin/integration/map-detail` `2b8d26e9` (the round's release merge: main's search-everything, PR #86's map-UI fixes, the search index rebuilt against the round's tile set) + this session's commits. This sandbox: the workspace-root checkout (no worktree — disk near the limit).
+
+### 3. Files created / modified
+
+`scripts/e2e/label-overlap.mjs` (the ruling implemented: pixels kept per component, `inkPixelsInRect`, the extended `--self-test`, the pixel-translating `--demo`), `docs/qa/label-overlap.json` (re-measured), `docs/QA-REPORT.md` (Session 4 addendum), `docs/SPEC-COMPLIANCE.md` (the MD-8 row + the tally), `docs/progress/E-QA.md` (this record).
+
+### 4. Summary and decisions
+
+- **The ruling, verbatim in the instrument's header**: "An overlap is actual native-label ink pixels entering an HTML overlay label's rectangle (the DOM rect including its padding). A merged ink cluster's bounding box grazing a DOM label's edge — with no ink pixel inside the rectangle — is not an overlap: the instrument measures ink, not bounding boxes, because merged clusters (the CBD z16 detail band stacks labels until their ink connects) span several labels and their bounding box sweeps far wider than any single label. The classification stays at the overlap site. If real ink pixels still enter a DOM label's rectangle after the refinement, that is a real defect and stays red — the spec's Labels gate has no tolerance."
+- **The refinement**: the flood fill keeps every component's pixel coordinates (CSS-px centres); a pair flags only when an ink-pixel CENTRE falls inside the DOM rectangle ([x1,x2) × [y1,y2) — a centre-outside pixel grazes at most a half-pixel AA fringe on the very edge, the graze the ruling excludes); the AABB is demoted to the candidate filter; the reported intersection is the entering pixels' bounding box with their count; the classification site is their centroid. `--self-test` 1 now asserts exactly the ruling's semantics (bbox overlap + no pixels inside → no flag; a single pixel inside → flag); `--demo` translates the real component's box AND pixels onto a real label and demands real pixels inside plus a named classification at the site.
+- **The honest verdict came from the measurement, not the hope**: had any real ink pixel entered a DOM rect anywhere, the gate would have stayed red with the pixel evidence — nothing was tuned.
+
+### 5. Commands run and results
+
+| Command | Result |
+|---|---|
+| `node scripts/e2e/label-overlap.mjs --self-test` | OK ×3 — (1) the ruling's overlap: a bbox graze with no ink pixel inside does not flag, a single pixel inside flags, a disjoint component does not; (2) the thresholds (named fails at 1; street passes at 2, fails at 3); (3) the anchor attribution (20 px from Southern Cross → its label; far → street-name; below z15 → line-ink) |
+| `npm run build` | exit 0 |
+| `node scripts/e2e/serve.mjs --port 4184` (no `--fixture`) | serving dist at 4184 — the REAL published set (a z15 tile verified 200, 12,301 B) |
+| `node scripts/e2e/label-overlap.mjs --demo --base http://127.0.0.1:4184` | **exit 1 (the named-overlap failure)** — a real `native:department_store` component translated onto `.suburb-label "Melbourne"` at [601,401]: **135 real ink pixels enter the label's rectangle** (intersection [605,411] → [618,426]) → namedLabelOverlaps = 1, status FAIL |
+| `node scripts/e2e/label-overlap.mjs --base http://127.0.0.1:4184` (48 screens, ~18 min) | **`label-overlap: pass` → docs/qa/label-overlap.json, exit 0** — **48 screens, 153 native ink boxes, named overlaps 0 on every screen, street-name overlaps 0 on every screen**; the only recorded overlaps are two line-ink entries below zoom 15 (excluded from both thresholds, as in Session 4): st-kilda z14 desktop 54 px into "St Kilda West", footscray z14 phone 21 px into "Footscray" |
+| The two previously-flagged CBD screens | **cbd z16 1280×800: 1 DOM label, 42 ink boxes, 0 named, 0 street** — the department_store cluster's box [546,425]→[754,508] still grazes "Melbourne" [581.7,410.7]→[641.1,427.1] in a 59×2 AABB box but **0 ink pixels inside** (its pixels at those rows sit at x 745.5–753.5, the rect ends at 641). **cbd z12.5 390×844: 19 DOM labels, 6 ink boxes, 0 named, 0 street** — the station cluster's box [0,327]→[128,464] grazes "Docklands" [44.8,461.5]→[103.6,477.9] in a 59×2 box but **0 ink pixels inside** (pixels at x 125.25–127.75, the rect ends at 103.6) |
+| `npm run lint` | exit 0 — 245 files, 0 errors, 1 warning (B's `src/layers/shopping/index.ts:98` noUnusedVariables — B's lane, pre-existing since the second main integration; the two `tests/e2e/helpers.ts` unused-import warnings the release merge's import-block fix left behind were removed this session — my lane) |
+| `npm test` | exit 0 — **69 files, 970 passed, 2 skipped** |
+| `npm run build` (final verification) | exit 0 (tsc clean, `✓ built in 4.09s`) |
+| `app.e2e.ts` (chromium-desktop, sanity after the helpers import cleanup) | **5/5 green** (43.9 s) |
+| `GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs` | OK — only E's paths touched |
+
+Note: Session 4 measured 175 ink boxes, this run 153 — the only per-screen deltas are two z15 desktop screens that raced the lazily loaded label placement inside the fixed 600 ms settle (cbd z15: 16 this run vs 37 then; footscray z15: 1 vs 2), both with 0 DOM labels in every run so no overlap is measurable either way; every screen holding DOM labels measured the identical ink-box count, and the DOM-label counts are identical on all 48 screens.
+
+### 6. Evidence
+
+`docs/qa/label-overlap.json` (the re-measured 48 screens, `status: "pass"`, every overlap record carrying `inkPixelsInRect`), `docs/QA-REPORT.md` "Map-detail round — Session 4 addendum (the release merge)" (the ruling quoted, the refinement, the numbers, the two CBD verdicts, the MD-8 conclusion), `docs/SPEC-COMPLIANCE.md` (MD-8 → pass; the tally 144 pass · 18 partial · 0 fail · 8 blocked over 170).
+
+### 7–11. Limitations, REQUESTs, risks, next step
+
+- **Limitations:** unchanged from Session 4 — the instrument under-counts where names do not anti-alias into one run (Box Hill z15; recorded in the header); the z15 settle race (above) can vary the ink-box counts on screens with no DOM labels (never the overlap verdicts); WebKit/Firefox remain CI-only.
+- **REQUESTs:** none this session. (Session-4's lane-B REQUEST on the two CBD overlaps is CLOSED by the ruling and this re-measurement; the fixture-sprite refresh REQUEST to the orchestrator stands.)
+- **Risks:** the pixel-centre convention is the instrument's reading of "pixels entering" (the ruling's own evidence had 90+ px of clearance, far from the half-pixel convention boundary); any future font or placement change should re-run the measurement.
+- **Next step (the round's close, unchanged):** the orchestrator merges this PR into `integration/map-detail`; PR #61 carries the round to main — **when it merges, verify the round is actually in main** (the opening-view/budget gates on the main push, the detail gates on the merged tree, the manifest refreshed if anything the captures show changed). That verification remains the one item this lane still owes.
+
 ## Round 3 — Session 4 (2026-12-30): the release-candidate capture round — the PR, the logo sprite, the thresholds, the coast demonstration
 
 ### 1. Status
