@@ -171,3 +171,76 @@ In the round's order (E, then B, **then A**, then C), lane A's items:
 > Run npm run lint, npm test, npm run build and GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs, and paste the real results in your report. Note: the E2E job on the integration tip is red only in E's six documented expected-red detail gates (the camera model, E's Session 3) — do not chase those.
 >
 > Ending a session: open a pull request against integration/map-detail, update docs/progress/A-TILES.md (done, next, blockers, counts and bytes) and print a ready-to-paste prompt for your next session. If both items are merged and the orchestrator confirms nothing else is assigned, say "Agent A is finished".
+
+---
+
+## Session 4 — pinned per store + the stations/landmarks retirement (30 December 2026, UTC)
+
+**AGENT A — DONE** (both items of the closing record's work order, FINALIZATION-DETAIL §6 items 4 and the brief item 6 second half). Branch `agent/a-tiles`; merged `origin/integration/map-detail` (`5b4b9686` — E's PR #81 was still open at merge time, so the tip carried only the orchestrator's docs commits; the merge was clean, `4efbca94`), then two commits: `e78ddfbc` (the pinned flag) and `6daced9c` (the retirement). All work rides PR #87 (retitled/rebodied; no second PR from this branch).
+
+### Item 1 — `pinned: true` per store in shopping.json
+
+- **Semantics decided and documented** (schema description, build header, README, test comment): every store carries an explicit `pinned` boolean; `true` exactly on the **owner-pinned places — the config pins without a chain** (the pinned markets: Footscray Market, Prahran Market, any the owner adds — spec decision "the pinned markets are Footscray Market and Prahran Market"). The chain-safeguard pins (Costco Ardeer, Panda Mart Preston) are **ordinary entries** (`pinned: false`): their owner-naming flows through `chain` (B's `OWNER_NAMED_CHAINS`), so every branch of the chain is treated alike — which is also exactly what B's `PINNED_MARKET_NAMES` name list selected, making the flag a faithful replacement. The alternative (all four config pins `true`) would have contradicted the spec's owner decision and marked one Costco branch differently from its chain siblings.
+- **Build**: `build-detail-tiles.mjs` now writes the flag through (it computed `pinned` internally and stripped it on write). Regenerated from the same Protomaps 20261228 extract (still live on build.protomaps.com — no build-date bump): **the 12,446 tiles are byte-identical** (verified: `git status` shows no tile modified), the 1,889 stores identical in order and values with only `pinned` added (verified programmatically old vs new), 362,315 → **400,093 B** of the 500 KB budget; **exactly 2 pinned stores** at their checked coordinates. `detail.json`'s `generated` timestamp is the only other change.
+- **One-time downloads this session**: go-pmtiles CLI (57 MB tarball) + the 108 MB regional extract (6.0 s, 16 threads). **`detail.pmtilesReleaseUrl` fixed**: the configured URL 404s — the v1.31.2 release's real asset name is `go-pmtiles_1.31.2_Linux_x86_64.tar.gz` (versioned, capital "Linux"). The old URL was never exercised before because the CLI was always cached; the sandbox recycle exposed it.
+- **Gates**: the store-shape assertion gains `pinned`; a new gate holds that exactly the owner-pinned places carry `pinned === true` (count equality + each exactly once at its checked coordinate + chain-less), and `typeof store.pinned === "boolean"` on every store.
+
+### Item 2 — stations/landmarks retirement (conditions re-verified on the merged tip before deleting)
+
+Grep-verified first: `src/map` fetches neither file (B's native station labels merged in #78; the only `src/` reference left is the dead `DATA.stations` constant in `src/core/contracts.ts`, read by nothing; there is no `DATA.landmarks` constant); `stations.e2e.ts` is retired; no test outside `scripts/data/data.test.mjs` reads either file.
+
+- Deleted: `public/data/stations.geojson`, `public/data/landmarks.geojson`, `scripts/data/build-stations.mjs`, `scripts/data/build-landmarks.mjs`.
+- `config/city.json`: the `stations` and `landmarks` blocks + `sources.stations` + `sources.landmarks` removed; `config/city.schema.json`: the two property blocks + top-level and `sources` required entries removed, so a config carrying either block (or either source) is **rejected** — negative tests flipped to assert that, like the streets block before them.
+- `data.test.mjs`: the station describe (4 gates) and landmark describe (7 gates) deleted — 11 gates on deleted files. `parseOsmXml` and its describe kept: the retirement list is explicit, and it is a generic tested lib function (now unused by any builder — candidate for a later cleanup).
+- `build-all.mjs` steps removed; README rows/run lines/notes/consumption sections retired (two retirement sections now); `public/data/SOURCES.md`: the two rows removed, the data-date sentence records the retirement, and the attribution line is now **"Bays: © OpenStreetMap contributors, ODbL"** (the detail-map line already credits stations and landmarks from the tiles).
+- `public/data/` now holds **12,465 files** (−2) of the 15,000 budget.
+
+### Commands run (verbatim results)
+
+- `node scripts/data/build-detail-tiles.mjs` → exit 0: `tiles written: 12446 of 25745 candidates; 42154203 bytes; largest 75823 bytes; 12.0s`; `stops at z15: {"station":279,"tram_stop":1825,"bus_stop":19913,"taxi":73}`; `shopping.json: 1889 places, 400093 bytes; pinned: 2; categories: …(12)…` — all matching the recorded numbers exactly.
+- `npx vitest run scripts/data/data.test.mjs` → **27 passed (27)** (was 37: −11 retired gates, +1 pinned gate).
+- `npm test` → Test Files **66 passed (66)**, Tests **912 passed | 2 skipped (914)** — the integration-tip baseline was 922; the delta is exactly −11 retired + 1 new. No gate weakened: the removed tests gated deleted files.
+- `npm run lint` → `Checked 232 files. No fixes applied. Found 1 warning.` — the warning (`SUPERMARKET_CATEGORIES` unused) is in `src/layers/shopping/index.ts`, **B's file, byte-identical on the integration tip** (verified by diff against `git show origin/integration/map-detail:…`) — pre-existing, not introduced by this branch.
+- `npm run build` → exit 0 (`✓ built in 4.98s`); `dist/data/shopping.json` carries the 1,889 places / 2 pinned; `stations.geojson`/`landmarks.geojson` absent from `dist/`.
+- `GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs` → exit 0.
+
+### REQUESTs
+
+1. **`shoppingStore` in `src/core/contracts.ts` (orchestrator) — add the field or zod strips it.** Proposed diff against the merged state (main's search rounds did not touch this object; verified on the merge tip):
+   ```ts
+   export const shoppingStore = z.object({
+     category: z.string(),
+     chain: z.string().nullable(),
+     name: z.string(),
+     kind: z.string(),
+     lng: z.number(),
+     lat: z.number(),
+     suburb: z.string(),
+     pinned: z.boolean().default(false), // owner-pinned places: the pinned markets (FINALIZATION §6 item 4)
+   });
+   ```
+   `.default(false)` over `.optional()`: the fixture's `shopping.json` is a cut of the pre-flag published file, so with the default it parses `pinned === false` (a real boolean) instead of `undefined` — B's `store.pinned === true` switch then behaves identically before and after the fixture refresh. **Sequencing:** when applying, also refresh `tests/fixtures/detail-tiles/shopping.json` from the republished `public/data/shopping.json` (orchestrator-owned fixture) — until the refresh, the fixture's Footscray Market parses as `pinned: false`, so B's fixture-driven unit tests must not switch to the flag before the refresh lands. Please also amend CONTRACTS-DETAIL §2's store shape (`stores: [{ category, chain, name, kind, lng, lat, suburb, pinned }]`).
+2. **Agent B — switch `src/layers/shopping/index.ts` from the name list to the flag** (after REQUEST 1 + the fixture refresh): delete `PINNED_MARKET_NAMES` (lines ~73–81) and in `classifyShopping` replace the name-list check with `if (store.pinned === true) return "owner";` (the `OWNER_NAMED_CHAINS` check stays — it covers every branch of Costco/Panda Mart, not just the pinned ones). The rendering is identical by construction: the flag marks exactly the two markets the name list held.
+3. **`src/core/contracts.ts` DATA block (orchestrator): drop the dead `stations: "/data/stations.geojson"` constant** — read by nothing (grep-verified; there is no `DATA.landmarks`). `streets: "/data/streets"` is still read by E's retirement gate in `tests/data.test.ts` (~line 131) — drop both together with that gate reworded to a literal path, at leisure.
+4. **Panda Mart logo — unchanged, owner decision pending** (FINALIZATION §3 item 3): main's recreated `public/brand-icons/panda-mart.svg` was deliberately **not** promoted into `assets/shopping-logos/`; the sprite's documented placeholder stands until the owner supplies the official mark or accepts the recreation.
+
+### Risks and follow-ups
+
+- The Costco round-trip duplicate noted in Session 1 is still visible in the index (two Ardeer entries at 144.79905, both `pinned: false` now) — pre-existing, harmless (MapLibre renders the same point twice at the same pixel), left untouched to keep the recorded 1,889 count stable.
+- `parseOsmXml` in `scripts/data/lib/shared.mjs` is now unused by any builder (kept deliberately, see above).
+- A Protomaps refresh changes `detail.protomapsBuild` + `sources.detail` and would shift the tile bytes; the pinned flag survives as-is (pins are config-injected).
+
+### Next step for the lane
+
+None assigned beyond this session's two items. On merge: apply REQUEST 1 with the fixture refresh (orchestrator), then REQUEST 2 (B). If the owner supplies `assets/shopping-logos/panda-mart.png`, rerun `node scripts/data/build-shopping-sprite.mjs` and commit `public/sprites/`. If the orchestrator confirms nothing else is assigned to the lane, Agent A is finished.
+
+### Ready-to-paste prompt for the next session
+
+> You are Agent A (tiles) for Round 3 "map detail" of github.com/assadigit/Urbanica.
+> Read AGENTS.md (if present), spec-map-detail.md, agents/AGENT-A-TILES.md, orchestrator/AGENT-RULES.md, orchestrator/CONTRACTS-DETAIL.md, orchestrator/FINALIZATION-DETAIL.md and your progress file docs/progress/A-TILES.md — the "Session 4" section holds the verified state (the pinned flag shipped, the stations/landmarks retirement shipped, both on PR #87) and the open REQUESTs. Check you can clone, run, push and open pull requests; if not, say so and stop. Never claim work you did not run.
+>
+> Other agents work at the same time; the round's order is E → B → A → C. Their branches and commits are expected: leave them alone. Use your own worktree and branch agent/a-tiles (merge origin/integration/map-detail first — git merge, never rebase, never force-push; PRs #70, #73 and #87 come from this branch — never reopen a merged PR; if PR #87 is still open, continue committing on it, retitle/rebody as needed; if it is merged, open a NEW pull request). Change only what the ownership manifest lists for Agent A. Never weaken a test. Work autonomously; ask only when blocked, in simple English with your suggestion.
+>
+> Your work: check the orchestrator's answers to Session 4's REQUESTs 1–4 in docs/progress/A-TILES.md. If PR #87 is unmerged and the orchestrator asks for changes, make them. If the owner supplied assets/shopping-logos/panda-mart.png (official mark) or accepted main's recreated badge for the map sprite, rerun node scripts/data/build-shopping-sprite.mjs and commit public/sprites/. Otherwise there is nothing assigned: verify the merged state of the two Session-4 items (pinned flag in shopping.json and the app, stations/landmarks artifacts gone), run npm run lint, npm test, npm run build and GITHUB_HEAD_REF=agent/a-tiles GITHUB_BASE_REF=integration/map-detail node scripts/ci/lane-check.mjs only if you changed anything, and say "Agent A is finished".
+>
+> Ending a session: update docs/progress/A-TILES.md (done, next, blockers, counts and bytes, REQUESTs) and print a ready-to-paste prompt for your next session (it must tell the next session to read agents/AGENT-A-TILES.md and your progress file).
