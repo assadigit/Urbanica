@@ -7,25 +7,35 @@
  * In-page observers come from scripts/e2e/lib/dom.mjs (self-contained
  * functions Playwright serialises into the page).
  */
+import { expect, test, type Page, type Request } from "@playwright/test";
 import {
-  expect,
+  busSwitchState,
+  contrastRatio,
+  detailSources,
   focusIsVisible,
   hasMapHook,
+  labelOverlaps,
+  layerRanges,
+  layersForSource,
+  layersForSourceLayer,
+  lineWidths,
   mapReady,
+  mapViewInPage,
   markerAnchors,
   minContrastAgainst,
   overlaySnapshot,
+  projectPoint,
+  renderedFeatures,
   runningOverlayAnimations,
   samplePatches,
   setCanvasOnly,
   shellColor,
+  tileBox,
   transitionDurations,
-  type Page } from "@playwright/test";
-import {
-  contrastRatio,
   uiContrast,
   visibleCount,
   visibleElements,
+  visibleLabels,
   zoomBand,
 } from "../../scripts/e2e/lib/dom.mjs";
 
