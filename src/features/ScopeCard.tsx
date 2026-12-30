@@ -337,6 +337,57 @@ export function MapLegend() {
 					<LegendRow entry="bicycle-shop" swatch={<Swatch kind="pin" color={theme.bicycleShopPin} />}>
 						{t("legend.bicycleShop")}
 					</LegendRow>
+					{/* The library reframe (Round 4): libraries are already a
+					    landmark class; the row says what they mean to a
+					    newcomer. */}
+					<LegendRow entry="library" swatch={<Swatch kind="dot" color={theme.landmarkDot} second={halo} />} note={t("legend.libraryNote")}>
+						{t("legend.library")}
+					</LegendRow>
+				</LegendGroup>
+
+				{/* Round 4 — the services group (CONTRACTS-DETAIL §6): named
+				    dots from zoom 15, the government sites as pins. The
+				    medical-centre note never claims bulk billing — the tiles
+				    cannot carry it. */}
+				<LegendGroup id="services" title={t("legend.group.services")}>
+					<LegendRow entry="medical-centre" swatch={<Swatch kind="dot" color={theme.medicalCentreDot} second={halo} />} note={t("legend.medicalCentreNote")}>
+						{t("legend.medicalCentre")}
+					</LegendRow>
+					<LegendRow entry="bank" swatch={<Swatch kind="dot" color={theme.bankDot} second={halo} />}>
+						{t("legend.bank")}
+					</LegendRow>
+					<LegendRow entry="government-service" swatch={<Swatch kind="pin" color={theme.governmentServicePin} />} note={t("legend.governmentServiceNote")}>
+						{t("legend.governmentService")}
+					</LegendRow>
+					<LegendRow entry="community-centre" swatch={<Swatch kind="dot" color={theme.communityCentreDot} second={halo} />} note={t("legend.communityCentreNote")}>
+						{t("legend.communityCentre")}
+					</LegendRow>
+					<LegendRow entry="budget-gym" swatch={<Swatch kind="dot" color={theme.budgetGymDot} second={halo} />} note={t("legend.budgetGymNote")}>
+						{t("legend.budgetGym")}
+					</LegendRow>
+					<LegendRow entry="aquatic-centre" swatch={<Swatch kind="dot" color={theme.aquaticCentreDot} second={halo} />}>
+						{t("legend.aquaticCentre")}
+					</LegendRow>
+				</LegendGroup>
+
+				{/* Round 4 — the free facilities (CONTRACTS-DETAIL §6): small
+				    nameless dots from zoom 15, one colour per kind. */}
+				<LegendGroup id="facilities" title={t("legend.group.facilities")}>
+					<LegendRow entry="bbq" swatch={<Swatch kind="dot" color={theme.bbqDot} second={halo} />}>
+						{t("legend.bbq")}
+					</LegendRow>
+					<LegendRow entry="outdoor-gym" swatch={<Swatch kind="dot" color={theme.outdoorGymDot} second={halo} />}>
+						{t("legend.outdoorGym")}
+					</LegendRow>
+					<LegendRow entry="bicycle-repair" swatch={<Swatch kind="dot" color={theme.bicycleRepairDot} second={halo} />}>
+						{t("legend.bicycleRepair")}
+					</LegendRow>
+					<LegendRow entry="picnic-site" swatch={<Swatch kind="dot" color={theme.picnicSiteDot} second={halo} />}>
+						{t("legend.picnicSite")}
+					</LegendRow>
+					<LegendRow entry="beach" swatch={<Swatch kind="dot" color={theme.beachFill} />}>
+						{t("legend.beach")}
+					</LegendRow>
 				</LegendGroup>
 			</div>
 			</div>

@@ -812,6 +812,91 @@
       "minLength": 8,
       "description": "Identification sent to OSM/Nominatim, per their usage policies."
     },
+    "services": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gymChains",
+        "aquaticSports",
+        "pinned"
+      ],
+      "properties": {
+        "gymChains": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "aquaticSports": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "pinned": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "kind",
+              "lng",
+              "lat"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "government_service"
+                ]
+              },
+              "lng": {
+                "type": "number",
+                "minimum": 140,
+                "maximum": 150
+              },
+              "lat": {
+                "type": "number",
+                "minimum": -40,
+                "maximum": -35
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "facilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "poiKinds"
+      ],
+      "properties": {
+        "poiKinds": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
     "simplify": {
       "type": "object",
       "additionalProperties": false,

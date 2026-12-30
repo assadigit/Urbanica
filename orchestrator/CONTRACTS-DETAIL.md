@@ -14,8 +14,9 @@ A lane that needs a change writes `REQUEST:` in its progress file (exact path, r
 | `public/data/transit/train-lines.geojson`, `tram-lines.geojson`, `bus-lines.geojson` | A | One GeoJSON `FeatureCollection` per mode (§3). |
 | `public/data/transit/transit.json` | A | Provenance and counts of the three line files (§3.3). |
 | `public/data/shopping.json` | A | The index of every named affordable place (§4). |
+| `public/data/services.json` | A | The index of every named service place (§4) — Round 4. |
 | `public/data/search-index.json` | A | The searchable index of every named feature on the map — streets, shops, stops, landmarks, parks and water (§14). |
-| `config/city.json` → `detail`, `transit`, `shopping`, `sources.detail`, `sources.gtfs` | A | Every knob of the two builds (`scripts/data/build-detail-tiles.mjs`, `scripts/data/build-transit.mjs`). |
+| `config/city.json` → `detail`, `transit`, `shopping`, `services`, `facilities`, `sources.detail`, `sources.gtfs` | A | Every knob of the builds (`scripts/data/build-detail-tiles.mjs`, `scripts/data/build-transit.mjs`). |
 | `scripts/data/lib/detail-kinds.mjs` | A | The classification tables; `data.test.mjs` imports them. |
 | `src/map/protocol.ts` | B | The `urbanica-tiles` protocol handler (§9). |
 | `src/layers/detail/**` | B | Road hierarchy, rail, water, parks, stops, landmarks, shopping layers. |
@@ -34,7 +35,7 @@ A lane that needs a change writes `REQUEST:` in its progress file (exact path, r
 {
   "bounds": [144.53, -38.35, 145.55, -37.3],
   "minzoom": 14, "maxzoom": 15,
-  "layers": ["water", "parks", "waterway", "roads", "rail", "stops", "landmarks", "shopping"],
+  "layers": ["water", "parks", "waterway", "roads", "rail", "stops", "landmarks", "shopping", "services", "facilities"],
   "tiles": 6210, "bytes": 41800000, "largestTileBytes": 77000,
   "counts": { "roads": 1, "roads.freeway": 1, "stops.station": 1, "shopping.market": 1 },
   "generated": "2026-12-29T05:00:00.000Z",
@@ -55,10 +56,10 @@ Source layers, in drawing order from the bottom. Every property is a string; a p
 
 | Zoom | Source layers present |
 |---|---|
-| 14 | `water`, `parks`, `waterway`, `roads`, `rail`, `stops` (stations only), `landmarks` |
-| 15 | all eight |
+| 14 | `water`, `parks` (incl. `beach` from Round 4), `waterway`, `roads`, `rail`, `stops` (stations only), `landmarks` |
+| 15 | all ten |
 
-The browser draws stops other than stations, and the whole `shopping` layer, from zoom 15 only (§6), so zoom-14 tiles never carry them.
+The browser draws stops other than stations, and the whole `shopping`, `services` and `facilities` layers, from zoom 15 only (§6), so zoom-14 tiles never carry them.
 
 ### 2.2 Layers and kinds
 
@@ -68,10 +69,12 @@ The browser draws stops other than stations, and the whole `shopping` layer, fro
 | `rail` | LineString | `kind` | `railway` · `tram` |
 | `water` | Polygon | `kind`, `name`? | `water` · `river` · `lake` · `pond` · `reservoir` · `basin` · `canal` |
 | `waterway` | LineString | `kind`, `name`? | `river` · `stream` · `canal` · `drain` |
-| `parks` | Polygon | `kind`, `name`? | `park` · `garden` · `playground` · `recreation_ground` · `golf_course` · `nature_reserve` · `wood` |
+| `parks` | Polygon | `kind`, `name`? | `park` · `garden` · `playground` · `recreation_ground` · `golf_course` · `nature_reserve` · `wood` · **Round 4:** `beach` |
 | `stops` | Point | `kind`, `name`? | `station` · `tram_stop` · `bus_stop` · `taxi_rank` |
 | `landmarks` | Point | `class`, `name` | `museum` · `stadium` · `gallery` · `attraction` · `arts_centre` · `monument` · `university` · `hospital` · `library` · `zoo` |
 | `shopping` | Point | `kind`, `name`, `brand`?, `pinned`? | `market` · `fruit_veg` · `discount_chain` · `op_shop` · `chemist` · `supermarket` · **Round 4:** `cheap_eats` · `budget_supermarket` · `discount_chemist` · `middle_east_grocer` · `iranian_grocer` · `printing` · `bicycle_shop` |
+| `services` | Point | `kind`, `name`, `pinned`? | **Round 4:** `medical_centre` · `bank` · `community_centre` · `budget_gym` · `aquatic_centre` · `government_service` (curated only, §2.7) |
+| `facilities` | Point | `kind`, `name`? | **Round 4:** `bbq` · `outdoor_gym` · `bicycle_repair` · `picnic_site` |
 
 Rules the data gate enforces (`scripts/data/data.test.mjs`):
 
@@ -158,6 +161,15 @@ The gate fails when the train file has fewer than 18 lines, the tram file fewer 
 
 One entry per named `shopping` feature across the zoom-15 tiles (supermarkets included; they are dots on the map but still places). `id` is `shop-<kind>-<slug of name>-<lng to 3 decimals>-<lat to 3 decimals>`. The gate fails when fewer than 1,800 places are listed for the metropolitan build, when a place lies outside the metropolis, or on the pinned-place rules of §2.7.
 
+### 4.1 Services index — `public/data/services.json` (Round 4)
+
+```json
+{ "generated": "…", "source": { "…": "same object as detail.json" },
+  "places": [ { "id": "svc-medical-centre-prahran-market-place-clinic-144.992--37.830", "kind": "medical_centre", "name": "Prahran Place Clinic", "lng": 144.99208, "lat": -37.80059, "pinned": false } ] }
+```
+
+One entry per named `services` feature across the zoom-15 tiles, plus the curated `government_service` sites of `services.pinned` (§2.7). `id` is `svc-<kind>-<slug of name>-<lng to 3 decimals>-<lat to 3 decimals>`, with the same uniqueness suffix as the shopping index. The browser does not fetch it (labels read the rendered tile features); it exists for the gate, the credits and later rounds — same standing as `shopping.json` before it. The gate fails when a pinned service is missing within 300 m of its coordinates, when fewer than the §12 minimums are listed for the metropolitan build, or when a place lies outside the metropolis.
+
 ## 5. Provenance and refresh
 
 `detail.json.source` and `transit.json.source` are copied from `config/city.json` → `sources.detail` and `sources.gtfs`. The Protomaps build date (`detail.protomapsBuild`) and the GTFS feed date are recorded. Refresh about quarterly: rerun both builds, open a pull request, update `public/data/SOURCES.md` (orchestrator) if a date changed.
@@ -184,6 +196,10 @@ Thresholds are lower bounds, inclusive. Fractional zooms are allowed (`minzoom` 
 | `shopping` fruit_veg, supermarket | 16 | fruit and vegetable shops are named dots; supermarkets are **plain dots, never named** |
 | `shopping` discount_chemist, middle_east_grocer, iranian_grocer, printing, bicycle_shop | 15 | **Round 4:** pins with names from 15.5 — the curated, low-count, high-value kinds |
 | `shopping` cheap_eats, budget_supermarket | **15.5** | **Round 4:** named dots (the fruit_veg pattern, never pins — 2,800 cheap eats as pins would end the calm map) |
+| `services` medical_centre, bank, community_centre, budget_gym, aquatic_centre | 15 | **Round 4:** named dots (services are looked up, not browsed; 1,000 medical centres at the metro overview would be noise); names from 15.5 |
+| `services` government_service | 15 | **Round 4:** pins (curated, §2.7), names from 15.5 |
+| `facilities` bbq, outdoor_gym, bicycle_repair, picnic_site | 15 | **Round 4:** small nameless dots, never named |
+| `parks` beach | 14 | **Round 4:** polygons in a sand fill; the only non-green parks kind |
 
 Zoom 16 is overzoom: the zoom-15 tiles are scaled up, nothing else is fetched.
 
@@ -193,12 +209,12 @@ From zoom 15 only the tile `rail` layer (railway, tram) and the stop dots are dr
 
 | Source | id | Layers |
 |---|---|---|
-| detail tiles | `detail` | `detail-freeway-casing` / `-fill`, `detail-arterial-casing` / `-fill`, `detail-street-casing` / `-fill`, `detail-lane-casing` / `-fill`, `detail-footpath-line`, `detail-railway-line`, `detail-railway-break`, `detail-tram-line`, `detail-water-fill`, `detail-waterway-line`, `detail-parks-fill`, `detail-station-dot`, `detail-tram-stop-dot`, `detail-bus-stop-dot`, `detail-taxi-rank-dot`, `detail-landmark-dot`, `detail-shopping-pin`, `detail-shopping-pin-core`, `detail-fruit-veg-dot`, `detail-supermarket-dot`, `detail-cheap-eats-dot`, `detail-budget-supermarket-dot` |
+| detail tiles | `detail` | `detail-freeway-casing` / `-fill`, `detail-arterial-casing` / `-fill`, `detail-street-casing` / `-fill`, `detail-lane-casing` / `-fill`, `detail-footpath-line`, `detail-railway-line`, `detail-railway-break`, `detail-tram-line`, `detail-water-fill`, `detail-waterway-line`, `detail-parks-fill`, `detail-station-dot`, `detail-tram-stop-dot`, `detail-bus-stop-dot`, `detail-taxi-rank-dot`, `detail-landmark-dot`, `detail-shopping-pin`, `detail-shopping-pin-core`, `detail-fruit-veg-dot`, `detail-supermarket-dot`, `detail-cheap-eats-dot`, `detail-budget-supermarket-dot`, `detail-service-dot`, `detail-government-pin`, `detail-government-pin-core`, `detail-bbq-dot`, `detail-outdoor-gym-dot`, `detail-bicycle-repair-dot`, `detail-picnic-site-dot` |
 | train lines | `transit-train` | `transit-train-metro`, `transit-train-vline` (dashed) |
 | tram lines | `transit-tram` | `transit-tram-line` |
 | bus lines | `transit-bus` | `transit-bus-line` (only while the switch is on) |
 
-Overlay label classes: `.station-label`, `.landmark-label`, `.shopping-label`, `.street-label` (a label is shown when its `style.display` is not `none`).
+Overlay label classes: `.station-label`, `.landmark-label`, `.shopping-label`, `.service-label`, `.street-label` (a label is shown when its `style.display` is not `none`).
 
 ### 6.2 Test hook
 
@@ -241,6 +257,18 @@ These tokens live in `src/map/theme.ts` (committed with this contract). C's lege
 | `iranianGrocerPin` | `#c79127` | **Round 4** Iranian grocer pin (saffron) |
 | `printingPin` | `#756a58` | **Round 4** printing / Officeworks pin |
 | `bicycleShopPin` | `#3d7a68` | **Round 4** bicycle shop pin |
+| `medicalCentreDot` | `#3d6b8f` | **Round 4** medical centre dot (steel blue) |
+| `bankDot` | `#6a7f3f` | **Round 4** bank dot (olive) |
+| `communityCentreDot` | `#7a5c8f` | **Round 4** community centre dot (violet) |
+| `budgetGymDot` | `#8f4a5f` | **Round 4** budget gym dot (wine) |
+| `aquaticCentreDot` | `#3a8fa8` | **Round 4** aquatic centre dot (pool teal) |
+| `governmentServicePin` | `#1d2f4e` | **Round 4** government service pin (navy) |
+| `serviceLabel` | `#1f4e5f` | **Round 4** service name text (deep teal) |
+| `bbqDot` | `#bf5b2b` | **Round 4** free BBQ dot |
+| `outdoorGymDot` | `#7d8a4a` | **Round 4** outdoor gym dot |
+| `bicycleRepairDot` | `#4a8a6f` | **Round 4** bicycle repair stand dot |
+| `picnicSiteDot` | `#8a6f9e` | **Round 4** picnic site dot |
+| `beachFill` | `#ece0c4` | **Round 4** beach polygon fill (sand) |
 
 Line opacities: train 0.55, tram 0.6, bus 0.45; the train and tram opacities are multiplied by a fade that is 1 up to zoom 13.5 and 0 at 15 (§6), the bus opacity is not. Line widths at zoom 12 → 14: train 1.5 → 3, tram 1 → 2, bus 0.8 → 1.5.
 
@@ -305,7 +333,8 @@ Loading (Agent B, `src/map/data.ts`):
 | Gate | Where | Fails when |
 |---|---|---|
 | Asset budget | `tests/assets-budget.test.ts` | more than 15,000 files under `public/data/`; `public/data/detail/**` over 70 MB or any file over 1 MB; `public/data/transit/**` over 3 MB or any file over 1 MB; a zoom outside 14–15 under `public/data/detail/`; `detail.json.tiles` or `.bytes` disagreeing with the files |
-| Tile content | `scripts/data/data.test.mjs` | a layer, property or kind outside §2; a landmark or shopping feature without a name; metadata disagreeing with the files |
+| Tile content | `scripts/data/data.test.mjs` | a layer, property or kind outside §2; a landmark, shopping or services feature without a name; a `services` or `facilities` layer on a zoom-14 tile; metadata disagreeing with the files |
+| Services & facilities | `scripts/data/data.test.mjs` | **Round 4 (metropolitan only, service places on the index and facility features on the tiles):** fewer than 800 `medical_centre`, 350 `bank`, 400 `community_centre`, 100 `budget_gym` or 80 `aquatic_centre` service places; fewer than 700 `bbq`, 150 `outdoor_gym`, 140 `bicycle_repair` or 300 `picnic_site` facility features; fewer than 50 `beach` park polygons; a pinned service missing from `services.json` (§2.7). The floors sit under the measured 30 December 2026 yields (1,128 · 436 · 477 · 134 · 100 · 924 · 180 · 183 · 332 · 463) — which sit below the recon's raw Overpass counts for the usual reason: a POI mapped as both node and way counts twice there and once here |
 | Transit data | `scripts/data/data.test.mjs` | fewer than 18 train lines, 24 tram routes or 500 bus routes; a rail-replacement route in the train file; geometry outside `transit.json.bounds`; stop counts more than 10 % away from the GTFS feed |
 | Shopping index | `scripts/data/data.test.mjs` | a pinned place or a name in `shopping.required` missing (§2.7); fewer than 1,800 places for the metropolitan build; a place outside the metropolis; **Round 4 (metropolitan only, counted on the index's unique places):** fewer than 2,700 `cheap_eats`, 150 `budget_supermarket`, 190 `discount_chemist`, 35 `middle_east_grocer`, 1 `iranian_grocer` (the pipeline's own; the curated directory raises this), 100 `printing`, 150 `bicycle_shop` or 250 `op_shop` places — floors under the measured 30 December 2026 yields (2,819 · 165 · 213 · 39 · 4 · 111 · 166 · 275), which sit below the recon's raw Overpass element counts because a POI mapped as both node and way counts twice there and once here |
 | Protocol handler | `src/map/protocol.test.ts` | an HTML or 404 answer is not turned into an empty tile |
@@ -338,14 +367,14 @@ The search-everything round: the search box offers every named feature on the ma
 {"v":2,"generated":"<iso>","source":{"id":"urbanica-search-index","title":"Searchable index of every named feature on the Urbanica map — streets, shops, stops, landmarks, parks and water — derived from the detail tile set, parks and water geography products","derivedFrom":["public/data/detail","public/data/parks.geojson","public/data/water.geojson","public/data/suburbs.geojson"],"licence":"ODbL 1.0 (OpenStreetMap contributors) and Vicmap (parks, water, localities)"},"kinds":["freeway","arterial","street","station","tram_stop","taxi_rank","supermarket","discount_chain","market","op_shop","chemist","fruit_veg","cheap_eats","budget_supermarket","discount_chemist","middle_east_grocer","iranian_grocer","printing","bicycle_shop","hospital","library","stadium","museum","zoo","monument","attraction","university","arts_centre","gallery","park","river","canal","basin","water"],"near":["Ardeer","Epping",…],"streets":["Esmond Street","Flinders Street",…],"entries":[["Collins Street",2,144.9612,-37.8167,195],["Costco",7,144.799,-37.7697,284,0,"Costco"]]}
 ```
 
-- An entry is `[name, kindIndex, lng, lat, nearIndex]` for streets, `[name, kindIndex, lng, lat, nearIndex, streetIndex]` for places, and one field longer (`brand`) for shopping places that carry one: `kinds[kindIndex]` is the entry's kind (the 34 listed — 27 plus the seven Round 4 retail kinds `cheap_eats`, `budget_supermarket`, `discount_chemist`, `middle_east_grocer`, `iranian_grocer`, `printing`, `bicycle_shop` after `fruit_veg`; 35 with `bus_stop` after `taxi_rank` when the build includes them), `lng`/`lat` the anchor rounded to 4 decimals, `near[nearIndex]` the suburb the anchor lies in (`-1` outside every suburb), `streets[streetIndex]` the nearest labelled street within 500 m of the anchor (`-1` when none — the address line falls back to the suburb alone), and `brand` present only on shopping entries that carry one. Entries sort by `kindIndex`, then `name`.
+- An entry is `[name, kindIndex, lng, lat, nearIndex]` for streets, `[name, kindIndex, lng, lat, nearIndex, streetIndex]` for places, and one field longer (`brand`) for shopping places that carry one: `kinds[kindIndex]` is the entry's kind (the 40 listed — 27 plus the seven Round 4 retail kinds `cheap_eats`, `budget_supermarket`, `discount_chemist`, `middle_east_grocer`, `iranian_grocer`, `printing`, `bicycle_shop` after `fruit_veg`, and the six service kinds `medical_centre`, `bank`, `community_centre`, `budget_gym`, `aquatic_centre`, `government_service` after `bicycle_shop`; 41 with `bus_stop` after `taxi_rank` when the build includes them), `lng`/`lat` the anchor rounded to 4 decimals, `near[nearIndex]` the suburb the anchor lies in (`-1` outside every suburb), `streets[streetIndex]` the nearest labelled street within 500 m of the anchor (`-1` when none — the address line falls back to the suburb alone), and `brand` present only on shopping entries that carry one. Entries sort by `kindIndex`, then `name`.
 - Every labelled street segment goes into a 0.01° grid (about 1.1 km); a place's `streetIndex` is the nearest segment's street within 500 m — the address line reads in the Australian form, "shop, street, suburb VIC" (Flinders Street station sits on Flinders Street; Royal Botanic Gardens on Alexandra Avenue).
 - Streets are the labelled road kinds only — `freeway`, `arterial`, `street` (lanes and footpaths are never labelled on the map, so their names are not visibly present and not searchable). A street name, normalized for case, hyphen spacing and runs of spaces, is one entry: every tile contributes the midpoint of the longest way of that name weighted by its in-tile metres, the points are greedily clustered at 2 km, and the heaviest cluster's weighted centroid is the anchor (so "Collins Street" lands in the CBD, not beside a namesake lane in a suburb).
 - Places (stops, landmarks, shopping) deduplicate by kind, normalized name and a 3-decimal cell, so a feature drawn at zooms 14 and 15 is one entry — the index counts therefore sit below `detail.json`'s raw feature counts (246 stations, 1,120 landmarks, 2,456 shopping places against 341, 1,783 and 2,775 on 30 December 2026). Water and parks keep one entry per name — a river spans hundreds of tiles — with the largest polygon carrying the anchor, and `water.geojson` fills only the names absent from the tile water (Port Phillip Bay and Western Port Bay come from there).
 
 The gate (`scripts/data/data.test.mjs`) fails when:
 
-- `v` is not 2, `streets` is not a distinct array of non-empty names, or `kinds` is not exactly the list above (34 kinds, 35 with `bus_stop` in the stops group when the build includes them);
+- `v` is not 2, `streets` is not a distinct array of non-empty names, or `kinds` is not exactly the list above (40 kinds, 41 with `bus_stop` in the stops group when the build includes them);
 - an entry is not 5, 6 or 7 fields with the shape above: a non-string name, a `kindIndex` outside `kinds`, coordinates finer than 4 decimals, coordinates outside the detail bbox plus one fringe tile or outside the metropolitan coverage (the Vicmap parks reach beyond the bbox into the Yarra Ranges), a `nearIndex` that is neither `-1` nor an index into `near`, a `streetIndex` on a street entry, a `streetIndex` that is neither `-1` nor an index into `streets` on a place entry, or an empty `brand` or a `brand` on a non-shopping kind;
 - a `near` name is not a locality of `suburbs.geojson`, or a name appears twice in `near`;
 - a labelled street name the tiles carry is missing from the index, a street name appears twice (streets are deduplicated by name globally), or a water name appears twice;

@@ -27,7 +27,7 @@ import { useSelection, useTransit } from "../core/store";
 import MeasureTools from "../measure/MeasureTools";
 import { useMeasure } from "../measure/store";
 import type { TransitMode } from "../core/contracts";
-import { LandmarkLabels, ShoppingLabels, StationLabels, StreetLabels } from "../layers/detail/Labels";
+import { LandmarkLabels, ServiceLabels, ShoppingLabels, StationLabels, StreetLabels } from "../layers/detail/Labels";
 import TransitLoader from "../layers/transit/Loader";
 import CbdCallout from "../layers/central-city/Callout";
 import CentreLabels from "../layers/centres/Labels";
@@ -216,6 +216,7 @@ export default function MapCanvas({
 				<PrecinctLabels precincts={data.centralPrecincts} />
 			) : null}
 			{data.detailTiles ? <ShoppingLabels /> : null}
+			{data.detailTiles ? <ServiceLabels /> : null}
 			{data.detailTiles ? <StreetLabels /> : null}
 			{data.regionalContext ? (
 				<RegionalLocks

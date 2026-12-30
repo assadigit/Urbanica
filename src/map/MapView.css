@@ -32,6 +32,7 @@
 	--u-street-label: #565c6b;
 	--u-landmark-label: #1f3a5f;
 	--u-shopping-label: #3b4250;
+	--u-service-label: #1f4e5f;
 	--u-lock-label: #5c6270;
 	--u-panel: rgba(255, 255, 255, 0.94);
 	--u-border: #e2e6ec;
@@ -73,6 +74,7 @@
 .station-labels,
 .landmark-labels,
 .shopping-labels,
+.service-labels,
 .park-labels,
 .street-labels {
 	position: absolute;
@@ -143,10 +145,12 @@
 	will-change: transform;
 }
 
-/* Landmark and shopping names beside their symbols: navy for landmarks,
- * a dark tone for shopping, both with the station halo. */
+/* Landmark, shopping and service names beside their symbols: navy for
+ * landmarks, a dark tone for shopping, a deep teal for services, all with
+ * the station halo. */
 .landmark-label,
-.shopping-label {
+.shopping-label,
+.service-label {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -168,6 +172,10 @@
 
 .shopping-label {
 	color: var(--u-shopping-label);
+}
+
+.service-label {
+	color: var(--u-service-label);
 }
 
 /* Street names sit on the street lines, rotated to their bearing:

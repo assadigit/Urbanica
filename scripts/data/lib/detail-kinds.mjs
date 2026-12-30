@@ -13,12 +13,15 @@ export const DETAIL_LAYERS = [
   "stops",
   "landmarks",
   "shopping",
+  // Round 4 (the newcomer round): z15-only point layers
+  "services",
+  "facilities",
 ];
 
 /** `kind` values allowed per layer (CONTRACTS-DETAIL §2.2). */
 export const DETAIL_KINDS = {
   water: ["water", "river", "lake", "pond", "reservoir", "basin", "canal"],
-  parks: ["park", "garden", "playground", "recreation_ground", "golf_course", "nature_reserve", "wood"],
+  parks: ["park", "garden", "playground", "recreation_ground", "golf_course", "nature_reserve", "wood", "beach"],
   waterway: ["river", "stream", "canal", "drain"],
   roads: ["freeway", "arterial", "street", "lane", "footpath"],
   rail: ["railway", "tram"],
@@ -30,6 +33,8 @@ export const DETAIL_KINDS = {
     "cheap_eats", "budget_supermarket", "discount_chemist", "middle_east_grocer",
     "iranian_grocer", "printing", "bicycle_shop",
   ],
+  services: ["medical_centre", "bank", "community_centre", "budget_gym", "aquatic_centre", "government_service"],
+  facilities: ["bbq", "outdoor_gym", "bicycle_repair", "picnic_site"],
 };
 
 /** Properties per layer (CONTRACTS-DETAIL §2.2): required ones always, optional ones only when the feature has them. Every value is a string. */
@@ -42,12 +47,17 @@ export const DETAIL_PROPERTIES = {
   stops: { required: ["kind"], optional: ["name"] },
   landmarks: { required: ["class", "name"], optional: [] },
   shopping: { required: ["kind", "name"], optional: ["brand", "pinned"] },
+  // Round 4: services are the landmarks pattern (a name is required — they
+  // are looked up, not browsed); facilities are the stops pattern (a name is
+  // optional — most BBQs and outdoor gyms are nameless)
+  services: { required: ["kind", "name"], optional: ["pinned"] },
+  facilities: { required: ["kind"], optional: ["name"] },
 };
 
 /** Mapbox Vector Tile geometry type per layer (CONTRACTS-DETAIL §2.2): 1 Point, 2 LineString, 3 Polygon. */
-export const DETAIL_GEOMETRY = { water: 3, parks: 3, waterway: 2, roads: 2, rail: 2, stops: 1, landmarks: 1, shopping: 1 };
+export const DETAIL_GEOMETRY = { water: 3, parks: 3, waterway: 2, roads: 2, rail: 2, stops: 1, landmarks: 1, shopping: 1, services: 1, facilities: 1 };
 
-/** Layers a zoom-14 tile carries (CONTRACTS-DETAIL §2.1); zoom 15 carries all eight. */
+/** Layers a zoom-14 tile carries (CONTRACTS-DETAIL §2.1); zoom 15 carries all ten. Services and facilities draw from zoom 15 only (§6). */
 export const DETAIL_ZOOM14_LAYERS = ["water", "parks", "waterway", "roads", "rail", "stops", "landmarks"];
 
 /**
@@ -124,9 +134,9 @@ export const namedForChain = (name, chain) => {
 export const iranianNamePattern = (keywords) =>
   new RegExp(`\\b(${keywords.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "i");
 
-/** Protomaps `landuse.kind` values that are small parks for this round (§2.3). */
+/** Protomaps `landuse.kind` values that are small parks for this round (§2.3); Round 4 adds `beach` (natural=beach polygons, drawn with a sand fill). */
 export const PARK_LANDUSE_KINDS=[
-  "park", "garden", "playground", "recreation_ground", "golf_course", "nature_reserve", "wood",
+  "park", "garden", "playground", "recreation_ground", "golf_course", "nature_reserve", "wood", "beach",
 ];
 
 /** Protomaps `water.kind` values kept (swimming pools are dropped) and `waterway.kind` values kept. */
@@ -216,6 +226,60 @@ export function shoppingKind(properties, shopping = {}) {
 /** The landmark class of a Protomaps poi, or null. */
 export function landmarkClass(properties) {
   return LANDMARK_CLASS_BY_POI[String(properties.kind)] ?? null;
+}
+
+/**
+ * The service kind of a Protomaps poi (CONTRACTS-DETAIL §2.2, Round 4), or
+ * null. Services are named places a newcomer looks up: medical centres and
+ * GPs (clinic, doctors), banks, community centres and neighbourhood houses
+ * (community_centre, social_centre), the budget gym chains (a name match on
+ * fitness_centre — the tiles carry no brand attribute), and aquatic centres
+ * (sports_centre whose kind_detail names swimming — kind_detail is the one
+ * attribute richer than expected). A poi without a name is not a service.
+ * Government service sites cannot come from the tiles at all (the Protomaps
+ * pois layer carries no offices) — they are curated through
+ * `config.services.pinned` (§2.7) with kind `government_service`.
+ */
+export function servicesKind(properties, services = {}) {
+  const name = String(properties.name ?? "").trim();
+  if (!name) return null;
+  const poiKind = String(properties.kind);
+  if (poiKind === "clinic" || poiKind === "doctors") return "medical_centre";
+  if (poiKind === "bank") return "bank";
+  if (poiKind === "community_centre" || poiKind === "social_centre") return "community_centre";
+  if (poiKind === "fitness_centre") {
+    const gym = (services.gymChains ?? []).some((chain) => namedForChain(name.toLowerCase(), chain));
+    if (gym) return "budget_gym";
+    return null;
+  }
+  if (poiKind === "sports_centre") {
+    const detail = String(properties.kind_detail ?? "");
+    const sports = services.aquaticSports ?? ["swimming"];
+    if (sports.some((sport) => detail.includes(sport))) return "aquatic_centre";
+    return null;
+  }
+  return null;
+}
+
+/**
+ * The free-facility kind of a Protomaps poi (CONTRACTS-DETAIL §2.2, Round
+ * 4), or null. Facilities are nameless dots: public BBQs, outdoor gyms
+ * (fitness stations), bicycle repair stations and picnic sites. A name is
+ * carried when the poi has one (a picnic ground may be named) but is never
+ * drawn.
+ */
+export function facilitiesKind(properties, facilities = {}) {
+  const poiKind = String(properties.kind);
+  const byKind = facilities.poiKinds ?? {
+    bbq: ["bbq"],
+    outdoor_gym: ["fitness_station"],
+    bicycle_repair: ["bicycle_repair_station"],
+    picnic_site: ["picnic_site"],
+  };
+  for (const [kind, poiKinds] of Object.entries(byKind)) {
+    if (poiKinds.includes(poiKind)) return kind;
+  }
+  return null;
 }
 
 /** The stop kind of a Protomaps poi, or null. */

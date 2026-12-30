@@ -167,6 +167,26 @@ export const theme = {
 	printingPin: "#756a58",
 	bicycleShopPin: "#3d7a68",
 	/**
+	 * Round 4 — the services layer (CONTRACTS-DETAIL §7.1): named dots from
+	 * zoom 15 (services are looked up, not browsed), one tone per kind; the
+	 * curated government service sites are pins (navy, official).
+	 */
+	medicalCentreDot: "#3d6b8f",
+	bankDot: "#6a7f3f",
+	communityCentreDot: "#7a5c8f",
+	budgetGymDot: "#8f4a5f",
+	aquaticCentreDot: "#3a8fa8",
+	governmentServicePin: "#1d2f4e",
+	/** service name text (overlay) — ≥ 4.5:1 on every fill */
+	serviceLabel: "#1f4e5f",
+	/** Round 4 — the facilities layer: small nameless dots from zoom 15 */
+	bbqDot: "#bf5b2b",
+	outdoorGymDot: "#7d8a4a",
+	bicycleRepairDot: "#4a8a6f",
+	picnicSiteDot: "#8a6f9e",
+	/** Round 4 — beach polygons in the parks scenery layer: a calm sand fill */
+	beachFill: "#ece0c4",
+	/**
 	 * "Outside metropolitan Melbourne" lock marker and text — 6.11:1 on the white pill
 	 * it sits on and 5.35:1 on the regional fill beneath (the amendment's
 	 * #6b7280 measured 4.83 on white but 4.23 on the regional tone); sparse,

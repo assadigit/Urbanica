@@ -25,9 +25,11 @@ import {
   PARK_LANDUSE_KINDS,
   WATER_KINDS,
   WATERWAY_KINDS,
+  facilitiesKind,
   landmarkClass,
   railKind,
   roadKind,
+  servicesKind,
   shoppingKind,
   stopKind,
 } from "./lib/detail-kinds.mjs";
@@ -35,6 +37,7 @@ import { CONFIG, ROOT, log, pointInPolygons } from "./lib/shared.mjs";
 
 const detail = CONFIG.detail;
 const shopping = CONFIG.shopping;
+const services = CONFIG.services ?? {};
 const argv = process.argv.slice(2);
 const arg = (name, fallback) => {
   const i = argv.indexOf(name);
@@ -210,6 +213,23 @@ export function curateTile(mvt) {
       add("stops", 1, pt, name ? { kind: stop, name } : { kind: stop });
       if (name) remember(key, x, y);
     }
+    // pass 4 — services (Round 4, named only) and facilities (nameless dots)
+    for (const { p, pt, x, y } of features) {
+      const service = servicesKind(p, services);
+      if (!service) continue;
+      const name = cleanName(p.name);
+      if (!name) continue;
+      const key = `service:${service}:${name}`;
+      if (duplicate(key, x, y)) continue;
+      add("services", 1, pt, { kind: service, name });
+      remember(key, x, y);
+    }
+    for (const { p, pt } of features) {
+      const facility = facilitiesKind(p, CONFIG.facilities);
+      if (!facility) continue;
+      const name = cleanName(p.name);
+      add("facilities", 1, pt, name ? { kind: facility, name } : { kind: facility });
+    }
   }
   return { layers };
 }
@@ -227,6 +247,19 @@ export const tileToLngLat = (z, x, y, [px, py]) => {
 export const pinnedPlaces = (z, x, y) => {
   if (!shopping.pinned || z !== 15) return [];
   return shopping.pinned
+    .map((m) => ({ ...m, tile: tileOf(m.lng, m.lat, 15) }))
+    .filter((m) => m.tile[0] === x && m.tile[1] === y);
+};
+
+/**
+ * Pinned services (CONTRACTS-DETAIL §2.7, Round 4): the curated government
+ * service sites (Centrelink, Services Australia, Medicare service centres).
+ * Office POIs do not exist in the Protomaps build at all, so curation is the
+ * only path; each entry carries the source of its coordinates.
+ */
+export const pinnedServices = (z, x, y) => {
+  if (!services.pinned || z !== 15) return [];
+  return services.pinned
     .map((m) => ({ ...m, tile: tileOf(m.lng, m.lat, 15) }))
     .filter((m) => m.tile[0] === x && m.tile[1] === y);
 };
@@ -265,6 +298,7 @@ let totalBytes = 0;
 let largest = 0;
 const counts = {};
 const shoppingPlaces = new Map();
+const servicePlaces = new Map();
 const perZoom = {};
 for (const [z, x, y] of tiles) {
   const raw = results.get(`${z}/${x}/${y}`);
@@ -277,14 +311,25 @@ for (const [z, x, y] of tiles) {
     layers.landmarks = layers.landmarks.filter((f) => !(f.tags.name === pin.name && near(f, px, py, 1300)));
     layers.shopping.push({ type: 1, geometry: [[px, py]], tags: pin.kind === "discount_chain" ? { kind: pin.kind, name: pin.name, brand: pin.name, pinned: "true" } : { kind: pin.kind, name: pin.name, pinned: "true" } });
   }
-  // the shopping index lists places inside the metropolis only (CONTRACTS-DETAIL §4):
-  // a fringe tile reaches up to one tile width beyond the perimeter
+  // a pinned service (Round 4) joins the tile's services layer the same way
+  for (const pin of pinnedServices(z, x, y)) {
+    const [px, py] = [(lonToX(pin.lng, z) - x) * 4096, (latToY(pin.lat, z) - y) * 4096];
+    layers.services = layers.services.filter((f) => !(f.tags.name === pin.name && near(f, px, py, 1300)));
+    layers.services.push({ type: 1, geometry: [[px, py]], tags: { kind: pin.kind, name: pin.name, pinned: "true" } });
+  }
+  // the shopping and services indexes list places inside the metropolis only
+  // (CONTRACTS-DETAIL §4): a fringe tile reaches up to one tile width beyond
+  // the perimeter
   layers.shopping = layers.shopping?.filter((f) => pointInPolygons(tileToLngLat(z, x, y, f.geometry[0]), perimeter));
+  layers.services = layers.services?.filter((f) => pointInPolygons(tileToLngLat(z, x, y, f.geometry[0]), perimeter));
   // zoom-14 tiles carry only what draws at zoom 14 (CONTRACTS-DETAIL §2.1):
-  // stops that are not stations and the shopping layer draw from zoom-15 tiles only
+  // stops that are not stations and the shopping, services and facilities
+  // layers draw from zoom-15 tiles only
   if (z === 14) {
     layers.stops = layers.stops.filter((f) => f.tags.kind === "station");
     delete layers.shopping;
+    delete layers.services;
+    delete layers.facilities;
   }
   const kept = Object.fromEntries(Object.entries(layers).filter(([, features]) => features.length > 0));
   // every count comes from the layers as written, so the zoom-14 filter, the
@@ -302,6 +347,13 @@ for (const [z, x, y] of tiles) {
     const [lng, lat] = tileToLngLat(z, x, y, f.geometry[0]);
     const key = `${f.tags.kind}|${f.tags.name}|${lng.toFixed(4)}|${lat.toFixed(4)}`;
     if (!shoppingPlaces.has(key)) shoppingPlaces.set(key, { kind: f.tags.kind, name: f.tags.name, brand: f.tags.brand ?? null, lng: +lng.toFixed(5), lat: +lat.toFixed(5), pinned: Boolean(f.tags.pinned) });
+  }
+  // the services index (Round 4, CONTRACTS-DETAIL §4): every named service,
+  // pinned or from the tiles
+  for (const f of layers.services ?? []) {
+    const [lng, lat] = tileToLngLat(z, x, y, f.geometry[0]);
+    const key = `${f.tags.kind}|${f.tags.name}|${lng.toFixed(4)}|${lat.toFixed(4)}`;
+    if (!servicePlaces.has(key)) servicePlaces.set(key, { kind: f.tags.kind, name: f.tags.name, lng: +lng.toFixed(5), lat: +lat.toFixed(5), pinned: Boolean(f.tags.pinned) });
   }
   if (Object.keys(kept).length === 0) continue;
   const pbf = vtPbf.fromGeojsonVt(Object.fromEntries(Object.entries(kept).map(([name, features]) => [name, { features }])), { version: 2 });
@@ -329,6 +381,24 @@ const places = uniquePlaces.map((p) => ({
   id: uniqueShoppingId(p),
   ...p,
 }));
+
+// the services index deduplicates like the shopping index (Round 4, §4)
+const pinnedServiceNames = new Set([...servicePlaces.values()].filter((p) => p.pinned).map((p) => p.name));
+const uniqueServices = [...servicePlaces.values()].filter(
+  (p) => p.pinned || !pinnedServiceNames.has(p.name) || ![...servicePlaces.values()].some((q) => q.pinned && q.name === p.name && Math.abs(q.lng - p.lng) < 0.0035 && Math.abs(q.lat - p.lat) < 0.003),
+);
+const serviceIds = new Set();
+const uniqueServiceId = (p) => {
+  const base = `svc-${p.kind}-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40)}-${p.lng.toFixed(3)}-${p.lat.toFixed(3)}`;
+  let id = base;
+  for (let n = 2; serviceIds.has(id); n++) id = `${base}-${n}`;
+  serviceIds.add(id);
+  return id;
+};
+const serviceEntries = uniqueServices.map((p) => ({
+  id: uniqueServiceId(p),
+  ...p,
+}));
 // a fixture run bounds the source to the tiles it wrote, so the browser never asks for tiles the fixture lacks
 const requestedBounds = requested
   ? tiles.reduce((b, [z, x, y]) => { const [w, s, e, n] = tileBounds(z, x, y); return [Math.min(b[0], w), Math.min(b[1], s), Math.max(b[2], e), Math.max(b[3], n)]; }, [Infinity, Infinity, -Infinity, -Infinity])
@@ -350,10 +420,12 @@ const metadata = {
 mkdirSync(outDir, { recursive: true });
 writeFileSync(path.join(outDir, "..", "detail.json"), `${JSON.stringify(metadata, null, 2)}\n`);
 if (requested && !argv.includes("--index")) {
-  log(`fixture run: wrote ${fileCount} tiles, ${totalBytes} bytes; shopping index skipped (pass --index to write it)`);
+  log(`fixture run: wrote ${fileCount} tiles, ${totalBytes} bytes; shopping and services indexes skipped (pass --index to write them)`);
 } else {
   writeFileSync(path.join(outDir, "..", "shopping.json"), `${JSON.stringify({ generated: metadata.generated, source: { ...CONFIG.sources.detail }, places }, null, 0)}\n`);
   log(`shopping.json: ${places.length} places`);
+  writeFileSync(path.join(outDir, "..", "services.json"), `${JSON.stringify({ generated: metadata.generated, source: { ...CONFIG.sources.detail }, places: serviceEntries }, null, 0)}\n`);
+  log(`services.json: ${serviceEntries.length} places`);
 }
 log(`tiles written: ${fileCount} of ${tiles.length} requested; total ${totalBytes} bytes; largest ${largest} bytes`);
 log(`counts: ${JSON.stringify(counts)}`);

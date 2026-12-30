@@ -56,6 +56,23 @@ const SYMBOLS = {
 		["iranian-grocer", "iranianGrocerPin"],
 		["printing", "printingPin"],
 		["bicycle-shop", "bicycleShopPin"],
+		["library", "landmarkDot", "stationDotCasing"],
+	],
+	// Round 4 — the services and facilities groups (CONTRACTS-DETAIL §2.2, §6–§7)
+	services: [
+		["medical-centre", "medicalCentreDot", "stationDotCasing"],
+		["bank", "bankDot", "stationDotCasing"],
+		["government-service", "governmentServicePin"],
+		["community-centre", "communityCentreDot", "stationDotCasing"],
+		["budget-gym", "budgetGymDot", "stationDotCasing"],
+		["aquatic-centre", "aquaticCentreDot", "stationDotCasing"],
+	],
+	facilities: [
+		["bbq", "bbqDot", "stationDotCasing"],
+		["outdoor-gym", "outdoorGymDot", "stationDotCasing"],
+		["bicycle-repair", "bicycleRepairDot", "stationDotCasing"],
+		["picnic-site", "picnicSiteDot", "stationDotCasing"],
+		["beach", "beachFill"],
 	],
 } as const satisfies Record<string, readonly (readonly [entry: string, token: ThemeToken, second?: ThemeToken])[]>;
 
@@ -90,6 +107,18 @@ const LABELS: Record<string, string> = {
 	"iranian-grocer": "Iranian grocer",
 	printing: "Printing and stationery",
 	"bicycle-shop": "Bicycle shop",
+	library: "Library",
+	"medical-centre": "Medical centre",
+	bank: "Bank",
+	"government-service": "Government service centre",
+	"community-centre": "Community centre",
+	"budget-gym": "Budget gym",
+	"aquatic-centre": "Aquatic centre",
+	bbq: "Free public BBQ",
+	"outdoor-gym": "Outdoor gym",
+	"bicycle-repair": "Bicycle repair stand",
+	"picnic-site": "Picnic spot",
+	beach: "Beach",
 };
 
 /** A line symbol is a line swatch, a point a dot or a pin (brief §1; §3.2 V/Line dashed, §6 footpath dashed). */
@@ -123,6 +152,18 @@ const SHAPE: Record<string, string> = {
 	"iranian-grocer": "pin",
 	printing: "pin",
 	"bicycle-shop": "pin",
+	library: "dot",
+	"medical-centre": "dot",
+	bank: "dot",
+	"government-service": "pin",
+	"community-centre": "dot",
+	"budget-gym": "dot",
+	"aquatic-centre": "dot",
+	bbq: "dot",
+	"outdoor-gym": "dot",
+	"bicycle-repair": "dot",
+	"picnic-site": "dot",
+	beach: "dot",
 };
 
 const TITLES: Record<string, string> = {
@@ -131,6 +172,8 @@ const TITLES: Record<string, string> = {
 	transit: "Public transport",
 	stops: "Stops",
 	places: "Places",
+	services: "Essential services",
+	facilities: "Free facilities",
 };
 
 const card = () => render(<MapLegend />);
@@ -143,13 +186,13 @@ const custom = (el: HTMLElement | null | undefined, prop: string) => el?.style.g
 afterEach(cleanup);
 
 describe("grouped map key — structure (CONTRACTS-DETAIL §6)", () => {
-	it('is one group named "Map key" holding the five titled groups in order', () => {
+	it('is one group named "Map key" holding the seven titled groups in order', () => {
 		const { container } = card();
 		const key = container.querySelector<HTMLElement>(".u-legend");
 		expect(key?.getAttribute("role")).toBe("group");
 		expect(key?.getAttribute("aria-label")).toBe("Map key");
 		const groups = [...container.querySelectorAll<HTMLElement>(".u-legend-group")];
-		expect(groups.map((group) => group.dataset.group)).toEqual(["seifa", "roads", "transit", "stops", "places"]);
+		expect(groups.map((group) => group.dataset.group)).toEqual(["seifa", "roads", "transit", "stops", "places", "services", "facilities"]);
 		for (const group of groups) {
 			/* each group is named by its own heading */
 			const heading = group.querySelector<HTMLHeadingElement>("h3.u-legend-heading");

@@ -108,6 +108,11 @@ export function buildStyle(data: MapData, options: StyleOptions = {}): StyleSpec
 			...transitLayers(data.transit, busRoutes),
 			...(data.metroBoundary ? [metroPerimeterLayer] : []),
 			...(tiles ? detailLayers.points(tiles) : []),
+			// Round 4: the services dots/pins above the shopping pins, the
+			// small facility dots above them (services are looked up, so they
+			// draw above the browsing layers)
+			...(tiles ? detailLayers.services(tiles) : []),
+			...(tiles ? detailLayers.facilities(tiles) : []),
 			...(data.lgas ? [lgasSelectedOutlineLayer] : []),
 			...(data.suburbs ? [suburbsSelectedOutlineLayer] : []),
 		],

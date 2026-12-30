@@ -60,6 +60,8 @@ export const DETAIL_TILE_LAYERS = [
 	"stops",
 	"landmarks",
 	"shopping",
+	"services",
+	"facilities",
 ] as const;
 export type DetailTileLayer = (typeof DETAIL_TILE_LAYERS)[number];
 

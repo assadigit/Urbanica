@@ -132,7 +132,12 @@ export const detailParkLayers = (
 			source: detailSourceId,
 			"source-layer": "parks",
 			minzoom: DETAIL_MIN_ZOOM,
-			paint: { "fill-color": theme.park, "fill-antialias": false },
+			// Round 4: beaches are park polygons drawn with a sand fill
+			// (CONTRACTS-DETAIL §7.1) — the only kind that is not green
+			paint: {
+				"fill-color": ["match", ["get", "kind"], "beach", theme.beachFill, theme.park],
+				"fill-antialias": false,
+			},
 		};
 		layers.push(fill);
 	}
@@ -313,16 +318,19 @@ const halo = (
 /**
  * A pin: a coloured disc with a white rim and a white core — visibly a
  * marker, where a dot is a plain disc. Two circle layers, no image asset.
+ * (Round 4: the source layer is a parameter — the government service pin
+ * reads the services layer, every other pin the shopping layer.)
  */
 const pin = (
 	id: string,
+	sourceLayer: DetailTileLayer,
 	filter: FilterSpecification,
 	colour: ExpressionSpecification | string,
 	minzoom: number,
 ): CircleLayerSpecification[] => [
 	circle(
 		id,
-		"shopping",
+		sourceLayer,
 		filter,
 		{
 			"circle-color": colour,
@@ -334,7 +342,7 @@ const pin = (
 	),
 	circle(
 		`${id}-core`,
-		"shopping",
+		sourceLayer,
 		filter,
 		{
 			"circle-color": theme.stationDotCasing,
@@ -393,6 +401,7 @@ export const detailPointLayers = (tiles: DetailTiles): CircleLayerSpecification[
 		? [
 				...pin(
 					"detail-shopping-pin",
+					"shopping",
 					[
 						"all",
 						["match", ["get", "kind"], [...SHOPPING_PIN_KINDS], true, false],
@@ -505,12 +514,109 @@ export const detailLayerIds = {
 		"detail-cheap-eats-dot",
 		"detail-budget-supermarket-dot",
 	],
+	services: [
+		"detail-service-dot",
+		"detail-government-pin",
+		"detail-government-pin-core",
+	],
+	facilities: [
+		"detail-bbq-dot",
+		"detail-outdoor-gym-dot",
+		"detail-bicycle-repair-dot",
+		"detail-picnic-site-dot",
+	],
 } as const;
 
 /** The source as style.ts registers it (only once detail.json has arrived). */
 export const detailSourceEntry = (
 	tiles: DetailTiles,
 ): Record<string, SourceSpecification> => ({ [detailSourceId]: detailSource(tiles) });
+
+/* ---- services and facilities (Round 4, §6 thresholds, §7.1 colours) ------ */
+
+/** Services draw from zoom 15: named dots for the everyday kinds, a pin for the curated government sites. */
+export const SERVICE_MIN_ZOOM = 15;
+/** Facilities draw from zoom 15 as small nameless dots. */
+export const FACILITY_MIN_ZOOM = 15;
+/** The service kinds drawn as plain named dots. */
+export const SERVICE_DOT_KINDS = ["medical_centre", "bank", "community_centre", "budget_gym", "aquatic_centre"] as const;
+/** The curated government service sites: pins, named from 15.5. */
+export const SERVICE_PIN_KINDS = ["government_service"] as const;
+
+/** The services layers: one dot layer for the everyday kinds (a match on the colour), a pin for the government sites. */
+export const detailServiceLayers = (tiles: DetailTiles): CircleLayerSpecification[] =>
+	has(tiles, "services")
+		? [
+				circle(
+					"detail-service-dot",
+					"services",
+					["match", ["get", "kind"], [...SERVICE_DOT_KINDS], true, false],
+					{
+						"circle-color": [
+							"match",
+							["get", "kind"],
+							"medical_centre",
+							theme.medicalCentreDot,
+							"bank",
+							theme.bankDot,
+							"community_centre",
+							theme.communityCentreDot,
+							"budget_gym",
+							theme.budgetGymDot,
+							theme.aquaticCentreDot,
+						],
+						"circle-stroke-color": theme.stationDotCasing,
+						"circle-stroke-width": 1,
+						"circle-radius": zoomInterp(SERVICE_MIN_ZOOM, 2.5, SERVICE_MIN_ZOOM + 1.5, 3.5),
+					},
+					SERVICE_MIN_ZOOM,
+				),
+				// the curated government service sites keep the pin shape of
+				// the map's named places (§7.1 government_service)
+				...pin(
+					"detail-government-pin",
+					"services",
+					[
+						"all",
+						["match", ["get", "kind"], [...SERVICE_PIN_KINDS], true, false],
+						["has", "name"],
+					],
+					theme.governmentServicePin,
+					SERVICE_MIN_ZOOM,
+				),
+			]
+		: [];
+
+/** The facilities layers: small nameless dots, one per kind (§7.1). */
+export const detailFacilityLayers = (tiles: DetailTiles): CircleLayerSpecification[] =>
+	has(tiles, "facilities")
+		? [
+				circle("detail-bbq-dot", "facilities", isKind("bbq"), {
+					"circle-color": theme.bbqDot,
+					"circle-stroke-color": theme.stationDotCasing,
+					"circle-stroke-width": 0.75,
+					"circle-radius": zoomInterp(FACILITY_MIN_ZOOM, 1.75, FACILITY_MIN_ZOOM + 1.5, 2.25),
+				}, FACILITY_MIN_ZOOM),
+				circle("detail-outdoor-gym-dot", "facilities", isKind("outdoor_gym"), {
+					"circle-color": theme.outdoorGymDot,
+					"circle-stroke-color": theme.stationDotCasing,
+					"circle-stroke-width": 0.75,
+					"circle-radius": zoomInterp(FACILITY_MIN_ZOOM, 1.75, FACILITY_MIN_ZOOM + 1.5, 2.25),
+				}, FACILITY_MIN_ZOOM),
+				circle("detail-bicycle-repair-dot", "facilities", isKind("bicycle_repair"), {
+					"circle-color": theme.bicycleRepairDot,
+					"circle-stroke-color": theme.stationDotCasing,
+					"circle-stroke-width": 0.75,
+					"circle-radius": zoomInterp(FACILITY_MIN_ZOOM, 1.75, FACILITY_MIN_ZOOM + 1.5, 2.25),
+				}, FACILITY_MIN_ZOOM),
+				circle("detail-picnic-site-dot", "facilities", isKind("picnic_site"), {
+					"circle-color": theme.picnicSiteDot,
+					"circle-stroke-color": theme.stationDotCasing,
+					"circle-stroke-width": 0.75,
+					"circle-radius": zoomInterp(FACILITY_MIN_ZOOM, 1.75, FACILITY_MIN_ZOOM + 1.5, 2.25),
+				}, FACILITY_MIN_ZOOM),
+			]
+		: [];
 
 /** The layers of one group, or none while the tile layer they read is absent from the set. */
 export const detailLayers = {
@@ -519,4 +625,6 @@ export const detailLayers = {
 	roads: detailRoadLayers,
 	rail: detailRailLayers,
 	points: detailPointLayers,
+	services: detailServiceLayers,
+	facilities: detailFacilityLayers,
 };

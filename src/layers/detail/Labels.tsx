@@ -14,7 +14,7 @@ import { useMap } from "react-map-gl/maplibre";
 import { measureLabel, placeGreedy, pointSlots, rectInsideViewport } from "../../map/labelPlacement";
 import { clearOwnLabels, labelFrame, placeLabel, rectsOverlap, useOverlayUpdate } from "../../map/overlay";
 import { detailSourceId } from "./index";
-import { LABEL_MIN_ZOOM, landmarkRank, shoppingRank, textAABB, toNamePoints, toStreetCandidates, type NamePoint, type StreetCandidate } from "./labels";
+import { LABEL_MIN_ZOOM, landmarkRank, serviceRank, shoppingRank, textAABB, toNamePoints, toStreetCandidates, type NamePoint, type StreetCandidate } from "./labels";
 
 /** Point symbol clears the dot/pin (not the 44 px hit area). */
 const GAP = 8;
@@ -160,13 +160,17 @@ const SHOPPING_LAYERS = [
 	"detail-cheap-eats-dot",
 	"detail-budget-supermarket-dot",
 ];
+/** Round 4: the services pass — named dots and the government pins, capped tighter than shopping (services are looked up, not browsed). */
+const SERVICE_LAYERS = ["detail-service-dot", "detail-government-pin"];
 const stationRank = () => 0;
 const landmarkPriority = (p: Record<string, unknown>) => landmarkRank(p.class);
 const shoppingPriority = (p: Record<string, unknown>) => shoppingRank(p.kind);
+const servicePriority = (p: Record<string, unknown>) => serviceRank(p.kind);
 
 export const StationLabels = () => <PointLabels owner="stations" layers={STATION_LAYERS} rank={stationRank} className="station-label" />;
 export const LandmarkLabels = () => <PointLabels owner="landmarks" layers={LANDMARK_LAYERS} rank={landmarkPriority} className="landmark-label" />;
 export const ShoppingLabels = () => <PointLabels owner="shopping" layers={SHOPPING_LAYERS} rank={shoppingPriority} className="shopping-label" />;
+export const ServiceLabels = () => <PointLabels owner="services" layers={SERVICE_LAYERS} rank={servicePriority} className="service-label" max={16} />;
 
 /** Street names along named freeways, arterials and streets; majors first. */
 export function StreetLabels() {

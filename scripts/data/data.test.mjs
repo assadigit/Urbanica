@@ -493,7 +493,8 @@ const tilePass = (() => {
         bump(counts, `${name}.${kind}`);
         bump(perZoom, `${z}:${name}`);
         bump(perZoom, `${z}:${name}.${kind}`);
-        if ((name === "landmarks" || name === "shopping" || kind === "station") && (typeof properties.name !== "string" || properties.name.trim() === "")) bad.name.push(`${id}: no name`);
+        if ((name === "landmarks" || name === "shopping" || name === "services" || kind === "station") && (typeof properties.name !== "string" || properties.name.trim() === "")) bad.name.push(`${id}: no name`);
+        if (name === "services" && "pinned" in properties && properties.pinned !== "true") bad.value.push(`${id}: pinned = ${properties.pinned}`);
         if (name === "roads" && ["freeway", "arterial", "street"].includes(kind) && typeof properties.name === "string") streetNames.add(normName(properties.name));
         if (name === "shopping" && "brand" in properties && !allowedBrands.includes(properties.brand)) bad.brand.push(`${id}: brand ${JSON.stringify(properties.brand)}`);
         if (name === "shopping" && "pinned" in properties && properties.pinned !== "true") bad.value.push(`${id}: pinned = ${properties.pinned}`);
@@ -547,7 +548,7 @@ describe("public/data/detail tiles (CONTRACTS-DETAIL §2)", () => {
     expect(bad.brand).toEqual([]);
   });
 
-  it("zoom-14 tiles carry only the §2.1 layers: no shopping, and no stops but stations", () => {
+  it("zoom-14 tiles carry only the §2.1 layers: no shopping, services or facilities, and no stops but stations", () => {
     expect(bad.zoom14).toEqual([]);
   });
 
@@ -733,12 +734,71 @@ describe("public/data/shopping.json (CONTRACTS-DETAIL §4)", () => {
   });
 });
 
+describe("public/data/services.json (CONTRACTS-DETAIL §4, Round 4)", () => {
+  const index = readJson("public/data/services.json");
+  const places = index.places;
+  const metroGeometry = readJson(config.detail.metroBoundary).features[0].geometry;
+  const metroPolygons = metroGeometry.type === "Polygon" ? [metroGeometry] : metroGeometry.coordinates.map((p) => ({ type: "Polygon", coordinates: p }));
+
+  it("has the contract's shape: id, kind, name, lng, lat, pinned; ids unique", () => {
+    const problems = [];
+    const ids = new Set();
+    places.forEach((place, i) => {
+      const id = `places[${i}] ${place?.name}`;
+      if (!place || !/^svc-[a-z_]+-.*-\d{3}\.\d{3}--\d{2}\.\d{3}(-\d+)?$/.test(place.id)) problems.push(`${id}: id ${place?.id}`);
+      if (!DETAIL_KINDS.services.includes(place?.kind)) problems.push(`${id}: kind ${place?.kind}`);
+      if (!place.id.startsWith(`svc-${place.kind}-`)) problems.push(`${id}: id/kind`);
+      if (typeof place?.name !== "string" || place.name.trim() === "") problems.push(`${id}: name`);
+      if (typeof place?.lng !== "number" || typeof place?.lat !== "number") problems.push(`${id}: coordinates`);
+      if (typeof place?.pinned !== "boolean") problems.push(`${id}: pinned`);
+      if (ids.has(place?.id)) problems.push(`${id}: duplicate id`);
+      ids.add(place?.id);
+    });
+    expect(problems.slice(0, 12), `${problems.length} malformed places`).toEqual([]);
+    expect(index.source).toEqual(config.sources.detail);
+  });
+
+  it("lists every pinned service within 300 m of its coordinates, flagged pinned", () => {
+    const missing = (config.services?.pinned ?? []).filter((pin) => {
+      const found = places.find((p) => p.pinned && p.name === pin.name && p.kind === pin.kind && distanceM([p.lng, p.lat], [pin.lng, pin.lat]) <= 300);
+      return !found;
+    });
+    expect(missing.map((pin) => pin.name)).toEqual([]);
+  });
+
+  it("carries the Round 4 service and facility kinds at scale (CONTRACTS-DETAIL §12; metropolitan only)", () => {
+    if (!metropolitan) return;
+    const byKind = {};
+    for (const p of places) byKind[p.kind] = (byKind[p.kind] ?? 0) + 1;
+    const c = detailMeta.counts;
+    // services from the recon's live scan (30 December 2026), floors under
+    // the measured yields; facilities from the tiles (nameless, so the tile
+    // feature counts are the only measure)
+    expect(byKind.medical_centre ?? 0, "medical centres (clinics, doctors)").toBeGreaterThan(800);
+    expect(byKind.bank ?? 0, "banks").toBeGreaterThan(350);
+    expect(byKind.community_centre ?? 0, "community centres").toBeGreaterThan(400);
+    expect(byKind.budget_gym ?? 0, "budget gyms").toBeGreaterThan(100);
+    expect(byKind.aquatic_centre ?? 0, "aquatic centres").toBeGreaterThan(80);
+    expect(c["facilities.bbq"] ?? 0, "free public BBQs").toBeGreaterThan(700);
+    expect(c["facilities.outdoor_gym"] ?? 0, "outdoor gyms").toBeGreaterThan(150);
+    expect(c["facilities.bicycle_repair"] ?? 0, "bicycle repair stands").toBeGreaterThan(140);
+    expect(c["facilities.picnic_site"] ?? 0, "picnic sites").toBeGreaterThan(300);
+    expect(c["parks.beach"] ?? 0, "beach polygons").toBeGreaterThan(50);
+  });
+
+  it("keeps every service inside the metropolis", () => {
+    const outside = places.filter((p) => !pointInPolygons([p.lng, p.lat], metroPolygons)).map((p) => `${p.name} ${p.lng},${p.lat}`);
+    expect(outside).toEqual([]);
+  });
+});
+
 describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
   const index = readJson("public/data/search-index.json");
   const kinds = index.kinds;
   const entries = index.entries;
   const streetKinds = new Set(["freeway", "arterial", "street"]);
   const shoppingKinds = new Set(["supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg", "cheap_eats", "budget_supermarket", "discount_chemist", "middle_east_grocer", "iranian_grocer", "printing", "bicycle_shop"]);
+  const serviceKinds = new Set(["medical_centre", "bank", "community_centre", "budget_gym", "aquatic_centre", "government_service"]);
   const landmarkKinds = new Set(["hospital", "library", "stadium", "museum", "zoo", "monument", "attraction", "university", "arts_centre", "gallery"]);
   const waterKinds = new Set(["river", "canal", "basin", "water"]);
   const countByKind = {};
@@ -819,12 +879,16 @@ describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
     }
   });
 
-  it("lists the contract's kinds exactly — 34, or 35 with bus stops — and none missing by default", () => {
-    const base = ["freeway", "arterial", "street", "station", "tram_stop", "taxi_rank", "supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg", "cheap_eats", "budget_supermarket", "discount_chemist", "middle_east_grocer", "iranian_grocer", "printing", "bicycle_shop", "hospital", "library", "stadium", "museum", "zoo", "monument", "attraction", "university", "arts_centre", "gallery", "park", "river", "canal", "basin", "water"];
+  it("lists the contract's kinds exactly — 40, or 41 with bus stops — and none missing by default", () => {
+    const base = ["freeway", "arterial", "street", "station", "tram_stop", "taxi_rank", "supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg", "cheap_eats", "budget_supermarket", "discount_chemist", "middle_east_grocer", "iranian_grocer", "printing", "bicycle_shop", "medical_centre", "bank", "community_centre", "budget_gym", "aquatic_centre", "government_service", "hospital", "library", "stadium", "museum", "zoo", "monument", "attraction", "university", "arts_centre", "gallery", "park", "river", "canal", "basin", "water"];
     expect(kinds, "kinds in the contract's order").toEqual(config.search.includeBusStops ? [...base.slice(0, 6), "bus_stop", ...base.slice(6)] : base);
     if (config.search.includeBusStops) expect(countByKind.bus_stop ?? 0).toBeGreaterThan(0);
     else expect(countByKind.bus_stop ?? 0, "no bus stops by default").toBe(0);
-    if (metropolitan) for (const kind of kinds) expect(countByKind[kind] ?? 0, `kind ${kind} used`).toBeGreaterThan(0);
+    // government_service entries land with the curation PR (the tiles carry
+    // no office POIs at all — CONTRACTS-DETAIL §2.8); until then the kind is
+    // listed but carries no entries
+    const pendingData = new Set(["government_service"]);
+    if (metropolitan) for (const kind of kinds) if (!pendingData.has(kind)) expect(countByKind[kind] ?? 0, `kind ${kind} used`).toBeGreaterThan(0);
   });
 
   it("keeps nearIndex a real locality: every near name is a suburb, none repeated", () => {
@@ -859,6 +923,7 @@ describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
     expect(countByKind.tram_stop ?? 0, "tram stops").toBeGreaterThanOrEqual(1_100);
     expect(countByKind.taxi_rank ?? 0, "taxi ranks").toBeGreaterThan(0);
     expect(countOf(shoppingKinds), "shopping places").toBeGreaterThanOrEqual(2_400);
+    expect(countOf(serviceKinds), "service places").toBeGreaterThanOrEqual(1_900);
     expect(countOf(landmarkKinds), "landmarks").toBeGreaterThanOrEqual(1_100);
     expect(countByKind.park ?? 0, "parks").toBeGreaterThanOrEqual(2_000);
     expect(countOf(waterKinds), "water (rivers, canals, basins, bays and lakes)").toBeGreaterThanOrEqual(700);

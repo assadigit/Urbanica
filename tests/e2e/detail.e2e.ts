@@ -22,7 +22,9 @@
  *    page fetched at which zoom, and which detail tiles it asked for.
  *  - "no error" is the console collector's list, which filters nothing.
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { VectorTile } from "@mapbox/vector-tile";
+import Pbf from "pbf";
 import { expect, test, type Page } from "@playwright/test";
 import {
   around,
@@ -139,7 +141,7 @@ test.describe("map detail — the opening view (CONTRACTS-DETAIL §10)", () => {
     await openOverview(page);
     expect(requests(page).filter((entry) => entry.path === "/data/detail.json")).toHaveLength(1);
     expect(
-      requests(page).filter((entry) => entry.path === "/data/shopping.json" || entry.path === "/data/transit/transit.json"),
+      requests(page).filter((entry) => entry.path === "/data/shopping.json" || entry.path === "/data/services.json" || entry.path === "/data/transit/transit.json"),
       "the index files the browser does not read (§10)",
     ).toEqual([]);
   });
@@ -431,6 +433,139 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
       });
     }
   }
+
+  // Round 4 (CONTRACTS-DETAIL §2.2, §6): the services layer — named dots
+  // from zoom 15 — and the facilities layer — nameless dots from zoom 15 —
+  // both z15-only (a zoom-14 tile never carries them, and the tiles are the
+  // proof: at zoom 14 the source serves z14 tiles that never held these
+  // layers). The zoom thresholds themselves are unit-checked on the built
+  // layer specs, like the retail kinds above. Addressed through the shipped
+  // services.json, at each kind's most isolated place.
+  const servicesIndex = JSON.parse(readFileSync(new URL("../../public/data/services.json", import.meta.url), "utf8")) as {
+    places: { kind: string; name: string; lng: number; lat: number }[];
+  };
+  const isolatedService = (kind: string) => {
+    const of = servicesIndex.places.filter((p) => p.kind === kind);
+    const neighbours = (p: { lng: number; lat: number }) =>
+      servicesIndex.places.filter((q) => q !== p && Math.abs(q.lng - p.lng) < 0.004 && Math.abs(q.lat - p.lat) < 0.004).length;
+    return of.reduce<(typeof of)[number] | undefined>((best, p) => (best === undefined || neighbours(p) < neighbours(best) ? p : best), undefined);
+  };
+  const SERVICE_CASES: [string, string][] = [
+    ["medical_centre", "medical centre"],
+    ["bank", "bank"],
+    ["community_centre", "community centre"],
+    ["budget_gym", "budget gym"],
+    ["aquatic_centre", "aquatic centre"],
+  ];
+
+  for (const [kind, label] of SERVICE_CASES) {
+    const place = isolatedService(kind);
+    if (place) {
+      test(`(k) a ${label} dot named at zoom 15.6`, async ({ page }) => {
+        await openDetailMap(page);
+        const source = (await detailSourceIds(page)).detail ?? "";
+        await setView(page, { lng: place.lng, lat: place.lat, zoom: 15.6 });
+        const found = await waitForRendered(page, { source, sourceLayer: "services", kind });
+        expect(found.every((f) => f.layerType === "circle"), `${label} draws as circles`).toBe(true);
+        expect(found.some((f) => f.properties.name === place.name), `${label} "${place.name}" of the index is on screen`).toBe(true);
+        await waitForLabel(page, ".service-label", place.name);
+        expect(consoleErrors(page)).toEqual([]);
+      });
+    }
+  }
+
+  test("(k+) free facility dots draw at zoom 15", async ({ page }) => {
+    await openDetailMap(page);
+    const source = (await detailSourceIds(page)).detail ?? "";
+    // the first facility of the shipped tiles (walked in tile order at
+    // collection time — deterministic on the committed set)
+    const spot = facilitySpot();
+    test.skip(spot === null, "the shipped set carries no facility");
+    if (!spot) return;
+    await setView(page, { lng: spot.lng, lat: spot.lat, zoom: 15 });
+    const facilities = await waitForRendered(page, { source, sourceLayer: "facilities" });
+    expect(facilities.length, `facility dots at zoom 15 around ${spot.lng}, ${spot.lat}`).toBeGreaterThan(0);
+    expect(facilities.every((f) => f.layerType === "circle"), "facilities draw as plain dots").toBe(true);
+    expect(consoleErrors(page)).toEqual([]);
+  });
+
+  test("(k++) the bay coast draws beach polygons in sand from zoom 14", async ({ page }) => {
+    await openDetailMap(page);
+    const source = (await detailSourceIds(page)).detail ?? "";
+    // the first beach polygon of the shipped zoom-14 tiles (tile order —
+    // deterministic on the committed set)
+    const spot = beachSpot();
+    test.skip(spot === null, "the shipped set carries no beach");
+    if (!spot) return;
+    await setView(page, { lng: spot.lng, lat: spot.lat, zoom: 14 });
+    const beaches = await waitForRendered(page, { source, sourceLayer: "parks", kind: "beach" });
+    expect(beaches.length, `beach polygons at ${spot.lng}, ${spot.lat} at zoom 14`).toBeGreaterThan(0);
+    expect(beaches.every((f) => f.layerType === "fill"), "beaches are polygon fills").toBe(true);
+    expect(consoleErrors(page)).toEqual([]);
+  });
+
+  /**
+   * The first facility of the shipped zoom-15 tiles, in tile order: walk
+   * the committed set (deterministic — the tests run against the built
+   * app served from public/), decode each tile until a facilities feature
+   * appears, and return where it sits. Null when the set carries none.
+   */
+  const facilitySpot = (): { lng: number; lat: number } | null => {
+    const dir = new URL("../../public/data/detail/15/", import.meta.url).pathname;
+    let files: string[] = [];
+    const walkDir = (d: string) => {
+      for (const entry of readdirSync(d, { withFileTypes: true })) {
+        if (entry.isDirectory()) walkDir(`${d}/${entry.name}`);
+        else if (entry.name.endsWith(".pbf")) files.push(`${d}/${entry.name}`);
+      }
+    };
+    walkDir(dir);
+    files = files.sort();
+    for (const file of files) {
+      const m = /15\/(\d+)\/(\d+)\.pbf$/.exec(file);
+      if (!m) continue;
+      const [x, y] = [Number(m[1]), Number(m[2])];
+      const tile = new VectorTile(new Pbf(readFileSync(file)));
+      const layer = tile.layers.facilities;
+      if (!layer || layer.length === 0) continue;
+      const feature = layer.feature(0);
+      const { x: px, y: py } = feature.loadGeometry()[0][0];
+      const n = 2 ** 15;
+      const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + py / 4096)) / n))) * 180) / Math.PI;
+      return { lng: ((x + px / 4096) / n) * 360 - 180, lat };
+    }
+    return null;
+  };
+  /** The first beach polygon of the shipped zoom-14 tiles, in tile order. */
+  const beachSpot = (): { lng: number; lat: number } | null => {
+    const dir = new URL("../../public/data/detail/14/", import.meta.url).pathname;
+    let files: string[] = [];
+    const walkDir = (d: string) => {
+      for (const entry of readdirSync(d, { withFileTypes: true })) {
+        if (entry.isDirectory()) walkDir(`${d}/${entry.name}`);
+        else if (entry.name.endsWith(".pbf")) files.push(`${d}/${entry.name}`);
+      }
+    };
+    walkDir(dir);
+    files = files.sort();
+    for (const file of files) {
+      const m = /14\/(\d+)\/(\d+)\.pbf$/.exec(file);
+      if (!m) continue;
+      const [x, y] = [Number(m[1]), Number(m[2])];
+      const tile = new VectorTile(new Pbf(readFileSync(file)));
+      const layer = tile.layers.parks;
+      if (!layer) continue;
+      for (let i = 0; i < layer.length; i++) {
+        const feature = layer.feature(i);
+        if (feature.properties.kind !== "beach") continue;
+        const { x: px, y: py } = feature.loadGeometry()[0][0];
+        const n = 2 ** 14;
+        const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + py / 4096)) / n))) * 180) / Math.PI;
+        return { lng: ((x + px / 4096) / n) * 360 - 180, lat };
+      }
+    }
+    return null;
+  };
 
   test("(j) a screen over the bay logs no error and draws no geometry", async ({ page }) => {
     await openDetailMap(page);

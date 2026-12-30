@@ -201,12 +201,22 @@ export type ShoppingPlace = {
 	lat: number;
 	pinned: boolean;
 };
+/** one entry of public/data/services.json places (CONTRACTS-DETAIL §4, Round 4) */
+export type ServicePlace = {
+	id: string;
+	kind: "medical_centre" | "bank" | "community_centre" | "budget_gym" | "aquatic_centre" | "government_service";
+	name: string;
+	lng: number;
+	lat: number;
+	pinned: boolean;
+};
 export const DATA = {
 	detail: "/data/detail",
 	detailMeta: "/data/detail.json",
 	transit: "/data/transit",
 	transitMeta: "/data/transit/transit.json",
 	shopping: "/data/shopping.json",
+	services: "/data/services.json",
 	searchIndex: "/data/search-index.json",
   suburbs: "/data/suburbs.geojson",
   lgas: "/data/lgas.geojson",

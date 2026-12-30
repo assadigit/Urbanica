@@ -433,6 +433,37 @@
     ]
   },
   "userAgent": "UrbanicaData/1.0 (data build; contact: urbanica@atomicmail.io)",
+  "services": {
+    "gymChains": [
+      "Anytime",
+      "Jetts",
+      "Snap",
+      "F45",
+      "Zap",
+      "Revo",
+      "Club Lime"
+    ],
+    "aquaticSports": [
+      "swimming"
+    ],
+    "pinned": []
+  },
+  "facilities": {
+    "poiKinds": {
+      "bbq": [
+        "bbq"
+      ],
+      "outdoor_gym": [
+        "fitness_station"
+      ],
+      "bicycle_repair": [
+        "bicycle_repair_station"
+      ],
+      "picnic_site": [
+        "picnic_site"
+      ]
+    }
+  },
   "simplify": {
     "suburbsIntervalM": 40,
     "lgasIntervalM": 25,

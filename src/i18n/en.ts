@@ -47,6 +47,15 @@ export const en = {
 	"search.type.iranianGrocer": "Iranian grocer",
 	"search.type.printing": "Printing and stationery",
 	"search.type.bicycleShop": "Bicycle shop",
+	/* Round 4 — the service kinds (CONTRACTS-DETAIL §2.2). The label says
+	   "medical centre", never "bulk billing": the tiles cannot carry a
+	   bulk-billing status, and a wrong promise is worse than none. */
+	"search.type.medicalCentre": "Medical centre",
+	"search.type.bank": "Bank",
+	"search.type.communityCentre": "Community centre",
+	"search.type.budgetGym": "Budget gym",
+	"search.type.aquaticCentre": "Aquatic centre",
+	"search.type.governmentService": "Government service centre",
 	"search.type.hospital": "Hospital",
 	"search.type.library": "Library",
 	"search.type.stadium": "Stadium",
@@ -207,6 +216,30 @@ export const en = {
 	"legend.printing": "Printing and stationery",
 	"legend.printingNote": "Officeworks, copy shops",
 	"legend.bicycleShop": "Bicycle shop",
+	/* Round 4 — the two new map-key groups (CONTRACTS-DETAIL §6): the
+	   services a newcomer looks up, and the free facilities the parks
+	   carry. */
+	"legend.group.services": "Essential services",
+	"legend.group.facilities": "Free facilities",
+	"legend.medicalCentre": "Medical centre",
+	"legend.medicalCentreNote": "GP and clinic locations; fees vary",
+	"legend.bank": "Bank",
+	"legend.communityCentre": "Community centre",
+	"legend.communityCentreNote": "English classes, events, food pantries",
+	"legend.budgetGym": "Budget gym",
+	"legend.budgetGymNote": "Anytime, Jetts, Snap, F45 and similar",
+	"legend.aquaticCentre": "Aquatic centre",
+	"legend.governmentService": "Government service centre",
+	"legend.governmentServiceNote": "Centrelink, Medicare, Services Australia",
+	"legend.bbq": "Free public BBQ",
+	"legend.outdoorGym": "Outdoor gym",
+	"legend.bicycleRepair": "Bicycle repair stand",
+	"legend.picnicSite": "Picnic spot",
+	"legend.beach": "Beach",
+	/* The library reframe (Round 4): libraries are already a landmark class;
+	   the row reframes what they mean to a newcomer. */
+	"legend.library": "Library",
+	"legend.libraryNote": "Free Wi-Fi, computers, English classes",
 
 	/* ---- Council index (CONTRACTS §6): read from lgas.geojson ---- */
 	"councils.titleCount": "Councils ({count})",

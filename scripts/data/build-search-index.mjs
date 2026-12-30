@@ -44,7 +44,7 @@ import { CONFIG, ROOT, log, pointInPolygons, readJson, writeJson } from "./lib/s
 const fixture = readJson("public/data/detail.json").fixture === true;
 const includeBusStops = process.argv.includes("--bus-stops") || CONFIG.search.includeBusStops;
 
-/** The kinds of the index, in order (CONTRACTS-DETAIL §14): streets, stops, shopping (the six original kinds plus the Round 4 retail kinds), landmarks, park, water. */
+/** The kinds of the index, in order (CONTRACTS-DETAIL §14): streets, stops, shopping (the original six plus the Round 4 retail kinds), the Round 4 service kinds, landmarks, park, water. */
 const KINDS = [
   "freeway",
   "arterial",
@@ -66,6 +66,12 @@ const KINDS = [
   "iranian_grocer",
   "printing",
   "bicycle_shop",
+  "medical_centre",
+  "bank",
+  "community_centre",
+  "budget_gym",
+  "aquatic_centre",
+  "government_service",
   "hospital",
   "library",
   "stadium",
@@ -298,6 +304,19 @@ for (const file of tileFiles) {
       const pt = shopping.feature(i).loadGeometry()[0][0];
       const [lng, lat] = tileToLngLat(z, x, y, pt.x, pt.y, shopping.extent);
       seePlace(p.kind, p.name, lng, lat, p.brand);
+    }
+  }
+  // Round 4: the named services (medical centres, banks, community centres,
+  // budget gyms, aquatic centres, government service sites) — the facilities
+  // layer is nameless and never indexed
+  const services = tile.layers.services;
+  if (services) {
+    for (let i = 0; i < services.length; i++) {
+      const p = services.feature(i).properties;
+      if (!p.name) continue;
+      const pt = services.feature(i).loadGeometry()[0][0];
+      const [lng, lat] = tileToLngLat(z, x, y, pt.x, pt.y, services.extent);
+      seePlace(p.kind, p.name, lng, lat);
     }
   }
   const water = tile.layers.water;
