@@ -43,6 +43,7 @@ import { t } from "../../i18n";
 import { placeGreedy, rectAround, rectInsideViewport, type Candidate } from "../../map/labelPlacement";
 import { clearOwnLabels, LANDMARKS_OWNER, labelsOf, placeLabel, useOverlayUpdate } from "../../map/overlay";
 import { MARKERS_OWNER } from "../lgas/Labels";
+import { SUBURB_LABELS_OWNER } from "../suburbs/Labels";
 
 /** Breathing room around the illustration + label in the collision rectangle. */
 const RECT_PAD = 4;
@@ -60,6 +61,10 @@ export default function LandmarkMarkers() {
 	const openLandmark = useLandmarks((s) => s.openLandmark);
 	const closeLandmark = useLandmarks((s) => s.closeLandmark);
 	const elements = useRef(new Map<string, HTMLButtonElement>());
+	/* Measured button sizes cached per icon height: reading offsetWidth
+	   for every marker on every camera move forces layout each frame;
+	   while panning at a fixed zoom the sizes cannot change. */
+	const sizes = useRef(new Map<string, { iconH: number; w: number; h: number }>());
 	const container = useRef<HTMLDivElement | null>(null);
 	/* Illustrations load tier by tier; the state changes only when the
 	   camera crosses a tier edge, never per frame. */
@@ -75,13 +80,12 @@ export default function LandmarkMarkers() {
 			tierRef.current = nextTier;
 			setTier(nextTier);
 		}
-		if (container.current) {
-			/* On a phone the overview cluster has far less room, so the
-			   pictures step down a size until the city band. */
-			const phoneOverview = map.getCanvas().clientWidth <= 768 && zoom < 9.5;
-			const iconH = phoneOverview ? 36 : iconHeightForZoom(zoom);
+		/* On a phone the overview cluster has far less room, so the
+		   pictures step down a size until the city band. */
+		const phoneOverview = map.getCanvas().clientWidth <= 768 && zoom < 9.5;
+		const iconH = phoneOverview ? 36 : iconHeightForZoom(zoom);
+		if (container.current)
 			container.current.style.setProperty("--u-landmark-icon-h", `${iconH}px`);
-		}
 		const hide = (element: HTMLButtonElement) => {
 			if (element.style.visibility !== "hidden") element.style.visibility = "hidden";
 			if (element.dataset.visible !== "false") element.dataset.visible = "false";
@@ -99,8 +103,17 @@ export default function LandmarkMarkers() {
 		/* At the overview the centre dots sit exactly on the tier-0
 		   cluster and would hide it (on a phone, all of it); a picture
 		   covering a 10 px dot there is the lesser evil, and the CBD
-		   pill still names the centre. */
-		const blocked = zoom < 9.5 ? [] : [...labelsOf(MARKERS_OWNER)];
+		   pill still names the centre. From the transition band up,
+		   suburb names are the map's primary labels and landmarks
+		   yield to them (the suburb pass runs after this one, so these
+		   are last frame's rectangles — one frame of lag while panning,
+		   settled at rest; the suburb pass blocks on the fresh
+		   landmark rectangles in return, so the yielding is mutual —
+		   the picture steps aside, the name keeps a slot). Council
+		   and centre names yield to landmarks
+		   at every zoom. */
+		const blocked =
+			zoom < 9.5 ? [] : [...labelsOf(MARKERS_OWNER), ...labelsOf(SUBURB_LABELS_OWNER)];
 		const candidates: { landmark: Landmark; element: HTMLButtonElement; candidate: Candidate<string> }[] = [];
 		for (const landmark of landmarks) {
 			const element = elements.current.get(landmark.id);
@@ -125,8 +138,16 @@ export default function LandmarkMarkers() {
 			   (like Google Maps) the lower-priority ones step aside
 			   instead of vanishing. At city and street zoom the true
 			   point almost always wins. */
-			const w = element.offsetWidth + RECT_PAD * 2;
-			const h = element.offsetHeight + RECT_PAD * 2;
+			let size = sizes.current.get(landmark.id);
+			if (!size || size.iconH !== iconH) {
+				size = {
+					iconH,
+					w: element.offsetWidth + RECT_PAD * 2,
+					h: element.offsetHeight + RECT_PAD * 2,
+				};
+				sizes.current.set(landmark.id, size);
+			}
+			const { w, h } = size;
 			/* Displacement is capped in pixels: at the overview a whole
 			   icon-width step would move a landmark tens of kilometres
 			   into the wrong council area. */
@@ -235,7 +256,9 @@ export default function LandmarkMarkers() {
 	useEffect(() => {
 		let alive = true;
 		document.fonts?.ready.then(() => {
-			if (alive) update();
+			if (!alive) return;
+			sizes.current.clear();
+			update();
 		});
 		return () => {
 			alive = false;

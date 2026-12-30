@@ -26,12 +26,12 @@ import {
         CBD_CALLOUT_OWNER,
         clearOwnLabels,
         headerReservedTop,
+        LANDMARKS_OWNER,
         labelsOf,
         placeLabel,
         rectsOverlap,
         useOverlayUpdate,
         type LabelRect,
-	LANDMARKS_OWNER,
 } from "../../map/overlay";
 import { localityLabelsAllowed, zoomBand } from "../../map/zoomBands";
 import { CENTRE_LABELS_OWNER } from "../centres/Labels";
@@ -263,19 +263,20 @@ export default function SuburbLabels({
                 // a label whose text would overlap an already-placed one hides
                 // Localities yield to every earlier pass (point symbols, council names,
                 // the CBD callout, centre names — registry order in overlay.ts) and to
-                // nothing later: landmark illustrations, water, park and precinct names
-                // all run after this pass and yield to suburb names, so this pass blocks
-                // on exactly the earlier owners. Reading the whole frame would also
-                // include the later passes' one-frame-old rectangles — a big landmark
-                // illustration would then suppress the suburb name under it for good
-                // (the landmark stays because the name is absent, the name stays absent
-                // because the landmark's stale rectangle blocks it).
+                // nothing later: water, park and precinct names run after this
+                // pass and yield to suburb names, so this pass blocks on exactly
+                // the earlier owners. Landmark illustrations also run earlier,
+                // but they step aside for last frame's suburb rectangles, so
+                // blocking on their fresh rectangles here is mutual yielding,
+                // not suppression: the picture moves, the name keeps a slot.
+                // Reading the whole frame would also include the later passes'
+                // one-frame-old rectangles and could suppress a name for good.
                 const placed: Rect[] = [
                         ...labelsOf(MARKERS_OWNER),
-						...labelsOf(LANDMARKS_OWNER),
                         ...labelsOf(CBD_CALLOUT_OWNER),
                         ...labelsOf(LGA_LABELS_OWNER),
                         ...labelsOf(CENTRE_LABELS_OWNER),
+                        ...labelsOf(LANDMARKS_OWNER),
                 ];
                 const order = candidates
                         .filter((c) => c.area >= 0)
