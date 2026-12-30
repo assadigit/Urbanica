@@ -131,7 +131,7 @@ export const theme = {
 	/** tram track */
 	tramTrack: "#8f7a63",
 	/** Metro train lines; V/Line lines in the same colour, dashed */
-	trainLine: "#1f3a5f",
+	trainLine: "#5b7186",
 	tramLine: "#a35a2a",
 	busLine: "#6f8aa8",
 	tramStopDot: "#a35a2a",
@@ -152,7 +152,7 @@ export const theme = {
 	/** supermarkets: plain dots, never named */
 	supermarketDot: "#585e6a",
 	/**
-	 * "Outside MVP coverage" lock marker and text — 6.11:1 on the white pill
+	 * "Outside metropolitan Melbourne" lock marker and text — 6.11:1 on the white pill
 	 * it sits on and 5.35:1 on the regional fill beneath (the amendment's
 	 * #6b7280 measured 4.83 on white but 4.23 on the regional tone); sparse,
 	 * never inside active coverage

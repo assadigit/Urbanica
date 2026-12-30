@@ -1,10 +1,10 @@
 /**
- * "Outside MVP coverage" lock markers as a DOM overlay (spec §9.2, §10):
+ * "Outside metropolitan Melbourne" lock markers as a DOM overlay (spec §9.2, §10):
  * a small padlock and a short caption on a white pill, one per regional
  * council chosen by the placement rule in locks.ts — at most three, next
  * to the perimeter where the regional context is still faintly visible,
  * never inside active coverage. Each marker exposes the accessible name
- * the spec asks for (`aria-label="Outside current MVP coverage"`) and the
+ * the spec asks for (`aria-label="Outside metropolitan Melbourne"`) and the
  * council's own id as its data hook; the overlay is not aria-hidden, so
  * the name reaches assistive technology, and a marker that is not shown
  * is `display: none` and therefore absent from the accessibility tree.

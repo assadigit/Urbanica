@@ -5,7 +5,7 @@
   "description": "Every knob of the data pipeline in scripts/data/. The build scripts contain pipeline logic only; source URLs, licences, thresholds and zooms live here. Semantic invariants that plain JSON Schema cannot express (bbox ordering, tileZooms[0] <= tileZooms[1], the 31 metro names being unique) are checked by scripts/data/data.test.mjs. The retired coverage knobs (metro.extraLgasInsideUrbanGrowthBoundary, metro.bboxWgs84, dropBelowAreaM2, sources.urbanGrowthArea) are rejected: the active coverage is the dissolve of the 31 complete LGA polygons (docs/GEOGRAPHIC-SCOPE.md).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["city", "metro", "geography", "inner", "water", "parks", "detail", "transit", "shopping", "userAgent", "simplify", "sources"],
+  "required": ["city", "metro", "geography", "inner", "water", "parks", "detail", "search", "transit", "shopping", "userAgent", "simplify", "sources"],
   "properties": {
     "$schema": { "type": "string" },
     "city": { "type": "string", "minLength": 1 },
@@ -151,6 +151,20 @@
         }
       },
       "description": "The zoom 14-15 detail tile set (orchestrator/CONTRACTS-DETAIL.md section 1): every knob of scripts/data/build-detail-tiles.mjs."
+    },
+    "search": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "includeBusStops"
+      ],
+      "properties": {
+        "includeBusStops": {
+          "type": "boolean",
+          "description": "Whether bus stops join the search index (kind bus_stop). Off by default — the metropolitan set carries about 20,000 of them and most are nameless; the build's --bus-stops flag turns them on for one run."
+        }
+      },
+      "description": "Knobs of the search index build (scripts/data/build-search-index.mjs, public/data/search-index.json): what the searchable index of every named map feature includes."
     },
     "transit": {
       "type": "object",

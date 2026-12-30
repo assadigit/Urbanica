@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Tall wet forest",
+      "source": "https://www.cardinia.vic.gov.au/cardinia-plant-zone-guide",
+      "date": "2026-12-30"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Locality of 180 residents",
+      "source": "https://en.wikipedia.org/wiki/Mount_Burnett,_Victoria",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",

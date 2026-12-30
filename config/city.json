@@ -153,6 +153,9 @@
       "maxFilesUnderData": 15000
     }
   },
+  "search": {
+    "includeBusStops": false
+  },
   "transit": {
     "label": "metropolitan Melbourne",
     "metroBoundary": "public/data/metro-boundary.geojson",

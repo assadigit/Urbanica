@@ -223,4 +223,7 @@ export const DATA = {
   /** MapLibre sprite base for the shopping brand logos: `shopping.json` + `shopping.png`
    * and `shopping@2x.{json,png}` (CONTRACTS-DETAIL §9); MapLibre appends the extensions */
   shoppingSprite: "/sprites/shopping",
+  /** the searchable index of every named map feature (orchestrator/CONTRACTS-DETAIL §14),
+   * fetched on the first search focus only — never on the opening view */
+  searchIndex: "/data/search-index.json",
 } as const;

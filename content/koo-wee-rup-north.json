@@ -8,13 +8,19 @@
   },
   "tiles": {
     "lifestyle": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "47 residents, Cardinia locality",
+      "source": "https://en.wikipedia.org/wiki/Koo_Wee_Rup_North",
+      "date": "2026-12-29"
     },
     "affordability": {
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Locality of 47 residents",
+      "source": "https://en.wikipedia.org/wiki/Koo_Wee_Rup_North",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -26,7 +32,10 @@
       "status": "placeholder"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Post office closed 1974",
+      "source": "https://en.wikipedia.org/wiki/Koo_Wee_Rup_North",
+      "date": "2026-12-29"
     }
   }
 }

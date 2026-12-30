@@ -25,12 +25,15 @@ describe("icon registry", () => {
 	});
 
 	it("is small: the interface ships only the icons it uses", () => {
-		// Cap raised 16 → 20 for the map-detail round's overlay layer control
-		// (CONTRACTS-DETAIL §9): Agent C's seven group icons take the registry
-		// to 17, which is still a small bundle (measured +916 B gzip for ten
-		// icons in the icon-system round; seven more glyph components stay in
-		// the same order). The intent of the cap is a small bundle, not the
-		// literal 16. Orchestrator ruling, Session 2 (2026-12-30).
-		expect(Object.keys(registry).length).toBeLessThanOrEqual(20);
+		/* The six tile glyphs, the nine chrome glyphs, the search round's
+		   kind set (one per data-contract kind, plus placeFallback and
+		   suburb — src/features/searchIndex.ts kindIconName) and the
+		   map-detail round's six overlay layer-control glyphs
+		   (CONTRACTS-DETAIL §9; `bus` reuses `transport`) — every name is
+		   read by a render call, none is spare. Cap raised 45 → 48 in the
+		   round's release merge (46 keys at the merge); the intent of the
+		   cap is a small bundle, not a literal (the same ruling that raised
+		   it 16 → 20 in the map-detail round). */
+		expect(Object.keys(registry).length).toBeLessThanOrEqual(48);
 	});
 });

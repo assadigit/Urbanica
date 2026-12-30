@@ -17,7 +17,10 @@
       "status": "placeholder"
     },
     "areaType": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Town of 837 residents",
+      "source": "https://en.wikipedia.org/wiki/Seville_East",
+      "date": "2026-12-29"
     },
     "transport": {
       "status": "draft",
@@ -26,10 +29,16 @@
       "date": "2026-12-30"
     },
     "knownFor": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Progress hall, two reserves",
+      "source": "https://www.victorianplaces.com.au/seville",
+      "date": "2026-12-30"
     },
     "essentials": {
-      "status": "placeholder"
+      "status": "draft",
+      "value": "Post office closed 1969",
+      "source": "https://en.wikipedia.org/wiki/Seville_East",
+      "date": "2026-12-29"
     }
   }
 }

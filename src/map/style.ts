@@ -50,7 +50,13 @@ import {
 	detailStopLayers,
 	detailSurfaceLayers,
 } from "../layers/detail";
-import { lgasLayers, lgasSource, lgasSourceId } from "../layers/lgas";
+import {
+	lgasLayers,
+	lgasSelectedFillLayer,
+	lgasSelectedOutlineLayer,
+	lgasSource,
+	lgasSourceId,
+} from "../layers/lgas";
 import {
 	metroPerimeterLayer,
 	metroSource,
@@ -189,6 +195,10 @@ export function buildStyle(
 		...(data.water ? waterLayers : []),
 		...(data.parks ? parksLayers : []),
 		...(data.suburbs ? suburbsHighlightLayers : []),
+		// a picked council's highlight (owner request, PR #86): the fill
+		// sits with the other emphasis fills, the outline above the
+		// perimeter with the selected locality's
+		...(data.lgas ? [lgasSelectedFillLayer] : []),
 		...(data.centralPrecincts ? precinctsLayers : []),
 		...(data.centralCity ? centralCityLayers : []),
 		// the road hierarchy where streets-casing/streets-line were
@@ -203,6 +213,7 @@ export function buildStyle(
 		...(data.detailTiles ? detailStopLayers : []),
 		// shopping last of the detail overlays, under the selected outline
 		...(shopping ? shoppingLayers : []),
+		...(data.lgas ? [lgasSelectedOutlineLayer] : []),
 		...(data.suburbs ? [suburbsSelectedOutlineLayer] : []),
 	];
 	return {
@@ -275,6 +286,8 @@ export const layerOrder = (options: LayerOrderOptions = {}): string[] => {
 		...waterLayers.map((layer) => layer.id),
 		...parksLayers.map((layer) => layer.id),
 		...suburbsHighlightLayers.map((layer) => layer.id),
+		// the picked council's highlight (owner request, PR #86)
+		lgasSelectedFillLayer.id,
 		...precinctsLayers.map((layer) => layer.id),
 		...centralCityLayers.map((layer) => layer.id),
 		...(options.detail ? detailRoadLayers.map((layer) => layer.id) : []),
@@ -293,6 +306,7 @@ export const layerOrder = (options: LayerOrderOptions = {}): string[] => {
 		metroPerimeterLayer.id,
 		...(options.detail ? detailStopLayers.map((layer) => layer.id) : []),
 		...(options.shopping ? shoppingLayers.map((layer) => layer.id) : []),
+		lgasSelectedOutlineLayer.id,
 		suburbsSelectedOutlineLayer.id,
 	];
 };

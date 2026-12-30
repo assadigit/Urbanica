@@ -9,6 +9,9 @@
  *   | public/data/shopping.json               | < 500 KB          |
  *   | public/sprites/shopping.* (with @2x)    | < 150 KB          |
  *   | largest single file under public/data/  | ≤ 1 MB            |
+ *     (search-index.json, one generated file, ≤ 3 MB — §6 amendment,
+ *      the round's release merge: the searchable index joined from the
+ *      search-everything round at 2.6 MB)                            |
  *   | zooms under public/data/detail/         | 14 and 15 only    |
  *
  * "Correct in both states" (round baseline): on the contract commit
@@ -124,16 +127,36 @@ describe("asset budget (CONTRACTS-DETAIL §6)", () => {
     ).toBeLessThan(150 * KB);
   });
 
-  it("keeps every file under public/data/ at or under 1 MB", () => {
-    const data = walk(DATA_DIR);
+  it("keeps every file under public/data/ at or under 1 MB (search-index.json ≤ 3 MB)", () => {
+    // §6 amendment in the round's release merge: the searchable index
+    // (CONTRACTS-DETAIL §14, joined from the search-everything round) is one
+    // generated file — the 1 MB per-file row was written for the many small
+    // tile files; the index carries its own 3 MB budget (Cloudflare's free
+    // plan caps a single asset at 25 MiB).
+    const SEARCH_INDEX = path.join(DATA_DIR, "search-index.json");
+    const files: { file: string; bytes: number }[] = [];
+    const collect = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) collect(full);
+        else if (full !== SEARCH_INDEX)
+          files.push({ file: path.relative(PUBLIC_ROOT, full), bytes: statSync(full).size });
+      }
+    };
+    collect(DATA_DIR);
+    const largestExIndex = files.reduce((win, f) => (f.bytes > win.bytes ? f : win), { file: "", bytes: 0 });
+    expect(files.length, "public/data must contain files to measure").toBeGreaterThan(0);
     expect(
-      data.largest,
-      "public/data must contain at least one file to measure (the map data products)",
-    ).not.toBeNull();
-    expect(
-      data.largest?.bytes,
-      `the largest file under public/data is ${data.largest?.file} at ${data.largest?.bytes} bytes (budget 1 MB = ${MB} bytes)`,
+      largestExIndex.bytes,
+      `the largest file under public/data/ (search-index.json excepted) is ${largestExIndex.file} at ${largestExIndex.bytes} bytes (budget 1 MB = ${MB} bytes)`,
     ).toBeLessThanOrEqual(MB);
+    if (existsSync(SEARCH_INDEX)) {
+      const indexBytes = statSync(SEARCH_INDEX).size;
+      expect(
+        indexBytes,
+        `public/data/search-index.json is ${indexBytes} bytes (§14 budget 3 MB = ${3 * MB} bytes)`,
+      ).toBeLessThanOrEqual(3 * MB);
+    }
   });
 
   it("holds only zooms 14 and 15 under public/data/detail/", () => {

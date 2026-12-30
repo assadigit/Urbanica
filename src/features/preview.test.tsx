@@ -298,7 +298,7 @@ describe("BottomSheet", () => {
 				</MemoryRouter>,
 			);
 			expect(container.querySelector('[data-testid="scope-card"]')).not.toBeNull();
-			expect(container.textContent).toContain("Metropolitan Melbourne (active coverage)");
+			expect(container.textContent).toContain("Councils & centres");
 			fireEvent.click(getByRole("button", { name: "Councils (1)" }));
 			fireEvent.click(getAllByRole("button", { name: /^Show / })[0] as HTMLElement);
 			expect(document.activeElement).toBe(container.querySelector(".u-sheet-toggle"));

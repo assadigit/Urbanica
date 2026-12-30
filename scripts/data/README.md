@@ -3,9 +3,11 @@
 Builds the files served from `public/data/`: the geographic products (locality
 boundaries, the 31 LGA polygons, the derived metropolitan perimeter, regional
 context LGAs, build metadata and the QA report), water, parks, the
-metropolitan detail tiles, the affordable-shopping index, the transit line
-files and the brand-logo sprite. (The CBD-only street tiles, railway stations
-and landmarks of the MVP are retired — brief item 6 of the map-detail round:
+map-detail round's metropolitan sets: OpenStreetMap detail tiles with the
+affordable-shopping index, the searchable index of every named map feature
+(`orchestrator/CONTRACTS-DETAIL.md`), the GTFS train, tram and bus lines and
+the brand-logo sprite. (The CBD-only street tiles, railway stations and
+landmarks of the MVP are retired — brief item 6 of the map-detail round:
 the metropolitan detail set carries every station and landmark.)
 The geographic step is owned by Agent A (geography) in the geographic-integrity
 pack; the scope it implements is `docs/GEOGRAPHIC-SCOPE.md`. Repeatable —
@@ -23,6 +25,7 @@ node scripts/data/build-geography.mjs  # geographic products first: parks clips 
 node scripts/data/build-water.mjs
 node scripts/data/build-parks.mjs
 node scripts/data/build-detail-tiles.mjs  # detail tiles + shopping index; ~11 s from the cached extract
+node scripts/data/build-search-index.mjs  # the detail tiles + geography → search-index.json; ~2 s, after the detail build
 node scripts/data/build-transit.mjs       # GTFS line files; ~40 s from the cached zip
 node scripts/data/build-shopping-sprite.mjs  # brand-logo sprite from assets/shopping-logos/
 # or all at once:
@@ -47,6 +50,7 @@ go to `/tmp`, nothing large lands in the repo.
 | `public/data/detail/{z}/{x}/{y}.pbf` | 12,446 MVT version 2 tiles at zooms 14 and 15, layers `roads` (with `kind_detail`), `pois` (26 landmark kinds, `station`/`tram_stop`/`bus_stop`/`taxi`, 16 shop kinds), `water`, `landuse` — every tile whose square touches the 31-council perimeter | 42.2 MB total, largest 75,823 B |
 | `public/data/detail.json` | tile-set metadata (bounds, zooms, layers, tiles, bytes, largestTileBytes, source, stop counts) in the `detailTilesMeta` shape (`src/core/contracts.ts`) | 2.6 KB |
 | `public/data/shopping.json` | the affordable-shopping index: `{generated, categories, stores: [{category, chain, name, kind, lng, lat, suburb, pinned}]}` — 1,889 places matched by the rules in `config/city.json` → `shopping`, plus the pinned markets and owner-named chain safeguards; `pinned` is an explicit boolean on every store, `true` exactly on the owner-pinned places (the config pins without a chain: Footscray Market, Prahran Market, any the owner adds — chain safeguards like Costco and Panda Mart stay ordinary entries, owner-named via `chain`) | 400 KB |
+| `public/data/search-index.json` | the searchable index of every named map feature (CONTRACTS-DETAIL §14): `{v, generated, source, kinds, near, streets, entries}` — one entry per street name and per deduplicated place, each place with its suburb and nearest labelled street as the address line; derived from the detail tiles plus the parks, water and suburbs products (rebuilt 30 December 2026: 57,592 entries) | 2.6 MB |
 | `public/data/transit/train-lines.geojson` | 31 train lines: the 18 metropolitan lines (PTV line colours from GTFS `route_color`, operator `Metro`) and the V/Line routes inside the metropolis (operator `V/Line`); properties `{id, name, colour, operator}` | 90 KB |
 | `public/data/transit/tram-lines.geojson` | the 24 tram routes, properties `{id, name, colour}` | 47 KB |
 | `public/data/transit/bus-lines.geojson` | 540 metropolitan bus routes, properties `{id, name, colour}` | 836 KB |
@@ -149,6 +153,20 @@ metropolitan tile set in `public/data/detail/` (see "Detail tiles" below), and
 `src/map` no longer reads `/data/streets/*`. `build-streets.mjs` and the
 `streets` block of `config/city.json` are gone with them; nothing in the
 pipeline references either again.
+
+## search-index.json consumption (for Agent B/C)
+
+`public/data/search-index.json` (CONTRACTS-DETAIL §14) is the
+search-everything index: `{v, generated, source, kinds, near, entries}` with
+one `[name, kindIndex, lng, lat, nearIndex, brand?]` tuple per named feature
+(56,086 entries on 30 December 2026). Fetch it through
+`fetchDataJson(DATA.searchIndex)` on the **first search focus only** — never at
+page load: the budget and e2e gates assert the opening view requests nothing
+extra — and fail closed: a missing or malformed file leaves the search box at
+suburb-only search. `kinds[kindIndex]` is the entry's kind, `near[nearIndex]`
+the suburb its anchor lies in (`-1` outside every suburb), and the sixth field
+is a brand, present on shopping entries only. Coordinates are 4-decimal
+degrees.
 
 ## Stations and landmarks — retired with the CBD street tiles
 
