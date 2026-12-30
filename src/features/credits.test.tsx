@@ -30,8 +30,10 @@ describe("Credits (CONTRACTS-DETAIL §11)", () => {
 		expect(list[6]).toBe(en["credits.gtfs"]);
 		expect(list[6]).toContain("Train, tram and bus lines");
 		expect(list[6]).toContain("Department of Transport and Planning, Victoria (CC BY 4.0)");
-		/* the OpenStreetMap line covers the map-detail layers of §1 */
-		expect(list[5]).toContain("roads, railway lines, tram tracks, stops, rivers, small parks, landmarks and shops");
+		/* the OpenStreetMap line covers the map-detail layers of §1 — the
+		   coverage list matches the map's live attribution segment verbatim
+		   (REQUEST C-6, closed in Session 4) */
+		expect(list[5]).toContain("roads, railway lines, tram tracks, stops, rivers, small parks, landmarks and affordable shopping");
 	});
 
 	it("compact form is the contract's one-line summary, naming all three sources", () => {
