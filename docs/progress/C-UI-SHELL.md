@@ -557,7 +557,7 @@ Interface lane — no geographic claim. The browser runs used the committed fixt
 
 ### 8. Commits and PR
 
-`2a08cf40` (merge `768bf51e` + the MIRROR rows) and the report/evidence commit. PR against `integration/map-detail`: see §10.
+`2a08cf40` (merge `768bf51e` + the MIRROR rows) and `dc13376c` (this report + the s3/ evidence). **PR #92** against `integration/map-detail`: https://github.com/assadigit/Urbanica/pull/92
 
 ### 9. REQUESTs
 
