@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { defaultOverlays, useOverlays } from "../core/store";
 import { MapLegend } from "./ScopeCard";
+import { useLandUseLayer } from "./landUse";
 import { useSeifaLayer } from "./seifa";
 
 /**
@@ -22,12 +23,14 @@ beforeEach(() => {
 	localStorage.clear();
 	useOverlays.setState({ overlays: defaultOverlays() });
 	useSeifaLayer.setState({ on: false });
+	useLandUseLayer.setState({ on: false });
 });
 
 afterEach(() => {
 	cleanup();
 	localStorage.clear();
 	useSeifaLayer.setState({ on: false });
+	useLandUseLayer.setState({ on: false });
 });
 
 describe("the floating map key (§9 rows + the socio-economic group)", () => {
@@ -44,11 +47,12 @@ describe("the floating map key (§9 rows + the socio-economic group)", () => {
 			"parks",
 			"taxi",
 		]);
-		/* main's SEIFA round joins the key after the §9 rows, as its own
-		   titled group with the switch the round shipped */
+		/* the area-character group joins the key after the §9 rows: the
+		   land-use and socio-economic switches, one choropleth at a time */
 		const groups = [...(body?.querySelectorAll<HTMLElement>(".u-legend-group") ?? [])];
-		expect(groups.map((group) => group.dataset.group)).toEqual(["seifa"]);
-		expect(groups[0].querySelector("h3.u-legend-heading")?.textContent).toBe("Socio-economic profile, 2021");
+		expect(groups.map((group) => group.dataset.group)).toEqual(["area-character"]);
+		expect(groups[0].querySelector("h3.u-legend-heading")?.textContent).toBe("Area character");
+		expect(body?.querySelector<HTMLInputElement>('input[data-testid="land-use-switch"]')).not.toBeNull();
 		expect(body?.querySelector<HTMLInputElement>('input[data-testid="seifa-switch"]')).not.toBeNull();
 	});
 
