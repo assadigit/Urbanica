@@ -98,8 +98,9 @@ import {
 	suburbsSource,
 	suburbsSourceId,
 } from "../layers/suburbs";
-import { seifaLayer } from "../layers/socio-economic";
 import { landUseLayer } from "../layers/land-use";
+import { walkabilityLayer } from "../layers/walkability";
+import { seifaLayer } from "../layers/socio-economic";
 import {
 	melbourneCasingLayer,
 	melbourneCasingLayerId,
@@ -113,6 +114,7 @@ import {
 	metroEmphasisOutlineLayerId,
 } from "../layers/boundaries";
 import type { LandUseData } from "../features/landUse";
+import type { WalkabilityData } from "../features/walkability";
 import type { SeifaData } from "../features/seifa";
 import {
 	transitLayers,
@@ -151,12 +153,13 @@ export type StyleInputs = {
 	/** the socio-economic choropleth (main's SEIFA round, kept whole by
 	 * the release merge): null until its legend switch loads the file */
 	seifa?: SeifaData | null;
-	/** the picked council's stroke widths step down on narrow screens
-	 * (the council-selection round on main) */
-	phone?: boolean;
-	/** the land-use character choropleth (main's round): likewise null
-	 * until its switch loads the file */
+	/** the land-use character choropleth: likewise null until its switch loads the file */
 	landUse?: LandUseData | null;
+	/** the walkability choropleth: likewise null until its switch loads the file */
+	walkability?: WalkabilityData | null;
+	/** main's council-selection round: the picked council's stroke widths
+	 * step down on narrow screens */
+	phone?: boolean;
 };
 /** Sources of the style: only those whose data has arrived. */
 const sources = (
@@ -235,6 +238,8 @@ export function buildStyle(
 		...(data.suburbs && inputs.seifa ? [seifaLayer(inputs.seifa)] : []),
 		// the land-use character choropleth, in the same slot (one at a time)
 		...(data.suburbs && inputs.landUse ? [landUseLayer(inputs.landUse)] : []),
+		// the walkability choropleth, in the same slot (one at a time)
+		...(data.suburbs && inputs.walkability ? [walkabilityLayer(inputs.walkability)] : []),
 		// the City of Melbourne's tint (boundary-toggle feature): beneath
 		// the picked council's tint and the locality hover/selection passes,
 		// so every interactive state reads on top of it; hidden while the

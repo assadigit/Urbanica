@@ -15,6 +15,7 @@ import { fieldText } from "./fields";
 import { rentView, useRent } from "./rent";
 import { LandUseCharacter } from "./LandUseCharacter";
 import { SocioEconomicProfile } from "./SocioEconomicProfile";
+import { Walkability } from "./Walkability";
 import { FULL_PAGE_IDS, loadSuburbIndex, type SuburbMeta } from "./suburbs";
 
 /**
@@ -101,6 +102,7 @@ export default function SuburbPage() {
 				</p>
 				<SocioEconomicProfile suburbId={suburbId} />
 				<LandUseCharacter suburbId={suburbId} />
+				<Walkability suburbId={suburbId} />
 				<div className="u-tile-grid u-tile-grid-wide">
 					{TILES.map((tile) => {
 						if (tile === "affordability" && officialRent !== null) {

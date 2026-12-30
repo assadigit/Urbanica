@@ -1667,3 +1667,19 @@
 .u-landuse-dot { inline-size:8px; block-size:8px; border-radius:2px; flex:none; }
 .u-landuse-howto { overflow-wrap:anywhere; margin-block-start:8px; font-size:var(--u-size-small); color:var(--u-text-muted); line-height:1.5; }
 .u-landuse-howto p { margin:4px 0; }
+
+/* Walkability row + stars. Sized from its own container (cqw) like
+   the socio-economic row: the one-line heading, stars and grade
+   ("Exceptionally walkable" is the longest) must fit the panel /
+   phone sheet without widening it or scrolling sideways. */
+.u-walk { container-type:inline-size; min-inline-size:0; max-inline-size:100%; border:1px solid var(--u-divider); border-radius:12px; padding:9px 10px; }
+.u-walk-row { display:flex; align-items:center; justify-content:space-between; gap:6px; min-inline-size:0; }
+.u-walk-label { min-inline-size:0; flex:1 1 auto; }
+.u-walk-title { display:inline-flex; align-items:center; gap:2px; font-weight:700; white-space:nowrap; font-size:clamp(11.5px, 4.7cqw, 15px); letter-spacing:-0.01em; }
+.u-walk-info { display:inline-grid; place-items:center; min-inline-size:32px; min-block-size:36px; margin:-8px -7px -8px -5px; background:none; border:none; color:var(--u-text-muted); cursor:pointer; flex:none; }
+.u-walk-info:hover { color:var(--u-text); }
+.u-walk-score { display:grid; justify-items:end; gap:1px; flex:none; min-inline-size:0; }
+.u-walk-grade { font-size:clamp(10.5px, 4cqw, 12.5px); font-weight:600; color:var(--u-text-muted); white-space:nowrap; text-align:end; }
+.u-walk-missing { color:var(--u-text-muted); font-size:clamp(10.5px, 4cqw, 12.5px); font-weight:600; white-space:nowrap; flex:none; min-inline-size:0; }
+.u-walk-howto { overflow-wrap:anywhere; margin-block-start:8px; font-size:var(--u-size-small); color:var(--u-text-muted); line-height:1.5; }
+.u-walk-howto p { margin:4px 0; }
