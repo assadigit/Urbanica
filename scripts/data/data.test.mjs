@@ -727,7 +727,9 @@ describe("public/data/shopping.json (CONTRACTS-DETAIL §4)", () => {
     expect(byKind.budget_supermarket ?? 0, "budget supermarkets (ALDI, Foodworks)").toBeGreaterThan(150);
     expect(byKind.discount_chemist ?? 0, "discount chemists").toBeGreaterThan(190);
     expect(byKind.middle_east_grocer ?? 0, "Middle-Eastern grocers (reviewed matches)").toBeGreaterThan(35);
-    expect(byKind.iranian_grocer ?? 0, "Iranian grocers (pipeline; the curated list lands with the curation PR)").toBeGreaterThan(0);
+    // the curated directory (the curation PR) plus the pipeline's own matches;
+    // measured 31 on 30 December 2026
+    expect(byKind.iranian_grocer ?? 0, "Iranian grocers (pipeline + the curated directory)").toBeGreaterThan(25);
     expect(byKind.printing ?? 0, "printing and copy shops").toBeGreaterThan(100);
     expect(byKind.bicycle_shop ?? 0, "bicycle shops").toBeGreaterThan(150);
     expect(byKind.op_shop ?? 0, "op shops incl. the chain-list recoveries").toBeGreaterThan(250);
@@ -884,11 +886,7 @@ describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
     expect(kinds, "kinds in the contract's order").toEqual(config.search.includeBusStops ? [...base.slice(0, 6), "bus_stop", ...base.slice(6)] : base);
     if (config.search.includeBusStops) expect(countByKind.bus_stop ?? 0).toBeGreaterThan(0);
     else expect(countByKind.bus_stop ?? 0, "no bus stops by default").toBe(0);
-    // government_service entries land with the curation PR (the tiles carry
-    // no office POIs at all — CONTRACTS-DETAIL §2.8); until then the kind is
-    // listed but carries no entries
-    const pendingData = new Set(["government_service"]);
-    if (metropolitan) for (const kind of kinds) if (!pendingData.has(kind)) expect(countByKind[kind] ?? 0, `kind ${kind} used`).toBeGreaterThan(0);
+    if (metropolitan) for (const kind of kinds) expect(countByKind[kind] ?? 0, `kind ${kind} used`).toBeGreaterThan(0);
   });
 
   it("keeps nearIndex a real locality: every near name is a suburb, none repeated", () => {

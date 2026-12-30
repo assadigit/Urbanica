@@ -21,13 +21,18 @@ describe("Credits (CONTRACTS-DETAIL §11)", () => {
 		for (const phrase of ["Department of Transport and Planning", "CC BY 4.0", "OpenStreetMap contributors", "ODbL"]) {
 			expect(text, phrase).toContain(phrase);
 		}
-		/* the GTFS line is its own paragraph, after the OpenStreetMap line */
+		/* the GTFS line is its own paragraph, after the OpenStreetMap line; the
+		   curated-places line (Round 4) follows it, and the socio-economic
+		   line (main) closes the list */
 		const list = paragraphs(container);
-		expect(list).toHaveLength(8);
+		expect(list).toHaveLength(9);
 		expect(list[4]).toBe(en["credits.osm"]);
 		expect(list[5]).toBe(en["credits.gtfs"]);
 		expect(list[5]).toContain("Train, tram and bus lines");
 		expect(list[5]).toContain("Department of Transport and Planning, Victoria (CC BY 4.0)");
+		expect(list[6]).toBe(en["credits.curated"]);
+		expect(list[6]).toContain("each place records its source");
+		expect(list[8]).toBe(en["credits.seifa"]);
 		/* the OpenStreetMap line covers the map-detail layers of §2 */
 		expect(list[4]).toContain("Map detail, public-transport stop locations and affordable shopping");
 	});
@@ -50,6 +55,6 @@ describe("Credits (CONTRACTS-DETAIL §11)", () => {
 		expect(container.querySelector("[hidden]")).not.toBeNull();
 		fireEvent.click(toggle);
 		expect(toggle.getAttribute("aria-expanded")).toBe("true");
-		expect(paragraphs(container)).toHaveLength(8);
+		expect(paragraphs(container)).toHaveLength(9);
 	});
 });

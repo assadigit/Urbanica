@@ -140,6 +140,11 @@ export const en = {
 	"credits.vicmap": "Water and parks: Vicmap (© The State of Victoria, Department of Energy, Environment and Climate Action 2026), CC BY 4.0",
 	"credits.osm": "Map detail, public-transport stop locations and affordable shopping: © OpenStreetMap contributors, ODbL",
 	"credits.gtfs": "Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning, Victoria (CC BY 4.0)",
+	/* Round 4: the curated places — the government sites are OpenStreetMap's
+	   own office data; the Iranian directory was verified from the businesses'
+	   own websites and Persian community directories, coordinates derived via
+	   Nominatim (each place records its source). */
+	"credits.curated": "Curated places (government service centres, the Iranian grocery directory): verified from OpenStreetMap office data, the businesses' own websites and community directories; each place records its source",
 	/* Round 3 (2026-12-29): the indicative CBD extent, verbatim from scripts/context/SOURCES-rows.md. */
 	"credits.cbdExtent":
 		"CBD extent: derived by Urbanica from OpenStreetMap street centrelines (© OpenStreetMap contributors, ODbL) between the boundary streets named by Plan Melbourne (Victorian Government, 2017) — an indicative extent, not a planning-scheme or gazetted boundary",

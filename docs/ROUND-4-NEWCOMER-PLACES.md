@@ -34,4 +34,26 @@ ATMs (fee-free status is not derivable), bulk-billing claims (the label says "me
 
 ## 7. Verification record
 
-(to be filled as each PR lands)
+### PR A — the retail kinds (#101)
+
+Local: lint clean, 899→900 tests green, build OK. Measured yields on the shopping index (unique places, below the recon's raw Overpass element counts — a POI mapped as both node and way counts twice there, once here): cheap_eats 2,819 · budget_supermarket 165 · discount_chemist 213 · middle_east_grocer 39 (every match reviewed; all are genuine halal butchers/bakeries/grocers of the St Albans–Campbellfield–Coburg–Dandenong–Lalor strips) · iranian_grocer 4 (the pipeline's own) · printing 111 · bicycle_shop 166 · op_shop 271 (the chain list recovered ~30 Vinnies/Salvos outlets and, with the church/school guard, excluded the four false positives the first pass caught: two St Vincent de Paul schools, a Catholic church, a Salvation Army church).
+
+Two label-placement defects surfaced in CI and were fixed: unstable element keys (an index in the key remade every label on every late tile, and a fresh label measures 0 px while hidden — the CBD/Box Hill/Footscray/St Kilda overlap gate caught dozens of stacked names) and the unmeasured first placement (a food court's cluster placed as zero-size rectangles that collide with nothing). The point-label pass now keys places by kind + quantised coordinates + name and measures every label as its element appears — shown for the measurement, restored before the paint, the street pass's own trick. The zoom thresholds are unit-checked on the built layer specs (`src/layers/detail/index.test.ts`): `queryRenderedFeatures` does not filter by a layer's minzoom, so a below-threshold absence cannot be expressed as a query.
+
+### PR B — the services and facilities layers (#105)
+
+Local: lint clean, 909 tests green, build OK. Measured yields: medical_centre 1,128 · bank 436 · community_centre 477 · budget_gym 134 · aquatic_centre 100 (services.json places); bbq 924 · outdoor_gym 180 · bicycle_repair 183 · picnic_site 332 · beach 463 (tile features). Tiles 20,563,698 bytes (+265 KB), largest 32,614 — every budget holds. +1 file (services.json).
+
+### PR C — the curated lists
+
+**Government services (19 sites, OSM-sourced):** the Protomaps pois layer carries no office POIs, so the sites come from OpenStreetMap's own office=government data (ODbL, node/way ids in every note) via Overpass: Centrelink, Medicare and Services Australia service centres at Windsor, Melbourne (×2), Springvale, Preston, Clyde North, Dandenong (×2), Endeavour Hills, Melton (×2), Heidelberg, Broadmeadows, Epping, Cranbourne, Frankston, Box Hill, Lalor. Injected through `services.pinned` with kind `government_service`.
+
+**The Iranian directory (27 curated + 4 pipeline = 31 places):** the verified research lives at `docs/progress/evidence/ROUND-4/iranian-directory-research.json` (31 retail entries with source URLs, 57 restaurants logged for a future food round, 18 rejected candidates with reasons, precinct notes). Every entry's coordinates come from its street address via Nominatim (the same service the round-3 pinned places used) or a house/plaza-level fix-up; every note records the source. Injected through `shopping.pinned` with kind `iranian_grocer`, `pinned: true`.
+
+**The geography finding that corrects the kickoff's assumption:** Dandenong's "Little Persia" is a *restaurant* scene — its grocers on Thomas St and Lonsdale St are Afghan-owned or multi-ethnic halal (Sadaqat, Super Fresh, Bestway — all rejected with evidence), and Bibi on Lonsdale St is likely Tajik/Afghan-owned despite "Persian groceries" branding. Springvale, Noble Park, Glen Waverley, Wheelers Hill and the CBD carry **no Persian retail groceries at all** (restaurants only — logged for the future round). The real Iranian grocery geography is the **north-east corridor** — Templestowe/Templestowe Lower, Doncaster East (four shops on Jackson Court alone), Bulleen (a four-shop Persian hub around 101 Manningham Rd and Bulleen Plaza), Box Hill North (the Station Street strip), Forest Hill, Blackburn South, Doncaster, Balwyn, Heidelberg — plus Brunswick/Coburg/Reservoir/Northcote in the north, Sunshine (two stores) in the west, and outliers in Moonee Ponds, Fitzroy, Southbank and Dandenong (Arbab Patisserie). The four Iranian POIs the recon placed in "Dandenong North/South" are, per the businesses' own websites, in Templestowe Lower and Doncaster East — the north-east corridor again. The map now shows this truthfully.
+
+**Give back to OpenStreetMap (after owner approval, not in this PR):** the 27 curated places are exactly the ones OSM lacks. Adding them to OSM from the ODbL-safe sources already collected (the businesses' own websites, community directories) would make future Protomaps builds carry them natively and grow the pipeline yield permanently. The research file's entries are structured for that upload; the owner's approval is the only gate.
+
+### Beach anchors
+
+Named beach anchors (~30 swimming beaches) were "later, optional" in the plan and are deferred: the polygons already cover the geography at zoom 14, and suburb content names the beaches.

@@ -474,6 +474,24 @@ test.describe("map detail through the hook (CONTRACTS-DETAIL §6, §12)", () => 
     }
   }
 
+  // the curated government service sites (the curation PR): pins, named,
+  // pinned true — addressed through services.json like the kinds above
+  {
+    const place = isolatedService("government_service");
+    if (place) {
+      test("(k) a government service centre pin named at zoom 15.6", async ({ page }) => {
+        await openDetailMap(page);
+        const source = (await detailSourceIds(page)).detail ?? "";
+        await setView(page, { lng: place.lng, lat: place.lat, zoom: 15.6 });
+        const found = await waitForRendered(page, { source, sourceLayer: "services", kind: "government_service" });
+        expect(found.every((f) => f.layerType === "circle"), "the government pin draws as circles").toBe(true);
+        expect(found.some((f) => f.properties.name === place.name && String(f.properties.pinned) === "true"), `"${place.name}" is the curated pin`).toBe(true);
+        await waitForLabel(page, ".service-label", place.name);
+        expect(consoleErrors(page)).toEqual([]);
+      });
+    }
+  }
+
   test("(k+) free facility dots draw at zoom 15", async ({ page }) => {
     await openDetailMap(page);
     const source = (await detailSourceIds(page)).detail ?? "";
