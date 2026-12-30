@@ -10,8 +10,8 @@
  *   background → regional context → regional fade → active councils (land
  *   + internal edges) → locality outlines/fill → the Greater Melbourne
  *   tint (while its overlay is on) → detail parks and water
- *   → water → parks → hover/selected tints → the City of Melbourne's
- *   tint → precincts → central city →
+ *   → water → parks → the City of Melbourne's tint → the picked
+ *   council's tint → hover/selected tints → precincts → central city →
  *   detail roads (freeway…tram track) → transit lines (bus, tram, train)
  *   → road names (arterial, street) → metro perimeter → the emphasised
  *   perimeter (while its overlay is on) → detail stops,
@@ -98,8 +98,8 @@ import {
 	suburbsSource,
 	suburbsSourceId,
 } from "../layers/suburbs";
-import { landUseLayer } from "../layers/land-use";
 import { seifaLayer } from "../layers/socio-economic";
+import { landUseLayer } from "../layers/land-use";
 import {
 	melbourneCasingLayer,
 	melbourneCasingLayerId,
@@ -151,13 +151,13 @@ export type StyleInputs = {
 	/** the socio-economic choropleth (main's SEIFA round, kept whole by
 	 * the release merge): null until its legend switch loads the file */
 	seifa?: SeifaData | null;
-	/** the land-use character choropleth: likewise null until its switch loads the file */
-	landUse?: LandUseData | null;
-	/** main's council-selection round: the picked council's stroke widths
-	 * step down on narrow screens */
+	/** the picked council's stroke widths step down on narrow screens
+	 * (the council-selection round on main) */
 	phone?: boolean;
+	/** the land-use character choropleth (main's round): likewise null
+	 * until its switch loads the file */
+	landUse?: LandUseData | null;
 };
-
 /** Sources of the style: only those whose data has arrived. */
 const sources = (
 	data: MapData,
@@ -205,8 +205,7 @@ export function buildStyle(
 ): StyleSpecification {
 	const transit = inputs.transit ?? { train: null, tram: null, bus: null };
 	const shopping = inputs.shopping ?? null;
-	// main's council-selection round: the picked council's stroke widths
-	// step down on narrow screens
+	// the picked council's stroke widths step down on narrow screens
 	const phone = inputs.phone ?? false;
 	const builtSources = sources(data, transit, shopping);
 	const layers: LayerSpecification[] = [
@@ -236,15 +235,15 @@ export function buildStyle(
 		...(data.suburbs && inputs.seifa ? [seifaLayer(inputs.seifa)] : []),
 		// the land-use character choropleth, in the same slot (one at a time)
 		...(data.suburbs && inputs.landUse ? [landUseLayer(inputs.landUse)] : []),
-		...(data.suburbs ? suburbsHighlightLayers : []),
-		// the City of Melbourne's tint (boundary-toggle feature): with the
-		// emphasis fills, under the picked council's blue so an active
-		// selection still reads first; hidden while melbourneCity is off
+		// the City of Melbourne's tint (boundary-toggle feature): beneath
+		// the picked council's tint and the locality hover/selection passes,
+		// so every interactive state reads on top of it; hidden while the
+		// melbourneCity flag is off
 		...(data.lgas ? [melbourneFillLayer] : []),
-		// a picked council's highlight (owner request, PR #86): the fill
-		// sits with the other emphasis fills, the outline above the
-		// perimeter with the selected locality's
+		// the picked council's tint joins the land stack — below the
+		// locality hover/selection passes so those stay readable on it
 		...(data.lgas ? [lgasSelectedFillLayer] : []),
+		...(data.suburbs ? suburbsHighlightLayers : []),
 		...(data.centralPrecincts ? precinctsLayers : []),
 		...(data.centralCity ? centralCityLayers : []),
 		// the road hierarchy where streets-casing/streets-line were
@@ -271,14 +270,12 @@ export function buildStyle(
 			? [melbourneCasingLayer(phone), melbourneOutlineLayer(phone)]
 			: []),
 		// the picked council's blue outline is the strongest geographic
-		// outline (main's council-selection round); only a selected
-		// locality's outline sits above it
+		// outline; only a selected locality's outline sits above it
 		...(data.lgas
 			? [lgasSelectedCasingLayer(phone), lgasSelectedOutlineLayer(phone)]
 			: []),
 		...(data.suburbs ? [suburbsSelectedOutlineLayer] : []),
-	];
-	return {
+	];	return {
 		version: 8,
 		// the shopping sprite, declared only when its data is — MapLibre
 		// would otherwise fetch it for the opening view, where no shopping
@@ -350,12 +347,13 @@ export const layerOrder = (options: LayerOrderOptions = {}): string[] => {
 			: []),
 		...waterLayers.map((layer) => layer.id),
 		...parksLayers.map((layer) => layer.id),
-		...suburbsHighlightLayers.map((layer) => layer.id),
-		// the City of Melbourne's tint (boundary-toggle feature), under the
-		// picked council's
+		// the City of Melbourne's tint (boundary-toggle feature), under
+		// the picked council's tint and the hover/selection passes
 		melbourneFillLayerId,
-		// the picked council's highlight (owner request, PR #86)
+		// the picked council's tint joins the land stack — below the
+		// locality hover/selection passes so those stay readable on it
 		lgasSelectedFillLayer.id,
+		...suburbsHighlightLayers.map((layer) => layer.id),
 		...precinctsLayers.map((layer) => layer.id),
 		...centralCityLayers.map((layer) => layer.id),
 		...(options.detail ? detailRoadLayers.map((layer) => layer.id) : []),

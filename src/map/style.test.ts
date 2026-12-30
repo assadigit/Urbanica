@@ -569,10 +569,11 @@ describe("the Melbourne boundary overlays (boundary-toggle feature)", () => {
 		});
 		const order = style.layers.map((l) => l.id);
 		const at = (id: string) => order.indexOf(id);
-		/* the tint sits with the emphasis fills, under the picked council's
-		   blue so an active selection still reads first */
-		expect(at("suburbs-selected")).toBeLessThan(at("melbourne-boundary-fill"));
+		/* the municipal tint sits beneath the picked council's tint and
+		   the hover/selection passes, so every interactive state reads on
+		   top of it (main's council-fill position, kept by the merge) */
 		expect(at("melbourne-boundary-fill")).toBeLessThan(at("lgas-selected-fill"));
+		expect(at("lgas-selected-fill")).toBeLessThan(at("suburbs-selected"));
 		/* the boundary pair sits above the shopping labels, beneath the
 		   picked council's casing+outline */
 		expect(at("detail-shopping-label")).toBeLessThan(at("melbourne-boundary-casing"));
