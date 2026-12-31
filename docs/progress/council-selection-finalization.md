@@ -99,4 +99,35 @@ socio-economic, measure-tools and bus-toggle merges) and pushed to main.
   post-rebase gates (lint, tsc, vitest, build, e2e) ran again before the
   push, per the CI contract. The CI run and the production check
   (urbanica.urbanica.workers.dev: blue council selection, no leader
-  lines) follow the push in the same session.
+  lines) are recorded below.
+
+## Final status — the push session closed (30 December 2026)
+
+- **Pushed to main** as `eb2ec947` (map) + `fd37064b` (this report,
+  amended with the postscript above). Three rebase cycles were needed —
+  the parallel lanes moved main twice mid-flight (`5a441bcb` →
+  `2df7b817` → `4b6fdff9`); the landed push was a fast-forward, no
+  force anywhere.
+- **CI run #294 (`fd37064b`) fully green**: quality (biome lint, vitest,
+  tsc+vite build, lane-check) and the Cloudflare deploy both succeeded,
+  verified job-by-job via the Actions API.
+- **Production verified live** (urbanica.urbanica.workers.dev): the
+  deployed MapCanvas chunk carries the `lgas-selected-casing` layer, and
+  a real-browser smoke against production passed — the Yarra Ranges
+  pick paints the boundary blue at the council's own vertex
+  (pixel-sampled), the chosen row carries `aria-current`, the
+  feature-state is `selected`, and the `.lga-leader-line` count is 0.
+- **E2E run #273 (the six-project matrix on `fd37064b`)**: Chromium,
+  WebKit and Firefox at desktop and phone sizes all green. The
+  main-content budget job failed at 6257 ms (retry 6053 ms) against the
+  6 s bar — but the breach pre-dates this push (the prior main push, a
+  test-only commit, measured 6656/6469 ms on E2E #272), so it is not a
+  council-selection regression; the drift accumulated from the morning's
+  measure-tools (+7.2 KB gzip) and SEIFA merges. The subsequent
+  map-detail merge (`475974c2`, E2E #280) brought the budget back under
+  the bar at 5746 ms — closed by that round's optimization work.
+- **Later deploys keep the council selection**: the merge's delta touches
+  no council file; `CouncilSelection.tsx` stands on main and `style.ts`
+  still wires the casing/outline layers. The current production bundle
+  (post map-detail, `MapCanvas-Dabv5J0K.js`) still carries
+  `lgas-selected-casing`.
