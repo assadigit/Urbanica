@@ -65,10 +65,13 @@ jobs:
 
   budget:
     name: main-content budget (6 s on the Lighthouse mid-range phone profile)
-    # SPEC quality gate "before release": measured on every main push, not
-    # on PRs, so the number is visible while the fix (suburbs-first data
-    # loading, see docs/progress/A.md) lands without blocking other lanes.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # SPEC quality gate "before release": measured on every main push, and —
+    # since the refactor sprint — also on the release PR (refactor/integration
+    # → main), so a regression is caught before it deploys. Specialist lane
+    # PRs (→ refactor/integration) do not run it. Same test, profile and bar.
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'refactor/integration')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
