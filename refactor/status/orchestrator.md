@@ -1,6 +1,6 @@
 # Urbanica Refactor Sprint — Orchestrator Board
 
-Updated: 2026-12-31T22:10Z (UTC) — orchestrator: Wave 0 PRs reviewed; rulings R8–R16 issued; owner decisions D1–D12 pending
+Updated: 2026-12-31T22:50Z (UTC) — orchestrator: decisions D1–D12 answered; branch protection + diag disable applied; Wave 0 merge path active (awaiting A9 review of #132/#133)
 Integration branch: `refactor/integration` @ `f43580f164d2f78e9f4de6cb45bab2b016f93ba2` (unchanged since sprint setup)
 Board branch: `refactor/o-board`
 Baseline `main`: `7389aeb1b6efc081d31a3ce7e57ab759b09f50ca`
@@ -13,7 +13,7 @@ Release PR: #131 — https://github.com/assadigit/Urbanica/pull/131 (integration
 - [x] A0 Wave 0 foundation implemented: PR #132 (lane-check sprint lanes + self-test, Biome format ratchet, CI steps) and PR #133 (optional budget gate on the release PR) — both green on exact heads.
 - [x] Orchestrator independent review of #132 and #133: PASS (nothing weakened; self-test reproduced; sabotage probe rejected).
 - [ ] A9 review of #132 and #133 (`APPROVED <full-head-sha>` or `CHANGES NEEDED`).
-- [ ] Owner decisions D1–D12 (below).
+- [x] Owner decisions D1–D12 answered (2026-12-31T22:30Z; D10 manual after the Wave 0 release; scanning items moved to the owner's UI checklist — see "Security settings").
 - [ ] Merge #132, then sync/re-check/approve/merge #133 (or close it if D2 declines the gate).
 - [ ] Kit-amendment PR applying the owner's decisions and R8–R16 (docs only), A9-reviewed.
 - [ ] Wave 0 release: re-verify #131 on the integration tip, merge by merge commit, wait for `main` CI + E2E, verify production.
@@ -68,21 +68,30 @@ Release PR: #131 — https://github.com/assadigit/Urbanica/pull/131 (integration
 - **R15 — Cross-agent requests** are answered once, in the routing table below; agents do not need to re-open sessions to receive them.
 - **R16 — Creating READY.** After Wave 0 production verification, the orchestrator adds `refactor/READY` to integration as a single direct commit whose body records the released merge SHA and verification time. This is the one direct push to integration the kit assigns to the orchestrator; every other integration change goes through a PR under R8.
 
-## Owner decisions needed (reply "accept all recommendations" or itemise)
-| # | Decision | Orchestrator recommendation |
+## Owner decisions — ANSWERED 2026-12-31T22:30Z
+| # | Decision | Answer / action taken |
 |---|---|---|
-| D1 | Does the Wave 0 release PR (which now carries code) need A9 approval? (A9 finding 1) | **Yes** — require `APPROVED <head-sha>` on any release PR that carries code. |
-| D2 | Wave 0 quick-win: `refactor/wave0/quick-win.patch` does not exist. Supply it, or waive it? | **Waive.** Move the change to Wave 1 as A1 PR 1 with tests and the budget gate. A1 showed the likely content (MapLibre reaches the entry via `src/map/tileProtocol.ts:22`; entry 429.78 → 156.14 KB gzip) and that it needs A3's `Home.tsx` index deferral to stay under 6 s (6,632 ms alone). Merging #133 first gives that change a pre-merge budget gate. |
-| D3 | Is the MapLibre loading-order change an authorised behaviour-timing change? (A9 finding 4) | **Authorise for Wave 1**, conditional on #133 being merged first and A3's deferral landing before or with A1 PR 1. |
-| D4 | Exact list of "legacy agent folders" A8 may archive (A9 finding 3; `AGENTS.md` says `orchestrator/`, `agents/`, `docs/prompts/` stay as they are). | **Wave 1:** A8 archives only zero-reference items (its Phase A.1) into the existing `docs/archive/`. `agents/`, `orchestrator/`, `docs/prompts/` and `.agent-workflow`/`coordination` stay frozen; moving them is a separate later decision. |
-| D5 | A8: archive layout, and moving the three root packs (A8 requests). | Documents → `docs/archive/`; non-document packs → new `archive/packs/` via `git mv`; confirm the attractions pack is not in active use first. |
-| D6 | Test-count floor: `npm test` uses `--passWithNoTests` with no count assertion (A9 finding 10). | **Approve.** Remove `--passWithNoTests` (A0, `package.json`) and add a floor assertion of 1,514 total / 1,512 passed / 2 skipped (A6) as one Wave 1 PR; the floor is raised, never lowered. |
-| D7 | Visual baseline before READY: there are 0 screenshot assertions, so A9 cannot compare before/after (A9 finding 11). | **Approve as a Wave 0 add-on PR by A6** (owner of `tests/`, `playwright.config.ts`): capture the `docs/UI-UX-LAWS.md` §8 views on all six Playwright projects at the Wave 0 release candidate and commit the snapshots. |
-| D8 | `deploy` runs after `quality` alone; E2E and budget are measured after production has changed (A9 finding 14). | **Approve for A7's first Wave 1 PR:** deploy waits for all quality and browser checks and the budget. |
-| D9 | Repository settings (owner-only): branch protection requiring the R10 checks on `main` and `refactor/integration`; secret scanning + push protection; Dependabot; disable the orphaned `diag` workflow (A9 finding 15; A7 request). | **Enable all four.** Until then every gate is discipline-only. |
-| D10 | Rotate the two GitHub PATs (admin-scoped, pasted into agent prompts; A9/A7/A8 request). | **Rotate after Wave 0 release**, issuing the new token only to the orchestrator and agents that must push. |
-| D11 | A6: add a type-check gate for `tests/` and `scripts/e2e/` (146 errors today; needs A0 + A7 wiring). | **Approve** as an A6 PR after its PR 2; fixing the 146 errors must not weaken existing tests. |
-| D12 | A6: the "six test places" gate visits five; add Ringwood? (product decision) | Owner's call; no recommendation. |
+| D1 | A9 approval on release PRs that carry code | **APPROVED** (owner accepted all five gate items). A9's `APPROVED <full-head-sha>` is required on every release PR that carries code, including the Wave 0 release. |
+| D2 | Wave 0 quick-win patch missing | **WAIVED from Wave 0** — owner delegated the call to the orchestrator ("handle it if you can"). Ruling: executed in Wave 1 as A1 PR 1 with tests and the budget gate in force (#133); the kit's quick-win references are amended out at the kit-amendment PR. |
+| D3 | MapLibre loading-order change | **AUTHORIZED for Wave 1**, conditional on #133 merged first and A3's `Home.tsx` `loadSuburbIndex()` deferral landing before or with A1 PR 1 (routing T2). |
+| D4 | "Legacy agent folders" A8 may archive | **DEFAULT APPLIED (owner may override):** Wave 1 archives zero-reference items only (A8 Phase A.1) into `docs/archive/`; `agents/`, `orchestrator/`, `docs/prompts/`, `.agent-workflow/`, `coordination/` stay frozen. |
+| D5 | A8 archive layout; the three root packs | **DEFAULT APPLIED:** documents → `docs/archive/`; packs → `archive/packs/` via `git mv`, only after A8 files the request confirming the attractions pack is not in active use and the owner approves that specific move. |
+| D6 | Test-count floor | **APPROVED.** A0 removes `--passWithNoTests` from `package.json` (Wave 1 PR); A6 adds the floor assertion 1,514 total / 1,512 passed / 2 skipped (floor may rise, never fall). |
+| D7 | Visual baseline before READY | **APPROVED** as a Wave 0 add-on PR by A6, before the Wave 0 release. |
+| D8 | Deploy waits for all checks | **APPROVED** — A7's first Wave 1 PR: `deploy` needs quality + the three browser jobs + budget. |
+| D9 | Repository security settings | **APPLIED via API on owner authorization (22:35–22:50Z), evidence below** — branch protection on both branches, `diag` disabled. Secret scanning / push protection / Dependabot: not available to the fine-grained PATs (API 404); owner UI checklist below. |
+| D10 | Rotate the two GitHub PATs | **PENDING OWNER (manual), after the Wave 0 release.** |
+| D11 | Type-check gate for `tests/` and `scripts/e2e/` | **APPROVED** as an A6 PR after its PR 2; the 146 errors are fixed without weakening tests. |
+| D12 | Ringwood as sixth test place | **APPROVED — add Ringwood** (A6, Wave 1; documentation corrected to match). |
+
+## Security settings (D9) — applied and pending, 2026-12-31T22:50Z
+**Applied by the orchestrator via API (owner-authorized), verified by read-back:**
+- Branch protection on `main`: required checks = the four R10 PR checks; pull request required (0 approvals — the single-account approval protocol is A9's comment); force pushes and deletions blocked; admins included. Release = PR merge with green checks; nobody pushes to `main` directly.
+- Branch protection on `refactor/integration`: same four required checks; admins NOT enforced, so the orchestrator's single direct `refactor/READY` commit (R16) stays possible.
+- The budget job is deliberately NOT a required context: it runs only on the release PR (after #133) and on `main` pushes; requiring it would block every other PR to `main`.
+- Orphaned `diag` workflow (id 471504961): `state: disabled_manually`.
+
+**Owner UI checklist (the fine-grained PATs cannot change these; two minutes at Settings → Code security and analysis):** enable **Secret scanning**, **Push protection**, and **Dependabot security updates** (all three confirmed currently disabled via the alerts APIs). Also rotate the two PATs after the Wave 0 release (D10): GitHub → Settings → Developer settings → Fine-grained tokens.
 
 ## Cross-agent request routing (answers are final once the owner settles D1–D12)
 | # | From → to | Request | Routing |
@@ -101,7 +110,7 @@ Release PR: #131 — https://github.com/assadigit/Urbanica/pull/131 (integration
 | T12 | A8 → orchestrator | Where pre-READY finalization reports go | R14. |
 
 ## Path to READY (order of operations)
-1. **Owner:** settle D1–D12.
+1. ~~**Owner:** settle D1–D12.~~ **DONE 2026-12-31T22:30Z — answers recorded in the decisions table above.**
 2. **A9 (new session):** review #132 and #133 on their current heads.
 3. **Orchestrator:** merge #132 by merge commit after `APPROVED 3452df9795604500f396be08f337c67fb0019d5c`.
 4. **A0 (short session):** merge integration into `refactor/a0-budget-release-pr`, push, let checks run.
@@ -113,8 +122,8 @@ Release PR: #131 — https://github.com/assadigit/Urbanica/pull/131 (integration
 
 ## Current blockers / cautions
 - **Blocker:** #132 and #133 cannot merge until A9 reviews them (R8). A9's session has ended; a new A9 session is required.
-- **Blocker:** owner decisions D1–D12 gate the kit amendments and the launch prompts.
-- **Risk:** `main` is unprotected (D9). Nothing on GitHub prevents a direct push or a premature merge.
+- Owner decisions are answered (above). Remaining manual owner actions: the UI checklist in "Security settings" (three toggles) and PAT rotation after the Wave 0 release (D10).
+- Branch protection is active on `main` and `refactor/integration` (D9 applied). Residual: `refactor/o-board` stays unprotected by design (the orchestrator pushes it directly).
 - **Risk:** integration advances on every merge; every other open PR then needs a sync commit and fresh checks (R11). Keep lane PRs small and sequential.
 - **Credentials:** the Cloudflare API token is invalid (not gating). Both GitHub PATs are owner-admin (D10).
 - **Hygiene (A7, after READY):** the `diag` workflow (id 471504961) is registered without a file.
@@ -142,3 +151,4 @@ Release PR: #131 — https://github.com/assadigit/Urbanica/pull/131 (integration
 - 2026-12-31T20:35Z — R1–R7 issued; audit recorded; #131 held open as the Wave 0 release PR (R3).
 - 2026-12-31T20:37Z — R1 amended (`-status`/`-recon` accepted; `o-board` orchestrator-only). A2 and A4 reconnaissance verified.
 - 2026-12-31T22:10Z — A0 PRs #132/#133 reviewed (PASS); A9's 16 findings on #131 adopted; R8–R16 issued; D1–D12 and routing T1–T12 published; path to READY defined. Handoff report: `coordination/reports/2026-12-31-glm-54-max-orchestrator-handoff.md`.
+- 2026-12-31T22:50Z — Owner answered D1–D12: all five gate items approved (D1, D6, D7, D8, D11); D2/D3 delegated to the orchestrator → quick-win waived from Wave 0, A1 PR 1 in Wave 1 with the T2 prerequisite; D4/D5 defaults applied (owner may override); D12 Ringwood approved. On owner authorization: branch protection applied to `main` (four required checks, PR required, admins enforced) and `refactor/integration` (same checks, READY exception), `diag` workflow disabled; secret scanning / push protection / Dependabot moved to the owner's UI checklist (API unavailable to fine-grained PATs). Wave 0 merge path active — awaiting A9 review of #132/#133.
