@@ -33,7 +33,10 @@ describe("icon registry", () => {
 		   read by a render call, none is spare. Cap raised 45 → 48 in the
 		   round's release merge (46 keys at the merge); the intent of the
 		   cap is a small bundle, not a literal (the same ruling that raised
-		   it 16 → 20 in the map-detail round). */
-		expect(Object.keys(registry).length).toBeLessThanOrEqual(48);
+		   it 16 → 20 in the map-detail round). Cap raised 48 → 59 in
+		   REQUEST 2 (31 December 2026): the eleven Round 4 search kinds
+		   (cheap eats … government service) each name a glyph, two of them
+		   reusing glyphs already in the bundle. */
+		expect(Object.keys(registry).length).toBeLessThanOrEqual(59);
 	});
 });

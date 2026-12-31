@@ -217,6 +217,17 @@ describe("kindIconName", () => {
 		expect(kindIconName("op_shop")).toBe("kindOpShop");
 		expect(kindIconName("chemist")).toBe("kindChemist");
 		expect(kindIconName("fruit_veg")).toBe("kindFruitVeg");
+		expect(kindIconName("cheap_eats")).toBe("kindCheapEats");
+		expect(kindIconName("middle_eastern_grocer")).toBe("kindMiddleEasternGrocer");
+		expect(kindIconName("iranian_grocer")).toBe("kindIranianGrocer");
+		expect(kindIconName("printing")).toBe("kindPrinting");
+		expect(kindIconName("bicycle_shop")).toBe("kindBicycleShop");
+		expect(kindIconName("medical_centre")).toBe("kindMedicalCentre");
+		expect(kindIconName("bank")).toBe("kindBank");
+		expect(kindIconName("community_centre")).toBe("kindCommunityCentre");
+		expect(kindIconName("budget_gym")).toBe("kindBudgetGym");
+		expect(kindIconName("aquatic_centre")).toBe("kindAquaticCentre");
+		expect(kindIconName("government_service")).toBe("kindGovernmentService");
 		expect(kindIconName("hospital")).toBe("kindHospital");
 		expect(kindIconName("library")).toBe("kindLibrary");
 		expect(kindIconName("stadium")).toBe("kindStadium");
@@ -261,9 +272,9 @@ describe("brandIconUrl", () => {
 		expect(brandIconUrl(place("supermarket", "Coles Express", "Coles Express"))).toBe("/brand-icons/coles-express.png");
 	});
 
-	it("isShoppingKind marks the six shopping kinds", () => {
-		for (const kind of ["market", "fruit_veg", "discount_chain", "op_shop", "chemist", "supermarket"]) expect(isShoppingKind(kind)).toBe(true);
-		for (const kind of ["station", "street", "park", "water"]) expect(isShoppingKind(kind)).toBe(false);
+	it("isShoppingKind marks the eleven shopping kinds", () => {
+		for (const kind of ["market", "fruit_veg", "discount_chain", "op_shop", "chemist", "supermarket", "cheap_eats", "middle_eastern_grocer", "iranian_grocer", "printing", "bicycle_shop"]) expect(isShoppingKind(kind)).toBe(true);
+		for (const kind of ["station", "street", "park", "water", "medical_centre", "bank", "government_service"]) expect(isShoppingKind(kind)).toBe(false);
 	});
 });
 

@@ -1,13 +1,18 @@
 // Build public/data/search-index.json: the searchable index of every named
 // feature on the Urbanica map — streets, shops, stops, landmarks, parks and
-// water (the search-everything round).
+// water (the search-everything round), plus the Round 4 newcomer places:
+// the grown shopping index (cheap eats, the grocers, printing, bicycle
+// shops), the everyday services index and the curated newcomer directory
+// (REQUEST 2, ruled 31 December 2026).
 // Repeatable: all knobs in config/city.json. Run: node scripts/data/build-search-index.mjs
 // Flags: --bus-stops  include bus stops (kind bus_stop) with the other stops;
 //                      also on when config search.includeBusStops is true.
 //
 // Pipeline: detail tiles (public/data/detail, OpenStreetMap via the Protomaps
-//           daily build, ODbL) + the Vicmap geography products (CC BY 4.0:
-//           parks.geojson, water.geojson, suburbs.geojson)
+//           daily build, ODbL) + shopping.json + services.json +
+//           newcomer.json (the indexes the map's layers draw) + the Vicmap
+//           geography products (CC BY 4.0: parks.geojson, water.geojson,
+//           suburbs.geojson)
 //           -> streets: per tile the longest labelled way of every name (the
 //              kinds the map labels: freeway, arterial, street — lanes and
 //              footpaths are never labelled, so their names stay out), the
@@ -41,7 +46,11 @@ import { VectorTile } from "@mapbox/vector-tile";
 import Pbf from "pbf";
 import { CONFIG, ROOT, log, pointInPolygons, readJson, writeJson } from "./lib/shared.mjs";
 
-const fixture = readJson("public/data/detail.json").fixture === true;
+// The release build never writes a `fixture` flag (the §14 defect REQUEST 2
+// heals): the metropolitan set is the one with more than 1,000 tiles, the
+// same test data.test.mjs's other full-set gates use. The committed fixture
+// (24 tiles) is the small set.
+const fixture = !(readJson("public/data/detail.json").tiles > 1000);
 const includeBusStops = process.argv.includes("--bus-stops") || CONFIG.search.includeBusStops;
 
 /** The kinds of the index, in order (CONTRACTS-DETAIL §14): streets, stops, shopping, landmarks, park, water. */
@@ -59,6 +68,20 @@ const KINDS = [
   "op_shop",
   "chemist",
   "fruit_veg",
+  // the Round 4 newcomer retail kinds (shopping.json categories, REQUEST 2)
+  "cheap_eats",
+  "middle_eastern_grocer",
+  "iranian_grocer",
+  "printing",
+  "bicycle_shop",
+  // the everyday services (services.json) and the curated newcomer
+  // directory's government centres (newcomer.json)
+  "medical_centre",
+  "bank",
+  "community_centre",
+  "budget_gym",
+  "aquatic_centre",
+  "government_service",
   "hospital",
   "library",
   "stadium",
@@ -105,7 +128,11 @@ const LANE_KIND_DETAILS = new Set(["service", "alley", "laneway", "parking_aisle
 /** The pois `kind` (contract §1–§2) that pass into the index unchanged. */
 const POI_KIND_PASSTHROUGH = new Set([
   "station", "tram_stop", "taxi",
-  ...KINDS.filter((kind) => !["river", "canal", "basin", "water", "park", "taxi_rank", "bus_stop", "supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg"].includes(kind)),
+  // shopping, service and newcomer kinds are excluded: their entries come
+  // from shopping.json / services.json / newcomer.json below, never from
+  // the raw tile kinds (the tiles carry bank/community_centre/fast_food
+  // pois too — reading both would double-count the same places)
+  ...KINDS.filter((kind) => !["river", "canal", "basin", "water", "park", "taxi_rank", "bus_stop", "supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg", "cheap_eats", "middle_eastern_grocer", "iranian_grocer", "printing", "bicycle_shop", "medical_centre", "bank", "community_centre", "budget_gym", "aquatic_centre", "government_service"].includes(kind)),
 ]);
 /** The round's pois shop kinds are NOT read from the tiles: the affordable-shopping layer draws shopping.json (contract §2), so the index reads that file — see the shopping block below. */
 
@@ -353,22 +380,73 @@ const SHOPPING_CATEGORY_KIND = {
   "other supermarket chain": "supermarket",
   "discount supermarket": "supermarket",
   "ethnic supermarket": "supermarket",
-  "wholesale club": "supermarket",
+  // Costco is the contract §14 example of a discount_chain entry; the
+  // wholesale clubs are discount stores, not supermarkets
+  "wholesale club": "discount_chain",
   "discount pharmacy": "chemist",
   "fruit and vegetable shop": "fruit_veg",
   market: "market",
   "op shop / second-hand": "op_shop",
   "discount department store": "discount_chain",
   "discount variety store": "discount_chain",
+  // the Round 4 newcomer retail categories (REQUEST 1's port, folded into
+  // search by REQUEST 2)
+  "cheap eats": "cheap_eats",
+  "middle eastern grocer": "middle_eastern_grocer",
+  "iranian grocer": "iranian_grocer",
+  printing: "printing",
+  "bicycle shop": "bicycle_shop",
 };
 {
   const index = readJson("public/data/shopping.json");
   for (const store of index.stores) {
     const kind = SHOPPING_CATEGORY_KIND[store.category];
-    if (!kind) continue; // an uncategorized place is not on the map's shopping layer
+    // an unmapped category must fail loudly, never silently drop a whole
+    // class of places from search (the REQUEST-2 defect class)
+    if (!kind) throw new Error(`shopping.json category "${store.category}" has no search kind — add it to SHOPPING_CATEGORY_KIND and KINDS`);
     seePlace(kind, store.name, store.lng, store.lat, store.chain || undefined);
   }
   log(`shopping.json places: ${index.stores.length}`);
+}
+
+// ---- everyday services: services.json (the layer the map draws) --------------
+// Medical centres, banks, community centres, budget gyms and aquatic
+// centres (REQUEST 1's services index, folded into search by REQUEST 2).
+const SERVICES_CATEGORY_KIND = {
+  "medical centre": "medical_centre",
+  bank: "bank",
+  "community centre": "community_centre",
+  "budget gym": "budget_gym",
+  "aquatic centre": "aquatic_centre",
+};
+{
+  const index = readJson("public/data/services.json");
+  for (const place of index.places) {
+    const kind = SERVICES_CATEGORY_KIND[place.category];
+    if (!kind) throw new Error(`services.json category "${place.category}" has no search kind — add it to SERVICES_CATEGORY_KIND and KINDS`);
+    seePlace(kind, place.name, place.lng, place.lat);
+  }
+  log(`services.json places: ${index.places.length}`);
+}
+
+// ---- curated newcomer places: newcomer.json -----------------------------------
+// The 27 curated Iranian groceries and 19 government service centres. The
+// Iranian groceries also join shopping.json as pinned iranian_grocer
+// entries from the same config array, so seePlace's kind+name+cell dedup
+// collapses the pair into one entry; the government centres exist only
+// here.
+const NEWCOMER_CATEGORY_KIND = {
+  "iranian grocer": "iranian_grocer",
+  "government service centre": "government_service",
+};
+{
+  const index = readJson("public/data/newcomer.json");
+  for (const place of index.places) {
+    const kind = NEWCOMER_CATEGORY_KIND[place.category];
+    if (!kind) throw new Error(`newcomer.json category "${place.category}" has no search kind — add it to NEWCOMER_CATEGORY_KIND and KINDS`);
+    seePlace(kind, place.name, place.lng, place.lat);
+  }
+  log(`newcomer.json places: ${index.places.length}`);
 }
 
 // ---- streets: one entry per name, anchored at the top cluster ----------------
@@ -550,8 +628,8 @@ const out = writeJson("public/data/search-index.json", {
   generated: new Date().toISOString(),
   source: {
     id: "urbanica-search-index",
-    title: "Searchable index of every named feature on the Urbanica map — streets, shops, stops, landmarks, parks and water — derived from the detail tile set, parks and water geography products",
-    derivedFrom: ["public/data/detail", "public/data/parks.geojson", "public/data/water.geojson", "public/data/suburbs.geojson"],
+    title: "Searchable index of every named feature on the Urbanica map — streets, shops, stops, landmarks, parks and water, plus the newcomer retail, everyday services and curated newcomer places — derived from the detail tile set, the shopping, services and newcomer indexes, and the parks and water geography products",
+    derivedFrom: ["public/data/detail", "public/data/shopping.json", "public/data/services.json", "public/data/newcomer.json", "public/data/parks.geojson", "public/data/water.geojson", "public/data/suburbs.geojson"],
     licence: "ODbL 1.0 (OpenStreetMap contributors) and Vicmap (parks, water, localities)",
   },
   kinds: KINDS,
