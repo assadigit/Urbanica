@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T15:09:23.591Z",
+ "generated": "2026-12-31T18:49:44.849Z",
  "categories": [
   "bicycle shop",
   "cheap eats",
@@ -1928,6 +1928,16 @@
    "lng": 145.11943,
    "lat": -37.92845,
    "suburb": "CLAYTON",
+   "pinned": false
+  },
+  {
+   "category": "op shop / second-hand",
+   "chain": null,
+   "name": "All Saints Anglican Op Shop",
+   "kind": "gift",
+   "lng": 145.35656,
+   "lat": -37.90878,
+   "suburb": "BELGRAVE",
    "pinned": false
   },
   {
@@ -8678,16 +8688,6 @@
    "lng": 145.21219,
    "lat": -37.95423,
    "suburb": "DANDENONG NORTH",
-   "pinned": false
-  },
-  {
-   "category": "op shop / second-hand",
-   "chain": null,
-   "name": "Chop Shoppe",
-   "kind": "clothes",
-   "lng": 144.99856,
-   "lat": -37.77229,
-   "suburb": "NORTHCOTE",
    "pinned": false
   },
   {
@@ -38231,6 +38231,16 @@
    "pinned": false
   },
   {
+   "category": "op shop / second-hand",
+   "chain": "RSPCA",
+   "name": "RSPCA Shop",
+   "kind": "pet",
+   "lng": 145.13407,
+   "lat": -37.85166,
+   "suburb": "BURWOOD EAST",
+   "pinned": false
+  },
+  {
    "category": "cheap eats",
    "chain": null,
    "name": "Rubens",
@@ -46858,16 +46868,6 @@
    "lng": 145.07796,
    "lat": -37.86308,
    "suburb": "ASHBURTON",
-   "pinned": false
-  },
-  {
-   "category": "op shop / second-hand",
-   "chain": null,
-   "name": "Top Shop",
-   "kind": "convenience",
-   "lng": 145.31514,
-   "lat": -38.036,
-   "suburb": "NARRE WARREN",
    "pinned": false
   },
   {
