@@ -2,7 +2,8 @@
  * The GIS toolkit (docs/features/toolkit/SPEC.md §3–§4): the bottom-centre
  * floating bar — the coordinate readout, the scale bar, the tool buttons —
  * and the bridge between the toolkit's tools and the map, in the
- * MeasureTools pattern: MapLibre's click (taps), the window capture-phase
+ * MeasureTools pattern: canvas pointer taps (../measure/tap — MapLibre's
+ * click drops any tap that drifts ≥3 px), the window capture-phase
  * keyboard, the double-click zoom, the crosshair cursor (the shared
  * `is-measuring` container class) and the pointer-tool coordination with
  * the measure store (§3.2). The corridor and profile drawings render in
@@ -17,6 +18,7 @@ import type { LngLat } from "../map/geometry";
 import { useOverlayUpdate } from "../map/overlay";
 import { hitRadius, nearestPoint, type ScreenPoint } from "../measure/layout";
 import { useMeasure } from "../measure/store";
+import { attachMapTap } from "../measure/tap";
 import { formatCircleLabel } from "../measure/format";
 import { corridorRing } from "./corridor";
 import { CorridorTool, describeCorridor } from "./CorridorTool";
@@ -300,6 +302,7 @@ export default function MapToolkit(props: MapToolkitProps) {
 	// a measure tool activating takes the pointer back: the toolkit's tool
 	// deactivates, its drawing stays (§3.2)
 	const measureTool = useMeasure((s) => s.activeTool);
+	const open = useToolkit((s) => s.open);
 	const activeTool = useToolkit((s) => s.activeTool);
 	const announcement = useToolkit((s) => s.announcement);
 	const exportOpen = useToolkit((s) => s.exportOpen);
@@ -339,19 +342,13 @@ export default function MapToolkit(props: MapToolkitProps) {
 		};
 	}, [map]);
 
-	// taps: MapLibre's click already ignores drags and fires for touch too
+	// taps: our own pointer tap detection (../measure/tap), not MapLibre's
+	// click — that drops any tap drifting ≥3 px, which is most real
+	// finger/trackpad taps, so no point was ever added. A drift over the
+	// tap threshold is still a pan and adds nothing.
 	useEffect(() => {
 		if (!map || !tap || !activeTool) return;
-		const onClick = (event: {
-			point: ScreenPoint;
-			lngLat: { lng: number; lat: number };
-		}): void => {
-			tap(event.point, [event.lngLat.lng, event.lngLat.lat]);
-		};
-		map.on("click", onClick);
-		return () => {
-			map.off("click", onClick);
-		};
+		return attachMapTap(map, tap);
 	}, [map, tap, activeTool]);
 
 	// double-click zoom is off while a tool is active; restored after.
@@ -492,6 +489,15 @@ export default function MapToolkit(props: MapToolkitProps) {
 		state.announce(tk("tk.announceCleared"));
 	};
 
+	/** The compact "Tools" button / the bar's hide control. */
+	const setOpen = (next: boolean) => (): void => {
+		const state = useToolkit.getState();
+		state.setOpen(next);
+		state.announce(
+			tk(next ? "tk.announceToolsShown" : "tk.announceToolsHidden"),
+		);
+	};
+
 	/* ---- the export actions (§4.3): one-shot, never toggles ------------- */
 
 	const gatherScene = async (): Promise<
@@ -562,14 +568,25 @@ export default function MapToolkit(props: MapToolkitProps) {
 				<p className="toolkit-print-line" ref={printLine} />
 				<p className="toolkit-print-credits" ref={printCredits} />
 			</div>
-			<div className="toolkit-stack">
-				{activeTool === "corridor" ? (
+			<div className={`toolkit-stack${open ? "" : " is-closed"}`}>
+				{!open ? (
+					/* hidden by default: one compact button, nothing else */
+					<button
+						type="button"
+						className="toolkit-open-button"
+						aria-expanded={false}
+						onClick={setOpen(true)}
+					>
+						{tk("tk.tools")}
+					</button>
+				) : null}
+				{open && activeTool === "corridor" ? (
 					<CorridorTool onTurnOff={turnOff} />
 				) : null}
-				{activeTool === "profile" ? (
+				{open && activeTool === "profile" ? (
 					<ElevationCard onTurnOff={turnOff} />
 				) : null}
-				{exportOpen ? (
+				{open && exportOpen ? (
 					<section
 						className="toolkit-card"
 						aria-label={tk("tk.export")}
@@ -598,6 +615,7 @@ export default function MapToolkit(props: MapToolkitProps) {
 						</div>
 					</section>
 				) : null}
+				{open ? (
 				<fieldset className="toolkit-bar">
 					<legend className="toolkit-legend">{tk("tk.legend")}</legend>
 					<CoordinateReadout />
@@ -636,8 +654,19 @@ export default function MapToolkit(props: MapToolkitProps) {
 						>
 							<ExportGlyph />
 						</button>
+						<button
+							type="button"
+							className="toolkit-button toolkit-hide-button"
+							aria-expanded={true}
+							aria-label={tk("tk.hideTools")}
+							title={tk("tk.hideTools")}
+							onClick={setOpen(false)}
+						>
+							<span aria-hidden="true">×</span>
+						</button>
 					</div>
 				</fieldset>
+				) : null}
 			</div>
 			<div className="toolkit-live" role="status" aria-live="polite">
 				{announcement ? (

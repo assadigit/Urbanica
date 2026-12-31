@@ -42,16 +42,58 @@
 	pointer-events: none;
 }
 
+/* Hidden by default: the stack holds only the compact "Tools" button,
+   so it needs none of the open bar's legend clearance cap. */
+.toolkit-stack.is-closed {
+	max-inline-size: calc(100% - 24px);
+}
+
+/* The one compact button shown on a fresh load: plain word, one line,
+   never wraps, no horizontal scroll at any width. */
+.toolkit-open-button {
+	min-block-size: 44px;
+	padding-inline: 18px;
+	border: 1px solid var(--u-border);
+	border-radius: 999px;
+	background-color: var(--u-panel);
+	box-shadow: var(--u-shadow);
+	color: var(--u-text);
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+.toolkit-open-button:hover {
+	background-color: #ffffff;
+	border-color: var(--u-accent);
+}
+
+.toolkit-open-button:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: 2px;
+}
+
+/* The bar's hide control: the × that returns to just the Tools button. */
+.toolkit-hide-button {
+	font-size: 20px;
+	line-height: 1;
+	color: var(--u-label);
+}
+
 /* The bar: centred, floating, one row on desktop. */
 .toolkit-bar {
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
 	justify-content: center;
-	column-gap: 14px;
+	/* tight enough that readout + scale + four buttons (incl. Hide) stay
+	   on one row at 1280px within the legend-clearance cap below */
+	column-gap: 8px;
 	row-gap: 6px;
 	margin: 0;
-	padding: 6px 12px;
+	padding: 6px 10px;
 	border: 1px solid var(--u-border);
 	border-radius: 12px;
 	background-color: var(--u-panel);

@@ -36,6 +36,7 @@ vi.mock("./profile", async (importOriginal) => {
 
 const reset = (): void => {
 	useToolkit.setState({
+		open: true,
 		activeTool: null,
 		coordinateFormat: "dd",
 		corridor: null,

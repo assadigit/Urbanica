@@ -54,6 +54,14 @@ const isWidth = (value: number): value is (typeof CORRIDOR_WIDTHS_M)[number] =>
 	(CORRIDOR_WIDTHS_M as readonly number[]).includes(value);
 
 export type ToolkitState = {
+	/**
+	 * The toolkit bar is showing. Hidden by default (owner request,
+	 * 2026-12-31): the GIS tools are a technical, optional extra, so a
+	 * fresh load shows only the compact "Tools" button. Memory only like
+	 * the rest of this store — nothing is persisted, so no stored state
+	 * can force it open on a fresh load.
+	 */
+	open: boolean;
 	/** The toolkit tool that receives taps, or null when none does. */
 	activeTool: ToolkitTool | null;
 	coordinateFormat: CoordinateFormat;
@@ -66,6 +74,12 @@ export type ToolkitState = {
 	announcement: Announcement | null;
 
 	setFormat: (format: CoordinateFormat) => void;
+	/**
+	 * Show or hide the bar. Hiding releases the pointer (the active tool
+	 * deactivates, its drawing stays — the circles rule) and closes the
+	 * export card, so nothing toolkit-shaped owns taps while hidden.
+	 */
+	setOpen: (open: boolean) => void;
 	/** A toolbar press: turns the tool off if it is active, otherwise activates it (§3.2). */
 	toggleTool: (tool: ToolkitTool) => void;
 	/** What a measure tool activating does: release the pointer, keep the drawings. */
@@ -113,6 +127,7 @@ export const useToolkit = create<ToolkitState>()((set, get) => {
 	};
 
 	return {
+		open: false,
 		activeTool: null,
 		coordinateFormat: "dd",
 		corridor: null,
@@ -121,6 +136,13 @@ export const useToolkit = create<ToolkitState>()((set, get) => {
 		announcement: null,
 
 		setFormat: (format) => set({ coordinateFormat: format }),
+
+		setOpen: (open) =>
+			set(
+				open
+					? { open: true }
+					: { open: false, activeTool: null, exportOpen: false },
+			),
 
 		toggleTool: (tool) => {
 			const state = get();
@@ -131,6 +153,7 @@ export const useToolkit = create<ToolkitState>()((set, get) => {
 			// §3.2: a toolkit tool takes the pointer from any active measure tool.
 			useMeasure.getState().turnOff();
 			set({
+				open: true,
 				activeTool: tool,
 				exportOpen: false,
 				corridor:
@@ -235,7 +258,8 @@ export const useToolkit = create<ToolkitState>()((set, get) => {
 			});
 		},
 
-		setExportOpen: (open) => set({ exportOpen: open }),
+		setExportOpen: (open) =>
+			set(open ? { exportOpen: true, open: true } : { exportOpen: false }),
 
 		announce: (text) =>
 			set({ announcement: { id: (get().announcement?.id ?? 0) + 1, text } }),

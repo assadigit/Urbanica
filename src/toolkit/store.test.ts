@@ -8,6 +8,7 @@ import {
 
 const reset = (): void => {
 	useToolkit.setState({
+		open: false,
 		activeTool: null,
 		coordinateFormat: "dd",
 		corridor: null,
@@ -195,5 +196,32 @@ describe("useToolkit — the coordinate format", () => {
 		expect(useToolkit.getState().coordinateFormat).toBe("dd");
 		useToolkit.getState().setFormat("mga");
 		expect(useToolkit.getState().coordinateFormat).toBe("mga");
+	});
+});
+
+describe("useToolkit — hidden by default (owner request, 2026-12-31)", () => {
+	it("the initial state is closed, so a fresh load shows no toolkit", () => {
+		expect(useToolkit.getInitialState().open).toBe(false);
+	});
+
+	it("setOpen(false) deactivates the tool, closes export, keeps drawings", () => {
+		useToolkit.getState().setOpen(true);
+		useToolkit.getState().toggleTool("profile");
+		useToolkit.getState().addPoint([144.9, -37.8]);
+		useToolkit.getState().setExportOpen(true);
+		useToolkit.getState().setOpen(false);
+		const state = useToolkit.getState();
+		expect(state.open).toBe(false);
+		expect(state.activeTool).toBeNull();
+		expect(state.exportOpen).toBe(false);
+		expect(state.profile?.points).toHaveLength(1);
+	});
+
+	it("activating a tool or opening export implies the bar is showing", () => {
+		useToolkit.getState().toggleTool("corridor");
+		expect(useToolkit.getState().open).toBe(true);
+		useToolkit.getState().setOpen(false);
+		useToolkit.getState().setExportOpen(true);
+		expect(useToolkit.getState().open).toBe(true);
 	});
 });

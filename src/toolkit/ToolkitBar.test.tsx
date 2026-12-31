@@ -28,6 +28,7 @@ vi.mock("react-map-gl/maplibre", () => ({
 
 const reset = (): void => {
 	useToolkit.setState({
+		open: true,
 		activeTool: null,
 		coordinateFormat: "dd",
 		corridor: null,
@@ -444,5 +445,69 @@ describe("the export card (§4.3)", () => {
 			document.querySelector(".toolkit-print-credits")?.textContent,
 		).toContain("Map data © OpenStreetMap contributors");
 		print.mockRestore();
+	});
+});
+
+describe("hidden by default (owner request, 2026-12-31)", () => {
+	it("a fresh load shows only the compact Tools button: no bar, no options", () => {
+		useToolkit.setState({ open: false });
+		render(<MapToolkit credits="" suburbs={null} />);
+		expect(document.querySelector("fieldset.toolkit-bar")).toBeNull();
+		expect(screen.queryByRole("button", { name: "Corridor buffer" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Elevation profile" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Export map" })).toBeNull();
+		const tools = screen.getByRole("button", { name: "Tools" });
+		expect(tools.getAttribute("aria-expanded")).toBe("false");
+	});
+
+	it("Tools opens the full bar; Hide tools returns to just the button", () => {
+		useToolkit.setState({ open: false });
+		render(<MapToolkit credits="" suburbs={null} />);
+		fireEvent.click(screen.getByRole("button", { name: "Tools" }));
+		expect(document.querySelector("fieldset.toolkit-bar")).not.toBeNull();
+		expect(corridorButton()).not.toBeNull();
+		fireEvent.click(screen.getByRole("button", { name: "Hide tools" }));
+		expect(document.querySelector("fieldset.toolkit-bar")).toBeNull();
+		expect(screen.getByRole("button", { name: "Tools" })).not.toBeNull();
+	});
+
+	it("hiding while a tool is active releases the pointer and keeps the drawing", () => {
+		render(<MapToolkit credits="" suburbs={null} />);
+		fireEvent.click(
+			screen.getByRole("button", { name: "Elevation profile" }),
+		);
+		clickAt(map, 300, 300);
+		clickAt(map, 500, 300);
+		expect(useToolkit.getState().profile?.points).toHaveLength(2);
+		fireEvent.click(screen.getByRole("button", { name: "Hide tools" }));
+		const state = useToolkit.getState();
+		expect(state.open).toBe(false);
+		expect(state.activeTool).toBeNull();
+		expect(state.profile?.points).toHaveLength(2);
+		// taps belong to the map again while hidden
+		clickAt(map, 600, 400);
+		expect(useToolkit.getState().profile?.points).toHaveLength(2);
+		// reopening and re-activating resumes the same line
+		fireEvent.click(screen.getByRole("button", { name: "Tools" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Elevation profile" }),
+		);
+		expect(useToolkit.getState().profile?.points).toHaveLength(2);
+	});
+
+	it("a tap that drifts a few px still adds a point (the elevation bug)", () => {
+		render(<MapToolkit credits="" suburbs={null} />);
+		fireEvent.click(
+			screen.getByRole("button", { name: "Elevation profile" }),
+		);
+		// 6 px diagonal drift ≈ 8.5 px: MapLibre's click (3 px tolerance)
+		// dropped this; a real finger/trackpad tap drifts this much
+		clickAt(map, 300, 300, 6);
+		expect(useToolkit.getState().profile?.points).toHaveLength(1);
+		clickAt(map, 500, 300, 6);
+		expect(useToolkit.getState().profile?.points).toHaveLength(2);
+		// a long drift is a pan, not a tap: no point
+		clickAt(map, 600, 400, 30);
+		expect(useToolkit.getState().profile?.points).toHaveLength(2);
 	});
 });

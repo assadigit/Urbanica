@@ -11,6 +11,12 @@
 export const toolkitStrings = {
 	/* ---- the bar (§3) ---- */
 	"tk.legend": "Map toolkit",
+	/* hidden by default: the compact button that opens the bar, and the
+	   hide control inside it (plain words, one line) */
+	"tk.tools": "Tools",
+	"tk.hideTools": "Hide tools",
+	"tk.announceToolsShown": "Map tools shown",
+	"tk.announceToolsHidden": "Map tools hidden",
 	"tk.formatDd": "Decimal degrees",
 	"tk.formatMga": "MGA94 grid coordinates",
 	"tk.mgaTitle": "MGA94 zone 55 (GDA94)",
