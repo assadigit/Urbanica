@@ -129,16 +129,16 @@ Run `git fetch --prune`, then for each open pull request confirm it does not cha
 
 ## 8. Done when
 
-- [ ] The bar floats bottom-centre on desktop and above the sheet on phones, never covering the sheet, legend, zoom buttons or attribution, and hides while the phone sheet is expanded.
-- [ ] The readout follows the cursor on desktop and the centre on phones, toggles DD ↔ MGA94, and the MGA values match §6 within 1 m.
-- [ ] The scale bar always shows a 1-2-5 distance with a 56–140 px bar, correct after zoom, pan and fly-to.
-- [ ] Every drawn segment label carries a bearing; a meridian line reads exactly `0° N` / `180° S`.
-- [ ] A 1 km + 100 m corridor's area is within §6's range; width keys and select work; Esc and × leave nothing behind; the ring survives switching tools.
-- [ ] PNG and SVG downloads carry the map, every visible label, the drawings, and a footer with title, date, RF, coordinates and credits; the filename matches the pattern.
-- [ ] Print hides the chrome and keeps the footer block; verified by hand at both viewports.
-- [ ] An elevation line draws a profile with stats and attribution, or the honest unavailable message — never a hang, never an error.
-- [ ] No tool ever selects, hovers or moves the camera; one pointer tool at a time across measure and toolkit.
-- [ ] All existing tests pass unchanged (measure test files may only gain cases); no new dependency; ≤20 KB gzip added; reduced motion honoured.
+- [x] The bar floats bottom-centre on desktop and above the sheet on phones, never covering the sheet, legend, zoom buttons or attribution, and hides while the phone sheet is expanded.
+- [x] The readout follows the cursor on desktop and the centre on phones, toggles DD ↔ MGA94, and the MGA values match §6 within 1 m.
+- [x] The scale bar always shows a 1-2-5 distance with a 56–140 px bar, correct after zoom, pan and fly-to.
+- [x] Every drawn segment label carries a bearing; a meridian line reads exactly `0° N` / `180° S`.
+- [x] A 1 km + 100 m corridor's area is within §6's range; width keys and select work; Esc and × leave nothing behind; the ring survives switching tools.
+- [x] PNG and SVG downloads carry the map, every visible label, the drawings, and a footer with title, date, RF, coordinates and credits; the filename matches the pattern.
+- [x] Print hides the chrome and keeps the footer block; verified by hand at both viewports.
+- [x] An elevation line draws a profile with stats and attribution, or the honest unavailable message — never a hang, never an error.
+- [x] No tool ever selects, hovers or moves the camera; one pointer tool at a time across measure and toolkit.
+- [x] All existing tests pass unchanged (measure test files may only gain cases); no new dependency; ≤20 KB gzip added; reduced motion honoured.
 
 ## 9. Known limits
 
