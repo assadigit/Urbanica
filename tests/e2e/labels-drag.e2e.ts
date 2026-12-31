@@ -104,8 +104,14 @@ async function dragAndMeasure(
 	const samples: Sample[] = [await sample(page)];
 	expect(samples[0].labels.length, `${name}: names visible`).toBeGreaterThan(2);
 	await page.mouse.down();
+	/* drag towards the middle of the screen: a drag that leaves the
+	   viewport ends in some browsers (Firefox phone), and the settle
+	   pass after it legitimately re-decides placement */
+	const viewport = page.viewportSize() ?? { width: 1280, height: 800 };
+	const dx = start.x > viewport.width / 2 ? -22 : 22;
+	const dy = start.y > viewport.height / 2 ? -9 : 9;
 	for (let step = 1; step <= 10; step++) {
-		await page.mouse.move(start.x + step * 22, start.y + step * 9, {
+		await page.mouse.move(start.x + step * dx, start.y + step * dy, {
 			steps: 2,
 		});
 		await page.waitForTimeout(70);
