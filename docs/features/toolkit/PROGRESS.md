@@ -132,6 +132,28 @@ Budget projection ahead of integration: `src/toolkit/`'s shipped sources total ~
 
 **State of the round:** Phases 1–5 built, gated and pushed (`a8596bc1` phase 1 → `5cd93fde` bearings → `00c3320a` corridor → `8f79d924` export → `5897e83a` elevation, plus this merge). 123 unit/component tests in `src/toolkit/`, the measure suite's 14 e2e green with the bearing pill live. What remains, all gated on PR #61 merging: the one `MapCanvas.tsx` integration (render `<MapToolkit credits={credits} suburbs={data.suburbs} />` after `MeasureTools`; widen the `onClick`/`onMouseMove`/`HoverAtPointer` early returns to `useToolkit.getState().activeTool`), `tests/e2e/toolkit.e2e.ts` (SPEC §7's per-phase e2e gates: bar visible at both viewports, format toggle, scale form, no overlap; corridor draw/width/Esc; export download events + print media; elevation chart-or-message with attribution), the chunk-delta measurement, the six-engine PR, the merge with a merge commit, the deploy watch, the live check on https://urbanica.urbanica.workers.dev and up to six screenshots under `docs/features/toolkit/evidence/`.
 
+## Gate re-run (§7), session 2 — 31 December 2026: TRIPPED on PR #116
+
+`git fetch --prune`; `origin/main` advanced `fd37064b` → `ccd89c84` (PR #118, landmarks-mvp). Four pull requests open; the local merge-base diff (`git diff --stat origin/main...origin/<branch> -- src/map/MapCanvas.tsx src/measure src/toolkit`), never the API's PR-files listing:
+
+| PR | branch → base | guarded files |
+|---|---|---|
+| #119 | agent/landmarks-smaller-animated → main | clear (6 files, +199/−21: landmarks visuals, an e2e, and a manual-dispatch one-off workflow that deletes the old `urbanica` worker — hard-guarded to that name) |
+| #116 | feature/round4-newcomer-layer → main | **changes `src/map/MapCanvas.tsx` +11/−1** (29 files, +2,169/−11 total; nothing else in the guarded set) |
+| #111 | agent/c-ui-shell → integration/map-detail | clear (base already merged via #61) |
+| #88 | feature/agent-workflow-kit → main | clear |
+
+**The gate is tripped on the same PR as at the session-1 close.** Per SPEC §7 and the owner's standing rule the integration is not started; the owner is asked. Facts for the decision:
+
+- #116's `MapCanvas.tsx` changes are **additive, four small hunks**: `emptyDetailLazy` gains a `newcomer` field (~line 82), an `onNewcomer` callback (~138), `newcomer: lazy.newcomer` into the style data (~195), `<DetailLoader>` gains the `onNewcomer` prop (~293). Not a restructure — nothing like #61's +116/−68.
+- **Hunk overlap with the §5 integration points: none.** The integration touches the imports (~46), the `activeTool` subscription area (~126), the `onClick`/`onMouseMove` early returns (~212/232), the `<MeasureTools>` render (~332, where `<MapToolkit>` renders after it) and `HoverAtPointer`'s guard (~345). The closest pair is #116's `<DetailLoader>` hunk (~293) and the `<MeasureTools>` render (~332) — 39 lines apart, far outside any conflict window; git auto-merges non-overlapping hunks in either merge order.
+- #116 state: `mergeable: true`, `mergeable_state: unstable` (checks failing or pending), updated 2026-12-31 01:07 UTC — an active round. It touches nothing under `src/measure/` (no `src/toolkit/` exists on main).
+- The two `MapToolkit` props are verified present on current main's `MapCanvas.tsx`: `credits` (a prop since #86's attribution round) and `data.suburbs` (rendered today at lines 268–332).
+
+**Deploy address change (owner decision 2026-12-31, recorded in PR #119's workflow comment): `wrangler.jsonc` on main names the worker `melbourne` — CI deploys to https://melbourne.urbanica.workers.dev**, and the old https://urbanica.urbanica.workers.dev worker is being deleted (PR #119's manual-dispatch workflow, guarded to the old name only). SPEC §7 step 6's live check and every reference below use the melbourne address from here on.
+
+**Owner decision (31 December 2026): proceed now.** Asked with the facts above (the same ask the standing rule mandates); the owner chose to proceed with the integration on the current tree rather than wait for #116 — accepting that #116's additive, non-overlapping hunks will auto-merge with ours in whichever order the two PRs land (and that any surprise lands as a small, contained conflict, not a restructure). Recorded per the contract before any integration edit.
+
 ## How to resume (for a fresh session — updated at the session-1 close, see FINALIZATION.md)
 
 **PR #61 has merged** — the hybrid's blocker is gone. Phases 1–5 are built, gated and pushed through `26e5f09d`; what remains is the integration + e2e + release round (SPEC §7 step 6, §8's checklist). The full session record is `docs/features/toolkit/FINALIZATION.md` beside this file.
