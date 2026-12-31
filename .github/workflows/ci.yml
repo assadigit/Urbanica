@@ -26,16 +26,14 @@ jobs:
       - run: npm run lint
       # Only the files a pull request touches must be Biome-formatted (the
       # legacy backlog is never rewritten wholesale); pushes to main skip it.
+      # --no-errors-on-unmatched: a PR that changes no file inside biome.jsonc's
+      # scope (docs, images, workflows, CSS only) or nothing at all passes with
+      # "Checked 0 files"; without the flag Biome exits 1 on that empty set.
       - name: Format ratchet (pull requests, changed files only)
         if: github.event_name == 'pull_request'
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: |
-          if git diff --quiet "origin/$BASE_REF"...HEAD; then
-            echo "nothing changed relative to $BASE_REF"
-            exit 0
-          fi
-          npm run format:check -- --changed --since="origin/$BASE_REF"
+        run: npm run format:check -- --changed --since="origin/$BASE_REF" --no-errors-on-unmatched
       - name: Lane check self-test (every ownership map)
         run: node scripts/ci/lane-check.mjs --self-test
       - run: npm test
