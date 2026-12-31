@@ -11,7 +11,15 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { useSelection } from "../../core/store";
 import { createFakeMap, type FakeMap } from "../../measure/fakeMap";
 import { useMeasure } from "../../measure/store";
-import { collectScene, sceneTitle } from "./scene";
+import {
+	collectScene,
+	DEFAULT_EXPORT_OVERLAYS,
+	embedLandmarkImages,
+	nativeLayersToHide,
+	sceneTitle,
+	withNativeLayersHidden,
+	type ExportOverlays,
+} from "./scene";
 import { composeSvg } from "./compose-svg";
 import { exportFilename } from "../ToolkitBar";
 import { useToolkit } from "../store";
@@ -117,15 +125,59 @@ afterEach(() => {
 		element.remove();
 });
 
-const gather = (canvasDataUrl = "data:image/png;base64,AAA") =>
+const gather = (
+	canvasDataUrl = "data:image/png;base64,AAA",
+	overlays?: Partial<ExportOverlays>,
+) =>
 	collectScene({
 		map,
 		canvasDataUrl,
 		credits: "Test credits & more",
 		suburbs,
 		format: "dd",
+		overlays,
 		now: new Date(2026, 11, 30),
 	});
+
+/** A planted landmark marker in the real DOM shape (Markers.tsx). */
+const plantLandmark = (visibleMarker = true): HTMLElement => {
+	const marker = document.createElement("button");
+	marker.dataset.planted = "true";
+	marker.className = "landmark-marker";
+	marker.dataset.visible = visibleMarker ? "true" : "false";
+	marker.innerHTML =
+		'<img class="landmark-marker-img" src="/landmarks/flinders-street-station.webp" alt="">' +
+		'<span class="landmark-marker-label">Flinders Street</span>';
+	const rect = (x: number, y: number, w: number, h: number) =>
+		() =>
+			({
+				left: x,
+				top: y,
+				right: x + w,
+				bottom: y + h,
+				width: w,
+				height: h,
+				x,
+				y,
+				toJSON: () => ({}),
+			}) as DOMRect;
+	marker.getBoundingClientRect = rect(365, 280, 70, 47);
+	(marker.querySelector("img") as HTMLImageElement).getBoundingClientRect =
+		rect(380, 280, 40, 32);
+	const label = marker.querySelector(
+		".landmark-marker-label",
+	) as HTMLElement;
+	label.getBoundingClientRect = rect(365, 313, 70, 14);
+	Object.assign(label.style, {
+		fontFamily: "Inter",
+		fontSize: "10.5px",
+		fontWeight: "600",
+		color: "rgb(31, 58, 95)",
+	});
+	if (!visibleMarker) marker.style.visibility = "hidden";
+	document.body.appendChild(marker);
+	return marker;
+};
 
 describe("collectScene — the labels (§4.3)", () => {
 	it("gathers every visible overlay label with its box, font and text", () => {
@@ -313,5 +365,224 @@ describe("exportFilename (§4.3)", () => {
 			/^urbanica-st-kilda-east-\d{8}\.svg$/,
 		);
 		expect(exportFilename("", "png")).toMatch(/^urbanica-map-\d{8}\.png$/);
+	});
+});
+
+describe("collectScene — the overlay checkboxes", () => {
+	it("defaults to every overlay included", () => {
+		expect(DEFAULT_EXPORT_OVERLAYS).toEqual({
+			landmarks: true,
+			labels: true,
+			drawings: true,
+		});
+	});
+
+	it("gathers a visible landmark illustration with its box and name", () => {
+		plantLandmark();
+		const scene = gather();
+		expect(scene.landmarks).toHaveLength(1);
+		expect(scene.landmarks[0]).toMatchObject({
+			x: 380,
+			y: 280,
+			width: 40,
+			height: 32,
+		});
+		expect(scene.landmarks[0].image).toContain(
+			"/landmarks/flinders-street-station.webp",
+		);
+		expect(scene.landmarks[0].label).toMatchObject({
+			x: 365,
+			y: 313,
+			text: "Flinders Street",
+		});
+		// the name travels with the landmark, not the labels group
+		expect(scene.labels.map((label) => label.text)).not.toContain(
+			"Flinders Street",
+		);
+	});
+
+	it("skips landmarks the placement pass hid", () => {
+		plantLandmark(false);
+		expect(gather().landmarks).toHaveLength(0);
+	});
+
+	it("Landmarks unticked drops illustrations but keeps labels", () => {
+		plantLandmark();
+		plantLabel("suburb-label", "Carlton", { x: 300, y: 200, w: 60, h: 14 });
+		const scene = gather("data:image/png;base64,AAA", { landmarks: false });
+		expect(scene.landmarks).toHaveLength(0);
+		expect(scene.labels.map((label) => label.text)).toEqual(["Carlton"]);
+	});
+
+	it("Labels unticked drops DOM labels but keeps landmarks", () => {
+		plantLandmark();
+		plantLabel("suburb-label", "Carlton", { x: 300, y: 200, w: 60, h: 14 });
+		plantLabel("lga-label", "Melbourne", { x: 100, y: 50, w: 80, h: 16 });
+		const scene = gather("data:image/png;base64,AAA", { labels: false });
+		expect(scene.labels).toHaveLength(0);
+		expect(scene.landmarks).toHaveLength(1);
+		expect(scene.landmarks[0].label?.text).toBe("Flinders Street");
+	});
+
+	it("Drawings unticked drops measure and corridor vectors", () => {
+		useMeasure.setState({
+			activeTool: "distance",
+			distance: {
+				points: [
+					[0.3, -0.3],
+					[0.4, -0.3],
+				],
+				finished: false,
+			},
+		});
+		useToolkit.setState({
+			corridor: {
+				points: [
+					[0.3, -0.3],
+					[0.4, -0.3],
+				],
+				finished: false,
+				width: 100,
+			},
+		});
+		const on = gather();
+		expect(on.strokes.length).toBeGreaterThan(0);
+		expect(on.fills).toHaveLength(1);
+		const off = gather("data:image/png;base64,AAA", { drawings: false });
+		expect(off.fills).toHaveLength(0);
+		expect(off.strokes).toHaveLength(0);
+		expect(off.dots).toHaveLength(0);
+		expect(off.texts).toHaveLength(0);
+	});
+
+	it("all unticked is the clean map: canvas and footer only", () => {
+		plantLandmark();
+		plantLabel("suburb-label", "Carlton", { x: 300, y: 200, w: 60, h: 14 });
+		const scene = gather("data:image/png;base64,AAA", {
+			landmarks: false,
+			labels: false,
+			drawings: false,
+		});
+		expect(scene.landmarks).toHaveLength(0);
+		expect(scene.labels).toHaveLength(0);
+		expect(scene.footer.title).toBe("Metropolitan Melbourne");
+		const svg = composeSvg(scene);
+		expect(svg).not.toContain("Carlton");
+		expect(svg).not.toContain("Flinders Street");
+		expect(svg).not.toContain("flinders-street-station");
+	});
+
+	it("composeSvg embeds the landmark picture and its name", () => {
+		plantLandmark();
+		const svg = composeSvg(gather());
+		expect(svg).toMatch(
+			/<image href="[^"]*\/landmarks\/flinders-street-station\.webp" x="380" y="280" width="40" height="32"\/>/,
+		);
+		expect(svg).toContain("Flinders Street");
+	});
+});
+
+describe("label pill backgrounds", () => {
+	it("carries the CBD callout pill into the SVG as a rect", () => {
+		plantLabel(
+			"cbd-callout",
+			"CBD",
+			{ x: 400, y: 300, w: 44, h: 18 },
+			{ backgroundColor: "rgb(29, 47, 78)", color: "rgb(255, 255, 255)" },
+		);
+		const scene = gather();
+		expect(scene.labels[0].background).toBe("rgb(29, 47, 78)");
+		expect(composeSvg(scene)).toContain(
+			'<rect x="400" y="300" width="44" height="18" rx="9" fill="rgb(29, 47, 78)"/>',
+		);
+	});
+});
+
+describe("native in-canvas layers per checkbox", () => {
+	const layers = [
+		{ id: "suburbs-fill", type: "fill" },
+		{ id: "detail-road-name-major", type: "symbol" },
+		{ id: "detail-landmark-label", type: "symbol" },
+		{ id: "detail-landmark-dot", type: "circle" },
+		{ id: "detail-rail", type: "line" },
+	];
+
+	it("all on hides nothing; Labels off hides every symbol layer", () => {
+		expect(nativeLayersToHide(layers, DEFAULT_EXPORT_OVERLAYS)).toEqual([]);
+		expect(
+			nativeLayersToHide(layers, { ...DEFAULT_EXPORT_OVERLAYS, labels: false }),
+		).toEqual(["detail-road-name-major", "detail-landmark-label"]);
+	});
+
+	it("Landmarks off hides the detail landmark dot and name only", () => {
+		expect(
+			nativeLayersToHide(layers, {
+				...DEFAULT_EXPORT_OVERLAYS,
+				landmarks: false,
+			}),
+		).toEqual(["detail-landmark-label", "detail-landmark-dot"]);
+	});
+
+	it("hides during the capture and restores previous visibility after", async () => {
+		const visibility = new Map<string, string>([
+			["detail-road-name-major", "none"],
+		]);
+		const fake = {
+			getStyle: () => ({ layers }),
+			getLayoutProperty: (id: string) => visibility.get(id) as never,
+			setLayoutProperty: (id: string, _name: "visibility", value: string | undefined) => {
+				visibility.set(id, value ?? "visible");
+			},
+		};
+		const during = await withNativeLayersHidden(
+			fake,
+			{ ...DEFAULT_EXPORT_OVERLAYS, labels: false },
+			() => new Map(visibility),
+		);
+		expect(during.get("detail-road-name-major")).toBe("none");
+		expect(during.get("detail-landmark-label")).toBe("none");
+		// restored: the one that was already none stays none, the other
+		// returns to visible
+		expect(visibility.get("detail-road-name-major")).toBe("none");
+		expect(visibility.get("detail-landmark-label")).toBe("visible");
+	});
+
+	it("restores even when the capture throws", async () => {
+		const visibility = new Map<string, string>();
+		const fake = {
+			getStyle: () => ({ layers }),
+			getLayoutProperty: (id: string) => visibility.get(id) as never,
+			setLayoutProperty: (id: string, _name: "visibility", value: string | undefined) => {
+				visibility.set(id, value ?? "visible");
+			},
+		};
+		await expect(
+			withNativeLayersHidden(
+				fake,
+				{ ...DEFAULT_EXPORT_OVERLAYS, labels: false },
+				() => {
+					throw new Error("capture failed");
+				},
+			),
+		).rejects.toThrow("capture failed");
+		expect(visibility.get("detail-road-name-major")).toBe("visible");
+	});
+});
+
+describe("embedLandmarkImages", () => {
+	it("turns picture URLs into data URLs; failures keep the URL", async () => {
+		plantLandmark();
+		const scene = gather();
+		const okFetch = (async () => ({
+			ok: true,
+			blob: async () => new Blob(["webp-bytes"], { type: "image/webp" }),
+		})) as unknown as typeof fetch;
+		const embedded = await embedLandmarkImages(scene, okFetch);
+		expect(embedded.landmarks[0].image).toMatch(/^data:image\/webp;base64,/);
+		const failingFetch = (async () => {
+			throw new Error("offline");
+		}) as typeof fetch;
+		const kept = await embedLandmarkImages(scene, failingFetch);
+		expect(kept.landmarks[0].image).toContain("flinders-street-station.webp");
 	});
 });

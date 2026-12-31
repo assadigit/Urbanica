@@ -22,7 +22,16 @@ import { attachMapTap } from "../measure/tap";
 import { formatCircleLabel } from "../measure/format";
 import { corridorRing } from "./corridor";
 import { CorridorTool, describeCorridor } from "./CorridorTool";
-import { buildFooter, collectScene } from "./export/scene";
+import {
+	buildFooter,
+	collectScene,
+	DEFAULT_EXPORT_OVERLAYS,
+	embedLandmarkImages,
+	hideNativeLayers,
+	withNativeLayersHidden,
+	type ExportOverlays,
+	type NativeLayerMap,
+} from "./export/scene";
 import { ElevationCard, describeProfile } from "./elevation/Chart";
 import { buildProfile } from "./elevation/profile";
 import { composePng } from "./export/compose-png";
@@ -308,6 +317,10 @@ export default function MapToolkit(props: MapToolkitProps) {
 	const exportOpen = useToolkit((s) => s.exportOpen);
 	const profileState = useToolkit((s) => s.profile);
 	const [mapFocused, setMapFocused] = useState(false);
+	// the export checkboxes: every overlay included unless unticked
+	const [exportOverlays, setExportOverlays] = useState<ExportOverlays>(
+		DEFAULT_EXPORT_OVERLAYS,
+	);
 	const printLine = useRef<HTMLParagraphElement>(null);
 	const printCredits = useRef<HTMLParagraphElement>(null);
 
@@ -504,14 +517,24 @@ export default function MapToolkit(props: MapToolkitProps) {
 		Awaited<ReturnType<typeof collectScene>>
 	> => {
 		if (!map) throw new Error("no map");
-		const canvasDataUrl = await captureCanvas(map);
-		return collectScene({
+		// native in-canvas labels are baked into the capture, so an
+		// unticked Labels/Landmarks hides those layers first and the
+		// screen map is restored straight after the capture
+		const canvasDataUrl = await withNativeLayersHidden(
+			map.getMap() as unknown as NativeLayerMap,
+			exportOverlays,
+			() => captureCanvas(map),
+		);
+		const scene = collectScene({
 			map,
 			canvasDataUrl,
 			credits,
 			suburbs,
 			format: useToolkit.getState().coordinateFormat,
+			overlays: exportOverlays,
 		});
+		// landmark pictures become data URLs so PNG and SVG stand alone
+		return embedLandmarkImages(scene);
 	};
 
 	const exportPng = async (): Promise<void> => {
@@ -543,8 +566,13 @@ export default function MapToolkit(props: MapToolkitProps) {
 		}
 	};
 
-	/** Print: the same footer text as a header block above the map (§4.3). */
-	const printMap = (): void => {
+	/**
+	 * Print: the same footer text as a header block above the map (§4.3),
+	 * honouring the same checkboxes — unticked overlays hide through
+	 * print-only classes (DOM overlays) and hidden native layers
+	 * (in-canvas labels), restored when printing finishes.
+	 */
+	const printMap = async (): Promise<void> => {
 		if (map) {
 			const footer = buildFooter({
 				map,
@@ -556,6 +584,30 @@ export default function MapToolkit(props: MapToolkitProps) {
 				printLine.current.textContent = `${footer.title}  ·  ${footer.date}  ·  ${footer.rf}  ·  ${footer.centre}`;
 			if (printCredits.current)
 				printCredits.current.textContent = footer.credits;
+		}
+		const root = document.documentElement;
+		const classes: string[] = [];
+		if (!exportOverlays.landmarks) classes.push("export-hide-landmarks");
+		if (!exportOverlays.labels) classes.push("export-hide-labels");
+		if (!exportOverlays.drawings) classes.push("export-hide-drawings");
+		root.classList.add(...classes);
+		const restoreLayers = map
+			? hideNativeLayers(map.getMap() as unknown as NativeLayerMap, exportOverlays)
+			: () => {};
+		let restored = false;
+		const restore = (): void => {
+			if (restored) return;
+			restored = true;
+			root.classList.remove(...classes);
+			restoreLayers();
+			window.removeEventListener("afterprint", restore);
+		};
+		window.addEventListener("afterprint", restore);
+		// safety net if afterprint never fires (some print-to-PDF paths)
+		window.setTimeout(restore, 60_000);
+		if (classes.length > 0 || !exportOverlays.labels) {
+			// let the hidden native layers repaint before the snapshot
+			await new Promise((resolve) => window.setTimeout(resolve, 50));
 		}
 		window.print();
 	};
@@ -602,6 +654,49 @@ export default function MapToolkit(props: MapToolkitProps) {
 							<span aria-hidden="true">×</span>
 						</button>
 						<div className="toolkit-result">{tk("tk.export")}</div>
+						<fieldset className="toolkit-export-overlays">
+							<legend>{tk("tk.includeInExport")}</legend>
+							<label className="toolkit-export-overlay">
+								<input
+									type="checkbox"
+									checked={
+										exportOverlays.landmarks &&
+										exportOverlays.labels &&
+										exportOverlays.drawings
+									}
+									onChange={(event) => {
+										const on = event.target.checked;
+										setExportOverlays({
+											landmarks: on,
+											labels: on,
+											drawings: on,
+										});
+									}}
+								/>
+								{tk("tk.allOverlays")}
+							</label>
+							{(
+								[
+									["landmarks", "tk.overlayLandmarks"],
+									["labels", "tk.overlayLabels"],
+									["drawings", "tk.overlayDrawings"],
+								] as const
+							).map(([key, labelKey]) => (
+								<label key={key} className="toolkit-export-overlay">
+									<input
+										type="checkbox"
+										checked={exportOverlays[key]}
+										onChange={(event) =>
+											setExportOverlays((current) => ({
+												...current,
+												[key]: event.target.checked,
+											}))
+										}
+									/>
+									{tk(labelKey)}
+								</label>
+							))}
+						</fieldset>
 						<div className="toolkit-controls toolkit-export-actions">
 							<button type="button" onClick={() => void exportPng()}>
 								{tk("tk.downloadPng")}
@@ -609,7 +704,7 @@ export default function MapToolkit(props: MapToolkitProps) {
 							<button type="button" onClick={() => void exportSvg()}>
 								{tk("tk.downloadSvg")}
 							</button>
-							<button type="button" onClick={printMap}>
+							<button type="button" onClick={() => void printMap()}>
 								{tk("tk.print")}
 							</button>
 						</div>

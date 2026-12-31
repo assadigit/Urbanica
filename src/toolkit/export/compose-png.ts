@@ -65,7 +65,12 @@ export async function composePng(
 
 	const scale = (n: number): number => n * dpr;
 
-	// the drawings below the labels, like the overlay
+	// the drawings below the labels, like the overlay. Path data is in
+	// CSS pixels, so draw it under a dpr transform — without this the
+	// paths landed at CSS coordinates on a device-pixel canvas (half
+	// size, top-left, on a retina screen: effectively missing).
+	ctx.save();
+	ctx.scale(dpr, dpr);
 	for (const fill of scene.fills) {
 		ctx.globalAlpha = fill.opacity;
 		ctx.fillStyle = fill.colour;
@@ -74,11 +79,12 @@ export async function composePng(
 	}
 	for (const stroke of scene.strokes) {
 		ctx.strokeStyle = stroke.colour;
-		ctx.lineWidth = scale(stroke.width);
-		ctx.setLineDash(stroke.dash?.map(scale) ?? []);
+		ctx.lineWidth = stroke.width;
+		ctx.setLineDash(stroke.dash ?? []);
 		ctx.stroke(new Path2D(stroke.d));
 		ctx.setLineDash([]);
 	}
+	ctx.restore();
 	for (const dot of scene.dots) {
 		ctx.beginPath();
 		ctx.arc(scale(dot.x), scale(dot.y), scale(dot.r), 0, Math.PI * 2);
@@ -89,8 +95,53 @@ export async function composePng(
 		ctx.stroke();
 	}
 
+	// the landmark illustrations (DOM <img> markers gathered into the
+	// scene), below the name labels like on screen; a picture that
+	// fails to load is skipped, never the whole export
+	for (const landmark of scene.landmarks) {
+		try {
+			const picture = new Image();
+			picture.src = landmark.image;
+			await picture.decode();
+			ctx.drawImage(
+				picture,
+				scale(landmark.x),
+				scale(landmark.y),
+				scale(landmark.width),
+				scale(landmark.height),
+			);
+		} catch {
+			continue;
+		}
+		if (landmark.label) {
+			const label = landmark.label;
+			ctx.font = `${label.weight} ${scale(label.size)}px ${label.font}`;
+			ctx.textBaseline = "top";
+			ctx.textAlign = "center";
+			ctx.strokeStyle = "#ffffff";
+			ctx.lineWidth = scale(3);
+			ctx.lineJoin = "round";
+			const cx = scale(label.x + label.width / 2);
+			ctx.strokeText(label.text, cx, scale(label.y));
+			ctx.fillStyle = label.colour;
+			ctx.fillText(label.text, cx, scale(label.y));
+		}
+	}
+
 	// the labels, each with its own computed font
 	for (const label of scene.labels) {
+		if (label.background) {
+			ctx.fillStyle = label.background;
+			ctx.beginPath();
+			ctx.roundRect(
+				scale(label.x),
+				scale(label.y),
+				scale(label.width),
+				scale(label.height),
+				scale(label.height / 2),
+			);
+			ctx.fill();
+		}
 		ctx.font = `${label.weight} ${scale(label.size)}px ${label.font}`;
 		ctx.textBaseline = "top";
 		ctx.textAlign = "center";

@@ -12,6 +12,7 @@
  * here the bar must work on the integrated map, at both viewports, every
  * gate a §7 phase demanded.
  */
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import {
   expandSheet,
@@ -349,6 +350,11 @@ test("export: PNG and SVG download as urbanica-<name>-YYYYMMDD; print hides the 
   // no suburb is selected: the footer falls back to the map title
   await control(page, "Export map").click();
   await expect(page.locator('[data-toolkit-card="export"]')).toBeVisible();
+  // the overlay checkboxes start ticked: the file looks like the screen
+  const exportCard = page.locator('[data-toolkit-card="export"]');
+  for (const name of ["All overlays", "Landmarks", "Labels", "My drawings"]) {
+    await expect(exportCard.getByRole("checkbox", { name }), name).toBeChecked();
+  }
   const mapPng = page.waitForEvent("download");
   await control(page, "Download PNG").click();
   expect((await mapPng).suggestedFilename()).toMatch(/^urbanica-metropolitan-melbourne-\d{8}\.png$/);
@@ -400,6 +406,43 @@ test("export: PNG and SVG download as urbanica-<name>-YYYYMMDD; print hides the 
   // back on screen the chrome returns
   await page.emulateMedia({ media: "screen" });
   await expect(page.locator(".u-header")).toBeVisible();
+});
+
+test("export overlays: unticking Labels removes them from the SVG; All overlays restores", async ({ page }) => {
+  failOnPageError(page);
+  await openOverview(page);
+  await control(page, "Export map").click();
+  const exportCard = page.locator('[data-toolkit-card="export"]');
+  await expect(exportCard).toBeVisible();
+  for (const name of ["All overlays", "Landmarks", "Labels", "My drawings"]) {
+    await expect(exportCard.getByRole("checkbox", { name }), name).toBeChecked();
+  }
+  // a visible council label is in the SVG as its own text node
+  const council = ((await page.locator(".lga-label:visible").first().textContent()) ?? "").trim();
+  expect(council.length, "a visible council label at the overview").toBeGreaterThan(0);
+  const withLabels = page.waitForEvent("download");
+  await control(page, "Download SVG").click();
+  const withPath = await (await withLabels).path();
+  expect(withPath, "the SVG download landed").not.toBeNull();
+  expect(readFileSync(withPath as string, "utf8")).toContain(`>${council}<`);
+  // unticking Labels gives the clean map: that label leaves the file,
+  // and All overlays unticks with it
+  await exportCard.getByRole("checkbox", { name: "Labels" }).uncheck();
+  await expect(exportCard.getByRole("checkbox", { name: "All overlays" })).not.toBeChecked();
+  const clean = page.waitForEvent("download");
+  await control(page, "Download SVG").click();
+  const cleanPath = await (await clean).path();
+  expect(readFileSync(cleanPath as string, "utf8")).not.toContain(`>${council}<`);
+  // All overlays back on restores every checkbox
+  await exportCard.getByRole("checkbox", { name: "All overlays" }).check();
+  for (const name of ["All overlays", "Landmarks", "Labels", "My drawings"]) {
+    await expect(exportCard.getByRole("checkbox", { name }), name).toBeChecked();
+  }
+  // no horizontal scroll with the card open (phone included)
+  const scrolls = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(scrolls, "no horizontal scroll").toBe(false);
 });
 
 test("elevation: a drawn line yields a profile with stats and the terrain attribution, or the honest unavailable message — never a hang, never a page error (§7 Phase 5)", async ({ page }) => {
