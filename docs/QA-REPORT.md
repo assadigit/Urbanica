@@ -23,6 +23,40 @@
 
 **Follow-up riding the next PR:** the council-selection tint's position (below the locality hover/selection passes, as its own e2e verified on main) is `0052e347` on integration — the release head `0be26a8c` resolved it to the older PR #86 placement during the same-hour race between two parallel merge resolutions. The live effect is sub-visible (a 0.14-opacity tint's stacking order against the hover tint); the correction ships with the next integration merge.
 
+## Map-detail round — Session 6 (2026-12-31): the round verified in main, live
+
+**Tree.** `main` tip `ccd89c84` — the round (PR #61's merge `475974c2`, 2026-12-30 07:01 UTC) plus the Round-4 work merged after it (rent data, the retail/services/curated lanes, the landmarks MVP with the owner's zoom correction, the Gisborne coverage fix, the Worker rename urbanica → melbourne). This is the closing verification this lane owed since Session 5, run on a fresh clone of main's tip; the branch that carries it (`agent/e-qa-session6`) is a fresh branch off main — the disposition Session 5's audit ruled for the superseded `agent/e-qa` (§ Branch disposition below).
+
+### The in-main numbers (the §3-class gates, measured on main's tip)
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — **289 files, 0 errors, 0 warnings** |
+| `npm test` | exit 0 — **85 files, 1261 passed, 2 skipped, 0 failed** |
+| `npm run build` | exit 0 (tsc clean, `✓ built in 2.74s`) — `index-CLp0aON8.js`, the exact bundle name the live deploy serves |
+| `E2E_PORT=4180 npx playwright test --project=chromium-desktop --project=chromium-phone --grep-invert "main content"` | **134 passed, 0 failed, 10 skipped** (22.2 min, exit 0) — the Session-5 tree measured 120/0/10; the growth is the Round-4 lanes' tests (landmarks, rent, retail/services/curated), no gate weakened |
+| budget ×3 solo (`tests/e2e/budget.e2e.ts --project=chromium-phone`, load 2.1–2.5) | **4948 / 4927 / 4641 ms — all pass** (< 6000; Session 5's release-tree baseline: 5647/5783/5731) |
+
+**CI's cross-check** (run 52867420604, the latest main push, the workflow's own identical `--grep-invert "main content"` line): Chromium **134 passed / 10 skipped** (10.2 min), Firefox **125 / 19** (7.2 min), WebKit **125 / 19** (13.3 min), the main-content budget **4745 ms** — every main push since the merge green on quality, all six Playwright projects, the budget and the deploy. The local Chromium numbers match CI exactly.
+
+### The live site — the hostname moved, and the check that could not run from here, ran
+
+The QA sandbox's DNS does not resolve `*.workers.dev` (no A record in the resolver's answer — the reason every previous session deferred the live check). This session pinned the worker hostname to the Cloudflare edge IP (resolved via DNS-over-HTTPS: `dns.google/resolve?name=…`, A record `172.67.196.126`) through Chromium's `--host-resolver-rules`, and the spot-check ran from the same sandbox.
+
+**The hostname finding first:** main renamed the Worker urbanica → melbourne (`a0479ee6`), and the two hostnames now serve DIFFERENT deployments — `melbourne.urbanica.workers.dev` serves the current deploy (bundle names byte-identical to this session's fresh build of main's tip: `index-CLp0aON8.js`), while `urbanica.urbanica.workers.dev` still answers 200 but serves the FROZEN pre-rename deployment (`index-DAZDqkTw.js`). The earlier records' live URL (including this report's RELEASED section above) is stale from the rename on; the spot-check ran against `melbourne.urbanica.workers.dev`, and the orchestrator may want to delete the old worker so the stale hostname stops answering.
+
+**The data files (curl, against the pinned hostname):** `detail.json` 200 (5,677 B), the three transit line files 200 (train 91,689 B, tram 48,237 B, bus 855,635 B), `shopping.json` 200 (400,093 B), `search-index.json` 200 (2,609,040 B), the sprite layout 200 — every byte count matches the release sign-off exactly. Real tiles across the metropolis answer 200 with bytes (e.g. 15/29577/20110 = 12,301 B — the size Session 4 verified; 14/14789/10053 = 75,823 B — the largest tile). Absent paths answer the SPA fallback (200 `text/html`) — including the retired `data/streets/metadata.json` and tiles genuinely absent from the published 12,446-tile set (verified against the local tree), exactly the Cloudflare `not_found_handling` behaviour the fixture-serving gate models.
+
+**The zoom hierarchy at the six test places** (`node scripts/e2e/live-spot-check.mjs`, the round's own camera model — fly-to-centre, the drag-centre pan, the ±1 zoom buttons; 31 screens: six places × the manifest's zoom ladder at 1280×800, one phone screen; the report is `docs/qa/live-spot-check.json`): every asserted check green — train lines at z11 with no detail-tile geometry; the network view at z12.5-class zoom with tram lines (below z14 nothing of the tile set draws); roads from z14; shopping pins and landmark dots at z15; street names and taxi ranks at z16; the coast screen's centre box water-only at every zoom. **Zero console errors and zero page errors on every screen** — the orchestrator's live bar from the release record holds on the current deploy.
+
+**The overlay controls (CONTRACTS-DETAIL §9):** the map-legend disclosure opens through its "Map key" toggle on every screen; all seven group rows are real labelled checkboxes (Streets & roads, Public transport, Bus routes, Affordable shopping, Landmarks, Parks, Taxi ranks); the streets toggle flips `detail-highway` visible → none → visible with the rendered streets features 1135 → 0 → 1135.
+
+**One calibration finding, honestly recorded (no gate weakened, no product defect):** `wheelHalf` — the camera model's half-zoom step — is inert after the drag-centre pan on this maplibre/chromium build (a trusted wheel event is silently ignored after the synthetic drag; measured: four of six places stayed at zoom 12.0000, two landed at 12.3161). The manifest's own "z12.5" frames were therefore captured at zoom 12.0 (mostly), not 12.5 — the captures are still valid network-view frames, only their zoom label is off. The spot-check's z12.5 screens use two synthetic in-page wheel notches (the same event class the model's drag already uses), landing at ≈12.63 — above the 12.5 tram threshold they exist to verify, with the measured zoom recorded on every screen.
+
+### Branch disposition (Session 5's audit, executed)
+
+`agent/e-qa` @ `92d18fc3` is superseded (its `4fc6730f` map-ui locator change would regress main's "Map key" wording) and is never merged as-is. Its value is the records: the three docs-only commits (`9dd8b19e`, `948539a3`, `92d18fc3` — the Session-5 record, the PR-blocker note, the finalization audit) are cherry-picked onto the fresh `agent/e-qa-session6` (based on main `ccd89c84`), which adds this session's records, the live-check script and its report. **REQUEST (orchestrator):** move the remote `agent/e-qa` to this branch's line (agents never force-push) — either merge `agent/e-qa-session6` into main and delete both lane branches, or re-point `agent/e-qa` at it; the stale worker hostname above is the same class of cleanup.
+
 ## Map-detail round — orchestrator release sign-off (2026-12-30, Session 4 exit)
 
 **Tree.** `integration/map-detail` carrying the round's four lanes (A #70/#73/#89, B #68/#78/#95, C #69/#74/#92, E #76/#81/#98) plus the orchestrator's release merges: `b70b8e0e` (main's search-everything + PR #86 reconciled with the round), the fixture sprite refresh `768bf51e`, and the Session-5 prerequisite series — `10a868cc` (main's measure-tools #97, ABS SEIFA #96/#100, map-interaction records #93 and the e2e attribution wait #91 integrated; the floating key keeps the round's §9 rows with main's socio-economic group appended beneath them) and `d4efb5eb` (PR #90's WebKit attribution fix riding with the release). PR #99 (Agent A's Session-6 record) and PR #81 (Agent E's Session-4 capture round) are merged. PR #62 is closed unmerged — its content rides in #61.
@@ -637,6 +671,8 @@ Two calibration facts the brief's coordinates needed: the brief's Royal Park poi
 `npm run lint` 93 files / 4 warnings / 0 errors · `npm test` 28 files / 232 tests · `npm run build` exit 0 (`index` 378.68 KB, `MapCanvas` 1,068.94 KB) · Chromium e2e 18 passed / 2 skipped · budget gate 4 runs: 1 failed (> 6 s, number not captured), then 4979 / 4857 / 4334 ms. The legacy opening showed 68 / 52 / 19 locality labels at 1280 / 1024 / 390 (evidence `docs/progress/evidence/E-QA/249615f-baseline-*.png`).
 
 ## 3. Gates on the final tree (integrated numbers)
+
+*(The Round-1 geographic-integrity record, kept for comparison. The map-detail round's own in-main numbers — the tree this report closes on — are the Session-6 section at the top: "Map-detail round — Session 6 (2026-12-31): the round verified in main, live".)*
 
 | Command | Result |
 |---|---|
