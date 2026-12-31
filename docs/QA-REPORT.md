@@ -55,7 +55,7 @@ The QA sandbox's DNS does not resolve `*.workers.dev` (no A record in the resolv
 
 ### Branch disposition (Session 5's audit, executed)
 
-`agent/e-qa` @ `92d18fc3` is superseded (its `4fc6730f` map-ui locator change would regress main's "Map key" wording) and is never merged as-is. Its value is the records: the three docs-only commits (`9dd8b19e`, `948539a3`, `92d18fc3` — the Session-5 record, the PR-blocker note, the finalization audit) are cherry-picked onto the fresh `agent/e-qa-session6` (based on main `ccd89c84`), which adds this session's records, the live-check script and its report. **REQUEST (orchestrator):** move the remote `agent/e-qa` to this branch's line (agents never force-push) — either merge `agent/e-qa-session6` into main and delete both lane branches, or re-point `agent/e-qa` at it; the stale worker hostname above is the same class of cleanup.
+`agent/e-qa` @ `92d18fc3` is superseded (its `4fc6730f` map-ui locator change would regress main's "Map key" wording) and is never merged as-is. Its value is the records: the three docs-only commits (`9dd8b19e`, `948539a3`, `92d18fc3` — the Session-5 record, the PR-blocker note, the finalization audit) are cherry-picked onto the fresh `agent/e-qa-session6` (based on main `ccd89c84`), which adds this session's records, the live-check script and its report — **PR #120** (https://github.com/assadigit/Urbanica/pull/120, → main; the Session-5 token blocker did not reproduce: `POST /pulls` answers 201 now). **REQUEST (orchestrator):** merge PR #120 and delete the superseded `agent/e-qa` branch; the stale worker hostname above is the same class of cleanup.
 
 ## Map-detail round — orchestrator release sign-off (2026-12-30, Session 4 exit)
 
