@@ -32,6 +32,7 @@ import {
 	IconShoppingCart,
 	IconStar,
 	IconTags,
+	IconTent,
 	IconTrain,
 	IconTrees,
 	IconX,
@@ -86,6 +87,12 @@ export const registry = {
 	landmark: IconStar,
 	parks: IconTrees,
 	taxiRank: IconCar,
+	/* the Round 4 REQUEST-1 port's two overlay group glyphs: a building for
+	   the everyday services (the community-building glyph already in the
+	   bundle — zero new bytes), a tent for the free facilities (the parks'
+	   own outdoors register) */
+	services: IconBuildingCommunity,
+	facilities: IconTent,
 	/* ---- search index kinds (the search-everything round) ---- */
 	kindFreeway: IconRoad,
 	kindArterial: IconRoute,

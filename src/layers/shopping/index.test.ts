@@ -65,6 +65,23 @@ describe("shoppingClass (contract §2)", () => {
 		expect(shoppingClass(store({ chain: "IGA", category: "other supermarket chain" }))).toBe("supermarket");
 	});
 
+	it("the REQUEST-1 port's retail categories classify to their own classes (round doc §7)", () => {
+		expect(shoppingClass(store({ chain: null, category: "cheap eats", kind: "fast_food" }))).toBe("cheapEats");
+		expect(shoppingClass(store({ chain: null, category: "middle eastern grocer", kind: "butcher" }))).toBe("meGrocer");
+		expect(shoppingClass(store({ chain: null, category: "iranian grocer", kind: "supermarket" }))).toBe("iranianGrocer");
+		expect(shoppingClass(store({ chain: null, category: "printing", kind: "copyshop" }))).toBe("printing");
+		expect(shoppingClass(store({ chain: null, category: "bicycle shop", kind: "bicycle" }))).toBe("bicycleShop");
+		// the ruled discount brands join the discount class whatever their
+		// category says (Best & Less, Miniso, Typo, PharmaSave, Discount
+		// Drug Stores — contract §9: a chain without a logo falls back to
+		// the class dot)
+		expect(shoppingClass(store({ chain: "Best & Less", category: "discount department store" }))).toBe("discount");
+		expect(shoppingClass(store({ chain: "Miniso", category: "discount variety store" }))).toBe("discount");
+		expect(shoppingClass(store({ chain: "Typo", category: "discount variety store" }))).toBe("discount");
+		expect(shoppingClass(store({ chain: "PharmaSave", category: "discount pharmacy" }))).toBe("discount");
+		expect(shoppingClass(store({ chain: "Discount Drug Stores", category: "discount pharmacy" }))).toBe("discount");
+	});
+
 	it("the class thresholds are the contract's", () => {
 		expect(SHOPPING_ZOOMS.owner).toEqual({ dot: 14.6, label: 15 });
 		expect(SHOPPING_ZOOMS.market).toEqual({ dot: 14.6, label: 15 });
@@ -72,6 +89,11 @@ describe("shoppingClass (contract §2)", () => {
 		expect(SHOPPING_ZOOMS.discount).toEqual({ dot: 15, label: 15.6 });
 		expect(SHOPPING_ZOOMS.supermarket).toEqual({ dot: 15.6, label: 15.6 });
 		expect(SHOPPING_ZOOMS.opShop).toEqual({ dot: 15.6, label: 15.6 });
+		// the REQUEST-1 port's retail classes: the fruit-veg pattern
+		// (round doc §3 — "named dots, the fruit_veg pattern"; this tree's
+		// fruit-veg calibration is dot 15.0, label 15.6)
+		for (const cls of ["cheapEats", "meGrocer", "iranianGrocer", "printing", "bicycleShop"] as const)
+			expect(SHOPPING_ZOOMS[cls]).toEqual({ dot: 15, label: 15.6 });
 	});
 });
 
@@ -102,6 +124,25 @@ describe("chainSlug and the collection", () => {
 				type: "Point",
 				coordinates: [144.95, -37.81],
 			});
+	});
+
+	it("the collection keeps the curated Iranian groceries out (the newcomer layer draws them — REQUEST-1 port)", () => {
+		/* integrate, don't duplicate: the shopping index carries the full
+		   category (the pipeline's matches plus the curated 27), but the
+		   curated pins draw as the newcomer layer's saffron pins from 14.6 —
+		   including them in the source would draw every place twice */
+		const collection = toShoppingCollection(
+			index([
+				store({ chain: null, name: "My Market", category: "iranian grocer", kind: "iranian_grocer", pinned: true }),
+				store({ chain: null, name: "Persian Grocers", category: "iranian grocer", kind: "supermarket", pinned: false }),
+				store({ chain: null, name: "Pinned Market", category: "market", pinned: true }),
+			]),
+		);
+		expect(collection.features.map((f) => f.properties?.name)).toEqual([
+			"Persian Grocers",
+			"Pinned Market",
+		]);
+		expect(collection.features[0].properties).toMatchObject({ class: "iranianGrocer" });
 	});
 });
 

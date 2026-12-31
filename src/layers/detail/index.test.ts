@@ -15,6 +15,7 @@ import {
 	HEADLINER_LANDMARK_KINDS,
 	LANE_KIND_DETAILS,
 	PARK_KINDS,
+	detailFacilityLayers,
 	detailLayers,
 	detailRoadLayers,
 	detailRoadNameLayers,
@@ -151,6 +152,7 @@ describe("draw order and ids (contract §4)", () => {
 		// src/map/style.ts and its layer-order test)
 		expect(detailLayers.map((l) => l.id)).toEqual([
 			"detail-park",
+			"detail-beach",
 			"detail-water",
 			"detail-highway-casing",
 			"detail-highway",
@@ -173,6 +175,12 @@ describe("draw order and ids (contract §4)", () => {
 			"transit-station-label",
 			"detail-landmark-dot",
 			"detail-landmark-label",
+			// the REQUEST-1 port's facility dots (Round 4): after the stops,
+			// above the shopping and services pairs in the style's order
+			"detail-bbq-dot",
+			"detail-outdoor-gym-dot",
+			"detail-bicycle-repair-dot",
+			"detail-picnic-site-dot",
 		]);
 	});
 
@@ -183,8 +191,10 @@ describe("draw order and ids (contract §4)", () => {
 		}
 		expect(sourceLayerOf("detail-minor")).toBe(DETAIL_SOURCE_LAYERS.roads);
 		expect(sourceLayerOf("detail-park")).toBe(DETAIL_SOURCE_LAYERS.landuse);
+		expect(sourceLayerOf("detail-beach")).toBe(DETAIL_SOURCE_LAYERS.landuse);
 		expect(sourceLayerOf("detail-water")).toBe(DETAIL_SOURCE_LAYERS.water);
 		expect(sourceLayerOf("detail-stop-station")).toBe(DETAIL_SOURCE_LAYERS.pois);
+		expect(sourceLayerOf("detail-bbq-dot")).toBe(DETAIL_SOURCE_LAYERS.pois);
 	});
 
 	it("parks and water sit below the roads in the module's own order", () => {
@@ -445,6 +455,7 @@ describe("the module's layer groups", () => {
 	it("surface, roads, road names and stops partition the layers", () => {
 		expect(detailSurfaceLayers.map((l) => l.id)).toEqual([
 			"detail-park",
+			"detail-beach",
 			"detail-water",
 		]);
 		expect(detailRoadLayers).toHaveLength(10);
@@ -467,7 +478,41 @@ describe("the module's layer groups", () => {
 			detailSurfaceLayers.length +
 				detailRoadLayers.length +
 				detailRoadNameLayers.length +
-				detailStopLayers.length,
+				detailStopLayers.length +
+				/* the REQUEST-1 port's facility dots (Round 4) complete the
+				   partition */
+				detailFacilityLayers.length,
 		).toBe(detailLayers.length);
+	});
+});
+
+describe("the REQUEST-1 port's facility dots and beach fill (Round 4, owner ruling 31 December 2026)", () => {
+	it("the facility dots read the tile pois kinds, each from zoom 15 with its own colour", () => {
+		/* a below-threshold absence is unit-checked here on the built spec:
+		   queryRenderedFeatures does not filter by a layer's minzoom, so the
+		   e2e gates cannot express it (the encoded lesson of the label pass) */
+		const expectations: [string, string, string][] = [
+			["detail-bbq-dot", "bbq", theme.detailFacilityBbq],
+			["detail-outdoor-gym-dot", "fitness_station", theme.detailFacilityOutdoorGym],
+			["detail-bicycle-repair-dot", "bicycle_repair_station", theme.detailFacilityBicycleRepair],
+			["detail-picnic-site-dot", "picnic_site", theme.detailFacilityPicnic],
+		];
+		for (const [id, kind, colour] of expectations) {
+			const layer = detailFacilityLayers.find((l) => l.id === id);
+			if (layer?.type !== "circle") throw new Error(`${id} missing or not a circle`);
+			expect(layer.minzoom, `${id} draws from zoom 15`).toBe(15);
+			expect(layer["source-layer"], `${id} reads the pois layer`).toBe(DETAIL_SOURCE_LAYERS.pois);
+			expect(JSON.stringify(layer.filter), `${id} filters its kind`).toContain(`"${kind}"`);
+			expect(layer.paint?.["circle-color"], `${id} colour`).toBe(colour);
+		}
+	});
+
+	it("the beach fill reads the landuse layer's beach kind, from zoom 14 in the parks group's sand tone", () => {
+		const beach = detailSurfaceLayers.find((l) => l.id === "detail-beach");
+		if (beach?.type !== "fill") throw new Error("detail-beach missing or not a fill");
+		expect(beach.minzoom).toBe(14);
+		expect(beach["source-layer"]).toBe(DETAIL_SOURCE_LAYERS.landuse);
+		expect(JSON.stringify(beach.filter)).toContain('"beach"');
+		expect(beach.paint?.["fill-color"]).toBe(theme.detailBeach);
 	});
 });

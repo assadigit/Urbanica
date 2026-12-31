@@ -15,6 +15,17 @@
  *   supermarket   Woolworths, Coles, IGA, independents    dot 15.6  label 15.6
  *   op shop       second-hand and charity shops           dot 15.6  label 15.6
  *
+ * The Round 4 REQUEST-1 port (owner ruling, 31 December 2026) adds the
+ * newcomer retail classes at the fruit-veg thresholds (round doc §7):
+ *
+ *   cheap eats    fast food and food courts, amber        dot 15.0  label 15.6
+ *   ME grocer     Middle-Eastern grocers, muted crimson   dot 15.0  label 15.6
+ *   iranian       Iranian grocers, saffron (the pipeline  dot 15.0  label 15.6
+ *                 matches; the curated 27 draw as the newcomer layer's
+ *                 saffron pins from 14.6 — the collection skips them here)
+ *   printing      copy shops, print shops, Officeworks    dot 15.0  label 15.6
+ *   bicycle       bicycle shops                           dot 15.0  label 15.6
+ *
  * The class is derived here from the store's `category` and `chain`
  * (shopping.json carries no class of its own). The owner-named set is the
  * contract's named chains plus the pinned markets; the pinned flag is not
@@ -62,7 +73,12 @@ export type ShoppingClass =
 	| "fruitVeg"
 	| "discount"
 	| "supermarket"
-	| "opShop";
+	| "opShop"
+	| "cheapEats"
+	| "meGrocer"
+	| "iranianGrocer"
+	| "printing"
+	| "bicycleShop";
 
 /**
  * The owner-named chains (contract §2). Everything else named falls to
@@ -70,7 +86,12 @@ export type ShoppingClass =
  */
 export const OWNER_NAMED_CHAINS = ["Costco", "Panda Mart"] as const;
 
-/** The discount chains of contract §2 (Savers is a chain, not an op shop). */
+/** The discount chains of contract §2 (Savers is a chain, not an op shop).
+ * The Round 4 REQUEST-1 port adds the ruled discount brands: Best & Less,
+ * Cheap as Chips, Dimmeys, Miniso and Typo (the retail chains), and
+ * PharmaSave and Discount Drug Stores (the discount chemists) — all at the
+ * discount class's thresholds; a chain whose logo is missing from the
+ * sprite falls back to this class dot, per contract §9. */
 const DISCOUNT_CHAINS = [
 	"Aldi",
 	"Kmart",
@@ -80,12 +101,26 @@ const DISCOUNT_CHAINS = [
 	"Daiso",
 	"Savers",
 	"Chemist Warehouse",
+	"Best & Less",
+	"Cheap as Chips",
+	"Dimmeys",
+	"Miniso",
+	"Typo",
+	"PharmaSave",
+	"Discount Drug Stores",
 ] as const;
 
 /** The categories of each remaining class (config/city.json → shopping). */
 const MARKET_CATEGORIES = ["market"] as const;
 const FRUIT_VEG_CATEGORIES = ["fruit and vegetable shop"] as const;
 const OP_SHOP_CATEGORIES = ["op shop / second-hand"] as const;
+/* The Round 4 newcomer retail categories (round doc §7 — the REQUEST-1
+   port): each draws as its own coloured dot at the fruit-veg thresholds. */
+const CHEAP_EATS_CATEGORIES = ["cheap eats"] as const;
+const ME_GROCER_CATEGORIES = ["middle eastern grocer"] as const;
+const IRANIAN_GROCER_CATEGORIES = ["iranian grocer"] as const;
+const PRINTING_CATEGORIES = ["printing"] as const;
+const BICYCLE_CATEGORIES = ["bicycle shop"] as const;
 
 /** chain slug: lower-cased chain name, non-alphanumerics → hyphens. */
 export const chainSlug = (chain: string): string =>
@@ -120,10 +155,26 @@ export const shoppingClass = (store: {
 		return "fruitVeg";
 	if ((OP_SHOP_CATEGORIES as readonly string[]).includes(store.category))
 		return "opShop";
+	// the Round 4 newcomer retail categories (the curated Iranian groceries
+	// carry pinned true, but the collection builder below keeps them out of
+	// the source — the newcomer layer draws them, so each place draws once)
+	if ((CHEAP_EATS_CATEGORIES as readonly string[]).includes(store.category))
+		return "cheapEats";
+	if ((ME_GROCER_CATEGORIES as readonly string[]).includes(store.category))
+		return "meGrocer";
+	if ((IRANIAN_GROCER_CATEGORIES as readonly string[]).includes(store.category))
+		return "iranianGrocer";
+	if ((PRINTING_CATEGORIES as readonly string[]).includes(store.category))
+		return "printing";
+	if ((BICYCLE_CATEGORIES as readonly string[]).includes(store.category))
+		return "bicycleShop";
 	return "supermarket";
 };
 
-/** Dot and label zoom per class (contract §2/§5). */
+/** Dot and label zoom per class (contract §2/§5). The Round 4 newcomer
+ * retail classes draw at the fruit-veg thresholds (round doc §3: "named
+ * dots from zoom 15.5, the fruit_veg pattern" — this tree's fruit-veg
+ * calibration is dot 15.0, label 15.6). */
 export const SHOPPING_ZOOMS: Record<ShoppingClass, { dot: number; label: number }> = {
 	owner: { dot: 14.6, label: 15 },
 	market: { dot: 14.6, label: 15 },
@@ -131,6 +182,11 @@ export const SHOPPING_ZOOMS: Record<ShoppingClass, { dot: number; label: number 
 	discount: { dot: 15, label: 15.6 },
 	supermarket: { dot: 15.6, label: 15.6 },
 	opShop: { dot: 15.6, label: 15.6 },
+	cheapEats: { dot: 15, label: 15.6 },
+	meGrocer: { dot: 15, label: 15.6 },
+	iranianGrocer: { dot: 15, label: 15.6 },
+	printing: { dot: 15, label: 15.6 },
+	bicycleShop: { dot: 15, label: 15.6 },
 };
 
 /** The first zoom any shopping pin draws at (the loader's threshold). */
@@ -138,27 +194,43 @@ export const SHOPPING_LOAD_ZOOM = Math.min(
 	...Object.values(SHOPPING_ZOOMS).map((zooms) => zooms.dot),
 );
 
-/** The GeoJSON the source carries: one point per store, class and slug on board. */
+/** The GeoJSON the source carries: one point per store, class and slug on board.
+ * The curated Iranian groceries stay OUT of the collection (Round 4, the
+ * REQUEST-1 port): they are pinned entries injected from the same config
+ * array newcomer.json publishes from, and the newcomer layer already draws
+ * them — including them here would draw every place twice. The index still
+ * carries them (the category counts its full 31 places); only the source
+ * skips them. */
 export const toShoppingCollection = (
 	index: ShoppingIndex,
 ): FeatureCollection => ({
 	type: "FeatureCollection",
-	features: index.stores.map((store) => {
-		const cls = shoppingClass(store);
-		return {
-			type: "Feature",
-			properties: {
-				name: store.name,
-				chain: store.chain,
-				class: cls,
-				// the sprite icon name, present only for chains (independents
-				// draw the class dot; a chain whose logo is missing from the
-				// sprite falls back to the dot — see the module header)
-				...(store.chain ? { logo: chainSlug(store.chain) } : {}),
-			},
-			geometry: { type: "Point", coordinates: [store.lng, store.lat] },
-		};
-	}),
+	features: index.stores
+		.filter(
+			(store) =>
+				!(
+					store.pinned === true &&
+					(IRANIAN_GROCER_CATEGORIES as readonly string[]).includes(
+						store.category,
+					)
+				),
+		)
+		.map((store) => {
+			const cls = shoppingClass(store);
+			return {
+				type: "Feature",
+				properties: {
+					name: store.name,
+					chain: store.chain,
+					class: cls,
+					// the sprite icon name, present only for chains (independents
+					// draw the class dot; a chain whose logo is missing from the
+					// sprite falls back to the dot — see the module header)
+					...(store.chain ? { logo: chainSlug(store.chain) } : {}),
+				},
+				geometry: { type: "Point", coordinates: [store.lng, store.lat] },
+			};
+		}),
 });
 
 /* ------------------------------------------------------------------ *
@@ -176,11 +248,24 @@ const fromZoom = (classes: ShoppingClass[], zoom: number) =>
 		["match", ["get", "class"], classes, true, false],
 	] as unknown as FilterSpecification;
 
-/** The dot layer's filter: owner/market from 14.6, fruitVeg/discount 15, the rest 15.6. */
+/** The dot layer's filter: owner/market from 14.6, the fruit-veg-pattern
+ * classes (fruit & veg, discount chains and the Round 4 newcomer retail
+ * kinds) from 15, the rest 15.6. */
 export const shoppingDotFilter = [
 	"any",
 	fromZoom(["owner", "market"], SHOPPING_ZOOMS.owner.dot),
-	fromZoom(["fruitVeg", "discount"], SHOPPING_ZOOMS.fruitVeg.dot),
+	fromZoom(
+		[
+			"fruitVeg",
+			"discount",
+			"cheapEats",
+			"meGrocer",
+			"iranianGrocer",
+			"printing",
+			"bicycleShop",
+		],
+		SHOPPING_ZOOMS.fruitVeg.dot,
+	),
 	fromZoom(["supermarket", "opShop"], SHOPPING_ZOOMS.supermarket.dot),
 ] as unknown as FilterSpecification;
 
@@ -189,17 +274,40 @@ export const shoppingLabelFilter = [
 	"any",
 	fromZoom(["owner", "market"], SHOPPING_ZOOMS.owner.label),
 	fromZoom(
-		["fruitVeg", "discount", "supermarket", "opShop"],
+		[
+			"fruitVeg",
+			"discount",
+			"supermarket",
+			"opShop",
+			"cheapEats",
+			"meGrocer",
+			"iranianGrocer",
+			"printing",
+			"bicycleShop",
+		],
 		SHOPPING_ZOOMS.fruitVeg.label,
 	),
 ] as unknown as FilterSpecification;
 
-/** Owner-named places: the 4 px purple dot with the white ring (§7). */
+/** Owner-named places: the 4 px purple dot with the white ring (§7). The
+ * Round 4 newcomer retail classes draw in their own tones (round doc §7.1) —
+ * the Iranian grocers in the newcomer layer's own saffron, so the category
+ * reads as one thing wherever its places come from. */
 const dotColour = [
 	"match",
 	["get", "class"],
 	"owner",
 	theme.detailShoppingOwner,
+	"cheapEats",
+	theme.detailShoppingCheapEats,
+	"meGrocer",
+	theme.detailShoppingMiddleEast,
+	"iranianGrocer",
+	theme.detailShoppingIranian,
+	"printing",
+	theme.detailShoppingPrinting,
+	"bicycleShop",
+	theme.detailShoppingBicycle,
 	theme.detailShoppingOther,
 ] as unknown as ExpressionSpecification;
 

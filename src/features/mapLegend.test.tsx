@@ -46,6 +46,8 @@ describe("the floating map key (§9 rows + the boundary group + the socio-econom
 			"landmarks",
 			"parks",
 			"taxi",
+			"services",
+			"facilities",
 		]);
 		/* the Melbourne boundary group joins the key after the §9 rows
 		   (boundary-toggle feature), the area-character group after it: the

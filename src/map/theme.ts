@@ -224,6 +224,36 @@ export const theme = {
 	/** newcomer name label */
 	detailNewcomerLabel: "#3f4247",
 	/**
+	 * Round 4 — the REQUEST-1 port (owner ruling, 31 December 2026): the
+	 * newcomer retail classes join the shopping dot set (the round doc §7.1
+	 * colours); the high-count cheap eats draw as small amber dots, the
+	 * curated-value kinds in their own tones — the Iranian grocers in the
+	 * newcomer layer's own saffron so the category reads as one thing.
+	 */
+	detailShoppingCheapEats: "#d97706",
+	detailShoppingMiddleEast: "#9f3b3b",
+	detailShoppingIranian: "#c79127",
+	detailShoppingPrinting: "#756a58",
+	detailShoppingBicycle: "#3d7a68",
+	/**
+	 * Round 4 — the everyday services (named dots from zoom 15, one tone per
+	 * kind; the curated government sites stay in the newcomer layer's navy).
+	 */
+	detailServiceMedical: "#3d6b8f",
+	detailServiceBank: "#6a7f3f",
+	detailServiceCommunity: "#7a5c8f",
+	detailServiceGym: "#8f4a5f",
+	detailServiceAquatic: "#3a8fa8",
+	/** service name label — dark ink on the white halo, the shopping label's tone */
+	detailServiceLabel: "#3f4247",
+	/** Round 4 — the free facilities: small nameless dots from zoom 15 */
+	detailFacilityBbq: "#bf5b2b",
+	detailFacilityOutdoorGym: "#7d8a4a",
+	detailFacilityBicycleRepair: "#4a8a6f",
+	detailFacilityPicnic: "#8a6f9e",
+	/** Round 4 — beach polygons in the parks scenery: a calm sand fill */
+	detailBeach: "#ece0c4",
+	/**
 	 * Melbourne boundary overlay (the boundary-toggle feature): the tones
 	 * for the two off-by-default overlays — the City of Melbourne's
 	 * municipal edge set apart from its neighbouring councils, and the

@@ -287,6 +287,33 @@ export const en = {
 	"layers.newcomer.government": "Centrelink, Medicare or Services Australia",
 	"layers.newcomer.note": "Curated, verified places — every one names its source.",
 
+	/* ---- The Round 4 REQUEST-1 port (owner ruling, 31 December 2026): the
+	   newcomer retail classes join the shopping symbols, and two new groups
+	   follow taxi — the everyday services a newcomer looks up, and the free
+	   facilities the parks and coast carry. Plain terms only: the map says
+	   "medical centre", never "bulk billing" (the tiles cannot carry a
+	   bulk-billing status, and a wrong promise is worse than none). ---- */
+	"layers.shopping.cheapEats": "Cheap eats — fast food and food courts",
+	"layers.shopping.meGrocer": "Middle Eastern grocer",
+	"layers.shopping.printing": "Print and copy shop",
+	"layers.shopping.bicycleShop": "Bicycle shop",
+	"layers.services": "Essential services",
+	"layers.services.kinds": "Essential services symbols",
+	"layers.services.medical": "Medical centre",
+	"layers.services.bank": "Bank",
+	"layers.services.community": "Community centre",
+	"layers.services.gym": "Budget gym",
+	"layers.services.aquatic": "Aquatic centre",
+	"layers.services.note": "Clinic and GP locations; fees vary.",
+	"layers.facilities": "Free facilities",
+	"layers.facilities.kinds": "Free facility symbols",
+	"layers.facilities.bbq": "Free public BBQ",
+	"layers.facilities.outdoorGym": "Outdoor gym",
+	"layers.facilities.bicycleRepair": "Bicycle repair stand",
+	"layers.facilities.picnic": "Picnic spot",
+	"layers.facilities.note": "In parks and along the coast — free to use.",
+	"layers.beach": "Beach",
+
 	/* ---- Melbourne boundary overlay (the boundary-toggle feature): two
 	   off-by-default switches in their own legend group — the City of
 	   Melbourne's municipal boundary set apart from its neighbouring

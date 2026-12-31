@@ -95,6 +95,20 @@ const full: MapData = {
 };
 
 /** One synthetic shopping store per class (CONTRACTS §8 note). */
+/** a services collection in the source's own shape (the REQUEST-1 port):
+ * the fail-closed rule omits the layers until the data arrives, so the
+ * visibility gates need a collection present to hide */
+const fixtureServices: FeatureCollection = {
+	type: "FeatureCollection",
+	features: [
+		{
+			type: "Feature",
+			properties: { name: "Fixture Medical Centre", kind: "medical_centre", class: "medicalCentre" },
+			geometry: { type: "Point", coordinates: [144.95, -37.81] },
+		},
+	],
+};
+
 const fixtureShopping: FeatureCollection = {
 	type: "FeatureCollection",
 	features: [
@@ -124,6 +138,26 @@ describe("layer order (CONTRACTS §5.1, CONTRACTS-DETAIL §4)", () => {
 			buildStyle(full, { transit: fixtureTransit, shopping }).layers.map(
 				(l) => l.id,
 			);
+		/* the REQUEST-1 port (Round 4): the services pair and the facility
+		   dots join the order — services after the shopping pair, the
+		   nameless facility dots on top of the detail overlays */
+		const withServices = buildStyle(full, {
+			transit: fixtureTransit,
+			shopping: fixtureShopping,
+			services: fixtureServices,
+		}).layers.map((l) => l.id);
+		expect(withServices).toEqual(
+			layerOrder({
+				detail: true,
+				transit: { train: true, tram: true, bus: true },
+				shopping: true,
+				services: true,
+			}),
+		);
+		const atServices = (id: string) => withServices.indexOf(id);
+		expect(atServices("detail-shopping-label")).toBeLessThan(atServices("detail-services-dot"));
+		expect(atServices("detail-services-label")).toBeLessThan(atServices("detail-bbq-dot"));
+		expect(atServices("detail-picnic-site-dot")).toBeLessThan(atServices("melbourne-boundary-casing"));
 		expect(everything(null)).toEqual(
 			layerOrder({
 				detail: true,
@@ -420,6 +454,8 @@ describe("overlay groups (CONTRACTS-DETAIL §9)", () => {
 		landmarks: true,
 		parks: true,
 		taxi: true,
+		services: true,
+		facilities: true,
 		melbourneCity: true,
 		greaterMelbourne: true,
 		...over,
@@ -446,6 +482,7 @@ describe("overlay groups (CONTRACTS-DETAIL §9)", () => {
 			const style = buildStyle(full, {
 				...allTransit,
 				shopping: fixtureShopping,
+				services: fixtureServices,
 				overlays: overlays({ [group]: false }),
 			});
 			const hidden = hiddenLayerIds(overlays({ [group]: false }));
@@ -517,6 +554,8 @@ describe("the Melbourne boundary overlays (boundary-toggle feature)", () => {
 		landmarks: true,
 		parks: true,
 		taxi: true,
+		services: true,
+		facilities: true,
 		melbourneCity: true,
 		greaterMelbourne: true,
 	});

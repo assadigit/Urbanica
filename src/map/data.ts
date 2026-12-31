@@ -38,12 +38,15 @@ import {
 	DATA,
 	detailTilesMeta,
 	newcomerIndex,
+	servicesIndex,
 	shoppingIndex,
 	type NewcomerIndex,
+	type ServicesIndex,
 	type ShoppingIndex,
 } from "../core/contracts";
 import { fetchDataJson as fetchJson } from "../core/loader";
 import { toNewcomerCollection } from "../layers/newcomer";
+import { toServicesCollection } from "../layers/services";
 import { toShoppingCollection } from "../layers/shopping";
 import { sampleParks, sampleSuburbs, sampleWater } from "./sample";
 
@@ -265,6 +268,22 @@ export async function loadNewcomer(): Promise<FeatureCollection | null> {
 	const parsed = newcomerIndex.safeParse(json);
 	if (!parsed.success) return null;
 	return toNewcomerCollection(parsed.data as NewcomerIndex);
+}
+
+/**
+ * The everyday-services index (Round 4, the REQUEST-1 port): services.json
+ * through the `servicesIndex` Zod schema, flattened into the GeoJSON the
+ * `services` source draws (one point per place, its class on board —
+ * src/layers/services). Fail-closed like everything else: a missing or
+ * malformed file keeps every services layer off. Loaded lazily from the
+ * camera (zoom ≥ 15.0 while the services overlay is on,
+ * src/map/DetailLoader.tsx).
+ */
+export async function loadServices(): Promise<FeatureCollection | null> {
+	const json = await fetchJson(DATA.services);
+	const parsed = servicesIndex.safeParse(json);
+	if (!parsed.success) return null;
+	return toServicesCollection(parsed.data as ServicesIndex);
 }
 
 const isCollection = (value: unknown): value is FeatureCollection =>
