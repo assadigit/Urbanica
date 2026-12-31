@@ -18,6 +18,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createFakeMap, clickAt, type FakeMap } from "../measure/fakeMap";
 import { useMeasure } from "../measure/store";
 import MapToolkit, { buildToolkitScene, makeToolkitTap } from "./ToolkitBar";
+import { sceneDate } from "./export/scene";
 import { useToolkit } from "./store";
 
 const mapRef = vi.hoisted(() => ({ current: null as FakeMap | null }));
@@ -433,7 +434,9 @@ describe("the export card (§4.3)", () => {
 		expect(print).toHaveBeenCalled();
 		const line = document.querySelector(".toolkit-print-line");
 		expect(line?.textContent).toContain("Metropolitan Melbourne");
-		expect(line?.textContent).toContain("30 December");
+		// the print header always carries today's date (sceneDate, §4.3) —
+		// the first draft hard-coded "30 December", which failed on rollover
+		expect(line?.textContent).toContain(sceneDate(new Date()));
 		expect(line?.textContent).toMatch(/≈ 1:\d[\d,]*/);
 		// the view centre closes the line (the fake map's centre)
 		expect(line?.textContent).toContain("0.3000°S 0.4000°E");

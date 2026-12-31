@@ -32,7 +32,13 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 8px;
-	max-inline-size: calc(100% - 24px);
+	/* The cap is the shrink §3.1 promises: the bar wraps before its right
+	   edge can reach the legend, which on desktop is OPEN by default and
+	   reaches the bottom (measured: its left edge is at vw−304). A centred
+	   bar of width W clears it when W ≤ vw−624 — at ≥1220px the cap never
+	   binds (the content is ~593px); on narrower desktops the bar wraps
+	   instead of overlapping. */
+	max-inline-size: calc(100% - 624px);
 	pointer-events: none;
 }
 
@@ -75,6 +81,18 @@
 	align-items: center;
 	column-gap: 10px;
 	min-inline-size: 0;
+}
+
+/* On desktop the bar shrinks by wrapping (§3.1): the readout block wraps
+   internally so the bar can go below the block's one-row width (the
+   readout itself never wraps — coordinates stay one line). Phones use
+   the grid rows in the ≤768px block instead. */
+@media (min-width: 769px) {
+	.toolkit-readout-block {
+		flex-wrap: wrap;
+		justify-content: center;
+		row-gap: 6px;
+	}
 }
 
 .toolkit-readout {
@@ -422,30 +440,36 @@
 
 @media (max-width: 768px) {
 	.toolkit-stack {
-		bottom: 110px;
+		/* above the legend's phone band, not just the sheet's: the sheet
+		   grew to 124px (the landmarks rounds) and the collapsed legend
+		   (bottom:112, ~50px tall) tops out at vh−162 — a centred bar
+		   cannot clear it horizontally at phone widths, so the whole
+		   stack sits above the band (measured on the integrated page) */
+		bottom: 164px;
 		/* stay clear of the zoom column (12 px margin + 44 px button) */
 		max-inline-size: calc(100% - 80px);
 	}
 
 	.toolkit-bar {
-		/* two rows: the readout block, then the scale and the tools (the
-		   second row wraps further on the narrowest phones rather than
-		   reaching the zoom column) */
+		/* one column, three rows: the readout block, the scale, then the
+		   three tool buttons side by side. The two-column grid this
+		   replaced wrapped the tools into a 148 px vertical stack (the
+		   grid's second column auto-sized to one 44 px button — measured);
+		   the compact rows keep the bar clear of the measure round's tap
+		   band as well as the sheet and the legend below */
 		display: grid;
-		grid-template-columns: auto auto;
+		grid-template-columns: auto;
 		justify-content: center;
 		align-items: center;
-		column-gap: 14px;
 		row-gap: 6px;
 	}
 
 	.toolkit-readout-block {
-		grid-column: 1 / -1;
 		justify-content: center;
 	}
 
 	.toolkit-tools {
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
 		justify-content: center;
 	}
 
@@ -546,7 +570,7 @@
 
 	.u-header,
 	.u-panel,
-	.map-legend,
+	.u-map-legend,
 	.u-sheet,
 	.zoom-buttons,
 	.measure-toolbar,

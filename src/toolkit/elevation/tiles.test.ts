@@ -12,7 +12,7 @@ import {
 const flatTile = (elevation: number, size = 256): Uint8ClampedArray => {
 	// invert the decode: R·256 + G + B/256 − 32768 = elevation
 	let metres = elevation + 32768;
-	let r = Math.floor(metres / 256);
+	const r = Math.floor(metres / 256);
 	metres -= r * 256;
 	const g = Math.floor(metres);
 	const b = Math.round((metres - g) * 256);

@@ -439,17 +439,24 @@ export default function MapToolkit(props: MapToolkitProps) {
 
 	/* ---- the elevation fetch (§4.4): a finished line, sampled once ------ */
 
+	/* The effect re-runs only when one of these three primitives changes
+	   (finished, status, the points array's identity) — the deliberately
+	   narrow deps of the subscribed slice. The body reads each one, so the
+	   exhaustive-deps rule holds without a suppression. */
+	const profileFinished = profileState?.finished;
+	const profileStatus = profileState?.status;
+	const profilePoints = profileState?.points;
 	useEffect(() => {
-		const state = useToolkit.getState();
-		const line = state.profile;
-		if (!line || !line.finished || line.status !== "drawing") return;
+		if (!profileFinished || !profilePoints || profileStatus !== "drawing")
+			return;
 		// the fetch owns this exact line: a redraw replaces the points array
 		// and the stale result is dropped. The guard is the array's identity —
 		// the status updates below replace the state object but keep the
 		// points, so they must not read as a redraw (and no cleanup flag:
 		// this effect's own "loading" write re-runs it, which would cancel
 		// the fetch it started).
-		const points = line.points;
+		const points = profilePoints;
+		const state = useToolkit.getState();
 		state.setProfileStatus("loading");
 		buildProfile(points).then((result) => {
 			const current = useToolkit.getState();
@@ -465,7 +472,7 @@ export default function MapToolkit(props: MapToolkitProps) {
 				current.announce(tk("tk.announceUnavailable"));
 			}
 		});
-	}, [profileState?.finished, profileState?.status, profileState?.points]);
+	}, [profileFinished, profileStatus, profilePoints]);
 
 	/** A toolbar press: turn the tool on, or off if it is already active. */
 	const press = (tool: ToolkitTool) => (): void => {
