@@ -411,6 +411,7 @@ test("export: PNG and SVG download as urbanica-<name>-YYYYMMDD; print hides the 
 test("export overlays: unticking Labels removes them from the SVG; All overlays restores", async ({ page }) => {
   failOnPageError(page);
   await openOverview(page);
+  await openTools(page);
   await control(page, "Export map").click();
   const exportCard = page.locator('[data-toolkit-card="export"]');
   await expect(exportCard).toBeVisible();
