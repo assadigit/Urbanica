@@ -107,3 +107,44 @@ test("searching MCG from the overview flies to the landmark and opens its card",
 		)
 		.toBeGreaterThan(15);
 });
+
+test("illustrations are about half the first shipped size and bounce in on tier arrival", async ({ page }) => {
+	await openMap(page);
+	await setView(page, { lng: 144.972, lat: -37.818, zoom: 12.6 });
+	await expect
+		.poll(async () => (await visibleLandmarks(page)).length, { timeout: 20_000 })
+		.toBeGreaterThan(0);
+	/* entrance animation armed by the tier crossing */
+	await expect
+		.poll(
+			() =>
+				page.evaluate(
+					() => document.querySelectorAll(".landmark-marker.is-entering").length,
+				),
+			{ timeout: 5_000 },
+		)
+		.toBeGreaterThan(0);
+	/* about 32 px tall at first appearance (was about 64 px) */
+	const heights = await page.evaluate(() =>
+		[...document.querySelectorAll<HTMLElement>(".landmark-marker")]
+			.filter((element) => element.dataset.visible === "true")
+			.map((element) => element.querySelector("img")?.getBoundingClientRect().height ?? 0),
+	);
+	expect(heights.length).toBeGreaterThan(0);
+	for (const height of heights) expect(height).toBeLessThanOrEqual(36);
+});
+
+test("entrance bounce is disabled under prefers-reduced-motion", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await openMap(page);
+	await setView(page, { lng: 144.972, lat: -37.818, zoom: 13.6 });
+	await expect
+		.poll(async () => (await visibleLandmarks(page)).length, { timeout: 20_000 })
+		.toBeGreaterThan(0);
+	const animationNames = await page.evaluate(() =>
+		[...document.querySelectorAll<HTMLElement>(".landmark-marker.is-entering img")].map(
+			(element) => getComputedStyle(element).animationName,
+		),
+	);
+	for (const name of animationNames) expect(name).toBe("none");
+});
