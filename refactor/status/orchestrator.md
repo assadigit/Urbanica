@@ -1,6 +1,6 @@
 # Urbanica Refactor Sprint — Orchestrator Board
 
-Updated: 2026-12-31T22:50Z (UTC) — orchestrator: decisions D1–D12 answered; branch protection + diag disable applied; Wave 0 merge path active (awaiting A9 review of #132/#133)
+Updated: 2026-12-31T22:58Z (UTC) — orchestrator: A9 reviews delivered — #132 `CHANGES NEEDED` (2 blocking findings, relayed to A0 on the PR), #133 `APPROVED` on `f81fdcdf`; #132 merge blocked pending a short A0 fix session
 Integration branch: `refactor/integration` @ `f43580f164d2f78e9f4de6cb45bab2b016f93ba2` (unchanged since sprint setup)
 Board branch: `refactor/o-board`
 Baseline `main`: `7389aeb1b6efc081d31a3ce7e57ab759b09f50ca`
@@ -12,9 +12,11 @@ Release PR: #131 — https://github.com/assadigit/Urbanica/pull/131 (integration
 - [x] A1–A9 read-only reconnaissance: all nine status branches verified (status/recon files only, no source changes).
 - [x] A0 Wave 0 foundation implemented: PR #132 (lane-check sprint lanes + self-test, Biome format ratchet, CI steps) and PR #133 (optional budget gate on the release PR) — both green on exact heads.
 - [x] Orchestrator independent review of #132 and #133: PASS (nothing weakened; self-test reproduced; sabotage probe rejected).
-- [ ] A9 review of #132 and #133 (`APPROVED <full-head-sha>` or `CHANGES NEEDED`).
 - [x] Owner decisions D1–D12 answered (2026-12-31T22:30Z; D10 manual after the Wave 0 release; scanning items moved to the owner's UI checklist — see "Security settings").
-- [ ] Merge #132, then sync/re-check/approve/merge #133 (or close it if D2 declines the gate).
+- [x] A9 review of #132 and #133 (2026-12-31T22:41Z): #132 `CHANGES NEEDED` (comment 8267191285 — two blocking findings, relayed to A0 in comment 8267407548); #133 `APPROVED f81fdcdfe9db674c2d1c663b90d4e0fd5023071e` (comment 8267191489).
+- [ ] A0 (short session): address A9's two blocking findings on `refactor/a0-wave0-foundation`, push the new head, report it in `refactor/status/a0.md`.
+- [ ] A9 re-review + orchestrator delta re-review of #132's new head; merge #132 by merge commit (R4/R6/R8/R10/R11).
+- [ ] A0 sync #133 with integration (after #132 merges), fresh checks; A9 fresh approval on the synced head; merge #133.
 - [ ] Kit-amendment PR applying the owner's decisions and R8–R16 (docs only), A9-reviewed.
 - [ ] Wave 0 release: re-verify #131 on the integration tip, merge by merge commit, wait for `main` CI + E2E, verify production.
 - [ ] Create `refactor/READY` on integration (R16), then launch Wave 1 with one prompt per agent.
@@ -26,14 +28,14 @@ Release PR: #131 — https://github.com/assadigit/Urbanica/pull/131 (integration
 | PR | Head → base | Checks on exact head | A9 | Orchestrator | Status |
 |---|---|---|---|---|---|
 | #131 release | `refactor/integration@f43580f1` → `main@7389aeb1` | quality ✅ · Chromium ✅ · WebKit ✅ · Firefox ✅ · deploy/budget skipped (PR) | `CHANGES NEEDED` (comment 8265241488) — non-gating for Wave 0 under kit §7; findings adopted below | held open (R3) | open, `clean` |
-| #132 A0 Wave 0 foundation | `refactor/a0-wave0-foundation@3452df9795604500f396be08f337c67fb0019d5c` → integration | quality ✅ · Chromium ✅ · WebKit ✅ · Firefox ✅ (runs 53038672555, 53038672712) | **pending** | review PASS | awaiting A9 |
-| #133 A0 budget on release PR | `refactor/a0-budget-release-pr@f81fdcdfe9db674c2d1c663b90d4e0fd5023071e` → integration | quality ✅ · Chromium ✅ · WebKit ✅ · Firefox ✅ · budget correctly skipped on this PR | **pending** | review PASS; merge recommended (D2) | awaiting A9; will need an integration sync after #132 merges (R11) |
+| #132 A0 Wave 0 foundation | `refactor/a0-wave0-foundation@3452df9795604500f396be08f337c67fb0019d5c` → integration | quality ✅ · Chromium ✅ · WebKit ✅ · Firefox ✅ (runs 53038672555, 53038672712) | `CHANGES NEEDED` (comment 8267191285) — blocking: (1) format ratchet exits 1 on PRs with no Biome-formattable file (would turn the R10 quality check red on docs-only/workflow-only/asset-only PRs); (2) lane-check `git diff --name-only` misses rename source paths (D4 freeze unenforceable for `git mv`) | review PASS on `3452df97`; delta re-review pending after fixes | **not merged (R4/R8)** — blocked on A0 fixes + fresh R10 checks + fresh A9 `APPROVED <new-head-sha>` |
+| #133 A0 budget on release PR | `refactor/a0-budget-release-pr@f81fdcdfe9db674c2d1c663b90d4e0fd5023071e` → integration | quality ✅ · Chromium ✅ · WebKit ✅ · Firefox ✅ · budget correctly skipped on this PR | `APPROVED f81fdcdfe9db674c2d1c663b90d4e0fd5023071e` (comment 8267191489) | review PASS; merge recommended (D2) | approved on the current head; approval void once the integration-sync commit lands (R4/R11) — sync after #132 (with the ratchet fix) merges, then fresh checks + fresh A9 approval |
 
 ## Agent state
 | Agent | State | Branch @ SHA (verified) | Next |
 |---|---|---|---|
-| GLM-5.4 Max | Active | `refactor/o-board` (this board) | Merge #132 after A9 approval; then #133; then kit amendments; then release |
-| A0 | Wave 0 PRs delivered; session closed | `refactor/a0-wave0-foundation` @ `3452df97` · `refactor/a0-budget-release-pr` @ `f81fdcdf` | After #132 merges: sync #133 with integration; address any A9 findings |
+| GLM-5.4 Max | Active | `refactor/o-board` (this board) | After A0 pushes the #132 fixes: re-review the delta, verify fresh R10 checks + fresh A9 approval, merge #132; then #133 sync/approve/merge; then kit amendments; then release |
+| A0 | Wave 0 PRs delivered; #132 revisions required | `refactor/a0-wave0-foundation` @ `3452df97` · `refactor/a0-budget-release-pr` @ `f81fdcdf` | **Short session (owner to open):** fix A9's findings 1–2 on `refactor/a0-wave0-foundation` (ratchet `--no-errors-on-unmatched`; lane-check `--no-renames`; correct the PR-body and handoff statements; T10 one-liner optional), push, report the new head SHA. After #132 merges: sync #133 |
 | A1 | Recon complete | `refactor/a1-status` @ `b2ec31f3` | Wait for READY; then PR 1 (MapLibre out of entry — see D2/D3) |
 | A2 | Recon complete | `refactor/a2-status` @ `bbcef486` | Wait for READY |
 | A3 | Recon complete | `refactor/a3-recon` @ `0baab4b8` | Wait for READY; owns the `KeyCentres ↔ ScopeCard` cycle (R9) and the `Home.tsx` index deferral (routing T2) |
@@ -42,7 +44,7 @@ Release PR: #131 — https://github.com/assadigit/Urbanica/pull/131 (integration
 | A6 | Recon complete | `refactor/a6-status` @ `6a12ea41` | Wait for READY; candidate for the visual baseline if D7 is approved |
 | A7 | Recon complete | `refactor/a7-status` @ `bcdeb97e` | Wait for READY |
 | A8 | Recon complete | `refactor/a8-recon` @ `5ad594a7` | Wait for READY; needs D4/D5 |
-| A9 | Plan audit + #131 review delivered | `refactor/a9-recon` @ `752dd823` | **Review #132 and #133 now** (new session required) |
+| A9 | Plan audit + reviews of #131/#132/#133 delivered | `refactor/a9-recon` @ `9431512d` (verified: `refactor/status/a9.md` only, R1-compliant) | New session after A0 pushes the #132 fixes: re-review the new head; later, fresh review of #133's synced head |
 
 ## Orchestrator review of #132 and #133 (independent, 2026-12-31T22:00Z)
 - #132 touches only A0-scope paths: `scripts/ci/lane-check.mjs`, `package.json` (+2 script keys, parsed JSON otherwise identical), `biome.jsonc` (new, positive allow-list; CSS/Markdown/fixtures excluded), `.github/workflows/ci.yml` (adds a PR-only format ratchet and a lane-check self-test step; no existing step removed or relaxed), `refactor/status/a0.md`, two `refactor/requests/a0-*.md`, and `coordination/reports/2026-12-31-a0-wave0-handoff.md`. No `src/`, `tests/`, frozen data, lockfile or dependency change.
@@ -111,21 +113,24 @@ Release PR: #131 — https://github.com/assadigit/Urbanica/pull/131 (integration
 
 ## Path to READY (order of operations)
 1. ~~**Owner:** settle D1–D12.~~ **DONE 2026-12-31T22:30Z — answers recorded in the decisions table above.**
-2. **A9 (new session):** review #132 and #133 on their current heads.
-3. **Orchestrator:** merge #132 by merge commit after `APPROVED 3452df9795604500f396be08f337c67fb0019d5c`.
-4. **A0 (short session):** merge integration into `refactor/a0-budget-release-pr`, push, let checks run.
-5. **A9:** approve the new #133 head; **orchestrator:** merge #133 (or close it if D2 declines the gate).
-6. **Orchestrator:** open the kit-amendment PR (docs only: `refactor/SPRINT-KIT.md` and the `AGENTS.md` sprint paragraph) recording D1–D12 and R8–R16; A9 reviews; orchestrator merges.
-7. **If D7 is approved:** A6 captures the visual baseline in a Wave 0 add-on PR; A9 reviews; orchestrator merges.
-8. **Orchestrator:** confirm every required check (R10) is green on #131's new head, apply D1, merge #131 by merge commit, run R12 and the kit §7 production checks.
-9. **Orchestrator:** create `refactor/READY` (R16) and publish one launch prompt per agent on this board.
+2. ~~**A9 (new session):** review #132 and #133 on their current heads.~~ **DONE 2026-12-31T22:41Z — #132 `CHANGES NEEDED` (comment 8267191285; two blocking findings); #133 `APPROVED f81fdcdf` (comment 8267191489). Findings relayed to A0 on #132 (comment 8267407548).**
+3. **A0 (short session; owner to open):** push fixes for A9's two blocking findings on `refactor/a0-wave0-foundation` (ratchet `--no-errors-on-unmatched`; lane-check `--no-renames`; correct the PR-body and handoff statements; T10 one-liner optional), report the new head SHA in `refactor/status/a0.md`. Do not merge.
+4. **A9 (new session):** `APPROVED <new-head-sha>` on #132's new head; **orchestrator:** re-review the delta, verify fresh R10 checks on that exact head (R10/R11), merge #132 by merge commit.
+5. **A0 (short session):** merge integration into `refactor/a0-budget-release-pr` (merge commit, never rebase), push, let checks run — the merged ratchet (now fixed) runs on this sync; A9 flagged the unfixed version would go red on an `e2e.yml`-only change.
+6. **A9:** approve the new #133 head; **orchestrator:** merge #133 (D2 answered — the budget gate is in force).
+7. **Orchestrator:** open the kit-amendment PR (docs only: `refactor/SPRINT-KIT.md` and the `AGENTS.md` sprint paragraph) recording D1–D12 and R8–R16, plus A9's follow-ups (A8 allow-list vs D4 at `lane-check.mjs:168-182`; quick-win references amended out per D2); A9 reviews; orchestrator merges.
+8. **If D7 is approved:** A6 captures the visual baseline in a Wave 0 add-on PR; A9 reviews; orchestrator merges.
+9. **Orchestrator:** confirm every required check (R10) is green on #131's new head, apply D1, merge #131 by merge commit, run R12 and the kit §7 production checks.
+10. **Orchestrator:** create `refactor/READY` (R16) and publish one launch prompt per agent on this board.
 
 ## Current blockers / cautions
-- **Blocker:** #132 and #133 cannot merge until A9 reviews them (R8). A9's session has ended; a new A9 session is required.
+- **Blocker:** #132 is `CHANGES NEEDED` (A9 comment 8267191285). Finding 1: the format ratchet inside the `lint, test, build, lane check` job exits 1 on PRs with no Biome-formattable file (Biome 2.6.12 `No files were processed`), which would turn the required R10 quality check red on the kit-amendment, visual-baseline, A8-archive and A7 PRs and on #133's integration sync. Finding 2: lane-check's `git diff --name-only` lists only rename destinations, so out-of-lane deletions via `git mv` go undetected and D4's freeze is unenforceable for A8's main Wave 1 activity. A9-verified fixes relayed to A0 (comment 8267407548): `--no-errors-on-unmatched` and `git diff --name-only --no-renames ${base}...HEAD`. **Owner action: open a short A0 session to push the fixes.**
+- #133 is `APPROVED f81fdcdf` on its current head, but that approval is void once its integration-sync commit lands (R4/R11); a fresh A9 review is required after the sync. The sync must come after #132 (with the ratchet fix) merges, or its quality job goes red (A9's note on #133).
+- A9 follow-ups recorded (non-blocking): T10 not done (`lane-check.mjs:619` names `orchestrator/OWNERSHIP-MANIFEST-DETAIL.md`, which exists only under `docs/map-detail-round/map-detail-pack/orchestrator/`); A8's allow-list predates D4 — routed to the kit-amendment PR.
 - Owner decisions are answered (above). Remaining manual owner actions: the UI checklist in "Security settings" (three toggles) and PAT rotation after the Wave 0 release (D10).
 - Branch protection is active on `main` and `refactor/integration` (D9 applied). Residual: `refactor/o-board` stays unprotected by design (the orchestrator pushes it directly).
 - **Risk:** integration advances on every merge; every other open PR then needs a sync commit and fresh checks (R11). Keep lane PRs small and sequential.
-- **Credentials:** the Cloudflare API token is invalid (not gating). Both GitHub PATs are owner-admin (D10).
+- **Credentials:** the Cloudflare API token re-supplied 2027-01-01 is also invalid (`user/tokens/verify` → `Invalid API Token`; the earlier one was too). Not gating: deploys use the Actions secret and production checks use public URLs. The GitHub fine-grained PAT works (all API calls this session succeeded). Both GitHub PATs remain owner-admin (D10: rotate after the Wave 0 release).
 - **Hygiene (A7, after READY):** the `diag` workflow (id 471504961) is registered without a file.
 
 ## Baseline of record (`main@7389aeb1`; R13)
@@ -152,3 +157,4 @@ Release PR: #131 — https://github.com/assadigit/Urbanica/pull/131 (integration
 - 2026-12-31T20:37Z — R1 amended (`-status`/`-recon` accepted; `o-board` orchestrator-only). A2 and A4 reconnaissance verified.
 - 2026-12-31T22:10Z — A0 PRs #132/#133 reviewed (PASS); A9's 16 findings on #131 adopted; R8–R16 issued; D1–D12 and routing T1–T12 published; path to READY defined. Handoff report: `coordination/reports/2026-12-31-glm-54-max-orchestrator-handoff.md`.
 - 2026-12-31T22:50Z — Owner answered D1–D12: all five gate items approved (D1, D6, D7, D8, D11); D2/D3 delegated to the orchestrator → quick-win waived from Wave 0, A1 PR 1 in Wave 1 with the T2 prerequisite; D4/D5 defaults applied (owner may override); D12 Ringwood approved. On owner authorization: branch protection applied to `main` (four required checks, PR required, admins enforced) and `refactor/integration` (same checks, READY exception), `diag` workflow disabled; secret scanning / push protection / Dependabot moved to the owner's UI checklist (API unavailable to fine-grained PATs). Wave 0 merge path active — awaiting A9 review of #132/#133.
+- 2026-12-31T22:58Z — A9 delivered: #132 `CHANGES NEEDED` (comment 8267191285) — blocking findings: (1) the format ratchet in the `lint, test, build, lane check` job exits 1 on PRs with no Biome-formattable file (would turn the R10 quality check red on the kit-amendment, visual-baseline, A8, A7 and #133-sync PRs); (2) lane-check's `git diff --name-only` lists only rename destinations, hiding out-of-lane deletions (D4 freeze unenforceable for `git mv`); follow-ups: T10 path not fixed, A8 allow-list predates D4. #133 `APPROVED f81fdcdf` (comment 8267191489). Ancestry verified locally: both heads contain the integration tip `f43580f1` (R11). #132 NOT merged (R4/R8); findings relayed to A0 on #132 (comment 8267407548); A9's status record verified on `refactor/a9-recon` @ `9431512d` (status file only). Owner asked to open a short A0 fix session; #133 merge, kit amendment, visual baseline and release deferred to the next orchestrator session. Cloudflare token re-supplied this session is also invalid (not gating).
