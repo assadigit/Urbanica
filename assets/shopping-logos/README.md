@@ -17,6 +17,11 @@ The chain logos of the affordable-shopping overlay (contract `orchestrator/CONTR
 | `target.png` | Target | "Target Australia" app artwork, by Target Australia Pty. Limited (App Store) | official brand asset |
 | `the-reject-shop.png` | The Reject Shop | the chain's official social card (`/images/ogImage.png`, rejectshop.com.au): the logo on its brand red, cropped to the mark | official brand asset |
 | `woolworths.png` | Woolworths | "Woolworths" app artwork, by Woolworths Group Limited (App Store) | official brand asset |
+| `best-less.png` | Best & Less | "Best&Less" app artwork, by BEST & LESS PTY LIMITED (Apple App Store, iTunes Search API); cropped to the wordmark | official brand asset |
+| `discount-drug-stores.png` | Discount Drug Stores | "Discount Drug Stores" app artwork, by MedAdvisor International Pty Ltd (Apple App Store, iTunes Search API) | official brand asset |
+| `dimmeys.png` | Dimmeys | the chain's official site logo asset `Dimmeys_Logo_1.png` from dimmeys.com.au (Shopify CDN); cropped to the mark on its brand red | official brand asset |
+| `miniso.png` | Miniso | [File:Miniso 2023.svg](https://commons.wikimedia.org/wiki/File:Miniso_2023.svg) (Wikimedia Commons, PNG render) | public domain (simple geometry/text) |
+| `pharmasave.png` | PharmaSave | the official site's own favicon mark from pharmasave.com.au (256 px, trimmed to the mark) | official brand asset |
 | `panda-mart.png` | Panda Mart | the owner-supplied official mark (`logo-extractpics.svg`, uploaded to `main` 30 December 2026 and filed beside this README — Adobe Illustrator export, black lettering + brand red #CB1E2B; rasterised to a 40 px 8-bit RGBA PNG at preparation) | official brand asset (owner-supplied) |
 
 ## Preparation (no alteration of the marks)
@@ -32,3 +37,7 @@ The chain logos of the affordable-shopping overlay (contract `orchestrator/CONTR
 - The sprite build packs all 14 chain logos (the owner supplied Panda Mart official mark on 30 December 2026, closing the one documented gap): **36,681 bytes of the 153,600-byte budget** (contract §6).
 - Every icon cell in `shopping@2x.png` was pixel-checked against the chain's known brand colour (Coles red, Woolworths green-on-white, ALDI navy/orange, BIG W blue, FoodWorks orange, The Reject Shop red plate with yellow mark, …).
 - A full render probe at detail zoom over Ardeer (real data, not the fixture) drew the icons with zero page errors; the unit suite (918 tests), lint and build all pass.
+
+## Update 31 December 2026
+
+Five of the seven Round-4 placeholder chains now carry real logos (best-less, dimmeys, discount-drug-stores, miniso, pharmasave; sources above, retrieved 31 December 2026). **Cheap as Chips and Typo remain placeholder squares**: Cheap as Chips' official site serves only a 16 px favicon (illegible at sprite size; the chain was sold to Choice The Discount Store after administration) and no clean official Typo mark could be sourced from Cotton On's site. No fake or redrawn marks were used.
