@@ -22,7 +22,13 @@
  * never overlaps a suburb name because the suburb pass blocks on these
  * rectangles. Landmarks yield to the centre marker dots and to
  * higher-priority landmarks; a landmark that loses is hidden for that
- * pass. The landmark whose tap card is open is forced past collisions
+ * pass. A visible landmark is NEVER displaced from its geographic
+ * point (owner drag-glitch report, 2026-12-31): the earlier displaced
+ * collision slots (up to ~100 px aside) re-picked a different slot
+ * whenever the blocked set changed mid-pan — a rectangle entering or
+ * leaving the viewport band — so illustrations visibly relocated
+ * instead of tracking the map. The only slot is the true point;
+ * collision may hide or show a marker, never move it. The landmark whose tap card is open is forced past collisions
  * (never past its zoom floor), so the highlight does not vanish under
  * its own card while zoomed in. Visible rectangles are published
  * to the registry, so water, park and precinct names yield to the
@@ -120,7 +126,7 @@ export default function LandmarkMarkers({
 		   last frame's rectangles — one frame of lag while panning,
 		   settled at rest; the suburb pass blocks on the fresh
 		   landmark rectangles in return, so the yielding is mutual —
-		   the picture steps aside, the name keeps a slot). Council
+		   the picture hides, the name keeps its slot). Council
 		   and centre names yield to landmarks. */
 		const blocked = [
 			...labelsOf(MARKERS_OWNER),
@@ -145,12 +151,14 @@ export default function LandmarkMarkers({
 			}
 			/* The button is the illustration over its one-line label; its
 			   measured box (visibility-hidden elements still measure) is
-			   the collision rectangle, padded a little. The true point is
-			   the first slot; displaced slots follow because neighbouring
-			   landmarks (Fed Square/ACMI, NGV/Arts Centre) sit close
-			   enough that two big illustrations cannot both sit on their
-			   true points at first-appearance zoom — the lower-priority
-			   one steps aside instead of vanishing. */
+			   the collision rectangle, padded a little. The one and only
+			   slot is the true point (see the header): neighbouring
+			   landmarks (Fed Square/ACMI, NGV/Arts Centre) sit too close
+			   for two illustrations at first-appearance zoom, so the
+			   lower-priority one hides until the zoom separates them —
+			   it never steps aside, because a stepped-aside marker
+			   re-picks its slot as blocked rectangles come and go during
+			   a pan and reads as a glitch. */
 			let size = sizes.current.get(landmark.id);
 			if (!size || size.iconH !== iconH) {
 				size = {
@@ -166,34 +174,12 @@ export default function LandmarkMarkers({
 			   actually covers. */
 			const w = size.w * 0.82;
 			const h = size.h * 0.88;
-			/* Displacement is capped in pixels so a stepped-aside
-			   landmark still reads as belonging to its own area. */
-			const dx = Math.min(w * 0.8, 64);
-			const dy = Math.min(h * 0.75, 52);
-			const offsets: [number, number][] = [
-				[0, 0],
-				[-dx, -dy],
-				[dx, -dy],
-				[-dx, dy],
-				[dx, dy],
-				[0, -dy * 1.5],
-				[0, dy * 1.5],
-				[-dx * 1.6, 0],
-				[dx * 1.6, 0],
-				[-dx * 1.6, -dy],
-				[dx * 1.6, dy],
-				[0, dy * 2.2],
-			];
-			const slots = offsets
-				.map(([dx, dy], rank) => {
-					const slotPoint = { x: point.x + dx, y: point.y + dy };
-					return { point: slotPoint, rect: rectAround(slotPoint.x, slotPoint.y, w, h), rank };
-				})
-				.filter((slot) => forced || rectInsideViewport(slot.rect, width, height));
-			if (slots.length === 0) {
+			const rect = rectAround(point.x, point.y, w, h);
+			if (!forced && !rectInsideViewport(rect, width, height)) {
 				hide(element);
 				continue;
 			}
+			const slots = [{ point, rect, rank: 0 }];
 			candidates.push({
 				landmark,
 				element,

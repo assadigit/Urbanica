@@ -149,3 +149,145 @@ test("entrance bounce is disabled under prefers-reduced-motion", async ({ page }
 	);
 	for (const name of animationNames) expect(name).toBe("none");
 });
+
+/**
+ * Drag-glitch regression (owner report, 2026-12-31): while panning at a
+ * zoom where illustrations show, markers relocated/jumped instead of
+ * staying glued to their geographic points. Every visible marker's box
+ * centre must track the map projection of its lng/lat within a few px
+ * before, during and after a real mouse drag — collision thinning may
+ * hide a marker, but a visible one is never displaced from its point.
+ * The entrance bounce must not replay because of the pan either.
+ */
+type MarkerOffset = { id: string; dx: number; dy: number; dist: number; entering: boolean };
+
+const markerOffsets = (page: Page): Promise<MarkerOffset[]> =>
+	page.evaluate(async () => {
+		const cache = window as typeof window & {
+			__landmarkCoords?: Map<string, { id: string; lng: number; lat: number }>;
+		};
+		if (!cache.__landmarkCoords) {
+			const data = (await (await fetch("/data/landmarks.json")).json()) as {
+				landmarks: { id: string; lng: number; lat: number }[];
+			};
+			cache.__landmarkCoords = new Map(data.landmarks.map((l) => [l.id, l]));
+		}
+		const byId = cache.__landmarkCoords;
+		const map = (
+			window as typeof window & {
+				__urbanicaMap?: {
+					project: (lngLat: [number, number]) => { x: number; y: number };
+					getCanvas: () => HTMLCanvasElement;
+				};
+			}
+		).__urbanicaMap;
+		if (!map) return [];
+		const canvas = map.getCanvas().getBoundingClientRect();
+		return [...document.querySelectorAll<HTMLElement>(".landmark-marker")]
+			.filter((element) => element.dataset.visible === "true")
+			.flatMap((element) => {
+				const landmark = byId.get(element.dataset.landmarkId ?? "");
+				if (!landmark) return [];
+				const point = map.project([landmark.lng, landmark.lat]);
+				const box = element.getBoundingClientRect();
+				const dx = box.left + box.width / 2 - (canvas.left + point.x);
+				const dy = box.top + box.height / 2 - (canvas.top + point.y);
+				return [
+					{
+						id: landmark.id,
+						dx,
+						dy,
+						dist: Math.hypot(dx, dy),
+						entering: element.classList.contains("is-entering"),
+					},
+				];
+			});
+	});
+
+test("landmark illustrations stay glued to their points while dragging", async ({ page }, testInfo) => {
+	test.setTimeout(90_000);
+	await openMap(page);
+	await setView(page, { lng: 144.972, lat: -37.818, zoom: 13.6 });
+	await expect
+		.poll(async () => (await visibleLandmarks(page)).length, { timeout: 20_000 })
+		.toBeGreaterThan(2);
+	/* let the tier-arrival bounce finish so it cannot mask a jump */
+	await page.waitForTimeout(1_600);
+
+	const before = await markerOffsets(page);
+	expect(before.length).toBeGreaterThan(2);
+
+	/* a drag start on bare canvas (not on a marker button or the sidebar) */
+	const start = await page.evaluate(() => {
+		const canvas = document.querySelector(".maplibregl-canvas")?.getBoundingClientRect();
+		if (!canvas) return null;
+		for (const fx of [0.62, 0.5, 0.38, 0.74]) {
+			for (const fy of [0.68, 0.55, 0.8, 0.42]) {
+				const x = canvas.left + canvas.width * fx;
+				const y = canvas.top + canvas.height * fy;
+				if (document.elementFromPoint(x, y)?.classList.contains("maplibregl-canvas"))
+					return { x, y };
+			}
+		}
+		return null;
+	});
+	expect(start, "a bare-canvas drag start").not.toBeNull();
+	if (!start) return;
+
+	/* count entrance-animation starts from here: a pan must not replay it
+	   (the is-entering class itself lingers after the animation ends) */
+	await page.evaluate(() => {
+		const w = window as typeof window & { __landmarkEnterStarts?: number };
+		w.__landmarkEnterStarts = 0;
+		document.addEventListener(
+			"animationstart",
+			(event) => {
+				if ((event.target as HTMLElement).closest?.(".landmark-marker"))
+					w.__landmarkEnterStarts = (w.__landmarkEnterStarts ?? 0) + 1;
+			},
+			true,
+		);
+	});
+	const shots = process.env.LANDMARK_DRAG_SHOTS;
+	await page.mouse.move(start.x, start.y);
+	await page.mouse.down();
+	const midSamples: MarkerOffset[][] = [];
+	for (let step = 1; step <= 6; step++) {
+		await page.mouse.move(start.x + step * 34, start.y + step * 15, { steps: 3 });
+		await page.waitForTimeout(60);
+		midSamples.push(await markerOffsets(page));
+		if (step === 3 && shots)
+			await page.screenshot({ path: `${shots}/landmark-drag-mid-${testInfo.project.name}.png` });
+	}
+	await page.mouse.up();
+	/* inertia glide settles; the offset invariant holds even while
+	   gliding (box and projection are read in one evaluate), so a
+	   plain wait is enough — no jump on moveend either way */
+	await page.waitForTimeout(1_500);
+	if (shots)
+		await page.screenshot({ path: `${shots}/landmark-drag-after-${testInfo.project.name}.png` });
+	const after = await markerOffsets(page);
+
+	const worst = (samples: MarkerOffset[][]) =>
+		samples.flat().reduce((max, m) => (m.dist > max.dist ? m : max), { id: "none", dx: 0, dy: 0, dist: 0, entering: false });
+	const worstMid = worst(midSamples);
+	// eslint-disable-next-line no-console -- the numbers are the evidence
+	console.log(
+		`landmark drag offsets (${testInfo.project.name}): before worst ${worst([before]).dist.toFixed(1)}px (${worst([before]).id}), ` +
+			`mid-drag worst ${worstMid.dist.toFixed(1)}px (${worstMid.id} dx=${worstMid.dx.toFixed(1)} dy=${worstMid.dy.toFixed(1)}), ` +
+			`after worst ${worst([after]).dist.toFixed(1)}px; visible before/mid/after ` +
+			`${before.length}/${midSamples.map((s) => s.length).join(",")}/${after.length}`,
+	);
+	expect(after.length).toBeGreaterThan(0);
+	const enterStarts = await page.evaluate(
+		() => (window as typeof window & { __landmarkEnterStarts?: number }).__landmarkEnterStarts ?? -1,
+	);
+	expect(enterStarts, "entrance bounce does not replay on pan").toBe(0);
+	for (const sample of [[...before], ...midSamples, after])
+		for (const marker of sample) {
+			expect(
+				marker.dist,
+				`${marker.id} glued to its point during/after drag (dx=${marker.dx.toFixed(1)}, dy=${marker.dy.toFixed(1)})`,
+			).toBeLessThanOrEqual(3);
+		}
+});
