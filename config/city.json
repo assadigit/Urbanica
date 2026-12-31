@@ -135,7 +135,9 @@
       "clothes",
       "stationery",
       "furniture",
-      "op_shop"
+      "op_shop",
+      "pet",
+      "gift"
     ],
     "facilityKinds": [
       "bicycle_repair_station",
@@ -268,14 +270,14 @@
         { "kinds": ["second_hand", "charity"], "name": "lifeline", "chain": "Lifeline" },
         { "kinds": ["second_hand", "charity"], "name": "brotherhood", "chain": "Brotherhood of St Laurence" },
         { "kinds": ["second_hand", "charity"], "name": "uniting", "chain": "Uniting" },
-        { "kinds": ["second_hand", "charity"], "name": "op shop|opportunity shop|thrift", "chain": null },
+        { "kinds": ["second_hand", "charity"], "name": "\\bop shop\\b|\\bopportunity shop\\b|\\bthrift", "chain": null },
         { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "second_hand", "charity", "clothes", "furniture", "convenience", "op_shop"], "name": "^savers\\b", "chain": "Savers", "notName": "school|college|kindergarten|childcare|parish|cathedral|chapel|church" },
         { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "second_hand", "charity", "clothes", "furniture", "convenience", "op_shop"], "name": "^vinnies\\b|^st\\.? ?vincent", "chain": "Vinnies (St Vincent de Paul)", "notName": "school|college|kindergarten|childcare|parish|cathedral|chapel|church" },
         { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "second_hand", "charity", "clothes", "furniture", "convenience", "op_shop"], "name": "^salvos\\b|^salvation army\\b", "chain": "Salvos (Salvation Army)", "notName": "school|college|kindergarten|childcare|parish|cathedral|chapel|church" },
         { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "second_hand", "charity", "clothes", "furniture", "convenience", "op_shop"], "name": "^red cross\\b|^australian red cross\\b", "chain": "Red Cross", "notName": "school|college|kindergarten|childcare|parish|cathedral|chapel|church" },
-        { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "second_hand", "charity", "clothes", "furniture", "convenience", "op_shop"], "name": "^rspca\\b", "chain": "RSPCA", "notName": "school|college|kindergarten|childcare|parish|cathedral|chapel|church" },
+        { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "second_hand", "charity", "clothes", "furniture", "convenience", "op_shop", "pet"], "name": "^rspca\\b", "chain": "RSPCA", "notName": "school|college|kindergarten|childcare|parish|cathedral|chapel|church" },
         { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "second_hand", "charity", "clothes", "furniture", "convenience", "op_shop"], "name": "^uniquely\\b", "chain": "Uniquely", "notName": "school|college|kindergarten|childcare|parish|cathedral|chapel|church" },
-        { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "clothes", "furniture", "convenience", "op_shop"], "name": "op shop|opportunity shop|thrift", "chain": null }
+        { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "clothes", "furniture", "convenience", "op_shop", "gift"], "name": "\\bop shop\\b|\\bopportunity shop\\b|\\bthrift", "chain": null }
       ] },
       { "category": "iranian grocer", "rules": [
         { "kinds": ["supermarket", "convenience", "grocery", "deli", "butcher", "bakery", "greengrocer", "seafood", "frozen_food"], "name": "\\b(persian|iranian|iran|tehran|shiraz|isfahan|esfahan|mashhad|tabriz|persepolis|cyrus|darius|zereshk|barbari|sangak|lavash|ghormeh|fesenjan|koobideh|joojeh|parsi)\\b", "chain": null }
