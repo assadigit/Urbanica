@@ -46,6 +46,7 @@ import {
 	centralCitySourceId,
 } from "../layers/central-city";
 import {
+	detailFacilityLayers,
 	detailRoadLayers,
 	detailRoadNameLayers,
 	detailSource,
@@ -88,6 +89,11 @@ import {
 	newcomerSource,
 	newcomerSourceId,
 } from "../layers/newcomer";
+import {
+	servicesLayers,
+	servicesSource,
+	servicesSourceId,
+} from "../layers/services";
 import {
 	shoppingLayers,
 	shoppingSource,
@@ -156,6 +162,9 @@ export type StyleInputs = {
 	/** the curated newcomer places (Round 4 enrichment layer): null until
 	 * zoom 14.6 — always on, 46 curated pins (src/layers/newcomer) */
 	newcomer?: FeatureCollection | null;
+	/** the everyday-services index (Round 4, the REQUEST-1 port): null until
+	 * zoom 15.0 while the services overlay is on (src/layers/services) */
+	services?: FeatureCollection | null;
 	/** the overlay flags; a group's layers draw only while it is on */
 	overlays?: Overlays;
 	/** the socio-economic choropleth (main's SEIFA round, kept whole by
@@ -175,6 +184,7 @@ const sources = (
 	transit: TransitData,
 	shopping: FeatureCollection | null,
 	newcomer: FeatureCollection | null,
+	services: FeatureCollection | null,
 ): StyleSpecification["sources"] => {
 	const result: StyleSpecification["sources"] = {};
 	if (data.suburbs) result[suburbsSourceId] = suburbsSource(data.suburbs);
@@ -204,6 +214,9 @@ const sources = (
 	// the newcomer layer (Round 4 enrichment): one source, only once loaded —
 	// the layer adds to the established set without touching it
 	if (newcomer) result[newcomerSourceId] = newcomerSource(newcomer);
+	// the everyday-services index (Round 4, the REQUEST-1 port): one source,
+	// only once loaded while its overlay group is on
+	if (services) result[servicesSourceId] = servicesSource(services);
 	// the scenery: water and parks paint above the land (and the fade) as soon
 	// as each collection arrives. Both sources must be registered in the same
 	// style as their layers — a layer whose source is missing makes MapLibre
@@ -221,9 +234,10 @@ export function buildStyle(
 	const transit = inputs.transit ?? { train: null, tram: null, bus: null };
 	const shopping = inputs.shopping ?? null;
 	const newcomer = inputs.newcomer ?? null;
+	const services = inputs.services ?? null;
 	// the picked council's stroke widths step down on narrow screens
 	const phone = inputs.phone ?? false;
-	const builtSources = sources(data, transit, shopping, newcomer);
+	const builtSources = sources(data, transit, shopping, newcomer, services);
 	const layers: LayerSpecification[] = [
 		{
 			id: "background",
@@ -280,9 +294,13 @@ export function buildStyle(
 		...(data.detailTiles ? detailStopLayers : []),
 		// shopping last of the detail overlays, under the selected outline;
 		// the newcomer pins (Round 4 enrichment) follow the shopping pair —
-		// same symbol treatment, above the detail dots, under the outlines
+		// same symbol treatment, above the detail dots, under the outlines;
+		// the everyday services (Round 4, the REQUEST-1 port) follow them,
+		// and the facility dots (nameless, from the tiles) sit on top
 		...(shopping ? shoppingLayers : []),
 		...(newcomer ? newcomerLayers : []),
+		...(services ? servicesLayers : []),
+		...(data.detailTiles ? detailFacilityLayers : []),
 		// the City of Melbourne's municipal boundary (boundary-toggle
 		// feature): beneath the picked council's blue pair, above the
 		// shopping labels, so the municipality reads against its neighbours
@@ -345,6 +363,8 @@ export type LayerOrderOptions = {
 	detail?: boolean;
 	transit?: { train?: boolean; tram?: boolean; bus?: boolean };
 	shopping?: boolean;
+	/** the everyday-services index (Round 4, the REQUEST-1 port) */
+	services?: boolean;
 };
 
 /**
@@ -395,6 +415,12 @@ export const layerOrder = (options: LayerOrderOptions = {}): string[] => {
 		metroEmphasisOutlineLayerId,
 		...(options.detail ? detailStopLayers.map((layer) => layer.id) : []),
 		...(options.shopping ? shoppingLayers.map((layer) => layer.id) : []),
+		// the everyday services and the facility dots (Round 4, the
+		// REQUEST-1 port): above the shopping pair, under the outlines
+		...(options.services ? servicesLayers.map((layer) => layer.id) : []),
+		...(options.detail
+			? detailFacilityLayers.map((layer) => layer.id)
+			: []),
 		// the City of Melbourne's boundary pair (boundary-toggle feature),
 		// beneath the picked council's
 		melbourneCasingLayerId,

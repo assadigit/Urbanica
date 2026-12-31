@@ -50,7 +50,17 @@ export const OVERLAY_LAYERS: Record<OverlayId, readonly string[]> = {
 	bus: ["transit-bus-line", "detail-stop-bus"],
 	shopping: ["detail-shopping-dot", "detail-shopping-label"],
 	landmarks: ["detail-landmark-dot", "detail-landmark-label"],
-	parks: ["detail-park"],
+	parks: ["detail-park", "detail-beach"],
+	/* The Round 4 REQUEST-1 port (owner ruling, 31 December 2026): the
+	 * everyday services (a lazy GeoJSON index, one dot-and-label pair) and
+	 * the free facilities (nameless dots straight off the tile pois layer) */
+	services: ["detail-services-dot", "detail-services-label"],
+	facilities: [
+		"detail-bbq-dot",
+		"detail-outdoor-gym-dot",
+		"detail-bicycle-repair-dot",
+		"detail-picnic-site-dot",
+	],
 	// REQUEST (docs/progress/B-MAP-LAYERS.md): `detail-taxi-label` is the
 	// label twin of the §4 list's `detail-taxi` (a circle layer cannot
 	// carry text) — the same stand-in pattern as `transit-train-line-vline`

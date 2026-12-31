@@ -287,7 +287,17 @@ describe("public/data/detail (zoom 14-15 tile set, CONTRACTS-DETAIL section 1)",
     // gate: "A layer, property or kind outside the contract" fails. Every
     // published tile is decoded — the build wrote 12,446 of them in ~11 s.
     const ROAD_KINDS = new Set(detail.roadKinds);
-    const POI_KINDS = new Set([...detail.landmarkKinds, ...detail.stopKinds, ...detail.shopKinds]);
+    // Round 4, the REQUEST-1 port (owner ruling, 31 December 2026): the pois
+    // kinds are the contract's landmark, stop and shop kinds plus the ruled
+    // service kinds, the §7 retail-rule kinds and the facility kinds
+    const POI_KINDS = new Set([
+      ...detail.landmarkKinds,
+      ...detail.stopKinds,
+      ...detail.shopKinds,
+      ...(detail.serviceKinds ?? []),
+      ...(detail.newcomerShopKinds ?? []),
+      ...(detail.facilityKinds ?? []),
+    ]);
     const NAME_OPTIONAL = new Set(detail.nameOptionalKinds);
     const WATER_KINDS = new Set(detail.waterKinds);
     const LANDUSE_KINDS = new Set(detail.landuseKinds);
@@ -421,7 +431,14 @@ describe("public/data/shopping.json (affordable-shopping index, CONTRACTS-DETAIL
 
   it("carries the contract store shape with a locality and a configured category", () => {
     const categories = new Set(shopping.categories.map((c) => c.category));
-    const kinds = new Set(shopping.categories.flatMap((c) => c.rules.flatMap((r) => r.kinds)).concat(shopping.pinned.map((p) => p.kind)));
+    // the Round 4 port injects the curated Iranian groceries from the same
+    // config array newcomer.json publishes from, so their kind is legitimate
+    const kinds = new Set(
+      shopping.categories
+        .flatMap((c) => c.rules.flatMap((r) => r.kinds))
+        .concat(shopping.pinned.map((p) => p.kind))
+        .concat(config.newcomer.places.map((p) => p.kind)),
+    );
     for (const store of index.stores) {
       expect(Object.keys(store).sort()).toEqual(["category", "chain", "kind", "lat", "lng", "name", "pinned", "suburb"]);
       expect(categories.has(store.category), `${store.name}: category ${store.category}`).toBe(true);
@@ -459,11 +476,24 @@ describe("public/data/shopping.json (affordable-shopping index, CONTRACTS-DETAIL
     // (Costco, Panda Mart) are owner-named chain safeguards: ordinary entries
     // whose owner-naming flows through `chain`, so every branch of the chain
     // is treated alike, not just the pinned one.
+    // The Round 4 REQUEST-1 port adds the curated Iranian groceries (27):
+    // injected from config newcomer.places — the same source newcomer.json
+    // publishes from — so the shopping index counts the full category (the
+    // pipeline's own matches plus the curated pins: 31 places) while the
+    // newcomer layer keeps drawing the curated pins on the map.
     const ownerPins = shopping.pinned.filter((p) => p.chain === null);
+    const newcomerPins = config.newcomer.places.filter((p) => p.kind === "iranian_grocer");
     expect(ownerPins.length, "at least the two pinned markets").toBeGreaterThanOrEqual(2);
     const pinnedStores = index.stores.filter((s) => s.pinned === true);
-    expect(pinnedStores.length, "no store beyond the owner-pinned places carries pinned === true").toBe(ownerPins.length);
+    expect(pinnedStores.length, "no store beyond the owner pins and the curated Iranian groceries carries pinned === true").toBe(ownerPins.length + newcomerPins.length);
     for (const pin of ownerPins) {
+      const hits = pinnedStores.filter((s) => s.name === pin.name);
+      expect(hits.length, `${pin.name} pinned exactly once`).toBe(1);
+      expect(Math.abs(hits[0].lng - pin.lng), `${pin.name} at its checked lng`).toBeLessThan(1e-4);
+      expect(Math.abs(hits[0].lat - pin.lat), `${pin.name} at its checked lat`).toBeLessThan(1e-4);
+      expect(hits[0].chain, `${pin.name} is a chain-less place`).toBeNull();
+    }
+    for (const pin of newcomerPins) {
       const hits = pinnedStores.filter((s) => s.name === pin.name);
       expect(hits.length, `${pin.name} pinned exactly once`).toBe(1);
       expect(Math.abs(hits[0].lng - pin.lng), `${pin.name} at its checked lng`).toBeLessThan(1e-4);
@@ -474,6 +504,167 @@ describe("public/data/shopping.json (affordable-shopping index, CONTRACTS-DETAIL
 
   it("is a small file", () => {
     expect(statSync(path.join(DATA, "shopping.json")).size).toBeLessThanOrEqual(shopping.maxBytes);
+  });
+
+  // ------------------------------------------------------------------
+  // Round 4 — the REQUEST-1 port (owner ruling, 31 December 2026): the
+  // newcomer retail kinds as new shopping-index categories, following the
+  // round doc §7 rules exactly. The floors sit under the measured yields of
+  // the 28 December 2026 Protomaps build (§7's own calibration style: a
+  // floor under the verified unique-place count, never the raw Overpass
+  // element counts, which double-count a POI mapped as both node and way).
+  // ------------------------------------------------------------------
+  it("carries the newcomer retail kinds at scale (round doc §7; the full published set only)", () => {
+    if (readJson("public/data/detail.json").tiles <= 1000) return; // the fixture carries no newcomer kinds
+    const byCategory = {};
+    for (const s of index.stores) byCategory[s.category] = (byCategory[s.category] ?? 0) + 1;
+    const count = (category) => byCategory[category] ?? 0;
+    expect(count("cheap eats"), "cheap eats (fast food, food courts) — §7 measured 2,819").toBeGreaterThan(2700);
+    expect(count("middle eastern grocer"), "Middle-Eastern grocers — §7 measured 39").toBeGreaterThan(35);
+    expect(count("iranian grocer"), "Iranian grocers (pipeline + the curated 27) — §7 measured 31").toBeGreaterThan(30);
+    expect(count("printing"), "printing and copy shops — §7 measured 111").toBeGreaterThan(100);
+    expect(count("bicycle shop"), "bicycle shops — §7 measured 166").toBeGreaterThan(150);
+    // the op-shop recovery: the published set carried 201; the chain list
+    // (with the church/school guard) recovers outlets tagged variety_store,
+    // clothes and the other shop kinds. §7's 271 was measured by the
+    // pre-v1.3 kind-agnostic matcher, which also counted non-shops named for
+    // the chains ("Spec Savers" opticians, "Salvation Army" hospitals and
+    // housing, chain-named bus stops); this tree's kind-scoped rules count
+    // op shops only — see docs/progress/ROUND-4-REQUEST1-PORT.md
+    expect(count("op shop / second-hand"), "op shops incl. the chain-list recoveries (published 201)").toBeGreaterThan(210);
+    // the budget supermarkets live in their established categories (ALDI in
+    // discount supermarket, Foodworks in other supermarket chain): the §7
+    // floor is the pair's combined count
+    const aldi = index.stores.filter((s) => s.chain === "Aldi").length;
+    const foodworks = index.stores.filter((s) => s.chain === "Foodworks").length;
+    expect(aldi + foodworks, "budget supermarkets (ALDI + Foodworks) — §7 measured 165").toBeGreaterThanOrEqual(165);
+    // the discount-chemist brands: the published set carried 210; PharmaSave
+    // and Discount Drug Stores join Chemist Warehouse and the regex brands
+    expect(count("discount pharmacy"), "discount chemists — §7 measured 213").toBeGreaterThan(235);
+  });
+
+  it("keeps every established category at or above its published count (enrich, never multiply)", () => {
+    if (readJson("public/data/detail.json").tiles <= 1000) return; // the fixture carries no newcomer kinds
+    const byCategory = {};
+    for (const s of index.stores) byCategory[s.category] = (byCategory[s.category] ?? 0) + 1;
+    const count = (category) => byCategory[category] ?? 0;
+    // published 30 December 2026 (the 1,889-place set) — untouched categories
+    // must not regress by a single store
+    expect(count("major supermarket")).toBeGreaterThanOrEqual(375);
+    expect(count("fruit and vegetable shop")).toBeGreaterThanOrEqual(218);
+    expect(count("other supermarket chain")).toBeGreaterThanOrEqual(191);
+    expect(count("discount supermarket")).toBeGreaterThanOrEqual(116);
+    expect(count("market")).toBeGreaterThanOrEqual(42);
+    expect(count("wholesale club")).toBeGreaterThanOrEqual(6);
+    // the two categories the §7 priority reclassifies: a halal-, Afghan- or
+    // Persian-named supermarket is a middle eastern / iranian grocer now
+    // (§7's own rule order — iranian before ME before the generic ethnic
+    // rule); the floors sit under the measured post-port counts (283, 69)
+    expect(count("other supermarket"), "−3 stores moved to the grocer categories by §7's priority").toBeGreaterThanOrEqual(280);
+    expect(count("ethnic supermarket"), "−7 stores moved to the grocer categories by §7's priority").toBeGreaterThanOrEqual(65);
+    // the enriched categories grew (Best & Less; Miniso, Typo, Dimmeys,
+    // Cheap as Chips; PharmaSave, Discount Drug Stores)
+    expect(count("discount department store")).toBeGreaterThanOrEqual(100);
+    expect(count("discount variety store")).toBeGreaterThanOrEqual(85);
+  });
+});
+
+describe("public/data/services.json (Round 4 everyday-services index — the REQUEST-1 port)", () => {
+  const index = readJson("public/data/services.json");
+  const services = config.services;
+  const fullSet = readJson("public/data/detail.json").tiles > 1000; // the fixture carries no services
+
+  it("has the shopping store's published shape: a locality, a configured category, pinned false throughout", () => {
+    const categories = new Set(Object.values(services.categories));
+    const kinds = new Set(Object.keys(services.categories));
+    const problems = [];
+    for (const place of index.places) {
+      const id = `places ${place?.name}`;
+      if (!place) continue;
+      if (JSON.stringify(Object.keys(place).sort()) !== JSON.stringify(["category", "chain", "kind", "lat", "lng", "name", "pinned", "suburb"])) problems.push(`${id}: keys ${Object.keys(place)}`);
+      if (!categories.has(place.category)) problems.push(`${id}: category ${place.category}`);
+      if (!kinds.has(place.kind)) problems.push(`${id}: kind ${place.kind}`);
+      if (place.chain !== null) problems.push(`${id}: chain ${place.chain}`);
+      if (place.pinned !== false) problems.push(`${id}: pinned ${place.pinned}`);
+      if (typeof place.name !== "string" || !place.name.trim()) problems.push(`${id}: name`);
+      if (typeof place.suburb !== "string" || !place.suburb.length) problems.push(`${id}: suburb`);
+    }
+    expect(problems.slice(0, 12), `${problems.length} malformed places`).toEqual([]);
+    expect(index.categories).toEqual([...new Set(index.places.map((p) => p.category))].sort());
+  });
+
+  it("holds at least the configured floor of places, every one inside the metropolitan box", () => {
+    if (!fullSet) return;
+    expect(index.places.length).toBeGreaterThanOrEqual(services.minPlaces);
+    const [xmin, ymin, xmax, ymax] = readJson("public/data/detail.json").bounds;
+    for (const place of index.places) {
+      expect(place.lng, `${place.name} lng in box`).toBeGreaterThanOrEqual(xmin);
+      expect(place.lng, `${place.name} lng in box`).toBeLessThanOrEqual(xmax);
+      expect(place.lat, `${place.name} lat in box`).toBeGreaterThanOrEqual(ymin);
+      expect(place.lat, `${place.name} lat in box`).toBeLessThanOrEqual(ymax);
+    }
+  });
+
+  it("carries every service kind at scale (round doc §7's measured yields)", () => {
+    if (!fullSet) return;
+    const byKind = {};
+    for (const p of index.places) byKind[p.kind] = (byKind[p.kind] ?? 0) + 1;
+    // floors under the §7 measured unique-place yields of the 28 December
+    // 2026 build (medical 1,128 · bank 436 · community 477 · gym 134 ·
+    // aquatic 100), each above the pre-v1.3 gate calibration
+    expect(byKind.medical_centre ?? 0, "medical centres (clinics, doctors)").toBeGreaterThan(1100);
+    expect(byKind.bank ?? 0, "banks").toBeGreaterThan(430);
+    expect(byKind.community_centre ?? 0, "community centres").toBeGreaterThan(470);
+    expect(byKind.budget_gym ?? 0, "budget gyms (Anytime, Jetts, Snap, F45, Zap, Revo, Club Lime)").toBeGreaterThan(130);
+    expect(byKind.aquatic_centre ?? 0, "aquatic centres (sports_centre with kind_detail swimming)").toBeGreaterThan(95);
+  });
+
+  it("is a small file", () => {
+    expect(statSync(path.join(DATA, "services.json")).size).toBeLessThanOrEqual(services.maxBytes);
+  });
+});
+
+describe("public/data/detail (Round 4 counts — the REQUEST-1 port on the tile build)", () => {
+  const meta = readJson("public/data/detail.json");
+  const detail = config.detail;
+  const fullSet = meta.tiles > 1000; // the fixture predates the new kinds
+
+  it("writes every ruled kind to the tiles (REQUEST-1: owner ruling, 31 December 2026)", () => {
+    if (!fullSet) return;
+    for (const kind of [...(detail.serviceKinds ?? []), ...(detail.facilityKinds ?? [])])
+      expect(meta.counts[`pois.${kind}`] ?? 0, `pois.${kind} present in the tiles`).toBeGreaterThan(0);
+    for (const kind of detail.newcomerShopKinds ?? []) expect(meta.counts[`pois.${kind}`] ?? 0, `pois.${kind}`).toBeGreaterThan(0);
+    expect(meta.counts["landuse.beach"] ?? 0, "landuse.beach present in the tiles").toBeGreaterThan(0);
+  });
+
+  it("carries the facility kinds and the beaches at scale (round doc §7's measured tile-fragment yields)", () => {
+    if (!fullSet) return;
+    // §7 measured (z15 tile fragments): bbq 924 · outdoor_gym 180 ·
+    // bicycle_repair 183 · picnic_site 332 · beach 463; the release build
+    // keeps facilities at the zooms Protomaps gives them, so the z15 pass is
+    // the comparable count (the totals add the z14 fragments)
+    expect(meta.perZoom["15:pois.bbq"] ?? 0, "free public BBQs").toBeGreaterThan(900);
+    expect(meta.perZoom["15:pois.fitness_station"] ?? 0, "outdoor gyms").toBeGreaterThan(170);
+    expect(meta.perZoom["15:pois.bicycle_repair_station"] ?? 0, "bicycle repair stands").toBeGreaterThan(180);
+    expect(meta.perZoom["15:pois.picnic_site"] ?? 0, "picnic sites").toBeGreaterThan(350);
+    expect(meta.counts["landuse.beach"] ?? 0, "beach polygons").toBeGreaterThan(450);
+  });
+
+  it("keeps every pre-existing tile count at or above its published value (enrich, never multiply)", () => {
+    if (!fullSet) return;
+    // the published set of 30 December 2026 (12,446 tiles, 42,154,203 bytes):
+    // the rebuild is from the same Protomaps build with the same curation
+    // for every pre-existing kind, so these are equalities in practice —
+    // floors keep them from ever regressing
+    const published = {
+      "roads": 349098, "roads.highway": 3661, "roads.major_road": 44773, "roads.minor_road": 246313, "roads.path": 48639, "roads.rail": 5712,
+      "water": 26630, "water.water": 9280, "water.river": 1273, "water.stream": 13281, "water.canal": 449, "water.ditch": 261, "water.drain": 1363, "water.basin": 32, "water.bay": 44, "water.ocean": 582, "water.dock": 65,
+      "landuse.park": 29973, "landuse.garden": 7914, "landuse.playground": 6372, "landuse.nature_reserve": 6807, "landuse.zoo": 41,
+      "pois.bus_stop": 19913, "pois.supermarket": 2092, "pois.tram_stop": 1828, "pois.convenience": 1480, "pois.pharmacy": 835, "pois.library": 396, "pois.station": 352, "pois.hospital": 321, "pois.memorial": 309, "pois.charity": 256, "pois.attraction": 252, "pois.greengrocer": 237, "pois.variety_store": 217, "pois.department_store": 205, "pois.houseware": 196, "pois.doityourself": 185, "pois.university": 167, "pois.college": 162, "pois.theatre": 159, "pois.townhall": 146, "pois.museum": 118, "pois.gallery": 108, "pois.stadium": 82, "pois.winery": 80, "pois.taxi": 73, "pois.chemist": 68, "pois.arts_centre": 66, "pois.second_hand": 63, "pois.bus_station": 58, "pois.marketplace": 56, "pois.aerodrome": 45, "pois.wholesale": 42, "pois.monument": 40, "pois.ferry_terminal": 21, "pois.grocery": 21, "pois.zoo": 19, "pois.farm": 16, "pois.aquarium": 7, "pois.conference_centre": 6, "pois.casino": 5, "pois.exhibition_centre": 4, "pois.market": 2,
+    };
+    const regressions = Object.entries(published).filter(([key, floor]) => (meta.counts[key] ?? 0) < floor);
+    expect(regressions.map(([key]) => `${key}: ${meta.counts[key]} < ${published[key]}`), "no pre-existing count regresses").toEqual([]);
+    expect(meta.tiles, "the tile count never shrinks").toBeGreaterThanOrEqual(12446);
   });
 });
 

@@ -47,7 +47,10 @@ describe("overlay store (contract §9, map-detail round)", () => {
     useOverlays.setState({ overlays: defaultOverlays() });
   });
 
-  it("covers exactly the seven contract groups plus the two boundary overlays", () => {
+  it("covers exactly the nine detail groups plus the two boundary overlays", () => {
+    /* the REQUEST-1 port (owner ruling, 31 December 2026) adds the two
+       Round 4 newcomer groups after taxi: the everyday services and the
+       free facilities */
     expect([...OVERLAY_IDS]).toEqual([
       "streets",
       "transit",
@@ -56,6 +59,8 @@ describe("overlay store (contract §9, map-detail round)", () => {
       "landmarks",
       "parks",
       "taxi",
+      "services",
+      "facilities",
       "melbourneCity",
       "greaterMelbourne",
     ]);

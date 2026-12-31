@@ -136,6 +136,9 @@
         "landmarkKinds": { "$ref": "#/$defs/kindList", "description": "Contract section 2 landmark kinds written to pois." },
         "stopKinds": { "$ref": "#/$defs/kindList", "description": "station, tram_stop, bus_stop, taxi." },
         "shopKinds": { "$ref": "#/$defs/kindList", "description": "The shop kinds written to pois, always with a name." },
+        "serviceKinds": { "$ref": "#/$defs/kindList", "description": "The REQUEST-1 named service kinds written to pois (owner ruling, 31 December 2026): fast_food, clinic, doctors, bank, community_centre, social_centre, fitness_centre, sports_centre, bicycle — always with a name." },
+        "newcomerShopKinds": { "$ref": "#/$defs/kindList", "description": "The Round 4 retail-rule kinds the round doc section 7 rules need beyond the ruled set (food_court, copyshop, print_shop; the food-shop kinds deli, butcher, bakery, seafood, frozen_food; and the kinds the chain rules recover outlets on — clothes, stationery, furniture, op_shop) — always with a name." },
+        "facilityKinds": { "$ref": "#/$defs/kindList", "description": "The REQUEST-1 facility kinds written to pois, name optional (bicycle_repair_station, fitness_station, bbq, picnic_site)." },
         "waterKinds": { "$ref": "#/$defs/kindList", "description": "Natural water kinds kept (swimming pools, fountains and reefs are dropped)." },
         "landuseKinds": { "$ref": "#/$defs/kindList", "description": "The small-park land-use kinds (contract section 1)." },
         "nameOptionalKinds": { "$ref": "#/$defs/kindList", "description": "pois kinds that may carry no name (bus_stop, taxi)." },
@@ -320,7 +323,8 @@
                   "properties": {
                     "kinds": { "$ref": "#/$defs/kindList" },
                     "name": { "type": "string", "minLength": 1, "description": "Case-insensitive regular expression tested against the point's name." },
-                    "chain": { "type": ["string", "null"] }
+                    "chain": { "type": ["string", "null"] },
+                    "notName": { "type": "string", "minLength": 1, "description": "Case-insensitive regular expression; a point whose name matches is skipped for this rule (the op-shop church/school guard, the Middle-Eastern grocers' negatives)." }
                   }
                 }
               }
@@ -354,6 +358,35 @@
         "maxBytes": { "type": "integer", "minimum": 1, "description": "shopping.json budget (contract: 500 KB)." }
       },
       "description": "The affordable-shopping index (orchestrator/CONTRACTS-DETAIL.md section 2): matching rules, chains and pinned places of scripts/data/build-detail-tiles.mjs; the chain list also drives scripts/data/build-shopping-sprite.mjs."
+    },
+    "services": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "suburbs", "indexZoom", "dedupeDecimals", "gymChains", "aquaticSports", "categories", "minPlaces", "maxBytes"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "suburbs": { "type": "string", "minLength": 1, "description": "suburbs.geojson, the locality lookup for the suburb field." },
+        "indexZoom": { "type": "integer", "minimum": 12, "maximum": 15, "description": "The zoom the services index is scanned at (15 carries every point of interest)." },
+        "dedupeDecimals": { "type": "integer", "minimum": 3, "maximum": 6, "description": "Coordinate decimals of the index de-duplication key." },
+        "gymChains": { "$ref": "#/$defs/kindList", "description": "The budget-gym chains (a fitness_centre named for one is a budget_gym)." },
+        "aquaticSports": { "$ref": "#/$defs/kindList", "description": "sports_centre kind_detail values that make an aquatic centre (swimming)." },
+        "categories": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["medical_centre", "bank", "community_centre", "budget_gym", "aquatic_centre"],
+          "properties": {
+            "medical_centre": { "type": "string", "minLength": 1 },
+            "bank": { "type": "string", "minLength": 1 },
+            "community_centre": { "type": "string", "minLength": 1 },
+            "budget_gym": { "type": "string", "minLength": 1 },
+            "aquatic_centre": { "type": "string", "minLength": 1 }
+          },
+          "description": "The published category label of each service kind (plain terms)."
+        },
+        "minPlaces": { "type": "integer", "minimum": 1, "description": "Index floor (the Round 4 measured yield is 2,275 places)." },
+        "maxBytes": { "type": "integer", "minimum": 1, "description": "services.json budget (contract section 6)." }
+      },
+      "description": "The everyday-services index (Round 4, REQUEST-1 port): medical centres, banks, community centres, budget gyms and aquatic centres, written by scripts/data/build-detail-tiles.mjs beside shopping.json."
     },
     "newcomer": {
       "type": "object",

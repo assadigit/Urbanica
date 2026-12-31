@@ -112,6 +112,37 @@
       "botanical_garden"
     ],
     "stopKinds": ["station", "tram_stop", "bus_stop", "taxi"],
+    "serviceKinds": [
+      "fast_food",
+      "clinic",
+      "doctors",
+      "bank",
+      "community_centre",
+      "social_centre",
+      "fitness_centre",
+      "sports_centre",
+      "bicycle"
+    ],
+    "newcomerShopKinds": [
+      "food_court",
+      "copyshop",
+      "print_shop",
+      "deli",
+      "butcher",
+      "bakery",
+      "seafood",
+      "frozen_food",
+      "clothes",
+      "stationery",
+      "furniture",
+      "op_shop"
+    ],
+    "facilityKinds": [
+      "bicycle_repair_station",
+      "fitness_station",
+      "bbq",
+      "picnic_site"
+    ],
     "shopKinds": [
       "supermarket",
       "grocery",
@@ -145,8 +176,8 @@
       "ocean",
       "dock"
     ],
-    "landuseKinds": ["park", "garden", "playground", "nature_reserve", "zoo"],
-    "nameOptionalKinds": ["bus_stop", "taxi"],
+    "landuseKinds": ["park", "garden", "playground", "nature_reserve", "zoo", "beach"],
+    "nameOptionalKinds": ["bus_stop", "taxi", "bicycle_repair_station", "fitness_station", "bbq", "picnic_site"],
     "budgets": {
       "maxBytes": 70000000,
       "maxLargestTileBytes": 1000000,
@@ -188,18 +219,25 @@
     "pinMinZoom": 13,
     "chains": [
       "Aldi",
+      "Best & Less",
       "Big W",
+      "Cheap as Chips",
       "Chemist Warehouse",
       "Coles",
       "Costco",
       "Daiso",
+      "Dimmeys",
+      "Discount Drug Stores",
       "Foodworks",
       "IGA",
       "Kmart",
+      "Miniso",
       "Panda Mart",
+      "PharmaSave",
       "Savers",
       "Target",
       "The Reject Shop",
+      "Typo",
       "Woolworths"
     ],
     "categories": [
@@ -210,11 +248,16 @@
         { "kinds": ["department_store", "doityourself", "variety_store"], "name": "panda\\s*mart", "chain": "Panda Mart" },
         { "kinds": ["department_store"], "name": "^kmart\\b", "chain": "Kmart" },
         { "kinds": ["department_store"], "name": "\\bbig w\\b", "chain": "Big W" },
-        { "kinds": ["department_store"], "name": "^target\\b", "chain": "Target" }
+        { "kinds": ["department_store"], "name": "^target\\b", "chain": "Target" },
+        { "kinds": ["department_store", "variety_store", "clothes"], "name": "^best & less\\b", "chain": "Best & Less" }
       ] },
       { "category": "discount variety store", "rules": [
         { "kinds": ["variety_store", "department_store"], "name": "reject shop", "chain": "The Reject Shop" },
         { "kinds": ["variety_store", "houseware"], "name": "daiso", "chain": "Daiso" },
+        { "kinds": ["variety_store"], "name": "^miniso\\b", "chain": "Miniso" },
+        { "kinds": ["variety_store", "stationery", "clothes"], "name": "^typo\\b", "chain": "Typo" },
+        { "kinds": ["variety_store", "department_store"], "name": "^dimmeys\\b", "chain": "Dimmeys" },
+        { "kinds": ["variety_store"], "name": "^cheap as chips\\b", "chain": "Cheap as Chips" },
         { "kinds": ["variety_store"], "name": "dollar|cheap as chips|\\$\\d|bargain", "chain": null }
       ] },
       { "category": "op shop / second-hand", "rules": [
@@ -225,13 +268,38 @@
         { "kinds": ["second_hand", "charity"], "name": "lifeline", "chain": "Lifeline" },
         { "kinds": ["second_hand", "charity"], "name": "brotherhood", "chain": "Brotherhood of St Laurence" },
         { "kinds": ["second_hand", "charity"], "name": "uniting", "chain": "Uniting" },
-        { "kinds": ["second_hand", "charity"], "name": "op shop|opportunity shop|thrift", "chain": null }
+        { "kinds": ["second_hand", "charity"], "name": "op shop|opportunity shop|thrift", "chain": null },
+        { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "second_hand", "charity", "clothes", "furniture", "convenience", "op_shop"], "name": "^savers\\b", "chain": "Savers", "notName": "school|college|kindergarten|childcare|parish|cathedral|chapel|church" },
+        { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "second_hand", "charity", "clothes", "furniture", "convenience", "op_shop"], "name": "^vinnies\\b|^st\\.? ?vincent", "chain": "Vinnies (St Vincent de Paul)", "notName": "school|college|kindergarten|childcare|parish|cathedral|chapel|church" },
+        { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "second_hand", "charity", "clothes", "furniture", "convenience", "op_shop"], "name": "^salvos\\b|^salvation army\\b", "chain": "Salvos (Salvation Army)", "notName": "school|college|kindergarten|childcare|parish|cathedral|chapel|church" },
+        { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "second_hand", "charity", "clothes", "furniture", "convenience", "op_shop"], "name": "^red cross\\b|^australian red cross\\b", "chain": "Red Cross", "notName": "school|college|kindergarten|childcare|parish|cathedral|chapel|church" },
+        { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "second_hand", "charity", "clothes", "furniture", "convenience", "op_shop"], "name": "^rspca\\b", "chain": "RSPCA", "notName": "school|college|kindergarten|childcare|parish|cathedral|chapel|church" },
+        { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "second_hand", "charity", "clothes", "furniture", "convenience", "op_shop"], "name": "^uniquely\\b", "chain": "Uniquely", "notName": "school|college|kindergarten|childcare|parish|cathedral|chapel|church" },
+        { "kinds": ["variety_store", "department_store", "houseware", "doityourself", "clothes", "furniture", "convenience", "op_shop"], "name": "op shop|opportunity shop|thrift", "chain": null }
+      ] },
+      { "category": "iranian grocer", "rules": [
+        { "kinds": ["supermarket", "convenience", "grocery", "deli", "butcher", "bakery", "greengrocer", "seafood", "frozen_food"], "name": "\\b(persian|iranian|iran|tehran|shiraz|isfahan|esfahan|mashhad|tabriz|persepolis|cyrus|darius|zereshk|barbari|sangak|lavash|ghormeh|fesenjan|koobideh|joojeh|parsi)\\b", "chain": null }
+      ] },
+      { "category": "middle eastern grocer", "rules": [
+        { "kinds": ["supermarket", "convenience", "grocery", "deli", "butcher", "bakery", "greengrocer", "seafood", "frozen_food"], "name": "middle east|halal|arab|lebanese|syrian|palestin|jordan|iraqi|yemen|qatar|kuwait|bahrain|oman|egypt|moroc|afghan|turkish|kebab", "chain": null, "notName": "kosher|indian|pakistani|bengali|chinese|vietnamese|thai|indonesian|malaysian|wine|liquor" }
+      ] },
+      { "category": "cheap eats", "rules": [
+        { "kinds": ["fast_food", "food_court"], "name": ".*", "chain": null }
+      ] },
+      { "category": "printing", "rules": [
+        { "kinds": ["copyshop", "print_shop"], "name": ".*", "chain": null },
+        { "kinds": ["doityourself", "stationery"], "name": "^officeworks\\b", "chain": null }
+      ] },
+      { "category": "bicycle shop", "rules": [
+        { "kinds": ["bicycle"], "name": ".*", "chain": null }
       ] },
       { "category": "market", "rules": [
         { "kinds": ["marketplace", "market"], "name": ".*", "chain": null }
       ] },
       { "category": "discount pharmacy", "rules": [
         { "kinds": ["pharmacy", "chemist"], "name": "chemist warehouse", "chain": "Chemist Warehouse" },
+        { "kinds": ["pharmacy", "chemist"], "name": "pharmasave", "chain": "PharmaSave" },
+        { "kinds": ["pharmacy", "chemist"], "name": "discount drug stores?", "chain": "Discount Drug Stores" },
         { "kinds": ["pharmacy", "chemist"], "name": "pharmacy 4 less|my chemist|chemist outlet|discount chemist", "chain": null }
       ] },
       { "category": "discount supermarket", "rules": [
@@ -306,7 +374,24 @@
     "requiredPlaces": ["Footscray Market", "Prahran Market"],
     "requiredChains": ["Costco", "Panda Mart"],
     "minPlaces": 1800,
-    "maxBytes": 500000
+    "maxBytes": 1500000
+  },
+  "services": {
+    "label": "everyday services index",
+    "suburbs": "public/data/suburbs.geojson",
+    "indexZoom": 15,
+    "dedupeDecimals": 4,
+    "gymChains": ["Anytime", "Jetts", "Snap", "F45", "Zap", "Revo", "Club Lime"],
+    "aquaticSports": ["swimming"],
+    "categories": {
+      "medical_centre": "medical centre",
+      "bank": "bank",
+      "community_centre": "community centre",
+      "budget_gym": "budget gym",
+      "aquatic_centre": "aquatic centre"
+    },
+    "minPlaces": 2000,
+    "maxBytes": 600000
   },
   "newcomer": {
     "label": "newcomer places index",

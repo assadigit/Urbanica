@@ -1212,6 +1212,70 @@
 	box-shadow: 0 0 0 2px var(--u-surface);
 }
 
+/* the REQUEST-1 port's kinds (Round 4, owner ruling 31 December 2026): the
+   shopping classes, the services, the facilities and the beach fill */
+.u-lswatch-dot.is-cheapEats {
+	background: var(--u-detail-shopping-cheap-eats);
+}
+
+.u-lswatch-dot.is-meGrocer {
+	background: var(--u-detail-shopping-middle-east);
+}
+
+.u-lswatch-dot.is-iranianGrocer {
+	background: var(--u-detail-shopping-iranian);
+}
+
+.u-lswatch-dot.is-printing {
+	background: var(--u-detail-shopping-printing);
+}
+
+.u-lswatch-dot.is-bicycleShop {
+	background: var(--u-detail-shopping-bicycle);
+}
+
+.u-lswatch-dot.is-medical {
+	background: var(--u-detail-service-medical);
+}
+
+.u-lswatch-dot.is-bank {
+	background: var(--u-detail-service-bank);
+}
+
+.u-lswatch-dot.is-community {
+	background: var(--u-detail-service-community);
+}
+
+.u-lswatch-dot.is-gym {
+	background: var(--u-detail-service-gym);
+}
+
+.u-lswatch-dot.is-aquatic {
+	background: var(--u-detail-service-aquatic);
+}
+
+.u-lswatch-dot.is-bbq {
+	background: var(--u-detail-facility-bbq);
+}
+
+.u-lswatch-dot.is-outdoorGym {
+	background: var(--u-detail-facility-outdoor-gym);
+}
+
+.u-lswatch-dot.is-bicycleRepair {
+	background: var(--u-detail-facility-bicycle-repair);
+}
+
+.u-lswatch-dot.is-picnic {
+	background: var(--u-detail-facility-picnic);
+}
+
+/* the beach is a fill, not a dot: a square swatch in the sand tone */
+.u-lswatch-dot.is-beach {
+	background: var(--u-detail-beach);
+	border-radius: 2px;
+}
+
 .u-lswatch-dot.is-other {
 	background: var(--u-detail-shopping-other);
 }

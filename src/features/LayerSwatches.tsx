@@ -68,14 +68,39 @@ export function BusLineSwatch() {
  * dot), `other` (the smaller class dot), `landmark`, `taxi` (the
  * yellow dot with its dark outline), `iranian` / `government` (the
  * newcomer layer's curated pins — Round 4, both the white-ringed
- * owner treatment).
+ * owner treatment), plus the REQUEST-1 port's kinds: the shopping
+ * classes `cheapEats` / `meGrocer` / `iranianGrocer` / `printing` /
+ * `bicycleShop`, the services `medical` / `bank` / `community` /
+ * `gym` / `aquatic`, the facilities `bbq` / `outdoorGym` /
+ * `bicycleRepair` / `picnic`, and `beach` (the sand fill).
  */
 export function DotSwatch({
 	size,
 	tone,
 }: {
 	size: 8 | 10 | 12;
-	tone: "owner" | "other" | "landmark" | "taxi" | "iranian" | "government";
+	tone:
+		| "owner"
+		| "other"
+		| "landmark"
+		| "taxi"
+		| "iranian"
+		| "government"
+		| "cheapEats"
+		| "meGrocer"
+		| "iranianGrocer"
+		| "printing"
+		| "bicycleShop"
+		| "medical"
+		| "bank"
+		| "community"
+		| "gym"
+		| "aquatic"
+		| "bbq"
+		| "outdoorGym"
+		| "bicycleRepair"
+		| "picnic"
+		| "beach";
 }) {
 	const style = { "--u-dot-size": `${size}px` } as CSSProperties;
 	return <span className={`u-lswatch-dot is-${tone}`} style={style} aria-hidden="true" />;

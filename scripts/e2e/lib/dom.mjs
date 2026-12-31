@@ -841,6 +841,15 @@ export async function sampleDetailPatches({ b64, patches }) {
     // rasterised 2026-12-30): black lettering + brand red 203,30,43 — the
     // red sits in the logo-reds window above; the black reads "dark" (no
     // gate samples black over the roads' grey at the shopping zooms)
+    // the REQUEST-1 port's service dot (Round 4): medical-centre blue
+    // #3d6b8f — before trainBlue, which would otherwise claim it
+    // (b 143 > r+30); the sampled train core #152c6b (21,44,107) sits
+    // outside on all three channels (r by 40, g by 63, b by 36), and the
+    // PTV bright blues #0072ce/#34ace1 outside on r. A 2 px-radius dot
+    // with its white stroke leaves a pixel or two of pure colour — the
+    // gate counts presence with an offset control, not core-area counts
+    // (the newcomer pins' own lesson).
+    if (near(r, g, b, 25, 61, 107, 143)) return "serviceMedical";
     if (b > r + 30 && b > g + 10 && b < 200) return "trainBlue";
     if (near(r, g, b, 26, 141, 75, 158) && Math.abs(r - b) < 40 && r > 100 && r < 190) return "vlinePurple";
     if (g > r + 30 && g > b + 20 && g < 180) return "tramGreen";

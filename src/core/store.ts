@@ -25,7 +25,14 @@ export const useSelection = create<S>((set) => ({
  * the pale tint over the 31 councils). Stored overlays from before the
  * feature fall back per field, so existing visitors see them off. */
 export const OVERLAY_STORAGE_KEY = "urbanica.overlays.v1";
-export const OVERLAY_IDS = ["streets", "transit", "bus", "shopping", "landmarks", "parks", "taxi", "melbourneCity", "greaterMelbourne"] as const;
+/** The Round 4 REQUEST-1 port (owner ruling, 31 December 2026) adds the two
+ * newcomer groups: `services` (the everyday-services index — medical
+ * centres, banks, community centres, budget gyms, aquatic centres) and
+ * `facilities` (the free facilities the tiles now carry — BBQs, outdoor
+ * gyms, bicycle repair stands, picnic spots). Both default on like the
+ * established detail groups; stored flags from before the port fall back
+ * per field, so existing visitors see them on. */
+export const OVERLAY_IDS = ["streets", "transit", "bus", "shopping", "landmarks", "parks", "taxi", "services", "facilities", "melbourneCity", "greaterMelbourne"] as const;
 export type OverlayId = (typeof OVERLAY_IDS)[number];
 export type Overlays = Record<OverlayId, boolean>;
 
@@ -41,7 +48,7 @@ export const defaultOverlays = (): Overlays => {
     typeof window !== "undefined" && window.matchMedia !== undefined
       ? window.matchMedia(PHONE_QUERY).matches
       : false;
-  return { streets: true, transit: true, bus: !phone, shopping: true, landmarks: true, parks: true, taxi: true, melbourneCity: false, greaterMelbourne: false };
+  return { streets: true, transit: true, bus: !phone, shopping: true, landmarks: true, parks: true, taxi: true, services: true, facilities: true, melbourneCity: false, greaterMelbourne: false };
 };
 
 /** The stored flags if the key holds a readable object, otherwise the defaults;

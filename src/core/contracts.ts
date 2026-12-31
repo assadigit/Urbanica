@@ -222,6 +222,28 @@ export const newcomerIndex = z.object({
   places: z.array(newcomerPlace),
 });
 export type NewcomerIndex = z.infer<typeof newcomerIndex>;
+/** one place of `public/data/services.json` (Round 4, the REQUEST-1 port):
+ * the everyday-services index — medical centres, banks, community centres,
+ * budget gyms and aquatic centres derived from the detail tile build's
+ * source scan. The shape is the shopping store's exactly (chain null and
+ * pinned false throughout: the curated government service sites stay in
+ * newcomer.json, drawn by the newcomer layer). */
+export const servicePlace = z.object({
+	category: z.string(),
+	chain: z.string().nullable(),
+	name: z.string(),
+	kind: z.string(),
+	lng: z.number(),
+	lat: z.number(),
+	suburb: z.string(),
+	pinned: z.boolean(),
+});
+export const servicesIndex = z.object({
+	generated: z.iso.datetime(),
+	categories: z.array(z.string()),
+	places: z.array(servicePlace),
+});
+export type ServicesIndex = z.infer<typeof servicesIndex>;
 export const DATA = {
   suburbs: "/data/suburbs.geojson",
   lgas: "/data/lgas.geojson",
@@ -248,6 +270,11 @@ export const DATA = {
    * recorded in config/city.json → newcomer; loaded lazily from the camera
    * like the shopping index, never on the opening view */
   newcomer: "/data/newcomer.json",
+  /** the everyday-services index (Round 4, the REQUEST-1 port): medical
+   * centres, banks, community centres, budget gyms and aquatic centres
+   * derived from the tile build's source scan; loaded lazily from the camera
+   * while the services overlay is on, never on the opening view */
+  services: "/data/services.json",
   /** MapLibre sprite base for the shopping brand logos: `shopping.json` + `shopping.png`
    * and `shopping@2x.{json,png}` (CONTRACTS-DETAIL §9); MapLibre appends the extensions */
   shoppingSprite: "/sprites/shopping",
