@@ -77,7 +77,7 @@ export default function CentreMarkers({
 			const display = visible ? "" : "none";
 			if (element.style.display !== display) element.style.display = display;
 			if (!visible) continue;
-			element.style.transform = `translate(-50%, -50%) translate(${projected.x}px, ${projected.y}px)`;
+			element.style.transform = `translate(-50%, -50%) translate3d(${projected.x}px, ${projected.y}px, 0)`;
 			placeLabel(
 				MARKERS_OWNER,
 				rectAround(projected.x, projected.y, MARKER_RECT_PX, MARKER_RECT_PX),

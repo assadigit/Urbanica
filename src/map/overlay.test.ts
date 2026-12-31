@@ -67,3 +67,95 @@ describe("the cross-layer label registry", () => {
 		expect(labelFrame("suburbs")).toHaveLength(0);
 	});
 });
+
+
+import {
+	attachFreezeTracker,
+	isPlacementFrozen,
+	labelsOf,
+	PlacementFreeze,
+} from "./overlay";
+import type { MapRef } from "react-map-gl/maplibre";
+
+/** A minimal fake map: event registry + a project() that pans by an offset. */
+function fakeMap() {
+	const handlers = new Map<string, (() => void)[]>();
+	let zoom = 11.5;
+	let offset = { x: 0, y: 0 };
+	const map = {
+		on: (event: string, handler: () => void) => {
+			handlers.set(event, [...(handlers.get(event) ?? []), handler]);
+		},
+		off: (event: string, handler: () => void) => {
+			handlers.set(
+				event,
+				(handlers.get(event) ?? []).filter((h) => h !== handler),
+			);
+		},
+		emit: (event: string) => {
+			for (const handler of handlers.get(event) ?? []) handler();
+		},
+		getZoom: () => zoom,
+		setZoom: (z: number) => {
+			zoom = z;
+		},
+		panBy: (dx: number, dy: number) => {
+			offset = { x: offset.x + dx, y: offset.y + dy };
+		},
+		project: (anchor: [number, number]) => ({
+			x: anchor[0] + offset.x,
+			y: anchor[1] + offset.y,
+		}),
+	};
+	return map as typeof map & MapRef;
+}
+
+describe("placement freeze while panning (owner report, 2026-12-31)", () => {
+	it("freezes only during a constant-zoom move and translates recorded labels", () => {
+		const map = fakeMap();
+		attachFreezeTracker(map);
+		const freeze = new PlacementFreeze();
+		const element = { style: { display: "none", transform: "" } } as HTMLElement;
+		freeze.record([
+			{ element, anchor: [100, 100], dx: 0, dy: -14, w: 60, h: 12 },
+		]);
+
+		// at rest: not frozen, apply declines and touches nothing
+		expect(isPlacementFrozen(map)).toBe(false);
+		expect(freeze.apply(map, "test-owner")).toBe(false);
+		expect(element.style.display).toBe("none");
+
+		// pan at constant zoom: frozen; the label translates exactly
+		// with its anchor, keeping its slot offset, and republishes
+		map.emit("movestart");
+		map.panBy(40, 10);
+		expect(isPlacementFrozen(map)).toBe(true);
+		expect(freeze.apply(map, "test-owner")).toBe(true);
+		expect(element.style.display).toBe("");
+		expect(element.style.transform).toContain("translate3d(140px, 96px, 0)");
+		expect(labelsOf("test-owner")).toEqual([
+			{ x1: 110, y1: 90, x2: 170, y2: 102 },
+		]);
+
+		// a zoom change unfreezes immediately (generalisation follows zoom)
+		map.setZoom(12.5);
+		expect(isPlacementFrozen(map)).toBe(false);
+		expect(freeze.apply(map, "test-owner")).toBe(false);
+
+		// moveend clears the freeze for the settle pass
+		map.setZoom(11.5);
+		expect(isPlacementFrozen(map)).toBe(true);
+		map.emit("moveend");
+		expect(isPlacementFrozen(map)).toBe(false);
+		clearOwnLabels("test-owner");
+	});
+
+	it("freezes even an empty recorded set so nothing pops in mid-drag", () => {
+		const map = fakeMap();
+		attachFreezeTracker(map);
+		map.emit("movestart");
+		expect(new PlacementFreeze().apply(map, "test-owner")).toBe(true);
+		map.emit("moveend");
+		clearOwnLabels("test-owner");
+	});
+});

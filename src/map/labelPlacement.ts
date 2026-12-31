@@ -187,16 +187,30 @@ export function leaderEnd(
 	return { x: cx + dx * t, y: cy + dy * t };
 }
 
-/** Text size of a label element; caches because offsetWidth is 0 while hidden. */
+/**
+ * Text size of a label element, cache-first (keyed by id + class, so a
+ * bold selected/hover size caches separately): reading offsetWidth for
+ * every visible label on every move frame forced a layout pass per
+ * frame and made names judder behind the canvas while dragging (owner
+ * report, 2026-12-31). A label's text size cannot change while the
+ * camera moves; the fonts.ready passes clear the cache and re-measure
+ * once the webfont has swapped in. offsetWidth is 0 while hidden, so
+ * a cache miss on a hidden element stays uncached until it shows.
+ */
 export const measureLabel = (
 	id: string,
 	element: HTMLElement,
 	cache: Map<string, { w: number; h: number }>,
 ): { w: number; h: number } => {
+	const key = `${id}|${element.className}`;
+	const cached = cache.get(key);
+	if (cached) return cached;
 	if (element.style.display !== "none") {
-		cache.set(id, { w: element.offsetWidth, h: element.offsetHeight });
+		const size = { w: element.offsetWidth, h: element.offsetHeight };
+		if (size.w > 0) cache.set(key, size);
+		return size;
 	}
-	return cache.get(id) ?? { w: 0, h: 0 };
+	return { w: 0, h: 0 };
 };
 
 /**

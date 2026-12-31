@@ -28,6 +28,7 @@ import {
         headerReservedTop,
         labelsOf,
         placeLabel,
+        PlacementFreeze,
         rectsOverlap,
         useOverlayUpdate,
         type LabelRect,
@@ -191,10 +192,19 @@ const measure = (
         element: HTMLDivElement,
         cache: Map<string, { w: number; h: number }>,
 ): { w: number; h: number } => {
+        // cache-first (keyed by class so hover/selected bold sizes
+        // cache separately): per-frame offsetWidth reads forced layout
+        // every move frame and made names judder while dragging; the
+        // fonts.ready pass clears the cache and re-measures
+        const key = `${id}|${element.className}`;
+        const cached = cache.get(key);
+        if (cached) return cached;
         if (element.style.display !== "none") {
-                cache.set(id, { w: element.offsetWidth, h: element.offsetHeight });
+        	const size = { w: element.offsetWidth, h: element.offsetHeight };
+        	if (size.w > 0) cache.set(key, size);
+        	return size;
         }
-        return cache.get(id) ?? { w: 0, h: 0 };
+        return { w: 0, h: 0 };
 };
 
 export default function SuburbLabels({
@@ -209,9 +219,13 @@ export default function SuburbLabels({
         const elements = useRef(new Map<string, HTMLDivElement>());
         /** measured text sizes (offsetWidth is 0 while display:none) */
         const textSizes = useRef(new Map<string, { w: number; h: number }>());
+        const freeze = useRef(new PlacementFreeze());
 
         const update = useCallback(() => {
                 if (!map) return;
+                // panning at constant zoom: translate the shown names with
+                // their anchors, never re-decide (see PlacementFreeze)
+                if (freeze.current.apply(map, SUBURB_LABELS_OWNER)) return;
                 // reclaim this layer's rectangles from the registry
                 // before placing this frame's (see src/map/overlay.ts)
                 clearOwnLabels(SUBURB_LABELS_OWNER);
@@ -221,6 +235,7 @@ export default function SuburbLabels({
 				for (const element of elements.current.values())
 					if (element.style.display !== "none")
 						element.style.display = "none";
+				freeze.current.record([]);
 				return;
 			}
                 const width = map.getCanvas().clientWidth;
@@ -346,12 +361,27 @@ export default function SuburbLabels({
                         }
                 }
 
+                freeze.current.record(
+                        [...show.keys()].flatMap((id) => {
+                                const candidate = candidates.find((c) => c.label.id === id);
+                                return candidate?.label.anchor
+                                        ? [{
+                                                element: candidate.element,
+                                                anchor: candidate.label.anchor,
+                                                dx: 0,
+                                                dy: 0,
+                                                w: candidate.text.x2 - candidate.text.x1,
+                                                h: candidate.text.y2 - candidate.text.y1,
+                                        }]
+                                        : [];
+                        }),
+                );
                 // pass 3 — one write per element
                 for (const candidate of candidates) {
                         const shown = show.get(candidate.label.id);
                         candidate.element.style.display = shown ? "" : "none";
                         if (shown)
-                                candidate.element.style.transform = `translate(-50%, -50%) translate(${shown.point.x}px, ${shown.point.y}px)`;
+                                candidate.element.style.transform = `translate(-50%, -50%) translate3d(${shown.point.x}px, ${shown.point.y}px, 0)`;
                 }
         }, [map, labels, hoveredId, selectedId]);
 
@@ -384,6 +414,7 @@ export default function SuburbLabels({
                 let alive = true;
                 document.fonts?.ready.then(() => {
                         if (!alive) return;
+                        textSizes.current.clear();
                         for (const [id, element] of elements.current) {
                                 const was = element.style.display;
                                 element.style.display = "";

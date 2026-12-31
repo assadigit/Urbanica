@@ -28,15 +28,135 @@ export function useOverlayUpdate(
 	});
 	useEffect(() => {
 		if (!map) return;
+		attachFreezeTracker(map);
 		const handler = (): void => {
 			latest.current();
 		};
 		map.on("move", handler);
+		// the settle pass: placement was frozen for the whole pan (see
+		// PlacementFreeze below), so one full pass at moveend re-decides
+		// who shows at the resting camera. The freeze tracker clears
+		// before this handler runs (it attached first), so this pass is
+		// a normal, unfrozen one.
+		map.on("moveend", handler);
 		handler();
 		return () => {
 			map.off("move", handler);
+			map.off("moveend", handler);
 		};
 	}, [map]);
+}
+
+/**
+ * Drag stability (owner report, 2026-12-31): map names wiggled and
+ * glitched while dragging. Every placement pass re-ran its greedy
+ * collision decision on every move frame, and although the relative
+ * geometry of names at a constant zoom never changes while panning,
+ * the *candidate set* does — names entering the viewport margin, rects
+ * crossing the edge-clipping rule, blockers appearing and vanishing —
+ * so visible names kept re-picking displaced slots, popping in and out
+ * and freeing each other to jump, all mid-drag.
+ *
+ * The fix is the landmark rule applied to names: while the camera is
+ * panning at (nearly) constant zoom, placement decisions are frozen.
+ * A pass records what it showed (element, geographic anchor, slot
+ * offset) after each normal pass; during a pan it only translates
+ * those elements with their anchors — no re-slotting, no churn, no
+ * flicker — and one settle pass at moveend re-decides at rest. A zoom
+ * change unfreezes immediately (generalisation must follow zoom), as
+ * does any non-move update (hover, selection, toggle, fonts).
+ */
+type FreezeState = { moving: boolean; startZoom: number };
+const freezeStates = new WeakMap<object, FreezeState>();
+const freezeAttached = new WeakSet<object>();
+
+/** Exported for unit tests; the hook attaches it on mount. */
+export function attachFreezeTracker(map: MapRef): void {
+	if (freezeAttached.has(map)) return;
+	freezeAttached.add(map);
+	const state: FreezeState = { moving: false, startZoom: 0 };
+	freezeStates.set(map, state);
+	map.on("movestart", () => {
+		state.moving = true;
+		state.startZoom = map.getZoom();
+	});
+	map.on("moveend", () => {
+		state.moving = false;
+	});
+}
+
+/** True while panning at constant zoom: placement must not re-decide. */
+export function isPlacementFrozen(map: MapRef): boolean {
+	const state = freezeStates.get(map);
+	// The threshold is not zero: panning against the map bounds at the
+	// opening view makes MapLibre's constrain nudge the zoom a little
+	// mid-drag (seen on Firefox phone), and that must not unfreeze
+	// placement and re-slot names. A deliberate zoom gesture crosses
+	// 0.35 quickly and then placement follows the zoom as before; slot
+	// offsets scale with the zoom while frozen (see PlacementFreeze).
+	return (
+		Boolean(state?.moving) &&
+		Math.abs(map.getZoom() - (state?.startZoom ?? 0)) < 0.35
+	);
+}
+
+/** One shown label, remembered so a pan can translate it without re-deciding. */
+export type FrozenLabel = {
+	element: HTMLElement;
+	/** geographic anchor the slot offset is measured from */
+	anchor: [number, number];
+	/** slot centre minus anchor projection, px (0,0 for on-anchor names) */
+	dx: number;
+	dy: number;
+	/** collision rectangle size, republished while frozen */
+	w: number;
+	h: number;
+};
+
+/**
+ * A pass's frozen placement. `record` after every normal pass; at the
+ * top of the pass, `apply` returns true when frozen and the recorded
+ * labels have simply been translated with the map (their rectangles
+ * republished for later passes), so the pass returns early.
+ */
+export class PlacementFreeze {
+	private entries: FrozenLabel[] = [];
+
+	record(entries: FrozenLabel[]): void {
+		this.entries = entries;
+	}
+
+	apply(
+		map: MapRef,
+		owner: string,
+		show?: (element: HTMLElement, x: number, y: number) => void,
+	): boolean {
+		// even an empty recorded set freezes: a pass that showed nothing
+		// at drag start must not pop a name in mid-drag when a slot frees
+		if (!isPlacementFrozen(map)) return false;
+		clearOwnLabels(owner);
+		const startZoom = freezeStates.get(map)?.startZoom ?? map.getZoom();
+		const scale = 2 ** (map.getZoom() - startZoom);
+		for (const entry of this.entries) {
+			const point = map.project(entry.anchor);
+			const x = point.x + entry.dx * scale;
+			const y = point.y + entry.dy * scale;
+			if (show) {
+				show(entry.element, x, y);
+			} else {
+				if (entry.element.style.display !== "")
+					entry.element.style.display = "";
+				entry.element.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0)`;
+			}
+			placeLabel(owner, {
+				x1: x - entry.w / 2,
+				y1: y - entry.h / 2,
+				x2: x + entry.w / 2,
+				y2: y + entry.h / 2,
+			});
+		}
+		return true;
+	}
 }
 
 /**

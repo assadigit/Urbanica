@@ -18,6 +18,7 @@ import {
 	headerReservedTop,
 	labelFrame,
 	placeLabel,
+	PlacementFreeze,
 	rectsOverlap,
 	useOverlayUpdate,
 	type LabelRect,
@@ -32,10 +33,19 @@ const measure = (
 	element: HTMLDivElement,
 	cache: Map<string, { w: number; h: number }>,
 ): { w: number; h: number } => {
+	// cache-first (keyed by class so hover/selected bold sizes
+	// cache separately): per-frame offsetWidth reads forced layout
+	// every move frame and made names judder while dragging; the
+	// fonts.ready pass clears the cache and re-measures
+	const key = `${id}|${element.className}`;
+	const cached = cache.get(key);
+	if (cached) return cached;
 	if (element.style.display !== "none") {
-		cache.set(id, { w: element.offsetWidth, h: element.offsetHeight });
+		const size = { w: element.offsetWidth, h: element.offsetHeight };
+		if (size.w > 0) cache.set(key, size);
+		return size;
 	}
-	return cache.get(id) ?? { w: 0, h: 0 };
+	return { w: 0, h: 0 };
 };
 
 type Candidate = {
@@ -58,9 +68,11 @@ export default function ParkLabels({
 	const elements = useRef(new Map<string, HTMLDivElement>());
 	/** measured text sizes (offsetWidth is 0 while display:none) */
 	const textSizes = useRef(new Map<string, { w: number; h: number }>());
+	const freeze = useRef(new PlacementFreeze());
 
 	const update = useCallback(() => {
 		if (!map) return;
+		if (freeze.current.apply(map, "parks")) return;
 		clearOwnLabels("parks");
 		const width = map.getCanvas().clientWidth;
 		const height = map.getCanvas().clientHeight;
@@ -140,6 +152,20 @@ export default function ParkLabels({
 			}
 		}
 
+		freeze.current.record(
+			candidates.flatMap((candidate) =>
+				show.has(candidate.label.id)
+					? [{
+							element: candidate.element,
+							anchor: candidate.label.anchor,
+							dx: 0,
+							dy: 0,
+							w: candidate.text.x2 - candidate.text.x1,
+							h: candidate.text.y2 - candidate.text.y1,
+						}]
+					: [],
+			),
+		);
 		// pass 3 — one write per element, and none at all for the
 		// ~1400 parks that stay hidden (same-value style writes still
 		// cost style recalculation on every pan frame)
@@ -149,7 +175,7 @@ export default function ParkLabels({
 			if (candidate.element.style.display !== display)
 				candidate.element.style.display = display;
 			if (shown)
-				candidate.element.style.transform = `translate(-50%, -50%) translate(${shown.x}px, ${shown.y}px)`;
+				candidate.element.style.transform = `translate(-50%, -50%) translate3d(${shown.x}px, ${shown.y}px, 0)`;
 		}
 	}, [map, labels]);
 
@@ -177,6 +203,7 @@ export default function ParkLabels({
 		let alive = true;
 		document.fonts?.ready.then(() => {
 			if (!alive) return;
+			textSizes.current.clear();
 			const hidden: HTMLDivElement[] = [];
 			for (const label of labels) {
 				const element = elements.current.get(label.id);
