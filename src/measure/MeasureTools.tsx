@@ -21,6 +21,7 @@ import { hitRadius, initialSpacing, nearestPoint, type ScreenPoint } from "./lay
 import { MeasureOverlay } from "./MeasureOverlay";
 import { radiiOf, SPACINGS_M, useMeasure, type CirclesState, type PathState, type Tool } from "./store";
 import { tm } from "./strings";
+import { attachMapTap } from "./tap";
 import "./measure.css";
 
 export type MeasureToolsProps = {
@@ -263,17 +264,13 @@ export default function MeasureTools({ suburbs }: MeasureToolsProps) {
 		};
 	}, [map]);
 
-	// taps: MapLibre's click already ignores drags (its click tolerance) and
-	// fires for touch taps too
+	// taps: our own pointer tap detection (./tap), not MapLibre's click —
+	// that drops any tap drifting ≥3 px, which is most real finger/
+	// trackpad taps, so no point was ever added. A drift over the tap
+	// threshold is still a pan and adds nothing.
 	useEffect(() => {
 		if (!map || !tap || !activeTool) return;
-		const onClick = (event: { point: ScreenPoint; lngLat: { lng: number; lat: number } }): void => {
-			tap(event.point, [event.lngLat.lng, event.lngLat.lat]);
-		};
-		map.on("click", onClick);
-		return () => {
-			map.off("click", onClick);
-		};
+		return attachMapTap(map, tap);
 	}, [map, tap, activeTool]);
 
 	// double-click zoom is off while a tool is active; restored after.

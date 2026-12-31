@@ -28,6 +28,7 @@ vi.mock("react-map-gl/maplibre", () => ({
 
 const reset = (): void => {
 	useToolkit.setState({
+		open: true,
 		activeTool: null,
 		coordinateFormat: "dd",
 		corridor: null,
@@ -422,6 +423,121 @@ describe("the export card (§4.3)", () => {
 		expect(useToolkit.getState().announcement?.text).toBe("Export failed");
 	});
 
+	it("overlay checkboxes start ticked; All overlays toggles the three", () => {
+		render(<MapToolkit credits="C" suburbs={null} />);
+		fireEvent.click(exportButton());
+		const card = document.querySelector(
+			'[data-toolkit-card="export"]',
+		) as HTMLElement;
+		const box = (name: string) =>
+			within(card).getByRole("checkbox", { name }) as HTMLInputElement;
+		for (const name of ["All overlays", "Landmarks", "Labels", "My drawings"])
+			expect(box(name).checked, name).toBe(true);
+		// unticking one unticks All, the others stay
+		fireEvent.click(box("Labels"));
+		expect(box("Labels").checked).toBe(false);
+		expect(box("All overlays").checked).toBe(false);
+		expect(box("Landmarks").checked).toBe(true);
+		// All off clears every one; All on restores every one
+		fireEvent.click(box("All overlays"));
+		for (const name of ["Landmarks", "Labels", "My drawings"])
+			expect(box(name).checked, name).toBe(true);
+		fireEvent.click(box("All overlays"));
+		for (const name of ["All overlays", "Landmarks", "Labels", "My drawings"])
+			expect(box(name).checked, name).toBe(false);
+	});
+
+	it("unticking Labels and Landmarks removes them from the SVG download", async () => {
+		map.getCanvas().toDataURL = () => "data:image/png;base64,QUJD";
+		const originalGetMap = map.getMap.bind(map);
+		(map as unknown as { getMap: () => unknown }).getMap = () => ({
+			...originalGetMap(),
+			triggerRepaint: () => {},
+			once: (_type: string, listener: () => void) => listener(),
+		});
+		// planted overlays in the real DOM shapes, with stubbed rects
+		const rect = (x: number, y: number, w: number, h: number) =>
+			() =>
+				({
+					left: x,
+					top: y,
+					right: x + w,
+					bottom: y + h,
+					width: w,
+					height: h,
+					x,
+					y,
+					toJSON: () => ({}),
+				}) as DOMRect;
+		map.getCanvas().getBoundingClientRect = rect(0, 0, 800, 600);
+		const suburb = document.createElement("div");
+		suburb.className = "suburb-label";
+		suburb.textContent = "Carlton";
+		suburb.getBoundingClientRect = rect(300, 200, 60, 14);
+		document.body.appendChild(suburb);
+		const marker = document.createElement("button");
+		marker.className = "landmark-marker";
+		marker.dataset.visible = "true";
+		marker.innerHTML =
+			'<img class="landmark-marker-img" src="/landmarks/flinders-street-station.webp" alt="">' +
+			'<span class="landmark-marker-label">Flinders Street</span>';
+		marker.getBoundingClientRect = rect(365, 280, 70, 47);
+		(marker.querySelector("img") as HTMLImageElement).getBoundingClientRect =
+			rect(380, 280, 40, 32);
+		(
+			marker.querySelector(".landmark-marker-label") as HTMLElement
+		).getBoundingClientRect = rect(365, 313, 70, 14);
+		document.body.appendChild(marker);
+		const fetchSpy = vi
+			.spyOn(globalThis, "fetch")
+			.mockRejectedValue(new Error("offline in test"));
+		const blobs: Blob[] = [];
+		const createObjectURL = vi
+			.spyOn(URL, "createObjectURL")
+			.mockImplementation((blob) => {
+				blobs.push(blob as Blob);
+				return "blob:fake";
+			});
+		try {
+			render(<MapToolkit credits="C" suburbs={null} />);
+			fireEvent.click(exportButton());
+			const card = document.querySelector(
+				'[data-toolkit-card="export"]',
+			) as HTMLElement;
+			const downloadSvg = () =>
+				fireEvent.click(
+					within(card).getByRole("button", { name: "Download SVG" }),
+				);
+			// default: both overlays in the file
+			downloadSvg();
+			await act(async () => {
+				await Promise.resolve();
+			});
+			const withOverlays = await blobs[0].text();
+			expect(withOverlays).toContain("Carlton");
+			expect(withOverlays).toContain("Flinders Street");
+			expect(withOverlays).toContain("flinders-street-station.webp");
+			// unticked: the clean map, neither in the file
+			fireEvent.click(within(card).getByRole("checkbox", { name: "Labels" }));
+			fireEvent.click(
+				within(card).getByRole("checkbox", { name: "Landmarks" }),
+			);
+			downloadSvg();
+			await act(async () => {
+				await Promise.resolve();
+			});
+			const clean = await blobs[1].text();
+			expect(clean).not.toContain("Carlton");
+			expect(clean).not.toContain("Flinders Street");
+			expect(clean).not.toContain("flinders-street-station");
+		} finally {
+			suburb.remove();
+			marker.remove();
+			fetchSpy.mockRestore();
+			createObjectURL.mockRestore();
+		}
+	});
+
 	it("Print fills the header block and calls window.print", () => {
 		const print = vi.spyOn(window, "print").mockImplementation(() => {});
 		render(<MapToolkit credits="C" suburbs={null} />);
@@ -444,5 +560,69 @@ describe("the export card (§4.3)", () => {
 			document.querySelector(".toolkit-print-credits")?.textContent,
 		).toContain("Map data © OpenStreetMap contributors");
 		print.mockRestore();
+	});
+});
+
+describe("hidden by default (owner request, 2026-12-31)", () => {
+	it("a fresh load shows only the compact Tools button: no bar, no options", () => {
+		useToolkit.setState({ open: false });
+		render(<MapToolkit credits="" suburbs={null} />);
+		expect(document.querySelector("fieldset.toolkit-bar")).toBeNull();
+		expect(screen.queryByRole("button", { name: "Corridor buffer" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Elevation profile" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Export map" })).toBeNull();
+		const tools = screen.getByRole("button", { name: "Tools" });
+		expect(tools.getAttribute("aria-expanded")).toBe("false");
+	});
+
+	it("Tools opens the full bar; Hide tools returns to just the button", () => {
+		useToolkit.setState({ open: false });
+		render(<MapToolkit credits="" suburbs={null} />);
+		fireEvent.click(screen.getByRole("button", { name: "Tools" }));
+		expect(document.querySelector("fieldset.toolkit-bar")).not.toBeNull();
+		expect(corridorButton()).not.toBeNull();
+		fireEvent.click(screen.getByRole("button", { name: "Hide tools" }));
+		expect(document.querySelector("fieldset.toolkit-bar")).toBeNull();
+		expect(screen.getByRole("button", { name: "Tools" })).not.toBeNull();
+	});
+
+	it("hiding while a tool is active releases the pointer and keeps the drawing", () => {
+		render(<MapToolkit credits="" suburbs={null} />);
+		fireEvent.click(
+			screen.getByRole("button", { name: "Elevation profile" }),
+		);
+		clickAt(map, 300, 300);
+		clickAt(map, 500, 300);
+		expect(useToolkit.getState().profile?.points).toHaveLength(2);
+		fireEvent.click(screen.getByRole("button", { name: "Hide tools" }));
+		const state = useToolkit.getState();
+		expect(state.open).toBe(false);
+		expect(state.activeTool).toBeNull();
+		expect(state.profile?.points).toHaveLength(2);
+		// taps belong to the map again while hidden
+		clickAt(map, 600, 400);
+		expect(useToolkit.getState().profile?.points).toHaveLength(2);
+		// reopening and re-activating resumes the same line
+		fireEvent.click(screen.getByRole("button", { name: "Tools" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Elevation profile" }),
+		);
+		expect(useToolkit.getState().profile?.points).toHaveLength(2);
+	});
+
+	it("a tap that drifts a few px still adds a point (the elevation bug)", () => {
+		render(<MapToolkit credits="" suburbs={null} />);
+		fireEvent.click(
+			screen.getByRole("button", { name: "Elevation profile" }),
+		);
+		// 6 px diagonal drift ≈ 8.5 px: MapLibre's click (3 px tolerance)
+		// dropped this; a real finger/trackpad tap drifts this much
+		clickAt(map, 300, 300, 6);
+		expect(useToolkit.getState().profile?.points).toHaveLength(1);
+		clickAt(map, 500, 300, 6);
+		expect(useToolkit.getState().profile?.points).toHaveLength(2);
+		// a long drift is a pan, not a tap: no point
+		clickAt(map, 600, 400, 30);
+		expect(useToolkit.getState().profile?.points).toHaveLength(2);
 	});
 });

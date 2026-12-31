@@ -42,16 +42,58 @@
 	pointer-events: none;
 }
 
+/* Hidden by default: the stack holds only the compact "Tools" button,
+   so it needs none of the open bar's legend clearance cap. */
+.toolkit-stack.is-closed {
+	max-inline-size: calc(100% - 24px);
+}
+
+/* The one compact button shown on a fresh load: plain word, one line,
+   never wraps, no horizontal scroll at any width. */
+.toolkit-open-button {
+	min-block-size: 44px;
+	padding-inline: 18px;
+	border: 1px solid var(--u-border);
+	border-radius: 999px;
+	background-color: var(--u-panel);
+	box-shadow: var(--u-shadow);
+	color: var(--u-text);
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+.toolkit-open-button:hover {
+	background-color: #ffffff;
+	border-color: var(--u-accent);
+}
+
+.toolkit-open-button:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: 2px;
+}
+
+/* The bar's hide control: the × that returns to just the Tools button. */
+.toolkit-hide-button {
+	font-size: 20px;
+	line-height: 1;
+	color: var(--u-label);
+}
+
 /* The bar: centred, floating, one row on desktop. */
 .toolkit-bar {
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
 	justify-content: center;
-	column-gap: 14px;
+	/* tight enough that readout + scale + four buttons (incl. Hide) stay
+	   on one row at 1280px within the legend-clearance cap below */
+	column-gap: 8px;
 	row-gap: 6px;
 	margin: 0;
-	padding: 6px 12px;
+	padding: 6px 10px;
 	border: 1px solid var(--u-border);
 	border-radius: 12px;
 	background-color: var(--u-panel);
@@ -353,6 +395,43 @@
 	color: var(--u-label);
 }
 
+/* The export overlay checkboxes: one plain label per line, never
+   wider than the card (no horizontal scroll on a phone). */
+.toolkit-export-overlays {
+	margin: 8px 0 10px;
+	padding: 0;
+	border: 0;
+	min-inline-size: 0;
+}
+
+.toolkit-export-overlays legend {
+	padding: 0;
+	margin-block-end: 4px;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--u-label);
+}
+
+.toolkit-export-overlay {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-block-size: 32px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--u-text);
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.toolkit-export-overlay input {
+	inline-size: 18px;
+	block-size: 18px;
+	margin: 0;
+	flex: none;
+	accent-color: var(--u-accent);
+}
+
 .toolkit-controls {
 	display: flex;
 	flex-wrap: wrap;
@@ -589,6 +668,27 @@
 	/* the header block sits over the map's top edge, where the screen
 	   chrome was: the canvas keeps its screen size and the browser scales
 	   the page, so a static block above it would not move the map down */
+	/* Unticked export overlays stay out of the printed map too. The
+	   classes are added for the print call only and these rules are
+	   print-scoped, so the screen map is never affected. */
+	.export-hide-landmarks .landmark-markers,
+	.export-hide-labels .lga-labels,
+	.export-hide-labels .suburb-labels,
+	.export-hide-labels .centre-labels,
+	.export-hide-labels .precinct-labels,
+	.export-hide-labels .park-labels,
+	.export-hide-labels .water-labels,
+	.export-hide-labels .station-labels,
+	.export-hide-labels .landmark-labels,
+	.export-hide-labels .shopping-labels,
+	.export-hide-labels .street-labels,
+	.export-hide-labels .cbd-callout-layer,
+	.export-hide-drawings .measure-overlay,
+	.export-hide-drawings .toolkit-overlay {
+		/* biome-ignore lint/complexity/noImportantStyles: print hiding must beat the overlay containers' own display rules, like the chrome rule above. */
+		display: none !important;
+	}
+
 	.toolkit-print-header {
 		display: block;
 		position: absolute;

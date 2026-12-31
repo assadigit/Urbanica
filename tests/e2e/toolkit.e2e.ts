@@ -1,6 +1,8 @@
 /**
- * The GIS toolkit gates (docs/features/toolkit/SPEC.md §7): the bottom
- * bar with its readout, scale and format toggle; the corridor buffer; the
+ * The GIS toolkit gates (docs/features/toolkit/SPEC.md §7): hidden by
+ * default behind the compact Tools button (owner request, 2026-12-31),
+ * then the bottom bar with its readout, scale and format toggle; the
+ * corridor buffer; the
  * PNG/SVG/print export; and the elevation profile — every one through the
  * public interface only (the bar's own buttons and fieldset, the visible
  * copy, taps at viewport points MapLibre says are over a suburb,
@@ -10,6 +12,7 @@
  * here the bar must work on the integrated map, at both viewports, every
  * gate a §7 phase demanded.
  */
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import {
   expandSheet,
@@ -24,6 +27,27 @@ import {
 /** A toolkit or card control by its accessible name (the visible copy). */
 const control = (page: Page, name: string) =>
   page.getByRole("button", { name }).filter({ visible: true }).first();
+
+/**
+ * Open the toolkit: it is hidden by default, so every gate first presses
+ * the compact Tools button and waits for the bar.
+ */
+const openTools = async (page: Page) => {
+  await control(page, "Tools").click();
+  await expect(page.locator("fieldset.toolkit-bar")).toBeVisible();
+};
+
+/**
+ * A click that drifts a few px between down and up, as a real finger or
+ * trackpad tap does. MapLibre's own click (3 px tolerance) dropped
+ * these, so elevation/corridor taps added no points (2026-12-31 bug).
+ */
+const driftClick = async (page: Page, x: number, y: number) => {
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 6, y + 5, { steps: 3 });
+  await page.mouse.up();
+};
 
 /** A point (CSS px) where the map is painting a locality fill. */
 const suburbPixel = (page: Page) => findRenderedPixel(page, { source: "suburbs" });
@@ -99,11 +123,27 @@ const overlaps = (a: Box, b: Box): boolean =>
 /** The readout's DD form: `37.8183°S 144.9671°E` (§3.3, four decimals). */
 const ddForm = /^\d+\.\d{4}°S \d+\.\d{4}°E$/;
 
-test("the bar floats bottom-centre with a readout, a 1-2-5 scale label, and no overlap with legend, zoom, sheet or attribution (§7 Phase 1)", async ({ page }) => {
+test("hidden by default behind a compact Tools button; opened, the bar floats bottom-centre with a readout, a 1-2-5 scale label, and no overlap with legend, zoom, sheet or attribution (§7 Phase 1)", async ({ page }) => {
   failOnPageError(page);
   await openOverview(page);
 
+  // fresh load: no bar, no readout, no tool options — just Tools, on one
+  // line, with no horizontal scroll (owner request, 2026-12-31)
   const bar = page.locator("fieldset.toolkit-bar");
+  await expect(bar).toHaveCount(0);
+  await expect(page.locator(".toolkit-readout")).toHaveCount(0);
+  await expect(control(page, "Corridor buffer")).toHaveCount(0);
+  await expect(control(page, "Elevation profile")).toHaveCount(0);
+  await expect(control(page, "Export map")).toHaveCount(0);
+  const tools = control(page, "Tools");
+  await expect(tools).toBeVisible();
+  await expect(tools).toHaveAttribute("aria-expanded", "false");
+  const noSideScroll = await page.evaluate(
+    () => document.documentElement.scrollWidth <= window.innerWidth,
+  );
+  expect(noSideScroll, "no horizontal scroll on a fresh load").toBe(true);
+
+  await openTools(page);
   await expect(bar).toBeVisible();
   // the fieldset's legend is screen-reader-only but carries the name
   await expect(page.locator(".toolkit-legend")).toHaveText("Map toolkit");
@@ -141,11 +181,17 @@ test("the bar floats bottom-centre with a readout, a 1-2-5 scale label, and no o
     await page.locator('[data-testid="bottom-sheet"] .u-sheet-toggle').click();
     await expect(bar).toBeVisible();
   }
+
+  // Hide tools returns to just the compact button
+  await control(page, "Hide tools").click();
+  await expect(bar).toHaveCount(0);
+  await expect(control(page, "Tools")).toBeVisible();
 });
 
 test("the readout follows the cursor on desktop, and the format toggles DD ↔ MGA94 (§3.3)", async ({ page }) => {
   failOnPageError(page);
   await openOverview(page);
+  await openTools(page);
 
   const readout = page.locator(".toolkit-readout");
   await expect(readout).toHaveText(ddForm);
@@ -194,6 +240,7 @@ test("a toolkit tool owns the taps: no selection, no hover, no camera move; a me
     await expect(page.locator(".suburb-label.is-hover")).toHaveCount(0);
   }
 
+  await openTools(page);
   const corridor = control(page, "Corridor buffer");
   await corridor.click();
   await expect(corridor).toHaveAttribute("aria-pressed", "true");
@@ -215,7 +262,9 @@ test("a toolkit tool owns the taps: no selection, no hover, no camera move; a me
   const mapCentreBefore = await centreOf();
 
   const { a, b } = await linePoints(page);
-  await page.mouse.click(a.x, a.y);
+  // the first tap drifts a few px, as a real tap does (the 2026-12-31
+  // bug: MapLibre's click dropped it and no point was added)
+  await driftClick(page, a.x, a.y);
   await page.mouse.click(b.x, b.y);
   await expect(page.locator(".toolkit-dot")).toHaveCount(2);
   // the ring and the centerline are drawn (§4.2)
@@ -258,6 +307,7 @@ test("a toolkit tool owns the taps: no selection, no hover, no camera move; a me
 test("corridor: the width select and the step buttons change the area; Esc leaves nothing behind (§7 Phase 3)", async ({ page }) => {
   failOnPageError(page);
   await openOverview(page);
+  await openTools(page);
   const corridor = control(page, "Corridor buffer");
   await corridor.click();
   const card = page.locator('[data-toolkit-card="corridor"]');
@@ -295,10 +345,16 @@ test("corridor: the width select and the step buttons change the area; Esc leave
 test("export: PNG and SVG download as urbanica-<name>-YYYYMMDD; print hides the chrome and keeps the footer (§7 Phase 4)", async ({ page }) => {
   failOnPageError(page);
   await openOverview(page);
+  await openTools(page);
 
   // no suburb is selected: the footer falls back to the map title
   await control(page, "Export map").click();
   await expect(page.locator('[data-toolkit-card="export"]')).toBeVisible();
+  // the overlay checkboxes start ticked: the file looks like the screen
+  const exportCard = page.locator('[data-toolkit-card="export"]');
+  for (const name of ["All overlays", "Landmarks", "Labels", "My drawings"]) {
+    await expect(exportCard.getByRole("checkbox", { name }), name).toBeChecked();
+  }
   const mapPng = page.waitForEvent("download");
   await control(page, "Download PNG").click();
   expect((await mapPng).suggestedFilename()).toMatch(/^urbanica-metropolitan-melbourne-\d{8}\.png$/);
@@ -352,22 +408,70 @@ test("export: PNG and SVG download as urbanica-<name>-YYYYMMDD; print hides the 
   await expect(page.locator(".u-header")).toBeVisible();
 });
 
+test("export overlays: unticking Labels removes them from the SVG; All overlays restores", async ({ page }) => {
+  failOnPageError(page);
+  await openOverview(page);
+  await openTools(page);
+  await control(page, "Export map").click();
+  const exportCard = page.locator('[data-toolkit-card="export"]');
+  await expect(exportCard).toBeVisible();
+  for (const name of ["All overlays", "Landmarks", "Labels", "My drawings"]) {
+    await expect(exportCard.getByRole("checkbox", { name }), name).toBeChecked();
+  }
+  // a visible council label is in the SVG as its own text node
+  const council = ((await page.locator(".lga-label:visible").first().textContent()) ?? "").trim();
+  expect(council.length, "a visible council label at the overview").toBeGreaterThan(0);
+  const withLabels = page.waitForEvent("download");
+  await control(page, "Download SVG").click();
+  const withPath = await (await withLabels).path();
+  expect(withPath, "the SVG download landed").not.toBeNull();
+  expect(readFileSync(withPath as string, "utf8")).toContain(`>${council}<`);
+  // unticking Labels gives the clean map: that label leaves the file,
+  // and All overlays unticks with it
+  await exportCard.getByRole("checkbox", { name: "Labels" }).uncheck();
+  await expect(exportCard.getByRole("checkbox", { name: "All overlays" })).not.toBeChecked();
+  const clean = page.waitForEvent("download");
+  await control(page, "Download SVG").click();
+  const cleanPath = await (await clean).path();
+  expect(readFileSync(cleanPath as string, "utf8")).not.toContain(`>${council}<`);
+  // All overlays back on restores every checkbox
+  await exportCard.getByRole("checkbox", { name: "All overlays" }).check();
+  for (const name of ["All overlays", "Landmarks", "Labels", "My drawings"]) {
+    await expect(exportCard.getByRole("checkbox", { name }), name).toBeChecked();
+  }
+  // no horizontal scroll with the card open (phone included)
+  const scrolls = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(scrolls, "no horizontal scroll").toBe(false);
+});
+
 test("elevation: a drawn line yields a profile with stats and the terrain attribution, or the honest unavailable message — never a hang, never a page error (§7 Phase 5)", async ({ page }) => {
   failOnPageError(page);
   await openOverview(page);
   await searchSuburb(page, "carlton");
   await settleCamera(page);
 
+  await openTools(page);
   const elevation = control(page, "Elevation profile");
   await elevation.click();
   await expect(elevation).toHaveAttribute("aria-pressed", "true");
   const card = page.locator('[data-toolkit-card="profile"]');
   await expect(card).toContainText("Tap the map to add points");
 
-  // a short line at the locality view: a few z13 tiles, well under the cap
+  // a short line at the locality view: a few z13 tiles, well under the
+  // cap. Three taps, the first drifting a few px as a real tap does —
+  // each one must add a point (the 2026-12-31 "No points yet" bug)
   const { a, b } = await linePoints(page);
-  await page.mouse.click(a.x, a.y);
+  const c = await mapPoint(page, isPhone(page) ? 160 : 340, 60);
+  await driftClick(page, a.x, a.y);
+  await expect(page.locator(".toolkit-dot")).toHaveCount(1);
+  await expect(card).toContainText("1 point");
   await page.mouse.click(b.x, b.y);
+  await expect(page.locator(".toolkit-dot")).toHaveCount(2);
+  await page.mouse.click(c.x, c.y);
+  await expect(page.locator(".toolkit-dot")).toHaveCount(3);
+  await expect(card).not.toContainText("No points yet");
   await control(page, "Done").click();
 
   // either outcome is a pass (§4.4): the chart with stats and the

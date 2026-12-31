@@ -50,8 +50,27 @@ export function composeSvg(scene: ExportScene): string {
 		);
 	}
 
+	// the landmark illustrations, embedded as data URLs by
+	// embedLandmarkImages so the file stands alone, below the labels
+	for (const landmark of scene.landmarks) {
+		parts.push(
+			`<image href="${escapeXml(landmark.image)}" x="${round(landmark.x)}" y="${round(landmark.y)}" width="${round(landmark.width)}" height="${round(landmark.height)}"/>`,
+		);
+		if (landmark.label) {
+			const label = landmark.label;
+			parts.push(
+				`<text x="${round(label.x + label.width / 2)}" y="${round(label.y + label.height * 0.8)}" font-family="${escapeXml(label.font)}" font-size="${label.size}" font-weight="${label.weight}" fill="${label.colour}" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">${escapeXml(label.text)}</text>`,
+			);
+		}
+	}
+
 	// the labels, each with its own computed font (§4.3)
 	for (const label of scene.labels) {
+		if (label.background) {
+			parts.push(
+				`<rect x="${round(label.x)}" y="${round(label.y)}" width="${round(label.width)}" height="${round(label.height)}" rx="${round(label.height / 2)}" fill="${label.background}"/>`,
+			);
+		}
 		parts.push(
 			`<text x="${round(label.x + label.width / 2)}" y="${round(label.y + label.height * 0.8)}" font-family="${escapeXml(label.font)}" font-size="${label.size}" font-weight="${label.weight}" fill="${label.colour}" text-anchor="middle">${escapeXml(label.text)}</text>`,
 		);

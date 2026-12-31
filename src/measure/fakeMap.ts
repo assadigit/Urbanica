@@ -4,7 +4,7 @@
  * registration and the few map methods the bridge uses. Production code
  * never imports this file.
  */
-import { act } from "@testing-library/react";
+import { act, fireEvent } from "@testing-library/react";
 import type { LngLat } from "../map/geometry";
 
 export const VIEWPORT = { width: 800, height: 600 };
@@ -107,14 +107,38 @@ export function emitMapEvent(
 	});
 }
 
-/** A map click at screen pixels, as MapLibre shapes it. */
+/**
+ * A tap at screen pixels: pointer down/up on the canvas, the events the
+ * tools' tap detection (./tap) listens to. `drift` moves the pointer
+ * that many px (diagonally) between down and up — a real finger or
+ * trackpad tap drifts a few px, which MapLibre's own click (3 px
+ * tolerance) silently dropped; the tap detection must not.
+ */
 export const clickAt = (
 	map: FakeMap,
 	x: number,
 	y: number,
+	drift = 0,
 ): void => {
-	const { lng, lat } = map.unproject([x, y]);
-	emitMapEvent(map, "click", { point: { x, y }, lngLat: { lng, lat } });
+	const canvas = map.getCanvas();
+	act(() => {
+		fireEvent.pointerDown(canvas, {
+			clientX: x,
+			clientY: y,
+			pointerId: 1,
+			pointerType: "mouse",
+			button: 0,
+			isPrimary: true,
+		});
+		fireEvent.pointerUp(canvas, {
+			clientX: x + drift,
+			clientY: y + drift,
+			pointerId: 1,
+			pointerType: "mouse",
+			button: 0,
+			isPrimary: true,
+		});
+	});
 };
 
 /** The screen position of a lng/lat pair under the fake projection. */
