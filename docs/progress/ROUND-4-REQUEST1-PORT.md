@@ -58,7 +58,7 @@ Source, config, docs and tests: **40 files, 1,764 insertions, 107 deletions** �
 
 1. **REQUEST 1 — ruled YES and done** (this port; the amendment recorded in CONTRACTS-DETAIL §1).
 2. **REQUEST 2 (the search fold-in) — still deferred to the search lane**: no search file was touched; the published `search-index.json` is now one rebuild behind the tile set (its rebuild belongs to the search lane's fold-in). **A found defect is recorded for that lane:** the §14 metropolitan floors are structurally skipped — `data.test.mjs`'s `metropolitan` reads a `fixture` flag the release build never writes; healed, 11/12 floors pass on the published index (landmarks 889 < 1,100 needs the lane's recalibration). Fixing the flag turns a red search floor on, so it stays with the search gates.
-3. **The OSM give-back — still waiting for the owner's approval**, unchanged.
+3. **The OSM give-back — declined by the owner on 31 December 2026**: the 27 curated Iranian places stay only on Urbanica; do not upload them to OpenStreetMap (finalization addendum 6).
 
 ## Verification (local sandbox, this branch)
 

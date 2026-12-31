@@ -115,3 +115,7 @@ The §D continuation prompt predates the #116 merge (it framed the merge as a pr
 ### Continuation decision
 
 **Round 4's REQUEST-1 port is complete and live.** What remains, none of it gated on this session: **REQUEST 2** (the search fold-in — `newcomer.json`, `services.json` and the grown `shopping.json` as further inputs to `build-search-index.mjs`, plus healing the `metropolitan` flag defect) stays with the search lane; **the OSM give-back** (the 27 curated Iranian places) still awaits explicit owner approval; the owner's logo files for the seven placeholder chains; and the next sprint's work per the owner's plan.
+
+## Close-out addendum 6 (31 December 2026, owner ruling: OSM give-back declined)
+
+**The owner declined the OpenStreetMap give-back on 31 December 2026.** The 27 curated Iranian places stay only on Urbanica; do not upload them to OpenStreetMap. This supersedes every earlier "awaiting owner approval" note in this record, the round doc and the port record — future sessions must not re-raise it unless the owner reopens it.
