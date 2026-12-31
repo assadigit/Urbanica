@@ -516,6 +516,22 @@ export const newcomerPins = () => {
   };
 };
 
+/** The REQUEST-1 port's service dot for the pixel gate: the medical centre
+ * nearest the CBD point (Collins St Medical Center, 324 m — inside the CBD
+ * fixture camera's reach, like the government pin), from the real
+ * services.json (the fixture maps only the tile set, shopping and the
+ * sprite; the services index serves from the built tree). */
+export const servicePlace = () => {
+  const places = JSON.parse(
+    readFileSync(path.join(ROOT, "public", "data", "services.json"), "utf8"),
+  ).places as { category: string; kind: string; name: string; lng: number; lat: number }[];
+  return (
+    places
+      .filter((p) => p.kind === "medical_centre")
+      .sort((a, b) => distanceM([a.lng, a.lat], [144.9643, -37.81329]) - distanceM([b.lng, b.lat], [144.9643, -37.81329]))[0] ?? null
+  );
+};
+
 const lineVertices = (geometry: { type: string; coordinates: unknown }): [number, number][] => {
   const out: [number, number][] = [];
   const walk = (node: unknown): void => {
