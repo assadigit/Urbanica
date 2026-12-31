@@ -47,6 +47,7 @@ import {
 import {
 	CBD_CALLOUT_OWNER,
 	clearOwnLabels,
+	isPlacementFrozen,
 	LANDMARKS_OWNER,
 	labelsOf,
 	placeLabel,
@@ -95,9 +96,65 @@ export default function CbdCallout({
 	const anchors = useRef(new Map<string, HTMLDivElement>());
 	const lines = useRef(new Map<string, SVGLineElement>());
 	const textSizes = useRef(new Map<string, { w: number; h: number }>());
+	/** shown pill(s) from the last normal pass, for drag-frozen translation */
+	const frozen = useRef<
+		{
+			id: string;
+			anchor: [number, number];
+			dx: number;
+			dy: number;
+			w: number;
+			h: number;
+			dot: boolean;
+			leader: boolean;
+		}[]
+	>([]);
 
 	const update = useCallback(() => {
 		if (!map) return;
+		// panning at constant zoom: the pill keeps its slot offset from
+		// the anchor and simply translates (see PlacementFreeze)
+		if (isPlacementFrozen(map)) {
+			clearOwnLabels(CBD_CALLOUT_OWNER);
+			for (const entry of frozen.current) {
+				const point = map.project(entry.anchor);
+				const x = point.x + entry.dx;
+				const y = point.y + entry.dy;
+				const pill = pills.current.get(entry.id);
+				const anchorDot = anchors.current.get(entry.id);
+				const line = lines.current.get(entry.id);
+				if (!pill) continue;
+				pill.style.display = "";
+				pill.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0)`;
+				if (anchorDot) {
+					anchorDot.style.display = entry.dot && entry.leader ? "" : "none";
+					if (entry.dot)
+						anchorDot.style.transform = `translate(-50%, -50%) translate3d(${point.x}px, ${point.y}px, 0)`;
+				}
+				if (line) {
+					if (entry.leader) {
+						const end = leaderEnd(
+							{ rect: { x1: x - entry.w / 2, y1: y - entry.h / 2, x2: x + entry.w / 2, y2: y + entry.h / 2 }, point: { x, y }, rank: 0 },
+							point,
+						);
+						line.style.display = "";
+						line.setAttribute("x1", String(point.x));
+						line.setAttribute("y1", String(point.y));
+						line.setAttribute("x2", String(end.x));
+						line.setAttribute("y2", String(end.y));
+					} else {
+						line.style.display = "none";
+					}
+				}
+				placeLabel(CBD_CALLOUT_OWNER, {
+					x1: x - entry.w / 2,
+					y1: y - entry.h / 2,
+					x2: x + entry.w / 2,
+					y2: y + entry.h / 2,
+				});
+			}
+			return;
+		}
 		clearOwnLabels(CBD_CALLOUT_OWNER);
 		const width = map.getCanvas().clientWidth;
 		const height = map.getCanvas().clientHeight;
@@ -184,11 +241,11 @@ export default function CbdCallout({
 			const line = lines.current.get(entry.id);
 			if (!pill) continue;
 			pill.style.display = "";
-			pill.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
+			pill.style.transform = `translate(-50%, -50%) translate3d(${slot.point.x}px, ${slot.point.y}px, 0)`;
 			if (anchorDot) {
 				anchorDot.style.display = entry.dot && entry.leader ? "" : "none";
 				if (entry.dot)
-					anchorDot.style.transform = `translate(-50%, -50%) translate(${entry.point.x}px, ${entry.point.y}px)`;
+					anchorDot.style.transform = `translate(-50%, -50%) translate3d(${entry.point.x}px, ${entry.point.y}px, 0)`;
 			}
 			if (line) {
 				if (entry.leader) {
@@ -204,6 +261,22 @@ export default function CbdCallout({
 			}
 			placeLabel(CBD_CALLOUT_OWNER, slot.rect);
 		}
+		frozen.current = entries.flatMap((entry) => {
+			const slot = placed.get(entry.id);
+			const shape = shapes.find((s) => s.id === entry.id);
+			return slot && shape?.anchor
+				? [{
+						id: entry.id,
+						anchor: shape.anchor,
+						dx: slot.point.x - entry.point.x,
+						dy: slot.point.y - entry.point.y,
+						w: slot.rect.x2 - slot.rect.x1,
+						h: slot.rect.y2 - slot.rect.y1,
+						dot: entry.dot,
+						leader: entry.leader,
+					}]
+				: [];
+		});
 	}, [map, shapes]);
 
 	// seed text sizes before the first update hides the pills
@@ -222,6 +295,7 @@ export default function CbdCallout({
 		let alive = true;
 		document.fonts?.ready.then(() => {
 			if (!alive) return;
+			textSizes.current.clear();
 			const hidden: HTMLDivElement[] = [];
 			for (const [id, pill] of pills.current) {
 				if (pill.style.display === "none") {

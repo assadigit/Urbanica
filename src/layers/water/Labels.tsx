@@ -11,6 +11,7 @@ import {
         headerReservedTop,
         labelFrame,
         placeLabel,
+        PlacementFreeze,
         rectsOverlap,
         useOverlayUpdate,
 } from "../../map/overlay";
@@ -22,10 +23,19 @@ const measure = (
         element: HTMLDivElement,
         cache: Map<string, { w: number; h: number }>,
 ): { w: number; h: number } => {
+        // cache-first (keyed by class so hover/selected bold sizes
+        // cache separately): per-frame offsetWidth reads forced layout
+        // every move frame and made names judder while dragging; the
+        // fonts.ready pass clears the cache and re-measures
+        const key = `${id}|${element.className}`;
+        const cached = cache.get(key);
+        if (cached) return cached;
         if (element.style.display !== "none") {
-                cache.set(id, { w: element.offsetWidth, h: element.offsetHeight });
+        	const size = { w: element.offsetWidth, h: element.offsetHeight };
+        	if (size.w > 0) cache.set(key, size);
+        	return size;
         }
-        return cache.get(id) ?? { w: 0, h: 0 };
+        return { w: 0, h: 0 };
 };
 
 export default function WaterLabels() {
@@ -33,13 +43,16 @@ export default function WaterLabels() {
         const elements = useRef(new Map<string, HTMLDivElement>());
         /** text sizes (offsetWidth is 0 while display:none) */
         const textSizes = useRef(new Map<string, { w: number; h: number }>());
+        const freeze = useRef(new PlacementFreeze());
 
         const update = useCallback(() => {
                 if (!map) return;
+                if (freeze.current.apply(map, "water")) return;
                 clearOwnLabels("water");
                 const width = map.getCanvas().clientWidth;
                 const height = map.getCanvas().clientHeight;
                 const margin = 80;
+                const shownEntries: Parameters<PlacementFreeze["record"]>[0] = [];
                 for (const label of waterLabels) {
                         const element = elements.current.get(label.id);
                         if (!element) continue;
@@ -73,7 +86,16 @@ export default function WaterLabels() {
                                         ),
                                 );
                         element.style.display = onScreen && free ? "" : "none";
-                        element.style.transform = `translate(-50%, -50%) translate(${point.x}px, ${point.y}px)`;
+                        element.style.transform = `translate(-50%, -50%) translate3d(${point.x}px, ${point.y}px, 0)`;
+                        if (onScreen && free)
+                                shownEntries.push({
+                                        element,
+                                        anchor: [label.lng, label.lat],
+                                        dx: 0,
+                                        dy: 0,
+                                        w: size.w,
+                                        h: size.h,
+                                });
                         // publish for the cross-layer collision registry
                         // (park and street labels yield to water captions)
                         if (onScreen && free)
@@ -84,6 +106,7 @@ export default function WaterLabels() {
                                         y2: point.y + size.h / 2,
                                 });
                 }
+                freeze.current.record(shownEntries);
         }, [map]);
 
         // seed text sizes before the first update hides elements
@@ -100,6 +123,7 @@ export default function WaterLabels() {
                 let alive = true;
                 document.fonts?.ready.then(() => {
                         if (!alive) return;
+                        textSizes.current.clear();
                         for (const [id, element] of elements.current) {
                                 const was = element.style.display;
                                 element.style.display = "";

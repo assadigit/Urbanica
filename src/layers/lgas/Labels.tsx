@@ -47,6 +47,7 @@ import {
 	clearOwnLabels,
 	labelsOf,
 	placeLabel,
+	PlacementFreeze,
 	useOverlayUpdate,
 	LANDMARKS_OWNER,
 } from "../../map/overlay";
@@ -108,9 +109,11 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 	const elements = useRef(new Map<string, HTMLDivElement>());
 	/** measured text sizes (offsetWidth is 0 while display:none) */
 	const textSizes = useRef(new Map<string, { w: number; h: number }>());
+	const freeze = useRef(new PlacementFreeze());
 
 	const update = useCallback(() => {
 		if (!map) return;
+		if (freeze.current.apply(map, LGA_LABELS_OWNER)) return;
 		// reclaim this layer's rectangles before placing this frame
 		clearOwnLabels(LGA_LABELS_OWNER);
 		const width = map.getCanvas().clientWidth;
@@ -120,6 +123,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 		const allowed = councilLabelsAllowed(band);
 		if (!allowed && !selectedLgaId) {
 			for (const element of elements.current.values()) hide(element);
+			freeze.current.record([]);
 			return;
 		}
 		const emphasis = councilEmphasis(zoom);
@@ -141,6 +145,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 			element: HTMLDivElement;
 			/** the council's interior anchor on screen (the leader line's start) */
 			anchor: { x: number; y: number };
+			geoAnchor: [number, number];
 			candidate: Candidate<string>;
 		}[] = [];
 		const skipped: HTMLDivElement[] = [];
@@ -183,6 +188,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 				name: label.name,
 				element,
 				anchor: point,
+				geoAnchor: label.anchor,
 				candidate: {
 					key: label.id,
 					priority: isSelected ? Number.MAX_SAFE_INTEGER : box.width * box.height,
@@ -197,6 +203,21 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 			blocked,
 		);
 
+		freeze.current.record(
+			entries.flatMap((entry) => {
+				const slot = placed.get(entry.id);
+				return slot
+					? [{
+							element: entry.element,
+							anchor: entry.geoAnchor,
+							dx: slot.point.x - entry.anchor.x,
+							dy: slot.point.y - entry.anchor.y,
+							w: slot.rect.x2 - slot.rect.x1,
+							h: slot.rect.y2 - slot.rect.y1,
+						}]
+					: [];
+			}),
+		);
 		// pass 3 — one write per element (31 elements: no write cache needed)
 		for (const element of skipped) hide(element);
 		for (const entry of entries) {
@@ -207,7 +228,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 				continue;
 			}
 			element.style.display = "";
-			element.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
+			element.style.transform = `translate(-50%, -50%) translate3d(${slot.point.x}px, ${slot.point.y}px, 0)`;
 			const isSelected = entry.id === selectedLgaId;
 			element.style.opacity = isSelected ? "1" : opacity;
 			element.classList.toggle("is-dim", dim && !isSelected);
@@ -240,6 +261,7 @@ export default function LgaLabels({ lgas }: { lgas: FeatureCollection }) {
 		let alive = true;
 		document.fonts?.ready.then(() => {
 			if (!alive) return;
+			textSizes.current.clear();
 			const hidden: HTMLDivElement[] = [];
 			for (const [id, element] of elements.current) {
 				if (element.style.display === "none") {

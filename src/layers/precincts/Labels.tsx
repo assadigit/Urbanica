@@ -20,6 +20,7 @@ import {
 	clearOwnLabels,
 	labelFrame,
 	placeLabel,
+	PlacementFreeze,
 	useOverlayUpdate,
 } from "../../map/overlay";
 import { zoomBand } from "../../map/zoomBands";
@@ -37,18 +38,21 @@ export default function PrecinctLabels({
 	const labels = useMemo(() => toPrecinctLabels(precincts), [precincts]);
 	const elements = useRef(new Map<string, HTMLDivElement>());
 	const textSizes = useRef(new Map<string, { w: number; h: number }>());
+	const freeze = useRef(new PlacementFreeze());
 
 	const update = useCallback(() => {
 		if (!map) return;
+		if (freeze.current.apply(map, PRECINCT_LABELS_OWNER)) return;
 		clearOwnLabels(PRECINCT_LABELS_OWNER);
 		const width = map.getCanvas().clientWidth;
 		const height = map.getCanvas().clientHeight;
 		if (zoomBand(map.getZoom()) !== "detail") {
 			for (const element of elements.current.values())
 				if (element.style.display !== "none") element.style.display = "none";
+			freeze.current.record([]);
 			return;
 		}
-		const candidates: { id: string; element: HTMLDivElement; candidate: Candidate<string> }[] = [];
+		const candidates: { id: string; element: HTMLDivElement; anchor: [number, number]; projected: { x: number; y: number }; candidate: Candidate<string> }[] = [];
 		const skipped: HTMLDivElement[] = [];
 		for (const label of labels) {
 			const element = elements.current.get(label.id);
@@ -75,12 +79,29 @@ export default function PrecinctLabels({
 			candidates.push({
 				id: label.id,
 				element,
+				anchor: label.anchor,
+				projected: point,
 				candidate: { key: label.id, priority: -label.order, slots },
 			});
 		}
 		const placed = placeGreedy(
 			candidates.map((entry) => entry.candidate),
 			labelFrame(PRECINCT_LABELS_OWNER),
+		);
+		freeze.current.record(
+			candidates.flatMap((entry) => {
+				const slot = placed.get(entry.id);
+				return slot
+					? [{
+							element: entry.element,
+							anchor: entry.anchor,
+							dx: slot.point.x - entry.projected.x,
+							dy: slot.point.y - entry.projected.y,
+							w: slot.rect.x2 - slot.rect.x1,
+							h: slot.rect.y2 - slot.rect.y1,
+						}]
+					: [];
+			}),
 		);
 		for (const element of skipped) element.style.display = "none";
 		for (const entry of candidates) {
@@ -91,7 +112,7 @@ export default function PrecinctLabels({
 				continue;
 			}
 			element.style.display = "";
-			element.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
+			element.style.transform = `translate(-50%, -50%) translate3d(${slot.point.x}px, ${slot.point.y}px, 0)`;
 			placeLabel(PRECINCT_LABELS_OWNER, slot.rect);
 		}
 	}, [map, labels]);

@@ -45,6 +45,7 @@ import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
 import MeasureTools from "../measure/MeasureTools";
 import { useMeasure } from "../measure/store";
+import { isPlacementFrozen } from "./overlay";
 import MapToolkit from "../toolkit/ToolkitBar";
 import { useToolkit } from "../toolkit/store";
 import type { Camera } from "./bounds";
@@ -221,6 +222,12 @@ export default function MapCanvas({
 		// a measure or toolkit tool owns the pointer: no hover, no cursor
 		if (activeTool || toolkitTool) return;
 		lastPointer.current = { x: event.point.x, y: event.point.y };
+		// mid-drag the suburb under the cursor changes every frame;
+		// chasing it bolded/unbolded names in turn and re-rendered the
+		// label layer per frame — names wiggled while dragging (owner
+		// report, 2026-12-31). Hover resumes on release (the next
+		// mousemove) and HoverAtPointer re-queries after flights.
+		if ((event.originalEvent as MouseEvent).buttons > 0) return;
 		const id = suburbIdOf(event);
 		hover(id);
 		setCursor(id);
@@ -265,6 +272,10 @@ export default function MapCanvas({
 			}}
 			onError={() => onError?.()}
 			maxZoom={16}
+			// no symbol crossfade: MapLibre's default 300 ms fade makes
+			// station/street/shopping names blink in and out as collision
+			// decisions change while panning (owner report, 2026-12-31)
+			fadeDuration={0}
 			interactiveLayerIds={[...interactiveLayerIds]}
 			attributionControl={{
 				compact: true,
@@ -367,6 +378,9 @@ function HoverAtPointer({
 	useEffect(() => {
 		if (!map || activeTool || toolkitTool) return;
 		const hoverAtPointer = (): void => {
+			// never chase the cursor mid-drag: hover bolding names in
+			// turn is part of the drag wiggle (owner report, 2026-12-31)
+			if (isPlacementFrozen(map)) return;
 			const point = lastPointer.current;
 			if (!point) return;
 			const feature = map

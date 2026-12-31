@@ -26,6 +26,7 @@ import {
 	headerReservedTop,
 	labelFrame,
 	placeLabel,
+	PlacementFreeze,
 	rectsOverlap,
 	useOverlayUpdate,
 } from "../../map/overlay";
@@ -111,12 +112,14 @@ export default function RegionalLocks({
 		};
 	}, [metro, regional]);
 	const elements = useRef(new Map<string, HTMLDivElement>());
+	const freeze = useRef(new PlacementFreeze());
 	const sizes = useRef(new Map<string, { w: number; h: number }>());
 	const caption = useMemo(() => lockCaption(), []);
 	const ariaLabel = useMemo(() => tRequested("map.lockAriaLabel"), []);
 
 	const update = useCallback(() => {
 		if (!map) return;
+		if (freeze.current.apply(map, LOCK_MARKERS_OWNER)) return;
 		clearOwnLabels(LOCK_MARKERS_OWNER);
 		const width = map.getCanvas().clientWidth;
 		const height = map.getCanvas().clientHeight;
@@ -126,6 +129,7 @@ export default function RegionalLocks({
 		const bottom = phone ? height - PHONE_BOTTOM_RESERVED : height;
 		const left = phone ? 0 : DESKTOP_PANEL_WIDTH;
 		const blocked = labelFrame(LOCK_MARKERS_OWNER);
+		const shownEntries: Parameters<PlacementFreeze["record"]>[0] = [];
 		for (const marker of markers) {
 			const element = elements.current.get(marker.lgaId);
 			if (!element) continue;
@@ -154,13 +158,22 @@ export default function RegionalLocks({
 				continue;
 			}
 			element.style.display = "";
-			element.style.transform = `translate(-50%, -50%) translate(${point.x}px, ${point.y}px)`;
+			element.style.transform = `translate(-50%, -50%) translate3d(${point.x}px, ${point.y}px, 0)`;
+			shownEntries.push({
+				element,
+				anchor: marker.anchor,
+				dx: 0,
+				dy: 0,
+				w: element.offsetWidth,
+				h: element.offsetHeight,
+			});
 			// measured now that it is visible: the published rectangle is exact
 			placeLabel(
 				LOCK_MARKERS_OWNER,
 				rectAround(point.x, point.y, element.offsetWidth, element.offsetHeight),
 			);
 		}
+		freeze.current.record(shownEntries);
 	}, [map, markers]);
 
 	// seed the pill sizes before the first pass hides them (offsetWidth is 0

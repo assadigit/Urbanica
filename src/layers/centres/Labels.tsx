@@ -36,6 +36,7 @@ import {
 	clearOwnLabels,
 	labelsOf,
 	placeLabel,
+	PlacementFreeze,
 	useOverlayUpdate,
 	LANDMARKS_OWNER,
 } from "../../map/overlay";
@@ -95,9 +96,11 @@ export default function CentreLabels({
 	}, [suburbs, selectedId]);
 	const elements = useRef(new Map<string, HTMLDivElement>());
 	const textSizes = useRef(new Map<string, { w: number; h: number }>());
+	const freeze = useRef(new PlacementFreeze());
 
 	const update = useCallback(() => {
 		if (!map) return;
+		if (freeze.current.apply(map, CENTRE_LABELS_OWNER)) return;
 		clearOwnLabels(CENTRE_LABELS_OWNER);
 		const width = map.getCanvas().clientWidth;
 		const height = map.getCanvas().clientHeight;
@@ -129,7 +132,7 @@ export default function CentreLabels({
 			);
 			if (yields) blocked.push(yields);
 		}
-		const candidates: { id: string; element: HTMLDivElement; candidate: Candidate<string> }[] = [];
+		const candidates: { id: string; element: HTMLDivElement; anchor: [number, number]; projected: { x: number; y: number }; candidate: Candidate<string> }[] = [];
 		const skipped: HTMLDivElement[] = [];
 		for (const point of points) {
 			const element = elements.current.get(point.id);
@@ -160,12 +163,29 @@ export default function CentreLabels({
 			candidates.push({
 				id: point.id,
 				element,
+				anchor: [point.lng, point.lat],
+				projected,
 				candidate: { key: point.id, priority: -centrePriority(point), slots },
 			});
 		}
 		const placed = placeGreedy(
 			candidates.map((entry) => entry.candidate),
 			blocked,
+		);
+		freeze.current.record(
+			candidates.flatMap((entry) => {
+				const slot = placed.get(entry.id);
+				return slot
+					? [{
+							element: entry.element,
+							anchor: entry.anchor,
+							dx: slot.point.x - entry.projected.x,
+							dy: slot.point.y - entry.projected.y,
+							w: slot.rect.x2 - slot.rect.x1,
+							h: slot.rect.y2 - slot.rect.y1,
+						}]
+					: [];
+			}),
 		);
 		for (const element of skipped) element.style.display = "none";
 		for (const entry of candidates) {
@@ -176,7 +196,7 @@ export default function CentreLabels({
 				continue;
 			}
 			element.style.display = "";
-			element.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
+			element.style.transform = `translate(-50%, -50%) translate3d(${slot.point.x}px, ${slot.point.y}px, 0)`;
 			placeLabel(CENTRE_LABELS_OWNER, slot.rect);
 		}
 	}, [map, points, selectedAnchor]);
@@ -207,6 +227,7 @@ export default function CentreLabels({
 		let alive = true;
 		document.fonts?.ready.then(() => {
 			if (!alive) return;
+			textSizes.current.clear();
 			const hidden: HTMLDivElement[] = [];
 			for (const [id, element] of elements.current) {
 				if (element.style.display === "none") {

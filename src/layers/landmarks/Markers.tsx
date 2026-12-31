@@ -50,7 +50,7 @@ import {
 } from "../../features/landmarks";
 import { t } from "../../i18n";
 import { placeGreedy, rectAround, rectInsideViewport, type Candidate } from "../../map/labelPlacement";
-import { clearOwnLabels, LANDMARKS_OWNER, labelsOf, placeLabel, useOverlayUpdate } from "../../map/overlay";
+import { clearOwnLabels, LANDMARKS_OWNER, labelsOf, placeLabel, PlacementFreeze, useOverlayUpdate } from "../../map/overlay";
 import { MARKERS_OWNER } from "../lgas/Labels";
 import { suburbNameRects } from "../suburbs/Labels";
 
@@ -92,12 +92,26 @@ export default function LandmarkMarkers({
 	   markers becoming visible inside it animate once, staggered. */
 	const enterArmedUntil = useRef(0);
 	const wasVisible = useRef(new Set<string>());
+	const freeze = useRef(new PlacementFreeze());
 	const armEntrance = useCallback((ms: number) => {
 		enterArmedUntil.current = Math.max(enterArmedUntil.current, performance.now() + ms);
 	}, []);
 
 	const update = useCallback(() => {
 		if (!map) return;
+		// panning at constant zoom: shown illustrations (and their name
+		// labels) translate with their points; the visible set does not
+		// churn mid-drag (see PlacementFreeze in src/map/overlay.ts)
+		if (
+			overlayOn &&
+			freeze.current.apply(map, LANDMARKS_OWNER, (element, x, y) => {
+				const button = element as HTMLButtonElement;
+				button.style.visibility = "visible";
+				button.dataset.visible = "true";
+				button.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0)`;
+			})
+		)
+			return;
 		clearOwnLabels(LANDMARKS_OWNER);
 		const zoom = map.getZoom();
 		const nextTier = tierForZoom(zoom);
@@ -117,6 +131,7 @@ export default function LandmarkMarkers({
 		};
 		if (!overlayOn) {
 			for (const element of elements.current.values()) hide(element);
+			freeze.current.record([]);
 			return;
 		}
 		const width = map.getCanvas().clientWidth;
@@ -206,7 +221,7 @@ export default function LandmarkMarkers({
 			wasVisible.current.add(entry.landmark.id);
 			entry.element.style.visibility = "visible";
 			entry.element.dataset.visible = "true";
-			entry.element.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
+			entry.element.style.transform = `translate(-50%, -50%) translate3d(${slot.point.x}px, ${slot.point.y}px, 0)`;
 			if (newlyVisible && performance.now() < enterArmedUntil.current) {
 				entry.element.style.setProperty("--u-landmark-enter-delay", `${Math.min(stagger * 45, 315)}ms`);
 				stagger += 1;
@@ -217,6 +232,21 @@ export default function LandmarkMarkers({
 			}
 			placeLabel(LANDMARKS_OWNER, slot.rect);
 		}
+		freeze.current.record(
+			candidates.flatMap((entry) => {
+				const slot = placed.get(entry.landmark.id);
+				return slot
+					? [{
+							element: entry.element,
+							anchor: [entry.landmark.lng, entry.landmark.lat] as [number, number],
+							dx: 0,
+							dy: 0,
+							w: slot.rect.x2 - slot.rect.x1,
+							h: slot.rect.y2 - slot.rect.y1,
+						}]
+					: [];
+			}),
+		);
 	}, [map, landmarks, overlayOn, openId, suburbs, armEntrance]);
 
 	useOverlayUpdate(map, update);
