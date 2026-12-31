@@ -643,3 +643,39 @@ All nine required gates exist, pass on the release candidate, and carry delibera
 **Decision: a next session IS required** — the post-main-merge verification (item 2) and the REQUEST follow-ups remain, contingent on the merges. The ready-to-paste prompt is in the Session-4 record above.
 
 **Preservation verdict: PRESERVED — SAFE TO CLOSE.** The audited session's work is on the remote, carried by open PR #81, intact in the evolved tree; nothing of value existed only in the recycled sandbox.
+
+---
+
+## Finalization audit — 2026-12-31 (the Session-5 close-out)
+
+**Audited session:** Session 5 (2026-12-30) — the post-merge status request, the PR-state gate, and the red-matrix diagnosis and fix. Audit performed after the sandbox was recycled (the session's local clone no longer exists — every claim below is verified against the GitHub remote).
+
+### Preservation verification (remote evidence, not push-output trust)
+
+| Check | Evidence |
+|---|---|
+| The remote branch exists and carries the session | `origin/agent/e-qa` = `948539a3` (2026-12-30): `4fc6730f` (the two e2e fixes), `9dd8b19e` (the Session-5 record), `948539a3` (the PR-blocker note) — all reachable, all verified |
+| The verification numbers are recorded | The Session-5 record §5 (this file): the 119/1/10 diagnosis run, the 2/2 targeted rerun, **120 passed / 0 failed / 10 skipped** full Chromium matrix, lint 269/0, unit 1194/2, build green, lane-check exit 0 |
+| Nothing unpreserved in the sandbox | The recycled sandbox held only the verification clone and `/tmp` run logs; every number that matters is in the committed record |
+| The PR blocker stands | No PR was ever opened from `agent/e-qa` after #98 — both tokens the session had answer `POST /pulls` with 404 (missing pull-requests write). The compare link was reported for a one-click open; nobody used it |
+
+### What happened after the session (continuation sessions, verified on the remote)
+
+- **PR #61 merged 2026-12-30T07:01:27Z** (merge commit `475974c2`) — Round 3 is in main; `9e97b2cb` and PR #81's content are ancestors of main (verified with `git merge-base --is-ancestor`).
+- The import crash that kept #61 red was fixed on main **independently** by `ac8452f8` ("restore the helpers re-exports and dom.mjs detail samplers lost in the release merges") — equivalent intent to `4fc6730f`.
+- Casualty 2 resolved the other way: main's `ScopeCard.tsx` keeps the **"Map key"** legend label (`scope.legendLabel`), and main's `map-ui.e2e.ts` uses `/Map key/` in four places.
+- **Consequence: `4fc6730f` is superseded** — its crash fix is redundant with `ac8452f8`, and its `map-ui.e2e.ts` locator change is incompatible with main's product resolution. **The branch must not be merged as-is.** Its forward value is the documentation (this record and the Session-5 history).
+
+### The round's status in main (the verification E owed, by the named authority)
+
+Main tip `ccd89c84` (2026-12-31 00:05 UTC), five green main pushes since the merge — the CI main-push run, which E's briefing named as the authority, is green on every one: **quality (lint/test/build/lane check), all six Playwright projects (Chromium/Firefox/WebKit × desktop/phone), the main-content budget gate, and the Cloudflare deploy — all success.** The round is live on `urbanica.workers.dev` (deploy success; this sandbox's DNS cannot resolve `workers.dev`, so the browser spot-check against `docs/qa/manifest.json` is the one verification that cannot run from here).
+
+### Remaining work (E's lane close-out — not new gate work)
+
+1. **The in-main verification record**: run the gates on main's tip locally, refresh `docs/QA-REPORT.md` §3 with the in-main numbers, write the Session-6 record, and the live-site spot-check (from a network that resolves workers.dev).
+2. **Branch disposition (REQUEST, orchestrator — agents cannot force-push)**: `agent/e-qa` @ `948539a3` is superseded; propose the orchestrator either merges only the docs commits into main (cherry-pick `9dd8b19e` + `948539a3` + the Session-6 record onto a fresh `agent/e-qa` based on main) or archives the branch and E re-bases the records on a new tip.
+3. **The tsconfig REQUEST stands** (Session-5 §9): type-check `tests/e2e` in CI — the crash class is invisible to lint/vitest/build.
+
+**Decision: a next session IS required** — the in-main record, the live-site spot-check and the branch disposition remain. The ready-to-paste prompt is in the session report.
+
+**Preservation verdict: PRESERVED — SAFE TO CLOSE.** The session's work is on the remote (`origin/agent/e-qa` `948539a3`), every verification number is in the committed record, and the round itself is merged, green and deployed; nothing of value existed only in the recycled sandbox.
