@@ -8,7 +8,7 @@
 
 ## 1. Mission and non-negotiables
 
-Refactor the existing application into a modular, maintainable and efficient codebase without changing visible appearance, URLs, user-facing behaviour, `data-testid` values, or the `urbanica.overlays.v1` storage key. The only pre-authorized visible markup correction is the nested-list correction specified in A3's brief. No feature work, redesign, dependency additions, scope expansion, or unapproved production changes.
+Refactor the existing application into a modular, maintainable and efficient codebase without changing visible appearance, URLs, user-facing behaviour, `data-testid` values, or the `urbanica.overlays.v1` storage key. The only pre-authorized visible markup correction is the nested-list correction specified in A3's brief. No feature work, redesign, dependency additions, scope expansion, or unapproved production changes. A change to loading order or timing (A1 PR 1, decision D3) and any change to production response headers (the A7 headers rule in §9) are behaviour changes: each needs the owner's written authorisation recorded on the board before its PR is opened, with the §6 budget gate in force.
 
 Preserve all existing product specifications and geographic/data-provenance requirements. Never modify `public/data/`, `public/photos/`, or `content/` unless the owner explicitly changes the freeze in writing. Never delete/skip/weaken tests, lint rules, validation or size budgets. Never use `git add -A`; never commit tokens, secrets or `.env` files.
 
@@ -25,7 +25,7 @@ Each A1–A8 may have at most two direct sub-agents at once. No nested sub-agent
 
 | Agent | Exclusive normal ownership |
 |---|---|
-| A0 | Shared files; `src/core/`; `scripts/ci/lane-check.mjs`; `refactor/**`; cross-folder changes; Wave 2 |
+| A0 | Shared files; `src/core/`; `scripts/ci/lane-check.mjs`; `refactor/**` except the orchestrator-only files named below; cross-folder changes; Wave 2 |
 | A1 | `src/map/`, `src/app/`, `index.html` |
 | A2 | `src/layers/` |
 | A3 | `src/features/`, `src/design/`, `src/i18n/` |
@@ -33,15 +33,17 @@ Each A1–A8 may have at most two direct sub-agents at once. No nested sub-agent
 | A5 | `scripts/data/`, `scripts/context/`, `scripts/media/`, `config/` |
 | A6 | `tests/`, `scripts/e2e/`, `playwright.config.ts` |
 | A7 | `.github/`, `scripts/ci/` except A0-owned `scripts/ci/lane-check.mjs`, `wrangler.jsonc`, `public/_headers` |
-| A8 | `docs/`, `archive/`, legacy agent folders, `visual/`, root documentation and legacy packs |
+| A8 | `docs/`, `archive/`, `visual/`, root documentation and legacy packs; among the legacy agent folders only what decisions D4/D5 in §9 allow |
 | A9 | No application source ownership; reviewer/status only |
 
-**Wave 0 exception:** A0 may touch only the exact quick-win patch files and minimum workflow files needed to establish sprint gates. This is temporary and does not transfer A1/A2/A7 ownership. After Wave 0, normal ownership applies. A0 owns `src/core/` for the entire sprint. Existing CI already runs `node scripts/ci/lane-check.mjs`; A0 extends that file to recognise `refactor/a0-*` through `refactor/a8-*` while preserving every legacy lane map. Do not add a second unwired lane-check script.
+**Per-agent files inside `refactor/**`:** every agent A0–A8 may write its own `refactor/status/a<N>.md`, `refactor/requests/a<N>-*.md` and `refactor/recon/a<N>/` on its own status or implementation branch (ruling R1). `refactor/SPRINT-KIT.md`, `refactor/READY` and `refactor/status/orchestrator.md` are the orchestrator's alone: the kit changes only through an orchestrator PR into `refactor/integration`, READY is created only under ruling R16, and lane-check rejects all three from every `refactor/a<N>-*` branch.
+
+**Wave 0 exception (amended 2026-12-31, decision D2):** A0 may touch only the minimum workflow, script and configuration files needed to establish sprint gates. This is temporary and does not transfer A1/A2/A7 ownership. After Wave 0, normal ownership applies. A0 owns `src/core/` for the entire sprint. Existing CI already runs `node scripts/ci/lane-check.mjs`; A0 extends that file to recognise `refactor/a0-*` through `refactor/a8-*` while preserving every legacy lane map. Do not add a second unwired lane-check script. **No quick-win patch is applied in Wave 0.** `refactor/wave0/quick-win.patch` exists on no branch, and the loading-order change it described is a behaviour-timing change (decisions D2 and D3). It is executed in Wave 1 as A1 PR 1 with behaviour tests and the budget gate in force, landing after or together with A3's deferral of `loadSuburbIndex()` in `src/features/Home.tsx` (the board's routing item T2).
 
 ## 4. Waves and launch
 
 ### Wave 0 — A0 foundation
-The owner seeds `refactor/integration` with the sprint kit and opens the release PR to `main`. A0 verifies this; does not recreate/overwrite it. A0 works on `refactor/a0-<topic>`, applies `refactor/wave0/quick-win.patch` only if it applies cleanly and remains valid, establishes formatting and lane-check behaviour, and submits focused PR(s) into `refactor/integration`. A0 never merges and never creates READY.
+The owner seeds `refactor/integration` with the sprint kit and opens the release PR to `main`. A0 verifies this; does not recreate/overwrite it. A0 works on `refactor/a0-<topic>`, establishes formatting and lane-check behaviour (PR #132) and the budget gate on the release PR (PR #133, merged 2026-12-31), and submits focused PR(s) into `refactor/integration`. No quick-win patch is applied in Wave 0 (decision D2). A0 never merges and never creates READY.
 
 ### Wave 1 — A1–A8 parallel work
 A1–A8 can launch immediately for **read-only reconnaissance and planning only**. Do not create implementation branches, edit source, or open implementation PRs until `refactor/READY` exists remotely on `refactor/integration`. After READY, work in parallel in assigned areas. A9 can inspect plan/baseline read-only now and review PRs as they appear.
@@ -58,6 +60,9 @@ A0 handles circular-import removal, approved cross-folder moves and shared chang
 - PR body: what changed, why behaviour is unchanged, exact commands/results, evidence, requests and limitations.
 - One integration PR merged at a time. GLM-5.4 Max checks ownership, exact current SHA, all required checks, blockers and A9's SHA-specific approval before merging.
 - Any new commit invalidates A9 approval. Missing, skipped, cancelled, queued, running, stale or ambiguous checks are not passed.
+- **Required checks, enumerated (ruling R10):** on every PR — `lint, test, build, lane check`; `Playwright — Chromium at desktop and phone sizes`; `Playwright — WebKit at desktop and phone sizes`; `Playwright — Firefox at desktop and phone sizes`. On the release PR, also `main-content budget (6 s on the Lighthouse mid-range phone profile)`. `deploy to Cloudflare` is never a PR check; the `render` and `claude` App check suites are not gates. A required check that is missing, skipped, cancelled, queued, running or failed has not passed.
+- **Stale checks (ruling R11):** a check run counts only if it is attached to the PR's exact current head SHA, completed with `success`, and the head contains the current `refactor/integration` tip (`git merge-base --is-ancestor <integration-tip> <head>`). When integration advances, the author merges integration into the branch with a merge commit (never rebase), waits for a fresh green run, and obtains a fresh A9 approval.
+- **Review gate (rulings R4 and R8):** every PR into `refactor/integration` needs, on its exact current head, the R10 checks, the orchestrator's ownership and behaviour review, and A9's comment `APPROVED <full-current-head-sha>`. `CHANGES NEEDED` blocks the merge.
 - Use the repository's allowed merge strategy. The release PR remains integration → main and is merged only by the orchestrator after release gates.
 
 ## 6. Existing project checks and baseline
@@ -70,23 +75,60 @@ npm test
 npm run build
 npm run e2e
 ```
-Current CI quality job is named `lint, test, build, lane check` and invokes `npm run lint`, `npm test`, `npm run build`, and `node scripts/ci/lane-check.mjs`. E2E workflow has Chromium, WebKit and Firefox desktop/phone matrix jobs. The `main-content budget (6 s on the Lighthouse mid-range phone profile)` currently runs on pushes to main, not PRs; A0 must assess enabling it on release PRs without weakening it.
+Current CI quality job is named `lint, test, build, lane check` and invokes `npm run lint`, `npm test`, `npm run build`, and `node scripts/ci/lane-check.mjs`. E2E workflow has Chromium, WebKit and Firefox desktop/phone matrix jobs. The `main-content budget (6 s on the Lighthouse mid-range phone profile)` runs on pushes to `main` and — since PR #133 (merged 2026-12-31) — also on the release PR (`refactor/integration` → `main`), where it is a required check (ruling R10); it stays skipped on lane PRs. Same test, profile and 6,000 ms bar.
 
-Historical baseline on main at `7389aeb1b6efc081d31a3ce7e57ab759b09f50ca` (current main at sprint setup): 1,512 tests passed / 2 skipped (historical report); entry JS 429.8 KB gzip, 155.9 KB after proposed Wave 0 quick-win patch; 14,029 built files; historical Cloudflare free limit noted as 20,000. These are planning figures, not freshly reproduced. A0 must measure actual baseline and inspect current Actions runs before declaring gates green. GitHub combined-status endpoint returned no status entries for that SHA; do not assume green from that response.
+Baseline of record (ruling R13) on `main` at `7389aeb1b6efc081d31a3ce7e57ab759b09f50ca`, read from CI run 53021893985 and reproduced by clean local builds (A0, A1, A2, A4, A6, A9): 1,514 tests total — 1,512 passed, 2 skipped, 100 files (`npm test`); entry `index-BYKLZWFf.js` 1,560.61 kB, 429.78 kB gzip (Vite's build line); 14,029 built files, `dist/` 92,501,241 B, 12,472 of them under `dist/data`; main-content budget 5,134 ms of 6,000 ms on the `main` push run (CI job log; 23 runs 4,299–5,221 ms, median 4,716 ms); 328 linted files (Biome 2.6.12); 59 `waitForTimeout` fixed waits in e2e; 29 distinct `data-testid` values and 7 uses of the `urbanica.overlays.v1` key; one value-import cycle (`src/features/KeyCentres.tsx` ↔ `src/features/ScopeCard.tsx`, A3's to remove under ruling R9) and one type-only cycle (`src/layers/detail/index.ts:34` → `src/map/data.ts`); largest sources `src/design/ui.css` 1,880 lines, `src/layers/detail/index.ts` 878, `src/map/style.test.ts` 842, `src/toolkit/ToolkitBar.tsx` 826. The Cloudflare free limit is 20,000 files. Inspect current Actions runs before declaring gates green; the combined-status endpoint returns no entries for these SHAs, so read the check-runs API.
 
 ## 7. Release and completion
 
-Wave 0 release requires all applicable current release PR checks green; A9 approval is not required unless a rule explicitly says otherwise. Waves 1/2 require all checks green, no blocker, and A9 comment exactly `APPROVED <full-current-head-sha>` on the current release PR SHA.
+Every release — the Wave 0 release included — requires all R10 checks green on the release PR's exact current head, no blocker, and A9's comment exactly `APPROVED <full-current-head-sha>` on that head (decision D1: a release PR that carries code needs A9's approval). The Wave 0 release also requires that `refactor/integration` carries the approved Wave 0 PRs (ruling R3).
 
-Before release: refresh PR head SHA, inspect every required check, confirm reviewer approval, merge release PR using merge commit, record merge SHA, wait for deploy workflow, then verify production page loads, map renders, search for `Carlton` works, browser console has no errors when available, and `/data/suburbs.geojson` returns valid GeoJSON. On failure stop releases, notify owner, provide A0 revert prompt with merge SHA; A0 prepares revert PR and never merges it.
+Before release: refresh PR head SHA, inspect every required check, confirm A9's approval, merge the release PR using a merge commit, record the merge SHA. Then wait (ruling R12) for the `main` push runs of **both** `CI` (including `deploy to Cloudflare`) and `E2E` (the three Playwright jobs and the budget job) to succeed, and only then verify production: page loads, map renders, search for `Carlton` works, browser console has no errors when available, and `/data/suburbs.geojson` returns valid GeoJSON. On failure stop releases, notify owner, provide A0 revert prompt with merge SHA; A0 prepares revert PR and never merges it.
 
-After Wave 0 deploy + production verification, orchestrator creates `refactor/READY` on integration. Completion requires all waves released, green checks, production verification, no blockers/requests, and consistent before/after metrics: entry size, test count, largest files, circular imports, built file count. Report 290 MB Git history separately; never rewrite history. Disable monitoring only if a persistent schedule was actually created and verify it is disabled.
+After Wave 0 production verification, the orchestrator creates `refactor/READY` on `refactor/integration` as a single direct commit whose body records the released merge SHA and the verification time (ruling R16) — the one direct push to integration this kit allows; every other integration change goes through a PR. Completion requires all waves released, green checks, production verification, no blockers/requests, and consistent before/after metrics: entry size, test count, largest files, circular imports, built file count. Report 290 MB Git history separately; never rewrite history. Disable monitoring only if a persistent schedule was actually created and verify it is disabled.
 
 ## 8. Requests, status and stop conditions
 
 Out-of-scope work: write `refactor/requests/a<N>-<short-name>.md` with exact path, reason, proposed change and blocker; continue independent work. Keep `refactor/status/a<N>.md` current: Done, In progress, Next, Blocked, open PRs, branch and exact SHAs. Orchestrator board lives on `refactor/o-board`.
 
 Check stalls after 3 hours, accounting for dependencies/reviews. Stop affected work after three identical failures, repeated scope violations, or agents undoing one another. Never claim an unrun test or unverified push. Continue to follow `.agent-workflow/prompts/SESSION_FINALIZATION_PROTOCOL.md` and other applicable preservation rules.
+
+## 9. Sprint amendments — owner decisions and orchestrator rulings (binding)
+
+Recorded 2026-12-31 (UTC). The live record is `refactor/status/orchestrator.md` on `refactor/o-board`; where the board is newer, the board wins.
+
+**Owner decisions D1–D12 (answered 2026-12-31T22:30Z):**
+
+| # | Decision | Answer |
+|---|---|---|
+| D1 | A9 approval on release PRs that carry code | **Required.** `APPROVED <full-head-sha>` on every release PR that carries code, the Wave 0 release included. |
+| D2 | Wave 0 quick-win patch | **Waived from Wave 0.** Executed in Wave 1 as A1 PR 1 with tests and the budget gate in force. |
+| D3 | MapLibre loading-order change | **Authorised for Wave 1**, with PR #133 merged (done) and after or together with A3's `Home.tsx` `loadSuburbIndex()` deferral (routing T2). |
+| D4 | Legacy agent folders A8 may archive | **Zero-reference items only**, into `docs/archive/`. `agents/`, `orchestrator/`, `docs/prompts/`, `.agent-workflow/` and `coordination/` stay frozen for the sprint. The owner may override. |
+| D5 | A8 archive layout; the three root packs | Documents → `docs/archive/`; packs → `archive/packs/` by `git mv`, only after A8 confirms the attractions pack is not in active use and the owner approves that specific move. |
+| D6 | Test-count floor | **Approved.** A0 removes `--passWithNoTests` from `package.json`; A6 adds the floor 1,514 total / 1,512 passed / 2 skipped — it may rise and never falls. |
+| D7 | Visual baseline before READY | **Approved** as a Wave 0 add-on PR by A6, merged before the Wave 0 release: the `docs/UI-UX-LAWS.md` §8 views on all six Playwright projects. |
+| D8 | Deploy waits for all checks | **Approved** — A7's first Wave 1 PR: `deploy` needs quality, the three browser jobs and the budget job. |
+| D9 | Repository security settings | **Applied** by the orchestrator on the owner's authorization: branch protection on `main` and `refactor/integration`, the `diag` workflow disabled. Secret scanning, push protection and Dependabot security updates are the owner's UI checklist. |
+| D10 | Rotate the two GitHub PATs | **Owner, manually, after the Wave 0 release.** |
+| D11 | Type-check gate for `tests/` and `scripts/e2e/` | **Approved** as an A6 PR after its PR 2; the 146 latent errors are fixed without weakening any test. |
+| D12 | Ringwood as sixth test place | **Approved — add Ringwood** to the `detail.e2e.ts` "six test places" gate (A6, Wave 1); documentation corrected to match. |
+
+**Orchestrator rulings R8–R16** (R1–R7 are folded into §2–§5 and §8 above; full text on the board):
+
+- **R8 — Integration-PR gate.** On the exact current head: all R10 checks successful, the orchestrator's ownership and behaviour review, and A9's `APPROVED <full-head-sha>`.
+- **R9 — Import cycles.** The one value-import cycle (`src/features/KeyCentres.tsx` ↔ `src/features/ScopeCard.tsx`) is A3's to remove (A3 PR 3). A0's Wave 2 owns cross-folder cycles and the regression test: value-import cycles fail; type-only cycles are reported, not failing; the value-cycle count is 0 after A3 PR 3 and never rises.
+- **R10 — Required checks, enumerated** (see §5).
+- **R11 — Stale checks defined** (see §5).
+- **R12 — Post-release verification** (see §7).
+- **R13 — Baseline of record** (see §6).
+- **R14 — Pre-READY finalization reports** live on the agent's own status branch under `refactor/recon/a<N>/`; `coordination/reports/` is for sessions that carry an implementation PR.
+- **R15 — Cross-agent requests** are answered once, in the board's routing table (T1–T12); agents do not re-open a session to receive an answer.
+- **R16 — Creating READY** (see §7).
+
+**A7 headers rule (owner ruling, 2026-12-31).** A7's headers PR (`public/_headers`, which does not exist yet) is a production behaviour change, and there is no preview environment. Report-Only first: the CSP ships as `Content-Security-Policy-Report-Only`. Enforcement — an enforcing `Content-Security-Policy` header — comes only in a separate, later PR, and only after both of these hold: (a) the owner has approved enforcement in writing; (b) a preview deployment of the enforcing headers (a Cloudflare preview version, `wrangler versions upload`, that the orchestrator alone publishes) has been verified on the `docs/UI-UX-LAWS.md` §8 views in Chromium, WebKit and Firefox with zero `securitypolicyviolation` events and zero console errors. The owner's approval of the headers PR as a production change is required in any case.
+
+**Follow-up routed, not blocking:** A8's lane-check allow-list in `scripts/ci/lane-check.mjs` (the `a8` lane) still names `agents/` and `orchestrator/`; decision D4 freezes them regardless of that list. A0 tightens the list after READY.
 
 ---
 
@@ -98,11 +140,11 @@ You are the sole chief orchestrator for this sprint. Read `AGENTS.md` and this e
 
 ## A0 — Builder / Wave 0 and Wave 2
 
-You are A0. Read `AGENTS.md`, this kit, and inspect current `main`, `refactor/integration`, CI workflows, `package.json`, `scripts/ci/lane-check.mjs`, and the quick-win patch. Verify integration was seeded and release PR exists; never recreate or overwrite it. Work on `refactor/a0-<topic>`. Own shared files, `src/core/`, lane-check, cross-area requests and Wave 2. Apply quick-win only if cleanly applicable and verified. Biome is already a dependency: add missing npm scripts only, no package install/update. Avoid repo-wide formatting churn; measure the diff first. Extend existing lane-check preserving legacy rules; no duplicate checker. Make minimal workflow edits to add format check and assess budget-on-release-PR. Preserve historical AGENTS guidance and sprint routing. Open focused PR into integration; never merge, never create READY. Run checks and report exact SHAs, test results, metrics, risks and next steps.
+You are A0. Read `AGENTS.md`, this kit, and inspect current `main`, `refactor/integration`, CI workflows, `package.json` and `scripts/ci/lane-check.mjs`. Verify integration was seeded and release PR exists; never recreate or overwrite it. Work on `refactor/a0-<topic>`. Own shared files, `src/core/`, lane-check, cross-area requests and Wave 2. No quick-win patch is applied (decision D2, §9). Biome is already a dependency: add missing npm scripts only, no package install/update. Avoid repo-wide formatting churn; measure the diff first. Extend existing lane-check preserving legacy rules; no duplicate checker. Make minimal workflow edits to add format check and assess budget-on-release-PR. Preserve historical AGENTS guidance and sprint routing. Open focused PR into integration; never merge, never create READY. Run checks and report exact SHAs, test results, metrics, risks and next steps.
 
 ## A1 — Map engine and loading
 
-Own `src/map/`, `src/app/`, `index.html`; A0 owns `src/core/`. Read the brief in the kit. Before READY: read-only inventory of largest modules, dependency graph, import cycles, public exports, map boot sequence, lazy-load boundaries and current behavior tests; propose split plan and risks only. After READY: preserve map appearance, URLs, map interactions and phased loading. Keep MapLibre out of initial load where feasible; investigate Zod entry weight without weakening validation; split map modules by responsibility, keep stable exports or coordinate requests. Add/preserve behavior tests first. Branch `refactor/a1-<topic>`; PR to integration; update status; report before/after entry measurements.
+Own `src/map/`, `src/app/`, `index.html`; A0 owns `src/core/`. Read the brief in the kit. Before READY: read-only inventory of largest modules, dependency graph, import cycles, public exports, map boot sequence, lazy-load boundaries and current behavior tests; propose split plan and risks only. After READY: preserve map appearance, URLs, map interactions and phased loading. Keep MapLibre out of initial load where feasible; investigate Zod entry weight without weakening validation; split map modules by responsibility, keep stable exports or coordinate requests. Add/preserve behavior tests first. Branch `refactor/a1-<topic>`; PR to integration; update status; report before/after entry measurements. After READY, A1 PR 1 is the MapLibre loading-order change waived from Wave 0 (decisions D2 and D3): it lands after or together with A3's deferral of `loadSuburbIndex()` in `src/features/Home.tsx` (routing T2), with behaviour tests and the budget gate in force.
 
 ## A2 — Map layers
 
@@ -122,19 +164,19 @@ Own `scripts/data/`, `scripts/context/`, `scripts/media/`, `config/`. Before REA
 
 ## A6 — Tests and browser automation
 
-Own `tests/`, `scripts/e2e/`, `playwright.config.ts`; tests colocated under src stay with area owner. Before READY: read-only inventory test helpers, slow/flaky tests, fixed waits, config, coverage and existing CI. After READY: modularize tests, replace fixed waits with condition waits, investigate Vitest isolate:false only experimentally and keep only after ten consecutive successful runs. Never delete tests/reduce assertions/lower coverage; test count must not fall without owner approval. Branch `refactor/a6-<topic>`; PR to integration.
+Own `tests/`, `scripts/e2e/`, `playwright.config.ts`; tests colocated under src stay with area owner. Before READY: read-only inventory test helpers, slow/flaky tests, fixed waits, config, coverage and existing CI. After READY: modularize tests, replace fixed waits with condition waits, investigate Vitest isolate:false only experimentally and keep only after ten consecutive successful runs. Never delete tests/reduce assertions/lower coverage; test count must not fall without owner approval. After READY: A0 removes `--passWithNoTests` from `package.json` and A6 adds a floor assertion of 1,514 total / 1,512 passed / 2 skipped that may rise and never falls (decision D6); a type-check gate for `tests/` and `scripts/e2e/` follows A6's PR 2, with the 146 latent errors fixed and no test weakened (D11); Ringwood is added as the sixth test place of the `detail.e2e.ts` "six test places" gate and the documentation corrected to match (D12). Branch `refactor/a6-<topic>`; PR to integration.
 
 ## A7 — CI/CD and security
 
-Own `.github/`, `scripts/ci/` except A0-owned `scripts/ci/lane-check.mjs`, `wrangler.jsonc`, `public/_headers`. Before READY: read-only audit workflow dependencies, permissions, action pinning, secret exposure, cache headers and build limits. After READY: make deploy depend on all quality/browser checks, consolidate setup, least privilege, pin actions, safe headers and cache policy. Do not print/move/commit secrets. Request lane-check changes from A0. Branch `refactor/a7-<topic>`; PR to integration.
+Own `.github/`, `scripts/ci/` except A0-owned `scripts/ci/lane-check.mjs`, `wrangler.jsonc`, `public/_headers`. Before READY: read-only audit workflow dependencies, permissions, action pinning, secret exposure, cache headers and build limits. After READY: make deploy depend on all quality/browser checks (decision D8: quality, the three browser jobs and the budget job), consolidate setup, least privilege, pin actions, cache policy, and response headers under the A7 headers rule in §9 — `Content-Security-Policy-Report-Only` first; an enforcing CSP only after the owner approves it in writing and a preview deployment has been verified. Do not print/move/commit secrets. Request lane-check changes from A0. Branch `refactor/a7-<topic>`; PR to integration.
 
 ## A8 — Documentation and repository hygiene
 
-Own `docs/`, `archive/`, legacy agent folders, `visual/`, root documentation and legacy packs; coordinate README with A0 when shared. Before READY: read-only repository-wide reference search, identify obsolete docs/zips and references/scripts/tests that depend on them. After READY: archive, do not delete; use git mv; preserve contracts including `docs/CONTEXT-SOURCES.md`; record old/new path map and caller updates; create concise architecture docs. Do not move .agent-workflow or coordination until preservation impact is documented and owner-approved. Branch `refactor/a8-<topic>`; PR to integration.
+Own `docs/`, `archive/`, `visual/`, root documentation and legacy packs; coordinate README with A0 when shared. Legacy agent folders: `agents/`, `orchestrator/`, `docs/prompts/`, `.agent-workflow/` and `coordination/` are frozen for the sprint (decision D4); archive only zero-reference items into `docs/archive/`, and move the three root packs to `archive/packs/` by `git mv` only after the owner approves that specific move (D5). Before READY: read-only repository-wide reference search, identify obsolete docs/zips and references/scripts/tests that depend on them. After READY: archive, do not delete; use git mv; preserve contracts including `docs/CONTEXT-SOURCES.md`; record old/new path map and caller updates; create concise architecture docs. Do not move .agent-workflow or coordination until preservation impact is documented and owner-approved. Branch `refactor/a8-<topic>`; PR to integration.
 
 ## A9 — Independent reviewer
 
-No source ownership. Read kit and existing product specifications. Before READY: read-only baseline/plan audit and list contradictions, missing gates, scope overlaps and risky assumptions. After PRs appear: inspect full diff against correct base; verify ownership, behavior preservation, tests, config, frozen files, test IDs, storage keys, imports/cycles, error handling and secrets. Independently run checks where practical; compare CSS/build and phone/desktop screenshots for visual changes. Comment exactly `APPROVED <full-current-head-sha>` or `CHANGES NEEDED` with file/line/evidence. New commit invalidates approval. Never implement or merge.
+No source ownership. Read kit and existing product specifications. Before READY: read-only baseline/plan audit and list contradictions, missing gates, scope overlaps and risky assumptions. After PRs appear: inspect full diff against correct base; verify ownership, behavior preservation, tests, config, frozen files, test IDs, storage keys, imports/cycles, error handling and secrets. Independently run checks where practical; compare CSS/build and phone/desktop screenshots against the visual baseline captured before READY (decision D7) for visual changes. Comment exactly `APPROVED <full-current-head-sha>` or `CHANGES NEEDED` with file/line/evidence. New commit invalidates approval. Never implement or merge.
 
 ## Direct sub-agent prompt template (A1–A8 only)
 
