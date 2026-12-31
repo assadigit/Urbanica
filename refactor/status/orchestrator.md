@@ -34,7 +34,7 @@ Current integration HEAD at board creation: `f43580f164d2f78e9f4de6cb45bab2b016f
 | A9 | Read-only plan/baseline review allowed | — | Audit plan and wait for PRs to review |
 
 ## Current blockers / cautions
-- PR #131 is open and not yet merged; no checks or approval have been verified for its current head.
+- PR #131 is open and not yet merged. At the first check inspection, the quality job and three browser jobs were still running; the budget job was skipped because the current workflow runs it only on main pushes. Recheck all checks on the exact current head before merge.
 - The current GitHub combined-status endpoint returned no status entries for the baseline SHA; inspect Actions runs/checks directly.
 - Historical test and bundle figures in the plan are not freshly reproduced; A0 must measure them.
 - A1–A8 must not create implementation branches or edit source until the remote READY marker exists.
