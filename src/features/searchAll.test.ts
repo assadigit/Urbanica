@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { Landmark } from "./landmarks";
 import type { SearchIndex, SearchIndexEntry } from "./searchIndex";
 import { searchAll } from "./searchAll";
 import type { SuburbMeta } from "./suburbs";
@@ -40,7 +41,7 @@ const suburbs: SuburbMeta[] = [
 ];
 
 const names = (hits: ReturnType<typeof searchAll>["hits"]): string[] =>
-	hits.map((hit) => (hit.type === "suburb" ? hit.meta.name : hit.place.name));
+	hits.map((hit) => (hit.type === "suburb" ? hit.meta.name : hit.type === "landmark" ? hit.landmark.name : hit.place.name));
 
 describe("searchAll", () => {
 	it("lists every suburb, uncapped, for an empty or whitespace query (the keyboard list)", () => {
@@ -126,5 +127,151 @@ describe("searchAll", () => {
 		const results = searchAll(suburbs, index, "nowhere");
 		expect(results.hits).toEqual([]);
 		expect(results.total).toBe(0);
+	});
+});
+
+/* ---- the curated landmarks (public/data/landmarks.json) ---- */
+
+const landmark = (overrides: Partial<Landmark>): Landmark => ({
+	id: "melbourne-cricket-ground",
+	name: "Melbourne Cricket Ground (MCG)",
+	shortLabel: "MCG",
+	aliases: ["the 'G"],
+	category: "stadium",
+	lat: -37.819909,
+	lng: 144.983225,
+	suburbId: "east-melbourne",
+	suburbName: "East Melbourne",
+	postcode: "3002",
+	address: "Brunton Avenue, East Melbourne VIC 3002",
+	scope: "metropolitan",
+	priority: 95,
+	minZoom: 0,
+	image: "/landmarks/melbourne-cricket-ground.webp",
+	paragraph: "A paragraph.",
+	paragraphSource: "https://www.mcg.org.au/about",
+	coordinateSource: "https://www.openstreetmap.org/way/210337258",
+	sourceDate: "2026-12-30",
+	status: "draft",
+	...overrides,
+});
+
+const landmarks: Landmark[] = [
+	landmark({}),
+	landmark({
+		id: "federation-square",
+		name: "Federation Square",
+		shortLabel: "Fed Square",
+		aliases: [],
+		suburbId: "melbourne",
+		suburbName: "Melbourne",
+		postcode: "3000",
+		image: "/landmarks/federation-square.webp",
+	}),
+	landmark({
+		id: "melbourne-skydeck",
+		name: "Melbourne Skydeck (Eureka Skydeck)",
+		shortLabel: "Skydeck",
+		aliases: ["Eureka Skydeck", "Eureka Tower", "Eureka"],
+		suburbId: "southbank",
+		suburbName: "Southbank",
+		postcode: "3006",
+		image: "/landmarks/melbourne-skydeck.webp",
+	}),
+	landmark({
+		id: "melbourne-museum",
+		name: "Melbourne Museum",
+		shortLabel: "Melbourne Museum",
+		aliases: [],
+		suburbId: "carlton",
+		suburbName: "Carlton",
+		postcode: "3053",
+		image: "/landmarks/melbourne-museum.webp",
+	}),
+	/* a regional record must never be searchable, even if handed in */
+	landmark({
+		id: "yarra-valley",
+		name: "Yarra Valley",
+		shortLabel: "Yarra Valley",
+		aliases: [],
+		scope: "regional",
+		suburbId: null,
+		suburbName: null,
+		postcode: null,
+		paragraph: null,
+		paragraphSource: null,
+		image: "/landmarks/yarra-valley.webp",
+	}),
+];
+
+describe("searchAll with landmarks", () => {
+	it("finds the MCG first for 'mcg' (the short label enters the starts tier)", () => {
+		const results = searchAll(suburbs, index, "mcg", 30, landmarks);
+		expect(names(results.hits)[0]).toBe("Melbourne Cricket Ground (MCG)");
+		expect(results.hits[0].type).toBe("landmark");
+	});
+
+	it("finds landmarks by alias and short label: 'eureka', 'skydeck', 'fed square'", () => {
+		expect(names(searchAll(suburbs, index, "eureka", 30, landmarks).hits)[0]).toBe(
+			"Melbourne Skydeck (Eureka Skydeck)",
+		);
+		expect(names(searchAll(suburbs, index, "skydeck", 30, landmarks).hits)[0]).toBe(
+			"Melbourne Skydeck (Eureka Skydeck)",
+		);
+		expect(names(searchAll(suburbs, index, "fed square", 30, landmarks).hits)[0]).toBe("Federation Square");
+	});
+
+	it("still ranks the Carlton suburb first for 'carlton'", () => {
+		const results = searchAll(suburbs, index, "carlton", 30, landmarks);
+		expect(names(results.hits)[0]).toBe("Carlton");
+		expect(results.hits[0].type).toBe("suburb");
+		expect(names(results.hits)[1]).toBe("Carlton North");
+		/* the museum sits in Carlton but its name does not match, so it
+		   never crowds the suburb results */
+		expect(names(results.hits)).not.toContain("Melbourne Museum");
+	});
+
+	it("ranks a landmark just after suburbs and before stations in a tier", () => {
+		const withStation: SearchIndex = {
+			...index,
+			entries: [...index.entries, entry("Melbourne Central", "station", 1)],
+		};
+		const melbourneSuburbs: SuburbMeta[] = [{ suburbId: "melbourne", name: "Melbourne", inner: true }];
+		const results = searchAll(melbourneSuburbs, withStation, "melbourne", 30, landmarks);
+		expect(names(results.hits)[0]).toBe("Melbourne");
+		expect(results.hits[0].type).toBe("suburb");
+		/* the landmarks whose names start with the query follow, before
+		   the station of the same tier */
+		const stationAt = names(results.hits).indexOf("Melbourne Central");
+		expect(stationAt).toBeGreaterThan(1);
+		expect(names(results.hits).slice(1, stationAt)).toContain("Melbourne Museum");
+	});
+
+	it("suppresses the search-index twin of a curated landmark", () => {
+		const withTwin: SearchIndex = {
+			kinds: [...KINDS, "stadium"],
+			near: index.near,
+			streets: index.streets,
+			entries: [
+				["Melbourne Cricket Ground", KINDS.length, 144.98, -37.82, 0],
+				["Federation Square", 0, 144.97, -37.81, 0],
+			],
+		};
+		const results = searchAll(suburbs, withTwin, "melbourne cricket", 30, landmarks);
+		expect(names(results.hits)).toEqual(["Melbourne Cricket Ground (MCG)"]);
+		expect(results.total).toBe(1);
+		const fed = searchAll(suburbs, withTwin, "federation", 30, landmarks);
+		expect(names(fed.hits)).toEqual(["Federation Square"]);
+		expect(fed.hits[0].type).toBe("landmark");
+	});
+
+	it("never returns a regional landmark", () => {
+		const results = searchAll(suburbs, index, "yarra valley", 30, landmarks);
+		expect(names(results.hits)).not.toContain("Yarra Valley");
+	});
+
+	it("finds landmarks with no search index loaded", () => {
+		const results = searchAll(suburbs, null, "mcg", 30, landmarks);
+		expect(names(results.hits)).toEqual(["Melbourne Cricket Ground (MCG)"]);
 	});
 });

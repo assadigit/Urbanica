@@ -228,4 +228,8 @@ export const DATA = {
   /** the searchable index of every named map feature (orchestrator/CONTRACTS-DETAIL §14),
    * fetched on the first search focus only — never on the opening view */
   searchIndex: "/data/search-index.json",
+  /** the curated Melbourne landmarks (illustrated markers + tap cards);
+   * loaded non-blocking by src/features/landmarks.ts, never on the
+   * opening view's critical path */
+  landmarks: "/data/landmarks.json",
 } as const;

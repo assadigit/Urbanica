@@ -37,6 +37,7 @@ import {
 	labelsOf,
 	placeLabel,
 	useOverlayUpdate,
+	LANDMARKS_OWNER,
 } from "../../map/overlay";
 import { localityLabelsAllowed, zoomBand } from "../../map/zoomBands";
 import { centrePriority, toCentrePoints } from "./index";
@@ -102,6 +103,7 @@ export default function CentreLabels({
 		const height = map.getCanvas().clientHeight;
 		const blocked = [
 			...labelsOf(MARKERS_OWNER),
+			...labelsOf(LANDMARKS_OWNER),
 			...labelsOf(LGA_LABELS_OWNER),
 			...labelsOf(CBD_CALLOUT_OWNER),
 		];

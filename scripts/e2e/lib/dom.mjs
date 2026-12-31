@@ -322,7 +322,7 @@ export function setCanvasOnly(on) {
     style = document.createElement("style");
     style.id = id;
     style.textContent =
-      ".maplibregl-map > :not(.maplibregl-canvas-container) { visibility: hidden !important; }";
+      ".maplibregl-map > :not(.maplibregl-canvas-container), .landmark-markers, .landmark-marker, .landmark-card-overlay, .landmark-card { visibility: hidden !important; }";
     document.head.appendChild(style);
   } else if (!on && style) {
     style.remove();

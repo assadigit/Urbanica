@@ -4,7 +4,7 @@ import { Chevron } from "../design/Chevron";
 import { Icon } from "../design/icons/Icon";
 import type { IconName } from "../design/icons/Icon";
 import { t } from "../i18n";
-import { BusLineSwatch, DotSwatch, LogoTileSwatch, ParkSwatch, RoadSwatch, TransitSwatch } from "./LayerSwatches";
+import { BusLineSwatch, DotSwatch, LandmarkSwatch, LogoTileSwatch, ParkSwatch, RoadSwatch, TransitSwatch } from "./LayerSwatches";
 import { useCompactPanel, usePhoneLayout } from "./useCompactPanel";
 
 /**
@@ -59,7 +59,9 @@ function GroupSwatch({ id }: { id: OverlayId }) {
 		case "shopping":
 			return <DotSwatch size={10} tone="owner" />;
 		case "landmarks":
-			return <DotSwatch size={10} tone="landmark" />;
+			/* the curated illustrations are what the row now shows first;
+			   the detail dots share the same flag */
+			return <LandmarkSwatch />;
 		case "parks":
 			return <ParkSwatch />;
 		case "taxi":

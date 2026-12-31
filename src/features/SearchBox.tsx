@@ -1,7 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { useSelection } from "../core/store";
+import { useOverlays, useSelection } from "../core/store";
 import { Icon } from "../design/icons/Icon";
 import { t } from "../i18n";
+import { flyToLandmark, loadLandmarks, useLandmarks } from "./landmarks";
 import { brandIconUrl, flyToPlace, kindDotColor, kindIconName, loadSearchIndex, type SearchIndex } from "./searchIndex";
 import { searchAll } from "./searchAll";
 import type { SuburbMeta } from "./suburbs";
@@ -41,6 +42,7 @@ const KIND_LABELS: Record<string, () => string> = {
 	hospital: () => t("search.type.hospital"),
 	library: () => t("search.type.library"),
 	stadium: () => t("search.type.stadium"),
+	landmark: () => t("search.type.landmark"),
 	museum: () => t("search.type.museum"),
 	zoo: () => t("search.type.zoo"),
 	monument: () => t("search.type.monument"),
@@ -59,6 +61,10 @@ const kindLabel = (kind: string): string => KIND_LABELS[kind]?.() ?? kind;
 
 export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId: string }) {
 	const select = useSelection((s) => s.select);
+	const setOverlay = useOverlays((s) => s.setOverlay);
+	const landmarks = useLandmarks((s) => s.landmarks);
+	const openLandmark = useLandmarks((s) => s.openLandmark);
+	const closeLandmark = useLandmarks((s) => s.closeLandmark);
 	const [query, setQuery] = useState("");
 	const [open, setOpen] = useState(false);
 	const [active, setActive] = useState(0);
@@ -70,13 +76,17 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 	/** the one load of the search index, requested on first focus or change but never at mount */
 	const requested = useRef<Promise<void> | null>(null);
 	const requestIndex = (): void => {
+		/* The curated landmarks ride along with the first focus: the map
+		   layer usually has them already (one shared load), and a visitor
+		   who unticked Landmarks still finds "MCG" here. */
+		void loadLandmarks();
 		requested.current ??= loadSearchIndex().then((loaded) => {
 			setIndex(loaded);
 			setPlacesSettled(true);
 		});
 	};
 
-	const results = useMemo(() => searchAll(suburbs, index, query), [suburbs, index, query]);
+	const results = useMemo(() => searchAll(suburbs, index, query, 30, landmarks), [suburbs, index, query, landmarks]);
 	const hits = results.hits;
 	const activeIndex = Math.min(active, Math.max(hits.length - 1, 0));
 	const searchingPlaces = !placesSettled && query.trim() !== "";
@@ -94,9 +104,24 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 		const hit = hits[optionIndex];
 		if (hit === undefined) return;
 		if (hit.type === "suburb") {
+			closeLandmark();
 			select(hit.meta.suburbId);
 			setQuery("");
 			setActive(0);
+			setOpen(false);
+			return;
+		}
+		if (hit.type === "landmark") {
+			/* A landmark: clear the suburb selection, make sure the
+			   Landmarks layer is on (the pick must land on a visible
+			   illustration), fly to street zoom and open its card. */
+			select(null);
+			setOverlay("landmarks", true);
+			openLandmark(hit.landmark.id);
+			flyToLandmark(hit.landmark);
+			/* The card is the destination, so the list closes (unlike a
+			   place pick, which keeps it open for the next match) —
+			   otherwise it covers the card on a phone. */
 			setOpen(false);
 			return;
 		}
@@ -179,7 +204,13 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 									// biome-ignore lint/a11y/useFocusableInteractive: ARIA combobox pattern (WAI-ARIA APG): the input owns focus and announces the active option through aria-activedescendant, so options stay out of the tab order.
 									// biome-ignore lint/a11y/useKeyWithClickEvents: the arrow keys and Enter on the search input (onKeyDown above) provide the keyboard path for picking this option.
 									<div
-										key={hit.type === "suburb" ? hit.meta.suburbId : `${hit.place.lng},${hit.place.lat}`}
+										key={
+											hit.type === "suburb"
+												? hit.meta.suburbId
+												: hit.type === "landmark"
+													? `landmark-${hit.landmark.id}`
+													: `${hit.place.lng},${hit.place.lat}`
+										}
 										id={`${listId}-opt-${index}`}
 										role="option"
 										aria-selected={index === activeIndex}
@@ -197,6 +228,34 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 												<span className="u-option-badge">
 													{hit.meta.inner ? t("preview.inner") : t("search.type.suburb")}
 												</span>
+											</>
+										) : hit.type === "landmark" ? (
+											<>
+												{/* The landmark's own illustration in the icon slot, the
+												    full name over its suburb and postcode. */}
+												<span className="u-option-icon" style={{ color: kindDotColor("landmark") }}>
+													<Icon name={kindIconName("landmark")} size="sm" className="u-option-glyph" />
+													<img
+														src={hit.landmark.image}
+														alt=""
+														width={22}
+														height={22}
+														loading="lazy"
+														onError={(event) => {
+															(event.target as HTMLImageElement).style.display = "none";
+														}}
+														onLoad={(event) => {
+															(event.target as HTMLImageElement).classList.add("is-loaded");
+														}}
+													/>
+												</span>
+												<span className="u-option-main">
+													<span className="u-option-name">{hit.landmark.name}</span>
+													<span className="u-option-context">
+														{hit.landmark.suburbName} VIC {hit.landmark.postcode}
+													</span>
+												</span>
+												<span className="u-option-badge">{kindLabel("landmark")}</span>
 											</>
 										) : (
 											<>

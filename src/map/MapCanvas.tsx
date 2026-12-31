@@ -9,7 +9,7 @@
  *
  * Overlay mount order = collision registry order (src/map/overlay.ts):
  * point symbols → CBD callout → council names → centre names → locality
- * names → water → parks → precincts → the sparse "Outside metropolitan
+ * names → landmark illustrations → water → parks → precincts → the sparse "Outside metropolitan
  * Melbourne" lock markers (last: they yield to everything). Street,
  * station, tram-stop, landmark and shopping names are NATIVE MapLibre
  * symbols now (src/layers/detail, src/layers/shopping) — they collide on
@@ -34,6 +34,8 @@ import { loadSeifa, type SeifaData, useSeifaLayer } from "../features/seifa";
 import CbdCallout from "../layers/central-city/Callout";
 import CentreLabels from "../layers/centres/Labels";
 import CentreMarkers from "../layers/centres/Markers";
+import LandmarkCard from "../layers/landmarks/Card";
+import LandmarkMarkers from "../layers/landmarks/Markers";
 import LgaLabels from "../layers/lgas/Labels";
 import ParkLabels from "../layers/parks/Labels";
 import PrecinctLabels from "../layers/precincts/Labels";
@@ -296,6 +298,11 @@ export default function MapCanvas({
 					centralCity={data.centralCity}
 				/>
 			) : null}
+			{/* the curated landmark illustrations run before every name pass
+			    so names yield to them (see LANDMARKS_OWNER in overlay.ts);
+			    the tap card joins no collision pass and rides along. */}
+			<LandmarkMarkers suburbs={data.suburbs} />
+			<LandmarkCard />
 			{/* round 2: the callout precedes the council names so the pill sits
 			    beside its target (REQUEST to amend CONTRACTS §5.3's order) */}
 			{data.centralCity || data.strategicCentres ? (

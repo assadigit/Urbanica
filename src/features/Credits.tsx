@@ -35,6 +35,7 @@ export function Credits({ titled = false, compact = false }: { titled?: boolean;
 							<p>{t("credits.seifa")}</p>
 							<p>{t("credits.landUse")}</p>
 							<p>{t("credits.walkability")}</p>
+						<p>{t("credits.landmarks")}</p>
 						</>
 					)}
 				</div>

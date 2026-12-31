@@ -54,6 +54,12 @@ export const en = {
 	"search.type.canal": "Canal",
 	"search.type.basin": "Basin",
 	"search.type.water": "Water",
+	/* The curated illustrated landmarks (public/data/landmarks.json):
+	   the search badge, the marker's accessible name and the tap card's
+	   close button. Plain wording, headings on one line. */
+	"search.type.landmark": "Landmark",
+	"landmark.show": "Show {name}",
+	"landmark.close": "Close",
 	"preview.inner": "Inner Melbourne",
 	"preview.close": "Clear the selected suburb",
 	"preview.readMore": "Read the full guide",
@@ -176,6 +182,11 @@ export const en = {
 	"legend.walkability.note": "Daily needs within 800 m · Urbanica Walkability 2026",
 	"credits.walkability":
 		"Walkability: Urbanica Walkability 2026, Urbanica's own index from open data — OpenStreetMap destinations and street network (© OpenStreetMap contributors, ODbL, via the Protomaps daily build), Vicmap Features of Interest and DTP GTFS Schedule (© The State of Victoria, Department of Transport and Planning, CC BY 4.0), ABS Census 2021 SA1 population (© Australian Bureau of Statistics, CC BY 4.0). It measures access on foot, not footpath quality or safety.",
+	/* Landmark positions come from OpenStreetMap (each record in
+	   landmarks.json names its OSM feature); the paragraphs cite their
+	   own source on each tap card. */
+	"credits.landmarks":
+		"Landmarks: positions from OpenStreetMap (© OpenStreetMap contributors, ODbL); each landmark's paragraph cites its source on its card",
 	"content.placeholder": "Coming later",
 	"content.draftNote": "Not yet checked",
 	"content.sourceLabel": "Source",

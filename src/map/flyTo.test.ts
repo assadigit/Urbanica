@@ -14,6 +14,8 @@ import {
 	flyToCentreCamera,
 	flyToLgaCamera,
 	flyToTarget,
+	FLY_TO_LANDMARK_EVENT,
+	landmarkCamera,
 	placeCamera,
 } from "./flyTo";
 
@@ -109,6 +111,13 @@ describe("the search-result fly-to (search-index round)", () => {
 
 	it("pins the event name the search box dispatches (searchIndex.ts flyToPlace)", () => {
 		expect(FLY_TO_PLACE_EVENT).toBe("urbanica:fly-to-place");
+	});
+
+	it("centres a landmark at z15.5 — street zoom with room for the illustration and card", () => {
+		const point = { lng: 144.983225, lat: -37.819909 };
+		expect(landmarkCamera(point, view, false).zoom).toBe(15.5);
+		expect(landmarkCamera(point, view, true).zoom).toBe(15.5);
+		expect(FLY_TO_LANDMARK_EVENT).toBe("urbanica:fly-to-landmark");
 	});
 });
 

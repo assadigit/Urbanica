@@ -88,6 +88,15 @@ describe("LayerControl (CONTRACTS-DETAIL §9)", () => {
 		expect(JSON.parse(localStorage.getItem(OVERLAY_STORAGE_KEY) ?? "null").parks).toBe(true);
 	});
 
+	it("the Landmarks row shows a landmark illustration and is on by default", () => {
+		const { container } = render(<LayerControl />);
+		expect(checkbox(container, "landmarks")?.checked).toBe(true);
+		const swatch = container.querySelector('.u-layer-row[data-overlay="landmarks"] img.u-lswatch-landmark');
+		expect(swatch?.getAttribute("src")).toBe("/landmarks/flinders-street-station.webp");
+		/* one Landmarks row only — the illustrations reuse the existing flag */
+		expect(container.querySelectorAll('.u-layer-row[data-overlay="landmarks"]')).toHaveLength(1);
+	});
+
 	it("restores the stored choice on render (per-device persistence)", () => {
 		localStorage.setItem(OVERLAY_STORAGE_KEY, JSON.stringify({ ...defaultOverlays(), landmarks: false }));
 		useOverlays.setState({ overlays: { ...defaultOverlays(), landmarks: false } });

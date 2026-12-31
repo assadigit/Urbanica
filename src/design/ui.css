@@ -446,6 +446,114 @@
 	text-overflow: ellipsis;
 }
 
+/* ---- the landmark tap card (src/layers/landmarks/Card.tsx) ----
+   The illustration on top, the full name, the suburb and postcode,
+   the paragraph and its source. Anchored to the landmark's point and
+   clamped inside the map by the component (the transform is rewritten
+   on every map move); the overlay sits above the name labels, like
+   the search focus. The card scrolls inside itself on short screens
+   rather than covering the map, and never scrolls sideways. */
+
+.landmark-card-overlay {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.landmark-card {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	pointer-events: auto;
+	inline-size: min(300px, calc(100vw - 16px));
+	max-block-size: calc(100dvh - 190px);
+	overflow-x: hidden;
+	overflow-y: auto;
+	display: grid;
+	gap: 4px;
+	padding: 12px 14px 12px;
+	border-radius: var(--u-radius);
+	background: var(--u-panel);
+	border: 1px solid var(--u-divider);
+	box-shadow: var(--u-shadow);
+	will-change: transform;
+	animation: u-focus-card-in 200ms ease-out;
+}
+
+.landmark-card-img {
+	display: block;
+	inline-size: 100%;
+	block-size: 132px;
+	object-fit: contain;
+	border-radius: var(--u-radius-control);
+	background: var(--u-bg);
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.landmark-card-name {
+	margin: 4px 0 0;
+	font-size: var(--u-size-lede);
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--u-text);
+}
+
+.landmark-card-place {
+	margin: 0;
+	font-size: var(--u-size-small);
+	color: var(--u-text-muted);
+}
+
+.landmark-card-text {
+	margin: 4px 0 0;
+	font-size: var(--u-size-small);
+	line-height: 1.55;
+	color: var(--u-text);
+}
+
+.landmark-card-source {
+	margin: 6px 0 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+}
+
+.landmark-card-source a {
+	color: var(--u-accent-ink);
+}
+
+.landmark-card-close {
+	position: absolute;
+	inset-block-start: 6px;
+	inset-inline-end: 6px;
+	inline-size: 44px;
+	block-size: 44px;
+	display: grid;
+	place-items: center;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.92);
+	box-shadow: var(--u-shadow);
+	color: var(--u-text);
+	cursor: pointer;
+}
+
+.landmark-card-close:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+	.landmark-card-img {
+		block-size: 104px;
+	}
+}
+
 /* ---- floating left panel (desktop) ---- */
 
 .u-panel {
@@ -1133,6 +1241,17 @@
 	block-size: 14px;
 	border-radius: 4px;
 	background: var(--u-detail-park-small);
+}
+
+/* The Landmarks row shows one of the map's own illustrations (Flinders
+   Street Station) at legend size — what the row toggles, in miniature.
+   It fits the 44 px row and the 236 px key on one line. */
+.u-lswatch-landmark {
+	display: block;
+	block-size: 26px;
+	inline-size: auto;
+	max-inline-size: 36px;
+	object-fit: contain;
 }
 
 .u-disclosure {
