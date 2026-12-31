@@ -15,8 +15,9 @@ import { execSync } from "node:child_process";
  *    out, so only those closed paths bind it; the orchestrator reviews the
  *    rest of an A0 diff.
  *  - `detailPack`      — the map-detail round lanes, keyed by exact branch name
- *    (orchestrator/OWNERSHIP-MANIFEST-DETAIL.md). A lane may also carry a
- *    `deny` list (Agent E never touches the orchestrator-owned fixture).
+ *    (docs/map-detail-round/map-detail-pack/orchestrator/OWNERSHIP-MANIFEST-DETAIL.md).
+ *    A lane may also carry a `deny` list (Agent E never touches the
+ *    orchestrator-owned fixture).
  *  - `agent/<letter>-*` — the geographic-integrity pack lanes
  *    (orchestrator/OWNERSHIP-MANIFEST.md), matched by letter when no
  *    map-detail branch name matches.
@@ -623,7 +624,7 @@ if (bad.length) {
 		lane.sprintLane !== undefined
 			? "refactor/SPRINT-KIT.md §3"
 			: lane.detailLane
-				? "orchestrator/OWNERSHIP-MANIFEST-DETAIL.md"
+				? "docs/map-detail-round/map-detail-pack/orchestrator/OWNERSHIP-MANIFEST-DETAIL.md"
 				: "orchestrator/OWNERSHIP-MANIFEST.md";
 	console.error(
 		`Agent ${agent} (${head}) may not change (ownership: ${manifest}, base ${base}):\n${bad.join("\n")}`,
