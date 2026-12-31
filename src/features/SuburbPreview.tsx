@@ -6,7 +6,9 @@ import { t, tileLabels } from "../i18n";
 import { SuburbMedia } from "../media/SuburbMedia";
 import { fieldText } from "./fields";
 import { rentView, useRent } from "./rent";
+import { LandUseCharacter } from "./LandUseCharacter";
 import { SocioEconomicProfile } from "./SocioEconomicProfile";
+import { Walkability } from "./Walkability";
 import { FULL_PAGE_IDS, type SuburbMeta } from "./suburbs";
 
 /** Guide line and six tiles for one suburb; used by panel and bottom sheet. */
@@ -48,6 +50,8 @@ export function SuburbPreview({
 				{content.guideLine.status === "draft" && <>{" "}<span className="u-chip">{t("content.draftNote")}</span></>}
 			</p>
 			<SocioEconomicProfile suburbId={meta.suburbId} />
+			<LandUseCharacter suburbId={meta.suburbId} />
+			<Walkability suburbId={meta.suburbId} />
 			<div className="u-tile-grid">
 				{TILES.map((tile) => {
 					if (tile === "affordability" && officialRent !== null) {

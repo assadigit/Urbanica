@@ -78,12 +78,15 @@ export const rectsOverlap = (a: LabelRect, b: LabelRect): boolean =>
  *
  * Priority is the pass order (the registry order in MapCanvas): point
  * markers (centre dots and the CBD anchor — labels never cover a symbol),
- * the central-city callout (round 2: it is the second half of the central-
+ * the curated landmark illustrations (src/layers/landmarks — every name
+ * pass below blocks on their rectangles, so a name moves or hides for an
+ * illustration instead of covering it; they only render from zoom 12.5,
+ * never at the metropolitan overview), the
+ * central-city callout (round 2: it is the second half of the central-
  * city marker — target plus pill — and must sit beside its target, so it
  * now precedes the council names; REQUEST to amend CONTRACTS §5.3), council
- * names (the SPEC's primary overview labels, yielding to nothing else),
- * centre names, locality names (hidden in the overview band, always
- * yielding to the passes above), then water captions, station names, park
+ * names, centre names, locality names (hidden in the overview band,
+ * always yielding to the passes above), then water captions, station names, park
  * names, precinct names and street names — each thinning itself around
  * whatever is already placed. Round 4 exception (the owner's lane-B
  * direction): the centre names also yield to a SELECTED locality's bold
@@ -98,6 +101,19 @@ export const rectsOverlap = (a: LabelRect, b: LabelRect): boolean =>
  * the council-name pass without an import cycle between their components.
  */
 export const CBD_CALLOUT_OWNER = "cbd";
+
+/**
+ * Registry owner of the curated landmark illustrations. Their pass runs
+ * right after the centre markers — before the CBD callout, council,
+ * centre and suburb name passes — so those names yield to (move or hide
+ * for) an illustration instead of the illustration vanishing under a
+ * name. Landmarks render only from zoom 12.5 (never the overview) and
+ * still yield to the
+ * centre marker dots and to higher-priority landmarks, and a name never
+ * overlaps an illustration because every later name pass blocks on these
+ * rectangles.
+ */
+export const LANDMARKS_OWNER = "landmarks";
 
 type PlacedLabel = { owner: string; rect: LabelRect };
 

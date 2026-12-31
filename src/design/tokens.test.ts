@@ -1,0 +1,112 @@
+// @ts-expect-error — no type definitions for "node:fs" in this project (src/design/icons/icons.css.test.ts pattern)
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+/**
+ * The map-detail round's colour tokens (orchestrator/CONTRACTS-DETAIL §7)
+ * as a contract test: every new detail colour exists in tokens.css with the
+ * contract's value, so Agent B's mirror in src/map/theme.ts and the layer
+ * control's swatches cannot silently drift from the committed contract. A
+ * deliberate value change (Agent B's calibration) updates this table with
+ * the contract amendment — never by deleting a row.
+ *
+ * The second describe block closes the loop the other way: every detail
+ * colour Agent B's GL paint reads from src/map/theme.ts must equal the CSS
+ * variable the swatches read, so the legend and the map cannot drift apart
+ * (REQUEST C-1, docs/progress/C-UI-SHELL.md). The table lists the pairs
+ * that exist on both sides; Agent B's Session-2 constants (taxi, shopping,
+ * landmark, road names) extend it when they land — a new detail* constant
+ * in theme.ts gets its row here in the same change as its token.
+ *
+ * Session 3 (2026-12-30) added the Session-2 rows: taxi, landmark (dot and
+ * label), shopping (both dot classes) and the road names — every constant
+ * that has a --u-detail-* twin. The Session-2 constants WITHOUT a twin
+ * (detailTaxiOutline, detailTaxiLabel, detailShoppingLabel,
+ * detailTramStopLabel, and the earlier transitTrainCasing) are REQUESTs,
+ * not rows: no DOM swatch reads them, and the mirror must not invent
+ * variables (see docs/progress/C-UI-SHELL.md session 3, REQUEST C-7).
+ */
+
+const css = readFileSync(new URL("./tokens.css", import.meta.url), "utf8") as string;
+const themeSource = readFileSync(
+	new URL("../map/theme.ts", import.meta.url),
+	"utf8",
+) as string;
+
+const CONTRACT_COLOURS: readonly [token: string, value: string][] = [
+	["--u-detail-freeway-casing", "#d9d4c9"],
+	["--u-detail-arterial-casing", "#dedad2"],
+	["--u-detail-street-casing", "#e3e1dc"],
+	["--u-detail-road-line", "#ffffff"],
+	["--u-detail-lane", "#e8e6e2"],
+	["--u-detail-footpath", "#d8d6d2"],
+	["--u-detail-rail", "#9a968f"],
+	["--u-detail-tram-track", "#c47a5a"],
+	["--u-detail-tram-line", "#00754a"],
+	["--u-detail-bus-line", "#e87722"],
+	["--u-detail-station", "#1d1d1f"],
+	["--u-detail-tram-stop", "#00754a"],
+	["--u-detail-bus-stop", "#e87722"],
+	["--u-detail-taxi", "#f2b705"],
+	["--u-detail-shopping-owner", "#7a3ea1"],
+	["--u-detail-shopping-other", "#b58ac9"],
+	["--u-detail-landmark", "#5b6b7a"],
+	["--u-detail-landmark-label", "#3f4247"],
+	["--u-detail-road-name-major", "#7a7a78"],
+	["--u-detail-road-name-minor", "#8b8b89"],
+	/* Agent B's calibrated small-park green (theme.detailPark), replacing
+	   the contract's "one step lighter than the Vicmap park green" starting
+	   point (#d9edcf) after the fixture screenshots */
+	["--u-detail-park-small", "#d5e9cb"],
+] as const;
+
+describe("detail colour tokens (CONTRACTS-DETAIL §7)", () => {
+	it.each(CONTRACT_COLOURS)("%s is %s", (token, value) => {
+		expect(css).toContain(`${token}: ${value};`);
+	});
+});
+
+describe("the legend swatches mirror Agent B's GL paint (theme.ts)", () => {
+	const token = (name: string): string => {
+		const match = new RegExp(`${name}:\\s*(#[0-9a-f]{6});`).exec(css);
+		if (!match) throw new Error(`${name} is not defined in tokens.css`);
+		return match[1];
+	};
+	const paint = (name: string): string => {
+		const match = new RegExp(`${name}:\\s*"(#[0-9a-f]{6})"`).exec(themeSource);
+		if (!match) throw new Error(`${name} is not defined in src/map/theme.ts`);
+		return match[1];
+	};
+
+	/** theme.ts constant → tokens.css variable (names differ where the
+	 * contract's token vocabulary and B's paint vocabulary diverge). */
+	const MIRROR: readonly [constant: string, cssVariable: string][] = [
+		["detailFreewayCasing", "--u-detail-freeway-casing"],
+		["detailArterialCasing", "--u-detail-arterial-casing"],
+		["detailStreetCasing", "--u-detail-street-casing"],
+		["detailRoadLine", "--u-detail-road-line"],
+		["detailLane", "--u-detail-lane"],
+		["detailFootpath", "--u-detail-footpath"],
+		["detailRail", "--u-detail-rail"],
+		["detailTramTrack", "--u-detail-tram-track"],
+		["detailPark", "--u-detail-park-small"],
+		["detailTramStop", "--u-detail-tram-stop"],
+		["detailBusStop", "--u-detail-bus-stop"],
+		["transitTram", "--u-detail-tram-line"],
+		["transitBus", "--u-detail-bus-line"],
+		/* Agent B's Session-2 constants (session-3 rows): taxi, landmark,
+		   shopping and the road names — each pairs with the session-1 CSS
+		   variable of the same contract §7 value */
+		["detailTaxi", "--u-detail-taxi"],
+		["detailLandmarkDot", "--u-detail-landmark"],
+		["detailLandmarkLabel", "--u-detail-landmark-label"],
+		["detailShoppingOwner", "--u-detail-shopping-owner"],
+		["detailShoppingOther", "--u-detail-shopping-other"],
+		["detailRoadNameMajor", "--u-detail-road-name-major"],
+		["detailRoadNameMinor", "--u-detail-road-name-minor"],
+	] as const;
+
+	it.each(MIRROR)("%s paints what the legend swatch shows", (constant, cssVariable) => {
+		expect(paint(constant)).toBe(token(cssVariable));
+	});
+});

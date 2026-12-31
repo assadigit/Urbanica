@@ -569,3 +569,94 @@
 }
 
 .zoom-button:disabled { opacity:0.38; cursor:default; }
+
+/* ---- curated landmark illustrations (src/layers/landmarks) ----------
+   The picture with its one-line name underneath. The illustration
+   height is set per zoom on the container (--u-landmark-icon-h, about
+   56 px at the overview to 88 px at street zoom); wide cut-outs are
+   capped at twice the height so one panorama cannot own the map.
+   The whole button is the tap target (well over 44 px); hidden
+   markers are visibility:hidden (still measurable, never tappable). */
+
+.landmark-markers {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+	--u-landmark-icon-h: 56px;
+}
+
+.landmark-marker {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1px;
+	margin: 0;
+	padding: 2px 4px;
+	border: 0;
+	background: transparent;
+	pointer-events: auto;
+	cursor: pointer;
+	will-change: transform;
+}
+
+.landmark-marker-img {
+	display: block;
+	height: var(--u-landmark-icon-h);
+	width: auto;
+	max-width: calc(var(--u-landmark-icon-h) * 2);
+	object-fit: contain;
+	filter: drop-shadow(0 2px 3px rgba(29, 47, 78, 0.28));
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+/* Before its zoom tier loads the picture, a same-height stand-in keeps
+   the measured collision box honest without fetching the file. */
+.landmark-marker-img.is-placeholder {
+	width: calc(var(--u-landmark-icon-h) * 1.4);
+	filter: none;
+}
+
+/* One line, always: the short label with a halo so it reads over
+   streets, parks and water alike. */
+.landmark-marker-label {
+	padding: 0 4px;
+	border-radius: 999px;
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	line-height: 1.3;
+	white-space: nowrap;
+	color: var(--u-landmark-label);
+	text-shadow:
+		0 0 3px #ffffff,
+		0 0 6px #ffffff,
+		0 1px 2px #ffffff;
+}
+
+/* The open-card landmark (and hover/focus): the label takes a white
+   pill with an accent ring and the picture lifts — the highlight a
+   search pick flies to. */
+.landmark-marker.is-selected .landmark-marker-label,
+.landmark-marker:hover .landmark-marker-label,
+.landmark-marker:focus-visible .landmark-marker-label {
+	background-color: rgba(255, 255, 255, 0.94);
+	box-shadow: 0 0 0 1.5px var(--u-accent);
+	text-shadow: none;
+}
+
+.landmark-marker.is-selected .landmark-marker-img {
+	filter:
+		drop-shadow(0 0 2px #ffffff)
+		drop-shadow(0 3px 5px rgba(29, 47, 78, 0.4));
+}
+
+.landmark-marker:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: 2px;
+	border-radius: 12px;
+}

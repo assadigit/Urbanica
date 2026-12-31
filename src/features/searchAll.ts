@@ -1,21 +1,38 @@
+import { landmarkMatchTier, landmarkNames, normaliseName, type Landmark } from "./landmarks";
 import { isShoppingKind, placeOf, type SearchIndex, type SearchIndexEntry, type SearchPlace } from "./searchIndex";
 import type { SuburbMeta } from "./suburbs";
 
 /**
  * The ranking behind the search box (pure, unit-tested): one query against
- * the suburb list and the search index at once. Two tiers — the name
- * starts with the query, then the name contains it (a shopping brand can
- * stand in for the name in the contains tier). Within a tier: the hit
- * type (a suburb always first, then the kinds roughly by how often a
- * visitor is looking for them), then the shorter name, then the name
- * itself. `hits` is the first `cap` of that order; `total` is the full
- * match count (the "+n more" footer).
+ * the suburb list, the curated landmarks and the search index at once.
+ * Two tiers — the name starts with the query, then the name contains it
+ * (a shopping brand can stand in for the name in the contains tier).
+ * Within a tier: the hit type (a suburb always first, then the curated
+ * landmarks, then the kinds roughly by how often a visitor is looking
+ * for them), then the shorter name, then the name itself. `hits` is the
+ * first `cap` of that order; `total` is the full match count (the
+ * "+n more" footer).
+ *
+ * Landmarks match on name, short label and aliases ("MCG", "Fed
+ * Square", "Eureka"), an alias entering the starts tier so the short
+ * name people type wins. A search-index entry whose name is one of a
+ * landmark's names is suppressed: the curated landmark (illustration,
+ * paragraph, card) stands in for its OSM twin, never a duplicate row.
  */
 
-export type SearchHit = { type: "suburb"; meta: SuburbMeta } | { type: "place"; place: SearchPlace };
+export type SearchHit =
+	| { type: "suburb"; meta: SuburbMeta }
+	| { type: "landmark"; landmark: Landmark }
+	| { type: "place"; place: SearchPlace };
 
 /** One ranked match while sorting; the hit object is built only for the kept rows. */
-type Row = { rank: number; name: string; suburb: SuburbMeta } | { rank: number; name: string; entry: SearchIndexEntry };
+type Row =
+	| { rank: number; name: string; suburb: SuburbMeta }
+	| { rank: number; name: string; landmark: Landmark }
+	| { rank: number; name: string; entry: SearchIndexEntry };
+
+/** Curated landmarks rank just after suburbs (0) and before stations (1). */
+const LANDMARK_RANK = 0.5;
 
 /**
  * The rank of each kind within a tier: transport stops, then affordable
@@ -35,6 +52,7 @@ const KIND_RANK: Record<string, number> = {
 	hospital: 10,
 	library: 11,
 	stadium: 12,
+	landmark: 12,
 	museum: 13,
 	zoo: 14,
 	monument: 15,
@@ -68,16 +86,18 @@ function namesOf(index: SearchIndex): string[] {
 }
 
 /**
- * Search suburbs and places at once. An empty or whitespace query is the
- * keyboard list alternative: every suburb, uncapped, nothing else. With no
- * index (not loaded yet, missing or malformed) the query runs against the
- * suburbs alone — the previous behaviour.
+ * Search suburbs, landmarks and places at once. An empty or whitespace
+ * query is the keyboard list alternative: every suburb, uncapped,
+ * nothing else. With no index (not loaded yet, missing or malformed)
+ * the query runs against the suburbs and landmarks alone; with no
+ * landmarks loaded, the previous suburbs-and-places behaviour.
  */
 export function searchAll(
 	suburbs: SuburbMeta[] | null,
 	index: SearchIndex | null,
 	query: string,
 	cap = 30,
+	landmarks: readonly Landmark[] = [],
 ): { hits: SearchHit[]; total: number } {
 	const list = suburbs ?? [];
 	const needle = query.trim().toLowerCase();
@@ -95,10 +115,28 @@ export function searchAll(
 		else if (name.includes(needle) || suburb.suburbId.includes(needle))
 			contains.push({ rank: 0, name: suburb.name, suburb });
 	}
+	/* The curated landmarks: name, short label and aliases all match, an
+	   alias in the starts tier ("mcg" finds the MCG first). Regional
+	   records never reach here — the loader drops them — and the scope
+	   check keeps that true for any caller. */
+	const landmarkNameSet = new Set<string>();
+	for (const landmark of landmarks) {
+		if (landmark.scope !== "metropolitan") continue;
+		for (const name of landmarkNames(landmark)) landmarkNameSet.add(name);
+		const tier = landmarkMatchTier(landmark, needle);
+		if (tier === null) continue;
+		const row: Row = { rank: LANDMARK_RANK, name: landmark.name, landmark };
+		if (tier === "starts") starts.push(row);
+		else contains.push(row);
+	}
 	if (index) {
 		const names = namesOf(index);
 		for (let i = 0; i < index.entries.length; i++) {
 			const entry = index.entries[i];
+			/* The curated landmark stands in for its OSM twin: an index
+			   entry named exactly as a landmark (or its short label or an
+			   alias) is the same place, so it never appears twice. */
+			if (landmarkNameSet.has(normaliseName(entry[0]))) continue;
 			const name = names[i];
 			const startsWith = name.startsWith(needle);
 			let matched = startsWith || name.includes(needle);
@@ -121,6 +159,7 @@ export function searchAll(
 		for (const row of tier) {
 			if (hits.length >= cap) break;
 			if ("suburb" in row) hits.push({ type: "suburb", meta: row.suburb });
+			else if ("landmark" in row) hits.push({ type: "landmark", landmark: row.landmark });
 			else if (index !== null) hits.push({ type: "place", place: placeOf(index, row.entry) });
 		}
 	}

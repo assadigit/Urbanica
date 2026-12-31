@@ -1,5 +1,224 @@
 # QA Report — Geographic Integrity & Map Experience pack (Agent E)
 
+## Map-detail round — RELEASED (2026-12-30, Session 5/6): live on https://urbanica.urbanica.workers.dev
+
+**The merge.** PR #61 (integration/map-detail → main) merged at 07:01 UTC, merge commit `475974c2`, by the owner account on the clean, all-green head `0be26a8c` — the full six-project Playwright matrix (Chromium/WebKit/Firefox × desktop/phone), lint, unit (1,196 passed | 2 skipped), build and the lane check all green on that tree. The release carries the four lanes (A #70/#73/#89, B #68/#78/#95, C #69/#74/#92, E #76/#81/#98, plus #99's session record), every main round integrated through the Session-5 prerequisite series (measure tools #97, ABS SEIFA #96/#100, the WebKit attribution fix #90, the sidebar-overflow fix #104, the council-selection finalization (eb2ec947, a direct push to main), the map-interaction records #93, the e2e attribution wait #91), and the owner's Panda Mart mark closing the round's one open decision.
+
+**Live verification (the orchestrator, 30 December 2026, spec Session 6).**
+
+*Data files (curl):* `detail.json`, `transit.json`, `shopping.json` (400 KB), `search-index.json` (2.6 MB), the three transit line files (train 91,689 B, tram 48,237 B, bus 855,635 B), the sprite layout and ten real tiles across the metropolis — every one HTTP 200 with bytes, none falling back to the SPA HTML. One probe note, recorded honestly: one of the ten tile probes (a z15 tile at Footscray's edge) answered 839 B — a real, small near-water tile, not a failure; the same size as the bay tiles at St Kilda and the inner-east edge.
+
+*The six test places (Chromium on the live site, the round's own camera model, the overlay control OPEN in every screen):*
+
+| Place | Rendered detail features | Legend | Console errors |
+|---|---|---|---|
+| CBD (z15) | 1,576 | open, all §9 rows | 0 |
+| Footscray (z15) | 1,345 | open | 0 |
+| St Kilda (z15) | 485 | open | 0 |
+| Box Hill (z15) | 571 | open | 0 |
+| Frankston (z15) | 917 | open | 0 |
+| coastal screen (z15) | 147 — water only | open | 0 |
+
+**Rollback.** `git revert -m 1 475974c2` on `main` — the whole round is one merge away; no data file outside `public/data/` and no external service is involved.
+
+**Follow-up riding the next PR:** the council-selection tint's position (below the locality hover/selection passes, as its own e2e verified on main) is `0052e347` on integration — the release head `0be26a8c` resolved it to the older PR #86 placement during the same-hour race between two parallel merge resolutions. The live effect is sub-visible (a 0.14-opacity tint's stacking order against the hover tint); the correction ships with the next integration merge.
+
+## Map-detail round — orchestrator release sign-off (2026-12-30, Session 4 exit)
+
+**Tree.** `integration/map-detail` carrying the round's four lanes (A #70/#73/#89, B #68/#78/#95, C #69/#74/#92, E #76/#81/#98) plus the orchestrator's release merges: `b70b8e0e` (main's search-everything + PR #86 reconciled with the round), the fixture sprite refresh `768bf51e`, and the Session-5 prerequisite series — `10a868cc` (main's measure-tools #97, ABS SEIFA #96/#100, map-interaction records #93 and the e2e attribution wait #91 integrated; the floating key keeps the round's §9 rows with main's socio-economic group appended beneath them) and `d4efb5eb` (PR #90's WebKit attribution fix riding with the release). PR #99 (Agent A's Session-6 record) and PR #81 (Agent E's Session-4 capture round) are merged. PR #62 is closed unmerged — its content rides in #61.
+
+**The §7 gate table, as verified on this tree:**
+
+| Gate | State | Evidence |
+|---|---|---|
+| Asset budget (§6) | **green** | 12,466 files under `public/data/` (cap 15,000); detail set 12,446 tiles / 42,154,203 B (budget 70 MB); largest file 75,823 B (≤ 1 MB); `search-index.json` 2,609,040 B under its own ≤ 3 MB exception (CONTRACTS-DETAIL §6, release-merge amendment); `shopping.json` 400,093 B (cap 500 KB); `transit/` 996,811 B (cap 3 MB) — the §14 data gates and `tests/assets-budget.test.ts` re-run green in `npm test` |
+| Tile content (§1) | **green** | 12,446 tiles, zooms 14–15, roads/pois/water/landuse layers with the §2 kind sets; the summary pass and street-name/station extraction verified by `scripts/data/data.test.mjs` (34 gates passed) |
+| Transit data (§3) | **green** | 31 train lines with PTV colours (18 metropolitan + 13 V/Line in the metropolis), 24 tram, 540 bus; GTFS Schedule feed of 26 December 2026; lazy at z11 / 12.5 / 14.5 with the bus branch gated on both flags (Agent B's C-5 fix, #95) |
+| Shopping index (§2) | **green** | 1,889 places, exactly 2 owner-pinned (`pinned` boolean, A's REQUEST 1–3 applied; CONTRACTS-DETAIL §2 amended at this merge), the 14-chain brand sprite — all 14 official marks, Panda Mart's owner-supplied (30 December 2026, closing the round's one open owner decision) |
+| Protocol handler (§4) | **green** | `urbanica-tiles` resolves self-hosted tiles; a missing tile is the SPA fallback's empty response, exercised by the fixture's zero-byte coastal tile |
+| Road hierarchy (§7.2) | **green** | freeway > arterial > street > lane casing/fill order, footpaths dashed from z15 — B's layers and the §7.9 captures at every test place |
+| Transit rendering (§7.1) | **green** | train 0.55 / tram 0.6 / bus 0.45 line opacities, V/Line dashed [3, 2], station dots with halo — pinned by the colour windows in E's Session-4 gates |
+| Shops and taxi ranks | **green** | owner-named dot and logo tiles from z14.6 (the `shoppingLogo` classifier windows, 13/13 green on both the stub fixture and the real sprite), class dots, yellow taxi-rank dots from z16 |
+| Coast | **green** | the coastal bay tile paints water only (Session-4 observation (j); the tile `water` layer is the lone allowed painter) |
+| Labels (§7.9, the MD-8 ruling) | **green** | 48 screens, 153 native ink boxes, **0 named-label overlaps, 0 street-name overlaps** — Agent E's re-measurement with `inkPixelsInRect` (#98): the two CBD grazes have no ink pixel inside any DOM label's rectangle |
+| Accessibility | **green** | E's Session-4 keyboard and screen-reader passes on the overlay control (44 px rows, native aria-checked, persistent choices) |
+
+**Orchestrator gates on the release tree:** `npm run lint` 0 errors · `npm test` 80 files, 1194 passed | 2 skipped · `npm run build` exit 0. PR #61's browser matrix (Chromium/WebKit/Firefox × desktop/phone on the final tip) is the round's last machine gate; the WebKit attribution failure that closed PR #99's first matrix is fixed in the base by PR #90 (the `data-map-ready` CSS gate is gone, with `tests/attribution-visibility.test.ts` as the fail-closed pin).
+
+**Signed off: the map-detail round is ready to merge into `main` as PR #61.** Rollback stays the round's merge-commit revert (the whole round is one merge away from `main`).
+
+## Map-detail round — Session 4 (2026-12-30): the release-candidate capture round
+
+**Tree.** `agent/e-qa` = `origin/integration/map-detail` `787caa2a` (Agent A's brand-logo sprite `ca2742b2`, the orchestrator's second main integration `9b9b1d00` — the pre-v1.3 release line resolved in the v1.3 pack's favour — the helpers restored `7d7d2a3f`, the e2e state verified `787caa2a`) merged in, plus this session's commits. PR #81 (agent/e-qa → integration/map-detail), opened by this session with the orchestrator's re-sent token (the prompt's copy was one character short — 92 of 93 — and GitHub answered 401 Bad credentials).
+
+### The PR the round owed
+
+The branch had no pull request (the prior session's token could push but not open PRs). PR #81 is open against `integration/map-detail` and carries the Session-3 commits plus this session's.
+
+### The brand-logo sprite and the shopping-pin gates (Agent A's ca2742b2)
+
+The sprite rebuild changed the pin ink: from zoom 15 the label layer draws the chain's logo icon (14×14 at icon-size 0.7) OVER the class dot, so a chain pin's pixels are now the logo's colours — and the classifier's shopping windows knew only the class-dot colours. Measured with the gates' own camera and sampling path, before/after:
+
+- Real sprite, Costco Ringwood z15: before `roadWhite:116 other:66` — inkOf 0, the gate passing only on its white branch; after the `shoppingLogo` class: `roadWhite:116 shoppingLogo:44` — the pin's own logo red recognized, the primary branch.
+- Committed stub fixture, same patch: `parkGreen` everywhere before; `shoppingLogo:110` after (the stub's bright square sits in the teal window).
+- Market/greengrocer/supermarket (independents, no logo): unchanged `shoppingOther 3–4` / `shoppingOwner 5`.
+
+The nine `shoppingLogo` windows (the logo reds, Aldi blue/yellow/orange, Big W blue, Chemist Warehouse blue, Daiso and Kmart pinks, Panda Mart teal) are ordered BEFORE the transit tests and each excludes every §7 colour the gates sample — the margins are in the code comments. Known cross-match, recorded: PTV's red line #be1014 falls in the logo-red window; no gate samples it. The 13 gates are green on BOTH the committed stub fixture and a real-sprite fixture override (`E2E_FIXTURE`), 13/13 twice, chromium-desktop.
+
+**REQUEST (orchestrator):** `tests/fixtures/detail-tiles/sprites/` still carries the Session-0 stub sprite — the committed e2e measures stub icons, not the shipped logos. Two binary copies from `public/sprites/`; the lane-check deny list (`tests/fixtures/`) needs the one-file exception, like the registry-cap ruling.
+
+### The capture round (spec §7.9)
+
+60 frames — zoom 11, 12.5, 14, 15, 16 × CBD, Footscray, St Kilda, Box Hill, Frankston, a coastal screen × 1280×800, 390×844 — with the OVERLAY CONTROL OPEN in every frame (the disclosure defaults collapsed on the compact panel and phone; opened through its "Map layers" button). Two harness changes made the set the release candidate:
+
+- **The drag-centre camera** (scripts/e2e/lib/camera.mjs, the Session-3 model's node-side twin): the Session-1 frames held the drifted landing views (×2 per zoom step off-screen — the pre-recapture z16 frames show mostly the wrong end of the metropolis); the place now stays centred at every zoom, and the pan places (St Kilda, the coast) arrive by the centreOn drag rather than the old iterative pan.
+- **The real published set**: the server runs without --fixture, so Box Hill, Frankston and the coastal screen carry their REAL tiles (the 24-tile fixture covers only the CBD and Footscray — their z14–16 frames would have shown a bare base map).
+
+manifest: 60 frames, 8.9 MB, twelve desktop frames palette-quantized from raw over-400 KB captures (quantizedFrom carries the raw counts), 0 files over the 400 KB budget; the commit field is the harness commit this set ships with.
+
+### The label-overlap thresholds (spec §7 "Labels") — three calibrations, and one real defect
+
+The instrument had never seen the labels it was gating. Three recorded calibrations, each fixing a blindness the previous one revealed:
+
+1. **The ink threshold** `<120 → <150`: the road names are #7a7a78 (122,122,120) and #8b8b89 — the first threshold never saw a road name; every "street names ≤ 2" reading before was a false zero. Footscray z15 measured 0 ink boxes, then 4 (2 stations, 1 tram stop, 1 street name).
+2. **Principal-axis sizing**: `symbol-placement: line` follows the street bearing — a name on a diagonal or vertical street has a 45–65 px bounding-box height that the AABB height filter (≤30) dropped. Sizes are now measured along each component's own axis; St Kilda z16 went from 0 street names to 41 (the diagonal streets of St Kilda).
+3. **The tram track's brown**: #8f7a63 (143,122,99) clears the road-name greys, and a 130-px segment at 31° cleared the across floor — read as a label on a Footscray screen (false "named overlap" via a supermarket anchor's coincidence). Excluded by its own colour window; a bending rail (the landmark label's own colour) is the residual limit, recorded in the header.
+
+Plus: the overlap records classify at the OVERLAP SITE (a merged component can span several labels; the pixels entering an overlay label's rectangle belong to the label at that rectangle), the attribution respects the §2 label zooms (below zoom 15, ink with no station anchor is line ink, excluded from both thresholds — at 12.5 no road name or shopping label exists), and the settle is deterministic (networkidle + 600 ms — each page is its own context with no shared cache; the first screens raced the tile loads before it).
+
+**The measurement** (`node scripts/e2e/label-overlap.mjs`, 48 screens — six places × zooms 12.5, 14, 15, 16 × 1280×800 and 390×844@2×, on the real published set): **175 native ink boxes** measured in total; **street-name overlaps 0 on every screen** (the ≤ 2 threshold passes everywhere); **2 named overlaps — the gate's threshold is RED**, both real, both marginal 2-px grazes of a label's edge, both at the CBD:
+
+- **CBD z16 desktop**: a `native:department_store` ink box enters `.suburb-label "Melbourne"` — intersection [582,425 → 641,427] (59×2 px).
+- **CBD z12.5 phone**: a `native:station` ink box enters `.suburb-label "Docklands"` — intersection [45,462 → 104,464] (59×2 px).
+
+The report writes `docs/qa/label-overlap.json` with every screen's DOM-label count, ink-box count, and per-overlap kind/rectangles/intersection, and exits 1 — the threshold is not tuned away; the spec's Labels gate has no tolerance. Both findings are filed to lane B below. The instrument's known limit, recorded in its header: a name whose glyphs do not anti-alias into one run (measured at Box Hill z15 — each letter its own 7×9 component) falls under the 14-px along floor and that screen under-counts; the alternative (per-glyph boxes) would count one word as several overlaps, and the engine's own label boxes would be exact but the contract does not expose the map instance to the page. The threshold is fully bound at the CBD, Footscray and St Kilda screens (dense label areas) and partially at Box Hill, Frankston and the coast.
+
+**The failure demonstration** (`--demo`, on a real measured screen): a real `native:department_store` ink box translated onto the real `.suburb-label "Melbourne"` — the report flags namedLabelOverlaps 1, exit 1. `--self-test` now covers the mechanism, the threshold arithmetic (named fails at 1; street passes at 2, fails at 3) and the zoom-aware attribution (a box 20 px from a projected station classifies as that station's label at zoom 16; below zoom 15 it is line ink).
+
+### The coast failure demonstration — and a stronger gate
+
+The committed coast screen requests only tiles ABSENT from the fixture (z14 14788–89/10055–56, z15 29577–79/20110–11 — the fixture's z15 set covers Footscray y 20105–20108 and the zero-byte 29580/20120): every request answers the SPA fallback and the protocol handler empties them — the missing-tile path of spec §7.7. The zero-byte coastal tile (the published set's bay shape) is asserted 200-with-no-bytes by the fixture-serving gate.
+
+The demonstration: a fixture copy with the CBD grid tile (14/14789/10053.pbf, 75,823 B) served at the six coastal slots the screen requests → the gate goes RED: `detailInk 847 ≥ 5` (roadWhite 267, roadGrey 373, trainBlue 20, shoppingOther 187 — the CBD grid drawn over the bay), exactly the gate's own condition. A first attempt with a Footscray tile stayed green (waterBlue 3319 + roadGrey 281 — the drift-patched canvas centre landed on the Maribyrnong river part of the copied tile) — and that exposed a real gap: grey CASINGS over the bay escaped the road-only check. The gate is STRENGTHENED (my file, the spec's own meaning — "draws geometry"): every detail-geometry class counts now. Verified three ways: committed fixture GREEN (natural patch waterBlue 3600/3600), CBD-doctored RED (847), Footscray-doctored RED (281 — the case that used to pass). Not structurally unbreakable — demonstrably breakable.
+
+### The numbers
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — 235 files, 0 errors, 1 warning (`src/layers/shopping/index.ts:98` noUnusedVariables — B's lane, arrived with the second main integration; the Session-3 ui.css:888 warning is gone) |
+| `npx tsc --noEmit` | clean |
+| `npm test` | exit 0 — **66 files, 922 passed, 2 skipped** (matches the integration record’s count exactly) |
+| `npm run build` | exit 0 |
+| `detail.e2e.ts` (chromium-desktop, committed fixture) | **13/13 green** |
+| `detail.e2e.ts` (chromium-desktop, real-sprite fixture override) | **13/13 green** |
+| coast gate: committed fixture / CBD-doctored / Footscray-doctored | GREEN / RED (847 ≥ 5) / RED (281 ≥ 5) |
+| label-overlap on the real set | **fail by the threshold** — 48 screens, 175 ink boxes, street-name overlaps 0 everywhere, **2 named overlaps** (both CBD, both 2-px grazes; exit 1; docs/qa/label-overlap.json) |
+| captures | **60 frames, 8.9 MB**, 12 palette-quantized, all under the 400 KB per-file budget; manifest at the harness commit |
+| Chromium both projects (`--grep-invert "main content"`) | **92 passed, 10 skipped, 0 failed** (11.8 min) — matches Session 3 and CI exactly |
+| budget, 4 solo runs (chromium-phone) | **5647 / 5783 / 5731 ms passed**, one run failed between them — the sandbox noise floor; Session 3 measured 5974/6067/6666 on the pre-integration tree, so this tree is measurably faster; CI's main-push run is the authority |
+| CI on this push (68461647) | CI success; E2E success — Chromium 92 passed (6.0 min), Firefox and WebKit green (runs 52624770156/46) |
+
+### Findings (defect reports, with the evidence above)
+
+1. **REQUEST/lane B — the two CBD named overlaps (the Labels gate's threshold):** a `native:department_store` ink box enters `.suburb-label "Melbourne"`'s rectangle at the drag-centred 1280×800 z16 view (intersection 59×2 px, [582,425]→[641,427]), and a `native:station` ink box enters `.suburb-label "Docklands"` at the 390×844 z12.5 view (intersection 59×2 px, [45,462]→[104,464]). Marginal, real, and unweakened — the spec's Labels gate has no tolerance, and this report records them rather than tuning them away. B's own overlaps.json measured 0/0 across 36 views with MapLibre's placement queries; the native-symbol placement does not know the DOM overlay labels' rectangles, so the two systems can collide — the DOM-rect measurement the spec asked for is the one that sees it. The ruling wanted: fix the placement (the DOM registry could feed the native label passes' collision set), or rule the 2-px AA-edge graze within tolerance and record the tolerance in the contract.
+2. **The instrument notes** (not defects): the DOM suburb labels are absent at the measured z15 centred views (0 shown; 1 at z16; 4 at z14 — the anchor-on-screen and size-bar rules) — the spec §6.3 amendment's letter (the band rule keeps them allowed — unit-gated) holds, its visible intent is thin at those exact views; recorded in SPEC-COMPLIANCE MD-11's neighbourhood.
+
+### Still owed by the round
+
+The main-watch: PR #61 (integration/map-detail → main) is OPEN — the round is not in main yet (main carries the pre-v1.3 attempt via PR #66). When it merges, the round must be verified IN main (the closing item): the opening-view/budget gates on the main push, the detail gates on the merged tree, and the manifest's commit refreshed if the merge changes anything the captures show.
+
+
+
+
+## Map-detail round — Session 4 addendum (2026-12-30): the release merge, the ruling, the re-measurement
+
+**Tree.** `agent/e-qa` = `origin/integration/map-detail` `2b8d26e9` (the round's release merge: main's search-everything feature, the owner's PR #86 map-UI fixes — the floating legend carrying the round's overlay-control rows, the metropolitan minimum zoom, the council highlight, the loading state — and the search index rebuilt against the round's published tile set; Lane B's C-5 fix rides separately in PR #95) + this addendum's commits (`c4ecf73b` the instrument refinement, `5016f93c` the re-measured file, then the docs).
+
+### The orchestrator's ruling on the Session-4 finding
+
+Session 4's finding #1 reported the Labels gate RED: two named overlaps, both marginal 2-px grazes of a label's edge at the CBD. The orchestrator has ruled on the finding — verbatim:
+
+> "An overlap is actual native-label ink pixels entering an HTML overlay label's rectangle (the DOM rect including its padding). A merged ink cluster's bounding box grazing a DOM label's edge — with no ink pixel inside the rectangle — is not an overlap: the instrument measures ink, not bounding boxes, because merged clusters (the CBD z16 detail band stacks labels until their ink connects) span several labels and their bounding box sweeps far wider than any single label. The classification stays at the overlap site. If real ink pixels still enter a DOM label's rectangle after the refinement, that is a real defect and stays red — the spec's Labels gate has no tolerance."
+
+The ruling's evidence, on the filed cbd-z16-1280x800 frame: the department_store ink cluster's bounding box (x 546–755, y 425–508) intersects the "Melbourne" suburb label's rect (x 582–641, bottom y 427) in a 59×2 box, but the actual ink pixels at rows 425–427 sit at x ≥ 733 — no ink pixel inside the DOM label's rectangle. The gate must test the component's pixels, not its AABB.
+
+### The instrument refinement (`c4ecf73b`)
+
+`scripts/e2e/label-overlap.mjs` now implements the ruling exactly:
+
+- **The flood fill keeps every component's pixel coordinates** (as CSS-px centres) on the component record, where before only the bounding box survived.
+- **The overlap test is `inkPixelsInRect`**: a pair is flagged only when one of the component's ink-pixel CENTRES falls inside the DOM rectangle ([x1, x2) × [y1, y2) — the centre is where a pixel's ink is densest; a pixel whose centre sits outside grazes at most a half-pixel anti-aliased fringe on the very edge, the graze the ruling excludes). The AABB test remains only as the candidate filter; the FLAG comes from the pixels.
+- **The reported intersection is measured on actual pixels** — the bounding box of the pixels that entered, with their count (`inkPixelsInRect`) — and the classification site is their centroid (the ruling keeps the classification at the overlap site). The component's own — possibly far wider, merged — bounding box is still reported for the record but never raises the flag.
+- **`--self-test` carries the ruling's semantics**: a synthetic component whose bounding box overlaps a DOM rect while none of its pixels are inside does NOT flag; a component with a single pixel inside DOES flag; a disjoint one does not.
+- **`--demo` still trips the gate**: it now translates the real component — box AND pixels — onto a real DOM label's centre and requires real pixels inside the rectangle plus a named classification at the site; measured this session: a real `native:department_store` component onto `.suburb-label "Melbourne"`, **135 real ink pixels inside** (intersection [605,411] → [618,426]) → namedLabelOverlaps = 1, exit 1.
+
+Nothing else changed: the camera, the settle logic, the ink thresholds, the component sizing and the zoom-aware attribution are exactly Session 4's (the three recorded calibrations stand).
+
+### The re-measurement on the release-candidate tree
+
+`node scripts/e2e/label-overlap.mjs --base http://127.0.0.1:4184` against `npm run build` served WITHOUT the fixture (the REAL published set — the same 12,446-tile tree Session 4 measured), on the release merge `2b8d26e9` + the refinement `c4ecf73b`. 48 screens — six places × zooms 12.5/14/15/16 × 1280×800 and 390×844@2× — in ~18 minutes:
+
+- **153 native ink boxes** measured in total (Session 4: 175; the only per-screen differences are two z15 desktop screens that raced the lazily loaded label placement inside the fixed 600 ms settle — cbd z15 read 16 boxes this run, 37 in Session 4; footscray z15 read 1, then 2 — and both those screens show **0 DOM overlay labels in every run**, so no overlap is measurable on them either way; every screen that DOES hold DOM labels measured the identical ink-box count in both runs, and the DOM-label counts are identical on all 48).
+- **Named overlaps: 0 on every screen.**
+- **Street-name overlaps: 0 on every screen** (the ≤ 2 threshold passes with the full margin).
+- **Status PASS, exit 0** — `docs/qa/label-overlap.json` carries every screen.
+
+The only overlaps the refined instrument records at all are two **line-ink** entries (excluded from both thresholds below zoom 15, exactly as in Session 4): st-kilda z14 desktop, 54 line-ink pixels entering `.suburb-label "St Kilda West"` [593,94 → 613,110], and footscray z14 phone, 21 line-ink pixels entering `.suburb-label "Footscray"` [52,227 → 54,230]. Session 4's other two line-ink AABB grazes (footscray z12.5 "East Melbourne", cbd z12.5 phone "East Melbourne") measured **0 pixels inside** their rects under the refined test — bounding-box grazes, not ink.
+
+### The two previously-flagged CBD screens, at pixel level
+
+- **CBD z16 desktop** (Session 4: named overlap RED): the merged `department_store` cluster's box [546,425] → [754,508] still grazes `.suburb-label "Melbourne"`'s rect [581.7,410.7] → [641.1,427.1] in a 59×2 AABB box (582–641 × 425–427) — but the refined instrument counts **0 ink pixels inside the rect**; the cluster's pixels at the rect's rows sit at x 745.5–753.5, over 100 px right of the rect's edge (the orchestrator's own evidence read x ≥ 733 on the Session-4 frame). **Verdict: not an overlap — the screen reads 1 DOM label, 42 ink boxes, 0 named, 0 street-name.**
+- **CBD z12.5 phone** (Session 4: named overlap RED): the `station` cluster's box [0,327] → [128,464] still grazes `.suburb-label "Docklands"`'s rect [44.8,461.5] → [103.6,477.9] in a 59×2 AABB box (45–104 × 462–464) — but the refined instrument counts **0 ink pixels inside the rect**; the cluster's pixels at the rect's rows sit at x 125.25–127.75, right of the rect's right edge 103.6 (the box's bottom-right corner is empty of ink — the bbox sweep, not the ink). **Verdict: not an overlap — the screen reads 19 DOM labels, 6 ink boxes, 0 named, 0 street-name.**
+
+### MD-8 conclusion
+
+**The Labels gate is GREEN on the release-candidate tree.** The spec's §7 Labels thresholds — no landmark/station/shopping label on an overlay label, street names on overlay labels at most twice per screen — are met with 0 named overlaps and 0 street-name overlaps on all 48 screens, measured on the real published set by an instrument that tests the component's actual pixels against the DOM rectangles per the orchestrator's ruling. The two Session-4 findings were bounding-box grazes of merged clusters, exactly as the ruling determined; no threshold was tuned, no gate weakened — the refinement changes what the instrument measures (ink, not AABBs), not what the gate demands. `docs/SPEC-COMPLIANCE.md` MD-8 moves to pass; the tally moves to 144 pass · 18 partial · 0 fail · 8 blocked over 170 rows. Session 4's REQUEST to lane B (the two CBD named overlaps) is closed by the ruling and this re-measurement; the remaining open REQUESTs (the fixture-sprite refresh, PR #61's main-watch verification) are unchanged.
+
+## Map-detail round — Session 3 (2026-12-30): the camera fix, the post-B rerun, the retirement
+
+**Tree.** `agent/e-qa` = the Session-2 tip `80dc6cf5` + `origin/integration/map-detail` `c30adba3` merged (B's #78 fix, C's #74, A's #73, the closing record, the `detail-taxi-label` contract blessing) + this session's commits.
+
+### The camera model (the closing record's E item, fixed)
+
+The finding: the fly-to-centre camera centres its target at the FREE-area centre (desktop (830, 435)); composing the ±1-zoom button steps about the canvas centre — geometrically correct, MapLibre eases around the map's own centre — pushed every sampled point off-screen (B's measurement: the CBD point at (830, 435) lands at (2160, 680) after three steps).
+
+The fix (in `tests/e2e/detail.ts`): after the landing, a real drag moves the target onto the CANVAS centre — a synthetic mousedown → mousemove → mouseup sequence with the buttons state (MapLibre's drag handler cancels a move whose buttons flag reads 0; a Playwright CDP drag is ignored by this build entirely — both measured). The camera's geographic centre then IS the target: the zoom steps keep it at the canvas centre, the composition about the canvas centre is exact, and the fixture samples around the target stay on-screen. `centreCamera` also gained a `centreOn` argument: the view centres wherever a gate needs its samples (the road gate centres the samples' centroid). No `ZoomButtons zoomIn({around})` anchor needed in the app — B's matching option, closed as unnecessary.
+
+Validated: the centred camera agrees with the app's own DOM placement of the centre marker within **2 px** (the gate now checks the anchor marker — the full marker fit needs ≥ 3 markers, unreadable at the centred view), and the model's projection of the Footscray Market pin lands within the same pixels as the drawn pin at zoom 16.
+
+### The gates after B's #78 (the post-B rerun — all green)
+
+`tests/e2e/detail.e2e.ts` on the merged tip: **13/13 green on chromium-desktop** (3.8 min). The seven red-with-owner gates of Session 2 are green — B's deferred detail load (the opening view loads no detail tile/transit file/shopping sprite) and the rendering fix did land. Two harness corrections of mine were needed beside the camera fix, both calibrations of the harness against B's real §7 values (the prompt's sanctioned kind):
+
+- **The classifier lacked shopping ink** (`sampleDetailPatches`): the owner purple #7a3ea1 was classified `trainBlue` (it satisfies the train test's windows) and the class lilac #b58ac9 fell to `other`. Both now have their own classes, ordered BEFORE the train test (the Metro blue #0b5cab matches no shopping window: |r−122| = 111). The lilac window is ±45 — a 1.5-px-radius dot's anti-aliased edge (a 50 % blend with land is (220, 199, 229), 39 levels off the pure colour) would otherwise read as nothing: the greengrocer dot measured 2 px at ±30, 3 px at ±45. Gate meanings unchanged.
+- **The samples re-picked to the view** (the closing record's other option): the zoom-15 view is ±1.2 km × ±750 m of latitude — the old 2-km-radius picks projected off-screen (the street sample 315 px above the top edge, the freeway 393 px below the bottom). The road-hierarchy gate now centres FOOTSCRAY — the one fixture place whose zoom-15 view holds freeway, street AND lane together (the CBD view has no freeway; the nearest motorway runs 1.5 km south) — with `clusteredRoadSamples`: the tightest triple of class samples, not three independent most-isolated picks (which scattered across 1.5 km). The zoom-16 boxes were corrected (±0.0069° lng — the old box used the zoom-15 width) and the greengrocer/supermarket samples moved to the Footscray zoom-16 view (the CBD zoom-16 view holds no greengrocer — measured, the nearest sits 1.2 km north).
+
+The taxi-rank sample moved to the zoom-16 batch — its contract threshold is 15.6, and the gate's own failure message had anticipated exactly this ("sampled at zoom 15, so red here may mean the sample point moved past the 15.6 threshold — check lane B's calibration").
+
+### The retirement
+
+`tests/e2e/stations.e2e.ts` deleted: the DOM station labels it gated are gone since B's #78 (verified before retiring — the gate ran red with zero `.station-label` elements in the DOM; `src/layers/stations/` no longer exists; the style carries the native `transit-station-label`). The label itself stays gated: the zoom-12 network-view test requires a station's label ink near the projected station point.
+
+### The budget re-measure (post-B)
+
+`tests/e2e/budget.e2e.ts` (chromium-phone, the Lighthouse profile), three runs alone, load 1.2–1.5 on this 2-CPU sandbox: **5974 ms / 6067 ms / 6666 ms** against the 6000 bar. The orchestrator's own post-B measurement on its runner: 5757 ms. The gate sits at this sandbox's noise floor — the same behaviour round 2 recorded (5757/6263/7187 then); CI's number is the authority.
+
+### The numbers
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0 — 233 files, 0 errors, 1 pre-existing warning (`src/design/ui.css:888`, C's lane, recorded since Session 2) |
+| `npm test` | exit 0 — **66 files, 918 passed, 2 skipped** (matches the closing record's integrated-tip count) |
+| `npm run build` | exit 0 |
+| `npx playwright test tests/e2e/detail.e2e.ts --project=chromium-desktop` | **13/13 green** (3.8 min) — the seven Session-2 red gates all green |
+| `tests/e2e/stations.e2e.ts` | retired (red with the DOM labels gone — the closing record's instruction, verified first) |
+| budget ×3 (solo) | 5974 / 6067 / 6666 ms vs 6000 (the sandbox's noise floor; orchestrator: 5757 ms) |
+| Full Chromium regression (both projects, `--grep-invert "main content"`) | **92 passed, 10 skipped, 0 failed** (13.4 min) — every gate green on both projects |
+
+**Still owed by the round (recorded for the next session):** the 60-frame recapture with the overlay control open, the label-overlap thresholds against the real native labels, the coast failure demonstration, and `docs/SPEC-COMPLIANCE.md`'s round re-score — the Session-2 prompt's items 3–5, all of which need the release-candidate tree and the capture harness (the round's release PR #66 sequencing: the orchestrator's call).
+
+
+*The four "Round 3" sections below (live / release branch / release candidate / session 2) are the pre-v1.3 attempt's record — the parallel line that went live on `main` via PR #66, merge `3d77d2a`, before this pack's v1.3 relaunch. They arrived with the orchestrator's second main integration (`9b9b1d00`) and are kept as history; this pack's own Round-3 sections are titled "Map-detail round — Session n".*
 ## Round 3 — live (2026-12-30): merge commit `3d77d2a` on `main`, https://urbanica.urbanica.workers.dev
 
 | Check | Result |
@@ -159,6 +378,91 @@ Agent B's own measurement (`docs/progress/evidence/B-DETAIL/overlaps.json`: 36 v
 **Change (owner direction, the CONTEXT-SOURCES §4 option 2).** The indicative CBD extent now includes the La Trobe–Victoria Street strip east of Elizabeth Street: a six-vertex polygon between six derived street junctions (Spencer × Flinders, Spencer × La Trobe, Elizabeth × La Trobe, Elizabeth × Victoria, Spring × Victoria, Spring × Flinders), 1.95 km² (was 1.74). A finding of the rebuild: the strip is a **wedge that tapers to a point** — the La Trobe and Victoria Street centrelines converge at Spring Street (their crossings sit metres apart on the ground; east of the junction the roadway is Victoria Parade), so the Victoria and Spring edges meet where the two streets do. The Queen Victoria Market's sheds west of Elizabeth Street stay outside (no derivable north-west corner there). The gates grew with the extent: the build must now contain the Old Melbourne Gaol and the Melbourne City Baths (both in the added strip) and exclude the Royal Exhibition Building (north of Victoria Street) beside the original eight landmark checks; the size gates were recalibrated to the measured edges (1860 m Flinders, 928 m La Trobe, 477 m Elizabeth, 1059 m Victoria, 900 m Spring, 939 m Spencer). `geometryStatus: "indicative_derived"`, the honesty fields, the "CBD" callout and the ±25 m uncertainty are unchanged; the callout's anchor (the area centroid) moved ~75 m north-east. Full record: `docs/CONTEXT-SOURCES.md` §4 (extension paragraph), source-log rows S14/S15, evidence `docs/progress/evidence/D-CONTEXT-DATA/osm-cbd-strip-streets-2026-12-29.json`.
 
 **Gates on this branch.** `npm run lint` 0 errors 0 warnings · `npm test` 55 files, 711 passed, 2 skipped (the §4.1 schema, honesty and containment gates all pass on the six-vertex extent) · `npm run build` exit 0 · the visual harness below.
+
+---
+
+## Map-detail round — Session 2 (2026-12-30): hardening, the merged-tree rerun, and the opening-budget regression
+
+**Tree:** `agent/e-qa` = integration tip `07e499b2` (A #70 → B #68 → C #69 → E #72 merged, main `7d3e56b` integrated, the fixture rebuilt with the real PTV colours) + this session's commits. Agent B's Session-2 rendering fix is **not** on this tree — the seven red detail gates below are red-with-owner (B) until it lands; the recapture, the label-overlap thresholds and the coast demonstration wait for it by design.
+
+### S2.1 The REQUEST and the hardening (green)
+
+- **Registry cap (Agent C's REQUEST, orchestrator ruling):** `src/design/icons/registry.test.tsx` caps the registry at **20** (was 16) with the justification comment naming the overlay round. C's seven layer-control glyphs take the registry to 17 keys; the cap's intent is a small bundle (+916 B gzip measured for ten icons in the icon-system round), which 17 still is. `npx vitest run src/design/icons/registry.test.tsx` → **3 passed** (it failed 17 > 16 on the integration tip).
+- **fail-closed hardening:** the once-under-load failure was `beforeAll` running on vitest's default **10 s** hook timeout at a measured 9.4 s (Session 1 raised only `afterAll`). Both hooks now carry explicit 300 s, and the temp git repo ignores `public/` and `node_modules` — the builder reads only `git rev-parse HEAD` and `git status -- scripts/data config`, so committing the 12,570-file data set into the probe repo was pure cost. `npx vitest run tests/fail-closed.test.ts` → **1 passed, 5.0 s** (was 9.4 s). What it verifies is unchanged: the fingerprint still walks every copied file under `public/data`.
+- **Street-set retirement (Agent A's REQUEST 1, PR #73):** `tests/data.test.ts`'s street-tiles describe now asserts **both** states, never skipped — while the CBD street set ships, the metadata + tile-decoding contract as before; once PR #73 retires it, the whole `public/data/streets/` tree must be gone. The `read()` moved inside the tests: a describe-scope read throws ENOENT during collection and fails every other gate in the file. Demonstrated on this machine: shipped **9 passed**; with `public/data/streets` moved away **9 passed** (retirement branch); with only `metadata.json` removed **1 failed** — "public/data/streets/ is retired with the detail set (PR #73) — no half-deleted tree may ship".
+
+### S2.2 Budgets on the merged real data (green)
+
+`npx vitest run tests/assets-budget.test.ts tests/deploy-config.test.ts` → **10 passed** on the published set: `public/data` **12,570 files** (limit 15,000) · detail **12,446 files, 40.2 MiB / 42.2 MB** (limit 70 MB) · transit **1.0 MB** (limit 3 MB) · `shopping.json` **353.8 KiB / 362 KB** (limit 500 KB) · largest file `transit/bus-lines.geojson` **835.6 KiB / 856 KB** (limit 1 MB) · zooms **14 and 15 only** · sprite 0.4–1.2 KB (limit 150 KB). `wrangler.jsonc` is untouched by the round (still assets-only, no `main`, SPA fallback — last changed in `968c75cc`); the deploy-config rows pass. The rebuilt fixture is verified: 24 tiles, train lines 30 (Metro 17 / V/Line 13), **9 distinct PTV colours**, 281 shopping stores.
+
+### S2.3 The opening-view budget REGRESSES on the release candidate (defect, lane B)
+
+`budget.e2e.ts` on chromium-phone (4× CPU, Slow 4G, gzip): main content **11214 ms > 6000 ms** — the gate fails on the integrated tip. A same-methodology probe re-run measured **7700 ms**; both exceed the bar. Controlled comparison, back-to-back on this machine with the identical profile and server: the Session-1 tree (`06d21cb`, pre-B/C) measures **5619 ms** — under the bar, matching Session 1's 5736 ms. The regression is real, not sandbox noise.
+
+The opening fetch chain explains it (resource timing, throttled phone): the `MapCanvas` import starts **464 ms later** (index chunk 132.9 → 136.2 KB wire with C's control/icons and main's round-4), the map's source fetches (water/parks/regional, 412 KB) start **~550 ms later**, the MapLibre worker spawns **~1600 ms later**, and **`/data/detail.json` is fetched eagerly at the opening view** — B's diagnosed `loadDetail()` defect, the same root as the red `:100` gate. The detail.json bytes are trivial (1.7 KB gzip); the cost is the eager detail mount on the first-paint path. **Owner: lane B** — the diagnosed fix (deferring the detail load to the detail band) should recover most of it; re-measure after B's Session-2 PR. CI will gate this independently: the budget job runs on the release PR (#66).
+
+### S2.4 The detail gates on the integrated tip: 6 passed, 7 red-with-owner (B)
+
+`E2E_SKIP_BUILD=1 E2E_PORT=4184 npx playwright test tests/e2e/detail.e2e.ts --project=chromium-desktop` → **6 passed, 7 failed, 4.6 min**. Green: fixture serving, the SPA-fallback tile shape, the analytic camera (≤ 2 px), the zoom-12 transit network view (B's train lines draw and a station label shows), the coast screen, the six-place console sweep. Red, all owned by lane B:
+
+| Gate | Failure evidence (this run) |
+|---|---|
+| `:100` opening view | `/data/detail.json` requested at the opening view — spec §7.4 lazy loading |
+| `:175` road hierarchy | freeway 0 pixels vs street 0 at zoom 15; classes `{"dark":1}` |
+| `:202` stops/park/landmark | the station dot absent at Southern Cross; classes `{"dark":1}` |
+| `:240` shopping pins | no Costco pixels near `[144.79884, -37.76946]`; classes `{"parkGreen":1}` |
+| `:278` fruit-veg/supermarket | no supermarket dot at zoom 16; classes `{"land":12}` |
+| `:302` overlay control | the park fill is not drawn before the toggle (precondition, detail-park) |
+| `:359` bus sub-toggle | bus pixels on/off identical: `{"dark":1}` both |
+
+**A harness gap was found and fixed in the same session (not a weakening):** the `:302`/`:359` gates originally failed at their row-existence assertions because Agent C's layer control is a disclosure that defaults **collapsed** on the compact panel (every window ≤ 880 px tall, which includes the 1280×800 desktop) — its checkboxes are in the DOM but `hidden`, so `getByRole` excluded them. `expandLayerControl()` now opens the disclosure through its public button ("Map layers") before the assertions, including after the reload in the persistence check. All seven rows are still required, real and labelled; both gates now fail on B's pixel evidence instead. This refines the orchestrator's diagnosis of the overlay-control and bus-sub-toggle gates: the immediate cause was the collapsed control (my harness), the underlying cause is B's rendering.
+
+### S2.5 CI follow-ups (WebKit/Firefox note)
+
+The E2E workflow's limit is 30 min (raised in `467ce07d`). Measured: my Session-1 PR's run (`52573572214`, agent/e-qa) failed in the Playwright step at **18.1 min** — the seven expected-red gates, not a timeout; main's latest full run (`52574652084`, run 160) succeeded in **22 min**; B's #68 ran 47 min before the raise (the systemic slow-runner issue B diagnosed). WebKit and Firefox remain CI-only on this host; if the six-project matrix ever overruns 30 min on the release PR, the pre-v1.3 smoke-subset split is the proposed remedy. Until B's fix merges, every PR against `integration/map-detail` carries the same seven red gates in its E2E job — expected, not new regressions.
+
+### S2.6 Pending by design (Session 3, after B's fix)
+
+The 60 release-candidate captures with the overlay control open, the label-overlap thresholds against real native labels, the coast-geometry failure demonstration, the budget re-measure, the final 6/7→13/13 gate rerun, `stations.e2e.ts` retirement when B's native station labels replace the DOM ones, and the round's `docs/SPEC-COMPLIANCE.md` re-score.
+
+
+
+**Tree:** `agent/e-qa` (this PR) against `integration/map-detail`. Every number below was measured in this session on this tree; the detail layers (lane B, PR #68 branch) and the overlay control (lane C) are NOT on it, so every gate that needs them is deliberately red with a message naming the contract layer it waits for — the failure demonstrations for those gates are today's runs.
+
+### Environment
+
+Playwright 1.66.1 · Chromium 161.0.8219.4 (headless shell v1260, installed this session — the sandbox recycle had left only build 1200) · server `scripts/e2e/serve.mjs --port … --fixture tests/fixtures/detail-tiles` · **WebKit and Firefox not run locally** (WebKit lacks system libraries; Firefox never paints the WebGL canvas on this host — same as every previous round; CI's matrix is their evidence).
+
+### R1. Asset budget and deploy config (vitest, green now and binding later)
+
+`tests/assets-budget.test.ts` — one `it` per budget row of CONTRACTS-DETAIL §6 (files < 15,000; detail < 70 MB; transit < 3 MB; shopping.json < 500 KB; sprite < 150 KB; no file > 1 MB; zooms 14/15 only). On the contract commit `public/data` holds 118 files / 3.7 MB: **10/10 pass** (`npx vitest run tests/assets-budget.test.ts tests/deploy-config.test.ts` → 10 passed). Correct in both states: every row measures what exists — a missing directory measures nothing, lane A's 12,446-tile set gets the same assertions.
+
+**Failure demonstration (real run):** a deliberately broken tree at `/tmp/budget-broken/public` (15,015 files; detail 78,100,001 B; a 4,000,000 B transit file; a 600,000 B shopping.json; a 160,000 B sprite; a 7,700,000 B tile; a zoom-13 directory) — `URBANICA_PUBLIC=/tmp/budget-broken/public npx vitest run tests/assets-budget.test.ts` → **7 failed**, each row naming its measured number (e.g. "public/data holds 15015 files (budget 15,000…)", "zoom directories are [13, 14, 15]").
+
+`tests/deploy-config.test.ts` gains the assets-only row (no `main` Worker script). **Failure demonstration:** `URBANICA_WRANGLER=/tmp/wrangler-broken.jsonc` (a config with `"main": "src/worker.ts"`) → the row fails with "wrangler.jsonc must not define main".
+
+### R2. e2e gates (`tests/e2e/detail.e2e.ts`, 13 tests, chromium-desktop)
+
+**Green now (must stay green through the merges):** the fixture is served byte-identically at `/data` (24 tiles, the 200/zero-byte empty tile, transit cut-outs, shopping.json, stub sprite); a tile outside the fixture answers **200 text/html** — the SPA-fallback shape Cloudflare really returns (measured on the live deploy for `/data/detail.json`) and the shape the `urbanica-tiles` handler must empty (Agent B's note, PR #68) — the opening view loads **no** detail tile, line file, shopping index or sprite (lazy loading bound); the analytic camera model matches the fitted marker projection within 2 px (measured 0.4–1.9 px across runs); the coastal screen over the zero-byte bay tile draws no road pixels and logs no console error; and the six test places (CBD, Footscray, St Kilda, Box Hill, Frankston, coast) log no console error through the detail band. One baseline console fact is documented in `watchConsole`: the browser logs "Failed to load resource: 404" for the **optional** `central-precincts.geojson` (absent by contract, handled fail-closed) — filtered, everything else fails the gate.
+
+**Expected-red until the Session 3 merges (7 tests, today's runs are their failure demonstrations):** train line + station label at zoom 12 (`transit-train-line`, `transit-station-label`); road-hierarchy widths at zoom 15 (freeway > street > lane); station dot / tram-stop dot / taxi rank / small park / bus-stop dot at zoom 15–16; Costco and Footscray Market pins at their `shopping.json` coordinates; greengrocer + supermarket dot at zoom 16; the seven overlay rows (checkboxes by accessible name, CONTRACTS-DETAIL §9) with Parks-untick hiding the park fill and `urbanica.overlays.v1` persistence; the bus sub-toggle on/off pixel delta. Each failure message names the contract section and prints the measured pixel classes.
+
+**Lighthouse check (opening view, spec §7.4):** `budget.e2e.ts` on chromium-phone (4× CPU, Slow 4G, gzip server): main content **5736 ms < 6000 ms** — the opening view is unchanged by the round so far; rerun on the release candidate after the merges.
+
+### R3. Measurement: label overlap, captures
+
+`scripts/e2e/label-overlap.mjs` measures DOM overlay label boxes against native-label ink boxes (dark text clusters on a canvas-only screenshot — the map's DOM overlays AND the app shell are hidden; each overlapping ink box is classified by its distance to the nearest station/landmark/shopping anchor from the fixture). Self-test run and green (a synthetic overlapping pair is flagged, a disjoint one is not). On this tree: CBD and Footscray at zoom 12.5/14/15/16 → **0 named-label overlaps, 0 street-name overlaps** (0–2 ink boxes per screen — no native labels exist yet; the measurement binds when lane B's labels land). Report: `docs/qa/label-overlap.json`.
+
+`scripts/e2e/detail-captures.mjs` produced **60 captures** (six places × zoom 11, 12.5, 14, 15, 16 × 1280×800 and 390×844), 8.5 MB, listed in `docs/qa/manifest.json` with the commit. They show the base map — the round's "before" record; spec §7.9's "overlay control open" frames are recaptured on the release candidate (lane C's control is not merged yet).
+
+### R4. Harness notes for the round
+
+- The camera drives only public interfaces: the `urbanica:fly-to-centre` event lands MapLibre zoom 12.0000 (the fitted marker projection reports 13.0000 because `fitProjection` assumes 256-px worlds; MapLibre uses 512 — every zoom in the new helpers is a MapLibre zoom), the zoom buttons step exactly ±1, and a half-wheel notch (deltaY −225, wheelZoomRate 1/450) reaches 12.5.
+- The 390×844 phone cannot fit the marker projection after a fly-to (too few centre markers on screen), so the pixel gates run on chromium-desktop; the phone is covered by the captures and the DOM-level overlay gates.
+- `serve.mjs --fixture` maps the committed fixture over `/data` and `/sprites` with no fall-through to `dist` (after lane A merges, a fall-through would silently serve the real set and hide the missing-tile path).
+- Agent A's REQUEST (PR #70) is applied: `tests/fail-closed.test.ts`'s `beforeAll` (which copies `public/`) now allows 120 s — verified green (`1 passed`).
+
+---
 
 ## Round 3 (2026-12-29): the CBD extent and its callout — orchestrator branch `orchestrator/cbd-label` on `main` `e798472`
 

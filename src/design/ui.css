@@ -446,6 +446,114 @@
 	text-overflow: ellipsis;
 }
 
+/* ---- the landmark tap card (src/layers/landmarks/Card.tsx) ----
+   The illustration on top, the full name, the suburb and postcode,
+   the paragraph and its source. Anchored to the landmark's point and
+   clamped inside the map by the component (the transform is rewritten
+   on every map move); the overlay sits above the name labels, like
+   the search focus. The card scrolls inside itself on short screens
+   rather than covering the map, and never scrolls sideways. */
+
+.landmark-card-overlay {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.landmark-card {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	pointer-events: auto;
+	inline-size: min(300px, calc(100vw - 16px));
+	max-block-size: calc(100dvh - 190px);
+	overflow-x: hidden;
+	overflow-y: auto;
+	display: grid;
+	gap: 4px;
+	padding: 12px 14px 12px;
+	border-radius: var(--u-radius);
+	background: var(--u-panel);
+	border: 1px solid var(--u-divider);
+	box-shadow: var(--u-shadow);
+	will-change: transform;
+	animation: u-focus-card-in 200ms ease-out;
+}
+
+.landmark-card-img {
+	display: block;
+	inline-size: 100%;
+	block-size: 132px;
+	object-fit: contain;
+	border-radius: var(--u-radius-control);
+	background: var(--u-bg);
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.landmark-card-name {
+	margin: 4px 0 0;
+	font-size: var(--u-size-lede);
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--u-text);
+}
+
+.landmark-card-place {
+	margin: 0;
+	font-size: var(--u-size-small);
+	color: var(--u-text-muted);
+}
+
+.landmark-card-text {
+	margin: 4px 0 0;
+	font-size: var(--u-size-small);
+	line-height: 1.55;
+	color: var(--u-text);
+}
+
+.landmark-card-source {
+	margin: 6px 0 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+}
+
+.landmark-card-source a {
+	color: var(--u-accent-ink);
+}
+
+.landmark-card-close {
+	position: absolute;
+	inset-block-start: 6px;
+	inset-inline-end: 6px;
+	inline-size: 44px;
+	block-size: 44px;
+	display: grid;
+	place-items: center;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.92);
+	box-shadow: var(--u-shadow);
+	color: var(--u-text);
+	cursor: pointer;
+}
+
+.landmark-card-close:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+	.landmark-card-img {
+		block-size: 104px;
+	}
+}
+
 /* ---- floating left panel (desktop) ---- */
 
 .u-panel {
@@ -849,6 +957,303 @@
 	display: grid;
 }
 
+/* ---- overlay layer control (map-detail round, CONTRACTS-DETAIL §9) ----
+   One tick-untick row per detail layer group. Every row is a real labelled
+   checkbox wrapped in its label, so the whole 44 px row is the target; the
+   checkbox is native (accent-coloured), keyboard-operable and carries its
+   own aria-checked. The row's symbol fades when the group is off — a CSS
+   transition the global reduced-motion rule in tokens.css disables. */
+
+.u-layer-control {
+	border-block-end: 1px solid var(--u-divider);
+	padding-block-end: 4px;
+}
+
+.u-layers {
+	display: grid;
+	padding-block-end: 2px;
+}
+
+.u-layer-row {
+	display: grid;
+}
+
+.u-layer-toggle {
+	display: flex;
+	align-items: center;
+	column-gap: 10px;
+	inline-size: 100%;
+	min-block-size: 44px;
+	cursor: pointer;
+}
+
+.u-layer-toggle .u-icon,
+.u-layer-symbol,
+.u-layer-name {
+	transition: color 160ms ease-out, opacity 160ms ease-out;
+}
+
+.u-layer-checkbox {
+	flex: none;
+	inline-size: 18px;
+	block-size: 18px;
+	margin: 0;
+	accent-color: var(--u-accent);
+	cursor: pointer;
+}
+
+.u-layer-name {
+	font-size: var(--u-size-small);
+	line-height: 1.4;
+	color: var(--u-text);
+}
+
+.u-layer-toggle:hover .u-layer-name {
+	color: var(--u-accent-ink);
+}
+
+/* The group's symbol, aligned as a trailing column so the swatches line up
+   under each other regardless of label length. */
+.u-layer-symbol {
+	flex: none;
+	margin-inline-start: auto;
+	display: inline-flex;
+	align-items: center;
+}
+
+/* Off: the group's layers are hidden, so its symbol and icon step back (the
+   label keeps full contrast — it is what tells the visitor what to bring
+   back). The sub-toggle's parent-off state mutes the whole row: the control
+   is disabled there, not chosen off. */
+.u-layer-row[data-off="true"] .u-layer-symbol,
+.u-layer-row[data-off="true"] .u-layer-toggle .u-icon,
+.u-layer-row[data-parent-off="true"] .u-layer-symbol,
+.u-layer-row[data-parent-off="true"] .u-layer-toggle .u-icon {
+	opacity: 0.4;
+}
+
+.u-layer-row[data-parent-off="true"] .u-layer-name {
+	color: var(--u-text-muted);
+}
+
+.u-layer-row[data-parent-off="true"] .u-layer-toggle {
+	cursor: default;
+}
+
+/* The bus sub-toggle, indented under its parent group's name. */
+.u-layer-sub {
+	padding-inline-start: 48px;
+}
+
+/* The affordable-shopping symbols: small explanatory rows, not controls,
+   so they sit tight (the 44 px target rule is for the toggle rows). */
+.u-layer-kinds {
+	display: grid;
+	gap: 3px;
+	padding-inline-start: 48px;
+	padding-block-end: 6px;
+}
+
+.u-layer-kind {
+	display: flex;
+	align-items: center;
+	column-gap: 8px;
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+	line-height: 1.4;
+}
+
+/* every kind's swatch shares one 18 px column so the entries align */
+.u-layer-kind-swatch {
+	flex: none;
+	inline-size: 18px;
+	display: inline-flex;
+	justify-content: center;
+}
+
+.u-layer-kind-note {
+	font-size: var(--u-size-tiny);
+	color: var(--u-text-muted);
+	line-height: 1.4;
+}
+
+/* ---- layer-control swatches (LayerSwatches.tsx; CONTRACTS-DETAIL §7) ----
+   Colours come only from the detail tokens in tokens.css. Drawn with CSS
+   alone like the coverage legend's swatches: the icon system's guard keeps
+   inline SVG for brand and illustrative marks (docs/ICON-SYSTEM-SPEC.md
+   §5 — these mirror the map's cartographic paint, not UI icons). */
+
+.u-lswatch {
+	position: relative;
+	inline-size: 28px;
+	block-size: 16px;
+	display: block;
+}
+
+/* Every full-width bar: absolutely placed at its map-proportioned height,
+   pill-ended like the map's round line caps. */
+.u-lswatch .is-freeway,
+.u-lswatch .is-street,
+.u-lswatch .is-footpath,
+.u-lswatch .is-rail,
+.u-lswatch .is-tram,
+.u-lswatch .is-bus {
+	position: absolute;
+	inset-inline: 0;
+	display: block;
+	border-radius: 99px;
+}
+
+.u-lswatch-road .is-freeway {
+	inset-block-start: 1.25px;
+	block-size: 4.5px;
+	background: var(--u-detail-freeway-casing);
+}
+
+.u-lswatch-road .is-street {
+	inset-block-start: 8.5px;
+	block-size: 3px;
+	background: var(--u-detail-street-casing);
+}
+
+/* the white centre line the map draws inside each casing */
+.u-lswatch-road .is-line {
+	position: absolute;
+	inset-block: 0;
+	margin-block: auto;
+	inline-size: 100%;
+	border-radius: 99px;
+	background: var(--u-detail-road-line);
+}
+
+.u-lswatch-road .is-freeway .is-line {
+	block-size: 2.4px;
+}
+
+.u-lswatch-road .is-street .is-line {
+	block-size: 1.4px;
+}
+
+/* the footpath's dashed 2/1.5 pattern at swatch scale */
+.u-lswatch-road .is-footpath {
+	inset-block-start: 13.9px;
+	block-size: 1.4px;
+	border-radius: 0.7px;
+	background-image: repeating-linear-gradient(
+		90deg,
+		var(--u-detail-footpath) 0 3px,
+		transparent 3px 5px
+	);
+}
+
+.u-lswatch-transit .is-rail {
+	inset-block-start: 2.9px;
+	block-size: 2.2px;
+	background: var(--u-detail-rail);
+}
+
+.u-lswatch-transit .is-tram {
+	inset-block-start: 10.1px;
+	block-size: 1.8px;
+	background: var(--u-detail-tram-line);
+}
+
+/* the station: a white-ringed dark dot sitting on the railway */
+.u-lswatch-transit .is-station {
+	position: absolute;
+	inset-block-start: 1px;
+	inset-inline-start: 3px;
+	inline-size: 6px;
+	block-size: 6px;
+	border-radius: 50%;
+	background: var(--u-surface);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.u-lswatch-transit .is-station-core {
+	inline-size: 4.4px;
+	block-size: 4.4px;
+	border-radius: 50%;
+	background: var(--u-detail-station);
+}
+
+/* the bus route at its map opacity (55 %) */
+.u-lswatch-bus .is-bus {
+	inset-block-start: 6.8px;
+	block-size: 2.4px;
+	background: var(--u-detail-bus-line);
+	opacity: 0.55;
+}
+
+.u-lswatch-dot {
+	flex: none;
+	inline-size: var(--u-dot-size, 10px);
+	block-size: var(--u-dot-size, 10px);
+	border-radius: 50%;
+	background: var(--u-detail-shopping-other);
+}
+
+.u-lswatch-dot.is-owner {
+	background: var(--u-detail-shopping-owner);
+	box-shadow: 0 0 0 2px var(--u-surface);
+}
+
+.u-lswatch-dot.is-other {
+	background: var(--u-detail-shopping-other);
+}
+
+.u-lswatch-dot.is-landmark {
+	background: var(--u-detail-landmark);
+}
+
+/* the taxi rank's yellow dot with its dark outline */
+.u-lswatch-dot.is-taxi {
+	background: var(--u-detail-taxi);
+	border: 1.5px solid var(--u-text);
+}
+
+/* the brand-logo tile: the stand-in for the chain logos the map sprite
+   carries (the row's text says what it stands for) */
+.u-lswatch-logo {
+	flex: none;
+	inline-size: 16px;
+	block-size: 16px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 1.5px solid var(--u-detail-shopping-owner);
+	border-radius: 4px;
+	background: var(--u-surface);
+}
+
+.u-lswatch-logo-mark {
+	inline-size: 6px;
+	block-size: 6px;
+	border-radius: 2px;
+	background: var(--u-detail-shopping-owner);
+}
+
+.u-lswatch-park {
+	flex: none;
+	inline-size: 24px;
+	block-size: 14px;
+	border-radius: 4px;
+	background: var(--u-detail-park-small);
+}
+
+/* The Landmarks row shows one of the map's own illustrations (Flinders
+   Street Station) at legend size — what the row toggles, in miniature.
+   It fits the 44 px row and the 236 px key on one line. */
+.u-lswatch-landmark {
+	display: block;
+	block-size: 26px;
+	inline-size: auto;
+	max-inline-size: 36px;
+	object-fit: contain;
+}
+
 .u-disclosure {
 	border-block-start: 1px solid var(--u-divider);
 }
@@ -1009,6 +1414,7 @@
 	padding-inline-start: calc(var(--u-icon-size-sm) + var(--u-icon-gap));
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: a tile-label icon is never inside a layer-control row, so this and the rows' off-state rule can never match the same element */
 .u-tile-label-icon > .u-icon {
 	position: absolute;
 	inset-inline-start: 0;
@@ -1360,3 +1766,39 @@
 .u-seifa-howto { overflow-wrap:anywhere; margin-block-start:8px; font-size:var(--u-size-small); color:var(--u-text-muted); line-height:1.5; }
 .u-seifa-howto p { margin:4px 0; }
 .u-swatch-fill { block-size:12px; border-radius:3px; background:var(--u-swatch); border:1px solid var(--u-divider); }
+
+/* Land-use character row + composition bar. Sized from its own
+   container (cqw) like the socio-economic row: the one-line heading
+   and the dominant label must fit the panel / phone sheet without
+   widening it; the bar and its share list wrap below. */
+.u-landuse { container-type:inline-size; min-inline-size:0; max-inline-size:100%; border:1px solid var(--u-divider); border-radius:12px; padding:9px 10px; }
+.u-landuse-row { display:flex; align-items:center; justify-content:space-between; gap:6px; min-inline-size:0; }
+.u-landuse-label { min-inline-size:0; flex:1 1 auto; }
+.u-landuse-title { display:inline-flex; align-items:center; gap:2px; font-weight:700; white-space:nowrap; font-size:clamp(11.5px, 4.7cqw, 15px); letter-spacing:-0.01em; }
+.u-landuse-info { display:inline-grid; place-items:center; min-inline-size:32px; min-block-size:36px; margin:-8px -7px -8px -5px; background:none; border:none; color:var(--u-text-muted); cursor:pointer; flex:none; }
+.u-landuse-info:hover { color:var(--u-text); }
+.u-landuse-grade { font-size:clamp(10.5px, 4cqw, 12.5px); font-weight:600; color:var(--u-text-muted); white-space:nowrap; text-align:end; flex:none; min-inline-size:0; }
+.u-landuse-missing { color:var(--u-text-muted); font-size:var(--u-size-small); white-space:nowrap; flex:none; }
+.u-landuse-bar { display:flex; inline-size:100%; block-size:10px; margin-block-start:7px; border-radius:5px; overflow:hidden; background:var(--u-divider); }
+.u-landuse-segment { flex-basis:0; min-inline-size:0; }
+.u-landuse-parts { display:flex; flex-wrap:wrap; gap:2px 10px; margin:6px 0 0; padding:0; list-style:none; font-size:clamp(10px, 3.6cqw, 11.5px); color:var(--u-text-muted); min-inline-size:0; }
+.u-landuse-part { display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+.u-landuse-dot { inline-size:8px; block-size:8px; border-radius:2px; flex:none; }
+.u-landuse-howto { overflow-wrap:anywhere; margin-block-start:8px; font-size:var(--u-size-small); color:var(--u-text-muted); line-height:1.5; }
+.u-landuse-howto p { margin:4px 0; }
+
+/* Walkability row + stars. Sized from its own container (cqw) like
+   the socio-economic row: the one-line heading, stars and grade
+   ("Exceptionally walkable" is the longest) must fit the panel /
+   phone sheet without widening it or scrolling sideways. */
+.u-walk { container-type:inline-size; min-inline-size:0; max-inline-size:100%; border:1px solid var(--u-divider); border-radius:12px; padding:9px 10px; }
+.u-walk-row { display:flex; align-items:center; justify-content:space-between; gap:6px; min-inline-size:0; }
+.u-walk-label { min-inline-size:0; flex:1 1 auto; }
+.u-walk-title { display:inline-flex; align-items:center; gap:2px; font-weight:700; white-space:nowrap; font-size:clamp(11.5px, 4.7cqw, 15px); letter-spacing:-0.01em; }
+.u-walk-info { display:inline-grid; place-items:center; min-inline-size:32px; min-block-size:36px; margin:-8px -7px -8px -5px; background:none; border:none; color:var(--u-text-muted); cursor:pointer; flex:none; }
+.u-walk-info:hover { color:var(--u-text); }
+.u-walk-score { display:grid; justify-items:end; gap:1px; flex:none; min-inline-size:0; }
+.u-walk-grade { font-size:clamp(10.5px, 4cqw, 12.5px); font-weight:600; color:var(--u-text-muted); white-space:nowrap; text-align:end; }
+.u-walk-missing { color:var(--u-text-muted); font-size:clamp(10.5px, 4cqw, 12.5px); font-weight:600; white-space:nowrap; flex:none; min-inline-size:0; }
+.u-walk-howto { overflow-wrap:anywhere; margin-block-start:8px; font-size:var(--u-size-small); color:var(--u-text-muted); line-height:1.5; }
+.u-walk-howto p { margin:4px 0; }

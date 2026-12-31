@@ -1,6 +1,12 @@
 node_modules/
+# the lanes' worktrees symlink node_modules at the repo root; a bare pattern
+# also ignores the symlink itself, so `git add .` can never stage it
+node_modules
 dist/
 .env*
+
+# agent worktrees of this round (each carries its own .git; never commit them)
+worktrees/
 
 # playwright
 test-results/

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { z } from "zod";
-import { create } from "zustand";
 import { fetchDataJson } from "../core/loader";
 import { t } from "../i18n";
+
+export { useSeifaLayer } from "./choropleth";
 
 /**
  * Socio-economic profile: ABS SEIFA 2021 IRSAD deciles by suburb
@@ -140,9 +141,3 @@ export function useSeifa(): SeifaData | null {
 	return data;
 }
 
-/** Choropleth toggle: off by default, so the calm map is the first impression. */
-type LayerState = { on: boolean; setOn: (on: boolean) => void };
-export const useSeifaLayer = create<LayerState>((set) => ({
-	on: false,
-	setOn: (on) => set({ on }),
-}));

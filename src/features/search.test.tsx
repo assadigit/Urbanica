@@ -3,8 +3,9 @@ import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { __resetDataLoaderForTests } from "../core/loader";
-import { useSelection } from "../core/store";
+import { defaultOverlays, useOverlays, useSelection } from "../core/store";
 import { theme } from "../map/theme";
+import { __resetLandmarksForTests, useLandmarks } from "./landmarks";
 import { __resetSearchIndexForTests } from "./searchIndex";
 import { SearchBox } from "./SearchBox";
 import type { SuburbMeta } from "./suburbs";
@@ -29,6 +30,8 @@ beforeEach(() => {
 	   stubs fetch differently, so both caches start clean */
 	__resetDataLoaderForTests();
 	__resetSearchIndexForTests();
+	__resetLandmarksForTests();
+	useOverlays.setState({ overlays: defaultOverlays() });
 });
 
 afterEach(() => {
@@ -312,5 +315,79 @@ describe("SearchBox (search everything)", () => {
 			expect(options().length).toBe(30);
 		});
 		expect(document.querySelector(".u-search-more")?.textContent).toBe("+2 more results");
+	});
+});
+
+/* ---- the curated landmarks in search ---- */
+
+const LANDMARKS_FILE = {
+	v: 1,
+	generated: "2026-12-30",
+	source: "test fixture",
+	landmarks: [
+		{
+			id: "melbourne-cricket-ground",
+			name: "Melbourne Cricket Ground (MCG)",
+			shortLabel: "MCG",
+			aliases: ["the 'G"],
+			category: "stadium",
+			lat: -37.819909,
+			lng: 144.983225,
+			suburbId: "east-melbourne",
+			suburbName: "East Melbourne",
+			postcode: "3002",
+			address: "Brunton Avenue, East Melbourne VIC 3002",
+			scope: "metropolitan",
+			priority: 95,
+			minZoom: 0,
+			image: "/landmarks/melbourne-cricket-ground.webp",
+			paragraph: "A paragraph.",
+			paragraphSource: "https://www.mcg.org.au/about",
+			coordinateSource: "https://www.openstreetmap.org/way/210337258",
+			sourceDate: "2026-12-30",
+			status: "draft",
+		},
+	],
+};
+
+/** Serves the search index and the landmarks file; never resolves anything else. */
+const serveIndexAndLandmarks = (index: unknown): ReturnType<typeof vi.fn> =>
+	vi.fn(async (url: RequestInfo | URL) => {
+		if (String(url) === "/data/search-index.json")
+			return new Response(JSON.stringify(index), { status: 200, headers: { "Content-Type": "application/json" } });
+		if (String(url) === "/data/landmarks.json")
+			return new Response(JSON.stringify(LANDMARKS_FILE), { status: 200, headers: { "Content-Type": "application/json" } });
+		return new Promise<Response>(() => {});
+	});
+
+describe("SearchBox (curated landmarks)", () => {
+	it("finds the MCG by its short name, badges it Landmark, and picking it flies, opens the card and turns the layer on", async () => {
+		vi.stubGlobal("fetch", serveIndexAndLandmarks(INDEX));
+		/* the visitor had unticked Landmarks: the pick must still land on
+		   a visible illustration */
+		useOverlays.setState({ overlays: { ...defaultOverlays(), landmarks: false } });
+		useSelection.setState({ selectedId: "carlton" });
+		renderBox();
+		const box = input() as HTMLInputElement;
+		fireEvent.focus(box);
+		fireEvent.change(box, { target: { value: "mcg" } });
+		await waitFor(() => {
+			expect(options().length).toBeGreaterThan(0);
+			expect(options()[0].textContent).toContain("Melbourne Cricket Ground (MCG)");
+		});
+		expect(options()[0].textContent).toContain("Landmark");
+		expect(options()[0].querySelector(".u-option-context")?.textContent).toBe("East Melbourne VIC 3002");
+		expect(options()[0].querySelector("img")?.getAttribute("src")).toBe(
+			"/landmarks/melbourne-cricket-ground.webp",
+		);
+		const dispatch = vi.spyOn(window, "dispatchEvent");
+		fireEvent.click(options()[0]);
+		const event = dispatch.mock.calls.at(-1)?.[0] as CustomEvent<{ id: string; lng: number; lat: number }>;
+		expect(event.type).toBe("urbanica:fly-to-landmark");
+		expect(event.detail).toEqual({ id: "melbourne-cricket-ground", lng: 144.983225, lat: -37.819909 });
+		expect(useLandmarks.getState().openId).toBe("melbourne-cricket-ground");
+		expect(useOverlays.getState().overlays.landmarks).toBe(true);
+		expect(useSelection.getState().selectedId).toBeNull();
+		dispatch.mockRestore();
 	});
 });

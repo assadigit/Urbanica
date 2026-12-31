@@ -766,3 +766,4 @@ export const detailLabelOverlaps = (all: LabelOverlap[]) => all.filter((pair) =>
 
 /** Overlaps in which one side is a street name and the other any other overlay label. */
 export const streetLabelOverlaps = (all: LabelOverlap[]) => all.filter((pair) => (pair.a.cls === "street-label") !== (pair.b.cls === "street-label"));
+

@@ -170,13 +170,14 @@ describe("PreviewPanel", () => {
 		await waitFor(() => {
 			expect(container.querySelector(".u-panel")?.classList.contains("u-panel-compact")).toBe(false);
 		});
-		/* full credits: water/parks, A's LGA line, D's two lines, OSM, and —
-		   since the map-detail round (CONTRACTS-DETAIL §11) — the GTFS line, and the derived CBD extent (main, round 3) */
-		expect(container.querySelectorAll(".u-credits p")).toHaveLength(8);
+		/* full credits: water/parks, A's LGA line, D's two lines, DTP GTFS,
+		   OSM, the derived CBD extent (map-detail round adds the GTFS line) */
+		/* twelve since the SEIFA, land-use, walkability and landmarks rounds appended their paragraphs */
+	expect(container.querySelectorAll(".u-credits p")).toHaveLength(12);
 		expect(container.textContent).toContain("derived by dissolving the boundaries of the 31 metropolitan councils");
 		expect(container.textContent).toContain("Plan for Victoria (Victorian Government, 2025)");
-		expect(container.textContent).toContain("Department of Transport and Planning, Victoria (CC BY 4.0)");
-		/* full credits: water/parks, A's LGA line, D's two lines, OSM, the derived CBD extent (round 3) */
+		expect(container.textContent).toContain("Train, tram and bus lines: GTFS Schedule, © Department of Transport and Planning (CC BY 4.0)");
+		expect(container.textContent).toContain("Detail map (roads, railway lines, tram tracks, stops, rivers, small parks, landmarks and affordable shopping): © OpenStreetMap contributors");
 		expect(container.textContent).toContain("CBD extent: derived by Urbanica from OpenStreetMap street centrelines");
 		expect(container.textContent).toContain("an indicative extent, not a planning-scheme or gazetted boundary");
 	});

@@ -25,10 +25,15 @@ describe("icon registry", () => {
 	});
 
 	it("is small: the interface ships only the icons it uses", () => {
-		/* The six tile glyphs, the nine chrome glyphs and the search round's
-		   kind set (one per data-contract kind, plus placeFallback and suburb
-		   — src/features/searchIndex.ts kindIconName) — every name is read by a
-		   render call, none is spare. */
-		expect(Object.keys(registry).length).toBeLessThanOrEqual(45);
+		/* The six tile glyphs, the nine chrome glyphs, the search round's
+		   kind set (one per data-contract kind, plus placeFallback and
+		   suburb — src/features/searchIndex.ts kindIconName) and the
+		   map-detail round's six overlay layer-control glyphs
+		   (CONTRACTS-DETAIL §9; `bus` reuses `transport`) — every name is
+		   read by a render call, none is spare. Cap raised 45 → 48 in the
+		   round's release merge (46 keys at the merge); the intent of the
+		   cap is a small bundle, not a literal (the same ruling that raised
+		   it 16 → 20 in the map-detail round). */
+		expect(Object.keys(registry).length).toBeLessThanOrEqual(48);
 	});
 });

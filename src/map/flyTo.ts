@@ -21,6 +21,9 @@ import { selectionPadding, type CameraView } from "./selection";
 export const FLY_TO_LGA_EVENT = "urbanica:fly-to-lga";
 export const FLY_TO_CENTRE_EVENT = "urbanica:fly-to-centre";
 export const FLY_TO_PLACE_EVENT = "urbanica:fly-to-place";
+/** The search box's landmark pick ({ id, lng, lat } — src/features/landmarks.ts
+ * flyToLandmark); the landmark card (src/layers/landmarks/Card.tsx) resolves it. */
+export const FLY_TO_LANDMARK_EVENT = "urbanica:fly-to-landmark";
 
 /** An LGA is shown whole, never magnified past this. */
 export const LGA_FLY_MAX_ZOOM = 12.5;
@@ -118,6 +121,32 @@ export function placeCamera(
 		view,
 		selectionPadding(phone),
 		PLACE_FLY_ZOOM,
+	);
+}
+
+/**
+ * A landmark picked from search is shown at street zoom, a step back
+ * from PLACE_FLY_ZOOM: the illustration and its tap card need room
+ * around the point, and the detail street names already read at 15.5.
+ */
+export const LANDMARK_FLY_ZOOM = 15.5;
+
+/** Camera centring a landmark in the interface-free area at LANDMARK_FLY_ZOOM
+ * (the same box trick as placeCamera, with the landmark zoom). */
+export function landmarkCamera(
+	point: { lng: number; lat: number },
+	view: CameraView,
+	phone: boolean,
+): Camera {
+	const e = 1e-6; // a box around the point: the fit clamps to the target zoom
+	return fitBoundsCamera(
+		[
+			[point.lng - e, point.lat - e],
+			[point.lng + e, point.lat + e],
+		],
+		view,
+		selectionPadding(phone),
+		LANDMARK_FLY_ZOOM,
 	);
 }
 

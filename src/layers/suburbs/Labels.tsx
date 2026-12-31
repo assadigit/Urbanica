@@ -23,15 +23,22 @@ import type { SuburbProps } from "../../core/contracts";
 import { useSelection } from "../../core/store";
 import { labelAnchor } from "../../map/geometry";
 import {
+        CBD_CALLOUT_OWNER,
         clearOwnLabels,
         headerReservedTop,
-	labelFrame,
+        labelsOf,
         placeLabel,
         rectsOverlap,
         useOverlayUpdate,
         type LabelRect,
 } from "../../map/overlay";
 import { localityLabelsAllowed, zoomBand } from "../../map/zoomBands";
+import { CENTRE_LABELS_OWNER } from "../centres/Labels";
+import { LGA_LABELS_OWNER, MARKERS_OWNER } from "../lgas/Labels";
+
+/** Registry owner of this pass (see src/map/overlay.ts). */
+export const SUBURB_LABELS_OWNER = "suburbs";
+
 
 type Label = {
         id: string;
@@ -102,6 +109,54 @@ const px = (map: MapRef, box: [number, number, number, number]) => {
 
 type Rect = LabelRect;
 
+/** toLabels is pure per dataset; cache it for suburbNameRects callers. */
+const labelCache = new WeakMap<FeatureCollection, Label[]>();
+
+/**
+ * The screen rectangles around suburb-name anchors at this camera:
+ * every locality whose polygon fits the band's size bar. Deliberately
+ * narrower than the full text box — a picture may sit beside a name,
+ * it just must not cover the name's anchor. Suburb names themselves
+ * never yield to pictures (this pass does not block on landmark
+ * rectangles), so a name like "Carlton" always shows. The landmark pass blocks on these so a
+ * picture steps aside for a suburb name deterministically — blocking
+ * on the registry instead deadlocks (a name hidden by a picture
+ * publishes no rectangle, so the picture never moves and the name
+ * never appears: "Carlton" behind the Melbourne Museum illustration).
+ */
+export function suburbNameRects(map: MapRef, suburbs: FeatureCollection): Rect[] {
+        if (!localityLabelsAllowed(zoomBand(map.getZoom()))) return [];
+        let labels = labelCache.get(suburbs);
+        if (!labels) {
+                labels = toLabels(suburbs);
+                labelCache.set(suburbs, labels);
+        }
+        const min =
+                zoomBand(map.getZoom()) === "transition"
+                        ? transitionLabelMinPixels
+                        : labelMinPixels;
+        const width = map.getCanvas().clientWidth;
+        const height = map.getCanvas().clientHeight;
+        const rects: Rect[] = [];
+        for (const label of labels) {
+                if (!label.anchor || !label.box) continue;
+                const point = map.project(label.anchor);
+                if (point.x < -60 || point.y < -60 || point.x > width + 60 || point.y > height + 60)
+                        continue;
+                const size = px(map, label.box);
+                if (size.width < min.width || size.height < min.height) continue;
+                const w = Math.min(label.name.length * 6.8 + 8, 46);
+                const h = 14;
+                rects.push({
+                        x1: point.x - w / 2,
+                        y1: point.y - h / 2,
+                        x2: point.x + w / 2,
+                        y2: point.y + h / 2,
+                });
+        }
+        return rects;
+}
+
 const overlaps = rectsOverlap;
 
 /**
@@ -159,7 +214,7 @@ export default function SuburbLabels({
                 if (!map) return;
                 // reclaim this layer's rectangles from the registry
                 // before placing this frame's (see src/map/overlay.ts)
-                clearOwnLabels("suburbs");
+                clearOwnLabels(SUBURB_LABELS_OWNER);
 			// overview band: no locality name at all (spec §8.1) — not even a
 			// hovered or selected one; the preview panel carries the name
 			if (!localityLabelsAllowed(zoomBand(map.getZoom()))) {
@@ -255,8 +310,21 @@ export default function SuburbLabels({
                 // pass 2 — greedy placement: highlighted first, then biggest;
                 // a label whose text would overlap an already-placed one hides
                 // Localities yield to every earlier pass (point symbols, council names,
-				// the CBD callout, centre names — registry order in overlay.ts)
-				const placed: Rect[] = [...labelFrame("suburbs")];
+                // the CBD callout, centre names — registry order in overlay.ts) and to
+                // nothing later: water, park and precinct names run after this
+                // pass and yield to suburb names, so this pass blocks on exactly
+                // the earlier owners. Landmark illustrations also run earlier,
+                // but they step aside for last frame's suburb rectangles, so
+                // blocking on their fresh rectangles here is mutual yielding,
+                // not suppression: the picture moves, the name keeps a slot.
+                // Reading the whole frame would also include the later passes'
+                // one-frame-old rectangles and could suppress a name for good.
+                const placed: Rect[] = [
+                        ...labelsOf(MARKERS_OWNER),
+                        ...labelsOf(CBD_CALLOUT_OWNER),
+                        ...labelsOf(LGA_LABELS_OWNER),
+                        ...labelsOf(CENTRE_LABELS_OWNER),
+                ];
                 const order = candidates
                         .filter((c) => c.area >= 0)
                         .sort((a, b) =>
@@ -273,7 +341,7 @@ export default function SuburbLabels({
                                 !placed.some((rect) => overlaps(candidate.text, rect))
                         ) {
                                 placed.push(candidate.text);
-                                placeLabel("suburbs", candidate.text);
+                                placeLabel(SUBURB_LABELS_OWNER, candidate.text);
                                 show.set(candidate.label.id, { point: candidate.point });
                         }
                 }

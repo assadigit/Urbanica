@@ -4,7 +4,10 @@ import { t } from "../i18n";
 /**
  * Data credits, collapsed behind an information disclosure by default
  * (owner request: the lengthy source list must not fill the sidebar).
- * The full wording stays one tap away for the licences.
+ * The full wording stays one tap away for the licences — the map-detail
+ * round's set (orchestrator/CONTRACTS-DETAIL.md §11: Vicmap, the activity
+ * centres and anchors, the transit lines, OpenStreetMap and the DTP GTFS
+ * licence, the CBD extent) in the disclosure form.
  */
 export function Credits({ titled = false, compact = false }: { titled?: boolean; compact?: boolean }) {
 	const [open, setOpen] = useState(false);
@@ -25,10 +28,14 @@ export function Credits({ titled = false, compact = false }: { titled?: boolean;
 							<p>{t("credits.lga")}</p>
 							<p>{t("credits.centreMarkers")}</p>
 							<p>{t("credits.centreAnchors")}</p>
+							<p>{t("credits.transit")}</p>
 							<p>{t("credits.osm")}</p>
 							<p>{t("credits.gtfs")}</p>
 							<p>{t("credits.cbdExtent")}</p>
 							<p>{t("credits.seifa")}</p>
+							<p>{t("credits.landUse")}</p>
+							<p>{t("credits.walkability")}</p>
+						<p>{t("credits.landmarks")}</p>
 						</>
 					)}
 				</div>

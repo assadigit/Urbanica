@@ -25,7 +25,7 @@ import { useMap } from "react-map-gl/maplibre";
 import { Icon } from "../design/icons/Icon";
 import { brandIconUrl, kindDotColor, kindIconName, type SearchPlace } from "../features/searchIndex";
 import { currentView, moveCamera } from "./cameraMove";
-import { FLY_TO_PLACE_EVENT, placeCamera } from "./flyTo";
+import { FLY_TO_LANDMARK_EVENT, FLY_TO_PLACE_EVENT, placeCamera } from "./flyTo";
 import { isPhone } from "./motion";
 import { useOverlayUpdate } from "./overlay";
 
@@ -80,6 +80,13 @@ export default function SearchFocus() {
 		window.addEventListener(FLY_TO_PLACE_EVENT, onFlyToPlace);
 		return () => window.removeEventListener(FLY_TO_PLACE_EVENT, onFlyToPlace);
 	}, [map]);
+
+	/* One focus at a time: a landmark pick replaces the pin with its card. */
+	useEffect(() => {
+		const onFlyToLandmark = (): void => setPlace(null);
+		window.addEventListener(FLY_TO_LANDMARK_EVENT, onFlyToLandmark);
+		return () => window.removeEventListener(FLY_TO_LANDMARK_EVENT, onFlyToLandmark);
+	}, []);
 
 	/* A click anywhere on the map clears the pin — the same click the shell
 	   uses to pick or clear a suburb. */
