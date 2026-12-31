@@ -76,23 +76,22 @@
 
 /* ---- the coordinate readout (§3.3) ---------------------------------- */
 
+/* The block wraps internally at every width (§3.1's shrink, and the
+   phone rows): the readout itself never wraps — coordinates stay one
+   line — but when the block is narrower than its contents the format
+   buttons drop to a second row instead of being overflowed under the
+   readout's text. The overflowed glyphs still own their pointer events
+   (measured in CI: the readout span intercepted the DD button's click
+   on WebKit and Firefox phones), so an un-wrapped overlap leaves the
+   buttons unclickable on those engines. */
 .toolkit-readout-block {
 	display: flex;
 	align-items: center;
+	flex-wrap: wrap;
+	justify-content: center;
+	row-gap: 6px;
 	column-gap: 10px;
 	min-inline-size: 0;
-}
-
-/* On desktop the bar shrinks by wrapping (§3.1): the readout block wraps
-   internally so the bar can go below the block's one-row width (the
-   readout itself never wraps — coordinates stay one line). Phones use
-   the grid rows in the ≤768px block instead. */
-@media (min-width: 769px) {
-	.toolkit-readout-block {
-		flex-wrap: wrap;
-		justify-content: center;
-		row-gap: 6px;
-	}
 }
 
 .toolkit-readout {
