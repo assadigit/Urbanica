@@ -50,7 +50,20 @@ export type SearchPlace = {
 };
 
 /** The shopping kinds of the data contract (CONTRACTS-DETAIL §4): the only kinds that carry a brand icon. */
-const SHOPPING_KINDS = new Set(["market", "fruit_veg", "discount_chain", "op_shop", "chemist", "supermarket"]);
+const SHOPPING_KINDS = new Set([
+	"market",
+	"fruit_veg",
+	"discount_chain",
+	"op_shop",
+	"chemist",
+	"supermarket",
+	// the Round 4 newcomer retail kinds (REQUEST 2)
+	"cheap_eats",
+	"middle_eastern_grocer",
+	"iranian_grocer",
+	"printing",
+	"bicycle_shop",
+]);
 
 /** True for the kinds that name a place to buy things (a brand can stand in for the name). */
 export function isShoppingKind(kind: string): boolean {
@@ -194,6 +207,17 @@ const KIND_ICONS: Record<string, IconName> = {
 	op_shop: "kindOpShop",
 	chemist: "kindChemist",
 	fruit_veg: "kindFruitVeg",
+	cheap_eats: "kindCheapEats",
+	middle_eastern_grocer: "kindMiddleEasternGrocer",
+	iranian_grocer: "kindIranianGrocer",
+	printing: "kindPrinting",
+	bicycle_shop: "kindBicycleShop",
+	medical_centre: "kindMedicalCentre",
+	bank: "kindBank",
+	community_centre: "kindCommunityCentre",
+	budget_gym: "kindBudgetGym",
+	aquatic_centre: "kindAquaticCentre",
+	government_service: "kindGovernmentService",
 	hospital: "kindHospital",
 	library: "kindLibrary",
 	stadium: "kindStadium",
@@ -242,6 +266,18 @@ const KIND_DOTS: Record<string, string> = {
 	op_shop: theme.opShopPin,
 	chemist: theme.chemistPin,
 	fruit_veg: theme.fruitVegDot,
+	// the Round 4 kinds tint with their map dot tones (theme detail*)
+	cheap_eats: theme.detailShoppingCheapEats,
+	middle_eastern_grocer: theme.detailShoppingMiddleEast,
+	iranian_grocer: theme.detailShoppingIranian,
+	printing: theme.detailShoppingPrinting,
+	bicycle_shop: theme.detailShoppingBicycle,
+	medical_centre: theme.detailServiceMedical,
+	bank: theme.detailServiceBank,
+	community_centre: theme.detailServiceCommunity,
+	budget_gym: theme.detailServiceGym,
+	aquatic_centre: theme.detailServiceAquatic,
+	government_service: theme.detailNewcomerGovernment,
 	hospital: theme.landmarkDot,
 	library: theme.landmarkDot,
 	stadium: theme.landmarkDot,

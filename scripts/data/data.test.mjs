@@ -789,7 +789,11 @@ describe("scripts/data/lib/shared.mjs parseOsmXml", () => {
 // index against the files on disk — the detail tile set this tree ships
 // (§1) — so they hold the rebuilt index to the round's data.
 const detailMeta = readJson("public/data/detail.json");
-const metropolitan = detailMeta.fixture === false;
+// REQUEST 2 healed this flag: it read `detailMeta.fixture === false`, a
+// field the release build never writes, so every metropolitan floor below
+// was structurally skipped. The metropolitan set is the one with more than
+// 1,000 tiles — the same test this file's other full-set gates use.
+const metropolitan = detailMeta.tiles > 1000;
 const TILE_FILE = /[/\\]detail[/\\](\d+)[/\\](\d+)[/\\](\d+)\.pbf$/;
 /** Extent-4096 tile point → [lng, lat] (the build's tileToLngLat). */
 const tileToLngLat = (z, x, y, [px, py]) => {
@@ -855,8 +859,16 @@ describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
   const kinds = index.kinds;
   const entries = index.entries;
   const streetKinds = new Set(["freeway", "arterial", "street"]);
-  const shoppingKinds = new Set(["supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg"]);
-  const landmarkKinds = new Set(["hospital", "library", "stadium", "museum", "zoo", "monument", "attraction", "university", "arts_centre", "gallery"]);
+  const shoppingKinds = new Set(["supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg", "cheap_eats", "middle_eastern_grocer", "iranian_grocer", "printing", "bicycle_shop"]);
+  const serviceKinds = new Set(["medical_centre", "bank", "community_centre", "budget_gym", "aquatic_centre"]);
+  // The landmark class is the tile set's full landmark vocabulary
+  // (CONTRACTS-DETAIL §2, config detail.landmarkKinds), not only the
+  // original ten kinds: measured on the published index the ten sum to 889
+  // while the full vocabulary sums to 1,598 — the count the 1,100 floor was
+  // calibrated against in the release merge (see the floors test). The set
+  // definition lagged the vocabulary; REQUEST 2 aligns them and keeps the
+  // floor, rather than lowering the floor to fit the narrower set.
+  const landmarkKinds = new Set(["hospital", "library", "stadium", "museum", "zoo", "monument", "attraction", "university", "arts_centre", "gallery", "theatre", "memorial", "college", "townhall", "bus_station", "ferry_terminal", "aerodrome", "winery", "landmark", "lighthouse", "botanical_garden", "casino", "conference_centre", "exhibition_centre", "aquarium"]);
   const waterKinds = new Set(["river", "canal", "basin", "water"]);
   const countByKind = {};
   for (const [, kindIndex] of entries) countByKind[kinds[kindIndex]] = (countByKind[kinds[kindIndex]] ?? 0) + 1;
@@ -895,7 +907,7 @@ describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
   it("has the contract's shape: v2, a source block, kinds, near and street names, and entries with an optional streetIndex and brand", () => {
     expect(index.v).toBe(2);
     expect(index.source.id).toBe("urbanica-search-index");
-    expect(index.source.derivedFrom).toEqual(["public/data/detail", "public/data/parks.geojson", "public/data/water.geojson", "public/data/suburbs.geojson"]);
+    expect(index.source.derivedFrom).toEqual(["public/data/detail", "public/data/shopping.json", "public/data/services.json", "public/data/newcomer.json", "public/data/parks.geojson", "public/data/water.geojson", "public/data/suburbs.geojson"]);
     expect(typeof index.source.title).toBe("string");
     expect(typeof index.source.licence).toBe("string");
     expect(Array.isArray(index.streets) && index.streets.every((s) => typeof s === "string" && s.trim() !== "")).toBe(true);
@@ -938,13 +950,19 @@ describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
     }
   });
 
-  it("lists the contract's kinds exactly — 42, or 43 with bus stops — and none missing by default", () => {
-    /* The map-detail round's release merge extended the landmark vocabulary to the round's tile pois kinds (CONTRACTS-DETAIL §2): theatre, memorial, college, townhall and the rest carry the placeFallback glyph in the search UI. */
-    const base = ["freeway", "arterial", "street", "station", "tram_stop", "taxi_rank", "supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg", "hospital", "library", "stadium", "museum", "zoo", "monument", "attraction", "university", "arts_centre", "gallery", "theatre", "memorial", "college", "townhall", "bus_station", "ferry_terminal", "aerodrome", "winery", "landmark", "lighthouse", "botanical_garden", "casino", "conference_centre", "exhibition_centre", "aquarium", "park", "river", "canal", "basin", "water"];
+  it("lists the contract's kinds exactly — 53, or 54 with bus stops — and none missing by default", () => {
+    /* The map-detail round's release merge extended the landmark vocabulary to the round's tile pois kinds (CONTRACTS-DETAIL §2): theatre, memorial, college, townhall and the rest carry the placeFallback glyph in the search UI. REQUEST 2 (31 December 2026) adds the Round 4 kinds after fruit_veg: the newcomer retail kinds, the everyday services and the curated government centres. */
+    const base = ["freeway", "arterial", "street", "station", "tram_stop", "taxi_rank", "supermarket", "discount_chain", "market", "op_shop", "chemist", "fruit_veg", "cheap_eats", "middle_eastern_grocer", "iranian_grocer", "printing", "bicycle_shop", "medical_centre", "bank", "community_centre", "budget_gym", "aquatic_centre", "government_service", "hospital", "library", "stadium", "museum", "zoo", "monument", "attraction", "university", "arts_centre", "gallery", "theatre", "memorial", "college", "townhall", "bus_station", "ferry_terminal", "aerodrome", "winery", "landmark", "lighthouse", "botanical_garden", "casino", "conference_centre", "exhibition_centre", "aquarium", "park", "river", "canal", "basin", "water"];
     expect(kinds, "kinds in the contract's order").toEqual(config.search.includeBusStops ? [...base.slice(0, 6), "bus_stop", ...base.slice(6)] : base);
     if (config.search.includeBusStops) expect(countByKind.bus_stop ?? 0).toBeGreaterThan(0);
     else expect(countByKind.bus_stop ?? 0, "no bus stops by default").toBe(0);
-    if (metropolitan) for (const kind of kinds) expect(countByKind[kind] ?? 0, `kind ${kind} used`).toBeGreaterThan(0);
+    // Three vocabulary kinds yield zero entries on the current tile set —
+    // detail.json's counts carry no pois.landmark / pois.lighthouse /
+    // pois.botanical_garden at all (measured 31 December 2026, REQUEST 2).
+    // The kinds stay in the vocabulary for a future tile build; every other
+    // kind must be used.
+    const zeroYieldKinds = new Set(["landmark", "lighthouse", "botanical_garden"]);
+    if (metropolitan) for (const kind of kinds) if (!zeroYieldKinds.has(kind)) expect(countByKind[kind] ?? 0, `kind ${kind} used`).toBeGreaterThan(0);
   });
 
   it("keeps nearIndex a real locality: every near name is a suburb, none repeated", () => {
@@ -976,18 +994,31 @@ describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
     // 1,889-place shopping index): 256 stations, 1,207 tram stops, 1,879
     // shopping places, 1,598 landmarks, 2,090 parks, 1,360 water, 49,190
     // street names, 8,003 places with an address street.
-    expect(entries.length, "total entries").toBeGreaterThanOrEqual(55_000);
+    // REQUEST 2 (31 December 2026) healed the metropolitan flag above, so
+    // these floors actually run, and folded the Round 4 places in: measured
+    // on the rebuilt index — 63,211 entries, 5,150 shopping places (cheap
+    // eats 2,848, Iranian grocers 31), 2,329 everyday services (medical
+    // centres 1,140), 19 government service centres, 1,598 landmarks over
+    // the full vocabulary (889 over the original ten kinds alone — the
+    // floor stays 1,100 against the full set it was calibrated on),
+    // 4,501 street names for addresses, 13,621 places with a street.
+    expect(entries.length, "total entries").toBeGreaterThanOrEqual(60_000);
     expect(countOf(streetKinds), "streets").toBeGreaterThanOrEqual(45_000);
     expect(countByKind.station ?? 0, "stations").toBeGreaterThanOrEqual(240);
     expect(countByKind.tram_stop ?? 0, "tram stops").toBeGreaterThanOrEqual(1_100);
     expect(countByKind.taxi_rank ?? 0, "taxi ranks").toBeGreaterThan(0);
-    expect(countOf(shoppingKinds), "shopping places").toBeGreaterThanOrEqual(1_800);
+    expect(countOf(shoppingKinds), "shopping places").toBeGreaterThanOrEqual(4_900);
+    expect(countByKind.cheap_eats ?? 0, "cheap eats").toBeGreaterThanOrEqual(2_700);
+    expect(countByKind.iranian_grocer ?? 0, "Iranian grocers").toBeGreaterThanOrEqual(28);
+    expect(countOf(serviceKinds), "everyday services").toBeGreaterThanOrEqual(2_200);
+    expect(countByKind.medical_centre ?? 0, "medical centres").toBeGreaterThanOrEqual(1_050);
+    expect(countByKind.government_service ?? 0, "government service centres").toBeGreaterThanOrEqual(15);
     expect(countOf(landmarkKinds), "landmarks").toBeGreaterThanOrEqual(1_100);
     expect(countByKind.park ?? 0, "parks").toBeGreaterThanOrEqual(2_000);
     expect(countOf(waterKinds), "water (rivers, canals, basins, bays and lakes)").toBeGreaterThanOrEqual(700);
     expect(index.near.length, "near suburbs").toBeGreaterThanOrEqual(450);
-    expect(index.streets.length, "street names for place addresses").toBeGreaterThanOrEqual(3_000);
-    expect(entries.filter((entry) => entry.length > 5 && entry[5] >= 0).length, "places with a street within 500 m").toBeGreaterThanOrEqual(5_000);
+    expect(index.streets.length, "street names for place addresses").toBeGreaterThanOrEqual(4_000);
+    expect(entries.filter((entry) => entry.length > 5 && entry[5] >= 0).length, "places with a street within 500 m").toBeGreaterThanOrEqual(12_000);
   });
 
   it("pins the anchors the owner named: Collins Street in the CBD, Port Phillip Bay once, Flinders Street station, five Costcos", () => {
@@ -1012,5 +1043,19 @@ describe("public/data/search-index.json (CONTRACTS-DETAIL §14)", () => {
     expect(costcos.length, "at least four Costco entries").toBeGreaterThanOrEqual(4);
     expect(new Set(costcos.map(([, , lng, lat]) => `${lng},${lat}`)).size, "the Costcos sit at distinct coordinates").toBeGreaterThanOrEqual(4);
     expect(costcos.filter((entry) => entry.length > 5 && entry[5] >= 0).length, "Costcos with an address street").toBeGreaterThanOrEqual(3);
+    // REQUEST 2's fold-in, pinned by example: a cheap-eats place, a curated
+    // Iranian grocery, a medical centre and a government service centre are
+    // findable, each with its suburb.
+    const cheapEats = entries.find(([name, kindIndex]) => name === "226 Sushi" && kinds[kindIndex] === "cheap_eats");
+    expect(cheapEats, "226 Sushi indexed as cheap eats").toBeDefined();
+    expect(index.near[cheapEats[4]], "226 Sushi's suburb").toBe("Melbourne");
+    const iranian = entries.filter(([name, kindIndex]) => name === "Darkoob Persian Grocery" && kinds[kindIndex] === "iranian_grocer");
+    expect(iranian, "Darkoob Persian Grocery exactly once (shopping + newcomer dedup)").toHaveLength(1);
+    expect(index.near[iranian[0][4]], "Darkoob Persian Grocery's suburb").toBe("Blackburn South");
+    const medical = entries.find(([name, kindIndex]) => name === "Albert Park Medical Centre" && kinds[kindIndex] === "medical_centre");
+    expect(medical, "Albert Park Medical Centre indexed").toBeDefined();
+    expect(index.near[medical[4]], "Albert Park Medical Centre's suburb").toBe("Albert Park");
+    const government = entries.find(([name, kindIndex]) => name === "Centrelink Box Hill" && kinds[kindIndex] === "government_service");
+    expect(government, "Centrelink Box Hill indexed").toBeDefined();
   });
 });
