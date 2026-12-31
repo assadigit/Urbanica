@@ -30,6 +30,10 @@ import { execSync } from "node:child_process";
  * set by GitHub Actions; defaults to main for local runs), so branches that
  * target the integration branch are only judged by their own changes.
  *
+ * A rename is judged by both its paths (`git diff --no-renames`): moving a
+ * file out of a lane's ownership, or out of a frozen root, changes the old
+ * path even though the content survives at the new one.
+ *
  * `node scripts/ci/lane-check.mjs --self-test` pins every map with the table
  * below, without git; CI runs it before the real check.
  */
@@ -599,7 +603,10 @@ const lane = laneKind(head);
 if (!isLane(lane)) process.exit(0);
 
 const base = `origin/${process.env.GITHUB_BASE_REF || "main"}`;
-const changed = execSync(`git diff --name-only ${base}...HEAD`)
+// --no-renames: a rename is a change to both its paths. With rename detection
+// on, --name-only lists only the destination, so a `git mv` out of a frozen
+// root or another lane's ownership would go unseen (A9's finding on #132).
+const changed = execSync(`git diff --name-only --no-renames ${base}...HEAD`)
 	.toString()
 	.split("\n")
 	.filter(Boolean);
