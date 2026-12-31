@@ -1,0 +1,1889 @@
+{
+  "round": "map-detail",
+  "check": "live-site spot-check (Session 6 — the round verified in main)",
+  "base": "https://melbourne.urbanica.workers.dev",
+  "edgeIp": "172.67.196.126",
+  "pinnedBecause": "the QA sandbox's DNS does not resolve *.workers.dev; the hostname is pinned to the edge IP via Chromium --host-resolver-rules (the IP resolved via DNS-over-HTTPS)",
+  "zoomHierarchy": {
+    "z11": "train lines drawn; NO detail-tile geometry (the detail layers draw from z14)",
+    "z12_5": "tram lines drawn; the network view (station labels from z12)",
+    "z14": "the detail tiles begin — roads/parks/water/railways draw",
+    "z15": "full detail — shopping pins and headliner landmarks (dots from 14.6), tram stops (15.0)",
+    "z16": "street names, taxi ranks (15.6), bus stops (16.0)",
+    "coast": "the negative control — water only, no detail geometry at any zoom"
+  },
+  "screens": [
+    {
+      "screen": "cbd-z11-1280x800",
+      "measuredZoom": 11,
+      "groups": {
+        "streets": 0,
+        "transit": 162,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 46,
+        "transit-tram-line": 0,
+        "transit-station-label": 0,
+        "detail-minor": 0,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 0
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 32,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "train lines drawn (transit-train-line > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 46
+        },
+        {
+          "check": "no detail-tile geometry at z11 (streets group = 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        },
+        {
+          "check": "no shopping pins at z11",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        }
+      ],
+      "evidence": {
+        "file": "live-cbd-z11-1280x800.png",
+        "bytes": 164162,
+        "quantizedFrom": 446221
+      }
+    },
+    {
+      "screen": "cbd-z12.5-1280x800",
+      "measuredZoom": 12.63210297184753,
+      "groups": {
+        "streets": 0,
+        "transit": 199,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 38,
+        "transit-tram-line": 45,
+        "transit-station-label": 0,
+        "detail-minor": 0,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 0
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 15,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "tram lines drawn from zoom 12.5 (transit-tram-line > 0 at ≈12.63)",
+          "ok": true,
+          "asserted": true,
+          "measured": 45
+        },
+        {
+          "check": "no detail-tile geometry below z14 (streets group = 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        },
+        {
+          "check": "station labels on the network view (from z12)",
+          "ok": true,
+          "asserted": false,
+          "measured": 0
+        }
+      ],
+      "evidence": {
+        "file": "live-cbd-z12.5-1280x800.png",
+        "bytes": 140625,
+        "quantizedFrom": 420865
+      }
+    },
+    {
+      "screen": "cbd-z14-1280x800",
+      "measuredZoom": 14,
+      "groups": {
+        "streets": 2014,
+        "transit": 574,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 21,
+        "parks": 271,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 55,
+        "transit-tram-line": 83,
+        "transit-station-label": 2,
+        "detail-minor": 553,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 21,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 18
+      },
+      "centreBox": {
+        "streets": 2,
+        "transit": 4,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "detail roads draw (streets group > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 2014
+        },
+        {
+          "check": "no shopping pins before 14.6",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        }
+      ],
+      "evidence": {
+        "file": "live-cbd-z14-1280x800.png",
+        "bytes": 218071,
+        "quantizedFrom": 646038
+      }
+    },
+    {
+      "screen": "cbd-z15-1280x800",
+      "measuredZoom": 15,
+      "groups": {
+        "streets": 1135,
+        "transit": 640,
+        "bus": 132,
+        "shopping": 18,
+        "landmarks": 24,
+        "parks": 129,
+        "taxi": 6
+      },
+      "canaries": {
+        "transit-train-line": 90,
+        "transit-tram-line": 91,
+        "transit-station-label": 6,
+        "detail-minor": 119,
+        "detail-shopping-dot": 17,
+        "detail-landmark-dot": 11,
+        "detail-stop-tram": 102,
+        "detail-taxi": 6,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 6
+      },
+      "centreBox": {
+        "streets": 5,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "detail roads draw (streets group > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 1135
+        },
+        {
+          "check": "shopping pins from 14.6 (shopping > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 18
+        },
+        {
+          "check": "tram-stop dots (threshold 15.0)",
+          "ok": true,
+          "asserted": false,
+          "measured": 102
+        }
+      ],
+      "evidence": {
+        "file": "live-cbd-z15-1280x800.png",
+        "bytes": 249775,
+        "quantizedFrom": 758356
+      }
+    },
+    {
+      "screen": "cbd-z16-1280x800",
+      "measuredZoom": 16,
+      "groups": {
+        "streets": 406,
+        "transit": 232,
+        "bus": 167,
+        "shopping": 44,
+        "landmarks": 45,
+        "parks": 18,
+        "taxi": 2
+      },
+      "canaries": {
+        "transit-train-line": 27,
+        "transit-tram-line": 88,
+        "transit-station-label": 0,
+        "detail-minor": 28,
+        "detail-shopping-dot": 22,
+        "detail-landmark-dot": 26,
+        "detail-stop-tram": 33,
+        "detail-taxi": 1,
+        "detail-stop-bus": 24,
+        "detail-road-name-minor": 10,
+        "detail-water": 1
+      },
+      "centreBox": {
+        "streets": 2,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "street names drawn (detail-road-name-minor > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 10
+        },
+        {
+          "check": "taxi-rank dots (threshold 15.6)",
+          "ok": true,
+          "asserted": false,
+          "measured": 1
+        },
+        {
+          "check": "bus-stop dots (threshold 16.0)",
+          "ok": true,
+          "asserted": false,
+          "measured": 24
+        }
+      ],
+      "evidence": {
+        "file": "live-cbd-z16-1280x800.png",
+        "bytes": 199501,
+        "quantizedFrom": 585869
+      }
+    },
+    {
+      "screen": "footscray-z11-1280x800",
+      "measuredZoom": 11,
+      "groups": {
+        "streets": 0,
+        "transit": 162,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 46,
+        "transit-tram-line": 0,
+        "transit-station-label": 0,
+        "detail-minor": 0,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 0
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 24,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "train lines drawn (transit-train-line > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 46
+        },
+        {
+          "check": "no detail-tile geometry at z11 (streets group = 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        },
+        {
+          "check": "no shopping pins at z11",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "footscray-z12.5-1280x800",
+      "measuredZoom": 12.63210297184753,
+      "groups": {
+        "streets": 0,
+        "transit": 205,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 30,
+        "transit-tram-line": 35,
+        "transit-station-label": 0,
+        "detail-minor": 0,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 0
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 24,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "tram lines drawn from zoom 12.5 (transit-tram-line > 0 at ≈12.63)",
+          "ok": true,
+          "asserted": true,
+          "measured": 35
+        },
+        {
+          "check": "no detail-tile geometry below z14 (streets group = 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        },
+        {
+          "check": "station labels on the network view (from z12)",
+          "ok": true,
+          "asserted": false,
+          "measured": 0
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "footscray-z14-1280x800",
+      "measuredZoom": 14,
+      "groups": {
+        "streets": 1618,
+        "transit": 193,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 4,
+        "parks": 125,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 13,
+        "transit-tram-line": 1,
+        "transit-station-label": 0,
+        "detail-minor": 563,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 4,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 8
+      },
+      "centreBox": {
+        "streets": 8,
+        "transit": 6,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "detail roads draw (streets group > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 1618
+        },
+        {
+          "check": "no shopping pins before 14.6",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "footscray-z15-1280x800",
+      "measuredZoom": 15,
+      "groups": {
+        "streets": 833,
+        "transit": 155,
+        "bus": 39,
+        "shopping": 9,
+        "landmarks": 6,
+        "parks": 75,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 13,
+        "transit-tram-line": 4,
+        "transit-station-label": 3,
+        "detail-minor": 186,
+        "detail-shopping-dot": 8,
+        "detail-landmark-dot": 3,
+        "detail-stop-tram": 7,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 6
+      },
+      "centreBox": {
+        "streets": 4,
+        "transit": 3,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "detail roads draw (streets group > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 833
+        },
+        {
+          "check": "shopping pins from 14.6 (shopping > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 9
+        },
+        {
+          "check": "tram-stop dots (threshold 15.0)",
+          "ok": true,
+          "asserted": false,
+          "measured": 7
+        }
+      ],
+      "evidence": {
+        "file": "live-footscray-z15-1280x800.png",
+        "bytes": 209138,
+        "quantizedFrom": 560436
+      }
+    },
+    {
+      "screen": "footscray-z16-1280x800",
+      "measuredZoom": 16,
+      "groups": {
+        "streets": 362,
+        "transit": 151,
+        "bus": 95,
+        "shopping": 26,
+        "landmarks": 13,
+        "parks": 32,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 19,
+        "transit-tram-line": 3,
+        "transit-station-label": 1,
+        "detail-minor": 47,
+        "detail-shopping-dot": 15,
+        "detail-landmark-dot": 6,
+        "detail-stop-tram": 4,
+        "detail-taxi": 0,
+        "detail-stop-bus": 39,
+        "detail-road-name-minor": 27,
+        "detail-water": 3
+      },
+      "centreBox": {
+        "streets": 1,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "street names drawn (detail-road-name-minor > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 27
+        },
+        {
+          "check": "taxi-rank dots (threshold 15.6)",
+          "ok": true,
+          "asserted": false,
+          "measured": 0
+        },
+        {
+          "check": "bus-stop dots (threshold 16.0)",
+          "ok": true,
+          "asserted": false,
+          "measured": 39
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "st-kilda-z11-1280x800",
+      "measuredZoom": 11,
+      "groups": {
+        "streets": 0,
+        "transit": 136,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 40,
+        "transit-tram-line": 0,
+        "transit-station-label": 0,
+        "detail-minor": 0,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 0
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "train lines drawn (transit-train-line > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 40
+        },
+        {
+          "check": "no detail-tile geometry at z11 (streets group = 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        },
+        {
+          "check": "no shopping pins at z11",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "st-kilda-z12.5-1280x800",
+      "measuredZoom": 12.63210297184753,
+      "groups": {
+        "streets": 0,
+        "transit": 86,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 19,
+        "transit-tram-line": 32,
+        "transit-station-label": 0,
+        "detail-minor": 0,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 0
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "tram lines drawn from zoom 12.5 (transit-tram-line > 0 at ≈12.63)",
+          "ok": true,
+          "asserted": true,
+          "measured": 32
+        },
+        {
+          "check": "no detail-tile geometry below z14 (streets group = 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        },
+        {
+          "check": "station labels on the network view (from z12)",
+          "ok": true,
+          "asserted": false,
+          "measured": 0
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "st-kilda-z14-1280x800",
+      "measuredZoom": 14,
+      "groups": {
+        "streets": 1071,
+        "transit": 80,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 76,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 4,
+        "transit-tram-line": 27,
+        "transit-station-label": 0,
+        "detail-minor": 418,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 10
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 1
+      },
+      "checks": [
+        {
+          "check": "detail roads draw (streets group > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 1071
+        },
+        {
+          "check": "no shopping pins before 14.6",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "st-kilda-z15-1280x800",
+      "measuredZoom": 15,
+      "groups": {
+        "streets": 390,
+        "transit": 44,
+        "bus": 13,
+        "shopping": 5,
+        "landmarks": 2,
+        "parks": 54,
+        "taxi": 1
+      },
+      "canaries": {
+        "transit-train-line": 0,
+        "transit-tram-line": 12,
+        "transit-station-label": 0,
+        "detail-minor": 113,
+        "detail-shopping-dot": 3,
+        "detail-landmark-dot": 1,
+        "detail-stop-tram": 19,
+        "detail-taxi": 1,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 6
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 1
+      },
+      "checks": [
+        {
+          "check": "detail roads draw (streets group > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 390
+        },
+        {
+          "check": "shopping pins (the round's gated places assert this; these views only record)",
+          "ok": true,
+          "asserted": false,
+          "measured": 5
+        },
+        {
+          "check": "tram-stop dots (threshold 15.0)",
+          "ok": true,
+          "asserted": false,
+          "measured": 19
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "st-kilda-z16-1280x800",
+      "measuredZoom": 16,
+      "groups": {
+        "streets": 157,
+        "transit": 23,
+        "bus": 9,
+        "shopping": 6,
+        "landmarks": 14,
+        "parks": 24,
+        "taxi": 2
+      },
+      "canaries": {
+        "transit-train-line": 0,
+        "transit-tram-line": 8,
+        "transit-station-label": 0,
+        "detail-minor": 33,
+        "detail-shopping-dot": 3,
+        "detail-landmark-dot": 8,
+        "detail-stop-tram": 5,
+        "detail-taxi": 1,
+        "detail-stop-bus": 4,
+        "detail-road-name-minor": 10,
+        "detail-water": 4
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 1
+      },
+      "checks": [
+        {
+          "check": "street names drawn (detail-road-name-minor > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 10
+        },
+        {
+          "check": "taxi-rank dots (threshold 15.6)",
+          "ok": true,
+          "asserted": false,
+          "measured": 1
+        },
+        {
+          "check": "bus-stop dots (threshold 16.0)",
+          "ok": true,
+          "asserted": false,
+          "measured": 4
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "box-hill-z11-1280x800",
+      "measuredZoom": 11,
+      "groups": {
+        "streets": 0,
+        "transit": 130,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 44,
+        "transit-tram-line": 0,
+        "transit-station-label": 0,
+        "detail-minor": 0,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 0
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 4,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "train lines drawn (transit-train-line > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 44
+        },
+        {
+          "check": "no detail-tile geometry at z11 (streets group = 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        },
+        {
+          "check": "no shopping pins at z11",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "box-hill-z12.5-1280x800",
+      "measuredZoom": 12.63210297184753,
+      "groups": {
+        "streets": 0,
+        "transit": 20,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 6,
+        "transit-tram-line": 8,
+        "transit-station-label": 0,
+        "detail-minor": 0,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 0
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 4,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "tram lines drawn from zoom 12.5 (transit-tram-line > 0 at ≈12.63)",
+          "ok": true,
+          "asserted": true,
+          "measured": 8
+        },
+        {
+          "check": "no detail-tile geometry below z14 (streets group = 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        },
+        {
+          "check": "station labels on the network view (from z12)",
+          "ok": true,
+          "asserted": false,
+          "measured": 0
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "box-hill-z14-1280x800",
+      "measuredZoom": 14,
+      "groups": {
+        "streets": 1300,
+        "transit": 37,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 89,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 10,
+        "transit-tram-line": 2,
+        "transit-station-label": 0,
+        "detail-minor": 549,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 4
+      },
+      "centreBox": {
+        "streets": 5,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 1,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "detail roads draw (streets group > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 1300
+        },
+        {
+          "check": "no shopping pins before 14.6",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "box-hill-z15-1280x800",
+      "measuredZoom": 15,
+      "groups": {
+        "streets": 497,
+        "transit": 31,
+        "bus": 79,
+        "shopping": 6,
+        "landmarks": 0,
+        "parks": 54,
+        "taxi": 1
+      },
+      "canaries": {
+        "transit-train-line": 6,
+        "transit-tram-line": 2,
+        "transit-station-label": 1,
+        "detail-minor": 149,
+        "detail-shopping-dot": 6,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 6,
+        "detail-taxi": 1,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 2
+      },
+      "centreBox": {
+        "streets": 6,
+        "transit": 0,
+        "bus": 2,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 1,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "detail roads draw (streets group > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 497
+        },
+        {
+          "check": "shopping pins (the round's gated places assert this; these views only record)",
+          "ok": true,
+          "asserted": false,
+          "measured": 6
+        },
+        {
+          "check": "tram-stop dots (threshold 15.0)",
+          "ok": true,
+          "asserted": false,
+          "measured": 6
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "box-hill-z16-1280x800",
+      "measuredZoom": 16,
+      "groups": {
+        "streets": 226,
+        "transit": 30,
+        "bus": 142,
+        "shopping": 26,
+        "landmarks": 9,
+        "parks": 20,
+        "taxi": 1
+      },
+      "canaries": {
+        "transit-train-line": 10,
+        "transit-tram-line": 0,
+        "transit-station-label": 1,
+        "detail-minor": 62,
+        "detail-shopping-dot": 15,
+        "detail-landmark-dot": 5,
+        "detail-stop-tram": 1,
+        "detail-taxi": 1,
+        "detail-stop-bus": 33,
+        "detail-road-name-minor": 25,
+        "detail-water": 0
+      },
+      "centreBox": {
+        "streets": 4,
+        "transit": 0,
+        "bus": 4,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "street names drawn (detail-road-name-minor > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 25
+        },
+        {
+          "check": "taxi-rank dots (threshold 15.6)",
+          "ok": true,
+          "asserted": false,
+          "measured": 1
+        },
+        {
+          "check": "bus-stop dots (threshold 16.0)",
+          "ok": true,
+          "asserted": false,
+          "measured": 33
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "frankston-z11-1280x800",
+      "measuredZoom": 11,
+      "groups": {
+        "streets": 0,
+        "transit": 16,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 6,
+        "transit-tram-line": 0,
+        "transit-station-label": 0,
+        "detail-minor": 0,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 0
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 4,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "train lines drawn (transit-train-line > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 6
+        },
+        {
+          "check": "no detail-tile geometry at z11 (streets group = 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        },
+        {
+          "check": "no shopping pins at z11",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "frankston-z12.5-1280x800",
+      "measuredZoom": 12.63210297184753,
+      "groups": {
+        "streets": 0,
+        "transit": 6,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 3,
+        "transit-tram-line": 0,
+        "transit-station-label": 0,
+        "detail-minor": 0,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 0
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "tram lines (Frankston has no tram network; the coast screen is over the bay)",
+          "ok": true,
+          "asserted": false,
+          "measured": 0
+        },
+        {
+          "check": "no detail-tile geometry below z14 (streets group = 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        },
+        {
+          "check": "station labels on the network view (from z12)",
+          "ok": true,
+          "asserted": false,
+          "measured": 0
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "frankston-z14-1280x800",
+      "measuredZoom": 14,
+      "groups": {
+        "streets": 1022,
+        "transit": 32,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 1,
+        "parks": 37,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 7,
+        "transit-tram-line": 0,
+        "transit-station-label": 0,
+        "detail-minor": 419,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 1,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 14
+      },
+      "centreBox": {
+        "streets": 4,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "detail roads draw (streets group > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 1022
+        },
+        {
+          "check": "no shopping pins before 14.6",
+          "ok": true,
+          "asserted": true,
+          "measured": 0
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "frankston-z15-1280x800",
+      "measuredZoom": 15,
+      "groups": {
+        "streets": 521,
+        "transit": 32,
+        "bus": 86,
+        "shopping": 6,
+        "landmarks": 2,
+        "parks": 21,
+        "taxi": 1
+      },
+      "canaries": {
+        "transit-train-line": 5,
+        "transit-tram-line": 0,
+        "transit-station-label": 1,
+        "detail-minor": 125,
+        "detail-shopping-dot": 6,
+        "detail-landmark-dot": 1,
+        "detail-stop-tram": 0,
+        "detail-taxi": 1,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 7
+      },
+      "centreBox": {
+        "streets": 2,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "detail roads draw (streets group > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 521
+        },
+        {
+          "check": "shopping pins (the round's gated places assert this; these views only record)",
+          "ok": true,
+          "asserted": false,
+          "measured": 6
+        },
+        {
+          "check": "tram-stop dots (threshold 15.0)",
+          "ok": true,
+          "asserted": false,
+          "measured": 0
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "frankston-z16-1280x800",
+      "measuredZoom": 16,
+      "groups": {
+        "streets": 306,
+        "transit": 26,
+        "bus": 158,
+        "shopping": 12,
+        "landmarks": 8,
+        "parks": 14,
+        "taxi": 1
+      },
+      "canaries": {
+        "transit-train-line": 4,
+        "transit-tram-line": 0,
+        "transit-station-label": 1,
+        "detail-minor": 54,
+        "detail-shopping-dot": 6,
+        "detail-landmark-dot": 4,
+        "detail-stop-tram": 0,
+        "detail-taxi": 1,
+        "detail-stop-bus": 27,
+        "detail-road-name-minor": 24,
+        "detail-water": 6
+      },
+      "centreBox": {
+        "streets": 1,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "street names drawn (detail-road-name-minor > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 24
+        },
+        {
+          "check": "taxi-rank dots (threshold 15.6)",
+          "ok": true,
+          "asserted": false,
+          "measured": 1
+        },
+        {
+          "check": "bus-stop dots (threshold 16.0)",
+          "ok": true,
+          "asserted": false,
+          "measured": 27
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "coast-z11-1280x800",
+      "measuredZoom": 11,
+      "groups": {
+        "streets": 0,
+        "transit": 104,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 38,
+        "transit-tram-line": 0,
+        "transit-station-label": 0,
+        "detail-minor": 0,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 0
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "no detail geometry in the centre box over the bay",
+          "ok": true,
+          "asserted": true,
+          "measured": {
+            "streets": 0,
+            "transit": 0,
+            "bus": 0,
+            "shopping": 0,
+            "landmarks": 0,
+            "parks": 0,
+            "taxi": 0,
+            "detailWater": 0
+          }
+        },
+        {
+          "check": "whole-view streets (the shoreline edge at z14/z15)",
+          "ok": true,
+          "asserted": false,
+          "measured": 0
+        },
+        {
+          "check": "transit features in the bay view",
+          "ok": true,
+          "asserted": false,
+          "measured": 104
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "coast-z12.5-1280x800",
+      "measuredZoom": 12.63210297184753,
+      "groups": {
+        "streets": 0,
+        "transit": 10,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 4,
+        "transit-tram-line": 2,
+        "transit-station-label": 0,
+        "detail-minor": 0,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 0
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "no detail geometry in the centre box over the bay",
+          "ok": true,
+          "asserted": true,
+          "measured": {
+            "streets": 0,
+            "transit": 0,
+            "bus": 0,
+            "shopping": 0,
+            "landmarks": 0,
+            "parks": 0,
+            "taxi": 0,
+            "detailWater": 0
+          }
+        },
+        {
+          "check": "whole-view streets (the shoreline edge at z14/z15)",
+          "ok": true,
+          "asserted": false,
+          "measured": 0
+        },
+        {
+          "check": "transit features in the bay view",
+          "ok": true,
+          "asserted": false,
+          "measured": 10
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "coast-z14-1280x800",
+      "measuredZoom": 14,
+      "groups": {
+        "streets": 449,
+        "transit": 18,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 1,
+        "parks": 27,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 5,
+        "transit-tram-line": 0,
+        "transit-station-label": 0,
+        "detail-minor": 166,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 1,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 5
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 1
+      },
+      "checks": [
+        {
+          "check": "no detail geometry in the centre box over the bay",
+          "ok": true,
+          "asserted": true,
+          "measured": {
+            "streets": 0,
+            "transit": 0,
+            "bus": 0,
+            "shopping": 0,
+            "landmarks": 0,
+            "parks": 0,
+            "taxi": 0,
+            "detailWater": 1
+          }
+        },
+        {
+          "check": "whole-view streets (the shoreline edge at z14/z15)",
+          "ok": true,
+          "asserted": false,
+          "measured": 449
+        },
+        {
+          "check": "transit features in the bay view",
+          "ok": true,
+          "asserted": false,
+          "measured": 18
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "coast-z15-1280x800",
+      "measuredZoom": 15,
+      "groups": {
+        "streets": 140,
+        "transit": 11,
+        "bus": 10,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 5,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 2,
+        "transit-tram-line": 0,
+        "transit-station-label": 1,
+        "detail-minor": 25,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 4
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "no detail geometry in the centre box over the bay",
+          "ok": true,
+          "asserted": true,
+          "measured": {
+            "streets": 0,
+            "transit": 0,
+            "bus": 0,
+            "shopping": 0,
+            "landmarks": 0,
+            "parks": 0,
+            "taxi": 0,
+            "detailWater": 0
+          }
+        },
+        {
+          "check": "whole-view streets (the shoreline edge at z14/z15)",
+          "ok": true,
+          "asserted": false,
+          "measured": 140
+        },
+        {
+          "check": "transit features in the bay view",
+          "ok": true,
+          "asserted": false,
+          "measured": 11
+        }
+      ],
+      "evidence": {
+        "file": "live-coast-z15-1280x800.png",
+        "bytes": 135222,
+        "quantizedFrom": null
+      }
+    },
+    {
+      "screen": "coast-z16-1280x800",
+      "measuredZoom": 16,
+      "groups": {
+        "streets": 0,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0
+      },
+      "canaries": {
+        "transit-train-line": 0,
+        "transit-tram-line": 0,
+        "transit-station-label": 0,
+        "detail-minor": 0,
+        "detail-shopping-dot": 0,
+        "detail-landmark-dot": 0,
+        "detail-stop-tram": 0,
+        "detail-taxi": 0,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 1
+      },
+      "centreBox": {
+        "streets": 0,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "no detail geometry in the centre box over the bay",
+          "ok": true,
+          "asserted": true,
+          "measured": {
+            "streets": 0,
+            "transit": 0,
+            "bus": 0,
+            "shopping": 0,
+            "landmarks": 0,
+            "parks": 0,
+            "taxi": 0,
+            "detailWater": 0
+          }
+        },
+        {
+          "check": "whole-view streets (the shoreline edge at z14/z15)",
+          "ok": true,
+          "asserted": false,
+          "measured": 0
+        },
+        {
+          "check": "transit features in the bay view",
+          "ok": true,
+          "asserted": false,
+          "measured": 0
+        }
+      ],
+      "evidence": null
+    },
+    {
+      "screen": "cbd-z15-390x844",
+      "measuredZoom": 15,
+      "groups": {
+        "streets": 503,
+        "transit": 330,
+        "bus": 0,
+        "shopping": 11,
+        "landmarks": 15,
+        "parks": 40,
+        "taxi": 4
+      },
+      "canaries": {
+        "transit-train-line": 51,
+        "transit-tram-line": 68,
+        "transit-station-label": 4,
+        "detail-minor": 49,
+        "detail-shopping-dot": 11,
+        "detail-landmark-dot": 7,
+        "detail-stop-tram": 41,
+        "detail-taxi": 4,
+        "detail-stop-bus": 0,
+        "detail-road-name-minor": 0,
+        "detail-water": 4
+      },
+      "centreBox": {
+        "streets": 5,
+        "transit": 0,
+        "bus": 0,
+        "shopping": 0,
+        "landmarks": 0,
+        "parks": 0,
+        "taxi": 0,
+        "detailWater": 0
+      },
+      "checks": [
+        {
+          "check": "detail roads draw (streets group > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 503
+        },
+        {
+          "check": "shopping pins from 14.6 (shopping > 0)",
+          "ok": true,
+          "asserted": true,
+          "measured": 11
+        },
+        {
+          "check": "tram-stop dots (threshold 15.0)",
+          "ok": true,
+          "asserted": false,
+          "measured": 41
+        }
+      ],
+      "evidence": {
+        "file": "live-cbd-z15-390x844.png",
+        "bytes": 175398,
+        "quantizedFrom": 490608
+      }
+    }
+  ],
+  "overlayControl": {
+    "rows": [
+      {
+        "label": "Streets & roads",
+        "checkboxes": 1
+      },
+      {
+        "label": "Public transport",
+        "checkboxes": 1
+      },
+      {
+        "label": "Bus routes",
+        "checkboxes": 1
+      },
+      {
+        "label": "Affordable shopping",
+        "checkboxes": 1
+      },
+      {
+        "label": "Landmarks",
+        "checkboxes": 1
+      },
+      {
+        "label": "Parks",
+        "checkboxes": 1
+      },
+      {
+        "label": "Taxi ranks",
+        "checkboxes": 1
+      }
+    ],
+    "allRowsPresent": true,
+    "streetsToggle": {
+      "before": "visible",
+      "off": "none",
+      "back": "visible",
+      "streetsFeaturesOff": 0,
+      "streetsFeaturesOn": 1135,
+      "pass": true
+    },
+    "evidence": {
+      "file": "live-streets-off-cbd-z15-1280x800.png",
+      "bytes": 148108,
+      "quantizedFrom": 486883
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "verdict": {
+    "failedChecks": [],
+    "overlayControl": true,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "status": "pass"
+  },
+  "capturedAt": "2026-12-31T02:05:31.836Z",
+  "commit": "7cd2eca7438bffbc39e1e89ba4bdd23f3028862c",
+  "baseNote": "the deployed worker at the check time; main carries the round plus the Round-4 work merged after it (the landmarks layer's zoom behaviour is the Round-4 owner correction: none at overview, first at 12.5)"
+}

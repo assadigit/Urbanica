@@ -3,6 +3,138 @@
 
 Round 3 "map detail". Branch `agent/e-qa` · worktree `worktrees/e-qa` · base: Session-0 tip `b46c6d3` on `integration/map-detail`. Report format: `orchestrator/AGENT-RULES.md` §6.
 
+## Round 3 — Session 6 (2026-12-31): the round verified in main — the closing record
+
+### 1. Status
+
+**AGENT E — DONE (Session 6: the round's close — the in-main verification, the live-site spot-check, the branch disposition). Agent E is finished.** Round 3 is verified IN MAIN: PR #61's merge `475974c2` (2026-12-30T07:01Z), `9e97b2cb` and `951400f6` are all ancestors of main tip `ccd89c84` (verified with `git merge-base --is-ancestor`), and the gates measured on main's tip in this session are green — lint 289 files 0/0, unit **1261 passed / 2 skipped**, build exit 0, Chromium both projects **134 passed / 0 failed / 10 skipped** (identical to CI's latest main-push run), the budget **4948 / 4927 / 4641 ms** solo (CI's authority number: **4745 ms**). The live site is spot-checked end-to-end (`docs/qa/live-spot-check.json`): every data file 200 with the sign-off byte counts, the round's zoom hierarchy verified at all six test places (31 screens), the §9 overlay controls verified (all rows, the toggle flips layer visibility and back), zero console/page errors. Two live findings: the Worker rename means the current deploy answers at **melbourne.urbanica.workers.dev** (the pre-rename hostname still serves a frozen deploy), and `wheelHalf`'s trusted wheel is inert after the drag-centre pan on this build — the manifest's "z12.5" frames were captured at zoom 12.0 (a calibration note, recorded below; no gate weakened, no product defect). The branch disposition is executed per the Session-5 audit: the superseded `agent/e-qa` is never merged as-is; its three docs-only commits are cherry-picked onto the fresh `agent/e-qa-session6` (based on main), which carries this session's records and is open as **PR #120** — the Session-5 PR-creation blocker did not reproduce (the token now answers `POST /pulls` with 201).
+
+### 2. Base / branch / worktree
+
+`agent/e-qa-session6` = main tip `ccd89c84` (PR #118's merge: the round + Round-4's rent/retail/services/curated/landmarks work + the Gisborne fix + the Worker rename `a0479ee6`) + the three cherry-picked docs commits (`9dd8b19e`→`7dc6b76e` the Session-5 record, `948539a3`→`504a8828` the PR-blocker note, `92d18fc3`→`7cd2eca7` the Session-5 finalization audit — all docs-only, verified `--stat` = E-QA.md alone) + this session's commits. This sandbox: a fresh clone at `/tmp/urbanica-e`, `npm ci` from the unchanged lockfile, Playwright Chromium 161.0.8219.4 installed fresh.
+
+### 3. Files created / modified
+
+`scripts/e2e/live-spot-check.mjs` (new — the live-site spot-check: the round's camera model against the deployed worker, the DNS-pinned Chromium, the zoom-hierarchy assertions, the overlay-control interaction pass), `docs/qa/live-spot-check.json` (new — the machine-readable report) + `docs/qa/live-*.png` (9 evidence frames, each under the 400 KB capture budget), `docs/QA-REPORT.md` (the Session-6 section + the Round-1 §3 pointer), `docs/progress/E-QA.md` (this record). No test, no gate, no product file touched.
+
+### 4. Summary and decisions
+
+- **The in-main verification is the gates on main's tip, cross-checked against CI's own main-push run** — the same `--grep-invert "main content"` line CI runs, so the numbers are directly comparable: local 134/0/10 vs CI 134/10 — an exact match. The Session-5 tree's 120/0/10 grew by the Round-4 lanes' tests; nothing of the round's own suite was weakened or removed (the release's `map-ui.e2e.ts` locator question resolved in main's favour — the "Map key" wording — before this session; this session changed no test).
+- **The live-site check ran from the sandbox that "could not" run it**: the resolver answers no A record for `*.workers.dev`, but the edge IP is obtainable via DNS-over-HTTPS and Chromium accepts `--host-resolver-rules`. The check is honest about being pinned (recorded in the report's `pinnedBecause`).
+- **The hostname finding**: `urbanica.urbanica.workers.dev` (the URL every record since the release cites) is a FROZEN pre-rename deployment (`index-DAZDqkTw.js`); `melbourne.urbanica.workers.dev` serves the current deploy, byte-identical in bundle names to this session's fresh build of main's tip (`index-CLp0aON8.js`). The spot-check ran against the current one. The orchestrator should delete the stale worker (REQUEST below).
+- **The `wheelHalf` calibration finding**: after `centreCamera`'s synthetic drag, a trusted wheel (Playwright's `page.mouse.wheel`) is silently ignored by this maplibre/chromium build — measured across six places: four stayed at zoom 12.0000, two landed at 12.3161 (flaky, not deterministic). The manifest's "z12.5" frames were therefore captured at zoom 12.0 (mostly) — valid network-view frames with an off zoom label. `wheelHalf`'s +0.5/notch comment is also off: one −225 notch is +0.316 measured. The live check's z12.5 screens use two SYNTHETIC in-page wheel notches (the same `dispatchEvent` class the model's own `dragBy` uses) landing at ≈12.63 — above the 12.5 tram threshold they exist to verify — with `measuredZoom` recorded on every screen. No e2e gate ever depended on `wheelHalf` (verified: no gate references it; the landmarks gate uses the map-hook `setView` with a landed-zoom assertion).
+- **The coast screen's z14/z15 views legitimately hold shoreline streets** (the place is ~1 km offshore; at z14/z15 the eastern view edge reaches the shore). The spot-check asserts the coast gate's own meaning — the canvas-centre box paints water, no detail geometry in it — rather than the whole view; the whole-view counts are recorded beside it.
+- **The branch disposition follows the Session-5 audit exactly**: `agent/e-qa` @ `92d18fc3` is superseded (its `4fc6730f` locator change would regress main's "Map key" wording) and is never merged as-is; its value — the Session-5 records — is preserved by the cherry-picks. The fresh branch also carries the live-check script and the Session-6 records.
+
+### 5. Commands run and results
+
+| Command | Result |
+|---|---|
+| `git merge-base --is-ancestor {475974c2, 9e97b2cb, 951400f6, ac8452f8} main` | all YES — the round, the Session-3 tip, PR #81's head and the crash fix are in main |
+| `npm ci` | exit 0 (lockfile-exact) |
+| `npm run lint` | exit 0 — **289 files, 0 errors, 0 warnings** |
+| `npm test` | exit 0 — **85 files, 1261 passed, 2 skipped** |
+| `npm run build` | exit 0 — tsc clean, `✓ built in 2.74s`, `index-CLp0aON8.js` (the live deploy's exact bundle name) |
+| `E2E_PORT=4180 npx playwright test --project=chromium-desktop --project=chromium-phone --grep-invert "main content"` | **134 passed, 0 failed, 10 skipped** (22.2 min, exit 0) — matches CI's main-push Chromium run exactly (134/10, 10.2 min) |
+| budget ×3 solo (`tests/e2e/budget.e2e.ts --project=chromium-phone`) | **4948 / 4927 / 4641 ms — all pass** (< 6000; load 2.1–2.5) |
+| CI's latest main-push run (52867420604, the cross-check) | **all success** — Chromium 134/10, Firefox 125/19, WebKit 125/19, budget **4745 ms**, quality + deploy green; every completed main-push run since the merge green (one E2E run on `7eddae01` was cancelled mid-flight by the next push — its CI twin and the next push's full matrix are green) |
+| live data probes (curl, pinned hostname) | every file 200 with the sign-off bytes: detail.json 5,677 B · train 91,689 B · tram 48,237 B · bus 855,635 B · shopping.json 400,093 B · search-index 2,609,040 B · sprite layout 1,251 B · real tiles 200 with bytes (15/29577/20110 = 12,301 B; 14/14789/10053 = 75,823 B); absent paths answer the SPA fallback (200 text/html), including the retired `data/streets/metadata.json` and tiles genuinely absent from the 12,446-tile set (verified against the local tree) |
+| `node scripts/e2e/live-spot-check.mjs` | the 31-screen ladder + the overlay pass — **status PASS** (every asserted check green, 0 console errors, 0 page errors); `docs/qa/live-spot-check.json` + 9 evidence frames |
+| `npx biome lint scripts/e2e/live-spot-check.mjs` | clean |
+
+### 6. Evidence
+
+`docs/qa/live-spot-check.json` (the full machine-readable report: every screen's measured zoom, per-group and canary feature counts, the centre-box counts, every check with its asserted/recorded flag, the overlay-control interaction), `docs/qa/live-*.png` (9 frames: the CBD ladder z11/12.5/14/15/16, footscray z15, coast z15, the phone CBD z15, the streets-off toggle proof), `docs/QA-REPORT.md` "Map-detail round — Session 6" (the numbers and findings above).
+
+### 7. Sources, retrieval dates, limitations
+
+Live-site states read 2026-12-31 UTC (09:00–10:10 HKT) from `melbourne.urbanica.workers.dev` pinned to the edge A record resolved the same day via DNS-over-HTTPS; PR/CI states from the GitHub API 2026-12-31 UTC (runs 52867420817/604). Limitations: the live check is Chromium-only at one moment (the six-project CI matrix is the standing authority); the DNS pin means the check exercises the edge IP of the day, not the sandbox's own resolver path; the tram-threshold screen sits at ≈12.63 (two notches), not exactly 12.5 — the wheel is the only public fractional zoom control and its notch is +0.316; WebKit/Firefox remain CI-only, as every session.
+
+### 8. Commits and PR
+
+Branch `agent/e-qa-session6`: the three cherry-picks (`7dc6b76e`, `504a8828`, `7cd2eca7`) + this session's commits (`de0db7eb` the live-check script + report + evidence, `61f12fcc` the docs, `fab5971b` the PR correction). Pushed to origin. **PR #120 opened this session** (https://github.com/assadigit/Urbanica/pull/120, agent/e-qa-session6 → main): **the Session-5 PR blocker did NOT reproduce** — the orchestrator-supplied token now answers `POST /pulls` with 201 (2026-12-30 it answered 404, the missing pull-requests write); the second supplied token answers 422 only because the PR already existed. The blocker is closed: this session opened its own PR, and the branch is docs + one new script + evidence, no product change. **CI on the PR head `fab5971b`: both workflows green** — CI (run 52884117799: lint, test, build, lane check) success; E2E (run 52884117831) success with the matrix matching main exactly: Chromium **134/10** (11.8 min), Firefox **125/19** (8.0 min), WebKit **125/19** (15.9 min); the budget job is skipped on PR runs by the workflow's own rule (CI measures it on the main push).
+
+### 9. REQUESTs and findings for the orchestrator
+
+1. **REQUEST (branch move):** the remote `agent/e-qa` @ `92d18fc3` is superseded — merge **PR #120** (this branch into main) and then delete the stale `agent/e-qa` (and `agent/e-qa-session6` once merged). Agents never force-push, so the branch pointer itself is the orchestrator's action if it prefers a move to a merge.
+2. **REQUEST (the stale worker):** delete the pre-rename worker so `urbanica.urbanica.workers.dev` stops serving the frozen `index-DAZDqkTw.js` deploy (the URL the release records cite); the current deploy is `melbourne.urbanica.workers.dev`.
+3. **Finding (calibration, informational):** `wheelHalf` (scripts/e2e/lib/camera.mjs) is inert after the drag-centre pan on this build, and its +0.5/notch comment is off (+0.316 measured) — the manifest's "z12.5" frames sit at zoom 12.0 (mostly). No gate depends on it. If a future capture set wants true z12.5 frames, use two synthetic notches or the map-hook `setView` (as landmarks.e2e.ts does, with a landed-zoom assertion).
+4. **The tsconfig REQUEST stands** (Session-5 §9): type-check `tests/e2e` in CI — the missing-export crash class stays invisible to lint/vitest/build.
+
+### 10. Risks and follow-up
+
+The live check is a spot-check, not a standing monitor — CI's main-push matrix remains the authority. The DNS-pinning recipe depends on the edge IP of the day (re-resolve via DoH if it stops answering). Round-4's landmarks layer changed the z12.5 landmark behaviour (first at 12.5, the owner's correction) — this session's z15/z16 landmark counts on the live screens reflect the Round-4 layer and are recorded as measured, not compared against the Round-3 captures.
+
+### 11. Exact next step
+
+None for this lane — the round is verified in main, the records are pushed, and **PR #120** carries the branch. The orchestrator's close-out: merge PR #120, delete the superseded `agent/e-qa` branch, and retire the stale pre-rename worker hostname. **Agent E is finished.**
+
+---
+
+## Round 3 — Session 5 (2026-12-30): the post-merge verification found PR #61 red — the release-merge casualties diagnosed and fixed
+
+### 1. Status
+
+**AGENT E — DONE (Session 5: the CI unblock).** The briefed post-merge verification could not start: **PR #81 is merged** (2026-12-30 01:15 UTC, head `951400f6`) but **PR #61 (`integration/map-detail` → `main`) is open and red** — all three Playwright matrix jobs fail on its head `77aeed44` while the quality job passes. Diagnosis and fix are this session's work; the round is **not yet in main**, so the in-main verification (§11) is still owed.
+
+### 2. Base / branch / worktree
+
+`agent/e-qa` = `origin/integration/map-detail` `77aeed44` (the release tree PR #61 carries: the round + main's measure/socio-economic/map-interaction rounds + PR #90's WebKit attribution fix) + this session's commits. This sandbox: a fresh workspace-root clone (the round's worktrees no longer exist — the sandbox was recycled); `node_modules` from a lockfile-exact `npm ci`.
+
+### 3. Files created / modified
+
+`scripts/e2e/lib/dom.mjs` (restored `renderedFeatures`, verbatim from main), `tests/e2e/helpers.ts` (restored the minimal hook-query closure: `MapHookMissingError`, `RenderedQuery`/`RenderedFeature`, `rendered`, `findRenderedPixel` — verbatim from main), `tests/e2e/map-ui.e2e.ts` (the socio-economic test opens the legend through the suite's own `expandLayerControl`), `docs/progress/E-QA.md` (this record).
+
+### 4. Summary and decisions
+
+- **Casualty 1 — every Playwright job died at collection** (`SyntaxError: The requested module './helpers' does not provide an export named 'findRenderedPixel'`): the release merge `10a868cc` kept main's `measure.e2e.ts` (the measure round) while the round's rework had trimmed `helpers.ts`/`dom.mjs` of the hook-query family — the same crash class 7d7d2a3f fixed once before, reintroduced by taking main's test without its helper. Not caught by lint/vitest/tsc because `tsconfig.json` includes only `src` (biome does not resolve cross-module types; vitest ignores `*.e2e.ts`; tsc never sees the file) — only Playwright's runtime ESM loader catches it. **Fix: restore the minimal closure verbatim from main** (`renderedFeatures` in dom.mjs; the four names in helpers.ts) — no reimplementation, no reformatting; `measure.e2e.ts` itself is untouched (its gate is main's, not weakened).
+- **Casualty 2 — the socio-economic test red on phone** (after casualty 1, 119 passed / 1 failed / 10 skipped): `map-ui.e2e.ts:78` opened the legend by main's older "Map key" toggle label; the round's `ScopeCard.tsx` (CONTRACTS-DETAIL §9, the layer control) names the toggle "Map layers" (`layers.title`). Desktop passed only because the legend defaults open above 768 px — on the 390×844 phone project the stale locator timed out (45 s). **Fix: open the legend through the suite's own idempotent `expandLayerControl` (`tests/e2e/detail.ts`, already used by the round's detail gates)** — the test's assertions (stars row, switch off by default, the bands, the fill layer) are unchanged. The product is the merge's intended reconciliation (main's `SeifaLegendGroup` renders inside the round's legend); only the locator was stale.
+- The two REQUESTs from the finalization audit are closed by the continuation sessions (checked, not assumed): the fixture sprite refresh landed in `768bf51e` ("the published brand-logo set"), and MD-8 (the CBD label overlaps) was ruled and measured green in the Session-4 addendum (PR #98).
+
+### 5. Commands run and results
+
+| Command | Result |
+|---|---|
+| GitHub API PR checks (PR #81, #61, #87) | #81 merged 2026-12-30T01:15:16Z · #87 merged 01:15:23Z · #61 open, head `77aeed44`, Playwright Chromium/Firefox/WebKit all **failure**, quality **success** |
+| `npx tsc --noEmit -p <e2e-only tsconfig>` (diagnosis) | exactly one missing-export error: `measure.e2e.ts(12,10): TS2305 ... 'findRenderedPixel'` (and none after the fix) |
+| `npx playwright test --project=chromium-desktop --project=chromium-phone --grep-invert "main content"` (before the locator fix) | **119 passed, 1 failed, 10 skipped** (19.9 min) — the import crash gone; the failure: `map-ui.e2e.ts:45` socio-economic on chromium-phone (45.9 s timeout waiting for the "Map key" button) |
+| `npx playwright test tests/e2e/map-ui.e2e.ts -g "socio-economic" --project=chromium-desktop --project=chromium-phone` (after the locator fix) | **2 passed** (9.2 s / 10.1 s) |
+| `npm run lint` | exit 0 — 269 files, 0 errors, 0 warnings |
+| `npm test` | exit 0 — 1194 passed, 2 skipped |
+| `npm run build` | exit 0 — built in 4.13 s |
+| `node scripts/ci/lane-check.mjs` (vs the integration base) | exit 0 — all changed paths in E's lane |
+| full e2e rerun after both fixes | **120 passed, 0 failed, 10 skipped** (18.9 min, exit 0) — both Chromium projects |
+
+### 6. Tests, screenshots and evidence
+
+`/tmp/e2e-run.log` + `/tmp/e2e-run2.log` (this sandbox, not committed — the numbers are in §5); the PR carries the same commands and will run the six-project matrix in CI.
+
+### 7. Sources, retrieval dates, limitations
+
+No geographic claims. PR/merge states read from the GitHub API 2026-12-30 UTC. Limitations: Firefox and WebKit are **not** run in this sandbox (CI covers them — the same import crash was engine-independent, and both fixes are loader-level, but the CI matrix is the authority); the 10 skips are the suite's own `test.skip` cases (fixture/hook-dependent), consistent with the round's 92/10/0-class baseline on the pre-round-5a tree.
+
+### 8. Commits and PR
+
+`agent/e-qa` (fast-forward from the merged `94041791`): `4fc6730f` (the two fixes) + `9dd8b19e` (this record), pushed to origin. **The PR could not be opened from this sandbox**: both available fine-grained tokens answer `POST /pulls` with 404 (GitHub's response for a missing pull-requests write permission — the same blocker the finalization audit recorded for the Session-3 token). The orchestrator opens it (one click: `https://github.com/assadigit/Urbanica/compare/integration/map-detail...agent/e-qa`) or re-sends a token with pull-requests write; the PR body is prepared in this session's report.
+
+### 9. REQUESTs and proposed shared-doc text
+
+- **REQUEST (orchestrator, tsconfig):** include `tests/e2e` in type checking (or add a `tsc -p tests/e2e` step) — this crash class (a missing cross-file export in a `*.e2e.ts`) is invisible to lint/vitest/build and red only in the Playwright jobs, 10+ minutes into CI. A one-line `tsconfig.e2e.json` + a CI step would have caught both casualties at the quality job. Proposed: extend the quality job with `npx tsc --noEmit -p tsconfig.e2e.json` where that config extends the base and includes `tests/e2e/**/*.ts` (strict-null complaints need `skipLibCheck`-style loosening or the existing files' `as` casts — E can prepare the config in a follow-up if ruled).
+
+### 10. Risks and follow-up
+
+- The release tree `77aeed44` never ran a green Playwright suite locally before this session — the sign-off commit's "§7 gate table green" covered the unit/data gates only. The e2e crash means **no e2e ran anywhere on that tree**; this session's 120/0/10 is the first complete e2e verdict on the release candidate.
+- PR #61 stays red until this fix merges into `integration/map-detail`; Round 4 PRs (#101–#105) are already queued behind it.
+- The live site (`urbanica.workers.dev`) still serves pre-round main; the round's live-site spot-check is owed only after #61 merges.
+
+### 11. Exact next step once this PR merges
+
+1. The orchestrator merges this PR into `integration/map-detail` → CI's six-project matrix runs on PR #61's branch; expect 120/10/0-class Chromium numbers locally confirmed here and the same in CI.
+2. The orchestrator merges **PR #61** into main (its conflicts were already resolved; the branch is mergeable).
+3. Then E's briefed post-merge verification, on main: `git fetch origin`, verify `9e97b2cb` and PR #81's commits are ancestors of main; `npm run lint && npm test && npm run build`; `E2E_PORT=4180 npx playwright test --project=chromium-desktop --project=chromium-phone --grep-invert "main content"` (expect the 120/10/0 class — the tree now also carries main's round-5a tests); the budget gate solo ×3 (the CI main-push run is the authority); the live-site spot-check (zoom hierarchy, the six places, the overlays) against `docs/qa/manifest.json`; update `docs/QA-REPORT.md` and this file with the in-main numbers; `AGENT E is finished` only when the round is verified in main.
+
+---
+
 ## Round 3 — Session 4 addendum (2026-12-30): the orchestrator's MD-8 ruling, the ink-not-bounding-boxes refinement, the 48-screen re-measurement
 
 ### 1. Status
@@ -579,3 +711,39 @@ All nine required gates exist, pass on the release candidate, and carry delibera
 **Decision: a next session IS required** — the post-main-merge verification (item 2) and the REQUEST follow-ups remain, contingent on the merges. The ready-to-paste prompt is in the Session-4 record above.
 
 **Preservation verdict: PRESERVED — SAFE TO CLOSE.** The audited session's work is on the remote, carried by open PR #81, intact in the evolved tree; nothing of value existed only in the recycled sandbox.
+
+---
+
+## Finalization audit — 2026-12-31 (the Session-5 close-out)
+
+**Audited session:** Session 5 (2026-12-30) — the post-merge status request, the PR-state gate, and the red-matrix diagnosis and fix. Audit performed after the sandbox was recycled (the session's local clone no longer exists — every claim below is verified against the GitHub remote).
+
+### Preservation verification (remote evidence, not push-output trust)
+
+| Check | Evidence |
+|---|---|
+| The remote branch exists and carries the session | `origin/agent/e-qa` = `948539a3` (2026-12-30): `4fc6730f` (the two e2e fixes), `9dd8b19e` (the Session-5 record), `948539a3` (the PR-blocker note) — all reachable, all verified |
+| The verification numbers are recorded | The Session-5 record §5 (this file): the 119/1/10 diagnosis run, the 2/2 targeted rerun, **120 passed / 0 failed / 10 skipped** full Chromium matrix, lint 269/0, unit 1194/2, build green, lane-check exit 0 |
+| Nothing unpreserved in the sandbox | The recycled sandbox held only the verification clone and `/tmp` run logs; every number that matters is in the committed record |
+| The PR blocker stands | No PR was ever opened from `agent/e-qa` after #98 — both tokens the session had answer `POST /pulls` with 404 (missing pull-requests write). The compare link was reported for a one-click open; nobody used it |
+
+### What happened after the session (continuation sessions, verified on the remote)
+
+- **PR #61 merged 2026-12-30T07:01:27Z** (merge commit `475974c2`) — Round 3 is in main; `9e97b2cb` and PR #81's content are ancestors of main (verified with `git merge-base --is-ancestor`).
+- The import crash that kept #61 red was fixed on main **independently** by `ac8452f8` ("restore the helpers re-exports and dom.mjs detail samplers lost in the release merges") — equivalent intent to `4fc6730f`.
+- Casualty 2 resolved the other way: main's `ScopeCard.tsx` keeps the **"Map key"** legend label (`scope.legendLabel`), and main's `map-ui.e2e.ts` uses `/Map key/` in four places.
+- **Consequence: `4fc6730f` is superseded** — its crash fix is redundant with `ac8452f8`, and its `map-ui.e2e.ts` locator change is incompatible with main's product resolution. **The branch must not be merged as-is.** Its forward value is the documentation (this record and the Session-5 history).
+
+### The round's status in main (the verification E owed, by the named authority)
+
+Main tip `ccd89c84` (2026-12-31 00:05 UTC), five green main pushes since the merge — the CI main-push run, which E's briefing named as the authority, is green on every one: **quality (lint/test/build/lane check), all six Playwright projects (Chromium/Firefox/WebKit × desktop/phone), the main-content budget gate, and the Cloudflare deploy — all success.** The round is live on `urbanica.workers.dev` (deploy success; this sandbox's DNS cannot resolve `workers.dev`, so the browser spot-check against `docs/qa/manifest.json` is the one verification that cannot run from here).
+
+### Remaining work (E's lane close-out — not new gate work)
+
+1. **The in-main verification record**: run the gates on main's tip locally, refresh `docs/QA-REPORT.md` §3 with the in-main numbers, write the Session-6 record, and the live-site spot-check (from a network that resolves workers.dev).
+2. **Branch disposition (REQUEST, orchestrator — agents cannot force-push)**: `agent/e-qa` @ `948539a3` is superseded; propose the orchestrator either merges only the docs commits into main (cherry-pick `9dd8b19e` + `948539a3` + the Session-6 record onto a fresh `agent/e-qa` based on main) or archives the branch and E re-bases the records on a new tip.
+3. **The tsconfig REQUEST stands** (Session-5 §9): type-check `tests/e2e` in CI — the crash class is invisible to lint/vitest/build.
+
+**Decision: a next session IS required** — the in-main record, the live-site spot-check and the branch disposition remain. The ready-to-paste prompt is in the session report.
+
+**Preservation verdict: PRESERVED — SAFE TO CLOSE.** The session's work is on the remote (`origin/agent/e-qa` `948539a3`), every verification number is in the committed record, and the round itself is merged, green and deployed; nothing of value existed only in the recycled sandbox.
