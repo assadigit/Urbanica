@@ -86,6 +86,24 @@
 	   both with the owner-named white ring */
 	--u-detail-newcomer-iranian: #c79127;
 	--u-detail-newcomer-government: #1d2f4e;
+	/* Round 4 — the REQUEST-1 port: the newcomer retail classes of the
+	   shopping dot set, the everyday services, the free facilities and the
+	   beach fill (round doc §7.1 colours; all swatch-read, so all mirrored) */
+	--u-detail-shopping-cheap-eats: #d97706;
+	--u-detail-shopping-middle-east: #9f3b3b;
+	--u-detail-shopping-iranian: #c79127;
+	--u-detail-shopping-printing: #756a58;
+	--u-detail-shopping-bicycle: #3d7a68;
+	--u-detail-service-medical: #3d6b8f;
+	--u-detail-service-bank: #6a7f3f;
+	--u-detail-service-community: #7a5c8f;
+	--u-detail-service-gym: #8f4a5f;
+	--u-detail-service-aquatic: #3a8fa8;
+	--u-detail-facility-bbq: #bf5b2b;
+	--u-detail-facility-outdoor-gym: #7d8a4a;
+	--u-detail-facility-bicycle-repair: #4a8a6f;
+	--u-detail-facility-picnic: #8a6f9e;
+	--u-detail-beach: #ece0c4;
 	--u-detail-landmark: #5b6b7a;
 	--u-detail-landmark-label: #3f4247;
 	--u-detail-road-name-major: #7a7a78;

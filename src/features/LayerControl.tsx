@@ -38,6 +38,10 @@ const GROUPS: readonly { id: OverlayId; icon: IconName; label: () => string }[] 
 	{ id: "landmarks", icon: "landmark", label: () => t("layers.landmarks") },
 	{ id: "parks", icon: "parks", label: () => t("layers.parks") },
 	{ id: "taxi", icon: "taxiRank", label: () => t("layers.taxi") },
+	/* The Round 4 REQUEST-1 port (owner ruling, 31 December 2026): the two
+	   newcomer groups — the everyday services and the free facilities */
+	{ id: "services", icon: "services", label: () => t("layers.services") },
+	{ id: "facilities", icon: "facilities", label: () => t("layers.facilities") },
 ];
 
 /** The shopping group's symbols (contract §2): the row explains each kind. */
@@ -47,6 +51,29 @@ const SHOPPING_KINDS: readonly { key: string; label: () => string; swatch: React
 	{ key: "discount", label: () => t("layers.shopping.discount"), swatch: <LogoTileSwatch /> },
 	{ key: "supermarket", label: () => t("layers.shopping.supermarket"), swatch: <LogoTileSwatch /> },
 	{ key: "opShop", label: () => t("layers.shopping.opShop"), swatch: <DotSwatch size={8} tone="other" /> },
+	/* the REQUEST-1 port's retail classes (round doc §7): their own colours
+	   at the fruit-veg thresholds */
+	{ key: "cheapEats", label: () => t("layers.shopping.cheapEats"), swatch: <DotSwatch size={8} tone="cheapEats" /> },
+	{ key: "meGrocer", label: () => t("layers.shopping.meGrocer"), swatch: <DotSwatch size={8} tone="meGrocer" /> },
+	{ key: "printing", label: () => t("layers.shopping.printing"), swatch: <DotSwatch size={8} tone="printing" /> },
+	{ key: "bicycleShop", label: () => t("layers.shopping.bicycleShop"), swatch: <DotSwatch size={8} tone="bicycleShop" /> },
+];
+
+/** The services group's symbols (the REQUEST-1 port): one tone per kind. */
+const SERVICES_KINDS: readonly { key: string; label: () => string; swatch: ReactNode }[] = [
+	{ key: "medical", label: () => t("layers.services.medical"), swatch: <DotSwatch size={8} tone="medical" /> },
+	{ key: "bank", label: () => t("layers.services.bank"), swatch: <DotSwatch size={8} tone="bank" /> },
+	{ key: "community", label: () => t("layers.services.community"), swatch: <DotSwatch size={8} tone="community" /> },
+	{ key: "gym", label: () => t("layers.services.gym"), swatch: <DotSwatch size={8} tone="gym" /> },
+	{ key: "aquatic", label: () => t("layers.services.aquatic"), swatch: <DotSwatch size={8} tone="aquatic" /> },
+];
+
+/** The facilities group's symbols (the REQUEST-1 port): nameless dots. */
+const FACILITIES_KINDS: readonly { key: string; label: () => string; swatch: ReactNode }[] = [
+	{ key: "bbq", label: () => t("layers.facilities.bbq"), swatch: <DotSwatch size={8} tone="bbq" /> },
+	{ key: "outdoorGym", label: () => t("layers.facilities.outdoorGym"), swatch: <DotSwatch size={8} tone="outdoorGym" /> },
+	{ key: "bicycleRepair", label: () => t("layers.facilities.bicycleRepair"), swatch: <DotSwatch size={8} tone="bicycleRepair" /> },
+	{ key: "picnic", label: () => t("layers.facilities.picnic"), swatch: <DotSwatch size={8} tone="picnic" /> },
 ];
 
 /** The newcomer layer's curated pins (Round 4 enrichment, always on — no
@@ -74,6 +101,10 @@ function GroupSwatch({ id }: { id: OverlayId }) {
 			return <ParkSwatch />;
 		case "taxi":
 			return <DotSwatch size={10} tone="taxi" />;
+		case "services":
+			return <DotSwatch size={10} tone="medical" />;
+		case "facilities":
+			return <DotSwatch size={10} tone="bbq" />;
 	}
 }
 
@@ -195,6 +226,66 @@ function NewcomerKinds() {
 	);
 }
 
+/** The services group's symbols (the REQUEST-1 port): beneath their row. */
+function ServiceKinds() {
+	return (
+		<ul
+			className="u-layer-kinds"
+			// biome-ignore lint/a11y/noRedundantRoles: required for VoiceOver once list-style is none
+			role="list"
+			aria-label={t("layers.services.kinds")}
+		>
+			{SERVICES_KINDS.map((kind) => (
+				<li className="u-layer-kind" key={kind.key}>
+					<span className="u-layer-kind-swatch">{kind.swatch}</span>
+					<span>{kind.label()}</span>
+				</li>
+			))}
+			<li className="u-layer-kind-note">{t("layers.services.note")}</li>
+		</ul>
+	);
+}
+
+/** The facilities group's symbols (the REQUEST-1 port): beneath their row. */
+function FacilityKinds() {
+	return (
+		<ul
+			className="u-layer-kinds"
+			// biome-ignore lint/a11y/noRedundantRoles: required for VoiceOver once list-style is none
+			role="list"
+			aria-label={t("layers.facilities.kinds")}
+		>
+			{FACILITIES_KINDS.map((kind) => (
+				<li className="u-layer-kind" key={kind.key}>
+					<span className="u-layer-kind-swatch">{kind.swatch}</span>
+					<span>{kind.label()}</span>
+				</li>
+			))}
+			<li className="u-layer-kind-note">{t("layers.facilities.note")}</li>
+		</ul>
+	);
+}
+
+/** The parks group's beach row (the REQUEST-1 port): the sand fill the
+ * amended landuse kinds now draw on the coast. */
+function ParksKinds() {
+	return (
+		<ul
+			className="u-layer-kinds"
+			// biome-ignore lint/a11y/noRedundantRoles: required for VoiceOver once list-style is none
+			role="list"
+			aria-label={t("layers.parks")}
+		>
+			<li className="u-layer-kind">
+				<span className="u-layer-kind-swatch">
+					<DotSwatch size={10} tone="beach" />
+				</span>
+				<span>{t("layers.beach")}</span>
+			</li>
+		</ul>
+	);
+}
+
 /**
  * The overlay rows (contract §9) without any disclosure of their own: the
  * floating map key (`MapLegend` in ScopeCard.tsx) provides the toggle, and
@@ -219,6 +310,9 @@ export function LayerRows() {
 							<NewcomerKinds />
 						</>
 					)}
+					{group.id === "parks" && <ParksKinds />}
+					{group.id === "services" && <ServiceKinds />}
+					{group.id === "facilities" && <FacilityKinds />}
 				</GroupRow>
 			))}
 		</ul>

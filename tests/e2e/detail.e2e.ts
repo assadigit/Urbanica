@@ -46,6 +46,7 @@ import {
 	PLACES,
 	sampleAt,
 	newcomerPins,
+	servicePlace,
 	shoppingPins,
 	stepZoom,
 	trainLineSample,
@@ -616,6 +617,49 @@ test.describe("newcomer pins (Round 4 enrichment layer — the curated directory
 			"the navy ink sits at the pin, not at the offset control",
 		).toBe(true);
 		expect(errors, "no console error at the newcomer zooms").toEqual([]);
+	});
+});
+
+test.describe("everyday services (Round 4, the REQUEST-1 port; binds every merge)", () => {
+	test("a medical centre renders as its service dot at its services.json coordinate", async ({
+		page,
+	}, testInfo) => {
+		test.skip(
+			testInfo.project.name !== "chromium-desktop",
+			"pixel gates — desktop only (see file header)",
+		);
+		test.setTimeout(120_000);
+		const errors = watchConsole(page);
+		const place = servicePlace();
+		expect(place, "the index's medical centre nearest the CBD").not.toBeNull();
+
+		// the services index serves from the built tree (the fixture maps
+		// only the tiles, shopping and the sprite), the dot draws from
+		// zoom 15.0 and the name from 15.6 — sampled at 16, clear of the
+		// minzoom fade edge. The supermarket gate's own zoom-16 pattern:
+		// no drag (a drag's small imprecision amplifies ×16 across four
+		// zoom steps), the sample point projected through the landing model
+		const base = await centreCamera(page, PLACES.cbd.centreId, PLACES.cbd.point);
+		await stepZoom(page, 4);
+		const camera = afterSteps(base, 4);
+		expect(camera.zoom).toBe(16);
+		const at = camera.project([place.lng, place.lat]);
+		const [medical, medicalOff] = await sampleAt(page, [
+			{ id: "medical", x: at.x, y: at.y, r: 7 },
+			{ id: "medical-off", x: at.x + 40, y: at.y + 40, r: 7 },
+		]);
+		// a 2 px-radius dot with its white stroke leaves a pixel or two of
+		// pure medical blue — presence plus the offset control, never a
+		// core-area count (the newcomer pins' own lesson)
+		expect(
+			(medical.classes.serviceMedical ?? 0) >= 1,
+			`the medical centre renders at its services.json coordinate — detail-services-dot, blue #3d6b8f (from 15.0); classes: ${JSON.stringify(medical.classes)} (offset control: ${JSON.stringify(medicalOff.classes)})`,
+		).toBe(true);
+		expect(
+			(medical.classes.serviceMedical ?? 0) > (medicalOff.classes.serviceMedical ?? 0),
+			"the medical blue sits at the service dot, not at the offset control",
+		).toBe(true);
+		expect(errors, "no console error at the services zoom").toEqual([]);
 	});
 });
 

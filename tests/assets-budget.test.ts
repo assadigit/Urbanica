@@ -6,12 +6,15 @@
  *   | files under public/data/                | < 15,000          |
  *   | bytes under public/data/detail/         | < 70 MB           |
  *   | bytes under public/data/transit/        | < 3 MB            |
- *   | public/data/shopping.json               | < 500 KB          |
+ *   | public/data/shopping.json               | < 1.5 MB          |
+ *     (§6 amendment, the REQUEST-1 port of 31 December 2026: the owner's
+ *      ruling lands the Round 4 newcomer retail kinds in the shopping
+ *      index, growing it from 1,889 to ~5,200 places)                |
  *   | public/sprites/shopping.* (with @2x)    | < 150 KB          |
  *   | largest single file under public/data/  | ≤ 1 MB            |
- *     (search-index.json, one generated file, ≤ 3 MB — §6 amendment,
- *      the round's release merge: the searchable index joined from the
- *      search-everything round at 2.6 MB)                            |
+ *     (search-index.json ≤ 3 MB and shopping.json ≤ 1.5 MB excepted —
+ *      §6 amendments: the searchable index joined from the search round
+ *      at 2.6 MB; the shopping index carries the newcomer kinds)      |
  *   | zooms under public/data/detail/         | 14 and 15 only    |
  *
  * "Correct in both states" (round baseline): on the contract commit
@@ -108,12 +111,17 @@ describe("asset budget (CONTRACTS-DETAIL §6)", () => {
     ).toBeLessThan(3 * MB);
   });
 
-  it("keeps public/data/shopping.json under 500 KB", () => {
+  it("keeps public/data/shopping.json under 1.5 MB", () => {
+    // §6 amendment (the REQUEST-1 port, 31 December 2026): the owner's ruling
+    // lands the Round 4 newcomer retail kinds in the shopping index — cheap
+    // eats, Middle-Eastern and Iranian grocers, printing, bicycle shops, the
+    // op-shop chain recoveries — growing it from 1,889 to ~5,200 places
+    // (still one lazy fetch off the opening view, gzipped on the wire)
     const file = path.join(DATA_DIR, "shopping.json");
     if (!existsSync(file)) return; // not published yet: nothing to measure
     const bytes = statSync(file).size;
-    expect(bytes, `public/data/shopping.json is ${bytes} bytes (budget 500 KB = ${500 * KB} bytes)`).toBeLessThan(
-      500 * KB,
+    expect(bytes, `public/data/shopping.json is ${bytes} bytes (budget 1.5 MB = ${1536 * KB} bytes)`).toBeLessThan(
+      1536 * KB,
     );
   });
 
@@ -127,19 +135,20 @@ describe("asset budget (CONTRACTS-DETAIL §6)", () => {
     ).toBeLessThan(150 * KB);
   });
 
-  it("keeps every file under public/data/ at or under 1 MB (search-index.json ≤ 3 MB)", () => {
-    // §6 amendment in the round's release merge: the searchable index
-    // (CONTRACTS-DETAIL §14, joined from the search-everything round) is one
-    // generated file — the 1 MB per-file row was written for the many small
-    // tile files; the index carries its own 3 MB budget (Cloudflare's free
-    // plan caps a single asset at 25 MiB).
+  it("keeps every file under public/data/ at or under 1 MB (search-index.json ≤ 3 MB, shopping.json ≤ 1.5 MB)", () => {
+    // §6 amendments: the searchable index (CONTRACTS-DETAIL §14, joined from
+    // the search-everything round) and the shopping index (the REQUEST-1
+    // port's ruling) are generated files — the 1 MB per-file row was written
+    // for the many small tile files; each index carries its own budget
+    // (Cloudflare's free plan caps a single asset at 25 MiB).
     const SEARCH_INDEX = path.join(DATA_DIR, "search-index.json");
+    const SHOPPING_INDEX = path.join(DATA_DIR, "shopping.json");
     const files: { file: string; bytes: number }[] = [];
     const collect = (dir: string) => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
         const full = path.join(dir, entry.name);
         if (entry.isDirectory()) collect(full);
-        else if (full !== SEARCH_INDEX)
+        else if (full !== SEARCH_INDEX && full !== SHOPPING_INDEX)
           files.push({ file: path.relative(PUBLIC_ROOT, full), bytes: statSync(full).size });
       }
     };
@@ -148,7 +157,7 @@ describe("asset budget (CONTRACTS-DETAIL §6)", () => {
     expect(files.length, "public/data must contain files to measure").toBeGreaterThan(0);
     expect(
       largestExIndex.bytes,
-      `the largest file under public/data/ (search-index.json excepted) is ${largestExIndex.file} at ${largestExIndex.bytes} bytes (budget 1 MB = ${MB} bytes)`,
+      `the largest file under public/data/ (the two indexes excepted) is ${largestExIndex.file} at ${largestExIndex.bytes} bytes (budget 1 MB = ${MB} bytes)`,
     ).toBeLessThanOrEqual(MB);
     if (existsSync(SEARCH_INDEX)) {
       const indexBytes = statSync(SEARCH_INDEX).size;
@@ -156,6 +165,13 @@ describe("asset budget (CONTRACTS-DETAIL §6)", () => {
         indexBytes,
         `public/data/search-index.json is ${indexBytes} bytes (§14 budget 3 MB = ${3 * MB} bytes)`,
       ).toBeLessThanOrEqual(3 * MB);
+    }
+    if (existsSync(SHOPPING_INDEX)) {
+      const indexBytes = statSync(SHOPPING_INDEX).size;
+      expect(
+        indexBytes,
+        `public/data/shopping.json is ${indexBytes} bytes (§6 amendment budget 1.5 MB = ${1536 * KB} bytes)`,
+      ).toBeLessThanOrEqual(1536 * KB);
     }
   });
 

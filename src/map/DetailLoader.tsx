@@ -16,9 +16,10 @@ import type { FeatureCollection } from "geojson";
 import { useEffect, useRef } from "react";
 import { useMap } from "react-map-gl/maplibre";
 import { useOverlays } from "../core/store";
-import { loadDetailTiles, loadNewcomer, loadShopping, type DetailTiles } from "./data";
+import { loadDetailTiles, loadNewcomer, loadServices, loadShopping, type DetailTiles } from "./data";
 import { DETAIL_ZOOMS } from "../layers/detail";
 import { NEWCOMER_LOAD_ZOOM } from "../layers/newcomer";
+import { SERVICES_LOAD_ZOOM } from "../layers/services";
 import { SHOPPING_LOAD_ZOOM } from "../layers/shopping";
 
 export type DetailLoaderProps = {
@@ -28,24 +29,30 @@ export type DetailLoaderProps = {
 	onShopping: (shopping: FeatureCollection | null) => void;
 	/** the newcomer collection, once newcomer.json validates (null keeps the newcomer layers off) */
 	onNewcomer: (newcomer: FeatureCollection | null) => void;
+	/** the services collection, once services.json validates (null keeps the services layers off) */
+	onServices: (services: FeatureCollection | null) => void;
 };
 
 export default function DetailLoader({
 	onDetailTiles,
 	onShopping,
 	onNewcomer,
+	onServices,
 }: DetailLoaderProps) {
 	const { current: map } = useMap();
 	const shoppingOn = useOverlays((s) => s.overlays.shopping);
+	const servicesOn = useOverlays((s) => s.overlays.services);
 	/** each file loads at most once per page, whatever the camera does */
-	const started = useRef({ detailTiles: false, shopping: false, newcomer: false });
+	const started = useRef({ detailTiles: false, shopping: false, newcomer: false, services: false });
 	/** the latest callbacks, read through refs so the map listener is stable */
 	const latestTiles = useRef(onDetailTiles);
 	const latestShopping = useRef(onShopping);
 	const latestNewcomer = useRef(onNewcomer);
+	const latestServices = useRef(onServices);
 	latestTiles.current = onDetailTiles;
 	latestShopping.current = onShopping;
 	latestNewcomer.current = onNewcomer;
+	latestServices.current = onServices;
 
 	useEffect(() => {
 		if (!map) return;
@@ -74,13 +81,26 @@ export default function DetailLoader({
 					latestNewcomer.current(newcomer),
 				);
 			}
+			// the everyday services (Round 4, the REQUEST-1 port) load from
+			// the camera while their overlay group is on, like the shopping
+			// index — the opening view still fetches nothing
+			if (
+				servicesOn &&
+				!started.current.services &&
+				zoom >= SERVICES_LOAD_ZOOM
+			) {
+				started.current.services = true;
+				void loadServices().then((services) =>
+					latestServices.current(services),
+				);
+			}
 		};
 		map.on("move", check);
 		check(); // a group switched on at an eligible zoom loads at once
 		return () => {
 			map.off("move", check);
 		};
-	}, [map, shoppingOn]);
+	}, [map, shoppingOn, servicesOn]);
 
 	return null;
 }

@@ -20,6 +20,9 @@ const GROUP_LABELS = {
 	landmarks: "Landmarks",
 	parks: "Parks",
 	taxi: "Taxi ranks",
+	/* the Round 4 REQUEST-1 port's two groups (owner ruling, 31 December 2026) */
+	services: "Essential services",
+	facilities: "Free facilities",
 } as const;
 
 beforeEach(() => {
@@ -48,6 +51,8 @@ describe("LayerControl (CONTRACTS-DETAIL §9)", () => {
 			"landmarks",
 			"parks",
 			"taxi",
+			"services",
+			"facilities",
 		]);
 		for (const id of Object.keys(GROUP_LABELS) as (keyof typeof GROUP_LABELS)[]) {
 			expect(container.textContent).toContain(GROUP_LABELS[id]);
@@ -138,12 +143,17 @@ describe("LayerControl (CONTRACTS-DETAIL §9)", () => {
 		for (const label of ["Market", "Fruit and vegetable shop", "Discount chain", "Supermarket", "Op shop"]) {
 			expect(kinds?.textContent).toContain(label);
 		}
+		/* the REQUEST-1 port's retail classes (Round 4): their own colours */
+		for (const label of ["Cheap eats — fast food and food courts", "Middle Eastern grocer", "Print and copy shop", "Bicycle shop"]) {
+			expect(kinds?.textContent).toContain(label);
+		}
 		/* the logo note explains the tile swatches (owner decision: chains
 		   draw their own brand logo, never the word "affordable" on the map) */
 		expect(kinds?.textContent).toContain("Chains are drawn with their own brand logo");
-		/* two logo tiles (discount chain, supermarket) and three dots */
+		/* two logo tiles (discount chain, supermarket) and seven dots (the
+		   five established classes plus the four newcomer retail classes) */
 		expect(kinds?.querySelectorAll(".u-lswatch-logo").length).toBe(2);
-		expect(kinds?.querySelectorAll(".u-lswatch-dot").length).toBe(3);
+		expect(kinds?.querySelectorAll(".u-lswatch-dot").length).toBe(7);
 	});
 
 	/* jsdom's matchMedia really evaluates queries against its 1024×768

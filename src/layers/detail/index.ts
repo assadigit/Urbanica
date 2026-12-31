@@ -88,6 +88,8 @@ export const DETAIL_ZOOMS = {
 	tramStopLabel: 15.6,
 	taxi: 15.6,
 	landmarkCivic: 15.6,
+	/** Round 4 (the REQUEST-1 port): the free facilities — nameless dots */
+	facility: 15,
 	/** bus-stop dots */
 	busStop: 16,
 	/** station labels on the network view (min_zoom ≤ 13 stations only) */
@@ -197,6 +199,14 @@ export const parkFilter = [
 	false,
 ] as unknown as FilterSpecification;
 
+/**
+ * Beach fills (Round 4, the REQUEST-1 port): the `landuse` polygons the
+ * amended kind list now carries (natural=beach), drawn with the calm sand
+ * fill from zoom 14 like the parks — scenery, not points of interest
+ * (round doc §4: "beaches exist as nameless landuse polygons").
+ */
+export const beachFilter = is("kind", "beach");
+
 /** Water fills: areal water only — rivers-as-lines stay with Vicmap water. */
 export const waterFilter = [
 	"match",
@@ -287,6 +297,17 @@ export const detailSurfaceLayers: LayerSpecification[] = [
 		filter: parkFilter,
 		minzoom: DETAIL_ZOOMS.base,
 		paint: { "fill-color": theme.detailPark },
+	},
+	{
+		// Round 4 (the REQUEST-1 port): the sand fill beside the park green
+		// — the only landuse kind that is not green
+		id: "detail-beach",
+		type: "fill",
+		source: detailSourceId,
+		"source-layer": DETAIL_SOURCE_LAYERS.landuse,
+		filter: beachFilter,
+		minzoom: DETAIL_ZOOMS.base,
+		paint: { "fill-color": theme.detailBeach },
 	},
 	{
 		id: "detail-water",
@@ -788,14 +809,70 @@ export const detailRoadNameLayers: LayerSpecification[] = [
 	},
 ];
 
+/* ------------------------------------------------------------------ *
+ * The free facilities (Round 4, the REQUEST-1 port): small nameless  *
+ * dots from zoom 15, one per kind, straight off the tile pois layer   *
+ * (the kinds the amended allow-lists write: bbq, fitness_station,     *
+ * bicycle_repair_station, picnic_site — most carry no name, and no    *
+ * layer ever names them).                                             *
+ * ------------------------------------------------------------------ */
+
+/** The facility kinds, in draw order (the tile pois kind values). */
+export const FACILITY_KINDS = [
+	"bbq",
+	"fitness_station",
+	"bicycle_repair_station",
+	"picnic_site",
+] as const;
+
+/** The facility kind of each layer id (the legend and the tests read it). */
+export const FACILITY_LAYER_KINDS: Record<string, (typeof FACILITY_KINDS)[number]> = {
+	"detail-bbq-dot": "bbq",
+	"detail-outdoor-gym-dot": "fitness_station",
+	"detail-bicycle-repair-dot": "bicycle_repair_station",
+	"detail-picnic-site-dot": "picnic_site",
+};
+
+/** A facility dot grows a little with zoom, like the station dot does. */
+const facilityRadius = ramp(DETAIL_ZOOMS.facility, 1.75, 16, 2.25);
+
+const facilityDot = (
+	id: string,
+	colour: string,
+): LayerSpecification => ({
+	id,
+	type: "circle",
+	source: detailSourceId,
+	"source-layer": DETAIL_SOURCE_LAYERS.pois,
+	filter: is("kind", FACILITY_LAYER_KINDS[id]),
+	minzoom: DETAIL_ZOOMS.facility,
+	paint: {
+		"circle-color": colour,
+		"circle-stroke-color": "#ffffff",
+		"circle-stroke-width": 0.75,
+		"circle-radius": facilityRadius as number,
+	},
+});
+
+/** The four facility dots, bottom-up (round doc §7.1 colours). */
+export const detailFacilityLayers: LayerSpecification[] = [
+	facilityDot("detail-bbq-dot", theme.detailFacilityBbq),
+	facilityDot("detail-outdoor-gym-dot", theme.detailFacilityOutdoorGym),
+	facilityDot("detail-bicycle-repair-dot", theme.detailFacilityBicycleRepair),
+	facilityDot("detail-picnic-site-dot", theme.detailFacilityPicnic),
+];
+
 /**
  * Every detail layer, bottom-up in the contract §4 order (transit line
  * layers slot between `detail-tram-track` and the road names — see
- * src/layers/transit — and the shopping layers after the landmarks).
+ * src/layers/transit — and the shopping layers after the landmarks; the
+ * Round 4 facility dots follow the stops, and draw above the shopping and
+ * services pairs in the style's order).
  */
 export const detailLayers: LayerSpecification[] = [
 	...detailSurfaceLayers,
 	...detailRoadLayers,
 	...detailRoadNameLayers,
 	...detailStopLayers,
+	...detailFacilityLayers,
 ];

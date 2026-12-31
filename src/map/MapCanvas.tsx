@@ -88,10 +88,12 @@ const emptyDetailLazy = (): {
 	detailTiles: DetailTiles | null;
 	shopping: FeatureCollection | null;
 	newcomer: FeatureCollection | null;
+	services: FeatureCollection | null;
 } => ({
 	detailTiles: null,
 	shopping: null,
 	newcomer: null,
+	services: null,
 });
 
 const suburbIdOf = (event: MapLayerMouseEvent): string | null =>
@@ -148,6 +150,9 @@ export default function MapCanvas({
 	const onNewcomer = useCallback((newcomer: FeatureCollection | null) => {
 		setLazy((previous) => ({ ...previous, newcomer }));
 	}, []);
+	const onServices = useCallback((services: FeatureCollection | null) => {
+		setLazy((previous) => ({ ...previous, services }));
+	}, []);
 
 	/* Socio-economic profile choropleth (main's SEIFA round, kept whole by
 	   the release merge): off by default; its data file loads only when
@@ -203,6 +208,7 @@ export default function MapCanvas({
 			transit,
 			shopping: lazy.shopping,
 			newcomer: lazy.newcomer,
+			services: lazy.services,
 			overlays,
 			seifa: seifaOn ? seifa : null,
 			landUse: landUseOn ? landUse : null,
@@ -315,6 +321,7 @@ export default function MapCanvas({
 				onDetailTiles={onDetailTiles}
 				onShopping={onShopping}
 				onNewcomer={onNewcomer}
+				onServices={onServices}
 			/>
 			{/* registry order — point symbols first so no name covers a marker */}
 			{data.strategicCentres || data.centralCity ? (
