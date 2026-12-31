@@ -92,16 +92,17 @@ export const visibleAtZoom = (landmark: Landmark, zoom: number): boolean =>
 	landmark.scope === "metropolitan" && zoom >= landmark.minZoom;
 
 /**
- * Illustration height on the map: about 64 px when landmarks first
- * appear at zoom 12.5, growing to about 82 px at street zoom (the
- * owner picked the bigger illustrated style, so the growth is gentle
- * and capped — the label underneath stays one line at every zoom).
+ * Illustration height on the map: about 32 px when landmarks first
+ * appear at zoom 12.5, growing to about 41 px at street zoom. The
+ * owner found the original roughly-twice-this size too big on the
+ * live map (2026-12-31) and asked for about 50% smaller; growth
+ * stays gentle and capped, label one line at every zoom.
  */
 export function iconHeightForZoom(zoom: number): number {
-	/* Landmarks never render below zoom 12.5; the 44 px floor only
+	/* Landmarks never render below zoom 12.5; the 22 px floor only
 	   keeps the formula total for callers measuring ahead of tier. */
-	const height = 44 + (zoom - 8.5) * 5;
-	return Math.round(Math.min(84, Math.max(44, height)));
+	const height = 22 + (zoom - 8.5) * 2.5;
+	return Math.round(Math.min(42, Math.max(22, height)));
 }
 
 /**

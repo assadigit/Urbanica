@@ -399,7 +399,7 @@
 	border: 0;
 	background-color: var(--u-central-city-ink);
 	color: #ffffff;
-	font-size: 11.5px;
+	font-size: 10.5px;
 	font-weight: 600;
 	letter-spacing: 0.01em;
 	line-height: 1.3;
@@ -573,17 +573,17 @@
 /* ---- curated landmark illustrations (src/layers/landmarks) ----------
    The picture with its one-line name underneath. The illustration
    height is set per zoom on the container (--u-landmark-icon-h, about
-   56 px at the overview to 88 px at street zoom); wide cut-outs are
-   capped at twice the height so one panorama cannot own the map.
-   The whole button is the tap target (well over 44 px); hidden
-   markers are visibility:hidden (still measurable, never tappable). */
+   32 px at first appearance to 41 px at street zoom — halved at the
+   owner's request, 2026-12-31); wide cut-outs are capped at twice
+   the height so one panorama cannot own the map. Hidden markers are
+   visibility:hidden (still measurable, never tappable). */
 
 .landmark-markers {
 	position: absolute;
 	inset: 0;
 	overflow: hidden;
 	pointer-events: none;
-	--u-landmark-icon-h: 56px;
+	--u-landmark-icon-h: 28px;
 }
 
 .landmark-marker {
@@ -626,7 +626,7 @@
 .landmark-marker-label {
 	padding: 0 4px;
 	border-radius: 999px;
-	font-size: 11.5px;
+	font-size: 10.5px;
 	font-weight: 600;
 	letter-spacing: 0.01em;
 	line-height: 1.3;
@@ -659,4 +659,41 @@
 	outline: 2px solid var(--u-accent);
 	outline-offset: 2px;
 	border-radius: 12px;
+}
+
+/* Entrance: when a landmark newly appears (zoom tier arrived,
+   overlay toggled on, search fly-in) its picture and label fade in
+   with a gentle bounce/pop from the anchor point. The class is
+   added once per appearance by Markers.tsx and never replays while
+   the marker stays visible or during ordinary pans. */
+@keyframes landmark-enter {
+	0% {
+		opacity: 0;
+		transform: translateY(10px) scale(0.55);
+	}
+	55% {
+		opacity: 1;
+		transform: translateY(-4px) scale(1.08);
+	}
+	75% {
+		transform: translateY(2px) scale(0.97);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.landmark-marker.is-entering .landmark-marker-img,
+.landmark-marker.is-entering .landmark-marker-label {
+	transform-origin: 50% 100%;
+	animation: landmark-enter 560ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+	animation-delay: var(--u-landmark-enter-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.landmark-marker.is-entering .landmark-marker-img,
+	.landmark-marker.is-entering .landmark-marker-label {
+		animation: none;
+	}
 }
