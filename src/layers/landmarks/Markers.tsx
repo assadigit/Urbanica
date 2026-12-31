@@ -9,8 +9,9 @@
  * the metropolitan overview or transition band (owner correction,
  * 2026-12-31). Eleven appear at zoom 12.5 — roughly a place plus its
  * surrounding suburbs on screen — and all eighteen from 13.5. The
- * illustration grows with zoom (about 64 px at first appearance to
- * about 82 px at street zoom, features/landmarks.ts). Illustrations
+ * illustration grows with zoom (about 32 px at first appearance to
+ * about 41 px at street zoom, features/landmarks.ts — halved at the
+ * owner's request after seeing them live). Illustrations
  * load only once their tier arrives, so the opening view pays for
  * none of them.
  *
@@ -77,6 +78,17 @@ export default function LandmarkMarkers({
 	   camera crosses a tier edge, never per frame. */
 	const [tier, setTier] = useState(0);
 	const tierRef = useRef(0);
+	/* Entrance animation arming (owner request, 2026-12-31): a fade +
+	   gentle bounce plays only when landmarks newly appear because a
+	   zoom tier arrived, the overlay was toggled on, or a search/card
+	   fly-in landed — never on ordinary pans and never re-played for
+	   a marker that stayed visible. Arming opens a short window;
+	   markers becoming visible inside it animate once, staggered. */
+	const enterArmedUntil = useRef(0);
+	const wasVisible = useRef(new Set<string>());
+	const armEntrance = useCallback((ms: number) => {
+		enterArmedUntil.current = Math.max(enterArmedUntil.current, performance.now() + ms);
+	}, []);
 
 	const update = useCallback(() => {
 		if (!map) return;
@@ -84,6 +96,7 @@ export default function LandmarkMarkers({
 		const zoom = map.getZoom();
 		const nextTier = tierForZoom(zoom);
 		if (nextTier !== tierRef.current) {
+			if (nextTier > tierRef.current) armEntrance(1500);
 			tierRef.current = nextTier;
 			setTier(nextTier);
 		}
@@ -93,6 +106,8 @@ export default function LandmarkMarkers({
 		const hide = (element: HTMLButtonElement) => {
 			if (element.style.visibility !== "hidden") element.style.visibility = "hidden";
 			if (element.dataset.visible !== "false") element.dataset.visible = "false";
+			if (element.dataset.landmarkId) wasVisible.current.delete(element.dataset.landmarkId);
+			element.classList.remove("is-entering");
 		};
 		if (!overlayOn) {
 			for (const element of elements.current.values()) hide(element);
@@ -194,20 +209,43 @@ export default function LandmarkMarkers({
 			candidates.map((entry) => entry.candidate),
 			blocked,
 		);
+		let stagger = 0;
 		for (const entry of candidates) {
 			const slot = placed.get(entry.landmark.id);
 			if (!slot) {
 				hide(entry.element);
 				continue;
 			}
+			const newlyVisible = !wasVisible.current.has(entry.landmark.id);
+			wasVisible.current.add(entry.landmark.id);
 			entry.element.style.visibility = "visible";
 			entry.element.dataset.visible = "true";
 			entry.element.style.transform = `translate(-50%, -50%) translate(${slot.point.x}px, ${slot.point.y}px)`;
+			if (newlyVisible && performance.now() < enterArmedUntil.current) {
+				entry.element.style.setProperty("--u-landmark-enter-delay", `${Math.min(stagger * 45, 315)}ms`);
+				stagger += 1;
+				entry.element.classList.remove("is-entering");
+				/* restart the keyframes even if the class lingered */
+				void entry.element.offsetWidth;
+				entry.element.classList.add("is-entering");
+			}
 			placeLabel(LANDMARKS_OWNER, slot.rect);
 		}
-	}, [map, landmarks, overlayOn, openId, suburbs]);
+	}, [map, landmarks, overlayOn, openId, suburbs, armEntrance]);
 
 	useOverlayUpdate(map, update);
+
+	/* Mounting means the overlay was just toggled on (or first load
+	   already zoomed in): newly shown landmarks bounce in. */
+	useEffect(() => {
+		armEntrance(1500);
+	}, [armEntrance]);
+
+	/* Opening a card is usually a search fly-in: arm a longer window
+	   so landmarks bounce as the camera lands past their tier. */
+	useEffect(() => {
+		if (openId) armEntrance(3000);
+	}, [openId, armEntrance]);
 
 	/* Toggling the overlay or opening a card can land without a camera
 	   move; re-run the pass then too (the blocked rectangles are the

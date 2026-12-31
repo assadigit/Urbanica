@@ -1,0 +1,60 @@
+name: Delete old urbanica worker (one-off)
+
+# Owner decision 2026-12-31: remove the old site
+# https://urbanica.urbanica.workers.dev entirely; the live site is
+# https://melbourne.urbanica.workers.dev (worker "melbourne") and
+# must stay. This workflow is manual-dispatch only and hard-coded
+# to the old worker name — it cannot delete anything else. Delete
+# this file once it has run successfully.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  delete-old-worker:
+    name: delete worker "urbanica" only
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      OLD_WORKER: urbanica
+      KEEP_WORKER: melbourne
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Guard — refuse anything but the old worker
+        run: |
+          test "$OLD_WORKER" = "urbanica"
+          test "$KEEP_WORKER" = "melbourne"
+          test "$OLD_WORKER" != "$KEEP_WORKER"
+          grep -q '"name": "melbourne"' wrangler.jsonc
+      - name: Verify both workers exist before deleting
+        run: |
+          for name in "$OLD_WORKER" "$KEEP_WORKER"; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/$name/settings")
+            echo "$name settings HTTP $code"
+            test "$code" = "200"
+          done
+      - name: Delete the old worker only
+        run: npx wrangler delete --name "$OLD_WORKER"
+      - name: Verify old worker gone, melbourne worker untouched
+        run: |
+          code_old=$(curl -s -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/$OLD_WORKER/settings")
+          echo "$OLD_WORKER settings HTTP $code_old (expect not 200)"
+          test "$code_old" != "200"
+          code_keep=$(curl -s -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/$KEEP_WORKER/settings")
+          echo "$KEEP_WORKER settings HTTP $code_keep (expect 200)"
+          test "$code_keep" = "200"
