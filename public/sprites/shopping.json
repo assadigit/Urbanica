@@ -6,92 +6,141 @@
   "height": 20,
   "pixelRatio": 1
  },
- "big-w": {
+ "best-less": {
   "x": 23,
   "y": 1,
   "width": 20,
   "height": 20,
   "pixelRatio": 1
  },
- "chemist-warehouse": {
+ "big-w": {
   "x": 45,
   "y": 1,
   "width": 20,
   "height": 20,
   "pixelRatio": 1
  },
- "coles": {
+ "cheap-as-chips": {
   "x": 67,
   "y": 1,
   "width": 20,
   "height": 20,
   "pixelRatio": 1
  },
- "costco": {
+ "chemist-warehouse": {
   "x": 89,
   "y": 1,
   "width": 20,
   "height": 20,
   "pixelRatio": 1
  },
- "daiso": {
+ "coles": {
   "x": 111,
   "y": 1,
   "width": 20,
   "height": 20,
   "pixelRatio": 1
  },
- "foodworks": {
+ "costco": {
   "x": 133,
   "y": 1,
   "width": 20,
   "height": 20,
   "pixelRatio": 1
  },
- "iga": {
+ "daiso": {
   "x": 155,
   "y": 1,
   "width": 20,
   "height": 20,
   "pixelRatio": 1
  },
- "kmart": {
+ "dimmeys": {
   "x": 177,
   "y": 1,
   "width": 20,
   "height": 20,
   "pixelRatio": 1
  },
- "panda-mart": {
+ "discount-drug-stores": {
   "x": 199,
   "y": 1,
   "width": 20,
   "height": 20,
   "pixelRatio": 1
  },
- "savers": {
+ "foodworks": {
   "x": 221,
   "y": 1,
   "width": 20,
   "height": 20,
   "pixelRatio": 1
  },
- "target": {
+ "iga": {
   "x": 243,
   "y": 1,
   "width": 20,
   "height": 20,
   "pixelRatio": 1
  },
- "the-reject-shop": {
+ "kmart": {
   "x": 265,
   "y": 1,
   "width": 20,
   "height": 20,
   "pixelRatio": 1
  },
- "woolworths": {
+ "miniso": {
   "x": 287,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "panda-mart": {
+  "x": 309,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "pharmasave": {
+  "x": 331,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "savers": {
+  "x": 353,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "target": {
+  "x": 375,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "the-reject-shop": {
+  "x": 397,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "typo": {
+  "x": 419,
+  "y": 1,
+  "width": 20,
+  "height": 20,
+  "pixelRatio": 1
+ },
+ "woolworths": {
+  "x": 441,
   "y": 1,
   "width": 20,
   "height": 20,
