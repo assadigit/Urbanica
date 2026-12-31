@@ -31,6 +31,7 @@ type Sample = {
 	width: number;
 	height: number;
 	hovered: string | null;
+	zoom: number;
 };
 
 const sample = (page: Page): Promise<Sample> =>
@@ -39,6 +40,7 @@ const sample = (page: Page): Promise<Sample> =>
 			window as typeof window & {
 				__urbanicaMap?: {
 					project: (ll: [number, number]) => { x: number; y: number };
+				getZoom: () => number;
 					getCanvas: () => HTMLCanvasElement;
 				};
 			}
@@ -65,6 +67,7 @@ const sample = (page: Page): Promise<Sample> =>
 			hovered:
 				document.querySelector(".suburb-label.is-hover")?.textContent?.trim() ??
 				null,
+			zoom: map?.getZoom() ?? 0,
 		};
 	});
 
@@ -149,7 +152,7 @@ async function dragAndMeasure(
 		if (samples[i].hovered) hoveredSeen.add(samples[i].hovered as string);
 	}
 	console.log(
-		`label drag ${name}: worst wiggle ${worst.toFixed(1)}px (${worstKey}), churn ${churn} [${churnKeys.join(",")}] hovered [${[...hoveredSeen].join(",")}]`,
+		`label drag ${name}: worst wiggle ${worst.toFixed(1)}px (${worstKey}), churn ${churn} [${churnKeys.join(",")}] hovered [${[...hoveredSeen].join(",")}] zoom ${samples[0].zoom.toFixed(3)}..${samples[samples.length - 1].zoom.toFixed(3)}`,
 	);
 	expect(worst, `${name}: worst name wiggle mid-drag (${worstKey})`).toBeLessThanOrEqual(2);
 	expect(churn, `${name}: names appearing/disappearing mid-drag`).toBe(0);

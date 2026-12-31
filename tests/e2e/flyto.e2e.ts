@@ -190,7 +190,7 @@ test("clicking a suburb that is already fully in view does not move the map", as
 	// comparison tolerates 0.5 px on each axis — a real camera move
 	// displaces the label by at least a pixel
 	const parse = (transform: string) => {
-		const match = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(transform);
+		const match = /translate(?:3d)?\((-?[\d.]+)px,\s*(-?[\d.]+)px/.exec(transform);
 		expect(match, `a translate transform, got "${transform}"`).not.toBeNull();
 		return match ? [Number(match[1]), Number(match[2])] : [Number.NaN, Number.NaN];
 	};

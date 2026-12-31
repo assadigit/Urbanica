@@ -88,9 +88,15 @@ export function attachFreezeTracker(map: MapRef): void {
 /** True while panning at constant zoom: placement must not re-decide. */
 export function isPlacementFrozen(map: MapRef): boolean {
 	const state = freezeStates.get(map);
+	// The threshold is not zero: panning against the map bounds at the
+	// opening view makes MapLibre's constrain nudge the zoom a little
+	// mid-drag (seen on Firefox phone), and that must not unfreeze
+	// placement and re-slot names. A deliberate zoom gesture crosses
+	// 0.35 quickly and then placement follows the zoom as before; slot
+	// offsets scale with the zoom while frozen (see PlacementFreeze).
 	return (
 		Boolean(state?.moving) &&
-		Math.abs(map.getZoom() - (state?.startZoom ?? 0)) < 0.02
+		Math.abs(map.getZoom() - (state?.startZoom ?? 0)) < 0.35
 	);
 }
 
@@ -129,10 +135,12 @@ export class PlacementFreeze {
 		// at drag start must not pop a name in mid-drag when a slot frees
 		if (!isPlacementFrozen(map)) return false;
 		clearOwnLabels(owner);
+		const startZoom = freezeStates.get(map)?.startZoom ?? map.getZoom();
+		const scale = 2 ** (map.getZoom() - startZoom);
 		for (const entry of this.entries) {
 			const point = map.project(entry.anchor);
-			const x = point.x + entry.dx;
-			const y = point.y + entry.dy;
+			const x = point.x + entry.dx * scale;
+			const y = point.y + entry.dy * scale;
 			if (show) {
 				show(entry.element, x, y);
 			} else {
