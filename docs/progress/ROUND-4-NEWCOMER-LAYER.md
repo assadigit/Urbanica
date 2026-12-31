@@ -34,3 +34,7 @@ Round 4 ("practical places for newcomers") was first implemented in full on the 
 - `tsc --noEmit` clean · biome lint clean · vitest: **all green** (the new layer, loader, tokens and data blocks included) · `vite build` OK · `node scripts/ci/lane-check.mjs` OK.
 - Local browser e2e remains disk-blocked in this sandbox (the chromium extraction does not fit the shared 9.9 GB rootfs) — the pixel gate runs in this PR's CI, the full Chromium/Firefox/WebKit × desktop/phone matrix.
 - Data: 46 places (27 + 19), 8,073 bytes (budget 32,768), every place inside the metro perimeter and the detail bounds, one-to-one with the config, all `pinned: true`, all `chain: null`.
+
+## Status (31 December 2026, post-merge)
+
+**The layer is merged and live.** PR #116 merged as `a2144d7e` (the continuation session's merge-verify: CI 6/6 green at the head, `git merge-tree` clean against main `a94d352f`, merged tree identical to the prediction; all checks green on the merge commit including the budget and deploy jobs). `https://melbourne.urbanica.workers.dev/data/newcomer.json` answers `application/json` with the 46-place set. All three REQUESTs remain unanswered — the §7 port is blocked on REQUEST 1's ruling exactly as before, the search fold-in stays with the search lane, and the give-back awaits owner approval. The record of this check is `docs/progress/ROUND-4-FINALIZATION.md` addendum 3.
