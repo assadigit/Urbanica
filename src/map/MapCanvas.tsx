@@ -45,6 +45,8 @@ import SuburbLabels from "../layers/suburbs/Labels";
 import WaterLabels from "../layers/water/Labels";
 import MeasureTools from "../measure/MeasureTools";
 import { useMeasure } from "../measure/store";
+import MapToolkit from "../toolkit/ToolkitBar";
+import { useToolkit } from "../toolkit/store";
 import type { Camera } from "./bounds";
 import CouncilSelection from "./CouncilSelection";
 import DetailLoader from "./DetailLoader";
@@ -124,6 +126,8 @@ export default function MapCanvas({
 	const [lazy, setLazy] = useState(emptyDetailLazy);
 	/** a measuring tool is active: taps belong to it, not to selection */
 	const activeTool = useMeasure((s) => s.activeTool);
+	/** a toolkit tool owns the pointer the same way (toolkit spec §3.2) */
+	const toolkitTool = useToolkit((s) => s.activeTool);
 	const mapRef = useRef<MapRef | null>(null);
 	/** last pointer position on the canvas, for the hover re-query below */
 	const lastPointer = useRef<{ x: number; y: number } | null>(null);
@@ -208,8 +212,8 @@ export default function MapCanvas({
 	};
 
 	const onMouseMove = (event: MapLayerMouseEvent) => {
-		// a measure tool owns the pointer: no hover highlight, no cursor change
-		if (activeTool) return;
+		// a measure or toolkit tool owns the pointer: no hover, no cursor
+		if (activeTool || toolkitTool) return;
 		lastPointer.current = { x: event.point.x, y: event.point.y };
 		const id = suburbIdOf(event);
 		hover(id);
@@ -228,8 +232,8 @@ export default function MapCanvas({
 	};
 
 	const onClick = (event: MapLayerMouseEvent) => {
-		// a measure tool owns the tap: it never selects or clears a suburb
-		if (activeTool) return;
+		// a measure or toolkit tool owns the tap: it never selects or clears
+		if (activeTool || toolkitTool) return;
 		const id = suburbIdOf(event);
 		// clicking a suburb locks it; clicking bare map (water, background) clears
 		if (id) select(id);
@@ -330,6 +334,10 @@ export default function MapCanvas({
 			{/* the measure tools mount last so their overlay sits above every
 			    name; they join no collision pass (docs/features/measure/SPEC.md §5) */}
 			<MeasureTools suburbs={data.suburbs} />
+			{/* the GIS toolkit bar (docs/features/toolkit/SPEC.md §5): after
+			    MeasureTools so its drawings and cards stack above the names
+			    too; the bar floats above the map shell, in no collision pass */}
+			<MapToolkit credits={credits} suburbs={data.suburbs} />
 		</MapCanvasGL>
 	);
 }
@@ -343,9 +351,11 @@ function HoverAtPointer({
 	const hover = useSelection((s) => s.hover);
 	/** a measure tool is active: the re-query must not restore the hover */
 	const activeTool = useMeasure((s) => s.activeTool);
+	/** a toolkit tool owns the pointer too (toolkit spec §3.2) */
+	const toolkitTool = useToolkit((s) => s.activeTool);
 
 	useEffect(() => {
-		if (!map || activeTool) return;
+		if (!map || activeTool || toolkitTool) return;
 		const hoverAtPointer = (): void => {
 			const point = lastPointer.current;
 			if (!point) return;
@@ -371,7 +381,7 @@ function HoverAtPointer({
 			map.off("sourcedata", onSourceData);
 			map.off("idle", hoverAtPointer);
 		};
-	}, [map, hover, lastPointer, activeTool]);
+	}, [map, hover, lastPointer, activeTool, toolkitTool]);
 
 	return null;
 }

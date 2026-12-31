@@ -1,0 +1,602 @@
+/*
+ * The GIS toolkit (docs/features/toolkit/SPEC.md §3): the bottom-centre
+ * floating bar (readout, scale, tool buttons) and the cards above it.
+ * The measure round's visual language: map tokens, white surfaces,
+ * teal/navy accents, quiet borders, reduced motion honoured.
+ *
+ * Clearances (from the live CSS, verified in the spec): the zoom buttons
+ * sit bottom-right (inset-inline-end 12px, bottom 44px), the floating
+ * legend bottom-right (inset-inline-end 68px, 198px wide, bottom 44px),
+ * the attribution bottom-right. The bar is centred and never reaches them
+ * at ≥1024px; it shrinks before it would (§3.1).
+ */
+
+.toolkit-ui {
+	position: absolute;
+	inset: 0;
+	/* above the measure overlay's drawings (§3.1) */
+	z-index: 3;
+	pointer-events: none;
+	color: var(--u-text);
+	font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+}
+
+/* The stack: the cards sit directly above the bar, whatever the bar's
+   height (it wraps on narrow screens). */
+.toolkit-stack {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	bottom: 12px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	/* The cap is the shrink §3.1 promises: the bar wraps before its right
+	   edge can reach the legend, which on desktop is OPEN by default and
+	   reaches the bottom (measured: its left edge is at vw−304). A centred
+	   bar of width W clears it when W ≤ vw−624 — at ≥1220px the cap never
+	   binds (the content is ~593px); on narrower desktops the bar wraps
+	   instead of overlapping. */
+	max-inline-size: calc(100% - 624px);
+	pointer-events: none;
+}
+
+/* The bar: centred, floating, one row on desktop. */
+.toolkit-bar {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	justify-content: center;
+	column-gap: 14px;
+	row-gap: 6px;
+	margin: 0;
+	padding: 6px 12px;
+	border: 1px solid var(--u-border);
+	border-radius: 12px;
+	background-color: var(--u-panel);
+	box-shadow: var(--u-shadow);
+	font-size: 12px;
+	min-inline-size: 0;
+	pointer-events: auto;
+}
+
+/* Screen readers only: the legend (§3.1). */
+.toolkit-legend {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---- the coordinate readout (§3.3) ---------------------------------- */
+
+/* The block wraps internally at every width (§3.1's shrink, and the
+   phone rows): the readout itself never wraps — coordinates stay one
+   line — but when the block is narrower than its contents the format
+   buttons drop to a second row instead of being overflowed under the
+   readout's text. The overflowed glyphs still own their pointer events
+   (measured in CI: the readout span intercepted the DD button's click
+   on WebKit and Firefox phones), so an un-wrapped overlap leaves the
+   buttons unclickable on those engines. */
+.toolkit-readout-block {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	justify-content: center;
+	row-gap: 6px;
+	column-gap: 10px;
+	min-inline-size: 0;
+}
+
+.toolkit-readout {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.toolkit-format {
+	display: flex;
+	border: 1px solid var(--u-border);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.toolkit-format-button {
+	min-inline-size: 44px;
+	block-size: 44px;
+	padding-inline: 8px;
+	border: 0;
+	background-color: #ffffff;
+	color: var(--u-text);
+	font-size: 11px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.toolkit-format-button + .toolkit-format-button {
+	border-inline-start: 1px solid var(--u-border);
+}
+
+.toolkit-format-button[aria-pressed="true"] {
+	background-color: var(--u-accent);
+	color: #ffffff;
+}
+
+.toolkit-format-button:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: -2px;
+}
+
+/* ---- the scale bar (§3.4) ------------------------------------------- */
+
+.toolkit-scale {
+	display: flex;
+	align-items: center;
+	column-gap: 8px;
+}
+
+.toolkit-scale-bar {
+	display: flex;
+	block-size: 4px;
+	box-sizing: content-box;
+	border: 1px solid var(--u-text);
+	/* the width is written by the component on every move */
+	min-inline-size: 56px;
+}
+
+.toolkit-scale-segment {
+	inline-size: 50%;
+	block-size: 100%;
+}
+
+.toolkit-scale-segment.is-dark {
+	background-color: var(--u-text);
+}
+
+.toolkit-scale-segment.is-light {
+	background-color: #ffffff;
+}
+
+.toolkit-scale-label {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+/* ---- the tool buttons (§3.1: every control 44 px) -------------------- */
+
+.toolkit-tools {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.toolkit-button {
+	inline-size: 44px;
+	block-size: 44px;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: 1px solid var(--u-border);
+	border-radius: 50%;
+	background-color: var(--u-panel);
+	box-shadow: var(--u-shadow);
+	color: var(--u-text);
+	cursor: pointer;
+	transition:
+		background-color 150ms ease-out,
+		border-color 150ms ease-out;
+}
+
+.toolkit-button svg {
+	width: 20px;
+	height: 20px;
+	display: block;
+}
+
+.toolkit-button:hover {
+	background-color: #ffffff;
+	border-color: var(--u-accent);
+}
+
+.toolkit-button[aria-pressed="true"] {
+	background-color: var(--u-accent);
+	border-color: var(--u-accent);
+	color: #ffffff;
+}
+
+.toolkit-button:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: 2px;
+}
+
+/* ---- the drawing overlay (§4.2) -------------------------------------- */
+
+.toolkit-overlay {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	pointer-events: none;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+/* The corridor: the measure fill tokens — teal at ~12 %, evenodd so a
+   self-overlapping bend does not double-darken (§4.2). */
+.toolkit-corridor-fill {
+	fill: var(--u-perimeter);
+	fill-opacity: 0.12;
+	fill-rule: evenodd;
+	stroke: var(--u-perimeter);
+	stroke-width: 1.5;
+	stroke-opacity: 0.5;
+}
+
+.toolkit-corridor-line {
+	fill: none;
+	stroke: var(--u-water);
+	stroke-width: 2;
+	stroke-dasharray: 6 4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.toolkit-profile-line {
+	fill: none;
+	stroke: var(--u-water);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.toolkit-dot {
+	fill: #ffffff;
+	stroke: var(--u-water);
+	stroke-width: 2;
+}
+
+.toolkit-crosshair line {
+	stroke: var(--u-water);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+}
+
+.toolkit-crosshair circle {
+	fill: none;
+	stroke: var(--u-water);
+	stroke-width: 1.5;
+}
+
+/* ---- the cards above the bar (the measure card's language) ----------- */
+
+.toolkit-card {
+	position: relative;
+	inline-size: max-content;
+	min-inline-size: 240px;
+	max-inline-size: min(400px, calc(100vw - 24px));
+	padding: 12px 14px;
+	border: 1px solid var(--u-border);
+	border-radius: 12px;
+	background-color: var(--u-panel);
+	box-shadow: var(--u-shadow);
+	font-size: 13px;
+	line-height: 1.4;
+	pointer-events: auto;
+	animation: toolkit-card-in 150ms ease-out;
+}
+
+@keyframes toolkit-card-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.toolkit-card-close {
+	position: absolute;
+	top: 6px;
+	inset-inline-end: 6px;
+	inline-size: 28px;
+	block-size: 28px;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background-color: transparent;
+	color: var(--u-label);
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.toolkit-card-close:hover {
+	background-color: #f5f5f7;
+	color: var(--u-text);
+}
+
+.toolkit-card-close:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: 1px;
+}
+
+.toolkit-result {
+	padding-inline-end: 24px;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--u-text);
+}
+
+.toolkit-result-secondary {
+	display: block;
+	margin-block-start: 2px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--u-label);
+}
+
+.toolkit-help {
+	margin-block: 4px 10px;
+	font-size: 12px;
+	color: var(--u-label);
+}
+
+.toolkit-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.toolkit-controls button {
+	min-inline-size: 44px;
+	block-size: 44px;
+	padding-inline: 12px;
+	border: 1px solid var(--u-border);
+	border-radius: 999px;
+	background-color: #ffffff;
+	color: var(--u-text);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.toolkit-controls button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.toolkit-controls button:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: 2px;
+}
+
+.toolkit-controls button:hover:not(:disabled) {
+	border-color: var(--u-accent);
+	color: var(--u-accent);
+}
+
+.toolkit-step {
+	inline-size: 44px;
+	min-inline-size: 44px;
+	padding-inline: 0;
+	font-size: 18px;
+	line-height: 1;
+}
+
+.toolkit-width {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+	color: var(--u-label);
+}
+
+.toolkit-width select {
+	block-size: 44px;
+	padding-inline: 8px;
+	border: 1px solid var(--u-border);
+	border-radius: 8px;
+	background-color: #ffffff;
+	color: var(--u-text);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.toolkit-width select:focus-visible {
+	outline: 2px solid var(--u-accent);
+	outline-offset: 2px;
+}
+
+/* Screen readers only: the live region (the measure pattern). */
+.toolkit-live {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---- phones (§3.1): two rows, above the collapsed sheet ------------- */
+
+@media (max-width: 768px) {
+	.toolkit-stack {
+		/* above the legend's phone band, not just the sheet's: the sheet
+		   grew to 124px (the landmarks rounds) and the collapsed legend
+		   (bottom:112, ~50px tall) tops out at vh−162 — a centred bar
+		   cannot clear it horizontally at phone widths, so the whole
+		   stack sits above the band (measured on the integrated page) */
+		bottom: 164px;
+		/* stay clear of the zoom column (12 px margin + 44 px button) */
+		max-inline-size: calc(100% - 80px);
+	}
+
+	.toolkit-bar {
+		/* one column, three rows: the readout block, the scale, then the
+		   three tool buttons side by side. The two-column grid this
+		   replaced wrapped the tools into a 148 px vertical stack (the
+		   grid's second column auto-sized to one 44 px button — measured);
+		   the compact rows keep the bar clear of the measure round's tap
+		   band as well as the sheet and the legend below */
+		display: grid;
+		grid-template-columns: auto;
+		justify-content: center;
+		align-items: center;
+		row-gap: 6px;
+	}
+
+	.toolkit-readout-block {
+		justify-content: center;
+	}
+
+	.toolkit-tools {
+		flex-wrap: nowrap;
+		justify-content: center;
+	}
+
+	/* The bar hides while the phone sheet is expanded — the sheet is a
+	   focus surface and yields to nothing (§3.1). Agent D's sheet carries
+	   data-expanded on .u-sheet; :has() reaches it across the app tree
+	   (Home renders the sheet, MapView the bar — siblings). */
+	body:has(.u-sheet[data-expanded="true"]) .toolkit-ui {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toolkit-format-button,
+	.toolkit-scale-bar,
+	.toolkit-button {
+		transition: none;
+	}
+
+	.toolkit-card {
+		animation: none;
+	}
+}
+
+/* ---- the export card and print (§4.3) -------------------------------- */
+
+.toolkit-export-actions {
+	justify-content: center;
+}
+
+/* ---- the elevation chart (§4.4) -------------------------------------- */
+
+.toolkit-chart {
+	display: block;
+	inline-size: 100%;
+	max-inline-size: 280px;
+	margin-block: 8px;
+}
+
+.toolkit-chart-grid {
+	stroke: var(--u-border);
+	stroke-width: 1;
+}
+
+.toolkit-chart-label {
+	font-size: 9px;
+	fill: var(--u-label);
+}
+
+.toolkit-chart-line {
+	fill: none;
+	stroke: var(--u-water);
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+}
+
+.toolkit-stats {
+	margin-block: 2px 6px;
+	font-size: 12px;
+	color: var(--u-label);
+	font-variant-numeric: tabular-nums;
+}
+
+.toolkit-attribution {
+	margin-block: 0 2px;
+	font-size: 10px;
+	color: var(--u-label);
+}
+
+/* The print header block: hidden on screen, filled at print time by the
+   Print action, shown by the @media print rules below. */
+.toolkit-print-header {
+	display: none;
+}
+
+.toolkit-print-line {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 700;
+	color: #1d1d1f;
+}
+
+.toolkit-print-credits {
+	margin-block: 4px 0;
+	font-size: 9px;
+	line-height: 1.35;
+	color: #585e6a;
+}
+
+/* Print (§4.3): the chrome hides — header, search, panel, sheet, legend,
+   zoom buttons, both toolbars' buttons, the attribution control — and the
+   map prints with the same footer text as a header block. The drawings
+   (both overlays) are map content and stay. */
+@media print {
+	body {
+		background: #ffffff;
+	}
+
+	.u-header,
+	.u-panel,
+	.u-map-legend,
+	.u-sheet,
+	.zoom-buttons,
+	.measure-toolbar,
+	.measure-card,
+	.measure-live,
+	.toolkit-stack,
+	.maplibregl-ctrl-attrib,
+	.map-loading-overlay {
+		/* biome-ignore lint/complexity/noImportantStyles: the print rules must beat the lazily-loaded canvas stylesheet and MapLibre's own control styles, which arrive with higher specificity than this block. */
+		display: none !important;
+	}
+
+	.map-shell {
+		block-size: auto;
+	}
+
+	/* the header block sits over the map's top edge, where the screen
+	   chrome was: the canvas keeps its screen size and the browser scales
+	   the page, so a static block above it would not move the map down */
+	.toolkit-print-header {
+		display: block;
+		position: absolute;
+		inset-inline: 0;
+		top: 0;
+		z-index: 10;
+		padding: 8px 12px 6px;
+		background: #ffffff;
+		border-block-end: 1px solid #e2e6ec;
+	}
+}

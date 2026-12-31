@@ -59,6 +59,52 @@ export function sphericalArea(ring: readonly LngLat[]): number {
 }
 
 /**
+ * The initial great-circle azimuth from `a` to `b`, degrees true
+ * (0 = north, 90 = east), normalised to 0–360. The toolkit round's bearing
+ * pills (docs/features/toolkit/SPEC.md §4.1): matches the haversine
+ * distance family, so a line along a parallel reads the honest 90.30° at
+ * −37°, not the rhumb 90°.
+ */
+export function initialBearing(a: LngLat, b: LngLat): number {
+	const lat1 = toRad(a[1]);
+	const lat2 = toRad(b[1]);
+	const dLon = toRad(b[0] - a[0]);
+	const y = Math.sin(dLon) * Math.cos(lat2);
+	const x =
+		Math.cos(lat1) * Math.sin(lat2) -
+		Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+	return (toDeg(Math.atan2(y, x)) + 360) % 360;
+}
+
+/** The 16-point compass abbreviations, index 0 = N (§4.1). */
+const COMPASS_16 = [
+	"N",
+	"NNE",
+	"NE",
+	"ENE",
+	"E",
+	"ESE",
+	"SE",
+	"SSE",
+	"S",
+	"SSW",
+	"SW",
+	"WSW",
+	"W",
+	"WNW",
+	"NW",
+	"NNW",
+] as const;
+
+export type Compass16 = (typeof COMPASS_16)[number];
+
+/** The 16-point compass abbreviation of a bearing: round(deg / 22.5) % 16 (§4.1). */
+export function compass16(bearingDeg: number): Compass16 {
+	const normalised = (((bearingDeg % 360) + 360) % 360) / 22.5;
+	return COMPASS_16[Math.round(normalised) % 16];
+}
+
+/**
  * The point `distanceM` metres from `origin` along a bearing given in degrees
  * from true north (0 = north, 90 = east). Standard spherical direct formula.
  */

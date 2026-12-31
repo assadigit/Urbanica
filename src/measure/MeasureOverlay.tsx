@@ -17,12 +17,19 @@ import {
 import { useMap, type MapRef } from "react-map-gl/maplibre";
 import type { LngLat } from "../map/geometry";
 import { useOverlayUpdate } from "../map/overlay";
-import { circleOutline, destinationPoint, haversine, pathLength } from "./geodesy";
+import {
+	circleOutline,
+	destinationPoint,
+	haversine,
+	initialBearing,
+	pathLength,
+} from "./geodesy";
 import { formatCircleLabel, formatDistance } from "./format";
 import {
 	CIRCLE_LABEL_GAP,
 	CIRCLE_LABEL_HEIGHT,
 	layoutCircleLabels,
+	segmentLabelText,
 	segmentLabels,
 	type CircleLabel,
 	type ScreenPoint,
@@ -145,7 +152,12 @@ export function buildScene(
 		scene.empty = false;
 		scene.lineData = toPathData(screen, isArea && path.finished);
 		const lengths = path.points.slice(1).map((p, i) => haversine(path.points[i], p));
-		scene.segments = segmentLabels(screen, lengths);
+		// the bearing pill rides on every segment label, distance and area
+		// both (the toolkit round's §4.1)
+		const bearings = path.points
+			.slice(1)
+			.map((p, i) => initialBearing(path.points[i], p));
+		scene.segments = segmentLabels(screen, lengths, bearings);
 		if (isArea && path.points.length >= 3)
 			scene.fillPoints = toPointsAttribute(screen);
 		if (!isArea && path.points.length >= 2) {
@@ -318,7 +330,7 @@ export function MeasureOverlay({
 				segment.shown ? (
 					// biome-ignore lint/suspicious/noArrayIndexKey: points have no id; a position-based key would remount the element on every drag frame
 					<text key={i} className="measure-label" x={segment.x} y={segment.y}>
-						{formatDistance(segment.lengthM)}
+						{segmentLabelText(segment.lengthM, segment.bearing)}
 					</text>
 				) : null,
 			)}

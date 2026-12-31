@@ -217,6 +217,42 @@ describe("MeasureOverlay", () => {
 		expect(handle(0).classList.contains("measure-handle")).toBe(true);
 	});
 
+	it("carries the bearing on every segment pill (the toolkit round's §4.1)", () => {
+		// a meridian line drawn north → south reads exactly `180° S` (§6);
+		// ll maps screen y downwards, so the first point is the northern one
+		useMeasure.setState({
+			activeTool: "distance",
+			distance: { points: [ll(0, -100), ll(0, 0)], finished: false },
+		});
+		renderOverlay();
+		const label = document.querySelector(".measure-label");
+		expect(label?.textContent).toMatch(/· 180° S$/);
+		// east along the equator reads `90° E` — the great-circle truth there
+		act(() => {
+			useMeasure.setState({
+				activeTool: "distance",
+				distance: { points: [ll(0, 0), ll(100, 0)], finished: false },
+			});
+		});
+		expect(document.querySelector(".measure-label")?.textContent).toMatch(
+			/· 90° E$/,
+		);
+		// area segments carry bearings too (segmentLabels runs for both)
+		act(() => {
+			useMeasure.setState({
+				activeTool: "area",
+				area: {
+					points: [ll(0, -100), ll(0, 0), ll(100, 0)],
+					finished: false,
+				},
+			});
+		});
+		expect(q(".measure-label").length).toBe(2);
+		for (const label of q(".measure-label")) {
+			expect(label.textContent).toMatch(/· \d+° /);
+		}
+	});
+
 	it("a tap on a handle (press and release without moving) is a tap at that spot", () => {
 		useMeasure.setState({
 			activeTool: "distance",
