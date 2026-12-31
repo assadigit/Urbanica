@@ -7,8 +7,9 @@ import { execSync } from "node:child_process";
  *  - `refactor/a<N>-*`  — the Urbanica Refactor Sprint (refactor/SPRINT-KIT.md
  *    §3), A0–A8 by lane number. A9 reviews and owns nothing, so it has no
  *    lane; neither do `refactor/integration` and `refactor/o-board`. Beyond
- *    its paths every sprint lane may write its own refactor/status/a<N>.md
- *    and refactor/requests/a<N>-*.md (§8); the frozen roots of §1, READY (§4)
+ *    its paths every sprint lane may write its own refactor/status/a<N>.md,
+ *    refactor/requests/a<N>-*.md and refactor/recon/a<N>/ (§8 and the
+ *    orchestrator's ruling R2(c), which names exactly these three); the frozen roots of §1, READY (§4)
  *    and the kit itself are closed to every sprint lane, A0 included. A0's
  *    brief also covers cross-folder work (Wave 2), which no list can spell
  *    out, so only those closed paths bind it; the orchestrator reviews the
@@ -218,8 +219,12 @@ const legacyViolations = ({ legacyLane, packLane, detailLane }, changed) => {
 /** The sprint: the files a lane may not change, each tagged with the rule it breaks. `lane` is the bare number. */
 const sprintViolations = (lane, changed) => {
 	const { allow, deny = [], crossFolder = false } = sprint[`a${lane}`];
-	// §8: every agent keeps its own status and request files, whatever else it owns
-	const own = [`refactor/status/a${lane}.md`, `refactor/requests/a${lane}-`];
+	// §8 + ruling R2(c): every agent keeps its own status, request and recon files, whatever else it owns
+	const own = [
+		`refactor/status/a${lane}.md`,
+		`refactor/requests/a${lane}-`,
+		`refactor/recon/a${lane}/`,
+	];
 	return changed.flatMap((file) => {
 		if (frozen.some((prefix) => file.startsWith(prefix)))
 			return [`${file} (frozen: SPRINT-KIT.md §1)`];
@@ -227,12 +232,12 @@ const sprintViolations = (lane, changed) => {
 			return [`${file} (the orchestrator's, never an agent's)`];
 		if (own.some((prefix) => file.startsWith(prefix))) return [];
 		if (
-			["refactor/status/", "refactor/requests/"].some((dir) =>
-				file.startsWith(dir),
+			["refactor/status/", "refactor/requests/", "refactor/recon/"].some(
+				(dir) => file.startsWith(dir),
 			)
 		)
 			return [
-				`${file} (another agent's file; A${lane} writes ${own.join(" and ")})`,
+				`${file} (another agent's file; A${lane} writes ${own.join(", ")})`,
 			];
 		if (deny.some((prefix) => file.startsWith(prefix)))
 			return [`${file} (outside A${lane}'s ownership: denied)`];
@@ -363,6 +368,7 @@ const selfTestCases = [
 			"scripts/ci/lane-check.mjs",
 			"refactor/status/a0.md",
 			"refactor/requests/a0-x.md",
+			"refactor/recon/a0/notes.md",
 			"refactor/wave0/notes.md",
 		],
 		[],
@@ -384,6 +390,7 @@ const selfTestCases = [
 			"refactor/status/orchestrator.md",
 			"refactor/status/a1.md",
 			"refactor/requests/a1-x.md",
+			"refactor/recon/a1/notes.md",
 		],
 		[
 			"public/data/suburbs.geojson",
@@ -394,6 +401,7 @@ const selfTestCases = [
 			"refactor/status/orchestrator.md",
 			"refactor/status/a1.md",
 			"refactor/requests/a1-x.md",
+			"refactor/recon/a1/notes.md",
 		],
 	],
 	[
@@ -426,13 +434,25 @@ const selfTestCases = [
 	],
 	[
 		"refactor/a2-layers",
-		["src/layers/detail/index.ts", "refactor/status/a2.md"],
+		[
+			"src/layers/detail/index.ts",
+			"refactor/status/a2.md",
+			"refactor/recon/a2/notes.md",
+		],
 		[],
 	],
 	[
 		"refactor/a2-layers",
-		["src/map/MapView.tsx", "refactor/SPRINT-KIT.md"],
-		["src/map/MapView.tsx", "refactor/SPRINT-KIT.md"],
+		[
+			"src/map/MapView.tsx",
+			"refactor/SPRINT-KIT.md",
+			"refactor/recon/a3/notes.md",
+		],
+		[
+			"src/map/MapView.tsx",
+			"refactor/SPRINT-KIT.md",
+			"refactor/recon/a3/notes.md",
+		],
 	],
 	[
 		"refactor/a3-ui",
