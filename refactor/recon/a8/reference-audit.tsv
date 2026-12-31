@@ -1,0 +1,304 @@
+=== BROKEN REFERENCES (target missing from the tree) ===
+.agent-workflow/QUICK_REFERENCE_FLASHCARD.md	md-link	../coordination/README.md
+.agent-workflow/README.md	md-link	../coordination/README.md
+.agent-workflow/README.md	path	agents/sessions
+.agent-workflow/prompts/PARALLEL_AGENT_PROTOCOL.md	md-link	../../coordination/trackers/
+.agent-workflow/prompts/PARALLEL_AGENT_PROTOCOL.md	path	tests/builds
+README.md	md-link	docs/progress/
+agents/AGENT-B-MAP-LAYERS.md	path	fixtures/mock
+coordination/README.md	md-link	../.agent-workflow/README.md
+docs/14-ideas-and-naming.md	md-link	../BRAND-NAMING-STRATEGY.md
+docs/DECISIONS.md	path	docs/12
+docs/DECISIONS.md	path	docs/13
+docs/DECISIONS.md	path	docs/parallel
+docs/GEOGRAPHIC-BOUNDARIES.md	path	config/manifest
+docs/GEOGRAPHIC-SCOPE.md	path	docs/progress/evidence/A-GEOGRAPHY/vicmap-admin-
+docs/MAP-INTERACTION-AND-LEGEND-SPEC.md	path	src/layers/streets/index.ts
+docs/PLAN.md	path	public/data/landmarks.geojson
+docs/PLAN.md	path	scripts/data/build-rent.mjs
+docs/PLAN.md	path	scripts/data/build-landmarks.mjs
+docs/PROGRESS.md	md-link	progress/
+docs/PROGRESS.md	md-link	map-detail-round/
+docs/PROGRESS.md	md-link	../orchestrator/CONTRACTS-DETAIL.md
+docs/QA-REPORT.md	path	tests/e2e/stations.e2e.ts
+docs/QA-REPORT.md	path	src/layers/stations/
+docs/QA-REPORT.md	path	docs/qa/detail-
+docs/QA-REPORT.md	path	orchestrator/attrib-visible-from-mount
+docs/QA-REPORT.md	path	orchestrator/centre-label-yield
+docs/QA-REPORT.md	path	orchestrator/cbd-victoria-strip
+docs/QA-REPORT.md	path	public/data/streets/
+docs/QA-REPORT.md	path	public/data/streets
+docs/QA-REPORT.md	path	src/worker.ts
+docs/QA-REPORT.md	path	orchestrator/cbd-label
+docs/QA-REPORT.md	path	docs/progress/evidence/E-QA/249615f-baseline-
+docs/QA-REPORT.md	path	docs/progress/evidence/E-QA/24dd5f8-
+docs/SPEC-COMPLIANCE.md	path	orchestrator/cbd-label
+docs/SPEC-COMPLIANCE.md	path	docs/qa/overview-
+docs/SPEC-COMPLIANCE.md	path	docs/qa/locality-inner-
+docs/SPEC-COMPLIANCE.md	path	docs/qa/overview-canvas-
+docs/SPEC-COMPLIANCE.md	path	docs/qa/legend-open-
+docs/SPEC-COMPLIANCE.md	path	public/data/streets/
+docs/archive/02-mvp-vision.md	md-link	SPEC.md
+docs/archive/03-design.md	md-link	assets/owner-sketch.png
+docs/archive/03-design.md	md-link	assets/mockup-desktop.png
+docs/archive/03-design.md	md-link	assets/mockup-phone.png
+docs/archive/03-design.md	path	assets/owner-sketch.png
+docs/archive/03-design.md	path	assets/mockup-desktop.png
+docs/archive/03-design.md	path	assets/mockup-phone.png
+docs/archive/04-tech-stack.md	md-link	SPEC.md
+docs/archive/04-tech-stack.md	md-link	LATER-TRAVEL.md
+docs/archive/START-PROMPT.md	path	docs/06-dos-and-donts.md
+docs/archive/START-PROMPT.md	path	docs/inner-melbourne-handoff/
+docs/archive/handoff-README.md	md-link	../SPEC.md
+docs/archive/handoff-README.md	path	docs/product-design-spec.md
+docs/archive/handoff-README.md	path	docs/roadmap.md
+docs/archive/handoff-README.md	path	docs/instructions.md
+docs/archive/handoff-README.md	path	docs/context-history.md
+docs/archive/handoff-README.md	path	assets/design-references/
+docs/archive/handoff-docs/context-history.md	path	assets/design-references/
+docs/archive/parallel/lanes.json	path	config/melbourne/
+docs/archive/parallel/lanes.json	path	docs/progress/data.md
+docs/archive/parallel/lanes.json	path	docs/progress/design.md
+docs/archive/parallel/lanes.json	path	docs/progress/map.md
+docs/archive/parallel/lanes.json	path	docs/progress/interface.md
+docs/archive/parallel/lanes.json	path	docs/progress/content.md
+docs/archive/parallel/lanes/0-foundation.md	path	docs/06-dos-and-donts.md
+docs/archive/parallel/lanes/0-foundation.md	path	docs/parallel/README.md
+docs/archive/parallel/lanes/1-data.md	path	docs/06-dos-and-donts.md
+docs/archive/parallel/lanes/1-data.md	path	docs/parallel/README.md
+docs/archive/parallel/lanes/1-data.md	path	docs/parallel/lanes.json
+docs/archive/parallel/lanes/1-data.md	path	docs/START-PROMPT.md
+docs/archive/parallel/lanes/1-data.md	path	docs/progress/data.md
+docs/archive/parallel/lanes/2-design.md	path	docs/06-dos-and-donts.md
+docs/archive/parallel/lanes/2-design.md	path	docs/parallel/README.md
+docs/archive/parallel/lanes/2-design.md	path	docs/parallel/lanes.json
+docs/archive/parallel/lanes/2-design.md	path	docs/START-PROMPT.md
+docs/archive/parallel/lanes/2-design.md	path	docs/progress/design.md
+docs/archive/parallel/lanes/3-map.md	path	docs/06-dos-and-donts.md
+docs/archive/parallel/lanes/3-map.md	path	docs/parallel/README.md
+docs/archive/parallel/lanes/3-map.md	path	docs/parallel/lanes.json
+docs/archive/parallel/lanes/3-map.md	path	docs/START-PROMPT.md
+docs/archive/parallel/lanes/3-map.md	path	docs/progress/map.md
+docs/archive/parallel/lanes/4-interface.md	path	docs/06-dos-and-donts.md
+docs/archive/parallel/lanes/4-interface.md	path	docs/parallel/README.md
+docs/archive/parallel/lanes/4-interface.md	path	docs/parallel/lanes.json
+docs/archive/parallel/lanes/4-interface.md	path	docs/START-PROMPT.md
+docs/archive/parallel/lanes/4-interface.md	path	docs/progress/interface.md
+docs/archive/parallel/lanes/5-content.md	path	docs/06-dos-and-donts.md
+docs/archive/parallel/lanes/5-content.md	path	docs/parallel/README.md
+docs/archive/parallel/lanes/5-content.md	path	docs/parallel/lanes.json
+docs/archive/parallel/lanes/5-content.md	path	docs/START-PROMPT.md
+docs/archive/parallel/lanes/5-content.md	path	docs/progress/content.md
+docs/archive/parallel/lanes/6-integrator.md	path	docs/parallel/
+docs/map-detail-round/01-feasibility-study.md	path	public/data/streets/
+docs/map-detail-round/01-feasibility-study.md	path	scripts/data/build-streets.mjs
+docs/map-detail-round/01-feasibility-study.md	path	public/data/landmarks.geojson
+docs/map-detail-round/01-feasibility-study.md	path	src/layers/streets/index.ts
+docs/map-detail-round/02-map-detail-project-design.md	path	public/data/streets/
+docs/map-detail-round/map-detail-pack/README.md	path	orchestrator/ORCHESTRATION-MAP-DETAIL.md
+docs/map-detail-round/map-detail-pack/README.md	path	orchestrator/OWNERSHIP-MANIFEST-DETAIL.md
+docs/map-detail-round/map-detail-pack/README.md	path	agents/AGENT-A-TILES.md
+docs/map-detail-round/map-detail-pack/agents/AGENT-A-TILES.md	path	scripts/data/build-streets.mjs
+docs/map-detail-round/map-detail-pack/agents/AGENT-A-TILES.md	path	public/data/streets/
+docs/map-detail-round/map-detail-pack/agents/AGENT-A-TILES.md	path	orchestrator/OWNERSHIP-MANIFEST-DETAIL.md
+docs/map-detail-round/map-detail-pack/agents/AGENT-B-MAP-LAYERS.md	path	src/layers/streets/
+docs/map-detail-round/map-detail-pack/agents/AGENT-B-MAP-LAYERS.md	path	src/layers/stations/
+docs/map-detail-round/map-detail-pack/agents/AGENT-B-MAP-LAYERS.md	path	orchestrator/OWNERSHIP-MANIFEST-DETAIL.md
+docs/map-detail-round/map-detail-pack/agents/AGENT-C-UI-SHELL.md	path	orchestrator/OWNERSHIP-MANIFEST-DETAIL.md
+docs/map-detail-round/map-detail-pack/agents/AGENT-E-QA.md	path	tests/e2e/stations.e2e.ts
+docs/map-detail-round/map-detail-pack/agents/AGENT-E-QA.md	path	orchestrator/OWNERSHIP-MANIFEST-DETAIL.md
+docs/map-detail-round/map-detail-pack/docs/prompts/00-orchestrator.md	path	orchestrator/ORCHESTRATION-MAP-DETAIL.md
+docs/map-detail-round/map-detail-pack/docs/prompts/00-orchestrator.md	path	orchestrator/OWNERSHIP-MANIFEST-DETAIL.md
+docs/map-detail-round/map-detail-pack/docs/prompts/A-tiles.md	path	agents/AGENT-A-TILES.md
+docs/map-detail-round/map-detail-pack/orchestrator/OWNERSHIP-MANIFEST-DETAIL.md	path	public/data/streets/
+docs/map-detail-round/map-detail-pack/orchestrator/OWNERSHIP-MANIFEST-DETAIL.md	path	docs/progress/evidence/A-TILES/
+docs/map-detail-round/map-detail-pack/orchestrator/OWNERSHIP-MANIFEST-DETAIL.md	path	public/data/stations.geojson
+docs/map-detail-round/map-detail-pack/orchestrator/OWNERSHIP-MANIFEST-DETAIL.md	path	public/data/landmarks.geojson
+docs/map-detail-round/spike/build-fixture.cjs	path	docs/map-detail-round/spike/build-fixture.mjs
+docs/progress/A-DETAIL.md	path	scripts/data/lib/detail-kinds.mjs
+docs/progress/A-DETAIL.md	path	public/data/streets/
+docs/progress/A-DETAIL.md	path	scripts/data/build-streets.mjs
+docs/progress/A-DETAIL.md	path	public/data/streets/metadata.json
+docs/progress/A-GEOGRAPHY.md	path	config/schema
+docs/progress/A-TILES.md	path	public/data/streets/
+docs/progress/A-TILES.md	path	public/data/streets/metadata.json
+docs/progress/A-TILES.md	path	scripts/data/build-streets.mjs
+docs/progress/A-TILES.md	path	agents/AGENT-A-TILES.md
+docs/progress/A-TILES.md	path	src/layers/stations/
+docs/progress/A-TILES.md	path	src/layers/streets/
+docs/progress/A-TILES.md	path	public/data/stations.geojson
+docs/progress/A-TILES.md	path	public/data/landmarks.geojson
+docs/progress/A-TILES.md	path	scripts/data/build-stations.mjs
+docs/progress/A-TILES.md	path	scripts/data/build-landmarks.mjs
+docs/progress/A-TILES.md	path	docs/map-detail-round/spec-map-detail.md
+docs/progress/A-TILES.md	path	config/schema
+docs/progress/A.md	path	public/data/stations.geojson
+docs/progress/A.md	path	tests/e2e/stations.e2e.ts
+docs/progress/B-DETAIL.md	path	tests/e2e/stations.e2e.ts
+docs/progress/B-MAP-LAYERS.md	path	orchestrator/centre-label-yield
+docs/progress/B-MAP-LAYERS.md	path	orchestrator/attrib-visible-from-mount
+docs/progress/B-MAP-LAYERS.md	path	src/map/ShoppingLoader.tsx
+docs/progress/B-MAP-LAYERS.md	path	docs/progress/evidence/B-MAP-LAYERS/s2-
+docs/progress/B-MAP-LAYERS.md	path	tests/e2e/stations.e2e.ts
+docs/progress/B-MAP-LAYERS.md	path	docs/progress/evidence/B-MAP-LAYERS/session1-
+docs/progress/B-MAP-LAYERS.md	path	src/layers/streets/index.ts
+docs/progress/B-MAP-LAYERS.md	path	src/layers/stations/index.ts
+docs/progress/B-MAP-LAYERS.md	path	src/map/data.url.test.ts
+docs/progress/B-MAP-LAYERS.md	path	docs/progress/evidence/B-MAP-LAYERS/session1-opening-1280x800.png
+docs/progress/B-MAP-LAYERS.md	path	docs/progress/evidence/B-MAP-LAYERS/session1-cbd-z15-1280x800.png
+docs/progress/B-MAP-LAYERS.md	path	docs/progress/evidence/B-MAP-LAYERS/session1-drag-over-missing-tiles-1280x800.png
+docs/progress/B-MAP-LAYERS.md	path	docs/progress/evidence/B-MAP-LAYERS/session1-probe.mjs
+docs/progress/B-MAP-LAYERS.md	path	src/layers/streets/Labels.tsx
+docs/progress/B-MAP-LAYERS.md	path	src/layers/stations/Labels.tsx
+docs/progress/B.md	path	public/data/streets/
+docs/progress/B.md	path	docs/13
+docs/progress/B.md	path	public/data/landmarks.geojson
+docs/progress/B.md	path	public/data/stations.geojson
+docs/progress/B.md	path	scripts/data/build-stations.mjs
+docs/progress/B.md	path	scripts/data/build-landmarks.mjs
+docs/progress/B.md	path	scripts/data/build-rent.mjs
+docs/progress/C-DETAIL.md	path	src/features/legendDetail.test.tsx
+docs/progress/C-DETAIL.md	path	public/data/central-precincts.geojson
+docs/progress/C-DETAIL.md	path	src/features/busRoutesSwitch.test.tsx
+docs/progress/C-UI-SHELL.md	path	docs/progress/evidence/C-UI-SHELL/real-
+docs/progress/C-UI-SHELL.md	path	tests/e2e/icons.e2e.ts
+docs/progress/C-UI-SHELL.md	path	docs/progress/C-ICON-SYSTEM.md
+docs/progress/C-UI-SHELL.md	path	docs/progress/evidence/C-ICON-SYSTEM/
+docs/progress/C-UI-SHELL.md	path	docs/progress/evidence/C-UI-SHELL/s1-
+docs/progress/C-UI-SHELL.md	path	src/map/data.url.test.ts
+docs/progress/C-UI-SHELL.md	path	docs/progress/evidence/C-UI-SHELL/s2-
+docs/progress/C-UI-SHELL.md	path	docs/evidence
+docs/progress/C-UI-SHELL.md	path	src/ui/handler/map_event
+docs/progress/C-UI-SHELL.md	path	docs/evidence-only
+docs/progress/C.md	path	src/layers/stations/
+docs/progress/D.md	path	src/vite-env.d.ts
+docs/progress/E-DETAIL.md	path	tests/e2e-helpers.test.ts
+docs/progress/E-DETAIL.md	path	tests/e2e/stations.e2e.ts
+docs/progress/E-DETAIL.md	path	docs/qa/detail-
+docs/progress/E-DETAIL.md	path	tests/e2e/detail-places.e2e.ts
+docs/progress/E-QA.md	path	docs/qa/live-
+docs/progress/E-QA.md	path	public/data/streets/
+docs/progress/E-QA.md	path	public/data/streets
+docs/progress/E-QA.md	path	tests/e2e/stations.e2e.ts
+docs/progress/E-QA.md	path	src/layers/stations/
+docs/progress/E-QA.md	path	docs/progress/evidence/E-QA/98ae54f-after-overview-
+docs/progress/E-QA.md	path	docs/qa/overview-canvas-
+docs/progress/E-QA.md	path	docs/progress/evidence/E-QA/0c6a432-before-
+docs/progress/E-QA.md	path	docs/progress/evidence/E-QA/24dd5f8-
+docs/progress/E-QA.md	path	docs/progress/evidence/E-QA/249615f-baseline-
+docs/progress/E.md	path	docs/08
+docs/progress/ROUND-4-FINALIZATION.md	path	scripts/watch-ci.mjs
+docs/progress/evidence/A-GEOGRAPHY/catalogue-vicmap-admin-local-government-area-lga-polygon-aligned-to-property.json	md-link	/https://www.data.vic.gov.au/contact-us
+docs/progress/evidence/A-GEOGRAPHY/catalogue-vicmap-admin-locality-polygon-aligned-to-property.json	md-link	/https://www.data.vic.gov.au/contact-us
+docs/progress/evidence/A-GEOGRAPHY/catalogue-vicmap-admin-rest-api.json	md-link	/https://www.data.vic.gov.au/contact-us
+docs/progress/evidence/ROUND-4/osm-recon-category-ideas.md	path	src/layers/detail/labels.ts
+docs/progress/evidence/ROUND-4/osm-recon-category-ideas.md	path	scripts/data/lib/detail-kinds.mjs
+docs/prompts/A-DETAIL.md	path	public/data/streets/
+docs/prompts/A-DETAIL.md	path	scripts/data/build-streets.mjs
+docs/prompts/A-DETAIL.md	path	public/data/stations.geojson
+docs/prompts/B-DETAIL.md	path	src/map/protocol.ts
+docs/prompts/B-DETAIL.md	path	src/map/protocol.test.ts
+docs/prompts/B-DETAIL.md	path	src/layers/streets/
+docs/prompts/B-DETAIL.md	path	src/layers/stations/
+docs/prompts/B-DETAIL.md	path	src/layers/streets/Labels.tsx
+docs/prompts/E-DETAIL.md	path	docs/progress/evidence/E-DETAIL/
+docs/prompts/E-DETAIL.md	path	tests/e2e/stations.e2e.ts
+docs/prompts/E-DETAIL.md	path	docs/qa/detail-
+orchestrator/BASELINE-DETAIL.md	path	assets/index-CRuKdeov.js
+orchestrator/BASELINE-DETAIL.md	path	assets/MapCanvas-wnNSVPzM.js
+orchestrator/BASELINE.md	path	assets/index-CPOlDAEk.js
+orchestrator/FINALIZATION-DETAIL.md	md-link	../docs/map-detail-round/spec-map-detail.md
+orchestrator/FINALIZATION-DETAIL.md	md-link	../docs/DECISIONS.md
+orchestrator/FINALIZATION-DETAIL.md	md-link	../docs/SPEC.md
+orchestrator/FINALIZATION-DETAIL.md	md-link	../docs/PLAN.md
+orchestrator/FINALIZATION-DETAIL.md	md-link	../docs/PROGRESS.md
+orchestrator/FINALIZATION-DETAIL.md	path	docs/map-detail-round/spec-map-detail.md
+orchestrator/FINALIZATION-DETAIL.md	path	scripts/build-logo-workbook.py
+orchestrator/FINALIZATION-DETAIL.md	path	orchestrator/opening-budget
+orchestrator/ORCHESTRATION.md	path	fixtures/contracts
+orchestrator/OWNERSHIP-MANIFEST.md	path	public/data/central-precincts.geojson
+orchestrator/PACK-README.md	path	agents/AGENT-
+package-lock.json	path	src/cli.ts
+refactor/SPRINT-KIT.md	path	tests/reduce
+refactor/SPRINT-KIT.md	path	docs/zips
+scripts/ci/lane-check.mjs	path	orchestrator/OWNERSHIP-MANIFEST-DETAIL.md
+scripts/ci/lane-check.mjs	path	public/data/central-precincts.geojson
+scripts/ci/lane-check.mjs	path	docs/progress/evidence/A-TILES/
+scripts/data/README.md	md-link	../../config/city.json
+scripts/data/README.md	md-link	../../config/city.schema.json
+scripts/data/README.md	path	public/data/streets/
+scripts/data/README.md	path	public/data/stations.geojson
+scripts/data/README.md	path	public/data/landmarks.geojson
+scripts/data/data.test.mjs	path	public/data/streets/
+scripts/data/data.test.mjs	path	orchestrator/CONTRACTS-DETAIL
+scripts/e2e/live-spot-check.mjs	path	docs/qa/live-
+spec.md	path	scripts/helpers
+spec.md	path	fixtures/contracts
+src/core/contracts.ts	path	public/data/central-precincts.geojson
+src/core/contracts.ts	path	orchestrator/CONTRACTS-DETAIL
+src/design/tokens.test.ts	path	orchestrator/CONTRACTS-DETAIL
+src/features/LayerControl.tsx	path	orchestrator/CONTRACTS-DETAIL
+src/features/layerControl.test.tsx	path	orchestrator/CONTRACTS-DETAIL
+src/features/mapLegend.test.tsx	path	orchestrator/CONTRACTS-DETAIL
+src/i18n/index.test.ts	md-link	[a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+
+src/layers/newcomer/index.ts	path	src/map/DetailLoader
+src/layers/services/index.ts	path	src/map/DetailLoader
+src/layers/water/Labels.tsx	path	docs/assets/concepts/03
+src/map/theme.ts	path	docs/assets/concepts/03
+src/media/fixtures.ts	path	scripts/media/build-
+src/media/schema.ts	path	scripts/media/build-
+tests/data.test.ts	path	public/data/streets/
+tests/data.test.ts	path	tests/data/
+tests/data.test.ts	path	public/data/streets
+tests/e2e/app.e2e.ts	path	tests/attribution-visibility
+tests/e2e/detail.e2e.ts	path	tests/e2e/stations.e2e.ts
+tests/e2e/detail.e2e.ts	path	public/data/stations.geojson
+tests/e2e/detail.e2e.ts	path	src/layers/stations/
+-- 255 broken references in 90 files
+
+=== INBOUND REFERENCES per target (files citing it) ===
+target	total	docs-side	code-side	non-doc citing files
+docs/progress/	98	62	36	.github/workflows/e2e.yml;config/city.schema.json;scripts/ci/lane-check.mjs;scripts/context/build-cbd.mjs;scripts/data/README.md;scripts/data/build-parks.mjs;scripts/data/build-shopping-sprite.mjs;scripts/data/data.test.mjs;scripts/e2e/detail-captures.mjs;scripts/e2e/live-spot-check.mjs;scripts/media/calibrate.mjs;scripts/media/check.mjs;scripts/media/tiers.json;src/app/App.tsx;src/core/loader.ts;src/design/tokens.test.ts;src/layers/detail/index.ts;src/layers/newcomer/index.ts;src/layers/shopping/index.ts;src/layers/transit/index.test.ts;src/layers/transit/index.ts;src/map/MapCanvas.tsx;src/map/MapView.tsx;src/map/data.ts;src/map/fixtures/index.ts;src/map/mapStrings.ts;src/map/overlayGroups.ts;src/map/theme.ts;src/map/worker.ts;src/map/zoomBands.ts;src/media/SuburbMediaBlock.tsx;src/media/media.css;src/media/schema.ts;src/media/strings.ts;tests/e2e/budget.e2e.ts;tests/fail-closed.test.ts
+docs/qa/	19	14	5	scripts/ci/lane-check.mjs;scripts/e2e/detail-captures.mjs;scripts/e2e/label-overlap.mjs;scripts/e2e/live-spot-check.mjs;scripts/e2e/visual.mjs
+docs/prompts/	15	15	0	
+docs/archive/	4	4	0	
+docs/assets/	4	2	2	src/layers/water/Labels.tsx;src/map/theme.ts
+docs/features/	20	5	15	src/map/MapCanvas.tsx;src/measure/MeasureTools.tsx;src/measure/geodesy.ts;src/measure/keyboard.ts;src/measure/layout.ts;src/measure/measure.css;src/measure/store.ts;src/toolkit/ToolkitBar.tsx;src/toolkit/corridor.ts;src/toolkit/mg94.ts;src/toolkit/scale.ts;src/toolkit/store.ts;src/toolkit/toolkit.css;tests/e2e/measure.e2e.ts;tests/e2e/toolkit.e2e.ts
+docs/map-detail-round/	14	12	2	tests/fixtures/detail-tiles/README.md;tests/fixtures/detail-tiles/detail.json
+docs/SPEC.md	68	51	17	index.html;playwright.config.ts;scripts/ci/lane-check.mjs;scripts/data/data.test.mjs;src/features/home.test.tsx;src/features/scope.ts;src/layers/suburbs/index.ts;src/map/MapView.css;src/map/MapView.tsx;src/map/ZoomButtons.tsx;src/map/data.ts;src/map/sample.ts;src/map/style.ts;src/map/theme.ts;tests/data.test.ts;tests/deploy-config.test.ts;tests/e2e/budget.e2e.ts
+docs/PLAN.md	25	18	7	src/core/contracts.test.ts;src/core/contracts.ts;src/map/FlyToSelection.tsx;src/map/selection.ts;tests/content.test.ts;tests/data.test.ts;tests/e2e/flyto.e2e.ts
+docs/CONTEXT-SOURCES.md	17	9	8	refactor/SPRINT-KIT.md;scripts/ci/lane-check.mjs;scripts/context/SOURCES-rows.md;scripts/context/build-cbd.mjs;scripts/context/build-context.mjs;src/layers/central-city/Callout.tsx;src/layers/central-city/index.ts;tests/context-data.test.ts
+docs/QA-REPORT.md	18	15	3	scripts/ci/lane-check.mjs;tests/attribution-visibility.test.ts;tests/geography.test.ts
+docs/SPEC-COMPLIANCE.md	9	8	1	scripts/ci/lane-check.mjs
+docs/DECISIONS.md	19	17	2	src/core/store.ts;src/layers/transit/index.ts
+docs/UI-UX-LAWS.md	20	16	4	scripts/e2e/visual.mjs;src/design/ui.css;tests/e2e/a11y.e2e.ts;tests/e2e/palette.e2e.ts
+docs/ICON-SYSTEM-SPEC.md	9	2	7	src/design/icons/Icon.tsx;src/design/icons/guard.test.ts;src/design/icons/icons.css;src/design/icons/icons.css.test.ts;src/design/icons/registry.ts;src/design/ui.css;src/features/LayerSwatches.tsx
+docs/13-data-sources.md	12	7	5	scripts/ci/lane-check.mjs;scripts/media/build-photos.test.mjs;scripts/media/lib/infobox.mjs;scripts/media/lib/wiki.mjs;src/map/MapView.tsx
+docs/GEOGRAPHIC-SCOPE.md	12	8	4	config/city.schema.json;scripts/ci/lane-check.mjs;scripts/data/README.md;scripts/data/build-geography.mjs
+docs/GEOGRAPHIC-BOUNDARIES.md	13	13	0	
+docs/PHASING-AND-SESSIONS.md	8	8	0	
+docs/PROGRESS.md	13	13	0	
+docs/ROUND-3-MAP-DETAIL.md	3	3	0	
+docs/ROUND-4-NEWCOMER-PLACES.md	11	5	6	scripts/data/build-newcomer.mjs;scripts/data/data.test.mjs;src/core/contracts.ts;src/i18n/en.ts;src/layers/newcomer/index.test.ts;src/layers/newcomer/index.ts
+docs/STACK-AUDIT.md	1	1	0	
+agents/AGENT-	11	11	0	
+orchestrator/CONTRACTS.md	36	12	24	scripts/context/context.test.mjs;scripts/e2e/lib/dom.mjs;scripts/e2e/visual.mjs;src/core/contracts.ts;src/features/CouncilIndex.tsx;src/features/KeyCentres.tsx;src/features/ScopeCard.tsx;src/features/scope.ts;src/i18n/en.ts;src/map/bounds.ts;src/map/fixtures/index.ts;src/map/flyTo.ts;src/map/style.ts;src/map/theme.ts;src/map/zoomBands.ts;tests/context-data.test.ts;tests/e2e/app.e2e.ts;tests/e2e/budget.e2e.ts;tests/e2e/detail.ts;tests/e2e/flyto.e2e.ts;tests/e2e/helpers.ts;tests/e2e/overview.e2e.ts;tests/geography.test.ts;tests/lib/geo.ts
+orchestrator/CONTRACTS-DETAIL.md	70	38	32	config/city.schema.json;playwright.config.ts;scripts/data/README.md;scripts/data/build-detail-tiles.mjs;scripts/data/build-shopping-sprite.mjs;scripts/data/build-transit.mjs;scripts/e2e/lib/dom.mjs;scripts/e2e/serve.mjs;src/core/contracts.test.ts;src/core/contracts.ts;src/core/store.ts;src/design/icons/registry.ts;src/design/tokens.css;src/features/Credits.tsx;src/features/LayerSwatches.tsx;src/features/credits.test.tsx;src/layers/detail/index.test.ts;src/layers/detail/index.ts;src/layers/shopping/index.ts;src/layers/transit/index.ts;src/map/TransitLoader.tsx;src/map/data.ts;src/map/globals.d.ts;src/map/overlayGroups.ts;src/map/theme.ts;src/map/tileProtocol.ts;tests/assets-budget.test.ts;tests/e2e/detail.e2e.ts;tests/e2e/detail.ts;tests/e2e/helpers.ts;tests/fixtures/detail-tiles/README.md;tests/lib/fixtureTiles.ts
+orchestrator/OWNERSHIP-MANIFEST.md	10	9	1	scripts/ci/lane-check.mjs
+orchestrator/OWNERSHIP-MANIFEST-DETAIL.md	6	5	1	scripts/ci/lane-check.mjs
+orchestrator/AGENT-RULES.md	29	27	2	playwright.config.ts;scripts/e2e/visual.mjs
+orchestrator/BASELINE.md	5	4	1	tests/geography.test.ts
+orchestrator/BASELINE-DETAIL.md	5	5	0	
+orchestrator/VISUAL-FIDELITY-ROUND.md	5	0	5	src/i18n/index.test.ts;src/map/style.test.ts;src/map/theme.test.ts;src/map/theme.ts;tests/e2e/palette.e2e.ts
+orchestrator/ORCHESTRATION.md	6	6	0	
+orchestrator/FINALIZATION-DETAIL.md	2	2	0	
+orchestrator/PACK-	0	0	0	
+orchestrator/SPEC-CORRECTIONS.md	3	3	0	
+orchestrator/OWNERSHIP-MANIFEST-TEMPLATE.md	1	1	0	
+visual/	8	6	2	refactor/SPRINT-KIT.md;scripts/e2e/visual.mjs
+urbanica-multi-agent-pack.zip	2	2	0	
+Top20 Melbourne Attractions.zip	0	0	0	
+urbanica-content-gaps.xlsx	0	0	0	
+spec.md	39	28	11	config/city.schema.json;scripts/context/build-cbd.mjs;scripts/context/context.test.mjs;scripts/data/build-geography.mjs;scripts/data/geography.test.mjs;scripts/data/lib/geo.mjs;scripts/e2e/visual.mjs;src/map/zoomBands.ts;tests/e2e/a11y.e2e.ts;tests/fail-closed.test.ts;tests/geography.test.ts
+AGENTS.md	25	24	1	refactor/SPRINT-KIT.md
+BRAND-NAMING-STRATEGY.md	3	3	0	

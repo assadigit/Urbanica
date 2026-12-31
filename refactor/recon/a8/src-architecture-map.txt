@@ -1,0 +1,97 @@
+=== src/ modules ===
+module      src test  css     KB  largest file
+map          32   15    1    333  map/style.test.ts (30 KB)
+features     30   22    0    313  features/search.test.tsx (16 KB)
+layers       30    8    0    257  layers/detail/index.ts (25 KB)
+toolkit      16   12    1    204  toolkit/ToolkitBar.tsx (25 KB)
+measure      10    9    1    178  measure/MeasureTools.tsx (20 KB)
+media        10    6    1     98  media/SuburbPhoto.test.tsx (16 KB)
+design        8    7    3     94  design/ui.css (47 KB)
+core          3    3    0     38  core/contracts.ts (11 KB)
+i18n          2    1    0     28  i18n/en.ts (23 KB)
+app           2    1    0      2  app/App.test.tsx (1 KB)
+
+=== static import edges between src/ modules (from -> to : count) ===
+app        -> features   : 2
+app        -> map        : 1
+design     -> map        : 1
+features   -> core       : 27
+features   -> design     : 23
+features   -> i18n       : 20
+features   -> map        : 3
+features   -> media      : 2
+i18n       -> core       : 1
+layers     -> core       : 16
+layers     -> design     : 1
+layers     -> features   : 5
+layers     -> i18n       : 4
+layers     -> map        : 56
+map        -> core       : 14
+map        -> design     : 1
+map        -> features   : 7
+map        -> i18n       : 4
+map        -> layers     : 40
+map        -> measure    : 2
+map        -> toolkit    : 2
+measure    -> core       : 1
+measure    -> map        : 7
+media      -> core       : 1
+toolkit    -> core       : 1
+toolkit    -> map        : 9
+toolkit    -> measure    : 19
+
+=== dynamic import() edges ===
+map        -> map                                                : 1
+media      -> media                                              : 1
+
+=== package imports per module ===
+app        : react-dom/client, react-router
+core       : zod, zustand
+design     : @tabler/icons-react, react x2
+features   : react x22, react-router x3, zod x4, zustand x2
+layers     : geojson x22, maplibre-gl x17, react x11, react-map-gl/maplibre x12
+map        : geojson x14, maplibre-gl x8, maplibre-gl/dist/maplibre-gl-worker.mjs?raw, maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url x2, maplibre-gl/dist/maplibre-gl.css, react x11, react-map-gl/maplibre x11
+measure    : @testing-library/react, geojson, react x2, react-map-gl/maplibre x2, zustand
+media      : react x6, zod x2
+toolkit    : geojson x2, react x3, react-map-gl/maplibre x3, zustand
+
+=== two-module import cycles (A imports B and B imports A) ===
+  design <-> map
+  features <-> map
+  layers <-> map
+  map <-> measure
+  map <-> toolkit
+
+=== directories (2 levels) ===
+  src/app  (2 src, 1 test)
+  src/core  (3 src, 3 test)
+  src/design  (8 src, 3 test)
+  src/design/icons  (3 src, 4 test)
+  src/features  (30 src, 22 test)
+  src/i18n  (2 src, 1 test)
+  src/layers/boundaries  (1 src, 0 test)
+  src/layers/central-city  (2 src, 1 test)
+  src/layers/centres  (3 src, 0 test)
+  src/layers/detail  (1 src, 1 test)
+  src/layers/land-use  (1 src, 0 test)
+  src/layers/landmarks  (2 src, 0 test)
+  src/layers/lgas  (2 src, 0 test)
+  src/layers/metro  (1 src, 0 test)
+  src/layers/newcomer  (1 src, 1 test)
+  src/layers/parks  (2 src, 1 test)
+  src/layers/precincts  (2 src, 0 test)
+  src/layers/regional  (3 src, 1 test)
+  src/layers/services  (1 src, 1 test)
+  src/layers/shopping  (1 src, 1 test)
+  src/layers/socio-economic  (1 src, 0 test)
+  src/layers/suburbs  (2 src, 0 test)
+  src/layers/transit  (1 src, 1 test)
+  src/layers/walkability  (1 src, 0 test)
+  src/layers/water  (2 src, 0 test)
+  src/map  (32 src, 15 test)
+  src/map/fixtures  (1 src, 0 test)
+  src/measure  (11 src, 9 test)
+  src/media  (11 src, 6 test)
+  src/toolkit  (11 src, 8 test)
+  src/toolkit/elevation  (3 src, 3 test)
+  src/toolkit/export  (3 src, 1 test)
