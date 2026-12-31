@@ -9,6 +9,8 @@
 		"dev": "vite",
 		"build": "tsc --noEmit && vite build",
 		"lint": "biome lint src tests scripts",
+		"format": "biome format --write",
+		"format:check": "biome format",
 		"test": "vitest run --passWithNoTests",
 		"serve": "node scripts/e2e/serve.mjs",
 		"e2e": "playwright test"

@@ -1,0 +1,54 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	// Formatting gate of the refactor sprint (refactor/SPRINT-KIT.md, "Biome is
+	// already a dependency"). `npm run format` formats this scope;
+	// `npm run format:check` fails on the files not yet formatted — a backlog
+	// the sprint works off as it touches code, never a repo-wide rewrite — and
+	// CI runs `format:check -- --changed --since=origin/<base>` so only the
+	// files a pull request touches have to be formatted.
+	"files": {
+		// A positive allow-list on purpose: an unscoped `biome format --write .`
+		// must never reach public/data, public/photos or content (frozen by
+		// SPRINT-KIT.md §1), package-lock.json, docs or index.html. It covers
+		// exactly what `npm run lint` covers plus the root code configs; the
+		// `lint` script is unchanged.
+		"includes": [
+			"src/**",
+			"tests/**",
+			"scripts/**",
+			"biome.jsonc",
+			"package.json",
+			"playwright.config.ts",
+			"tsconfig.json",
+			"vite.config.ts",
+			"wrangler.jsonc"
+		]
+	},
+	// Formatting is opt-in per language. Only JS/TS and the root JSON configs
+	// are formatted; CSS (one declaration per line is a wholesale rewrite of
+	// the compact cascade) and Markdown stay as their owners write them.
+	"css": {
+		"formatter": {
+			"enabled": false
+		}
+	},
+	"markdown": {
+		"formatter": {
+			"enabled": false
+		}
+	},
+	"overrides": [
+		{
+			// Data, not code: the tile fixtures, the curated media inputs and
+			// the generated media reports keep their own layout.
+			"includes": [
+				"tests/fixtures/**",
+				"scripts/media/*.json",
+				"scripts/media/reports/**"
+			],
+			"formatter": {
+				"enabled": false
+			}
+		}
+	]
+}
