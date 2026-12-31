@@ -1,6 +1,6 @@
 # Urbanica Refactor Sprint — Orchestrator Board
 
-Updated: 2026-12-31T20:35Z (UTC) — orchestrator session: read-only capability audit complete
+Updated: 2026-12-31T20:37Z (UTC) — orchestrator: audit complete; A2 and A4 reconnaissance verified
 Integration branch: `refactor/integration` @ `f43580f164d2f78e9f4de6cb45bab2b016f93ba2`
 Board branch: `refactor/o-board`
 Baseline `main`: `7389aeb1b6efc081d31a3ce7e57ab759b09f50ca`
@@ -64,19 +64,19 @@ Both owner-supplied fine-grained tokens authenticate as `assadigit` (repository 
 | GLM-5.4 Max | Active — audit complete | `refactor/o-board` | Await A0 launch; monitor #131 and agent status branches |
 | A0 | Not launched | — | Wave 0 on `refactor/a0-<topic>` (see R2) |
 | A1 | Not launched — recon authorized | — | Read-only inventory until READY (see R1) |
-| A2 | Not launched — recon authorized | — | Read-only inventory until READY |
+| A2 | Recon complete — verified | `refactor/a2-status` @ `bbcef48649b51b8f537ad18ddf992cd5b3ff15e3` (status file only; no source changes) | Wait for READY; then `refactor/a2-<topic>` |
 | A3 | Not launched — recon authorized | — | Read-only inventory until READY |
-| A4 | Not launched — recon authorized | — | Read-only inventory until READY |
+| A4 | Recon complete — verified | `refactor/a4-recon` @ `80cc8ee31abfb8940fa72531546755b72f529690` (status file only; no source changes) | Wait for READY; then `refactor/a4-<topic>` |
 | A5 | Not launched — recon authorized | — | Read-only inventory until READY |
 | A6 | Not launched — recon authorized | — | Read-only inventory until READY |
 | A7 | Not launched — recon authorized | — | Read-only audit until READY |
 | A8 | Not launched — recon authorized | — | Read-only reference search until READY |
 | A9 | Not launched — review authorized | — | Read-only plan/baseline audit (see R4) |
 
-"No `refactor/a<N>-*` branches, `refactor/status/a<N>.md` files, PRs, or PR comments exist on GitHub as of this update."
+Verified on GitHub at this update: A2 and A4 have each pushed one status-only branch (no source changes, no PRs). No `refactor/a0-*`, `a1-*`, `a3-*`, `a5-*`–`a9-*` branches, no agent PRs, and no agent comments on #131 exist yet.
 
 ## Orchestrator rulings
-- **R1 — Pre-READY rules for A1–A8 (effective now).** Read-only reconnaissance and planning are authorized. Until `refactor/READY` exists on remote `refactor/integration`: no implementation branches, no source edits, no implementation PRs. Each agent may push exactly one non-implementation branch `refactor/a<N>-recon` holding only `refactor/status/a<N>.md` and optional notes under `refactor/recon/a<N>/`. No PR is opened from it. Recon deliverable: inventory, proposed split plan, risks, behavior tests to preserve.
+- **R1 — Pre-READY rules for A1–A8 (effective now; amended 20:37Z).** Read-only reconnaissance and planning are authorized. Until `refactor/READY` exists on remote `refactor/integration`: no implementation branches, no source edits, no implementation PRs. Each agent pushes exactly one non-implementation status branch named `refactor/a<N>-status` or `refactor/a<N>-recon` (both are accepted — A2 uses `-status`, A4 uses `-recon`), holding only `refactor/status/a<N>.md` and optional notes under `refactor/recon/a<N>/`. No PR is opened from it. **`refactor/o-board` is orchestrator-only: no agent pushes to it.** Recon deliverable: inventory, proposed split plan, risks, behavior tests to preserve.
 - **R2 — A0 Wave 0 scope.** Branch `refactor/a0-<topic>` from `refactor/integration`. (a) Independently confirm integration seeding and PR #131. (b) Measure the real baseline (test count, entry JS gzip, built file count) — the kit's figures are historical. (c) Extend `scripts/ci/lane-check.mjs` to recognise `refactor/a0-*`…`refactor/a8-*` with the kit ownership map while preserving every legacy map; the extension must let agent N write `refactor/status/a<N>.md`, `refactor/requests/a<N>-*.md` and `refactor/recon/a<N>/` although `refactor/**` is A0-owned. (d) Add missing Biome npm scripts only; no dependency changes; measure the diff before any repo-wide format. (e) Minimal workflow edit for a format check; assess enabling the budget job on release PRs without weakening it. (f) Focused PR(s) into `refactor/integration`; never merge; never create READY. Report exact SHAs and command results in `refactor/status/a0.md` and the PR body.
 - **R3 — Release PR handling.** See above: #131 stays open as the Wave 0 release PR.
 - **R4 — A9.** Read-only baseline/plan audit now. Findings (contradictions, missing gates, scope overlaps, risky assumptions) go to `refactor/status/a9.md` on `refactor/a9-recon` under the same pre-READY convention as R1. Reviews begin when PRs appear; approval is the exact comment `APPROVED <full-current-head-sha>`.
@@ -86,12 +86,13 @@ Both owner-supplied fine-grained tokens authenticate as `assadigit` (repository 
 
 ## Current blockers / cautions
 - **Blocker for one Wave 0 item:** `refactor/wave0/quick-win.patch` does not exist on any branch or in history, although the kit tells A0 to apply it. A0 must not fabricate a replacement. A0 proceeds with R2 items (a)–(f) and records this as blocked in `refactor/status/a0.md`. **Owner decision needed:** supply the patch, or waive the quick-win item.
-- **Owner action needed:** A0–A9 have not been launched. No agent branches, status files, PRs or comments exist. Launch them with the prompts in `refactor/SPRINT-KIT.md`; each reads this board from `refactor/o-board`.
+- **Owner action needed:** A2 and A4 are launched and have completed read-only reconnaissance. A0, A1, A3, A5–A9 show no sign of launch yet (no branches, status files, PRs or comments). Launch them with the prompts in `refactor/SPRINT-KIT.md`; each reads this board from `refactor/o-board`.
 - **Owner action needed:** the Cloudflare token supplied to the orchestrator is invalid. Not gating (deploys use Actions secrets). Replace it only if direct Cloudflare API access is wanted.
 - **Risk:** `main` receives frequent merges from other rounds. If `main` advances before the Wave 0 release, #131 may become non-mergeable; A0 (shared-files owner) then merges `main` into `refactor/integration` through a PR, and checks are re-verified on the exact new head.
 - **Risk:** no branch protection. Nothing on GitHub prevents a direct push to `main`/`refactor/integration` or a premature merge; the kit's gates are enforced by discipline only.
 - **Hygiene (for A7 later):** a `diag` workflow (id 471504961) is registered on GitHub but has no file in the repository tree or history.
-- The kit's baseline figures are historical and not reproduced: 1,512 tests / 2 skipped; entry JS 429.8 KB gzip; 14,029 built files. A0 measures them.
+- The kit's baseline figures are historical. A2 and A4 each report reproducing them on `main@7389aeb1` (1,512 passed / 2 skipped; entry 429.78 KB gzip; 14,029 built files — see `refactor/status/a2.md`, `refactor/status/a4.md`). A0 still measures its own baseline as the gate of record.
+- **Incident (resolved, no damage):** A4 briefly pushed its status file onto `refactor/o-board` (`7e57dad6`) and reverted it with a plain revert (`777eafa9`); net diff zero, no force-push. A4's status now lives on `refactor/a4-recon`. R1 now states that `refactor/o-board` is orchestrator-only.
 
 ## Production baseline (pre-release, observed 2026-12-31T20:28Z)
 - `GET /` → 200 `text/html`; title `Urbanica`; entry `/assets/index-BYKLZWFf.js`.
@@ -101,3 +102,4 @@ Both owner-supplied fine-grained tokens authenticate as `assadigit` (repository 
 
 ## Decision log
 - 2026-12-31T20:35Z — R1–R7 issued; audit recorded; #131 held open as the Wave 0 release PR (R3).
+- 2026-12-31T20:37Z — R1 amended: `-status` and `-recon` both accepted; `refactor/o-board` declared orchestrator-only. A2 and A4 reconnaissance verified (status-only branches, no source changes).
