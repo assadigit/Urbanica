@@ -20,11 +20,11 @@ import { describe, expect, it } from "vitest";
  *
  * Session 3 (2026-12-30) added the Session-2 rows: taxi, landmark (dot and
  * label), shopping (both dot classes) and the road names — every constant
- * that has a --u-detail-* twin. The Session-2 constants WITHOUT a twin
+ * that has a --u-detail-* twin. The five constants then without a twin
  * (detailTaxiOutline, detailTaxiLabel, detailShoppingLabel,
- * detailTramStopLabel, and the earlier transitTrainCasing) are REQUESTs,
- * not rows: no DOM swatch reads them, and the mirror must not invent
- * variables (see docs/progress/C-UI-SHELL.md session 3, REQUEST C-7).
+ * detailTramStopLabel, and the earlier transitTrainCasing) were REQUEST
+ * C-7; the owner approved the twins on 2026-12-31, so they now have
+ * variables and rows in both tables below (no visual change).
  */
 
 const css = readFileSync(new URL("./tokens.css", import.meta.url), "utf8") as string;
@@ -60,6 +60,12 @@ const CONTRACT_COLOURS: readonly [token: string, value: string][] = [
 	   the contract's "one step lighter than the Vicmap park green" starting
 	   point (#d9edcf) after the fixture screenshots */
 	["--u-detail-park-small", "#d5e9cb"],
+	/* C-7 twins, owner-approved 2026-12-31 */
+	["--u-detail-taxi-outline", "#1d1d1f"],
+	["--u-detail-taxi-label", "#3f4247"],
+	["--u-detail-shopping-label", "#3f4247"],
+	["--u-detail-tram-stop-label", "#00754a"],
+	["--u-detail-train-casing", "#ffffff"],
 ] as const;
 
 describe("detail colour tokens (CONTRACTS-DETAIL §7)", () => {
@@ -111,6 +117,12 @@ describe("the legend swatches mirror Agent B's GL paint (theme.ts)", () => {
 		["detailNewcomerGovernment", "--u-detail-newcomer-government"],
 		["detailRoadNameMajor", "--u-detail-road-name-major"],
 		["detailRoadNameMinor", "--u-detail-road-name-minor"],
+		/* C-7 twins, owner-approved 2026-12-31 */
+		["detailTaxiOutline", "--u-detail-taxi-outline"],
+		["detailTaxiLabel", "--u-detail-taxi-label"],
+		["detailShoppingLabel", "--u-detail-shopping-label"],
+		["detailTramStopLabel", "--u-detail-tram-stop-label"],
+		["transitTrainCasing", "--u-detail-train-casing"],
 	] as const;
 
 	it.each(MIRROR)("%s paints what the legend swatch shows", (constant, cssVariable) => {

@@ -69,6 +69,13 @@
 	--u-detail-tram-stop: #00754a;
 	--u-detail-bus-stop: #e87722;
 	--u-detail-taxi: #f2b705;
+	/* C-7 twins (owner-approved 2026-12-31): the GL-only label/outline
+	   paints, mirrored so legend and map cannot drift; no visual change */
+	--u-detail-taxi-outline: #1d1d1f;
+	--u-detail-taxi-label: #3f4247;
+	--u-detail-shopping-label: #3f4247;
+	--u-detail-tram-stop-label: #00754a;
+	--u-detail-train-casing: #ffffff;
 	/* affordable shopping: owner-named places (the pinned markets, Costco,
 	   Panda Mart) draw the larger dot with the white ring; every other shop
 	   the smaller one */
