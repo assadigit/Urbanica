@@ -16,6 +16,7 @@
 - **R2(e)** `ci.yml`: format ratchet on PR-changed files only + self-test step. Budget-on-release-PR assessed (23/23 green on main, 4299–5221 ms) and delivered as optional PR #133.
 - **R2(f)** PR #132 (foundation) and PR #133 (optional budget) → `refactor/integration`. Exact SHAs and command results in `refactor/status/a0.md` and the PR bodies. Not merged; READY not created.
 - Quick-win patch: **not applied** — `refactor/wave0/quick-win.patch` exists nowhere (request filed). Nothing fabricated in its place.
+- **Revision 2026-12-31T23:05Z (A9 review of #132, comment 8267191285; relayed by the orchestrator in 8267407548):** the format ratchet passes `--no-errors-on-unmatched`, so a PR that changes no file inside `biome.jsonc`'s scope no longer fails the required quality job; lane-check lists changes with `git diff --no-renames`, so a rename is judged by both its paths (a `git mv` out of another lane, a frozen root or the A7 deny list is reported by the deleted source); T10 — the detail ownership manifest is named by its real path. Evidence (Biome probes, 20-case legacy differential, rename probes) is in the PR #132 body; commits in §2.
 
 ## 2. Preservation record
 
@@ -28,7 +29,11 @@
 | | `45d9d9a0faf3a636971b8ea68b19467369d74a63` ci ratchet + self-test | ✔ | ✔ | same |
 | | `7151caf3835fb0ec524f9357bb075e8bfbd9888e` docs status + requests | ✔ | ✔ | `ls-remote` head match, 21:01Z |
 | | `954b08bc7a73a6f52d14ce2a54e0370f95334e96` feat recon/a<N> (R2c) | ✔ | ✔ | `ls-remote` + `branch -r --contains`, 21:08Z |
-| | (this report's commit) | ✔ | ✔ | becomes the branch head; full SHA in PR #132 body and the session report — a commit cannot contain its own SHA |
+| | `3452df9795604500f396be08f337c67fb0019d5c` docs: handoff report + status | ✔ | ✔ | `ls-remote` head match, 21:08Z; reviewed by A9 (CHANGES NEEDED) and the orchestrator on this SHA |
+| | `8df72272c3cacbc0b2b1723c1fed00d81e3ff4de` fix(ci): ratchet `--no-errors-on-unmatched` | ✔ | ✔ | 2027-01-01 revision, §1 |
+| | `08c905e94cb2b60b20a2b3ea14d0765d4b2276ad` fix(lane-check): `--no-renames` | ✔ | ✔ | same |
+| | `27ebac67c54c95df1880e2f05181219fc00befe3` docs(lane-check): T10 manifest path | ✔ | ✔ | same |
+| | (this revision's docs commit) | ✔ | ✔ | becomes the branch head; full SHA in PR #132 body and its revision comment — a commit cannot contain its own SHA |
 | `refactor/a0-budget-release-pr` | `f81fdcdfe9db674c2d1c663b90d4e0fd5023071e` ci budget on release PR | ✔ | ✔ | `ls-remote` head match, 21:00Z |
 
 ## 3. Inspection results (SESSION_FINALIZATION_PROTOCOL Step 2)
@@ -59,7 +64,7 @@
 
 ## 6. Notes for the next agent
 
-- `--changed --since=origin/<base>` in Biome sees committed changes only and exits 1 when nothing changed (the CI step guards it). Commit before running the ratchet locally.
+- `--changed --since=origin/<base>` in Biome (2.6.12) sees committed changes only, so commit before running the ratchet locally. Biome exits 1 with `× No files were processed in the specified paths` whenever the changed set is empty **after `biome.jsonc` filtering** — that is every docs-only, image-only, workflow-only or CSS-only change, not only an empty diff — so the ratchet command passes `--no-errors-on-unmatched` (an empty set passes with `Checked 0 files`; an unformatted in-scope file still exits 1). Add the same flag when probing such a change locally.
 - `biome.json` is strict JSON here — use `biome.jsonc`. Never run an unscoped `biome format --write .` on a branch without `biome.jsonc` (integration before #132): it would rewrite frozen `public/data/*.json`.
 - Request files are named after the writer: `refactor/requests/a0-…` even when the request is for another agent (lane-check rejected my `a8-…` name).
 - The sandbox's root overlay is shared with the other agents' sandboxes; `npm test`'s `tests/fail-closed.test.ts` copies `public/` to `/tmp` and fails with ENOSPC when it is full — that is the disk, not the code. CI is the record of truth.
