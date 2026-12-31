@@ -74,6 +74,11 @@
 	   the smaller one */
 	--u-detail-shopping-owner: #7a3ea1;
 	--u-detail-shopping-other: #b58ac9;
+	/* the newcomer layer (Round 4 enrichment): the curated Iranian
+	   groceries in saffron, the government service centres in deep navy —
+	   both with the owner-named white ring */
+	--u-detail-newcomer-iranian: #c79127;
+	--u-detail-newcomer-government: #1d2f4e;
 	--u-detail-landmark: #5b6b7a;
 	--u-detail-landmark-label: #3f4247;
 	--u-detail-road-name-major: #7a7a78;

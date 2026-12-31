@@ -201,6 +201,27 @@ export const shoppingIndex = z.object({
   stores: z.array(shoppingStore),
 });
 export type ShoppingIndex = z.infer<typeof shoppingIndex>;
+/** one place of `public/data/newcomer.json` (docs/ROUND-4-NEWCOMER-PLACES.md):
+ * the curated newcomer index — the Round 4 enrichment layer over the
+ * established set. The shape is the shopping store's exactly, so a future
+ * merge into the shopping index is mechanical; every entry is a curated
+ * pin (chain null, pinned true) with its source recorded in the config. */
+export const newcomerPlace = z.object({
+  category: z.string(),
+  chain: z.string().nullable(),
+  name: z.string(),
+  kind: z.string(),
+  lng: z.number(),
+  lat: z.number(),
+  suburb: z.string(),
+  pinned: z.boolean(),
+});
+export const newcomerIndex = z.object({
+  generated: z.iso.datetime(),
+  categories: z.array(z.string()),
+  places: z.array(newcomerPlace),
+});
+export type NewcomerIndex = z.infer<typeof newcomerIndex>;
 export const DATA = {
   suburbs: "/data/suburbs.geojson",
   lgas: "/data/lgas.geojson",
@@ -222,6 +243,11 @@ export const DATA = {
   transitBus: "/data/transit/bus-lines.geojson",
   transitJson: "/data/transit/transit.json",
   shopping: "/data/shopping.json",
+  /** the curated newcomer places (Round 4 enrichment layer): 46 verified
+   * Iranian groceries and government service centres, each with its source
+   * recorded in config/city.json → newcomer; loaded lazily from the camera
+   * like the shopping index, never on the opening view */
+  newcomer: "/data/newcomer.json",
   /** MapLibre sprite base for the shopping brand logos: `shopping.json` + `shopping.png`
    * and `shopping@2x.{json,png}` (CONTRACTS-DETAIL §9); MapLibre appends the extensions */
   shoppingSprite: "/sprites/shopping",

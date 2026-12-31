@@ -477,6 +477,52 @@ describe("public/data/shopping.json (affordable-shopping index, CONTRACTS-DETAIL
   });
 });
 
+describe("public/data/newcomer.json (the curated newcomer places, docs/ROUND-4-NEWCOMER-PLACES.md)", () => {
+  const index = readJson("public/data/newcomer.json");
+  const newcomer = config.newcomer;
+
+  it("holds the curated directory above its floor, every place inside the metropolitan box", () => {
+    expect(index.places.length).toBeGreaterThanOrEqual(newcomer.minPlaces);
+    const [xmin, ymin, xmax, ymax] = readJson("public/data/detail.json").bounds;
+    for (const place of index.places) {
+      expect(place.lng, `${place.name} lng in box`).toBeGreaterThanOrEqual(xmin);
+      expect(place.lng, `${place.name} lng in box`).toBeLessThanOrEqual(xmax);
+      expect(place.lat, `${place.name} lat in box`).toBeGreaterThanOrEqual(ymin);
+      expect(place.lat, `${place.name} lat in box`).toBeLessThanOrEqual(ymax);
+    }
+  });
+
+  it("carries the shopping store shape: a locality, a configured category, and pinned true on every curated entry", () => {
+    const categories = new Set(newcomer.places.map((p) => p.category));
+    const kinds = new Set(newcomer.places.map((p) => p.kind));
+    for (const place of index.places) {
+      expect(Object.keys(place).sort()).toEqual(["category", "chain", "kind", "lat", "lng", "name", "pinned", "suburb"]);
+      expect(categories.has(place.category), `${place.name}: category ${place.category}`).toBe(true);
+      expect(kinds.has(place.kind), `${place.name}: kind ${place.kind}`).toBe(true);
+      expect(place.chain, `${place.name}: a curated pin is never a chain safeguard`).toBeNull();
+      expect(place.pinned, `${place.name}: every curated place is pinned`).toBe(true);
+      expect(typeof place.suburb, `${place.name}: suburb`).toBe("string");
+      expect(place.suburb.length, `${place.name}: suburb not empty`).toBeGreaterThan(0);
+    }
+    expect(index.categories).toEqual([...new Set(index.places.map((p) => p.category))].sort());
+  });
+
+  it("pins every configured place at its checked coordinate, with its suburb from the Vicmap locality join", () => {
+    // the curated directory is the config, one-to-one: no matching, no dropping
+    expect(index.places.length, "every configured place is published").toBe(newcomer.places.length);
+    for (const pin of newcomer.places) {
+      const hit = index.places.find((p) => p.name === pin.name);
+      expect(hit, `${pin.name} present`).toBeDefined();
+      expect(hit.lng, `${pin.name} at its checked lng`).toBe(pin.lng);
+      expect(hit.lat, `${pin.name} at its checked lat`).toBe(pin.lat);
+    }
+  });
+
+  it("is a small file", () => {
+    expect(statSync(path.join(DATA, "newcomer.json")).size).toBeLessThanOrEqual(newcomer.maxBytes);
+  });
+});
+
 describe("public/sprites/shopping (brand-logo sprite, CONTRACTS-DETAIL section 9)", () => {
   const slugs = config.shopping.chains.map((chain) => chain.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
 

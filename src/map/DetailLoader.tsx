@@ -16,8 +16,9 @@ import type { FeatureCollection } from "geojson";
 import { useEffect, useRef } from "react";
 import { useMap } from "react-map-gl/maplibre";
 import { useOverlays } from "../core/store";
-import { loadDetailTiles, loadShopping, type DetailTiles } from "./data";
+import { loadDetailTiles, loadNewcomer, loadShopping, type DetailTiles } from "./data";
 import { DETAIL_ZOOMS } from "../layers/detail";
+import { NEWCOMER_LOAD_ZOOM } from "../layers/newcomer";
 import { SHOPPING_LOAD_ZOOM } from "../layers/shopping";
 
 export type DetailLoaderProps = {
@@ -25,21 +26,26 @@ export type DetailLoaderProps = {
 	onDetailTiles: (tiles: DetailTiles | null) => void;
 	/** the shopping collection, once shopping.json validates (null keeps the shopping layers off) */
 	onShopping: (shopping: FeatureCollection | null) => void;
+	/** the newcomer collection, once newcomer.json validates (null keeps the newcomer layers off) */
+	onNewcomer: (newcomer: FeatureCollection | null) => void;
 };
 
 export default function DetailLoader({
 	onDetailTiles,
 	onShopping,
+	onNewcomer,
 }: DetailLoaderProps) {
 	const { current: map } = useMap();
 	const shoppingOn = useOverlays((s) => s.overlays.shopping);
 	/** each file loads at most once per page, whatever the camera does */
-	const started = useRef({ detailTiles: false, shopping: false });
+	const started = useRef({ detailTiles: false, shopping: false, newcomer: false });
 	/** the latest callbacks, read through refs so the map listener is stable */
 	const latestTiles = useRef(onDetailTiles);
 	const latestShopping = useRef(onShopping);
+	const latestNewcomer = useRef(onNewcomer);
 	latestTiles.current = onDetailTiles;
 	latestShopping.current = onShopping;
+	latestNewcomer.current = onNewcomer;
 
 	useEffect(() => {
 		if (!map) return;
@@ -57,6 +63,15 @@ export default function DetailLoader({
 				started.current.shopping = true;
 				void loadShopping().then((shopping) =>
 					latestShopping.current(shopping),
+				);
+			}
+			// the newcomer layer is always on (46 curated pins, no overlay
+			// switch): it loads from the camera like the shopping index, so
+			// the opening view still fetches nothing
+			if (!started.current.newcomer && zoom >= NEWCOMER_LOAD_ZOOM) {
+				started.current.newcomer = true;
+				void loadNewcomer().then((newcomer) =>
+					latestNewcomer.current(newcomer),
 				);
 			}
 		};

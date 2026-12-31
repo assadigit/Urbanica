@@ -50,6 +50,8 @@ const CONTRACT_COLOURS: readonly [token: string, value: string][] = [
 	["--u-detail-taxi", "#f2b705"],
 	["--u-detail-shopping-owner", "#7a3ea1"],
 	["--u-detail-shopping-other", "#b58ac9"],
+	["--u-detail-newcomer-iranian", "#c79127"],
+	["--u-detail-newcomer-government", "#1d2f4e"],
 	["--u-detail-landmark", "#5b6b7a"],
 	["--u-detail-landmark-label", "#3f4247"],
 	["--u-detail-road-name-major", "#7a7a78"],
@@ -102,6 +104,11 @@ describe("the legend swatches mirror Agent B's GL paint (theme.ts)", () => {
 		["detailLandmarkLabel", "--u-detail-landmark-label"],
 		["detailShoppingOwner", "--u-detail-shopping-owner"],
 		["detailShoppingOther", "--u-detail-shopping-other"],
+		/* the newcomer layer's curated pins (Round 4): both swatch-read, so
+		   both are mirrored (the label colour is GL-only, like the shopping
+		   label's) */
+		["detailNewcomerIranian", "--u-detail-newcomer-iranian"],
+		["detailNewcomerGovernment", "--u-detail-newcomer-government"],
 		["detailRoadNameMajor", "--u-detail-road-name-major"],
 		["detailRoadNameMinor", "--u-detail-road-name-minor"],
 	] as const;

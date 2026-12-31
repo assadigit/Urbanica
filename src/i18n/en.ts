@@ -278,6 +278,15 @@ export const en = {
 	"layers.shopping.opShop": "Op shop",
 	"layers.shopping.logoNote": "Chains are drawn with their own brand logo; independent shops with a dot.",
 
+	/* The newcomer layer's symbols (Round 4, docs/ROUND-4-NEWCOMER-PLACES.md):
+	   the curated pins always draw from zoom 14.6 — 27 verified Iranian
+	   groceries and 19 government service centres, each recorded with its
+	   source in config/city.json → newcomer. */
+	"layers.newcomer.kinds": "Newcomer places",
+	"layers.newcomer.iranian": "Iranian grocery, bakery or butcher",
+	"layers.newcomer.government": "Centrelink, Medicare or Services Australia",
+	"layers.newcomer.note": "Curated, verified places — every one names its source.",
+
 	/* ---- Melbourne boundary overlay (the boundary-toggle feature): two
 	   off-by-default switches in their own legend group — the City of
 	   Melbourne's municipal boundary set apart from its neighbouring

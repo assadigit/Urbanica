@@ -65,10 +65,18 @@ export function BusLineSwatch() {
 /**
  * A dot swatch. `size` is the dot's diameter in px, `tone` one of the
  * contract's dot classes: `owner` (the white-ringed owner-named shopping
- * dot), `other` (the smaller class dot), `landmark`, or `taxi` (the
- * yellow dot with its dark outline).
+ * dot), `other` (the smaller class dot), `landmark`, `taxi` (the
+ * yellow dot with its dark outline), `iranian` / `government` (the
+ * newcomer layer's curated pins — Round 4, both the white-ringed
+ * owner treatment).
  */
-export function DotSwatch({ size, tone }: { size: 8 | 10 | 12; tone: "owner" | "other" | "landmark" | "taxi" }) {
+export function DotSwatch({
+	size,
+	tone,
+}: {
+	size: 8 | 10 | 12;
+	tone: "owner" | "other" | "landmark" | "taxi" | "iranian" | "government";
+}) {
 	const style = { "--u-dot-size": `${size}px` } as CSSProperties;
 	return <span className={`u-lswatch-dot is-${tone}`} style={style} aria-hidden="true" />;
 }

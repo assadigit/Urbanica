@@ -1,0 +1,351 @@
+{
+  "researchedAt": "2026-12-30",
+  "entries": [
+    {
+      "name": "Persian Market",
+      "category": "supermarket",
+      "address": "Shop 2/325 Manningham Rd",
+      "suburb": "Templestowe Lower VIC 3107",
+      "phone": "(03) 9850 2992",
+      "sourceUrl": "https://nazdikia.com/business/53281/Persian-Market-Lower-Templestowe-Melbourne/",
+      "note": "Long-running Iranian supermarket ('فروشگاه ایرانی'), Persian/Middle Eastern groceries and dried fruit/nuts; cross-verified by PersianBiz listing and Cheesta directory (same address); Facebook page 'thepersianmarket' confirms Shop 2/325 Manningham Rd."
+    },
+    {
+      "name": "Zeytoon Persian Supermarket",
+      "category": "supermarket",
+      "address": "9 Macedon Rd",
+      "suburb": "Templestowe Lower VIC 3107",
+      "sourceUrl": "https://persianbiz.info/persian-businesses/vic/melbourne/grocery-stores",
+      "note": "'سوپرمارکت زیتون' - Persian rice, lentils, dried fruit, nuts, spices, sweets; also listed at same address by nazdikia directory and present in OpenStreetMap."
+    },
+    {
+      "name": "My Market",
+      "category": "supermarket_butcher",
+      "address": "5 The Mall (Macedon Square)",
+      "suburb": "Templestowe Lower VIC 3107",
+      "phone": "03 9336 3924",
+      "sourceUrl": "https://mymarket.au/pages/my-market-templestowe",
+      "note": "Persian supermarket, fruit shop and halal butcher (Persian rice, saffron, barberries; fresh and marinated meats); own website also lists a second pickup branch inside Caspian Hypermarket, Blackburn Rd Doncaster East; formerly known as Khazar Supermarket per Cheesta. PersianBiz listing confirms 5 The Mall."
+    },
+    {
+      "name": "Persian Halal Butchery and Grocery (Doncaster East)",
+      "category": "butcher_grocery",
+      "address": "6 Jackson Ct",
+      "suburb": "Doncaster East VIC 3109",
+      "phone": "1300 504 092",
+      "sourceUrl": "https://persianhalal.com.au",
+      "note": "Persian Najib Group halal butchery + Persian grocery (spices, grains, dairy, sweets, saffron); also operates Persian Halal restaurant at 4 Jackson Ct; listed by Cheesta as 'Persian Halal Meat & Groceries' with phone (03) 9840 6889; nazdikia lists the supermarket at this address as 'Parsi Supermarket'."
+    },
+    {
+      "name": "Persian Halal Butchery and Grocery (Box Hill North)",
+      "category": "butcher_grocery",
+      "address": "947 Station St",
+      "suburb": "Box Hill North VIC 3129",
+      "phone": "1300 504 093",
+      "sourceUrl": "https://persianhalal.com.au",
+      "note": "Second branch of Persian Najib Group: halal butcher and Persian supermarket with Persian breads, saffron, spices, nuts; sister Persian Halal Kebabery next door at 949 Station St (also in OSM)."
+    },
+    {
+      "name": "Caspian Hypermarket & Butchery",
+      "category": "supermarket_butcher",
+      "address": "284A Blackburn Rd",
+      "suburb": "Doncaster East VIC 3109",
+      "phone": "(03) 9842 2774",
+      "sourceUrl": "http://caspianmarket.com.au",
+      "note": "Large Persian/Middle Eastern hypermarket with halal butchery ('extensive range of Persian, Turkish, Arabic, Indian & Pakistani products'), meat cut to order and marinating service; own website; cross-verified by nazdikia and Cheesta directories."
+    },
+    {
+      "name": "Day To Day Persian Supermarket",
+      "category": "supermarket_butcher",
+      "address": "330 Springvale Rd",
+      "suburb": "Forest Hill VIC 3131",
+      "phone": "(03) 8821 4400",
+      "sourceUrl": "https://daytoday.au",
+      "note": "'Day to Day Persian Supermarket & Halal Butcher' with fresh vegetables and fruit, per own website; Persian name 'سوپرمارکت روزمره' (roozmareh); cross-verified by Cheesta and nazdikia directories."
+    },
+    {
+      "name": "Halal Milad Butcher",
+      "category": "butcher",
+      "address": "60 Jackson Ct",
+      "suburb": "Doncaster East VIC 3109",
+      "phone": "0412 906 164",
+      "sourceUrl": "https://cheesta.com.au/city/melbourne/grocery",
+      "note": "Family-run Persian halal butcher ('قصابی گوشت‌حلال ایرانی'): fresh meat and chicken, marinated Persian kebabs, plus fruit and vegetables; also listed by PersianBiz."
+    },
+    {
+      "name": "Darkoob Persian Grocery",
+      "category": "grocery",
+      "address": "112 Canterbury Rd",
+      "suburb": "Blackburn South VIC 3130",
+      "phone": "0481 579 008",
+      "sourceUrl": "https://persianbiz.info/listing/au/vic/blackburn-south/darkoob",
+      "note": "'دارکوب' Iranian grocery: fresh Persian bread, herbs and spices, Persian sweets, tea and nabat (rock candy), nostalgic Iranian products; cross-verified by nazdikia directory."
+    },
+    {
+      "name": "Persian Hyper Star (Persian Confectionery & Hyper Star)",
+      "category": "grocery_sweets",
+      "address": "941 & 941a Station St",
+      "suburb": "Box Hill North VIC 3129",
+      "phone": "0484 221 111",
+      "sourceUrl": "https://persianbiz.info/listing/au/vic/box-hill-north/persian-confectionery-hyper-star",
+      "note": "'هایپراستار ایرانی' - combined Persian confectionery and supermarket: zaban, nokhodchi, zulbia, baklava plus groceries, Barbari/Sangak/Lavash/Taftoon breads, saffron, teas; OSM node 'Hyper Star Maze Confectionary' at 941 Station St confirms location; facebook.com/hyperstarmaze."
+    },
+    {
+      "name": "Maze Confectionery",
+      "category": "sweets",
+      "address": "112 James St (Templestowe Village)",
+      "suburb": "Templestowe VIC 3106",
+      "sourceUrl": "https://persianbiz.info/listing/au/vic/templestowe/maze-confectionery",
+      "note": "'قنادی مزه' - Persian confectionery and grocery: Persian sweets, pirashki, Barbari and Sangak bread, spices, nuts and coffee. Note: nazdikia directory and OSM also place a Maze confectionery counter at Hyper Star, 941 Station St Box Hill North - possibly a second branch."
+    },
+    {
+      "name": "Sweet Crown Patisserie & Cafe - Shirin Taj",
+      "category": "sweets",
+      "address": "945A Station St",
+      "suburb": "Box Hill North VIC 3129",
+      "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/confectionery-bakery/",
+      "note": "'کافه قنادی شیرین تاج' - Persian patisserie (cream pastries, traditional Persian sweets) with cafe drinks and savoury wraps; also listed by PersianBiz as 'Sweet Crown Patisserie & Cafe'."
+    },
+    {
+      "name": "Shiraz Nuts and Sweet",
+      "category": "sweets",
+      "address": "62 Jackson Ct",
+      "suburb": "Doncaster East VIC 3109",
+      "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/confectionery-bakery/",
+      "note": "'مغازه آجیل و شیرینی شیراز' - nuts (pistachios, almonds, cashews), baklava, Turkish delight, Persian sweets, dried fruits, spices, gift baskets and Middle Eastern drinks; cross-verified by PersianBiz."
+    },
+    {
+      "name": "Honey Pastry Melbourne",
+      "category": "sweets",
+      "address": "124 Ayr St",
+      "suburb": "Doncaster VIC 3108",
+      "sourceUrl": "https://persianbiz.info/persian-businesses/au/vic/melbourne/sweets",
+      "note": "'شیرینی سرای عسل ملبورن' - Persian patisserie and bakery: fresh pastries, cakes, custom birthday/wedding cakes, Persian confectionery incl. baklava; also does wholesale to grocers and cafes; cross-verified by nazdikia bakery directory."
+    },
+    {
+      "name": "Smart Supermarket",
+      "category": "supermarket",
+      "address": "Bulleen Plaza, 109 Manningham Rd",
+      "suburb": "Bulleen VIC 3105",
+      "sourceUrl": "https://cheesta.com.au/city/melbourne/grocery",
+      "note": "'سوپرمارکت اسمارت' - Persian supermarket in Bulleen Plaza (the Persian mini-hub of Bulleen); Cheesta Persian directory listing; associated Facebook presence 'Pars Melbourne Retail' and Instagram @s2mart_smart_supermarket."
+    },
+    {
+      "name": "Luca Cafe & Grocery",
+      "category": "grocery",
+      "address": "Bulleen Plaza, 13/101 Manningham Rd",
+      "suburb": "Bulleen VIC 3105",
+      "sourceUrl": "https://persianbiz.info/listing/au/vic/bulleen/luca-cafe-grocery",
+      "note": "Cafe with a grocery section: coffee, breakfast, pastries and Persian cream puffs plus Iranian/Middle Eastern groceries - counted as retail because of the grocery section."
+    },
+    {
+      "name": "Earth Espice",
+      "category": "spice",
+      "address": "34a/101 Manningham Rd",
+      "suburb": "Bulleen VIC 3105",
+      "phone": "03 9995 0459",
+      "sourceUrl": "https://cheesta.com.au/city/melbourne/grocery",
+      "note": "Persian spice and tea shop: 'fresh spices, herbs, special seasoning blends, exotic teas and organic coffee' (Cheesta listing, Persian description 'ارائه دهنده انواع چای و ادویه جات'); part of the 101 Manningham Rd Persian mini-precinct."
+    },
+    {
+      "name": "Persian Kebab & Bakery",
+      "category": "bakery",
+      "address": "24/101 Manningham Rd",
+      "suburb": "Bulleen VIC 3105",
+      "phone": "(03) 9890 4612",
+      "sourceUrl": "https://persianbiz.info/listing/au/vic/bulleen/persian-kebab-bakery",
+      "note": "'کباب و نانوایی ایرانی' - primarily a kebab takeaway BUT bakes fresh Barbari bread on site (name is Kebab & Bakery); included as bakery-kebab hybrid selling fresh Persian bread; owner Hamid."
+    },
+    {
+      "name": "Lili Shop",
+      "category": "grocery_sweets",
+      "address": "395A Belmore Rd",
+      "suburb": "Balwyn VIC 3103",
+      "phone": "(03) 9997 9017",
+      "sourceUrl": "https://nazdikia.com/business/75546/Lili-Shop-Melbourne/",
+      "note": "'فروشگاه لیلی' - cafe + specialty shop: fresh pastries and sweets plus a section of Iranian and Middle Eastern groceries."
+    },
+    {
+      "name": "Sapore Deli & Persian Grocery",
+      "category": "grocery",
+      "address": "Shop 36, Warringal Shopping Centre, Burgundy St",
+      "suburb": "Heidelberg VIC 3084",
+      "sourceUrl": "https://persianbiz.info/listing/au/vic/heidelberg/sapore-deli-persian-grocery",
+      "note": "Deli and Persian grocery: homemade baklava, traditional Persian sweets, choux cream pastries, Persian spices, specialty foods, cheeses and smallgoods."
+    },
+    {
+      "name": "Hyper Panda",
+      "category": "supermarket",
+      "address": "641 Sydney Rd",
+      "suburb": "Brunswick VIC 3056",
+      "phone": "0435 458 330",
+      "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/persian-supermarket/",
+      "note": "'هایپر مارکت پاندا' - Persian/Middle Eastern hypermarket with delivery/pickup, pantry staples and specialty sweets; cross-verified by Cheesta (also 03 9383 5774), PersianBiz and OpenStreetMap; website hyperpanda.com.au."
+    },
+    {
+      "name": "Zamzam Supermarket & Herbs",
+      "category": "grocery",
+      "address": "Shop 5/3 Separation St",
+      "suburb": "Northcote VIC 3070",
+      "phone": "0450 108 665",
+      "sourceUrl": "https://nazdikia.com/business/80433/Zamzam-Supermarket-Herbals-Halal-Persian-Arabic-Turkish-Middle-Eastern-Melbourne/",
+      "note": "'سوپرمارکت زم زم' - Iranian spices and Iranian/international groceries; full directory name 'Zamzam Supermarket Herbals Halal Persian Arabic Turkish Middle Eastern'; also present in OpenStreetMap as 'Zamzam Supermarket & Herbs' (deli)."
+    },
+    {
+      "name": "Magid Supermarket",
+      "category": "grocery",
+      "address": "259 Broadway",
+      "suburb": "Reservoir VIC 3073",
+      "phone": "0420 818 645",
+      "sourceUrl": "https://nazdikia.com/business/50782/Magid-Supermarket-Reservoir-Melbourne/",
+      "note": "Grocery with nuts, spices and dried fruit; listed in nazdikia's 'best Iranian supermarkets in Melbourne' directory (customers described as seeking Iranian and Middle Eastern goods); possibly same owner as Magid Supermarket, 414 Sydney Rd Coburg."
+    },
+    {
+      "name": "Magid Supermarket (Persian Supermarket)",
+      "category": "grocery",
+      "address": "414 Sydney Rd",
+      "suburb": "Coburg VIC 3058",
+      "sourceUrl": "https://reviews.birdeye.com/magid-supermarket-persian-supermarket-170500655191226",
+      "note": "Trades as 'Persian Supermarket' on Sydney Road Coburg (52 reviews on review aggregator); described as specialising in Middle Eastern goods primarily sourced from Persia and Afghanistan; covers the Coburg/Sydney Rd precinct."
+    },
+    {
+      "name": "Lovely Bakery",
+      "category": "bakery",
+      "address": "145 Keon Parade",
+      "suburb": "Reservoir VIC 3073",
+      "phone": "0424 184 007",
+      "sourceUrl": "https://nazdikia.com/business/16782/Lovely-Bakery-Melbourne/",
+      "note": "Persian bread bakery ('نان سنگک و نان بربری') baking fresh sangak and barbari (poppy-seed barbari also) daily; listed in nazdikia's traditional Iranian bakeries of Melbourne; community Facebook posts confirm sangak/barbari from 6am."
+    },
+    {
+      "name": "Persian Supermarket",
+      "category": "grocery",
+      "address": "Unit 1/26 Devonshire Rd",
+      "suburb": "Sunshine VIC 3020",
+      "phone": "0468 503 133",
+      "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/persian-supermarket/?page=2",
+      "note": "'پرشین سوپرمارکت' - Iranian supermarket and currency exchange in Sunshine: authentic Iranian foodstuffs, spices, rice, dairy, pickles, tea, nuts plus fresh daily meat and chicken (phone per their Instagram @persian.supermarket_ bio); cross-verified by Cheesta."
+    },
+    {
+      "name": "Roshan Supermarket",
+      "category": "grocery",
+      "address": "Shop 1/9 Clarke St",
+      "suburb": "Sunshine VIC 3020",
+      "phone": "(03) 9041 5800",
+      "sourceUrl": "https://nazdikia.com/business/33577/Roshan-Supermarket-and-Halal-Meats-Melbourne/",
+      "note": "'سوپرمارکت روشن' - Roshan Supermarket and Halal Meats: fresh fruit and vegetables plus Iranian food products and halal meats; second Iranian grocery of the Sunshine precinct."
+    },
+    {
+      "name": "Ocab Bakery",
+      "category": "bakery",
+      "address": "28A Shuter St",
+      "suburb": "Moonee Ponds VIC 3039",
+      "sourceUrl": "https://persianbiz.info/listing/au/vic/moonee-ponds/ocab-bakery",
+      "note": "Artisan bakery co-founded by Iranian-born baker Hooman Namavarkedanji (also a Yarraville branch): long-fermented croissants, sourdough, pies, tarts, custom cakes. NOTE: European-style artisan bakery rather than Persian breads - included because it is Iranian-owned; cross-verified by Cheesta."
+    },
+    {
+      "name": "Select Market",
+      "category": "grocery",
+      "address": "65 Southbank Blvd",
+      "suburb": "Southbank VIC 3006",
+      "sourceUrl": "https://nazdikia.com/business/68034/Select-Market-American-Persian-Grocery-Melbourne/",
+      "note": "'فروشگاه آمریکایی و ایرانی' - American & Iranian grocery store in Southbank; range of Iranian and American products incl. items hard to find elsewhere."
+    },
+    {
+      "name": "Levalicious",
+      "category": "sweets",
+      "address": "320 Brunswick St",
+      "suburb": "Fitzroy VIC 3065",
+      "sourceUrl": "https://persianbiz.info/listing/au/vic/fitzroy/levalicious",
+      "note": "Persian sweets shop with specialty coffee: handcrafted authentic Persian sweets from family recipes; local delivery, catering and Australia-wide shipping."
+    },
+    {
+      "name": "Arbab Patisserie & Café",
+      "category": "sweets",
+      "address": "179 Lonsdale St",
+      "suburb": "Dandenong VIC 3175",
+      "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/confectionery-bakery/",
+      "note": "'قهوه و شیرینی‌سرای ارباب' - Persian patisserie and coffee house: traditional Iranian sweets, desserts and brewed coffee; the only verified Persian retail food business in central Dandenong (sister traditional restaurant Arbab at 181-183 Lonsdale St logged separately); cross-verified by PersianBiz."
+    }
+  ],
+  "restaurantsLogged": [
+    { "name": "Patogh Persian Restaurant", "suburb": "Dandenong (337 Lonsdale St)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Arbab Traditional Restaurant (سفره خانه سنتی ارباب)", "suburb": "Dandenong (181-183 Lonsdale St)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Shahkar Restaurant & Cafe", "suburb": "Dandenong (22 Langhorne St)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/?page=6" },
+    { "name": "Jahans Best Food (رستوران جهان)", "suburb": "Dandenong (9 Scott St)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Addictions Cafe & Restaurant", "suburb": "Dandenong (222 Thomas St)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Persian Darbar Cafe", "suburb": "Dandenong (OSM node)", "sourceUrl": "https://www.openstreetmap.org" },
+    { "name": "Persian Grill (کباب ایرانی)", "suburb": "Melbourne CBD (36 Elizabeth St; sister outlets at 269 Swanston St and 369 Elizabeth St)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/?page=2" },
+    { "name": "Tehran 021", "suburb": "Keysborough (232 Cheltenham Rd)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/?page=5" },
+    { "name": "Bonab Kebab Restaurant / BONAB", "suburb": "Keysborough (603 Chandler Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Persian Flavours", "suburb": "Forest Hill (338 Springvale Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Caspian Restaurant / Caspian Cuisine", "suburb": "Forest Hill (336 Springvale Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Persian House (پرشین هاوس)", "suburb": "Balwyn North (247B Belmore Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Nayeb Restaurant (رستوران نایب)", "suburb": "Kew East (1531 Old Burke Rd)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/" },
+    { "name": "AliQapu (رستوران عالی قاپو)", "suburb": "Kew East (840 High St) / Templestowe Lower (420 Thompsons Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Shahrzad Restaurant", "suburb": "Doncaster East (2/15 Andersons Creek Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Persian Kebab House Restaurant", "suburb": "Doncaster East (56 Tunstall Square)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Persian Halal Restaurant", "suburb": "Doncaster East (4 Jackson Ct)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "MAZI Homemade Persian Food", "suburb": "Doncaster East (Dehnert St)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Shirin Taj (Sweet Crown cafe operation)", "suburb": "Box Hill North (945A Station St)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/confectionery-bakery/" },
+    { "name": "Persian Halal Kebabery", "suburb": "Box Hill North (949 Station St)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Gulistan Take-Away / Esfahan Restaurant (رستوران اصفهان)", "suburb": "Box Hill North (768 Station St)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Dourchino Persian Restaurant", "suburb": "Blackburn South (Unit 5/96 Canterbury Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Sadaf Restaurant (رستوران صدف)", "suburb": "Blackburn (73 Railway Rd)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/?page=4" },
+    { "name": "Reyhoon Restaurant (رستوران ریحون)", "suburb": "Templestowe (118a James St)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/?page=2" },
+    { "name": "Tehran Restaurant (رستوران تهران)", "suburb": "Templestowe (126/130 James St)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/" },
+    { "name": "Kitchen55", "suburb": "Templestowe (28 Newmans Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Bulleen Kebab", "suburb": "Bulleen (30G/101 Manningham Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Dana Cafe", "suburb": "Bulleen", "sourceUrl": "https://persianbiz.info/persian-businesses/au/vic/melbourne/cafes" },
+    { "name": "Daddy Baba (ددی بابا)", "suburb": "Bulleen (1/22 Manningham Rd)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/?page=5" },
+    { "name": "Padideh Restaurant (رستوران پدیده)", "suburb": "Reservoir (2/850 Plenty Rd)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/" },
+    { "name": "Maryam Restaurant / Maryam Pizza & Kebab", "suburb": "Preston (589 Gilbert Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Darvish Persian Restaurant", "suburb": "Lalor/Thomastown (4 Rochdale Square, Lalor; 237 High St, Thomastown)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Kebab Island & Cafe", "suburb": "South Morang (7/2 Murdoch Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "KABABI", "suburb": "Sunshine (18A Market Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Café Sunshine & Salamatea (كافه سلامتى)", "suburb": "Sunshine (18a Market Rd)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/" },
+    { "name": "Hamed's Persian Kitchen (آشپزخانه ایرانی حامد)", "suburb": "Sunshine (21 Dickson St)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/" },
+    { "name": "Hafez", "suburb": "Richmond (458-460 Bridge Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Fattie Prince", "suburb": "Carlton (526 Swanston St)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Cafe Kourosh (کافه کوروش)", "suburb": "Carlton (277 Lygon St)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/?page=6" },
+    { "name": "MIXITY Restaurant and Cafe", "suburb": "Carlton (171 Lygon St)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/?page=2" },
+    { "name": "Betsias Kebab & Grill", "suburb": "Melbourne CBD (185 King St)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Iranian Kebab (کباب ایرانی)", "suburb": "Melbourne CBD (36 Elizabeth St)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/?page=2" },
+    { "name": "PERSO Home Style Grill & Kebabs", "suburb": "Docklands (3/60 Siddeley St)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Chase Docklands", "suburb": "Docklands (50 Newquay Promenade)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Pitu Taste of Persia", "suburb": "Kensington (285 Racecourse Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Zamzam Kitchen", "suburb": "North Melbourne/Kensington (329 Racecourse Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Pars Kitchen (آشپزخانه پارس)", "suburb": "St Kilda (25 Fitzroy St)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/?page=2" },
+    { "name": "Bite of Life", "suburb": "South Yarra (503 Malvern Rd)", "sourceUrl": "https://persianbiz.info/persian-businesses/au/vic/melbourne/cafes" },
+    { "name": "Merika Dine & Bar", "suburb": "Eltham (Unit 3/1425 Main Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Neda Cafe (کافه ندا)", "suburb": "Eltham", "sourceUrl": "https://persianbiz.info/persian-businesses/au/vic/melbourne/sweets" },
+    { "name": "Noon and Noosh (نون و نوش)", "suburb": "Niddrie", "sourceUrl": "https://persianbiz.info/persian-businesses/au/vic/moonee-valley/food" },
+    { "name": "IkigaiLand (ایکیگای لند)", "suburb": "Warrandyte", "sourceUrl": "https://persianbiz.info/persian-businesses/au/vic/melbourne/food" },
+    { "name": "Mum Son Cafe", "suburb": "Abbotsford", "sourceUrl": "https://persianbiz.info/persian-businesses/au/vic/melbourne/food" },
+    { "name": "Persian Prince", "suburb": "Sunbury (75 Vineyard Rd)", "sourceUrl": "https://cheesta.com.au/city/melbourne/restaurant" },
+    { "name": "Cafe Persia (کافه پرشیا)", "suburb": "Lysterfield (7 Crusoe Dr)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/?page=2" },
+    { "name": "Iranian Halal Food (غذای حلال ایرانی)", "suburb": "Spotswood (56/20 Booker St)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/?page=5" },
+    { "name": "Khaima Restaurant (رستوران خیمه)", "suburb": "Coburg (469 Sydney Rd)", "sourceUrl": "https://nazdikia.com/directory/melbourne/food-and-dining/" }
+  ],
+  "rejected": [
+    { "name": "Afghan Supermarket", "reason": "322 Station St, Lalor - explicitly Afghan supermarket (listed in nazdikia directory but named Afghan); not Iranian." },
+    { "name": "Super Fresh (Super Fresh Meat Bakery)", "reason": "245 Thomas St, Dandenong - Cheesta description says Afghan, Indian, Iranian, Pakistani halal products; multi-ethnic halal grocer, not verifiably Iranian-owned." },
+    { "name": "Sadeghat Supermarket / Sadaqat Halal Butcher", "reason": "261 Thomas St, Dandenong - Hotfrog lists it as 'SADAQAT HALAL BUTCHER' with Facebook 'sadaqatenterprises'; Afghan name and Dandenong Afghan-bazaar location; not verifiably Iranian." },
+    { "name": "Kowsar / Kothar Market", "reason": "5 Peter Lalor Walk, Lalor - generic Cheesta listing with no Iranian specifics; Facebook page spelled 'Kothar Market' (Afghan transliteration); likely Afghan (Dari) market." },
+    { "name": "Bestway Supermarket", "reason": "21-23 Cleeland St, Dandenong - PersianBiz lists it under Persian groceries, but it is an international halal chain supermarket (bestwaysm.com) with Afghan/Indian/Iranian range; no verifiable Iranian ownership." },
+    { "name": "Alan Grocery & Fresh Fruit", "reason": "30 Brygee Cl, Sunshine North - address is a residential cul-de-sac; likely home-based/online grocery, no verifiable storefront." },
+    { "name": "Exotic Bazaar", "reason": "51 Lydiard St, Ballarat 3350 - Persian food business but outside metropolitan Melbourne." },
+    { "name": "Bakers Of Heaven (نانوایان بهشت)", "reason": "Artisan Persian bread bakery (lavash/barbari/sangak) known via Instagram @bakers_of_heaven; no verifiable street address or shopfront." },
+    { "name": "Sangak-e Do (نانوایی سنگک دو)", "reason": "Sangak bakery in Lalor mentioned in an Instagram reel; no verifiable address from accessible sources." },
+    { "name": "Bibi Supermarket & Butchery (سوپرمارکت و قصابی بی بی)", "reason": "256 Lonsdale St, Dandenong, ph 03 8753 5343 - 'Fresh Halal Meats, Persian Groceries & Deli' per its own Instagram/TikTok bios and a Tajiks Council of Australia sponsor page; however the Tajiks Council is a Tajik/Afghan community body, the shop sits on Dandenong's Afghan Bazaar strip and its promoters are Afghan creators - likely Tajik/Afghan-owned rather than Iranian. Flagged as borderline: include in the map only if 'Persian-speaking' (not strictly Iranian) ownership is acceptable." },
+    { "name": "Malvic Grocery and Halal Butcher", "reason": "2-10B William Thwaites Blvd, Cranbourne North 3977 - halal grocery/butcher; no evidence of Iranian ownership in any listing." },
+    { "name": "Laleh Foods", "reason": "Southbank - online importer/wholesale distributor (rice, spices, dates, tea); no physical retail store." },
+    { "name": "OzWaffle", "reason": "Mobile/stall waffle business (by the Yarra & Werribee); no fixed retail shop." },
+    { "name": "Fancy catering / Chashnee Catering / Loghmeh Catering / Mumi Shokoh Catering / Fusion Feast / Art Delight / Mano Baba / Mania Sour Treats", "reason": "Caterers and online/home-based Persian food sellers without retail storefronts." },
+    { "name": "Magnolia Cakes and Cupcakes / Zara Cake / Sweet Rasam", "reason": "Home-based custom cake makers; no retail storefront." },
+    { "name": "Bottleshop Hyperstar", "reason": "943 Station St, Box Hill North - bottle shop (alcohol), not a food retail category for this project." },
+    { "name": "Rumi Restaurant (Brunswick East)", "reason": "Well-reviewed Middle Eastern restaurant listed by PersianBiz, but chef-owner Joseph Abboud is Lebanese; Persian name only." },
+    { "name": "Persian Halal Butchery & Grocery (Endeavour Hills)", "reason": "Present in the user's OSM extract, but no current Endeavour Hills branch found on persianhalal.com.au (lists only Doncaster East and Box Hill North), Cheesta, nazdikia or PersianBiz; could not verify - flag for field check." }
+  ],
+  "precinctNotes": "Finding: Iranian RETAIL food businesses are heavily concentrated in the north-east corridor (Manningham/Whitehorse: Templestowe-Templestowe Lower, Doncaster East, Bulleen, Box Hill North, Forest Hill, Blackburn South), with secondary clusters in the north (Brunswick/Coburg/Reservoir/Northcote), the west (Sunshine x2), and single outliers in Moonee Ponds, Fitzroy, Southbank, Balwyn, Heidelberg and Dandenong (patisserie only). The precincts named in the kickoff are genuinely THIN for Persian RETAIL, not under-researched: (1) Dandenong 'Little Persia'/Stud Rd - Persian presence is restaurants and sweets (Arbab, Patogh, Shahkar, Jahans, Tehran 021 nearby Keysborough); the Thomas St/Lonsdale St grocers there are Afghan-owned or multi-ethnic halal (Sadaqat, Super Fresh, Bestway) and Bibi is likely Tajik/Afghan; (2) Springvale and Noble Park - no Persian retail found at all (Afghan/Asian precincts); (3) Glen Waverley and Wheelers Hill - no Persian retail found, only restaurants nearby (Persian House in Balwyn North); (4) Melbourne CBD - no Persian grocery, only restaurants (Persian Grill, Betsias) plus Select Market across the river in Southbank; (5) Sunshine, by contrast, emerged as a small but real Persian grocery precinct (two stores), and Bulleen's 101 Manningham Rd is a 4-shop Persian mini-hub (Luca, Earth Espice, Persian Kebab & Bakery, Bulleen Kebab) plus Smart Supermarket in Bulleen Plaza at 109 Manningham Rd. Note for OSM cross-reference: the four Persian POIs the kickoff attributed to Dandenong North/South are actually located in Templestowe Lower and Doncaster East per their directory listings and own websites (Persian Market and Zeytoon are both on the Manningham Rd/Macedon Rd strip in Templestowe Lower)."
+}
