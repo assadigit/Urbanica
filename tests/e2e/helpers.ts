@@ -100,6 +100,7 @@ export {
 	DETAIL_LABELS,
 	type LabelBox,
 	type LabelOverlap,
+	labels,
 	labelTexts,
 	OVERLAY_LABELS,
 	overlaps,
