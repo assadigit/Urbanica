@@ -1,0 +1,1833 @@
+{
+  "schema": "urbanica/visual-baseline/1",
+  "capturedAt": "2027-01-01T02:23:19.114Z",
+  "source": {
+    "commit": "6a8ec23bbae6176a0a4b1976b325832ce52fffbd",
+    "branch": "refactor/a6-visual-baseline",
+    "dirty": false,
+    "applicationTrees": {
+      "src": "613d99048d77cb5030c1af62c58a66834015b005",
+      "index.html": "775f02897805ef19d1e17222c9e9a16372557ea4",
+      "public": "9ae8600fa6636422de10f1909c8e24aa42e3a011"
+    }
+  },
+  "environment": {
+    "node": "v24.24.0",
+    "playwright": "1.66.1",
+    "platform": "linux x64",
+    "projects": {
+      "chromium-desktop": {
+        "browser": "161.0.8219.4",
+        "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "chromium-phone": {
+        "browser": "161.0.8219.4",
+        "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "webkit-desktop": {
+        "browser": "27.2",
+        "gl": "Apple GPU"
+      },
+      "webkit-phone": {
+        "browser": "27.2",
+        "gl": "Apple GPU"
+      },
+      "firefox-desktop": {
+        "browser": "162.0.1",
+        "gl": "llvmpipe, or similar"
+      },
+      "firefox-phone": {
+        "browser": "162.0.1",
+        "gl": "llvmpipe, or similar"
+      }
+    }
+  },
+  "fixture": "tests/fixtures/detail-tiles",
+  "build": "npm run build",
+  "context": {
+    "reducedMotion": "no-preference",
+    "colorScheme": "light",
+    "timezoneId": "UTC",
+    "locale": "Playwright default (en-US)"
+  },
+  "screenshot": {
+    "type": "png",
+    "scale": "css",
+    "caret": "hide",
+    "animations": "allow"
+  },
+  "settle": {
+    "quietMs": 500,
+    "stableAttempts": 12,
+    "readyTimeoutMs": 60000,
+    "rasterNormalisation": "will-change dropped on every composited map overlay for two frames once the page settled (normaliseRaster)"
+  },
+  "views": [
+    {
+      "view": "desktop-overview",
+      "title": "Desktop overview",
+      "project": "chromium-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 145.009499,
+        "lat": -37.920294,
+        "zoom": 8.3368,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 29,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 6,
+        "precinctLabels": 0
+      },
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "file": "chromium-desktop/desktop-overview.png",
+      "bytes": 388496,
+      "sha256": "f50f4951f24ea626c81e1cdb73c37fb17ebdbf1b8317bb5cf2e9d9c4e6fb3a67",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 3583,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "narrow-desktop",
+      "title": "Narrow desktop",
+      "project": "chromium-desktop",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 1024,
+        "height": 768
+      },
+      "camera": {
+        "lng": 144.865239,
+        "lat": -37.905066,
+        "zoom": 7.7838,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 25,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 2,
+        "precinctLabels": 0
+      },
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "file": "chromium-desktop/narrow-desktop.png",
+      "bytes": 262431,
+      "sha256": "9ae623fc8752c800b8fec67c1ad650ec6fe9fc7150288eaf73c426b1e5e8ab74",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 2260,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "transition-zoom",
+      "title": "Transition zoom",
+      "project": "chromium-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 145.009499,
+        "lat": -37.920294,
+        "zoom": 10.3368,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "transition"
+      },
+      "overlay": {
+        "band": "transition",
+        "lgaLabels": 17,
+        "dimLgaLabels": 17,
+        "suburbLabels": 49,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 7,
+        "centresFuture": 0,
+        "centreLabels": 6,
+        "precinctLabels": 0
+      },
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "file": "chromium-desktop/transition-zoom.png",
+      "bytes": 328587,
+      "sha256": "e2d23468e789479c43a999192f96cf0fc2a4edea5993250802797f74e3f704fc",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 4990,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "locality-inner",
+      "title": "Inner-city locality zoom",
+      "project": "chromium-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 144.931684,
+        "lat": -37.808543,
+        "zoom": 12,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "locality"
+      },
+      "target": {
+        "centreId": "melbourne-central-city"
+      },
+      "overlay": {
+        "band": "locality",
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 57,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 3,
+        "centresFuture": 0,
+        "centreLabels": 3,
+        "precinctLabels": 0
+      },
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "file": "chromium-desktop/locality-inner.png",
+      "bytes": 332315,
+      "sha256": "7d8971864057d5fca5fef582cf09d9a8ef4e11b6e0386350d9217977e032beb0",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 7504,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "locality-fringe",
+      "title": "Outer-fringe locality zoom",
+      "project": "chromium-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 145.090454,
+        "lat": -38.139765,
+        "zoom": 12,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "locality"
+      },
+      "target": {
+        "centreId": "frankston"
+      },
+      "overlay": {
+        "band": "locality",
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 5,
+        "callout": null,
+        "centresExisting": 1,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      },
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "file": "chromium-desktop/locality-fringe.png",
+      "bytes": 144840,
+      "sha256": "e85a5841020f58cf136c666e83b45d3aab7091a2d0744d9be30131ad6bb1e0b1",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 7482,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "legend-open",
+      "title": "Information card and map key open",
+      "project": "chromium-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 145.009499,
+        "lat": -37.920294,
+        "zoom": 8.3368,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 29,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 6,
+        "precinctLabels": 0
+      },
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "file": "chromium-desktop/legend-open.png",
+      "bytes": 388496,
+      "sha256": "f50f4951f24ea626c81e1cdb73c37fb17ebdbf1b8317bb5cf2e9d9c4e6fb3a67",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 2809,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "mobile-overview",
+      "title": "Mobile overview",
+      "project": "chromium-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.318305,
+        "lat": -37.971714,
+        "zoom": 7.2015,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 20,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 2,
+        "precinctLabels": 0
+      },
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "file": "chromium-phone/mobile-overview.png",
+      "bytes": 164603,
+      "sha256": "f9dbe47274aa9620a2fc80630323e559c5e65aa5ffc9db43af59e82b2f4c2630",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 2397,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "transition-zoom",
+      "title": "Transition zoom",
+      "project": "chromium-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.318305,
+        "lat": -37.971714,
+        "zoom": 10.2015,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "transition"
+      },
+      "overlay": {
+        "band": "transition",
+        "lgaLabels": 4,
+        "dimLgaLabels": 4,
+        "suburbLabels": 27,
+        "callout": null,
+        "centresExisting": 3,
+        "centresFuture": 0,
+        "centreLabels": 3,
+        "precinctLabels": 0
+      },
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "file": "chromium-phone/transition-zoom.png",
+      "bytes": 170332,
+      "sha256": "82040502315d22554713c1bfa084ea76e00ee6f3b78b2c47f918710bb56a249f",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 5716,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "locality-inner",
+      "title": "Inner-city locality zoom",
+      "project": "chromium-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 144.9643,
+        "lat": -37.813968,
+        "zoom": 12,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "locality"
+      },
+      "target": {
+        "centreId": "melbourne-central-city"
+      },
+      "overlay": {
+        "band": "locality",
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 17,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 1,
+        "centresFuture": 0,
+        "centreLabels": 1,
+        "precinctLabels": 0
+      },
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "file": "chromium-phone/locality-inner.png",
+      "bytes": 149764,
+      "sha256": "41c1d3eb473457fd516283756bb2471df61fed79e11ccfe11fa4435d218cb61f",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 6915,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "locality-fringe",
+      "title": "Outer-fringe locality zoom",
+      "project": "chromium-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.12307,
+        "lat": -38.145165,
+        "zoom": 12,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "locality"
+      },
+      "target": {
+        "centreId": "frankston"
+      },
+      "overlay": {
+        "band": "locality",
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 3,
+        "callout": null,
+        "centresExisting": 1,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      },
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "file": "chromium-phone/locality-fringe.png",
+      "bytes": 71049,
+      "sha256": "cc8ba43b8fea9243eb8ce36393f7ddb002b503e322d8dcf10f68561165de9b44",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 6996,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "legend-open",
+      "title": "Information card and map key open",
+      "project": "chromium-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.318305,
+        "lat": -37.971714,
+        "zoom": 7.2015,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 20,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 2,
+        "precinctLabels": 0
+      },
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "file": "chromium-phone/legend-open.png",
+      "bytes": 112424,
+      "sha256": "3fb35f916e5f8911ad04a7d53f40a020cc9d334d172df0d8140e10646bdfe865",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 2492,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "map-key-open",
+      "title": "Map key open over the collapsed sheet",
+      "project": "chromium-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.318305,
+        "lat": -37.971714,
+        "zoom": 7.2015,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 20,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 2,
+        "precinctLabels": 0
+      },
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "file": "chromium-phone/map-key-open.png",
+      "bytes": 99006,
+      "sha256": "cfab2de2577750fe6b7199ed33cd5aac1b7fbbe8833678512d3da4c9d979adf5",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 2517,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "desktop-overview",
+      "title": "Desktop overview",
+      "project": "webkit-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 145.009499,
+        "lat": -37.920294,
+        "zoom": 8.3368,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 29,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 6,
+        "precinctLabels": 0
+      },
+      "gl": "Apple GPU",
+      "file": "webkit-desktop/desktop-overview.png",
+      "bytes": 448356,
+      "sha256": "4e7d06fbdc9ab3d7c5687d23eca1588991aa31a832d9e8333753df47eba8bae3",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 6151,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "narrow-desktop",
+      "title": "Narrow desktop",
+      "project": "webkit-desktop",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 1024,
+        "height": 768
+      },
+      "camera": {
+        "lng": 144.865239,
+        "lat": -37.905066,
+        "zoom": 7.7838,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 25,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 2,
+        "precinctLabels": 0
+      },
+      "gl": "Apple GPU",
+      "file": "webkit-desktop/narrow-desktop.png",
+      "bytes": 306574,
+      "sha256": "a9f0bc990a99c91e1cf8a896c7e31b7eb11e8d795a5ff86805048ab0e6656a17",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 5216,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "transition-zoom",
+      "title": "Transition zoom",
+      "project": "webkit-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 145.009499,
+        "lat": -37.920294,
+        "zoom": 10.3368,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "transition"
+      },
+      "overlay": {
+        "band": "transition",
+        "lgaLabels": 17,
+        "dimLgaLabels": 17,
+        "suburbLabels": 49,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 7,
+        "centresFuture": 0,
+        "centreLabels": 6,
+        "precinctLabels": 0
+      },
+      "gl": "Apple GPU",
+      "file": "webkit-desktop/transition-zoom.png",
+      "bytes": 389224,
+      "sha256": "ad47094d7bd0060a7ce5a4cb2430980de1513b7a7f42e47b7e2061a64cd9c022",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 9188,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "locality-inner",
+      "title": "Inner-city locality zoom",
+      "project": "webkit-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 144.931684,
+        "lat": -37.808543,
+        "zoom": 12,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "locality"
+      },
+      "target": {
+        "centreId": "melbourne-central-city"
+      },
+      "overlay": {
+        "band": "locality",
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 57,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 3,
+        "centresFuture": 0,
+        "centreLabels": 3,
+        "precinctLabels": 0
+      },
+      "gl": "Apple GPU",
+      "file": "webkit-desktop/locality-inner.png",
+      "bytes": 382468,
+      "sha256": "d8336c42b39ed1ad101ae2143be5c179e668767cfe0eb72a6bbae1a51eccf302",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 8483,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "locality-fringe",
+      "title": "Outer-fringe locality zoom",
+      "project": "webkit-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 145.090454,
+        "lat": -38.139765,
+        "zoom": 12,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "locality"
+      },
+      "target": {
+        "centreId": "frankston"
+      },
+      "overlay": {
+        "band": "locality",
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 5,
+        "callout": null,
+        "centresExisting": 1,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      },
+      "gl": "Apple GPU",
+      "file": "webkit-desktop/locality-fringe.png",
+      "bytes": 180792,
+      "sha256": "4069ebad2ad63fa3d70ea0e49950e827963f3e71dd5ce2df1521844c4d9070c1",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 10934,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "legend-open",
+      "title": "Information card and map key open",
+      "project": "webkit-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 145.009499,
+        "lat": -37.920294,
+        "zoom": 8.3368,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 29,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 6,
+        "precinctLabels": 0
+      },
+      "gl": "Apple GPU",
+      "file": "webkit-desktop/legend-open.png",
+      "bytes": 448356,
+      "sha256": "4e7d06fbdc9ab3d7c5687d23eca1588991aa31a832d9e8333753df47eba8bae3",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 6242,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "mobile-overview",
+      "title": "Mobile overview",
+      "project": "webkit-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.318305,
+        "lat": -37.971714,
+        "zoom": 7.2015,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 20,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 2,
+        "precinctLabels": 0
+      },
+      "gl": "Apple GPU",
+      "file": "webkit-phone/mobile-overview.png",
+      "bytes": 178944,
+      "sha256": "03750f3e5227532bc29571ed16cca42f0cc3355e1be655e5380daf181df38cc9",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 5234,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "transition-zoom",
+      "title": "Transition zoom",
+      "project": "webkit-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.318305,
+        "lat": -37.971714,
+        "zoom": 10.2015,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "transition"
+      },
+      "overlay": {
+        "band": "transition",
+        "lgaLabels": 4,
+        "dimLgaLabels": 4,
+        "suburbLabels": 27,
+        "callout": null,
+        "centresExisting": 3,
+        "centresFuture": 0,
+        "centreLabels": 3,
+        "precinctLabels": 0
+      },
+      "gl": "Apple GPU",
+      "file": "webkit-phone/transition-zoom.png",
+      "bytes": 181564,
+      "sha256": "cdbc925eff30d962f9157c58cdc4006e1ef5f2d09cfb8b9628cbbd17b8882319",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 7714,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "locality-inner",
+      "title": "Inner-city locality zoom",
+      "project": "webkit-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 144.9643,
+        "lat": -37.813968,
+        "zoom": 12,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "locality"
+      },
+      "target": {
+        "centreId": "melbourne-central-city"
+      },
+      "overlay": {
+        "band": "locality",
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 17,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 1,
+        "centresFuture": 0,
+        "centreLabels": 1,
+        "precinctLabels": 0
+      },
+      "gl": "Apple GPU",
+      "file": "webkit-phone/locality-inner.png",
+      "bytes": 160078,
+      "sha256": "6b6346cc2598c45d8ffd6980cf067d13c5fe4efccede371167d36cb9ed1047b8",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 9511,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "locality-fringe",
+      "title": "Outer-fringe locality zoom",
+      "project": "webkit-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.12307,
+        "lat": -38.145165,
+        "zoom": 12,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "locality"
+      },
+      "target": {
+        "centreId": "frankston"
+      },
+      "overlay": {
+        "band": "locality",
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 3,
+        "callout": null,
+        "centresExisting": 1,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      },
+      "gl": "Apple GPU",
+      "file": "webkit-phone/locality-fringe.png",
+      "bytes": 82569,
+      "sha256": "3e439b333eb413281b108855d21b89e972674434eff346bb544a84d27e5b3511",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 9294,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "legend-open",
+      "title": "Information card and map key open",
+      "project": "webkit-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.318305,
+        "lat": -37.971714,
+        "zoom": 7.2015,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 20,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 2,
+        "precinctLabels": 0
+      },
+      "gl": "Apple GPU",
+      "file": "webkit-phone/legend-open.png",
+      "bytes": 111343,
+      "sha256": "6e66d7dd3a4580118c9d711f5646c71d342036fdd9137a3d2742d869de11787e",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 5041,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "map-key-open",
+      "title": "Map key open over the collapsed sheet",
+      "project": "webkit-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.318305,
+        "lat": -37.971714,
+        "zoom": 7.2015,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 20,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 2,
+        "precinctLabels": 0
+      },
+      "gl": "Apple GPU",
+      "file": "webkit-phone/map-key-open.png",
+      "bytes": 125543,
+      "sha256": "120e0555ca9768508abd76619e9dad65f2c6c8c55dcc88e298ef5f449556fee4",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 4872,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "externalRequests": []
+    },
+    {
+      "view": "desktop-overview",
+      "title": "Desktop overview",
+      "project": "firefox-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 145.009499,
+        "lat": -37.920294,
+        "zoom": 8.3368,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 29,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 6,
+        "precinctLabels": 0
+      },
+      "gl": "llvmpipe, or similar",
+      "file": "firefox-desktop/desktop-overview.png",
+      "bytes": 458206,
+      "sha256": "45ecb3eeee5cba02b961b5df48a1526ce6566b52011cf795726c1444941d3a3e",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 2824,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "view": "narrow-desktop",
+      "title": "Narrow desktop",
+      "project": "firefox-desktop",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 1024,
+        "height": 768
+      },
+      "camera": {
+        "lng": 144.865239,
+        "lat": -37.905066,
+        "zoom": 7.7838,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 25,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 2,
+        "precinctLabels": 0
+      },
+      "gl": "llvmpipe, or similar",
+      "file": "firefox-desktop/narrow-desktop.png",
+      "bytes": 315740,
+      "sha256": "eacd68fb7f88d8e04e84b8bfa3cf61fd1a6f530883df5f7bf28f812080839cda",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 2110,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "view": "transition-zoom",
+      "title": "Transition zoom",
+      "project": "firefox-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 145.009499,
+        "lat": -37.920294,
+        "zoom": 10.3368,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "transition"
+      },
+      "overlay": {
+        "band": "transition",
+        "lgaLabels": 17,
+        "dimLgaLabels": 17,
+        "suburbLabels": 49,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 7,
+        "centresFuture": 0,
+        "centreLabels": 6,
+        "precinctLabels": 0
+      },
+      "gl": "llvmpipe, or similar",
+      "file": "firefox-desktop/transition-zoom.png",
+      "bytes": 384459,
+      "sha256": "cfd85828263f9f28125882b37dd47af00bd44938c2bc28313ccfdb9da35ff017",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 5001,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "view": "locality-inner",
+      "title": "Inner-city locality zoom",
+      "project": "firefox-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 144.931684,
+        "lat": -37.808543,
+        "zoom": 12,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "locality"
+      },
+      "target": {
+        "centreId": "melbourne-central-city"
+      },
+      "overlay": {
+        "band": "locality",
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 57,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 3,
+        "centresFuture": 0,
+        "centreLabels": 3,
+        "precinctLabels": 0
+      },
+      "gl": "llvmpipe, or similar",
+      "file": "firefox-desktop/locality-inner.png",
+      "bytes": 376794,
+      "sha256": "371a2e989a2b8cb321dd6fc33870451d26db5f7212c52680ffbe4ff42cfd82e4",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 7167,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "view": "locality-fringe",
+      "title": "Outer-fringe locality zoom",
+      "project": "firefox-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 145.090454,
+        "lat": -38.139765,
+        "zoom": 12,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "locality"
+      },
+      "target": {
+        "centreId": "frankston"
+      },
+      "overlay": {
+        "band": "locality",
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 5,
+        "callout": null,
+        "centresExisting": 1,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      },
+      "gl": "llvmpipe, or similar",
+      "file": "firefox-desktop/locality-fringe.png",
+      "bytes": 186571,
+      "sha256": "2a640cf148cfb7a90f6fa15ca1d7940464317bac18293b9c9c01de0032004b1d",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 7253,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "view": "legend-open",
+      "title": "Information card and map key open",
+      "project": "firefox-desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 1280,
+        "height": 800
+      },
+      "camera": {
+        "lng": 145.009499,
+        "lat": -37.920294,
+        "zoom": 8.3368,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 29,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 6,
+        "precinctLabels": 0
+      },
+      "gl": "llvmpipe, or similar",
+      "file": "firefox-desktop/legend-open.png",
+      "bytes": 458206,
+      "sha256": "45ecb3eeee5cba02b961b5df48a1526ce6566b52011cf795726c1444941d3a3e",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 2705,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "view": "mobile-overview",
+      "title": "Mobile overview",
+      "project": "firefox-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.318305,
+        "lat": -37.971714,
+        "zoom": 7.2015,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 20,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 2,
+        "precinctLabels": 0
+      },
+      "gl": "llvmpipe, or similar",
+      "file": "firefox-phone/mobile-overview.png",
+      "bytes": 181684,
+      "sha256": "9d6d331355c709ecded1bc09af78a2d127e20c7ea87d5b10a8ea9d0383686b68",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 2193,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "view": "transition-zoom",
+      "title": "Transition zoom",
+      "project": "firefox-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.318305,
+        "lat": -37.971714,
+        "zoom": 10.2015,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "transition"
+      },
+      "overlay": {
+        "band": "transition",
+        "lgaLabels": 4,
+        "dimLgaLabels": 4,
+        "suburbLabels": 27,
+        "callout": null,
+        "centresExisting": 3,
+        "centresFuture": 0,
+        "centreLabels": 3,
+        "precinctLabels": 0
+      },
+      "gl": "llvmpipe, or similar",
+      "file": "firefox-phone/transition-zoom.png",
+      "bytes": 169303,
+      "sha256": "bf188afae15dbe92a226b1f956c54a19e62899e16bc3b1e6f831dd30906d9dff",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 5141,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "view": "locality-inner",
+      "title": "Inner-city locality zoom",
+      "project": "firefox-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 144.9643,
+        "lat": -37.813968,
+        "zoom": 12,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "locality"
+      },
+      "target": {
+        "centreId": "melbourne-central-city"
+      },
+      "overlay": {
+        "band": "locality",
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 17,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 1,
+        "centresFuture": 0,
+        "centreLabels": 1,
+        "precinctLabels": 0
+      },
+      "gl": "llvmpipe, or similar",
+      "file": "firefox-phone/locality-inner.png",
+      "bytes": 157253,
+      "sha256": "780cb9a67fe4ebd4f292636c8ca61cd958be6437ba3d4a0be9720973ce3db650",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 6641,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "view": "locality-fringe",
+      "title": "Outer-fringe locality zoom",
+      "project": "firefox-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.12307,
+        "lat": -38.145165,
+        "zoom": 12,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "locality"
+      },
+      "target": {
+        "centreId": "frankston"
+      },
+      "overlay": {
+        "band": "locality",
+        "lgaLabels": 0,
+        "dimLgaLabels": 0,
+        "suburbLabels": 3,
+        "callout": null,
+        "centresExisting": 1,
+        "centresFuture": 0,
+        "centreLabels": 0,
+        "precinctLabels": 0
+      },
+      "gl": "llvmpipe, or similar",
+      "file": "firefox-phone/locality-fringe.png",
+      "bytes": 83864,
+      "sha256": "4105fa9ec3b5237d4261345a7bfeaa35f55a0e56c0c107d444254655752db6b5",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 6633,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "view": "legend-open",
+      "title": "Information card and map key open",
+      "project": "firefox-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.318305,
+        "lat": -37.971714,
+        "zoom": 7.2015,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 20,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 2,
+        "precinctLabels": 0
+      },
+      "gl": "llvmpipe, or similar",
+      "file": "firefox-phone/legend-open.png",
+      "bytes": 110219,
+      "sha256": "9786431ea443a0274e96fcc58b41b37c939c43286690ea0074b686be7b93b7fc",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 2195,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "view": "map-key-open",
+      "title": "Map key open over the collapsed sheet",
+      "project": "firefox-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 1,
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "camera": {
+        "lng": 145.318305,
+        "lat": -37.971714,
+        "zoom": 7.2015,
+        "bearing": 0,
+        "pitch": 0,
+        "band": "overview"
+      },
+      "overlay": {
+        "band": "overview",
+        "lgaLabels": 20,
+        "dimLgaLabels": 0,
+        "suburbLabels": 0,
+        "callout": {
+          "text": "CBD",
+          "status": "indicative_derived"
+        },
+        "centresExisting": 10,
+        "centresFuture": 1,
+        "centreLabels": 2,
+        "precinctLabels": 0
+      },
+      "gl": "llvmpipe, or similar",
+      "file": "firefox-phone/map-key-open.png",
+      "bytes": 129009,
+      "sha256": "a08d2451cd2cc446d473ccde6f55c304f18b4abf14b548614f48c54b977eda07",
+      "settle": {
+        "attempts": 2,
+        "placementMs": 2092,
+        "rasterisedOverlays": 2037
+      },
+      "consoleErrors": [],
+      "externalRequests": []
+    }
+  ],
+  "totals": {
+    "files": 36,
+    "bytes": 8619462,
+    "failures": 0
+  }
+}
