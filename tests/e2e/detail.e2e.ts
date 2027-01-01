@@ -560,8 +560,14 @@ test.describe("newcomer pins (Round 4 enrichment layer — the curated directory
 		test.setTimeout(120_000);
 		const errors = watchConsole(page);
 		const pins = newcomerPins();
-		expect(pins.iranian, "the index's Iranian pin nearest Box Hill").not.toBeNull();
-		expect(pins.government, "the Medicare service centre at the CBD").not.toBeNull();
+		expect(
+			pins.iranian,
+			"the index's Iranian pin nearest Box Hill",
+		).not.toBeNull();
+		expect(
+			pins.government,
+			"the Medicare service centre at the CBD",
+		).not.toBeNull();
 
 		// the Iranian pin (Box Hill North's Station Street strip), centred
 		// through the Box Hill camera at zoom 15 — the pin draws from 14.6,
@@ -588,7 +594,8 @@ test.describe("newcomer pins (Round 4 enrichment layer — the curated directory
 			`the curated Iranian pin renders at its newcomer.json coordinate — detail-newcomer-dot, saffron #c79127 with the white ring (from 14.6); classes: ${JSON.stringify(iranian.classes)} (offset control: ${JSON.stringify(iranianOff.classes)})`,
 		).toBe(true);
 		expect(
-			(iranian.classes.newcomerIranian ?? 0) > (iranianOff.classes.newcomerIranian ?? 0),
+			(iranian.classes.newcomerIranian ?? 0) >
+				(iranianOff.classes.newcomerIranian ?? 0),
 			"the saffron ink sits at the pin, not at the offset control",
 		).toBe(true);
 
@@ -613,7 +620,8 @@ test.describe("newcomer pins (Round 4 enrichment layer — the curated directory
 			`the curated government pin renders at its newcomer.json coordinate — detail-newcomer-dot, navy #1d2f4e (from 14.6); classes: ${JSON.stringify(government.classes)} (offset control: ${JSON.stringify(governmentOff.classes)})`,
 		).toBe(true);
 		expect(
-			(government.classes.newcomerGovernment ?? 0) > (governmentOff.classes.newcomerGovernment ?? 0),
+			(government.classes.newcomerGovernment ?? 0) >
+				(governmentOff.classes.newcomerGovernment ?? 0),
 			"the navy ink sits at the pin, not at the offset control",
 		).toBe(true);
 		expect(errors, "no console error at the newcomer zooms").toEqual([]);
@@ -639,7 +647,11 @@ test.describe("everyday services (Round 4, the REQUEST-1 port; binds every merge
 		// minzoom fade edge. The supermarket gate's own zoom-16 pattern:
 		// no drag (a drag's small imprecision amplifies ×16 across four
 		// zoom steps), the sample point projected through the landing model
-		const base = await centreCamera(page, PLACES.cbd.centreId, PLACES.cbd.point);
+		const base = await centreCamera(
+			page,
+			PLACES.cbd.centreId,
+			PLACES.cbd.point,
+		);
 		await stepZoom(page, 4);
 		const camera = afterSteps(base, 4);
 		expect(camera.zoom).toBe(16);
@@ -656,7 +668,8 @@ test.describe("everyday services (Round 4, the REQUEST-1 port; binds every merge
 			`the medical centre renders at its services.json coordinate — detail-services-dot, blue #3d6b8f (from 15.0); classes: ${JSON.stringify(medical.classes)} (offset control: ${JSON.stringify(medicalOff.classes)})`,
 		).toBe(true);
 		expect(
-			(medical.classes.serviceMedical ?? 0) > (medicalOff.classes.serviceMedical ?? 0),
+			(medical.classes.serviceMedical ?? 0) >
+				(medicalOff.classes.serviceMedical ?? 0),
 			"the medical blue sits at the service dot, not at the offset control",
 		).toBe(true);
 		expect(errors, "no console error at the services zoom").toEqual([]);
@@ -861,6 +874,11 @@ test.describe("coast and the six places (green now; binds every merge)", () => {
 	test("no console error at the six test places", async ({ page }) => {
 		test.setTimeout(180_000);
 		const errors = watchConsole(page);
+		// The six test places — Ringwood is the sixth (owner decision D12):
+		// the CBD and Footscray hold committed fixture tiles; Box Hill,
+		// Frankston, St Kilda and Ringwood sit outside the fixture and so
+		// exercise the missing-tile fail-closed path the same gate requires
+		// (a missing tile never draws and never logs an error — spec §7.7).
 		const places: { name: string; centreId: string | null; query?: string }[] =
 			[
 				{ name: "CBD", centreId: PLACES.cbd.centreId },
@@ -868,6 +886,7 @@ test.describe("coast and the six places (green now; binds every merge)", () => {
 				{ name: "Box Hill", centreId: PLACES.boxHill.centreId },
 				{ name: "Frankston", centreId: PLACES.frankston.centreId },
 				{ name: "St Kilda", centreId: null, query: "st-kilda" },
+				{ name: "Ringwood", centreId: PLACES.ringwood.centreId },
 			];
 		for (const place of places) {
 			await page.goto("/");
