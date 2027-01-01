@@ -4,8 +4,13 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
+  # github.pull_request is not a real context path — it evaluated empty in the
+  # former e2e.yml, making the group "e2e-pr-" for EVERY pull request, so any
+  # new PR's run cancelled any in-flight one (seen on #16/#18/#19). The
+  # documented payload path is github.event.pull_request.number.
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
@@ -40,9 +45,93 @@ jobs:
       - run: npm run build
       - run: node scripts/ci/lane-check.mjs
 
+  # The six projects run on three runners in parallel (two sizes per engine):
+  # on one runner the combined suite — the media lane, the map-detail round and
+  # the earlier gates — outgrew the job limit and WebKit began to miss its
+  # 15 s map-hook wait under load (PR #61).
+  e2e:
+    name: Playwright — ${{ matrix.name }} at desktop and phone sizes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Chromium
+            browser: chromium
+            projects: --project=chromium-desktop --project=chromium-phone
+          - name: WebKit
+            browser: webkit
+            projects: --project=webkit-desktop --project=webkit-phone
+          - name: Firefox
+            browser: firefox
+            projects: --project=firefox-desktop --project=firefox-phone
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install browser with system dependencies
+        # Only this runner's engine: installing all three on every runner
+        # tripled the install time (and Actions minutes) for no coverage gain.
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Run the functional suite (${{ matrix.name }})
+        # Firefox needs a real X display for GLX (its software GL cannot
+        # create contexts in plain headless; "AllowWebgl2:false restricts
+        # context creation"). Chromium and WebKit are happy either way.
+        # Documented remedy: webgl.force-enabled pref + xvfb-run.
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1280x1024x24" npx playwright test ${{ matrix.projects }} --grep-invert "main content"
+      - name: Upload test artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-artifacts-${{ matrix.name }}
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 7
+
+  budget:
+    name: main-content budget (6 s on the Lighthouse mid-range phone profile)
+    # SPEC quality gate "before release": measured on every main push, and —
+    # since the refactor sprint — also on the release PR (refactor/integration
+    # → main), so a regression is caught before it deploys. Specialist lane
+    # PRs (→ refactor/integration) do not run it. Same test, profile and bar.
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'refactor/integration')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Measure the main-content budget
+        run: xvfb-run --auto-servernum npx playwright test tests/e2e/budget.e2e.ts --project=chromium-phone
+      - name: Upload budget trace on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: budget-trace
+          path: test-results/
+          retention-days: 7
+
   deploy:
     name: deploy to Cloudflare
-    needs: quality
+    # Decision D8 (refactor/SPRINT-KIT.md §9): production changes only after
+    # every quality and browser check is green. The Playwright jobs and the
+    # budget job live in this workflow (they were a parallel workflow, which
+    # could not gate the deploy) so `needs` can hold the deploy back until all
+    # of them succeed: a failed, cancelled or (where it runs) skipped
+    # dependency means no deploy. The budget job runs on main pushes and on
+    # the release PR only, so on a pull request this job is skipped as before.
+    needs: [quality, e2e, budget]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
