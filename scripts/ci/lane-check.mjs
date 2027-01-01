@@ -174,8 +174,6 @@ const sprint = {
 		allow: [
 			"docs/",
 			"archive/",
-			"agents/",
-			"orchestrator/",
 			"visual/",
 			"README.md",
 			"BRAND-NAMING-STRATEGY.md",
@@ -184,6 +182,11 @@ const sprint = {
 			"urbanica-multi-agent-pack.zip",
 			"urbanica-content-gaps.xlsx",
 		],
+		// D4: agents/, orchestrator/ and docs/prompts/ stay frozen for the
+		// sprint, so none of them is A8's to change. The first two are simply
+		// off the allow-list; docs/prompts/ also needs the deny below, because
+		// the docs/ prefix above would otherwise still admit it (kit §9).
+		deny: ["docs/prompts/"],
 	},
 };
 /** Closed to every sprint lane: the §1 freeze. */
@@ -532,6 +535,8 @@ const selfTestCases = [
 		["scripts/ci/lane-check.mjs", "package.json", "refactor/READY"],
 		["scripts/ci/lane-check.mjs", "package.json", "refactor/READY"],
 	],
+	// D4 (kit §9): agents/, orchestrator/ and docs/prompts/ are frozen for
+	// the sprint — rejected for A8 like every other lane, not accepted.
 	[
 		"refactor/a8-docs",
 		[
@@ -545,7 +550,7 @@ const selfTestCases = [
 			"spec.md",
 			"urbanica-multi-agent-pack.zip",
 		],
-		[],
+		["docs/prompts/x.md", "agents/a.md", "orchestrator/x.md"],
 	],
 	[
 		"refactor/a8-docs",
