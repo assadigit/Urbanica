@@ -26,7 +26,10 @@ import type { SuburbMeta } from "./suburbs";
  * The search index is requested on the input's first focus (and first
  * change, belt and braces) — never on mount: the opening view must not
  * pay for it (the budget gate). Until it lands, a query runs against the
- * suburbs alone.
+ * suburbs alone. The host's suburb index waits for the map instead
+ * (Home.tsx, useSuburbIndex.ts); `onRequestSuburbs` brings it forward at
+ * that same first focus or change, so the two arrive together and
+ * nobody waits on the map to search.
  */
 
 /** The type badge of a place option: one en.ts key per data-contract kind
@@ -80,9 +83,13 @@ const kindLabel = (kind: string): string => KIND_LABELS[kind]?.() ?? kind;
 export function SearchBox({
 	suburbs,
 	inputId,
+	onRequestSuburbs,
 }: {
 	suburbs: SuburbMeta[];
 	inputId: string;
+	/** called on the input's first focus and first change, with the search
+	    index request: the host releases its map-gated suburb index */
+	onRequestSuburbs?: () => void;
 }) {
 	const select = useSelection((s) => s.select);
 	const setOverlay = useOverlays((s) => s.setOverlay);
@@ -104,6 +111,9 @@ export function SearchBox({
 		   layer usually has them already (one shared load), and a visitor
 		   who unticked Landmarks still finds "MCG" here. */
 		void loadLandmarks();
+		/* The suburb index may still be waiting for the map (Home.tsx): a
+		   visitor who types or focuses must not. */
+		onRequestSuburbs?.();
 		requested.current ??= loadSearchIndex().then((loaded) => {
 			setIndex(loaded);
 			setPlacesSettled(true);
