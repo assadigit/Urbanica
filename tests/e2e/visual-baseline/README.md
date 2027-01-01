@@ -69,7 +69,21 @@ Each view is written only once the page has settled — `data-map-ready`,
 the map loaded and idle, fonts and images done, no animation running, no
 request in flight — and two screenshots 500 ms apart are byte-identical.
 A view that never settles fails the run (exit 1) instead of persisting a
-frame that cannot be reproduced. Motion is not emulated: the shots are the
+frame that cannot be reproduced.
+
+One engine quirk needs a documented step. The app's labels and markers are
+composited layers (`will-change: transform`) that the camera moves, and
+Chromium keeps the raster it took while they were moving: after the same
+fly-to, six fresh sessions produced six different frames with identical
+label positions (the glyph raster phase depended on how the camera had
+arrived; up to 3.9 % of the pixels, all inside label text). Once the page
+has settled, the script therefore drops `will-change` on every composited
+overlay of the map shell for two frames and restores it, so the engine
+rasterises each overlay at its final position — the canonical frame any
+later repaint (a hover, a resize) shows, and the same one in every
+session. The manifest records this under `settle.rasterNormalisation`
+and the number of re-rastered overlays per view. Nothing else in the page
+is touched. Motion is not emulated: the shots are the
 normal-motion end state (`reducedMotion: "no-preference"` in the manifest);
 colour scheme and time zone are pinned and recorded.
 

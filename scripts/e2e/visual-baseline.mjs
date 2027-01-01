@@ -317,9 +317,40 @@ const VIEWS = [
 ];
 
 /**
- * Waits for the settled end state, then for a frame that repeats: two
- * screenshots QUIET_MS apart must be byte-identical. Returns the PNG and
- * how many attempts it took.
+ * Raster normalisation, serialised into the page. The app's labels and
+ * markers are composited layers (will-change: transform) that the camera
+ * moves; Chromium keeps the raster it took while they were moving, so the
+ * glyph raster phase of a settled label depends on how the camera arrived
+ * — six fresh sessions of the same view produced six different frames,
+ * with identical label transforms. Dropping will-change on every
+ * composited overlay of the map shell for two frames makes the engine
+ * rasterise each one at its final position: the canonical frame any later
+ * repaint (a hover, a resize) shows, and the same one in every session.
+ */
+async function normaliseRaster() {
+	const composited = [...document.querySelectorAll(".map-shell *")].filter(
+		(element) => getComputedStyle(element).willChange.includes("transform"),
+	);
+	for (const element of composited)
+		element.setAttribute("data-visual-baseline-raster", "");
+	const style = document.createElement("style");
+	style.textContent =
+		"[data-visual-baseline-raster] { will-change: auto !important; }";
+	document.head.appendChild(style);
+	await new Promise((resolve) =>
+		requestAnimationFrame(() => requestAnimationFrame(resolve)),
+	);
+	style.remove();
+	for (const element of composited)
+		element.removeAttribute("data-visual-baseline-raster");
+	return composited.length;
+}
+
+/**
+ * Waits for the settled end state, normalises the overlay rasters, then
+ * waits for a frame that repeats: two screenshots QUIET_MS apart must be
+ * byte-identical. Returns the PNG, how many attempts it took and how many
+ * overlays were re-rastered.
  */
 async function stableScreenshot(page, inFlight) {
 	const conditionsMet = async () => {
@@ -336,18 +367,24 @@ async function stableScreenshot(page, inFlight) {
 			inFlight.count === 0
 		);
 	};
-	if (!(await until(conditionsMet, READY_TIMEOUT))) {
-		const probe = await page.evaluate(settleProbe);
-		throw new Error(
-			`the page did not settle within ${READY_TIMEOUT} ms: ${JSON.stringify({ ...probe, requestsInFlight: inFlight.count })}`,
-		);
-	}
+	const settled = async () => {
+		if (!(await until(conditionsMet, READY_TIMEOUT))) {
+			const probe = await page.evaluate(settleProbe);
+			throw new Error(
+				`the page did not settle within ${READY_TIMEOUT} ms: ${JSON.stringify({ ...probe, requestsInFlight: inFlight.count })}`,
+			);
+		}
+	};
+	await settled();
+	const rasterised = await page.evaluate(normaliseRaster);
+	await settled();
 	let previous = null;
 	for (let attempt = 1; attempt <= STABLE_ATTEMPTS; attempt++) {
 		const png = await page.screenshot(SCREENSHOT);
 		await sleep(QUIET_MS);
 		const again = await page.screenshot(SCREENSHOT);
-		if (previous?.equals(png) && png.equals(again)) return { png, attempt };
+		if (previous?.equals(png) && png.equals(again))
+			return { png, attempt, rasterised };
 		previous = png;
 	}
 	throw new Error(
@@ -413,7 +450,7 @@ async function captureView(browser, project, view, baseURL) {
 		await waitReady(page);
 		await view.place(page, phone);
 		const placedAt = Date.now();
-		const { png, attempt } = await stableScreenshot(page, inFlight);
+		const { png, attempt, rasterised } = await stableScreenshot(page, inFlight);
 		if (pageErrors.length > 0)
 			throw new Error(`page error(s): ${pageErrors.join(" | ")}`);
 		const camera = await page.evaluate(cameraState);
@@ -436,7 +473,11 @@ async function captureView(browser, project, view, baseURL) {
 			file: path.relative(OUT, file).split(path.sep).join("/"),
 			bytes: png.length,
 			sha256: sha256(png),
-			settle: { attempts: attempt, placementMs: placedAt - started },
+			settle: {
+				attempts: attempt,
+				placementMs: placedAt - started,
+				rasterisedOverlays: rasterised,
+			},
 			consoleErrors,
 			externalRequests: external,
 		};
@@ -670,7 +711,7 @@ async function main() {
 	const source = {
 		commit: git("rev-parse HEAD"),
 		branch: git("rev-parse --abbrev-ref HEAD"),
-		dirty: Boolean(git("status --porcelain")),
+		dirty: Boolean(git("status --porcelain --untracked-files=no")), // the tracked tree; capture outputs are untracked
 		applicationTrees: {
 			src: git("rev-parse HEAD:src"),
 			"index.html": git("rev-parse HEAD:index.html"),
@@ -747,6 +788,8 @@ async function main() {
 			quietMs: QUIET_MS,
 			stableAttempts: STABLE_ATTEMPTS,
 			readyTimeoutMs: READY_TIMEOUT,
+			rasterNormalisation:
+				"will-change dropped on every composited map overlay for two frames once the page settled (normaliseRaster)",
 		},
 		views: captured,
 		totals: {
