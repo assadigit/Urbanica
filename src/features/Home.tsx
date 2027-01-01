@@ -11,29 +11,21 @@ import { PreviewPanel } from "./PreviewPanel";
 import { MapLegend } from "./ScopeCard";
 import { SearchBox } from "./SearchBox";
 import { useScopeData } from "./scope";
-import { loadSuburbIndex, type SuburbMeta } from "./suburbs";
+import { useSuburbIndex } from "./useSuburbIndex";
 
 /**
  * The map screen chrome (Agent D): logo and search on top, floating left
  * preview panel on desktop, bottom sheet on phone, Escape clears. The
  * scope data behind the legend, the council index and the key-centres
- * list loads once per page, off the opening's critical path (scope.ts).
+ * list loads once per page, off the opening's critical path (scope.ts);
+ * the suburb index behind the search box and the previews is requested
+ * once the map is ready, never at mount (useSuburbIndex.ts).
  */
 export default function Home() {
-	const [suburbs, setSuburbs] = useState<SuburbMeta[]>([]);
+	const [suburbs, requestSuburbs] = useSuburbIndex();
 	const [sheetExpanded, setSheetExpanded] = useState(false);
 	const selectedId = useSelection((s) => s.selectedId);
 	const scope = useScopeData();
-
-	useEffect(() => {
-		let live = true;
-		loadSuburbIndex().then((list) => {
-			if (live) setSuburbs(list);
-		});
-		return () => {
-			live = false;
-		};
-	}, []);
 
 	/* Brand teal: the map theme's accentTeal over the tokens.css literal,
 	   once that token exists (design/brand.ts). */
@@ -71,11 +63,20 @@ export default function Home() {
 					<LogoMark />
 					{t("app.name")}
 				</Link>
-				<SearchBox suburbs={suburbs} inputId="u-search" />
+				<SearchBox
+					suburbs={suburbs}
+					inputId="u-search"
+					onRequestSuburbs={requestSuburbs}
+				/>
 			</header>
 			<PreviewPanel suburbs={suburbs} scope={scope} />
 			<MapLegend />
-			<BottomSheet suburbs={suburbs} scope={scope} expanded={sheetExpanded} onToggle={setSheetExpanded} />
+			<BottomSheet
+				suburbs={suburbs}
+				scope={scope}
+				expanded={sheetExpanded}
+				onToggle={setSheetExpanded}
+			/>
 		</div>
 	);
 }
