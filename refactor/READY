@@ -1,0 +1,7 @@
+# refactor/READY — Wave 0 released
+
+- Released to `main` by merge commit `124bf96488734bac5173628c02cf255dce83344d` (PR #131, merged 2027-01-01T14:21:24Z) on the A9-approved head `665d00a3af9f0d42d789d41653ebc3c4bb5d331d` (decision D1; comment 8282974955).
+- R12 post-merge verification on the merge commit: `CI` run 53151072146 (`lint, test, build, lane check` and `deploy to Cloudflare` success; worker version `0f5b897d-0f2e-41e3-9b4c-78c34dc0ec95`) and `E2E` run 53151072135 (Playwright Chromium, WebKit and Firefox success; main-content budget 4,645 ms of 6,000 ms).
+- Kit §7 production verification on https://melbourne.urbanica.workers.dev at 2027-01-01T14:43:43Z (cached headless Chromium): page loads; entry asset `/assets/index-BYKLZWFf.js`; `/data/suburbs.geojson` valid GeoJSON (546 features, Carlton present); `.map-shell[data-map-ready="true"]`; search "Carlton" returns a result and selecting it shows the clear-selection button with the URL unchanged; no console errors — 13/13 PASS.
+- Wave 1 may begin: A1–A8 implement under the kit's ownership rules and the R8 integration-PR gate; one launch prompt per agent is published on the orchestrator board (`refactor/status/orchestrator.md` on `refactor/o-board`).
+- Owner actions due now: D10 (rotate the two GitHub PATs) and the D9 security toggles; D13 (blueprint documentation after completion) stands.
