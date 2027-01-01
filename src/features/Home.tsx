@@ -75,7 +75,12 @@ export default function Home() {
 			</header>
 			<PreviewPanel suburbs={suburbs} scope={scope} />
 			<MapLegend />
-			<BottomSheet suburbs={suburbs} scope={scope} expanded={sheetExpanded} onToggle={setSheetExpanded} />
+			<BottomSheet
+				suburbs={suburbs}
+				scope={scope}
+				expanded={sheetExpanded}
+				onToggle={setSheetExpanded}
+			/>
 		</div>
 	);
 }

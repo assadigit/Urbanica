@@ -3,7 +3,14 @@ import { useOverlays, useSelection } from "../core/store";
 import { Icon } from "../design/icons/Icon";
 import { t } from "../i18n";
 import { flyToLandmark, loadLandmarks, useLandmarks } from "./landmarks";
-import { brandIconUrl, flyToPlace, kindDotColor, kindIconName, loadSearchIndex, type SearchIndex } from "./searchIndex";
+import {
+	brandIconUrl,
+	flyToPlace,
+	kindDotColor,
+	kindIconName,
+	loadSearchIndex,
+	type SearchIndex,
+} from "./searchIndex";
 import { searchAll } from "./searchAll";
 import type { SuburbMeta } from "./suburbs";
 
@@ -70,7 +77,13 @@ const KIND_LABELS: Record<string, () => string> = {
 
 const kindLabel = (kind: string): string => KIND_LABELS[kind]?.() ?? kind;
 
-export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId: string }) {
+export function SearchBox({
+	suburbs,
+	inputId,
+}: {
+	suburbs: SuburbMeta[];
+	inputId: string;
+}) {
 	const select = useSelection((s) => s.select);
 	const setOverlay = useOverlays((s) => s.setOverlay);
 	const landmarks = useLandmarks((s) => s.landmarks);
@@ -97,7 +110,10 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 		});
 	};
 
-	const results = useMemo(() => searchAll(suburbs, index, query, 30, landmarks), [suburbs, index, query, landmarks]);
+	const results = useMemo(
+		() => searchAll(suburbs, index, query, 30, landmarks),
+		[suburbs, index, query, landmarks],
+	);
 	const hits = results.hits;
 	const activeIndex = Math.min(active, Math.max(hits.length - 1, 0));
 	const searchingPlaces = !placesSettled && query.trim() !== "";
@@ -105,7 +121,11 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 	useEffect(() => {
 		if (!open) return;
 		const onPointerDown = (event: PointerEvent) => {
-			if (rootRef.current !== null && !rootRef.current.contains(event.target as Node)) setOpen(false);
+			if (
+				rootRef.current !== null &&
+				!rootRef.current.contains(event.target as Node)
+			)
+				setOpen(false);
 		};
 		window.addEventListener("pointerdown", onPointerDown);
 		return () => window.removeEventListener("pointerdown", onPointerDown);
@@ -151,7 +171,11 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 				const next = event.key === "ArrowDown" ? current + 1 : current - 1;
 				return (next + hits.length) % Math.max(hits.length, 1);
 			});
-		} else if (event.key === "Enter" && open && hits[activeIndex] !== undefined) {
+		} else if (
+			event.key === "Enter" &&
+			open &&
+			hits[activeIndex] !== undefined
+		) {
 			event.preventDefault();
 			pick(activeIndex);
 		} else if (event.key === "Home") {
@@ -182,7 +206,9 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 				aria-haspopup="listbox"
 				aria-controls={listId}
 				aria-autocomplete="list"
-				aria-activedescendant={open && hits.length > 0 ? `${listId}-opt-${activeIndex}` : undefined}
+				aria-activedescendant={
+					open && hits.length > 0 ? `${listId}-opt-${activeIndex}` : undefined
+				}
 				autoComplete="off"
 				placeholder={t("search.placeholder")}
 				spellCheck={false}
@@ -208,9 +234,16 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 					   to <body> for one Tab press (Chromium). The input owns focus
 					   via aria-activedescendant. */
 					<div className="u-search-popup" tabIndex={-1}>
-						<div id={listId} role="listbox" aria-label={t("search.label")} className="u-search-list" tabIndex={-1}>
+						<div
+							id={listId}
+							role="listbox"
+							aria-label={t("search.label")}
+							className="u-search-list"
+							tabIndex={-1}
+						>
 							{hits.map((hit, index) => {
-								const icon = hit.type === "place" ? brandIconUrl(hit.place) : null;
+								const icon =
+									hit.type === "place" ? brandIconUrl(hit.place) : null;
 								return (
 									// biome-ignore lint/a11y/useFocusableInteractive: ARIA combobox pattern (WAI-ARIA APG): the input owns focus and announces the active option through aria-activedescendant, so options stay out of the tab order.
 									// biome-ignore lint/a11y/useKeyWithClickEvents: the arrow keys and Enter on the search input (onKeyDown above) provide the keyboard path for picking this option.
@@ -237,15 +270,24 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 												</span>
 												<span className="u-option-name">{hit.meta.name}</span>
 												<span className="u-option-badge">
-													{hit.meta.inner ? t("preview.inner") : t("search.type.suburb")}
+													{hit.meta.inner
+														? t("preview.inner")
+														: t("search.type.suburb")}
 												</span>
 											</>
 										) : hit.type === "landmark" ? (
 											<>
 												{/* The landmark's own illustration in the icon slot, the
 												    full name over its suburb and postcode. */}
-												<span className="u-option-icon" style={{ color: kindDotColor("landmark") }}>
-													<Icon name={kindIconName("landmark")} size="sm" className="u-option-glyph" />
+												<span
+													className="u-option-icon"
+													style={{ color: kindDotColor("landmark") }}
+												>
+													<Icon
+														name={kindIconName("landmark")}
+														size="sm"
+														className="u-option-glyph"
+													/>
 													<img
 														src={hit.landmark.image}
 														alt=""
@@ -253,28 +295,43 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 														height={22}
 														loading="lazy"
 														onError={(event) => {
-															(event.target as HTMLImageElement).style.display = "none";
+															(event.target as HTMLImageElement).style.display =
+																"none";
 														}}
 														onLoad={(event) => {
-															(event.target as HTMLImageElement).classList.add("is-loaded");
+															(event.target as HTMLImageElement).classList.add(
+																"is-loaded",
+															);
 														}}
 													/>
 												</span>
 												<span className="u-option-main">
-													<span className="u-option-name">{hit.landmark.name}</span>
+													<span className="u-option-name">
+														{hit.landmark.name}
+													</span>
 													<span className="u-option-context">
-														{hit.landmark.suburbName} VIC {hit.landmark.postcode}
+														{hit.landmark.suburbName} VIC{" "}
+														{hit.landmark.postcode}
 													</span>
 												</span>
-												<span className="u-option-badge">{kindLabel("landmark")}</span>
+												<span className="u-option-badge">
+													{kindLabel("landmark")}
+												</span>
 											</>
 										) : (
 											<>
 												{/* The golden rule: the brand logo where one ships, else the kind's
 												    glyph — the tint is the kind's map-theme tone (inline: no
 												    per-kind CSS class), and a failed brand decode leaves the glyph. */}
-												<span className="u-option-icon" style={{ color: kindDotColor(hit.place.kind) }}>
-													<Icon name={kindIconName(hit.place.kind)} size="sm" className="u-option-glyph" />
+												<span
+													className="u-option-icon"
+													style={{ color: kindDotColor(hit.place.kind) }}
+												>
+													<Icon
+														name={kindIconName(hit.place.kind)}
+														size="sm"
+														className="u-option-glyph"
+													/>
 													{icon !== null && (
 														<img
 															src={icon}
@@ -283,19 +340,31 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 															height={22}
 															loading="lazy"
 															onError={(event) => {
-																(event.target as HTMLImageElement).style.display = "none";
+																(
+																	event.target as HTMLImageElement
+																).style.display = "none";
 															}}
 															onLoad={(event) => {
-																(event.target as HTMLImageElement).classList.add("is-loaded");
+																(
+																	event.target as HTMLImageElement
+																).classList.add("is-loaded");
 															}}
 														/>
 													)}
 												</span>
 												<span className="u-option-main">
-													<span className="u-option-name">{hit.place.name}</span>
-													{hit.place.near !== null && <span className="u-option-context">{hit.place.near}</span>}
+													<span className="u-option-name">
+														{hit.place.name}
+													</span>
+													{hit.place.near !== null && (
+														<span className="u-option-context">
+															{hit.place.near}
+														</span>
+													)}
 												</span>
-												<span className="u-option-badge">{kindLabel(hit.place.kind)}</span>
+												<span className="u-option-badge">
+													{kindLabel(hit.place.kind)}
+												</span>
 											</>
 										)}
 									</div>
@@ -303,7 +372,11 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 							})}
 						</div>
 						{results.total > hits.length && (
-							<div className="u-search-more">{t("search.moreResults", { count: results.total - hits.length })}</div>
+							<div className="u-search-more">
+								{t("search.moreResults", {
+									count: results.total - hits.length,
+								})}
+							</div>
 						)}
 						{searchingPlaces && (
 							<div className="u-search-hint" aria-live="polite">
@@ -312,7 +385,11 @@ export function SearchBox({ suburbs, inputId }: { suburbs: SuburbMeta[]; inputId
 						)}
 					</div>
 				) : (
-					<div className="u-search-popup u-no-results" role="status" tabIndex={-1}>
+					<div
+						className="u-search-popup u-no-results"
+						role="status"
+						tabIndex={-1}
+					>
 						{t("search.noResults", { query: query.trim() })}
 						{searchingPlaces && (
 							<div className="u-search-hint" aria-live="polite">
