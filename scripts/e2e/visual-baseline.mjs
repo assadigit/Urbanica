@@ -36,6 +36,9 @@
  *  - motion is NOT emulated: every shot is the normal-motion end state (the
  *    manifest records reducedMotion "no-preference"); colour scheme and
  *    time zone are pinned and recorded.
+ *  - the manifest is written in the repository's Biome format (biome.jsonc
+ *    formats the JSON under tests/ with tabs): the CI format ratchet checks
+ *    the committed file, so a regeneration must produce the same layout.
  *
  * The views (docs/UI-UX-LAWS.md §8), each at the project's own viewport
  * unless stated:
@@ -65,6 +68,7 @@ import {
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 import {
 	expandLayerControl,
 	flyToCentre,
@@ -548,6 +552,46 @@ function clearOutputs() {
 	}
 }
 
+/** The committed manifest, relative to the repository root: the path whose Biome rules apply to it. */
+const MANIFEST = "tests/e2e/visual-baseline/manifest.json";
+
+/**
+ * Writes the manifest in the repository's Biome format. biome.jsonc formats
+ * the JSON under tests/ with tabs and the CI format ratchet (biome format
+ * --changed --since=<base>) rejects a regenerated manifest written any other
+ * way, so the two-space JSON of JSON.stringify is only the input: Biome — an
+ * existing devDependency, run through its own launcher — formats it from
+ * stdin, which gives the same bytes for an --out directory outside the
+ * repository (a path Biome would not touch in place). Fails closed: the
+ * formatted text must parse back to the captured readings, or nothing is
+ * written.
+ */
+function writeManifest(file, manifest) {
+	const json = `${JSON.stringify(manifest, null, 2)}\n`;
+	let biome;
+	try {
+		biome = require.resolve("@biomejs/biome/bin/biome");
+	} catch {
+		throw new Error(
+			"cannot write the manifest in Biome's format: @biomejs/biome is not installed (run npm ci)",
+		);
+	}
+	const result = spawnSync(
+		process.execPath,
+		[biome, "format", `--stdin-file-path=${MANIFEST}`],
+		{ cwd: ROOT, input: json, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 },
+	);
+	if (result.error || result.status !== 0)
+		throw new Error(
+			`biome format failed on the manifest: ${result.error?.message ?? result.stderr}`,
+		);
+	if (!isDeepStrictEqual(JSON.parse(result.stdout), manifest))
+		throw new Error(
+			"the Biome-formatted manifest does not read back as the captured readings; nothing was written",
+		);
+	writeFileSync(file, result.stdout);
+}
+
 function loadSharp() {
 	try {
 		return require("sharp");
@@ -798,10 +842,7 @@ async function main() {
 			failures: failures.length,
 		},
 	};
-	writeFileSync(
-		path.join(OUT, "manifest.json"),
-		`${JSON.stringify(manifest, null, 2)}\n`,
-	);
+	writeManifest(path.join(OUT, "manifest.json"), manifest);
 	console.log(
 		`\n${captured.length} captured, ${failures.length} failed — ${(totalBytes / 1024 / 1024).toFixed(2)} MB in ${OUT} (commit ${source.commit}${source.dirty ? ", dirty tree" : ""})`,
 	);
