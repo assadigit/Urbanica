@@ -13,13 +13,17 @@
  * be deleted together with the mapLib prop in MapView.
  */
 import * as maplibre from "maplibre-gl";
-import { Map as MapLibreMap } from "maplibre-gl";
+import { addProtocol, Map as MapLibreMap } from "maplibre-gl";
 import { registerUrbanicaTilesProtocol } from "./tileProtocol";
 
 // the detail tile protocol is registered once per page, before any Map
 // exists (contract §4) — importing this module is what every Map
-// construction goes through
-registerUrbanicaTilesProtocol();
+// construction goes through. `addProtocol` is handed over as the registrar
+// because tileProtocol itself stays MapLibre-free at runtime (A1 PR 1):
+// it sits in the entry graph through the layer modules that import the
+// tiles template, and a value import there would pull the whole library
+// into the entry chunk (src/map/entryGraph.test.ts is the gate).
+registerUrbanicaTilesProtocol(addProtocol);
 
 type CameraView = {
 	center: { lng: number; lat: number };

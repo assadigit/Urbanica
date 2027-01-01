@@ -18,8 +18,15 @@
  * resolve — but the URL is still made absolute against the current origin
  * (same rule as the old street tiles, src/map/data.ts) so nothing depends
  * on where the caller runs.
+ *
+ * This module is deliberately MapLibre-free at runtime (A1 PR 1, decisions
+ * D2/D3): it sits in the entry bundle's static graph through the layer
+ * modules that import the tiles template, and one value import of
+ * `maplibre-gl` here used to drag the whole library into the entry chunk.
+ * Only types are imported; the registrar (`addProtocol`) is passed in by
+ * src/map/mapLib.ts inside the lazy MapCanvas chunk (see
+ * src/map/entryGraph.test.ts, the regression gate).
  */
-import { addProtocol } from "maplibre-gl";
 import type {
 	AddProtocolAction,
 	GetResourceResponse,
@@ -32,7 +39,8 @@ import { DATA } from "../core/contracts";
 export const URBANICA_TILES_PROTOCOL = "urbanica-tiles" as const;
 
 /** `urbanica-tiles://{z}/{x}/{y}` — the template the detail source uses. */
-export const URBANICA_TILES_TEMPLATE = `${URBANICA_TILES_PROTOCOL}://{z}/{x}/{y}` as const;
+export const URBANICA_TILES_TEMPLATE =
+	`${URBANICA_TILES_PROTOCOL}://{z}/{x}/{y}` as const;
 
 /** Matches the substituted template: three non-negative integers. */
 const TILE_URL_PATTERN = /^urbanica-tiles:\/\/(\d+)\/(\d+)\/(\d+)$/;
@@ -65,9 +73,9 @@ export const emptyTile = (): ArrayBuffer => new ArrayBuffer(0);
 
 /** True when a response's content type is the SPA fallback's HTML. */
 const isHtmlContentType = (response: Response): boolean =>
-	(response.headers.get("content-type") ?? "").toLowerCase().includes(
-		"text/html",
-	);
+	(response.headers.get("content-type") ?? "")
+		.toLowerCase()
+		.includes("text/html");
 
 /**
  * One tile load, isolated so the unit tests can drive it with a stubbed
@@ -99,14 +107,14 @@ let installed = false;
 /**
  * Registers the protocol with MapLibre. Idempotent, and injectable so the
  * tests can observe the registration without touching the real module
- * registry. Called at module scope of src/map/mapLib.ts, which every Map
- * construction goes through (the same pattern as setupMapLibreWorker).
+ * registry. The registrar is required (no MapLibre default — see the file
+ * header): it is passed `addProtocol` by src/map/mapLib.ts, which sits in
+ * the lazy MapCanvas chunk, and the tests inject their own recorder. Called
+ * at module scope of mapLib.ts, which every Map construction goes through
+ * (the same pattern as setupMapLibreWorker).
  */
 export const registerUrbanicaTilesProtocol = (
-	register: (
-		protocol: string,
-		loadFn: AddProtocolAction,
-	) => void = addProtocol,
+	register: (protocol: string, loadFn: AddProtocolAction) => void,
 ): void => {
 	if (installed) return;
 	register(URBANICA_TILES_PROTOCOL, loadDetailTile);
