@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # lane-check diffs against origin/main, so full history is required
+          # lane-check and the format ratchet diff against origin/<base branch>, so full history is required
           fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
@@ -24,6 +24,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      # Only the files a pull request touches must be Biome-formatted (the
+      # legacy backlog is never rewritten wholesale); pushes to main skip it.
+      # --no-errors-on-unmatched: a PR that changes no file inside biome.jsonc's
+      # scope (docs, images, workflows, CSS only) or nothing at all passes with
+      # "Checked 0 files"; without the flag Biome exits 1 on that empty set.
+      - name: Format ratchet (pull requests, changed files only)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: npm run format:check -- --changed --since="origin/$BASE_REF" --no-errors-on-unmatched
+      - name: Lane check self-test (every ownership map)
+        run: node scripts/ci/lane-check.mjs --self-test
       - run: npm test
       - run: npm run build
       - run: node scripts/ci/lane-check.mjs

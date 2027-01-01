@@ -74,3 +74,22 @@ count.
 **Precedence:** where this file or the kit conflicts with `docs/SPEC.md`,
 `spec.md`, or the orchestrator documents, those documents win for their programmes;
 the kit governs coordination and preservation only.
+
+---
+
+## Active programme: Urbanica Refactor Sprint (GLM-5.4 Max + A0–A9)
+
+This sprint is a separate, owner-authorized programme. It does not delete, retire, or rewrite the historical five-agent or geographic-integrity systems above. For other rounds, continue following their original instructions.
+
+**Sprint entry point:** read `refactor/SPRINT-KIT.md` on `refactor/integration`. It contains the current plan, rules, ownership map, launch prompts for GLM-5.4 Max and A0–A9, and the sprint's release gates. GitHub is authoritative; never rely on a local copy if the remote file has changed.
+
+**Topology:** GLM-5.4 Max is chief orchestrator and does not implement. A0 owns Wave 0, shared contracts, `src/core/`, the existing `scripts/ci/lane-check.mjs`, cross-area work and Wave 2. A1–A8 are specialist implementation team leads with disjoint ownership defined in the sprint kit. A9 is an independent reviewer and owns no application source. Each A1–A8 may use up to two direct sub-agents; no nested delegation; maximum eight active sub-agents project-wide.
+
+**Parallel launch gate:** A1–A8 may launch simultaneously for read-only reconnaissance and proposed task breakdowns. They MUST NOT create implementation branches, edit source, or open implementation PRs until `refactor/READY` exists on the remote `refactor/integration` branch. A9 may perform read-only plan/baseline review now and review PRs once available. A0 works Wave 0.
+
+**Git and safety:** specialist PRs target `refactor/integration`; the release PR targets `main`. No sprint agent directly pushes to `main` or `refactor/integration`, force-pushes, deploys, edits frozen data/assets, weakens tests, or commits credentials. Use one isolated worktree and branch per agent/sub-agent. Only GLM-5.4 Max merges approved PRs under the sprint kit's gates.
+
+**Sprint amendments (2026-12-31; amended 2027-01-01):** the kit's §9 records the owner's decisions D1–D13 and the orchestrator's rulings R8–R17; the live record is the board `refactor/status/orchestrator.md` on `refactor/o-board`, and where the board is newer the board wins. In force from now: A9's `APPROVED <full-head-sha>` is required on every release PR that carries code, the Wave 0 release included (D1); no quick-win patch is applied in Wave 0 — the MapLibre loading-order change is A1 PR 1 in Wave 1, landing after or with A3's `Home.tsx` deferral and with the budget gate in force (D2, D3); A7 ships any CSP as `Content-Security-Policy-Report-Only` first and enforces it only after the owner's written approval and verification on a preview deployment; A8 does not archive or move `agents/`, `orchestrator/`, `docs/prompts/`, `.agent-workflow/` or `coordination/` during the sprint (D4; finalization reports still go to `coordination/reports/`); a visual baseline is captured before READY (D7); Ringwood becomes the sixth test place (D12).
+
+**Precedence:** for this sprint, `refactor/SPRINT-KIT.md` defines ownership and coordination; the existing `scripts/ci/lane-check.mjs` remains the CI enforcement point and A0 alone may extend it. Existing product specifications, UI/UX laws, geographic boundaries, provenance requirements, and the `.agent-workflow/` preservation/finalization protocol remain in force.
+
