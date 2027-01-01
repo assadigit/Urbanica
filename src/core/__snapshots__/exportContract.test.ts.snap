@@ -241,6 +241,9 @@ exports[`cross-lane export contract (ruling R17) > pins the public exports of sr
     "useCompactPanel",
     "usePhoneLayout",
   ],
+  "useSuburbIndex.ts": [
+    "useSuburbIndex",
+  ],
   "walkability.ts": [
     "WALKABILITY_BANDS",
     "WALKABILITY_DATA_PATH",
