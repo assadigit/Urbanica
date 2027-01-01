@@ -46,11 +46,7 @@ import {
 	type MapData,
 } from "./data";
 import { isPhone } from "./motion";
-import {
-	selectionCamera,
-	selectionPadding,
-	suburbCorners,
-} from "./selection";
+import { selectionCamera, selectionPadding, suburbCorners } from "./selection";
 import type MapCanvas from "./MapCanvas";
 import workerAssetUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "./MapView.css";
@@ -59,17 +55,25 @@ import "./MapView.css";
 // constructor at Map construction — after the MapCanvas chunk has landed
 // AND parsed, the busiest moment of the throttled opening. A ?worker&url
 // import is only the hashed asset reference — it pulls no maplibre code
-// into this chunk — so kicking the download here, at entry evaluation,
-// puts the worker's bytes on the wire while the entry script itself is
-// still streaming: the constructor then hits the HTTP cache instead of
-// paying its own late round trip (the main-content budget,
-// tests/e2e/budget.e2e.ts; the URL import and the PROD guard mirror
-// src/map/worker.ts, which installs the URL the map will use). In dev the
-// middleware serves nothing for ?url on node_modules files, and a failed
-// warm-up is ignored — the map's own fetch is the fallback.
-if (import.meta.env.PROD && typeof fetch === "function") {
-	fetch(workerAssetUrl).catch(() => {});
-}
+// into this chunk — but the download itself is timed (A1 PR 1, decisions
+// D2/D3): now that MapLibre reaches the browser through the ~316 KB gzip
+// lazy MapCanvas chunk instead of the entry script, warming the worker at
+// entry evaluation would put both downloads on the wire at once and the
+// chunk that carries the main content pays for it (measured +1.7 s of
+// main-content on the throttled phone profile, tests/e2e/budget.e2e.ts).
+// The warm-up therefore fires from useMapCanvas once that chunk has
+// landed — the worker's bytes then share the pipe with the hierarchy
+// files only, and the Worker constructor still hits the HTTP cache
+// instead of paying its own late round trip. In dev the middleware serves
+// nothing for ?url on node_modules files, and a failed warm-up is
+// ignored — the map's own fetch is the fallback (the URL import and the
+// PROD guard mirror src/map/worker.ts, which installs the URL the map
+// will use).
+const warmUpMapLibreWorker = (): void => {
+	if (import.meta.env.PROD && typeof fetch === "function") {
+		fetch(workerAssetUrl).catch(() => {});
+	}
+};
 
 /**
  * Attributions per docs/13-data-sources.md and public/data/SOURCES.md;
@@ -113,6 +117,9 @@ function useMapCanvas(): [MapCanvasComponent | null, boolean] {
 		const load = (attempt: number): void => {
 			import("./MapCanvas")
 				.then((module) => {
+					// the chunk that carries MapLibre has landed — its worker
+					// can go on the wire now (see warmUpMapLibreWorker above)
+					warmUpMapLibreWorker();
 					if (alive) setComponent(() => module.default);
 				})
 				.catch((error: unknown) => {
@@ -145,14 +152,18 @@ export default function MapView() {
 	const [mapCanvas, canvasFailed] = useMapCanvas();
 	const [mapReady, setMapReady] = useState(false);
 	const [mapError, setMapError] = useState(false);
-	const [viewport, setViewport] = useState(() => ({ width: window.innerWidth, height: window.innerHeight }));
+	const [viewport, setViewport] = useState(() => ({
+		width: window.innerWidth,
+		height: window.innerHeight,
+	}));
 	useEffect(() => {
-		const onResize = () => setViewport({ width: window.innerWidth, height: window.innerHeight });
+		const onResize = () =>
+			setViewport({ width: window.innerWidth, height: window.innerHeight });
 		window.addEventListener("resize", onResize);
 		return () => window.removeEventListener("resize", onResize);
 	}, []);
 
-		// phase 1 — the overview hierarchy (small, preloaded): the map opens on it
+	// phase 1 — the overview hierarchy (small, preloaded): the map opens on it
 	useEffect(() => {
 		let alive = true;
 		loadHierarchy().then((loaded) => {
@@ -245,10 +256,7 @@ export default function MapView() {
 		};
 		const selectedId = useSelection.getState().selectedId;
 		if (selectedId && suburbs) {
-			const corners: Corners | null = suburbCorners(
-				suburbs,
-				selectedId,
-			);
+			const corners: Corners | null = suburbCorners(suburbs, selectedId);
 			const selected = corners
 				? selectionCamera(
 						corners,
@@ -315,7 +323,13 @@ export default function MapView() {
 	/** The map's zoom floor (owner request, PR #86): the opening metropolitan
 	 * fit itself, so the visitor cannot zoom out past the metropolis. */
 	const minZoom = useMemo(
-		() => metroFitZoom(hierarchy?.metroBoundary ?? null, openingData?.suburbs ?? EMPTY, viewport, isPhone()),
+		() =>
+			metroFitZoom(
+				hierarchy?.metroBoundary ?? null,
+				openingData?.suburbs ?? EMPTY,
+				viewport,
+				isPhone(),
+			),
 		[hierarchy, openingData, viewport],
 	);
 
@@ -330,7 +344,11 @@ export default function MapView() {
 
 	const Canvas = mapCanvas;
 	return (
-		<div data-testid="map" className="map-shell" data-map-ready={mapReady ? "true" : "false"}>
+		<div
+			data-testid="map"
+			className="map-shell"
+			data-map-ready={mapReady ? "true" : "false"}
+		>
 			<Canvas
 				data={data}
 				opening={opening}
